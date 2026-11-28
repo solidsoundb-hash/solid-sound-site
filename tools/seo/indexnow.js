@@ -3,7 +3,9 @@
 // Runs after seo-weekly (Monday) and by a line in .github/seo.txt. Result: reports/seo/indexnow.md
 'use strict';
 const fs = require('fs');
-const BASE = 'https://solid-sound.net', HOST = 'solid-sound.net', KEY = '7e6856bc252d7ea66e6b2ac06afd1b4c';
+const BASE = 'https://solid-sound.net', HOST = 'solid-sound.net';
+// the key lives in ONE place — the plugin (it serves /<key>.txt); public by design, read from there (secrets guard 28.11)
+const KEY = ((fs.readFileSync('plugin/solid-sound-custom/src/modules/seo.php', 'utf8').match(/SS_INDEXNOW_KEY', '([0-9a-f]{16,})'/) || [])[1]) || '';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36 SolidSoundBots/1.0';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function get(u) {

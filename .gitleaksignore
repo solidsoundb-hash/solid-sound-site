@@ -2,3 +2,6 @@
 # robot no longer pulls it. 22.11.2026: the secret was changed on the server (modules/wpsc-secret.php) — the value in that
 # old commit is dead; the line stays so the history scan does not flag a secret that no longer works.
 d8cea24e7c562cb2bc4dd38070960701ff4896ac:live/wp-content/wp-cache-config.php:generic-api-key:10
+# 28.11.2026 (SEO): IndexNow key — public by design (the site serves it at /<key>.txt for Bing/Yandex). The robot now reads it
+# from modules/seo.php; this line only silences the old commit where it was also written into the robot.
+e7caa005282a351fa9da4ce0896a69321ddb0b49:tools/seo/indexnow.js:generic-api-key:6
