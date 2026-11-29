@@ -1,12 +1,12 @@
 {
  "mode": "full",
- "date": "2026-11-28T00:31:03.429Z",
+ "date": "2026-11-29T00:17:27.038Z",
  "stats": {
-  "pages": 88,
-  "clicks": 556,
+  "pages": 90,
+  "clicks": 577,
   "sounds": 54,
-  "links": 1036,
-  "blockedRequests": 36,
+  "links": 1066,
+  "blockedRequests": 38,
   "eyesTiles": 0,
   "eyesPages": 0,
   "audioFiles": 35,
@@ -20,7 +20,7 @@
    "title": "Кнопки/ссылки слишком маленькие для пальца (висит 16 проверок подряд)",
    "steps": [
     "Открыть https://solid-sound.net/en/ (телефон)",
-    "Где: input 18×18; a.ss-cp «Only an idea? Custom production →» 304×15; a «Kratos (Techno)» 208×22; a «Time Goes Fast Documentary Piano (Cinema» 208×22; a «Infinity (Techno)» 208×22"
+    "Где: input 18×18"
    ],
    "expected": "Увеличить зону нажатия (padding).",
    "actual": "Почему важно: Промахиваются и жмут соседнюю кнопку. Норма — 44×44 px (Apple), 48 px (Google).",
@@ -28,31 +28,13 @@
    "where": [
     "/en/",
     "/en/all-products/",
-    "/en/music/",
-    "/en/data-deletion/",
     "/en/sitemap/",
-    "/en/privacy-policy/",
     "/en/forum/",
-    "/en/wiki/",
-    "/en/refund_returns/",
     "/en/wiki/record-clean-vocals-at-home/",
-    "/en/wiki/how-much-do-djs-get-paid/",
-    "/en/prices/",
-    "/en/terms/",
-    "/en/wiki/how-to-promote-yourself-as-a-dj/",
-    "/en/contacts/",
-    "/en/services-prices/",
-    "/en/legal-notice/",
-    "/en/wiki/how-to-get-booked-as-a-dj/",
-    "/en/faq/",
     "/en/wiki/balanced-vs-unbalanced-cables/",
     "/en/about/",
     "/en/templates/",
     "/en/creator-terms/",
-    "/en/wiki/audio-interface-for-vocals/",
-    "/en/cancel-order/",
-    "/en/presets/",
-    "/en/free/",
     "/en/wiki/closed-back-headphones-for-recording/",
     "/product/infinity/",
     "/forum/",
@@ -62,9 +44,7 @@
     "/pt/",
     "/es/",
     "/it/",
-    "/en/my-account/",
-    "/en/my-account/orders/",
-    "/en/my-account/edit-account/"
+    "/en/my-account/"
    ],
    "devices": [
     "телефон",
@@ -132,7 +112,7 @@
     "телефон",
     "Samsung A31"
    ],
-   "shot": "shots/11_003.jpg",
+   "shot": "shots/11_002.jpg",
    "streak": 16,
    "isNew": false
   },
@@ -156,7 +136,7 @@
     "телефон",
     "Samsung A31"
    ],
-   "shot": "shots/11_004.jpg",
+   "shot": "shots/11_003.jpg",
    "streak": 16,
    "isNew": false
   },
@@ -178,7 +158,7 @@
    "devices": [
     "телефон"
    ],
-   "shot": "shots/13_003.jpg",
+   "shot": "shots/13_002.jpg",
    "streak": 16,
    "isNew": false
   },
@@ -200,30 +180,9 @@
     "компьютер",
     "телефон"
    ],
-   "shot": "shots/12_005.jpg",
+   "shot": "shots/12_004.jpg",
    "streak": 16,
    "isNew": false
-  },
-  {
-   "sev": "major",
-   "type": "kb-perf-weight",
-   "title": "↩ вернулся после исправления: Страница весит больше 3 МБ",
-   "steps": [
-    "Открыть https://solid-sound.net/en/my-account/edit-account/ (компьютер)"
-   ],
-   "expected": "Смотреть, что самое тяжёлое.",
-   "actual": "Скачано 3.1 МБ. Почему важно: На 3G/4G в дороге — долго и дорого.",
-   "sig": "kb|kb-perf-weight|Страница весит больше 3 МБ",
-   "where": [
-    "/en/my-account/edit-account/"
-   ],
-   "devices": [
-    "компьютер",
-    "телефон"
-   ],
-   "shot": "shots/19_004.jpg",
-   "streak": 1,
-   "isNew": true
   },
   {
    "sev": "minor",
@@ -243,7 +202,7 @@
     "звук"
    ],
    "shot": "",
-   "streak": 5,
+   "streak": 6,
    "isNew": false
   },
   {
@@ -264,7 +223,7 @@
     "Клавиатура"
    ],
    "shot": "shots/22_001_keys_en_.jpg",
-   "streak": 3,
+   "streak": 4,
    "isNew": false
   },
   {
@@ -285,7 +244,7 @@
     "Клавиатура"
    ],
    "shot": "shots/22_005_keys_en_studio_calculator_.jpg",
-   "streak": 3,
+   "streak": 4,
    "isNew": false
   },
   {
@@ -306,7 +265,7 @@
     "Клавиатура"
    ],
    "shot": "shots/22_007_keys_en_sell_.jpg",
-   "streak": 3,
+   "streak": 4,
    "isNew": false
   },
   {
@@ -327,10 +286,33 @@
     "Клавиатура"
    ],
    "shot": "shots/22_007_keys_en_sell_.jpg",
-   "streak": 3,
+   "streak": 4,
+   "isNew": false
+  },
+  {
+   "sev": "check",
+   "type": "kb-perf-weight",
+   "title": "Страница весит больше 3 МБ",
+   "steps": [
+    "Открыть https://solid-sound.net/en/my-account/edit-account/ (компьютер)"
+   ],
+   "expected": "Смотреть, что самое тяжёлое.",
+   "actual": "Скачано 3.1 МБ. Почему важно: На 3G/4G в дороге — долго и дорого.",
+   "sig": "kb|kb-perf-weight|Страница весит больше 3 МБ",
+   "where": [
+    "/en/my-account/edit-account/"
+   ],
+   "devices": [
+    "компьютер",
+    "телефон"
+   ],
+   "shot": "shots/19_004.jpg",
+   "streak": 2,
    "isNew": false
   }
  ],
- "notChecked": [],
- "l10nSkipped": 45
+ "notChecked": [
+  "Ссылка /en/services-prices/?currency=EUR — сервер не ответил (защита от частых запросов)"
+ ],
+ "l10nSkipped": 46
 }
