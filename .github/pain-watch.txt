@@ -2,3 +2,4 @@
 2026-11-28T02:39:04Z analyst probe
 2026-11-28T02:40:25Z analyst run
 2026-11-28T02:43:05Z analyst run
+2026-11-29 run 3: Lemmy title only, min 3 run

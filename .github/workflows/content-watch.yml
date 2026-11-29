@@ -1,7 +1,9 @@
 # CONTENT-WATCH (Analyst + Marketer, 28.11.2026, content pipeline step 2): see header of tools/bots/content-watch.js. Public pages only, no personal data.
-# Daily 04:19 UTC (after content-watch) -> reports/analyst/. On demand: a line in .github/content-watch.txt whose last word is the mode (probe / run).
+# Weekly Mon 04:19 UTC (after pain-watch) -> reports/analyst/. On demand: a line in .github/content-watch.txt whose last word is the mode (probe / run).
 name: content-watch robot
 on:
+  schedule:
+    - cron: "19 4 * * 1"   # weekly on Monday (docs/team/focus.md)
   workflow_dispatch:
     inputs:
       mode: { description: "probe / run", default: run }

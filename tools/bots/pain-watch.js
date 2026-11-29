@@ -71,7 +71,7 @@ const LEMMY = ['music production', 'mixing help', 'mastering', 'ableton', 'techn
     for (const q of LEMMY) {
       const r = await getJ(`https://lemmy.world/api/v3/search?q=${encodeURIComponent(q)}&type_=Posts&sort=TopAll&limit=50`);
       if (!r || r.error || !r.posts) { err = (r && r.error) || 'нет ответа'; continue; }
-      for (const p of r.posts) { n++; const c = p.counts || {}; hit += add({ src: 'Lemmy', text: (p.post && p.post.name) || '', extra: ((p.post && p.post.body) || '').slice(0, 600), views: 0, score: (c.score || 0) + (c.comments || 0), url: safeLink(p.post && p.post.ap_id) }); }
+      for (const p of r.posts) { n++; const c = p.counts || {}; hit += add({ src: 'Lemmy', text: (p.post && p.post.name) || '', extra: '', views: 0, score: (c.score || 0) + (c.comments || 0), url: safeLink(p.post && p.post.ap_id) }); }
     }
     src.push(`Lemmy: постов ${n}, с болью ${hit}${err ? ' (' + err + ')' : ''}`);
     // 3) our client-scout finds («😣 Что болит» in reports/clients/history) — text only, no links (they carry user handles)
@@ -86,7 +86,7 @@ const LEMMY = ['music production', 'mixing help', 'mastering', 'ableton', 'techn
   }
   // Rank: how many times a pain is met (each post once per pain), views as the second key
   const by = {}; for (const it of items) for (const id of it.ids) { const b = by[id] || (by[id] = { n: 0, views: 0, src: {}, ex: [] }); b.n++; b.views += it.views; b.src[it.src] = (b.src[it.src] || 0) + 1; b.ex.push(it); }
-  const top = PAINS.filter(p => by[p[0]]).map(p => ({ id: p[0], label: p[1], ours: p[3], ...by[p[0]] })).sort((a, b) => b.n - a.n || b.views - a.views).slice(0, 20);
+  const top = PAINS.filter(p => by[p[0]] && by[p[0]].n >= 3).map(p => ({ id: p[0], label: p[1], ours: p[3], ...by[p[0]] })).sort((a, b) => b.n - a.n || b.views - a.views).slice(0, 20);
   const L = [`# Боли продюсеров — ${now} (${MODE})`, '', 'Публичные вопросы и посты. «Как говорят» — дословные заголовки вопросов (английский), без имён. «Раз» = сколько вопросов/постов про это; «просмотров» = сколько людей открыли такие вопросы на Stack Exchange.', '',
     '| # | Боль | Как говорят клиенты | Раз | Просмотров | Где | Что из нашего помогает |', '|---|---|---|---|---|---|---|'];
   top.forEach((p, i) => { const ex = p.ex.sort((a, b) => b.views - a.views || b.score - a.score).filter((x, j, a) => a.findIndex(y => y.text === x.text) === j).slice(0, 2);

@@ -1,7 +1,9 @@
 # PAIN-WATCH (Analyst, 28.11.2026, content pipeline step 1): see header of tools/bots/pain-watch.js. Public pages only, no personal data.
-# Daily 04:07 UTC (after client-scout) -> reports/analyst/. On demand: a line in .github/pain-watch.txt whose last word is the mode (probe / run).
+# Weekly Mon 04:07 UTC (after client-scout) -> reports/analyst/. On demand: a line in .github/pain-watch.txt whose last word is the mode (probe / run).
 name: pain-watch robot
 on:
+  schedule:
+    - cron: "7 4 * * 1"   # weekly on Monday (docs/team/focus.md)
   workflow_dispatch:
     inputs:
       mode: { description: "probe / run", default: run }
