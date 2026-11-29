@@ -1,13 +1,13 @@
 ## 🗄 Сервер: что лежит на хостинге и не нужно
 
-Файлов: **11365**, всего **1.17 ГБ** (обход остановлен на лимите — показано не всё). Робот только смотрит, ничего не удаляет.
+Файлов: **11099**, всего **1.16 ГБ** (обход остановлен на лимите — показано не всё). Робот только смотрит, ничего не удаляет.
 
 | Папка | Размер |
 |---|---|
-| `solid-sound.net/www` | 1.17 ГБ |
+| `solid-sound.net/www` | 1.16 ГБ |
 | `solid-sound.net/www/wp-content` | 1.08 ГБ |
-| `solid-sound.net/www/wp-content/uploads` | 946.5 МБ |
-| `solid-sound.net/www/wp-content/plugins` | 68.6 МБ |
+| `solid-sound.net/www/wp-content/uploads` | 946.9 МБ |
+| `solid-sound.net/www/wp-content/plugins` | 60.4 МБ |
 | `solid-sound.net/www/wp-content/themes` | 0.0 МБ |
 | `solid-sound.net/www/wp-content/cache` | 0.0 МБ |
 | `solid-sound.net/_removed` | 0.0 МБ |
@@ -18,11 +18,11 @@
 | `solid-sound.net/templates` | 0.0 МБ |
 | `solid-sound.net/test` | 0.0 МБ |
 | `solid-sound.net/www_old` | 0.0 МБ |
-⚠️ Не удалось прочитать папок: 5 (например `solid-sound.net/www/wp-includes/php-ai-client/third-party/Http: [Errno 111] Connection refused`) — размеры могут быть занижены.
+⚠️ Не удалось прочитать папок: 14 (например `solid-sound.net/www/wp-includes/Requests: `) — размеры могут быть занижены.
 
 Загрузки по годам: 
 
-### ⚪ Логи и архивы закрыты от интернета (60): сервер отвечает 403 — опасности нет, место занимают (3.1 МБ)
+### ⚪ Логи и архивы закрыты от интернета (60): сервер отвечает 403 — опасности нет, место занимают (3.5 МБ)
 
 ### 🟡 Копии .htaccess (сервер обычно не отдаёт .ht*, но лучше убрать)
 - `/www/.htaccess.bak`

@@ -1,11 +1,13 @@
 ## ✍️ Тексты: опечатки и ошибки (английский)
 
-Проверено: 12 страниц и 8 описаний товаров. Возможных ошибок: **27**.
+Проверено: 12 страниц и 8 описаний товаров. Возможных ошибок: **28**.
 
 | Слово | Что не так | Как исправить | Где | Фрагмент |
 |---|---|---|---|---|
 | kbps | Spelling mistake | KBS / KBP | /en/services-prices/, товар «Infinity», товар «Protos» | …WAV 24-bit 44.1 kHz + MP3 320 kbps ✓ Optional extras Stems +10 €… |
 |  and | Use a comma before ‘and’ if it connects two independent clauses (unless they are closely connected and short). | , and | /en/faq/, /en/terms/ | …or Operator) Please contact us and we’ll try to solve this issue… |
+| finalised | Possible spelling mistake. ‘finalised’ is British English. | finalized | /en/sell/ | … one. Revenue terms are being finalised. You get them in writing befo… |
+| royalty free | Compound | royalty-free | /en/all-products/, /en/faq/ | …eton live project dark techno royalty free tech house positive #Pitch #T… |
 | Anouch Anouch | Word repetition | Anouch | /en/services-prices/ | …nd Real messages from clients Anouch Anouch Marco L. Marco L. Marco L. Ma… |
 | package Package | Word repetition | package | /en/services-prices/ | …x Ultra from 450€ Label-ready package Package Versions Radio edit What is i… |
 | books | Possible agreement error | book | /en/get-heard/, /en/wiki/ | …ed at clubs and festivals Who books, when they book, and the mess… |
@@ -20,7 +22,6 @@
 | showreel | Spelling mistake | show reel | /en/services-prices/ | …e Ask a question ▶ Film & ads showreel Sound design, Foley, music an… |
 | FREE Free | Word repetition | FREE | /en/why-solid-sound/ | …. Join the forum → Solid Wiki FREE Free guides by a working engineer:… |
 | WooPayments | Spelling mistake | Woo Payments | /en/faq/ | … our payment partners Stripe (WooPayments) and PayPal. What can I do wi… |
-| royalty free | Compound | royalty-free | /en/faq/ | …e inside». Moreover, they are royalty free so you can use samples, MIDI … |
 | VSTi | Spelling mistake | VSTI / Asti | /en/faq/ | …ase install and (or) activate VSTi version of Massive/Sylenth1/S… |
 | Init | Spelling mistake | Unit / IIT | /en/faq/ | …erum tracks have the default (Init) preset loaded. Please update… |
 | from | Possible typo | form | /en/faq/ | …. Please contact us using the from below. I purchased the templa… |
