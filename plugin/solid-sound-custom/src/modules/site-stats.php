@@ -12,7 +12,7 @@
  * is not an «add» (crawlers follow it; real clicks use AJAX, 27.11).
  * Human visits only (27.11, Analyst): a page view / session is counted after the first human sign — pointerdown, touchstart, keydown,
  * scroll > 50 px, or the tab visible with window focus for 8 s; then the rest of that session counts at once. Every page load is also
- * written to day['raw'] = { s, v } (crawlers that run JS included) to compare the volume. Countries / devices / pages = counted visits only.
+ * written to day['raw'] = { s, v, c (country by time zone), m (phone/computer) per raw session, 29.11 } (crawlers that run JS included) to compare the volume. Countries / devices / pages = counted visits only.
  * Read: WP admin → Tools → Site stats, or the option `ss_stats` (kept 120 days). Off: option ss_stats_off = 1.
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
@@ -65,7 +65,15 @@ function ss_stats_hit() {
 		$day = gmdate( 'Y-m-d' ); $all = get_option( 'ss_stats', array() ); if ( ! is_array( $all ) ) $all = array();
 		if ( ! isset( $all[ $day ] ) ) $all[ $day ] = array( 's' => 0, 'v' => 0, 'c' => array(), 'r' => array(), 'p' => array(), 'm' => array(), 'l' => array() );
 		$r = isset( $all[ $day ]['raw'] ) && is_array( $all[ $day ]['raw'] ) ? $all[ $day ]['raw'] : array( 's' => 0, 'v' => 0 );
-		$r['v']++; if ( '1' === $rw ) $r['s']++;
+		$r['v']++;
+		if ( '1' === $rw ) { /* 29.11 (Задачи: «кто эти 135 сырых?»): country by time zone and phone/computer per raw session — nothing personal */
+			$r['s']++;
+			foreach ( array( 'c' => ss_stats_tz_country( $s( 'tz', 60 ) ), 'm' => '1' === $s( 'm', 1 ) ? 'phone' : 'computer' ) as $rk2 => $rv ) {
+				if ( ! isset( $r[ $rk2 ] ) || ! is_array( $r[ $rk2 ] ) ) $r[ $rk2 ] = array();
+				if ( ! isset( $r[ $rk2 ][ $rv ] ) && count( $r[ $rk2 ] ) >= 40 ) $rv = '(other)';
+				$r[ $rk2 ][ $rv ] = ( isset( $r[ $rk2 ][ $rv ] ) ? $r[ $rk2 ][ $rv ] : 0 ) + 1;
+			}
+		}
 		$all[ $day ]['raw'] = $r;
 		update_option( 'ss_stats', $all, false );
 		wp_die( '', '', array( 'response' => 204 ) );
@@ -112,7 +120,7 @@ add_action( 'wp_footer', function () {
 		. 'if(n==="1"){f.append("r",document.referrer||"");f.append("u",q.get("utm_source")||"");'
 		. 'f.append("m",/Mobi|Android|iPhone/.test(navigator.userAgent)?"1":"0");f.append("lg",navigator.language||"")}navigator.sendBeacon("' . $u . '",f)}catch(e){}}'
 		/* 27.11: raw load now; the counted visit only after a human sign (see the header) */
-		. 'function raw(){try{var s=sessionStorage,n=s.getItem("ssR")?"0":"1";s.setItem("ssR","1");var f=new FormData();f.append("action","ss_hit");f.append("raw",n);f.append("tz",(Intl.DateTimeFormat().resolvedOptions().timeZone)||"");navigator.sendBeacon("' . $u . '",f)}catch(e){}}'
+		. 'function raw(){try{var s=sessionStorage,n=s.getItem("ssR")?"0":"1";s.setItem("ssR","1");var f=new FormData();f.append("action","ss_hit");f.append("raw",n);f.append("tz",(Intl.DateTimeFormat().resolvedOptions().timeZone)||"");f.append("m",/Mobi|Android|iPhone/.test(navigator.userAgent)?"1":"0");navigator.sendBeacon("' . $u . '",f)}catch(e){}}'
 		. 'var H=0,L=0,T,E=["pointerdown","touchstart","keydown"],D=document;function vis(){return D.visibilityState==="visible"&&D.hasFocus()}'
 		. 'function off(){E.forEach(function(e){removeEventListener(e,hu,true)});removeEventListener("scroll",sc);removeEventListener("focus",ar);removeEventListener("blur",bl);D.removeEventListener("visibilitychange",ar);clearTimeout(T)}'
 		. 'function hu(){if(H)return;H=1;off();try{sessionStorage.setItem("ssH","1")}catch(e){}if(L)go()}function sc(){if((window.scrollY||0)>50)hu()}function bl(){clearTimeout(T)}'

@@ -56,7 +56,7 @@ if (require.main !== module) { module.exports = { isProduct, isCart, isCheckout,
     const x = data.days[d]; const o = data.orders[d] || { n: 0, paid: 0, sum: 0 };
     const bots = (x.c || {})['Other: UTC'] || 0;
     const raw = x.raw || {};
-    return { d, dirty: isDirty(d), rawS: raw.s || 0, rawV: raw.v || 0, add: (x.e || {}).add || 0, s: x.s, people: x.s - bots, bots, v: x.v, prod: sumWhere(x.p, isProduct), cart: sumWhere(x.p, isCart), co: sumWhere(x.p, isCheckout), thx: sumWhere(x.p, isThanks), orders: o.n, paid: o.paid, sum: Math.round(o.sum * 100) / 100, phone: (x.m || {}).phone || 0, src: top(x.r, 3), ctry: top(x.c, 3), funnelPaths: Object.fromEntries(Object.entries(x.p || {}).filter(([p]) => isCart(p) || isCheckout(p) || isThanks(p))), lang: top(x.l, 4), sessCountry: x.c || {} };
+    return { d, dirty: isDirty(d), rawS: raw.s || 0, rawV: raw.v || 0, rawCtry: top(raw.c, 3), rawPhone: (raw.m || {}).phone || 0, add: (x.e || {}).add || 0, s: x.s, people: x.s - bots, bots, v: x.v, prod: sumWhere(x.p, isProduct), cart: sumWhere(x.p, isCart), co: sumWhere(x.p, isCheckout), thx: sumWhere(x.p, isThanks), orders: o.n, paid: o.paid, sum: Math.round(o.sum * 100) / 100, phone: (x.m || {}).phone || 0, src: top(x.r, 3), ctry: top(x.c, 3), funnelPaths: Object.fromEntries(Object.entries(x.p || {}).filter(([p]) => isCart(p) || isCheckout(p) || isThanks(p))), lang: top(x.l, 4), sessCountry: x.c || {} };
   });
   // Days spoiled by an outside crawler (24.11–27.11, counter fixed 27.11 05:02 UTC) are not used for conclusions.
   const clean = rows.filter(r => !r.dirty);
@@ -66,7 +66,7 @@ if (require.main !== module) { module.exports = { isProduct, isCart, isCheckout,
     `- воронка: товар ${T('prod')} → корзина ${T('cart')} → оформление ${T('co')} → «спасибо» ${T('thx')}; заказов ${T('orders')}, оплачено ${T('paid')} на ${Math.round(clean.slice(0, 7).reduce((n, r) => n + r.sum, 0) * 100) / 100} ${data.currency}`,
     `- с телефона: ${T('phone')} из ${T('s')} сессий`, '');
   L.push('## По дням (UTC)', '| День | Люди | Роботы | Страниц | Сырые загрузки | В корзину | Товар | Корзина | Оформл. | Заказы (оплач.) | Сумма | Источники | Страны |', '|---|---|---|---|---|---|---|---|---|---|---|---|---|');
-  for (const r of rows) L.push(`| ${r.d}${r.dirty ? ' ⚠' : ''} | ${r.people} | ${r.bots} | ${r.v} | ${r.rawV || '—'} | ${r.add} | ${r.prod} | ${r.cart} | ${r.co} | ${r.orders} (${r.paid}) | ${r.sum} | ${r.src} | ${r.ctry} |`);
+  for (const r of rows) L.push(`| ${r.d}${r.dirty ? ' ⚠' : ''} | ${r.people} | ${r.bots} | ${r.v} | ${r.rawV || '—'}${r.rawCtry ? ` (${r.rawCtry}; тел. ${r.rawPhone})` : ''} | ${r.add} | ${r.prod} | ${r.cart} | ${r.co} | ${r.orders} (${r.paid}) | ${r.sum} | ${r.src} | ${r.ctry} |`);
   L.push('', '_С 27.11 05:02 UTC визит засчитывается только после действия человека (касание, клавиша, прокрутка, 8 с на виду); «сырые загрузки» — все открытия страниц до действий; наши роботы не пишутся вообще. ⚠ = «грязный» день. «Роботы» = старая метка часового пояса UTC (до 25.11). Страница «Товар» — просмотры /product/…; корзина/оформление — просмотры этих страниц. Заказы — из WooCommerce._');
   fs.writeFileSync(OUT + '/stats-daily.md', L.join('\n') + '\n');
   fs.writeFileSync(OUT + '/stats-daily.json', JSON.stringify({ updated: new Date().toISOString(), currency: data.currency, rows }, null, 1));
