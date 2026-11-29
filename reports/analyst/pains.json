@@ -1,10 +1,10 @@
 {
- "date": "2026-11-28",
+ "date": "2026-11-29",
  "mode": "run",
  "sources": [
   "Stack Exchange — Sound Design (audio): вопросов 629, с болью 349",
   "Stack Exchange — Music: вопросов 600, с болью 305",
-  "Lemmy: постов 300, с болью 89",
+  "Lemmy: постов 300, с болью 29",
   "client-scout, история: с болью 1",
   "отзывы конкурентов: с болью 23"
  ],
@@ -12,37 +12,37 @@
   {
    "id": "daw",
    "label": "Ableton и DAW: роутинг, CPU, рабочий процесс",
-   "n": 264,
-   "views": 647212,
+   "n": 242,
+   "views": 647382,
    "src": {
     "Stack Exchange — Sound Design (audio)": 117,
     "Stack Exchange — Music": 108,
-    "Lemmy": 39
+    "Lemmy": 17
    },
    "ours": "Шаблоны Ableton (рабочий процесс внутри)",
    "examples": [
     {
      "t": "TS vs TRS cables to connect mixer to audio interface",
      "src": "Stack Exchange — Music",
-     "views": 60762,
+     "views": 60771,
      "url": "https://music.stackexchange.com/questions/30424/ts-vs-trs-cables-to-connect-mixer-to-audio-interface"
     },
     {
      "t": "Connect a yamaha keyboard to ableton live",
      "src": "Stack Exchange — Music",
-     "views": 48163,
+     "views": 48164,
      "url": "https://music.stackexchange.com/questions/44014/connect-a-yamaha-keyboard-to-ableton-live"
     },
     {
      "t": "How to use two computers simultaneously for production (CPU sharing)",
      "src": "Stack Exchange — Sound Design (audio)",
-     "views": 28503,
+     "views": 28504,
      "url": "https://sound.stackexchange.com/questions/39734/how-to-use-two-computers-simultaneously-for-production-cpu-sharing"
     },
     {
      "t": "How to get rid of latency experienced while using VST in Reaper?",
      "src": "Stack Exchange — Music",
-     "views": 22709,
+     "views": 22711,
      "url": "https://music.stackexchange.com/questions/48574/how-to-get-rid-of-latency-experienced-while-using-vst-in-reaper"
     },
     {
@@ -56,12 +56,12 @@
   {
    "id": "synth",
    "label": "Саунд-дизайн: как сделать этот звук, синт, пресет",
-   "n": 130,
-   "views": 341282,
+   "n": 120,
+   "views": 341352,
    "src": {
     "Stack Exchange — Sound Design (audio)": 21,
     "Stack Exchange — Music": 88,
-    "Lemmy": 14,
+    "Lemmy": 4,
     "Отзывы покупателей конкурентов": 7
    },
    "ours": "Пресеты Serum · шаблоны (все звуки внутри)",
@@ -69,7 +69,7 @@
     {
      "t": "How to make a sound appear to be more distant?",
      "src": "Stack Exchange — Music",
-     "views": 51458,
+     "views": 51462,
      "url": "https://music.stackexchange.com/questions/57952/how-to-make-a-sound-appear-to-be-more-distant"
     },
     {
@@ -87,7 +87,7 @@
     {
      "t": "How to synthesize grand piano sound",
      "src": "Stack Exchange — Music",
-     "views": 20882,
+     "views": 20883,
      "url": "https://music.stackexchange.com/questions/22806/how-to-synthesize-grand-piano-sound"
     },
     {
@@ -101,12 +101,12 @@
   {
    "id": "space",
    "label": "Пространство: ревер, ширина, стерео, фаза",
-   "n": 100,
-   "views": 238998,
+   "n": 92,
+   "views": 239040,
    "src": {
     "Stack Exchange — Sound Design (audio)": 69,
     "Stack Exchange — Music": 21,
-    "Lemmy": 9,
+    "Lemmy": 1,
     "Отзывы покупателей конкурентов": 1
    },
    "ours": "Статья-гайд · сведение",
@@ -114,7 +114,7 @@
     {
      "t": "Outdoor Reverb/Delay?",
      "src": "Stack Exchange — Sound Design (audio)",
-     "views": 23401,
+     "views": 23402,
      "url": "https://sound.stackexchange.com/questions/17283/outdoor-reverb-delay"
     },
     {
@@ -132,13 +132,13 @@
     {
      "t": "How to give more depth to vocals when mixing?",
      "src": "Stack Exchange — Music",
-     "views": 15999,
+     "views": 16000,
      "url": "https://music.stackexchange.com/questions/24435/how-to-give-more-depth-to-vocals-when-mixing"
     },
     {
      "t": "How to remove reverb from a recording of a voice?",
      "src": "Stack Exchange — Music",
-     "views": 13736,
+     "views": 13738,
      "url": "https://music.stackexchange.com/questions/25472/how-to-remove-reverb-from-a-recording-of-a-voice"
     }
    ]
@@ -146,12 +146,11 @@
   {
    "id": "comp",
    "label": "Компрессия: атака, релиз, панч",
-   "n": 82,
-   "views": 167558,
+   "n": 81,
+   "views": 167632,
    "src": {
     "Stack Exchange — Sound Design (audio)": 68,
     "Stack Exchange — Music": 12,
-    "Lemmy": 1,
     "Отзывы покупателей конкурентов": 1
    },
    "ours": "Статья-гайд · шаблоны",
@@ -159,13 +158,13 @@
     {
      "t": "FLAC compression level comparison/efficiency analysis",
      "src": "Stack Exchange — Sound Design (audio)",
-     "views": 25902,
+     "views": 25911,
      "url": "https://sound.stackexchange.com/questions/41964/flac-compression-level-comparison-efficiency-analysis"
     },
     {
      "t": "What is side chain compression?",
      "src": "Stack Exchange — Sound Design (audio)",
-     "views": 10868,
+     "views": 10869,
      "url": "https://sound.stackexchange.com/questions/26864/what-is-side-chain-compression"
     },
     {
@@ -191,12 +190,12 @@
   {
    "id": "vocal",
    "label": "Вокал: обработка, сидит в миксе",
-   "n": 74,
-   "views": 169400,
+   "n": 64,
+   "views": 169455,
    "src": {
     "Stack Exchange — Sound Design (audio)": 29,
     "Stack Exchange — Music": 27,
-    "Lemmy": 11,
+    "Lemmy": 1,
     "Отзывы покупателей конкурентов": 7
    },
    "ours": "Сведение · сэмплы вокала у авторов",
@@ -204,31 +203,31 @@
     {
      "t": "Techniques for pitch shifting vocals while maintaining a natural sound",
      "src": "Stack Exchange — Music",
-     "views": 28581,
+     "views": 28584,
      "url": "https://music.stackexchange.com/questions/20438/techniques-for-pitch-shifting-vocals-while-maintaining-a-natural-sound"
     },
     {
      "t": "What are the correct audio levels for Voice and Music in a web promo video?",
      "src": "Stack Exchange — Sound Design (audio)",
-     "views": 17090,
+     "views": 17094,
      "url": "https://sound.stackexchange.com/questions/28538/what-are-the-correct-audio-levels-for-voice-and-music-in-a-web-promo-video"
     },
     {
      "t": "Live rock band having issues with vocals being buried",
      "src": "Stack Exchange — Sound Design (audio)",
-     "views": 16854,
+     "views": 16856,
      "url": "https://sound.stackexchange.com/questions/24661/live-rock-band-having-issues-with-vocals-being-buried"
     },
     {
      "t": "Live rock band having issues with vocals being buried",
      "src": "Stack Exchange — Sound Design (audio)",
-     "views": 16854,
+     "views": 16856,
      "url": "https://sound.stackexchange.com/questions/24661/live-rock-band-having-issues-with-vocals-being-buried"
     },
     {
      "t": "How to give more depth to vocals when mixing?",
      "src": "Stack Exchange — Music",
-     "views": 15999,
+     "views": 16000,
      "url": "https://music.stackexchange.com/questions/24435/how-to-give-more-depth-to-vocals-when-mixing"
     }
    ]
@@ -236,12 +235,12 @@
   {
    "id": "drums",
    "label": "Барабаны и грув: хэты, перкуссия, свинг",
-   "n": 53,
-   "views": 85885,
+   "n": 52,
+   "views": 85902,
    "src": {
     "Stack Exchange — Sound Design (audio)": 15,
     "Stack Exchange — Music": 28,
-    "Lemmy": 2,
+    "Lemmy": 1,
     "Отзывы покупателей конкурентов": 8
    },
    "ours": "Шаблоны (грув и перкуссия) · сэмплы",
@@ -261,13 +260,13 @@
     {
      "t": "How to make drums sound punchy and fat?",
      "src": "Stack Exchange — Music",
-     "views": 5399,
+     "views": 5400,
      "url": "https://music.stackexchange.com/questions/65824/how-to-make-drums-sound-punchy-and-fat"
     },
     {
      "t": "How to make drums sound punchy and fat?",
      "src": "Stack Exchange — Music",
-     "views": 5399,
+     "views": 5400,
      "url": "https://music.stackexchange.com/questions/65824/how-to-make-drums-sound-punchy-and-fat"
     },
     {
@@ -281,25 +280,25 @@
   {
    "id": "eq",
    "label": "Эквализация: что резать, частоты",
-   "n": 46,
-   "views": 69728,
+   "n": 45,
+   "views": 69790,
    "src": {
     "Stack Exchange — Sound Design (audio)": 33,
     "Stack Exchange — Music": 11,
-    "Lemmy": 2
+    "Lemmy": 1
    },
    "ours": "Статья-гайд · шаблоны (настройки EQ видны)",
    "examples": [
     {
      "t": "Why can cheap mics be eq to sound like expensive ones?",
      "src": "Stack Exchange — Sound Design (audio)",
-     "views": 7563,
+     "views": 7567,
      "url": "https://sound.stackexchange.com/questions/15208/why-can-cheap-mics-be-eq-to-sound-like-expensive-ones"
     },
     {
      "t": "Why is 'additive' EQ more difficult to use than 'subtractive'?",
      "src": "Stack Exchange — Music",
-     "views": 5368,
+     "views": 5408,
      "url": "https://music.stackexchange.com/questions/85010/why-is-additive-eq-more-difficult-to-use-than-subtractive"
     },
     {
@@ -325,12 +324,12 @@
   {
    "id": "monitor",
    "label": "Мониторы, наушники, комната, референс",
-   "n": 27,
-   "views": 79495,
+   "n": 22,
+   "views": 79511,
    "src": {
     "Stack Exchange — Sound Design (audio)": 13,
     "Stack Exchange — Music": 6,
-    "Lemmy": 7,
+    "Lemmy": 2,
     "client-scout (Mastodon, Lemmy, Bluesky, SE)": 1
    },
    "ours": "Статья «референс за 5 минут» · мастеринг",
@@ -338,13 +337,13 @@
     {
      "t": "I have two computers with audio output, and I'd like to monitor both, simultaneously, with one set of speakers. What do I need?",
      "src": "Stack Exchange — Sound Design (audio)",
-     "views": 24080,
+     "views": 24081,
      "url": "https://sound.stackexchange.com/questions/25822/i-have-two-computers-with-audio-output-and-id-like-to-monitor-both-simultaneo"
     },
     {
      "t": "Would you rather use flat headphones for monitoring?",
      "src": "Stack Exchange — Sound Design (audio)",
-     "views": 15973,
+     "views": 15974,
      "url": "https://sound.stackexchange.com/questions/1888/would-you-rather-use-flat-headphones-for-monitoring"
     },
     {
@@ -362,20 +361,64 @@
     {
      "t": "Mix sounds terrible in PC, while it actually sounded good with headphones in other devices",
      "src": "Stack Exchange — Sound Design (audio)",
-     "views": 4017,
+     "views": 4025,
      "url": "https://sound.stackexchange.com/questions/34362/mix-sounds-terrible-in-pc-while-it-actually-sounded-good-with-headphones-in-oth"
+    }
+   ]
+  },
+  {
+   "id": "loud",
+   "label": "Трек тихий, громкость, LUFS",
+   "n": 16,
+   "views": 180548,
+   "src": {
+    "Stack Exchange — Sound Design (audio)": 8,
+    "Stack Exchange — Music": 6,
+    "Lemmy": 1,
+    "client-scout (Mastodon, Lemmy, Bluesky, SE)": 1
+   },
+   "ours": "Мастеринг (от €35)",
+   "examples": [
+    {
+     "t": "How loud is 0dB, and what is a good dB to mix to?",
+     "src": "Stack Exchange — Sound Design (audio)",
+     "views": 78197,
+     "url": "https://sound.stackexchange.com/questions/3069/how-loud-is-0db-and-what-is-a-good-db-to-mix-to"
+    },
+    {
+     "t": "How to make tracks louder in Logic Pro X?",
+     "src": "Stack Exchange — Sound Design (audio)",
+     "views": 41993,
+     "url": "https://sound.stackexchange.com/questions/40244/how-to-make-tracks-louder-in-logic-pro-x"
+    },
+    {
+     "t": "Just bought HD650's with Scarlet 2i2 solo and it sounds too QUIET",
+     "src": "Stack Exchange — Music",
+     "views": 17173,
+     "url": "https://music.stackexchange.com/questions/91761/just-bought-hd650s-with-scarlet-2i2-solo-and-it-sounds-too-quiet"
+    },
+    {
+     "t": "Tips for increasing loudness while mastering in Ableton Live",
+     "src": "Stack Exchange — Music",
+     "views": 16348,
+     "url": "https://music.stackexchange.com/questions/24674/tips-for-increasing-loudness-while-mastering-in-ableton-live"
+    },
+    {
+     "t": "Tips for increasing loudness while mastering in Ableton Live",
+     "src": "Stack Exchange — Music",
+     "views": 16348,
+     "url": "https://music.stackexchange.com/questions/24674/tips-for-increasing-loudness-while-mastering-in-ableton-live"
     }
    ]
   },
   {
    "id": "theory",
    "label": "Мелодия и гармония: аккорды, тональность",
-   "n": 22,
-   "views": 37806,
+   "n": 15,
+   "views": 37821,
    "src": {
     "Stack Exchange — Sound Design (audio)": 1,
     "Stack Exchange — Music": 13,
-    "Lemmy": 7,
     "Отзывы покупателей конкурентов": 1
    },
    "ours": "Шаблоны (MIDI внутри) · статья",
@@ -383,19 +426,19 @@
     {
      "t": "What is harmonic mixing / mix in key?",
      "src": "Stack Exchange — Music",
-     "views": 12742,
+     "views": 12747,
      "url": "https://music.stackexchange.com/questions/14291/what-is-harmonic-mixing-mix-in-key"
     },
     {
      "t": "What is harmonic mixing / mix in key?",
      "src": "Stack Exchange — Music",
-     "views": 12742,
+     "views": 12747,
      "url": "https://music.stackexchange.com/questions/14291/what-is-harmonic-mixing-mix-in-key"
     },
     {
      "t": "One note of chord not part of scale",
      "src": "Stack Exchange — Music",
-     "views": 1923,
+     "views": 1924,
      "url": "https://music.stackexchange.com/questions/122285/one-note-of-chord-not-part-of-scale"
     },
     {
@@ -413,55 +456,10 @@
    ]
   },
   {
-   "id": "loud",
-   "label": "Трек тихий, громкость, LUFS",
-   "n": 17,
-   "views": 180528,
-   "src": {
-    "Stack Exchange — Sound Design (audio)": 8,
-    "Stack Exchange — Music": 6,
-    "Lemmy": 2,
-    "client-scout (Mastodon, Lemmy, Bluesky, SE)": 1
-   },
-   "ours": "Мастеринг (от €35)",
-   "examples": [
-    {
-     "t": "How loud is 0dB, and what is a good dB to mix to?",
-     "src": "Stack Exchange — Sound Design (audio)",
-     "views": 78196,
-     "url": "https://sound.stackexchange.com/questions/3069/how-loud-is-0db-and-what-is-a-good-db-to-mix-to"
-    },
-    {
-     "t": "How to make tracks louder in Logic Pro X?",
-     "src": "Stack Exchange — Sound Design (audio)",
-     "views": 41988,
-     "url": "https://sound.stackexchange.com/questions/40244/how-to-make-tracks-louder-in-logic-pro-x"
-    },
-    {
-     "t": "Just bought HD650's with Scarlet 2i2 solo and it sounds too QUIET",
-     "src": "Stack Exchange — Music",
-     "views": 17172,
-     "url": "https://music.stackexchange.com/questions/91761/just-bought-hd650s-with-scarlet-2i2-solo-and-it-sounds-too-quiet"
-    },
-    {
-     "t": "Tips for increasing loudness while mastering in Ableton Live",
-     "src": "Stack Exchange — Music",
-     "views": 16347,
-     "url": "https://music.stackexchange.com/questions/24674/tips-for-increasing-loudness-while-mastering-in-ableton-live"
-    },
-    {
-     "t": "Tips for increasing loudness while mastering in Ableton Live",
-     "src": "Stack Exchange — Music",
-     "views": 16347,
-     "url": "https://music.stackexchange.com/questions/24674/tips-for-increasing-loudness-while-mastering-in-ableton-live"
-    }
-   ]
-  },
-  {
    "id": "master",
    "label": "Мастеринг сам / цепочка мастеринга",
    "n": 15,
-   "views": 18235,
+   "views": 18241,
    "src": {
     "Stack Exchange — Sound Design (audio)": 14,
     "Stack Exchange — Music": 1
@@ -501,53 +499,10 @@
    ]
   },
   {
-   "id": "arrange",
-   "label": "Аранжировка: структура, брейк, дроп, переходы",
-   "n": 14,
-   "views": 16070,
-   "src": {
-    "Stack Exchange — Music": 5,
-    "Lemmy": 9
-   },
-   "ours": "Шаблоны (разбор структуры) · статья «структура techno-трека»",
-   "examples": [
-    {
-     "t": "\"Break\" vs \"Breakdown\" meaning (EDM)",
-     "src": "Stack Exchange — Music",
-     "views": 9243,
-     "url": "https://music.stackexchange.com/questions/72168/break-vs-breakdown-meaning-edm"
-    },
-    {
-     "t": "Music arrangement for EDM",
-     "src": "Stack Exchange — Music",
-     "views": 4054,
-     "url": "https://music.stackexchange.com/questions/30890/music-arrangement-for-edm"
-    },
-    {
-     "t": "Why do EDM musicians often create an intro that is 15/30/45/60/120 seconds long?",
-     "src": "Stack Exchange — Music",
-     "views": 2379,
-     "url": "https://music.stackexchange.com/questions/79071/why-do-edm-musicians-often-create-an-intro-that-is-15-30-45-60-120-seconds-long"
-    },
-    {
-     "t": "How can I make my vocals stand out without ducking the instrumental in my EDM drop?",
-     "src": "Stack Exchange — Music",
-     "views": 267,
-     "url": "https://music.stackexchange.com/questions/108718/how-can-i-make-my-vocals-stand-out-without-ducking-the-instrumental-in-my-edm-dr"
-    },
-    {
-     "t": "Discipline: Song Structure + File Organization",
-     "src": "Stack Exchange — Music",
-     "views": 127,
-     "url": "https://music.stackexchange.com/questions/143923/discipline-song-structure-file-organization"
-    }
-   ]
-  },
-  {
    "id": "lowend",
    "label": "Грязный низ, саб, бас гудит",
    "n": 11,
-   "views": 24392,
+   "views": 24398,
    "src": {
     "Stack Exchange — Sound Design (audio)": 7,
     "Stack Exchange — Music": 4
@@ -587,53 +542,10 @@
    ]
   },
   {
-   "id": "legal",
-   "label": "Права на сэмплы, royalty-free, лицензия",
-   "n": 10,
-   "views": 2630,
-   "src": {
-    "Stack Exchange — Music": 2,
-    "Lemmy": 8
-   },
-   "ours": "Лицензия royalty-free (наша страница лицензии)",
-   "examples": [
-    {
-     "t": "Do I have to pay a licensing fee to mix in Atmos? What about other dolby formats?",
-     "src": "Stack Exchange — Music",
-     "views": 1315,
-     "url": "https://music.stackexchange.com/questions/135673/do-i-have-to-pay-a-licensing-fee-to-mix-in-atmos-what-about-other-dolby-formats"
-    },
-    {
-     "t": "Do I have to pay a licensing fee to mix in Atmos? What about other dolby formats?",
-     "src": "Stack Exchange — Music",
-     "views": 1315,
-     "url": "https://music.stackexchange.com/questions/135673/do-i-have-to-pay-a-licensing-fee-to-mix-in-atmos-what-about-other-dolby-formats"
-    },
-    {
-     "t": "Internet users",
-     "src": "Lemmy",
-     "views": 0,
-     "url": "https://lemmy.today/post/28674125"
-    },
-    {
-     "t": "Why Do Sovereign Citizens Keep Pursuing Unsuccessful Legal Defenses?",
-     "src": "Lemmy",
-     "views": 0,
-     "url": "https://feddit.nl/post/33829122"
-    },
-    {
-     "t": "US lawmakers seek to 'fuse' Israeli, US militaries under 2027 defense authorization act",
-     "src": "Lemmy",
-     "views": 0,
-     "url": "https://lemmy.world/post/47506853"
-    }
-   ]
-  },
-  {
    "id": "gain",
    "label": "Гейн-стейджинг, запас, клип на мастере",
    "n": 9,
-   "views": 9006,
+   "views": 9012,
    "src": {
     "Stack Exchange — Sound Design (audio)": 5,
     "Stack Exchange — Music": 4
@@ -643,13 +555,13 @@
     {
      "t": "What is the difference between dBFS and dBu?",
      "src": "Stack Exchange — Sound Design (audio)",
-     "views": 2999,
+     "views": 3000,
      "url": "https://sound.stackexchange.com/questions/11331/what-is-the-difference-between-dbfs-and-dbu"
     },
     {
      "t": "How to avoid clipping when explicitly adding audio tracks?",
      "src": "Stack Exchange — Sound Design (audio)",
-     "views": 2115,
+     "views": 2116,
      "url": "https://sound.stackexchange.com/questions/25516/how-to-avoid-clipping-when-explicitly-adding-audio-tracks"
     },
     {
@@ -661,7 +573,7 @@
     {
      "t": "Samples clipping in Ableton",
      "src": "Stack Exchange — Sound Design (audio)",
-     "views": 770,
+     "views": 773,
      "url": "https://sound.stackexchange.com/questions/26851/samples-clipping-in-ableton"
     },
     {
@@ -673,54 +585,10 @@
    ]
   },
   {
-   "id": "release",
-   "label": "Релиз: лейбл, демо, стриминг, продвижение",
-   "n": 8,
-   "views": 6332,
-   "src": {
-    "Stack Exchange — Sound Design (audio)": 2,
-    "Stack Exchange — Music": 1,
-    "Lemmy": 5
-   },
-   "ours": "Release Ready (от €99) · мастеринг",
-   "examples": [
-    {
-     "t": "Is it ok to release a demo EP with average quality on Spotify?",
-     "src": "Stack Exchange — Music",
-     "views": 5742,
-     "url": "https://music.stackexchange.com/questions/24999/is-it-ok-to-release-a-demo-ep-with-average-quality-on-spotify"
-    },
-    {
-     "t": "Logic Pro X / Mastering / Volume / Soundcloud",
-     "src": "Stack Exchange — Sound Design (audio)",
-     "views": 358,
-     "url": "https://sound.stackexchange.com/questions/44680/logic-pro-x-mastering-volume-soundcloud"
-    },
-    {
-     "t": "What are important considerations when mixing and mastering a track for vinyl distribution?",
-     "src": "Stack Exchange — Sound Design (audio)",
-     "views": 232,
-     "url": "https://sound.stackexchange.com/questions/39567/what-are-important-considerations-when-mixing-and-mastering-a-track-for-vinyl-di"
-    },
-    {
-     "t": "'3d-printing a screw' is a way to describe how AI integration is stupid most of the time",
-     "src": "Lemmy",
-     "views": 0,
-     "url": "https://lemmy.dbzer0.com/post/52302029"
-    },
-    {
-     "t": "Songs created by AI banned from Australia's music charts - BBC",
-     "src": "Lemmy",
-     "views": 0,
-     "url": "https://lemmy.world/post/51083886"
-    }
-   ]
-  },
-  {
    "id": "kickbass",
    "label": "Кик и бас мешают друг другу, сайдчейн",
    "n": 7,
-   "views": 12644,
+   "views": 12645,
    "src": {
     "Stack Exchange — Sound Design (audio)": 5,
     "Stack Exchange — Music": 2
@@ -730,7 +598,7 @@
     {
      "t": "What is side chain compression?",
      "src": "Stack Exchange — Sound Design (audio)",
-     "views": 10868,
+     "views": 10869,
      "url": "https://sound.stackexchange.com/questions/26864/what-is-side-chain-compression"
     },
     {
@@ -760,10 +628,96 @@
    ]
   },
   {
+   "id": "arrange",
+   "label": "Аранжировка: структура, брейк, дроп, переходы",
+   "n": 5,
+   "views": 16086,
+   "src": {
+    "Stack Exchange — Music": 5
+   },
+   "ours": "Шаблоны (разбор структуры) · статья «структура techno-трека»",
+   "examples": [
+    {
+     "t": "\"Break\" vs \"Breakdown\" meaning (EDM)",
+     "src": "Stack Exchange — Music",
+     "views": 9243,
+     "url": "https://music.stackexchange.com/questions/72168/break-vs-breakdown-meaning-edm"
+    },
+    {
+     "t": "Music arrangement for EDM",
+     "src": "Stack Exchange — Music",
+     "views": 4055,
+     "url": "https://music.stackexchange.com/questions/30890/music-arrangement-for-edm"
+    },
+    {
+     "t": "Why do EDM musicians often create an intro that is 15/30/45/60/120 seconds long?",
+     "src": "Stack Exchange — Music",
+     "views": 2380,
+     "url": "https://music.stackexchange.com/questions/79071/why-do-edm-musicians-often-create-an-intro-that-is-15-30-45-60-120-seconds-long"
+    },
+    {
+     "t": "How can I make my vocals stand out without ducking the instrumental in my EDM drop?",
+     "src": "Stack Exchange — Music",
+     "views": 267,
+     "url": "https://music.stackexchange.com/questions/108718/how-can-i-make-my-vocals-stand-out-without-ducking-the-instrumental-in-my-edm-dr"
+    },
+    {
+     "t": "Discipline: Song Structure + File Organization",
+     "src": "Stack Exchange — Music",
+     "views": 141,
+     "url": "https://music.stackexchange.com/questions/143923/discipline-song-structure-file-organization"
+    }
+   ]
+  },
+  {
+   "id": "release",
+   "label": "Релиз: лейбл, демо, стриминг, продвижение",
+   "n": 5,
+   "views": 6334,
+   "src": {
+    "Stack Exchange — Sound Design (audio)": 2,
+    "Stack Exchange — Music": 1,
+    "Lemmy": 2
+   },
+   "ours": "Release Ready (от €99) · мастеринг",
+   "examples": [
+    {
+     "t": "Is it ok to release a demo EP with average quality on Spotify?",
+     "src": "Stack Exchange — Music",
+     "views": 5744,
+     "url": "https://music.stackexchange.com/questions/24999/is-it-ok-to-release-a-demo-ep-with-average-quality-on-spotify"
+    },
+    {
+     "t": "Logic Pro X / Mastering / Volume / Soundcloud",
+     "src": "Stack Exchange — Sound Design (audio)",
+     "views": 358,
+     "url": "https://sound.stackexchange.com/questions/44680/logic-pro-x-mastering-volume-soundcloud"
+    },
+    {
+     "t": "What are important considerations when mixing and mastering a track for vinyl distribution?",
+     "src": "Stack Exchange — Sound Design (audio)",
+     "views": 232,
+     "url": "https://sound.stackexchange.com/questions/39567/what-are-important-considerations-when-mixing-and-mastering-a-track-for-vinyl-di"
+    },
+    {
+     "t": "Why Anders Enger Jenson removed his music from Spotify and how he stands against AI generated content",
+     "src": "Lemmy",
+     "views": 0,
+     "url": "https://sh.itjust.works/post/47498749"
+    },
+    {
+     "t": "[OC] A playlist with my ambient tracks",
+     "src": "Lemmy",
+     "views": 0,
+     "url": "https://lemmy.studio/post/433650"
+    }
+   ]
+  },
+  {
    "id": "mix",
    "label": "Микс звучит любительски, плоско, нужна обратная связь",
    "n": 4,
-   "views": 17477,
+   "views": 17479,
    "src": {
     "Stack Exchange — Sound Design (audio)": 2,
     "Stack Exchange — Music": 2
@@ -773,7 +727,7 @@
     {
      "t": "Why is my mix sounding dull and amateurish?",
      "src": "Stack Exchange — Sound Design (audio)",
-     "views": 13393,
+     "views": 13394,
      "url": "https://sound.stackexchange.com/questions/32952/why-is-my-mix-sounding-dull-and-amateurish"
     },
     {
@@ -791,50 +745,45 @@
     {
      "t": "How do I create space in my mix (example provided)",
      "src": "Stack Exchange — Sound Design (audio)",
-     "views": 163,
+     "views": 164,
      "url": "https://sound.stackexchange.com/questions/37165/how-do-i-create-space-in-my-mix-example-provided"
     }
    ]
   },
   {
-   "id": "finish",
-   "label": "Не могу закончить трек, застрял в лупе",
-   "n": 2,
-   "views": 0,
+   "id": "legal",
+   "label": "Права на сэмплы, royalty-free, лицензия",
+   "n": 4,
+   "views": 2632,
    "src": {
+    "Stack Exchange — Music": 2,
     "Lemmy": 2
    },
-   "ours": "Шаблоны (полная аранжировка) · бесплатный пак",
+   "ours": "Лицензия royalty-free (наша страница лицензии)",
    "examples": [
     {
-     "t": "Openreads",
-     "src": "Lemmy",
-     "views": 0,
-     "url": null
+     "t": "Do I have to pay a licensing fee to mix in Atmos? What about other dolby formats?",
+     "src": "Stack Exchange — Music",
+     "views": 1316,
+     "url": "https://music.stackexchange.com/questions/135673/do-i-have-to-pay-a-licensing-fee-to-mix-in-atmos-what-about-other-dolby-formats"
     },
     {
-     "t": "Another odd aspect of gaming culture",
-     "src": "Lemmy",
-     "views": 0,
-     "url": "https://lemmy.dbzer0.com/post/27253078"
-    }
-   ]
-  },
-  {
-   "id": "block",
-   "label": "Нет идей и мотивации, творческий ступор",
-   "n": 1,
-   "views": 0,
-   "src": {
-    "Lemmy": 1
-   },
-   "ours": "Бесплатный пак · шаблоны как старт",
-   "examples": [
+     "t": "Do I have to pay a licensing fee to mix in Atmos? What about other dolby formats?",
+     "src": "Stack Exchange — Music",
+     "views": 1316,
+     "url": "https://music.stackexchange.com/questions/135673/do-i-have-to-pay-a-licensing-fee-to-mix-in-atmos-what-about-other-dolby-formats"
+    },
     {
-     "t": "Federated 3d printing design hub like Thingiverse?",
+     "t": "Why Do Sovereign Citizens Keep Pursuing Unsuccessful Legal Defenses?",
      "src": "Lemmy",
      "views": 0,
-     "url": "https://lemmy.ca/post/45195603"
+     "url": "https://feddit.nl/post/33829122"
+    },
+    {
+     "t": "Legal gaps allow rampant pet trade, poaching reptiles and amphibians towards extinction",
+     "src": "Lemmy",
+     "views": 0,
+     "url": "https://lemmy.ml/post/54193039"
     }
    ]
   }
