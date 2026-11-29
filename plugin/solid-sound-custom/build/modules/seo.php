@@ -154,3 +154,13 @@ add_action( 'init', function () {
 	if ( '/' . SS_INDEXNOW_KEY . '.txt' !== $p ) return;
 	status_header( 200 ); header( 'Content-Type: text/plain; charset=utf-8' ); echo SS_INDEXNOW_KEY; exit;
 }, 0 );
+
+/* 29.11 (SEO → Tester): unique «About …» paragraphs in product descriptions are English only for now — wrapped in
+   <div class="ss-about">. On other languages the block is left out until the Copywriter adds its translation
+   (then: put the translated block in ss_about_tr below, keyed by product ID and language). */
+add_filter( 'the_content', function ( $c ) {
+	if ( false === strpos( $c, 'ss-about' ) || ! function_exists( 'pll_current_language' ) ) return $c;
+	$l = pll_current_language(); if ( ! $l || 'en' === $l ) return $c;
+	$tr = apply_filters( 'ss_about_tr', array() ); $id = get_the_ID();
+	return preg_replace_callback( '#<div class="ss-about">.*?</div>#s', function () use ( $tr, $id, $l ) { return isset( $tr[ $id ][ $l ] ) ? '<div class="ss-about">' . $tr[ $id ][ $l ] . '</div>' : ''; }, $c );
+}, 9 );
