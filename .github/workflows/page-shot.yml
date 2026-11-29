@@ -1,5 +1,5 @@
 # Before / after pictures of our pages (owner 20.11 rule: screenshots before and after every change).
-# Run: add «<date> <label> /path/ /path2/» to .github/page-shot.txt. Result: branch shots-ab, folder <label>/ (report.md + JPEG).
+# Run: add «<date> <label> /path/ /path2/» to .github/page-shot.txt. Result: branch shots-ab, folder <label>/ (report.md + JPEG); a label already there → <label>-DDMM-HHMM (see the run log).
 name: Page shot
 on:
   workflow_dispatch:

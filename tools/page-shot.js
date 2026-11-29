@@ -1,12 +1,16 @@
 // Before / after pictures of any pages of OUR site (owner 20.11: «всегда скринить до и после правок»).
 // Pages = last line of .github/page-shot.txt after the date: «<date> <label> /path/ /path2/ …». Each page on a computer (1366×768)
 // and a weak phone (Samsung A31 with browser bars, 412×700): first screen + full page, plus weight (KB), number of requests,
-// YouTube requests, JS errors. Output: page-shot/<label>/ + report.md, pushed to branch shots-ab.
+// YouTube requests, JS errors. Output: page-shot/<label>/ (label already on shots-ab → <label>-DDMM-HHMM, 29.11) + report.md, pushed to branch shots-ab.
 const { chromium } = require('playwright'); const fs = require('fs');
 const line = fs.readFileSync('.github/page-shot.txt', 'utf8').trim().split('\n').pop().trim().split(/\s+/);
 const htmls = line.filter(x => x.startsWith('html=')).map(x => x.slice(5).replace(/_/g, ' ')); // «html=Examples»: save the section around that heading
 const clicks = line.filter(x => x.startsWith('click=')).map(x => x.slice(6).replace(/_/g, ' ')); // «click=Film_·_Ads_·_Video»: click that text, then extra shot
-const paths = line.filter(x => x.startsWith('/')), label = (line.find(x => !x.startsWith('/') && !x.startsWith('click=') && !x.startsWith('html=') && !/^\d/.test(x)) || 'shot').replace(/[^\w-]/g, '');
+const paths = line.filter(x => x.startsWith('/')); let label = (line.find(x => !x.startsWith('/') && !x.startsWith('click=') && !x.startsWith('html=') && !/^\d/.test(x)) || 'shot').replace(/[^\w-]/g, '');
+/* 29.11 (Tester): a label already used on shots-ab gets «-DDMM-HHMM», so a reader never takes old pictures for new ones */
+try { require('child_process').execSync('git fetch -q origin shots-ab', { stdio: 'ignore' }); require('child_process').execSync('git cat-file -e FETCH_HEAD:' + label, { stdio: 'ignore' });
+  const t = new Date().toISOString(); label += '-' + t.slice(8, 10) + t.slice(5, 7) + '-' + t.slice(11, 13) + t.slice(14, 16); } catch (e) { /* label is free (or no branch yet) */ }
+console.log('folder on shots-ab: ' + label);
 const OUT = 'page-shot/' + label; fs.mkdirSync(OUT, { recursive: true });
 const S = 'https://solid-sound.net';
 const DEV = [['pc', { viewport: { width: 1366, height: 768 }, userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36 SolidSoundQA/1.0' }], ['a31', { viewport: { width: 412, height: 700 }, isMobile: true, hasTouch: true, userAgent: 'Mozilla/5.0 (Linux; Android 12; SM-A315F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Mobile Safari/537.36 SolidSoundQA/1.0' }]];
