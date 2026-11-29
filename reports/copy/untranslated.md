@@ -1,4 +1,4 @@
-# Непереведённые строки — 2026-11-28 09:34 UTC
+# Непереведённые строки — 2026-11-29 02:42 UTC
 
 Робот «Копирайтера» (только чтение): 3 яз. × 13 стр., 5 мин. Строка считается английской, если (1) в ней ≥ 3 слов и английские служебные слова (the, your, you, for…) явно перевешивают слова языка страницы, или (2) она слово в слово как на /en/ и в ней есть обычное слово со строчной буквы или номер раздела. Шум убирается через `reports/copy/memory.json` → `noise`.
 
@@ -8,43 +8,43 @@
 | de | /de/services-prices/ | 200 | — | 9 |
 | de | /de/all-products/ | 200 | — | 81 |
 | de | /de/product/pitch/ | 200 | — | 7 |
-| de | /de/free/ | 200 | — | 1 |
+| de | /de/free/ | 200 | — | 0 |
 | de | /de/sell/ | 200 | — | 2 |
 | de | /de/faq/ | 200 | — | 2 |
 | de | /de/studio-calculator/?s=mixing | 200 | — | 3 |
-| de | /de/cart/ | 200 | — | 1 |
+| de | /de/cart/ | 200 | — | 0 |
 | de | /de/my-account/ | 200 | — | 1 |
-| de | /de/terms/ | 200 | — | 1 |
+| de | /de/terms/ | 200 | — | 0 |
 | de | /de/license/ | 200 | — | 0 |
 | de | /de/creator-terms/ | 200 | — | 0 |
 | fr | /fr/refund_returns/ | 200 | — | 1 |
 | fr | /fr/services-prices/ | 200 | — | 19 |
 | fr | /fr/all-products/ | 200 | — | 81 |
 | fr | /fr/product/pitch/ | 200 | — | 7 |
-| fr | /fr/free/ | 200 | — | 1 |
+| fr | /fr/free/ | 200 | — | 0 |
 | fr | /fr/sell/ | 200 | — | 1 |
 | fr | /fr/faq/ | 200 | — | 2 |
 | fr | /fr/studio-calculator/?s=mixing | 200 | — | 3 |
-| fr | /fr/cart/ | 200 | — | 1 |
+| fr | /fr/cart/ | 200 | — | 0 |
 | fr | /fr/my-account/ | 200 | — | 1 |
-| fr | /fr/terms/ | 200 | — | 1 |
+| fr | /fr/terms/ | 200 | — | 0 |
 | fr | /fr/license/ | 200 | — | 0 |
 | fr | /fr/creator-terms/ | 200 | — | 0 |
 | es | /es/refund_returns/ | 200 | — | 3 |
 | es | /es/services-prices/ | 200 | — | 21 |
 | es | /es/all-products/ | 200 | — | 85 |
 | es | /es/product/pitch/ | 200 | — | 10 |
-| es | /es/free/ | 200 | — | 3 |
+| es | /es/free/ | 200 | — | 2 |
 | es | /es/sell/ | 200 | — | 3 |
 | es | /es/faq/ | 200 | — | 4 |
 | es | /es/studio-calculator/?s=mixing | 200 | — | 5 |
-| es | /es/cart/ | 200 | — | 3 |
+| es | /es/cart/ | 200 | — | 2 |
 | es | /es/my-account/ | 200 | — | 3 |
-| es | /es/terms/ | 200 | — | 3 |
+| es | /es/terms/ | 200 | — | 2 |
 | es | /es/license/ | 200 | — | 2 |
 | es | /es/creator-terms/ | 200 | — | 2 |
 
-## DE — 89 уникальных строк
+## DE — 86 уникальных строк
 
 | Строка | Где | Страницы |
 |---|---|---|
@@ -126,7 +126,6 @@
 | Add to cart | title | /all-products/ |
 | Pitch – what’s inside, video | alt | /product/pitch/ |
 | Pitch – video | alt | /product/pitch/ |
-| Free Ableton templates, presets and samples for producers, plus free track feedback from our mixing engineers. | description | /free/ |
 | optional | текст | /sell/ |
 | Sell your Ableton templates, presets and sample packs on Solid Sound. Keep up to 85% per sale, no fees, non-exclusive, payouts from $25, approval within 24 h… | description | /sell/ |
 | Solid Sound® templates | скрыт | /faq/ |
@@ -134,11 +133,9 @@
 | €12 per vocal track | текст | /studio-calculator/?s=mixing |
 | €15 each | текст | /studio-calculator/?s=mixing |
 | Tidio Chat code | title | /studio-calculator/?s=mixing |
-| Your cart at Solid Sound: royalty-free Ableton templates, Serum presets and music. Instant download after a secure checkout. | description | /cart/ |
 | Your Solid Sound account: orders, downloads and studio projects in one place. | description | /my-account/ |
-| Terms of Sale Last updated: 1 November 2026 1. Who we are solid-sound.net is operated by Sølid Søund Studio, Cannes, France (details in the Legal Notice). Co… | description | /terms/ |
 
-## FR — 93 уникальных строк
+## FR — 90 уникальных строк
 
 | Строка | Где | Страницы |
 |---|---|---|
@@ -225,18 +222,15 @@
 | Add to cart | title | /all-products/ |
 | Pitch – what’s inside, video | alt | /product/pitch/ |
 | Pitch – video | alt | /product/pitch/ |
-| Free Ableton templates, presets and samples for producers, plus free track feedback from our mixing engineers. | description | /free/ |
 | Sell your Ableton templates, presets and sample packs on Solid Sound. Keep up to 85% per sale, no fees, non-exclusive, payouts from $25, approval within 24 h… | description | /sell/ |
 | Solid Sound® templates | скрыт | /faq/ |
 | Answers about payments, licenses, downloads and using Solid Sound templates in your own productions. | description | /faq/ |
 | €12 per vocal track | текст | /studio-calculator/?s=mixing |
 | €15 each | текст | /studio-calculator/?s=mixing |
 | Tidio Chat code | title | /studio-calculator/?s=mixing |
-| Your cart at Solid Sound: royalty-free Ableton templates, Serum presets and music. Instant download after a secure checkout. | description | /cart/ |
 | Your Solid Sound account: orders, downloads and studio projects in one place. | description | /my-account/ |
-| Terms of Sale Last updated: 1 November 2026 1. Who we are solid-sound.net is operated by Sølid Søund Studio, Cannes, France (details in the Legal Notice). Co… | description | /terms/ |
 
-## ES — 99 уникальных строк
+## ES — 96 уникальных строк
 
 | Строка | Где | Страницы |
 |---|---|---|
@@ -329,13 +323,10 @@
 | Pitch is a techno template inspired by the legendary Dino Maggiorana. Use it to learn professional techniques and tricks built entirely with native Ableton plugins. The full-length arrangement is easy to customize, so you can shape the sound exactly the way you want. | текст | /product/pitch/ |
 | Pitch – what’s inside, video | alt | /product/pitch/ |
 | Pitch – video | alt | /product/pitch/ |
-| Free Plantillas Ableton, presets and samples for producers, plus free track feedback from our mixing engineers. | description | /free/ |
 | Sell your Plantillas Ableton, presets and sample packs on Solid Sound. Keep up to 85% per sale, no fees, non-exclusive, payouts from $25, approval within 24 h… | description | /sell/ |
 | Solid Sound® templates | скрыт | /faq/ |
 | Answers about payments, licenses, downloads and using Solid Sound templates in your own productions. | description | /faq/ |
 | €12 per vocal track | текст | /studio-calculator/?s=mixing |
 | €15 each | текст | /studio-calculator/?s=mixing |
 | Tidio Chat code | title | /studio-calculator/?s=mixing |
-| Your cart at Solid Sound: royalty-free Plantillas Ableton, Serum presets and music. Instant download after a secure checkout. | description | /cart/ |
 | Your Solid Sound account: orders, downloads and studio projects in one place. | description | /my-account/ |
-| Terms of Sale Last updated: 1 November 2026 1. Who we are solid-sound.net is operated by Sølid Søund Studio, Cannes, France (details in the Legal Notice). Co… | description | /terms/ |
