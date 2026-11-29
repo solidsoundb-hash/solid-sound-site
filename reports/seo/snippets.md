@@ -1,19 +1,17 @@
-# SEO: сниппеты ключевых страниц — 2026-11-28 10:27 UTC
+# SEO: сниппеты ключевых страниц — 2026-11-29 05:29 UTC
 
 Экзамен: 10/10 ✅
 
 Страниц: 51. Большой обход всего сайта (битые ссылки, карта сайта, сироты, hreflang) — `reports/sitebots/seo.md` (по воскресеньям).
 
-## Что поправить (4)
+## Что поправить (3)
 - 🟡 /en/ — title 62 зн.
-- 🟡 /en/wiki/how-much-do-djs-get-paid/ — title 67 зн.
 - 🟡 /en/wiki/how-to-get-booked-as-a-dj/ — title 62 зн.
-- 🟡 /en/wiki/how-much-does-mixing-and-mastering-cost/ — title 74 зн.
+- 🟡 /en/wiki/how-much-does-mixing-and-mastering-cost/ — title 62 зн.
 
-## Что изменилось с прошлого прогона (2026-11-28 02:40)
-- /en/wiki/record-clean-vocals-at-home/ **title**: «Vocal Mic Technique – Solid Sound» → «How to Record Clean Vocals at Home – Solid Sound»
-- /en/wiki/record-clean-vocals-at-home/ **desc**: «Sing 10–15 cm from the mic, angle it 20–30° and lock your position. A mix engineer's guide to the 3 mic techniques behind clean home vocals.» → «Record clean vocals at home in 6 steps: sing 10–15 cm away, angle the mic 20–30°, set gain to −10…−6 dBFS and lock your position. No booth needed.»
-- /en/wiki/record-clean-vocals-at-home/ **h1**: «Vocal Mic Technique: 3 Rules for Clean Vocals at Home» → «How to Record Clean Vocals at Home: 6 Steps, No Vocal Booth»
+## Что изменилось с прошлого прогона (2026-11-28 10:27)
+- /en/wiki/how-much-do-djs-get-paid/ **title**: «How Much Do DJs Get Paid? Fees From Bars to Festivals – Solid Sound» → «How Much Do DJs Get Paid? – Solid Sound»
+- /en/wiki/how-much-does-mixing-and-mastering-cost/ **title**: «How Much Does Mixing and Mastering Cost in 2026? Real Prices – Solid Sound» → «How Much Does Mixing and Mastering Cost in 2026? – Solid Sound»
 
 ## Все страницы
 | Страница | Язык | title | H1 | hreflang | Замечания |
@@ -59,10 +57,10 @@
 | Вики | en | Balanced vs Unbalanced Cables – Solid Sound | Balanced vs Unbalanced Cables: XLR, TRS and TS Explained | 8 | ✅ |
 | Вики | en | Audio Interface for Recording Vocals – Solid Sound | Audio Interface for Recording Vocals: Gain, 48V, Latency | 8 | ✅ |
 | Вики | en | Closed-Back Headphones for Recording Vocals – Solid Sound | Closed-Back Headphones for Recording Vocals: Stop Bleed | 8 | ✅ |
-| Вики | en | How Much Do DJs Get Paid? Fees From Bars to Festivals – Solid Sound | How Much Do DJs Get Paid? Fees From Bars to Festivals | 0 | title 67 зн. |
+| Вики | en | How Much Do DJs Get Paid? – Solid Sound | How Much Do DJs Get Paid? Fees From Bars to Festivals | 0 | ✅ |
 | Вики | en | How to Start Promoting Yourself as a DJ – Solid Sound | How to Start Promoting Yourself as a DJ: Your First 90 Days | 0 | ✅ |
 | Вики | en | How to Get Booked at Clubs and Festivals as a DJ – Solid Sound | How to Get Booked at Clubs and Festivals as a DJ | 0 | title 62 зн. |
-| Вики | en | How Much Does Mixing and Mastering Cost in 2026? Real Prices – Solid Sound | How Much Does Mixing and Mastering Cost in 2026? Real Prices | 0 | title 74 зн. |
+| Вики | en | How Much Does Mixing and Mastering Cost in 2026? – Solid Sound | How Much Does Mixing and Mastering Cost in 2026? Real Prices | 0 | title 62 зн. |
 | видимые H1 | en | /en/ | | | ✅ 1 |
 | видимые H1 | en | /en/all-products/ | | | ✅ 1 |
 | видимые H1 | en | /en/services-prices/ | | | ✅ 1 |
