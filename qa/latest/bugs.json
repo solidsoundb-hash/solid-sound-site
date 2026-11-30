@@ -1,12 +1,12 @@
 {
  "mode": "full",
- "date": "2026-11-29T00:17:27.038Z",
+ "date": "2026-11-30T00:23:41.237Z",
  "stats": {
   "pages": 90,
-  "clicks": 577,
+  "clicks": 558,
   "sounds": 54,
-  "links": 1066,
-  "blockedRequests": 38,
+  "links": 1068,
+  "blockedRequests": 39,
   "eyesTiles": 0,
   "eyesPages": 0,
   "audioFiles": 35,
@@ -185,6 +185,25 @@
    "isNew": false
   },
   {
+   "sev": "major",
+   "type": "link404",
+   "title": "Битая ссылка: /en/community/main-forum/ideas-suggestions/ (код 404)",
+   "steps": [
+    "Открыть https://solid-sound.net/en/forum/",
+    "Нажать ссылку на /en/community/main-forum/ideas-suggestions/"
+   ],
+   "expected": "Страница открывается",
+   "actual": "Ошибка 404. Ссылка есть на страницах: /en/forum/",
+   "sig": "link|/en/community/main-forum/ideas-suggestions/",
+   "where": [
+    "/en/forum/"
+   ],
+   "devices": [],
+   "shot": "",
+   "streak": 1,
+   "isNew": true
+  },
+  {
    "sev": "minor",
    "type": "ears-start",
    "title": "Превью «01-Before.mp3» начинается с тишины (4.4 с)",
@@ -202,7 +221,7 @@
     "звук"
    ],
    "shot": "",
-   "streak": 6,
+   "streak": 7,
    "isNew": false
   },
   {
@@ -223,7 +242,7 @@
     "Клавиатура"
    ],
    "shot": "shots/22_001_keys_en_.jpg",
-   "streak": 4,
+   "streak": 5,
    "isNew": false
   },
   {
@@ -244,7 +263,7 @@
     "Клавиатура"
    ],
    "shot": "shots/22_005_keys_en_studio_calculator_.jpg",
-   "streak": 4,
+   "streak": 5,
    "isNew": false
   },
   {
@@ -265,7 +284,7 @@
     "Клавиатура"
    ],
    "shot": "shots/22_007_keys_en_sell_.jpg",
-   "streak": 4,
+   "streak": 5,
    "isNew": false
   },
   {
@@ -286,7 +305,7 @@
     "Клавиатура"
    ],
    "shot": "shots/22_007_keys_en_sell_.jpg",
-   "streak": 4,
+   "streak": 5,
    "isNew": false
   },
   {
@@ -307,12 +326,12 @@
     "телефон"
    ],
    "shot": "shots/19_004.jpg",
-   "streak": 2,
+   "streak": 3,
    "isNew": false
   }
  ],
  "notChecked": [
-  "Ссылка /en/services-prices/?currency=EUR — сервер не ответил (защита от частых запросов)"
+  "Ссылка /license/ — сервер не ответил (защита от частых запросов)"
  ],
  "l10nSkipped": 46
 }
