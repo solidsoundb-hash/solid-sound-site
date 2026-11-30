@@ -24,6 +24,14 @@
    "ok": 52,
    "minutes": 8.6,
    "changes": 0
+  },
+  {
+   "date": "2026-11-30 02:47 UTC",
+   "mode": "run",
+   "sites": 9,
+   "ok": 53,
+   "minutes": 8.4,
+   "changes": 2
   }
  ],
  "noise": [],
@@ -289,8 +297,7 @@
    "badges": 0
   },
   "Black Octopus home/pc": {
-   "sliders": 1,
-   "slides": 7,
+   "sliders": 0,
    "hdrH": 125,
    "popup": false,
    "oldPrice": true,
@@ -331,7 +338,7 @@
    "slides": 10,
    "hdrH": 60,
    "popup": null,
-   "oldPrice": true,
+   "oldPrice": false,
    "badges": 0
   },
   "We Make Dance Music product/pc": {
@@ -357,7 +364,7 @@
    "slides": 10,
    "hdrH": 56,
    "popup": null,
-   "oldPrice": true,
+   "oldPrice": false,
    "badges": 0
   },
   "We Make Dance Music product/phone": {
@@ -453,7 +460,8 @@
    "badges": 0
   },
   "ADSR Sounds catalog/phone": {
-   "sliders": 0,
+   "sliders": 1,
+   "slides": 1,
    "hdrH": 76,
    "popup": null,
    "oldPrice": true,
@@ -468,7 +476,17 @@
    "popup": null,
    "oldPrice": false,
    "badges": 2
+  },
+  "Black Octopus catalog/pc": {
+   "sliders": 0,
+   "hdrH": 125,
+   "popup": null,
+   "oldPrice": true,
+   "badges": 0
   }
  },
- "lastChanges": []
+ "lastChanges": [
+  "We Make Dance Music Каталог pc: oldPrice true → false",
+  "We Make Dance Music Каталог phone: oldPrice true → false"
+ ]
 }
