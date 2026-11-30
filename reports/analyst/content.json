@@ -1,5 +1,5 @@
 {
- "date": "2026-11-28",
+ "date": "2026-11-30",
  "sources": [
   {
    "name": "Scraps Audio",
@@ -133,6 +133,20 @@
     "total": null,
     "items": [
      {
+      "title": "Black Friday & Cyber Monday 2026: Every Production Music Live Deal in One List",
+      "url": "https://www.productionmusiclive.com/blogs/news/black-friday-cyber-monday-2026-deals",
+      "date": "2026-11-28",
+      "words": 1431,
+      "h2": 10,
+      "img": 0,
+      "audio": 0,
+      "video": 0,
+      "lists": 14,
+      "src": "Production Music Live",
+      "fmt": "новости/релиз/реклама",
+      "top": []
+     },
+     {
       "title": "How to Sidechain Your Bass Properly (Free Max for Live Volume Ducker)",
       "url": "https://www.productionmusiclive.com/blogs/news/how-to-sidechain-your-bass-volume-ducker",
       "date": "2026-11-15",
@@ -232,20 +246,6 @@
       "lists": 28,
       "src": "Production Music Live",
       "fmt": "гайд / how-to",
-      "top": []
-     },
-     {
-      "title": "We Rebuilt 17 Famous Bassline Patterns. Here Is What We Learned",
-      "url": "https://www.productionmusiclive.com/blogs/news/bassline-patterns",
-      "date": "2026-09-28",
-      "words": 716,
-      "h2": 9,
-      "img": 8,
-      "audio": 0,
-      "video": 0,
-      "lists": 26,
-      "src": "Production Music Live",
-      "fmt": "другое",
       "top": []
      }
     ]
@@ -819,7 +819,7 @@
       "date": "2026-11-27",
       "words": 486,
       "h2": 2,
-      "img": 14,
+      "img": 17,
       "audio": 0,
       "video": 0,
       "lists": 11,

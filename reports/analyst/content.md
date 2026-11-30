@@ -1,4 +1,4 @@
-# Контент конкурентов и авторов ниши — 2026-11-28 02:43 UTC (run)
+# Контент конкурентов и авторов ниши — 2026-11-30 05:26 UTC (run)
 
 Публичные блоги (последние статьи) и YouTube (лента канала: просмотры и лайки — публичные). Тема = боль из pain-watch. Без имён людей.
 
@@ -21,10 +21,11 @@
 
 ## Production Music Live
 
-- Блог: статей много, разобрал 8: медиана 716 слов, картинок 7, с аудио 0, с видео 0.
+- Блог: статей много, разобрал 8: медиана 717 слов, картинок 6, с аудио 0, с видео 0.
 
 | Дата | Статья | Формат | Тема (боль) | Слов | Подзаг. | Карт. | Аудио | Видео |
 |---|---|---|---|---|---|---|---|---|
+| 2026-11-28 | [Black Friday & Cyber Monday 2026: Every Production Music Live Deal in One List](https://www.productionmusiclive.com/blogs/news/black-friday-cyber-monday-2026-deals) | новости/релиз/реклама | — | 1431 | 10 | 0 | 0 | 0 |
 | 2026-11-15 | [How to Sidechain Your Bass Properly (Free Max for Live Volume Ducker)](https://www.productionmusiclive.com/blogs/news/how-to-sidechain-your-bass-volume-ducker) | гайд / how-to | Кик и бас мешают друг другу, сайдчейн | 561 | 9 | 8 | 0 | 0 |
 | 2026-11-14 | [Free Ableton Template Afro House - Pierre Johnson - Vibey](https://www.productionmusiclive.com/blogs/news/free-ableton-template-afro-house-pierre-johnson-vibey) | другое | Ableton и DAW: роутинг, CPU, рабочий процесс | 659 | 8 | 4 | 0 | 0 |
 | 2026-10-26 | [13 Melodic House Sounds That Make Your Track](https://www.productionmusiclive.com/blogs/news/melodic-house-sounds) | «N ошибок / советов» | — | 807 | 17 | 5 | 0 | 0 |
@@ -32,7 +33,6 @@
 | 2026-10-14 | [5 Indie Dance Production Tips From Brunello, BLOND:ISH and Notre Dame](https://www.productionmusiclive.com/blogs/news/indie-dance-production-tips) | «N ошибок / советов» | — | 672 | 8 | 7 | 0 | 0 |
 | 2026-10-07 | [5 Indie Dance Lessons from Notre Dame](https://www.productionmusiclive.com/blogs/news/indie-dance-lessons-notre-dame) | «N ошибок / советов» | — | 589 | 8 | 6 | 0 | 0 |
 | 2026-09-29 | [How to Make Indie Dance: The Brunello Formula](https://www.productionmusiclive.com/blogs/news/how-to-make-indie-dance) | гайд / how-to | — | 717 | 8 | 5 | 0 | 0 |
-| 2026-09-28 | [We Rebuilt 17 Famous Bassline Patterns. Here Is What We Learned](https://www.productionmusiclive.com/blogs/news/bassline-patterns) | другое | — | 716 | 9 | 8 | 0 | 0 |
 
 - YouTube: ❌ ждёт ключ YOUTUBE_KEY (бесплатный, YouTube Data API; robots.txt YouTube закрывает ленты)
 
@@ -117,7 +117,7 @@
 | Дата | Статья | Формат | Тема (боль) | Слов | Подзаг. | Карт. | Аудио | Видео |
 |---|---|---|---|---|---|---|---|---|
 | 2026-11-27 | [Black Friday 2026: The Deals Worth Your Time](https://www.attackmagazine.com/news/black-friday-2026-the-deals-worth-your-time/) | новости/релиз/реклама | — | 911 | 2 | 14 | 0 | 0 |
-| 2026-11-27 | [LANDR, Reason Studios & Synchro Arts Launch Black Friday Sales](https://www.attackmagazine.com/news/landr-reason-studios-synchro-arts-launch-black-friday-sales/) | новости/релиз/реклама | — | 486 | 2 | 14 | 0 | 0 |
+| 2026-11-27 | [LANDR, Reason Studios & Synchro Arts Launch Black Friday Sales](https://www.attackmagazine.com/news/landr-reason-studios-synchro-arts-launch-black-friday-sales/) | новости/релиз/реклама | — | 486 | 2 | 17 | 0 | 0 |
 | 2026-11-26 | [CRSSD Festival Announces Lineup For Spring 2027 Edition](https://www.attackmagazine.com/news/crssd-festival-announces-lineup-for-spring-2027-edition/) | новости/релиз/реклама | — | 791 | 3 | 16 | 0 | 0 |
 | 2026-11-24 | [Cassiopeia Production Suite 1 Bundle](https://www.attackmagazine.com/reviews/gear-software/cassiopeia-production-suite-1-bundle/) | новости/релиз/реклама | — | 1926 | 7 | 23 | 1 | 0 |
 | 2026-11-23 | [Davyboi: “Your Problems Are Someone Else’s Dreams”](https://www.attackmagazine.com/features/introducing/davyboi-your-problems-are-someone-elses-dreams/) | другое | — | 1371 | 19 | 15 | 0 | 0 |
@@ -156,8 +156,8 @@
 | Формат | Статей | Медиана слов |
 |---|---|---|
 | гайд / how-to | 17 | 2022 |
-| новости/релиз/реклама | 13 | 449 |
-| другое | 12 | 1065 |
+| новости/релиз/реклама | 14 | 454 |
+| другое | 11 | 1065 |
 | «N ошибок / советов» | 10 | 807 |
 | интервью / артист | 5 | 613 |
 | подборка / обзор | 3 | 156 |
