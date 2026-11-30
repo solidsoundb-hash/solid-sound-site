@@ -1,4 +1,4 @@
-# SEO: сниппеты ключевых страниц — 2026-11-29 05:29 UTC
+# SEO: сниппеты ключевых страниц — 2026-11-30 05:54 UTC
 
 Экзамен: 10/10 ✅
 
@@ -9,9 +9,8 @@
 - 🟡 /en/wiki/how-to-get-booked-as-a-dj/ — title 62 зн.
 - 🟡 /en/wiki/how-much-does-mixing-and-mastering-cost/ — title 62 зн.
 
-## Что изменилось с прошлого прогона (2026-11-28 10:27)
-- /en/wiki/how-much-do-djs-get-paid/ **title**: «How Much Do DJs Get Paid? Fees From Bars to Festivals – Solid Sound» → «How Much Do DJs Get Paid? – Solid Sound»
-- /en/wiki/how-much-does-mixing-and-mastering-cost/ **title**: «How Much Does Mixing and Mastering Cost in 2026? Real Prices – Solid Sound» → «How Much Does Mixing and Mastering Cost in 2026? – Solid Sound»
+## Что изменилось с прошлого прогона (2026-11-29 05:29)
+- ничего
 
 ## Все страницы
 | Страница | Язык | title | H1 | hreflang | Замечания |
