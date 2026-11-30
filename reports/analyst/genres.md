@@ -1,8 +1,8 @@
-# House / melodic techno у конкурентов — 2026-11-27 04:44 UTC (run)
+# House / melodic techno у конкурентов — 2026-11-30 04:51 UTC (run)
 
 Публичные каталоги и топы магазинов (Shopify «best-sellers», WooCommerce «по популярности»). 🆕 = появилось с прошлого запуска.
 
-## Scraps Audio — house/techno: 235 из 653 (шаблонов 129)
+## Scraps Audio — house/techno: 235 из 657 (шаблонов 129)
 
 **В топе магазина:**
 - #1 🎛 Track in 1 Hour — $15 (tech house)
@@ -21,7 +21,7 @@
 **Новое за 30 дней:**
 - 🎛 Organica Vol. 7 - Full Production Suite — $47 (melodic house, 2026-11-11)
 
-## Cymatics — house/techno: 1 из 524 (шаблонов 0)
+## Cymatics — house/techno: 1 из 510 (шаблонов 0)
 
 ## Zenhiser — house/techno: 345 из 716 (шаблонов 0)
 
@@ -49,14 +49,19 @@
 - #14 Free Indian Instrument Samples — $0 (deep house)
 - #24 Free Techno & Tech House Samples – Black Friday 2026 — $0 (tech house)
 - #28 Black Octopus Mega Vocal Bundle — $249 (house)
-- #35 Vocal Atmospheres by Cory Friesenhan — $7.49 (deep house)
-- #37 Leviathan 5 – LEAKED Samples & Serum2 Presets — $0 (house)
+- #32 Leviathan 5 – LEAKED Samples & Serum2 Presets — $0 (house)
+- #36 Vocal Atmospheres by Cory Friesenhan — $7.49 (deep house)
 - #44 Deep India — $11.24 (deep house)
 - #46 Delicious House Drums & Loops by Bound to Divide — $4.99 (house)
 - #47 Tribal & African Percussion — $7.49 (house)
 - #59 Ilkay Sencan’s Secret LAB Vol.1 — $8.74 (house)
 
+**🆕 Новое с прошлого запуска:**
+- Complete World Percussion — $30 (house)
+
 **Последние по дате:**
+- Black Octopus Mega Vocal Bundle 2 — $30 (house)
+- Complete World Percussion — $30 (house)
 - Resonance Sound – Techno Producer Bundle — $38.95 (techno)
 - Soniqe Sound Bundle — $32.95 (tech house)
 - Eventide Anthology 27 — $649 (techno)
@@ -65,10 +70,8 @@
 - Baby Audio SubCulture — $69 (techno)
 - Free Techno & Tech House Samples – Black Friday 2026 — $0 (tech house)
 - House Pop Vocals by Robbie Hutton — $8.74 (house)
-- Nightcall – Festival Deep House for Serum 2 — $8.74 (deep house)
-- Deep House for Serum 2 — $7.49 (deep house)
 
-## ADSR Sounds — house/techno: 53 из 300 (шаблонов 2)
+## ADSR Sounds — house/techno: 57 из 300 (шаблонов 1)
 
 **В топе магазина:**
 - #8 ADSR 20 Designers for 2020 – OST AUDIO — $0 (house)
@@ -83,20 +86,25 @@
 - #26 ADSR 20 Designers for 2020 – NUT.FM — $0 (house)
 
 **🆕 Новое с прошлого запуска:**
-- What About: Huba Afro House Vocals – Authentic African Vocal Chants, Harmonies & Construction Kits — $11.96 (afro house)
-- Baganda – Afro Melodic House Serum 2 Presets – 95 Organic Bass, Lead & Atmospheric Patches — $9.99 (melodic house)
+- ECHOES: Melodic Deep House Vol. 1 – Euphoric Synth Loops, Pulsating Basslines & Songstarter Kits — $11 (deep house)
+- Outsider House – Melancholic Synth Loops, Raw Underground Drums & Psychedelic Textures — $7 (house)
+- EDM Kick Arsenal – 333 Festival-Ready 128 BPM Kick Drum One-Shots for EDM, Big Room & House — $24.75 (house)
+- Dub Tech House – Hypnotic Sub Basslines, Rolling Dub Drums, Songstarter Kits & MIDI — $11 (tech house)
+- SOR Techno Percussion – 124 BPM Deep Rhythmic Grooves & Low-End Percussion Loops — $8.48 (techno)
+- DIAMONDS: Melodic Deep House (incl. Vocals) – Lush Synth Loops, Female Vocal Toplines & Songstarter Kits — $11 (deep house)
+- Techno Peak Time Tools – DSP-Synthesized 136 BPM Drum Loops, Tuned Kick Rumbles & Percussion — $8.49 (techno)
 
 **Последние по дате:**
+- ECHOES: Melodic Deep House Vol. 1 – Euphoric Synth Loops, Pulsating Basslines & Songstarter Kits — $11 (deep house)
+- Outsider House – Melancholic Synth Loops, Raw Underground Drums & Psychedelic Textures — $7 (house)
+- EDM Kick Arsenal – 333 Festival-Ready 128 BPM Kick Drum One-Shots for EDM, Big Room & House — $24.75 (house)
+- Dub Tech House – Hypnotic Sub Basslines, Rolling Dub Drums, Songstarter Kits & MIDI — $11 (tech house)
+- SOR Techno Percussion – 124 BPM Deep Rhythmic Grooves & Low-End Percussion Loops — $8.48 (techno)
+- DIAMONDS: Melodic Deep House (incl. Vocals) – Lush Synth Loops, Female Vocal Toplines & Songstarter Kits — $11 (deep house)
+- Techno Peak Time Tools – DSP-Synthesized 136 BPM Drum Loops, Tuned Kick Rumbles & Percussion — $8.49 (techno)
 - What About: Huba Afro House Vocals – Authentic African Vocal Chants, Harmonies & Construction Kits — $11.96 (afro house)
 - Baganda – Afro Melodic House Serum 2 Presets – 95 Organic Bass, Lead & Atmospheric Patches — $9.99 (melodic house)
 - Substance Techno – 140 BPM Dark Club Drums, Driving Basslines, Synth Phrases & MIDI — $16.98 (techno)
-- Constellation – Techno Serum Presets – 100 Peak-Time & Driving Techno Patches for Xfer Serum — $12.5 (techno)
-- Hardcore Kick Arsenal – High-Impact Hardcore, Gabber, Hard Dance & Hard Techno Kick One-Shots — $24.75 (techno)
-- Techno Sample Pack – Special Edition – Hypnotic Techno Grooves, Rolling Basslines & MIDI Toolkit — $7.48 (techno)
-- Dangerous Area – Techno Serum Presets – Underground Warehouse, Peak-Time & Driving Techno Bank — $12.5 (house)
-- Lo-Fi House Top Drums Vol. 2 – Tape-Saturated, Kick-Free Top Loops & Percussive Grooves — $6.5 (house)
-- Higher Consciousness – Techno Serum Presets – Peak-Time Techno & Driving Bass Synth Bank — $12.5 (techno)
-- Mainstage Techno Presets for Serum 2 – Festival-Ready Peak Time, Hard Techno & Rave Synth Bank — $17.48 (techno)
 
 ## Sample Tools by Cr2 — house/techno: 50 из 132 (шаблонов 0)
 
@@ -128,12 +136,12 @@
 
 | Жанр | Товаров | Из них шаблонов | Медиана цены | Медиана цены шаблона |
 |---|---|---|---|---|
-| house | 241 | 56 | $29.95 | $19.9 |
-| techno | 230 | 27 | $34 | $32 |
-| tech house | 173 | 64 | $20 | $15 |
+| house | 241 | 56 | $29.99 | $19.9 |
+| techno | 232 | 27 | $34 | $32 |
+| tech house | 174 | 64 | $20 | $15 |
 | melodic techno | 132 | 39 | $40 | $57 |
+| deep house | 106 | 26 | $30 | $14.9 |
 | melodic house | 106 | 38 | $47 | $47 |
-| deep house | 105 | 27 | $30 | $14.9 |
 | progressive house | 68 | 10 | $40 | $67 |
 | afro house | 34 | 11 | $40 | $67 |
 | organic house | 18 | 1 | $47 | $67 |
@@ -147,6 +155,20 @@
 - Intricate — $12 (было $24) · techno
 - Kratos — $12 (было $24) · techno
 - Protos — $12 (было $24) · techno
+
+## Наши цены против рынка (курс ≈ 1.05 $ за €, медиана того же жанра у конкурентов)
+
+| Товар | Жанр | Сейчас | Медиана рынка | Сейчас к рынку | Без скидки к рынку |
+|---|---|---|---|---|---|
+| Melodic Techno Presets | melodic techno (пресеты) | €4.5 ≈ $4.73 | $40 | дёшево (×0.12) | €9: дёшево (×0.24) |
+| Pitch | techno (шаблон) | €12 ≈ $12.6 | $32 | дёшево (×0.39) | €24: в рынке (×0.79) |
+| Mutualism | techno (шаблон) | €12 ≈ $12.6 | $32 | дёшево (×0.39) | €24: в рынке (×0.79) |
+| Intricate | techno (шаблон) | €12 ≈ $12.6 | $32 | дёшево (×0.39) | €24: в рынке (×0.79) |
+| Infinity | tech house (шаблон) | €12 ≈ $12.6 | $15 | в рынке (×0.84) | €24: дорого (×1.68) |
+| Kratos | techno (шаблон) | €12 ≈ $12.6 | $32 | дёшево (×0.39) | €24: в рынке (×0.79) |
+| Protos | techno (шаблон) | €12 ≈ $12.6 | $32 | дёшево (×0.39) | €24: в рынке (×0.79) |
+
+_дёшево = меньше 0.7 медианы, дорого = больше 1.3. Шаблоны сравниваются с шаблонами, пресеты — со всеми товарами жанра. Это подсказка, цены меняет только владелец._
 
 Другие жанры: Time Goes Fast Documentary Piano $15
 
