@@ -1,17 +1,13 @@
 {
  "mode": "full",
- "date": "2026-11-30T00:23:41.237Z",
+ "date": "2026-11-30T15:54:06.123Z",
  "stats": {
   "pages": 90,
-  "clicks": 558,
+  "clicks": 588,
   "sounds": 54,
-  "links": 1068,
-  "blockedRequests": 39,
-  "eyesTiles": 0,
-  "eyesPages": 0,
-  "audioFiles": 35,
-  "plusChecks": 106,
-  "robots": 23
+  "links": 600,
+  "blockedRequests": 43,
+  "audioFiles": 27
  },
  "bugs": [
   {
@@ -28,14 +24,14 @@
    "where": [
     "/en/",
     "/en/all-products/",
-    "/en/sitemap/",
+    "/en/templates/",
     "/en/forum/",
+    "/en/creator-terms/",
     "/en/wiki/record-clean-vocals-at-home/",
     "/en/wiki/balanced-vs-unbalanced-cables/",
-    "/en/about/",
-    "/en/templates/",
-    "/en/creator-terms/",
     "/en/wiki/closed-back-headphones-for-recording/",
+    "/en/sitemap/",
+    "/en/about/",
     "/product/infinity/",
     "/forum/",
     "/ua/",
@@ -50,7 +46,7 @@
     "телефон",
     "Samsung A31"
    ],
-   "shot": "shots/10_003.jpg",
+   "shot": "shots/003.jpg",
    "streak": 16,
    "isNew": false
   },
@@ -68,11 +64,11 @@
    "where": [
     "/en/",
     "/en/all-products/",
+    "/en/templates/",
+    "/en/presets/",
     "/en/music/",
     "/en/free-demo-feedback/",
     "/en/sell/",
-    "/en/templates/",
-    "/en/presets/",
     "/ua/",
     "/de/",
     "/fr/",
@@ -87,7 +83,7 @@
     "телефон",
     "Samsung A31"
    ],
-   "shot": "shots/10_002.jpg",
+   "shot": "shots/002.jpg",
    "streak": 16,
    "isNew": false
   },
@@ -112,7 +108,7 @@
     "телефон",
     "Samsung A31"
    ],
-   "shot": "shots/11_002.jpg",
+   "shot": "shots/008.jpg",
    "streak": 16,
    "isNew": false
   },
@@ -136,7 +132,7 @@
     "телефон",
     "Samsung A31"
    ],
-   "shot": "shots/11_003.jpg",
+   "shot": "shots/009.jpg",
    "streak": 16,
    "isNew": false
   },
@@ -158,7 +154,7 @@
    "devices": [
     "телефон"
    ],
-   "shot": "shots/13_002.jpg",
+   "shot": "shots/013.jpg",
    "streak": 16,
    "isNew": false
   },
@@ -180,133 +176,249 @@
     "компьютер",
     "телефон"
    ],
-   "shot": "shots/12_004.jpg",
+   "shot": "shots/012.jpg",
    "streak": 16,
    "isNew": false
   },
   {
    "sev": "major",
-   "type": "link404",
-   "title": "Битая ссылка: /en/community/main-forum/ideas-suggestions/ (код 404)",
+   "type": "menutr",
+   "title": "↩ вернулся после исправления: Меню на UA (компьютер) частично не переведено",
    "steps": [
-    "Открыть https://solid-sound.net/en/forum/",
-    "Нажать ссылку на /en/community/main-forum/ideas-suggestions/"
+    "Открыть https://solid-sound.net/ua/"
    ],
-   "expected": "Страница открывается",
-   "actual": "Ошибка 404. Ссылка есть на страницах: /en/forum/",
-   "sig": "link|/en/community/main-forum/ideas-suggestions/",
+   "expected": "Все пункты меню на UA",
+   "actual": "На английском: Products, All products, Services and Prices, Mixing and Mastering Calculator, Mastering Album Calculator, Get your set heard, Examples, How it works, Forum, Why Solid Sound, Common Questions, Contact Us, Terms of Sale, Refund Policy, License Agreement, Legal Notice, Sell",
+   "sig": "menutr|desktop|ua",
    "where": [
-    "/en/forum/"
+    "/ua/"
    ],
-   "devices": [],
-   "shot": "",
+   "devices": [
+    "компьютер"
+   ],
+   "shot": "shots/018.jpg",
    "streak": 1,
    "isNew": true
   },
   {
-   "sev": "minor",
-   "type": "ears-start",
-   "title": "Превью «01-Before.mp3» начинается с тишины (4.4 с)",
+   "sev": "major",
+   "type": "menutr",
+   "title": "↩ вернулся после исправления: Меню на UA (телефон) частично не переведено",
    "steps": [
-    "Открыть https://solid-sound.net/en/all-products/",
-    "Нажать ▶ у трека «01-Before.mp3»"
+    "Открыть https://solid-sound.net/ua/"
    ],
-   "expected": "Музыка с первой секунды — покупатель слушает 2–3 секунды",
-   "actual": "Первые 4.4 с тишина",
-   "sig": "ears-start|01-Before.mp3",
+   "expected": "Все пункты меню на UA",
+   "actual": "На английском: Shop, Studio, Sell, Saved",
+   "sig": "menutr|phone|ua",
    "where": [
-    "/en/all-products/"
+    "/ua/"
    ],
    "devices": [
-    "звук"
+    "телефон"
    ],
-   "shot": "",
-   "streak": 7,
-   "isNew": false
+   "shot": "shots/019.jpg",
+   "streak": 1,
+   "isNew": true
   },
   {
-   "sev": "minor",
-   "type": "plus-focus-ring",
-   "sig": "plus-ring|/en/",
-   "title": "Не видно, где фокус клавиатуры (нет рамки)",
+   "sev": "major",
+   "type": "menutr",
+   "title": "↩ вернулся после исправления: Меню на DE (компьютер) частично не переведено",
    "steps": [
-    "Открыть https://solid-sound.net/en/",
-    "Нажимать Tab"
+    "Открыть https://solid-sound.net/de/"
    ],
-   "expected": "У кнопки в фокусе видна рамка",
-   "actual": "input «»; input «BPM»; input «on»",
+   "expected": "Все пункты меню на DE",
+   "actual": "На английском: Products, All products, Templates, Presets, Services and Prices, Mixing and Mastering Calculator, Mastering Album Calculator, Get your set heard, Examples, How it works, Forum, Why Solid Sound, Common Questions, Contact Us, Terms of Sale, Refund Policy, License Agreement, Legal Notice, Sell",
+   "sig": "menutr|desktop|de",
    "where": [
-    "/en/"
+    "/de/"
    ],
    "devices": [
-    "Клавиатура"
+    "компьютер"
    ],
-   "shot": "shots/22_001_keys_en_.jpg",
-   "streak": 5,
-   "isNew": false
+   "shot": "shots/021.jpg",
+   "streak": 1,
+   "isNew": true
   },
   {
-   "sev": "minor",
-   "type": "plus-focus-ring",
-   "sig": "plus-ring|/en/studio-calculator/",
-   "title": "Не видно, где фокус клавиатуры (нет рамки)",
+   "sev": "major",
+   "type": "menutr",
+   "title": "↩ вернулся после исправления: Меню на DE (телефон) частично не переведено",
    "steps": [
-    "Открыть https://solid-sound.net/en/studio-calculator/",
-    "Нажимать Tab"
+    "Открыть https://solid-sound.net/de/"
    ],
-   "expected": "У кнопки в фокусе видна рамка",
-   "actual": "input «»; input «12»; input «on»",
+   "expected": "Все пункты меню на DE",
+   "actual": "На английском: Shop, Studio, Sell, Saved",
+   "sig": "menutr|phone|de",
    "where": [
-    "/en/studio-calculator/"
+    "/de/"
    ],
    "devices": [
-    "Клавиатура"
+    "телефон"
    ],
-   "shot": "shots/22_005_keys_en_studio_calculator_.jpg",
-   "streak": 5,
-   "isNew": false
+   "shot": "shots/022.jpg",
+   "streak": 1,
+   "isNew": true
   },
   {
-   "sev": "minor",
-   "type": "plus-focus-hidden",
-   "sig": "plus-fh|/en/sell/",
-   "title": "Tab попадает на невидимые элементы",
+   "sev": "major",
+   "type": "menutr",
+   "title": "↩ вернулся после исправления: Меню на FR (компьютер) частично не переведено",
    "steps": [
-    "Открыть https://solid-sound.net/en/sell/",
-    "Нажимать Tab"
+    "Открыть https://solid-sound.net/fr/"
    ],
-   "expected": "Фокус только на видимых кнопках",
-   "actual": "input «wcfmvm_custom_infos[what-do-yo»",
+   "expected": "Все пункты меню на FR",
+   "actual": "На английском: Products, All products, Templates, Presets, Services, Services and Prices, Mixing and Mastering Calculator, Mastering Album Calculator, Get your set heard, Examples, How it works, Forum, Why Solid Sound, Common Questions, Contact Us, Terms of Sale, Refund Policy, License Agreement, Legal Notice, Sell",
+   "sig": "menutr|desktop|fr",
    "where": [
-    "/en/sell/"
+    "/fr/"
    ],
    "devices": [
-    "Клавиатура"
+    "компьютер"
    ],
-   "shot": "shots/22_007_keys_en_sell_.jpg",
-   "streak": 5,
-   "isNew": false
+   "shot": "shots/024.jpg",
+   "streak": 1,
+   "isNew": true
   },
   {
-   "sev": "minor",
-   "type": "plus-focus-ring",
-   "sig": "plus-ring|/en/sell/",
-   "title": "Не видно, где фокус клавиатуры (нет рамки)",
+   "sev": "major",
+   "type": "menutr",
+   "title": "↩ вернулся после исправления: Меню на FR (телефон) частично не переведено",
    "steps": [
-    "Открыть https://solid-sound.net/en/sell/",
-    "Нажимать Tab"
+    "Открыть https://solid-sound.net/fr/"
    ],
-   "expected": "У кнопки в фокусе видна рамка",
-   "actual": "input «»; input «first_name»; input «last_name»; input «user_email»; input «store_name»",
+   "expected": "Все пункты меню на FR",
+   "actual": "На английском: Shop, Studio, Sell, Saved",
+   "sig": "menutr|phone|fr",
    "where": [
-    "/en/sell/"
+    "/fr/"
    ],
    "devices": [
-    "Клавиатура"
+    "телефон"
    ],
-   "shot": "shots/22_007_keys_en_sell_.jpg",
-   "streak": 5,
-   "isNew": false
+   "shot": "shots/025.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "menutr",
+   "title": "↩ вернулся после исправления: Меню на PT (компьютер) частично не переведено",
+   "steps": [
+    "Открыть https://solid-sound.net/pt/"
+   ],
+   "expected": "Все пункты меню на PT",
+   "actual": "На английском: Products, All products, Templates, Presets, Services and Prices, Mixing and Mastering Calculator, Mastering Album Calculator, Get your set heard, Examples, How it works, Forum, Why Solid Sound, Common Questions, Contact Us, Terms of Sale, Refund Policy, License Agreement, Legal Notice, Sell",
+   "sig": "menutr|desktop|pt",
+   "where": [
+    "/pt/"
+   ],
+   "devices": [
+    "компьютер"
+   ],
+   "shot": "shots/027.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "menutr",
+   "title": "↩ вернулся после исправления: Меню на PT (телефон) частично не переведено",
+   "steps": [
+    "Открыть https://solid-sound.net/pt/"
+   ],
+   "expected": "Все пункты меню на PT",
+   "actual": "На английском: Shop, Studio, Sell, Saved",
+   "sig": "menutr|phone|pt",
+   "where": [
+    "/pt/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/028.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "menutr",
+   "title": "↩ вернулся после исправления: Меню на ES (компьютер) частично не переведено",
+   "steps": [
+    "Открыть https://solid-sound.net/es/"
+   ],
+   "expected": "Все пункты меню на ES",
+   "actual": "На английском: Home, Products, All products, Templates, Presets, Music, Services, Services and Prices, Mixing and Mastering Calculator, Mastering Album Calculator, Get your set heard, Examples, Reviews, How it works, Forum, Why Solid Sound, Common Questions, Contact Us, Terms of Sale, Refund Policy, License Agreement, Privacy Policy, Legal Notice, Sell",
+   "sig": "menutr|desktop|es",
+   "where": [
+    "/es/"
+   ],
+   "devices": [
+    "компьютер"
+   ],
+   "shot": "shots/030.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "menutr",
+   "title": "↩ вернулся после исправления: Меню на ES (телефон) частично не переведено",
+   "steps": [
+    "Открыть https://solid-sound.net/es/"
+   ],
+   "expected": "Все пункты меню на ES",
+   "actual": "На английском: Home, Shop, Studio, Sell, Saved",
+   "sig": "menutr|phone|es",
+   "where": [
+    "/es/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/031.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "menutr",
+   "title": "↩ вернулся после исправления: Меню на IT (компьютер) частично не переведено",
+   "steps": [
+    "Открыть https://solid-sound.net/it/"
+   ],
+   "expected": "Все пункты меню на IT",
+   "actual": "На английском: Home, Products, All products, Templates, Presets, Music, Services, Services and Prices, Mixing and Mastering Calculator, Mastering Album Calculator, Get your set heard, Examples, Reviews, How it works, Forum, Why Solid Sound, Common Questions, Contact Us, Terms of Sale, Refund Policy, License Agreement, Privacy Policy, Legal Notice, Sell",
+   "sig": "menutr|desktop|it",
+   "where": [
+    "/it/"
+   ],
+   "devices": [
+    "компьютер"
+   ],
+   "shot": "shots/033.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "menutr",
+   "title": "↩ вернулся после исправления: Меню на IT (телефон) частично не переведено",
+   "steps": [
+    "Открыть https://solid-sound.net/it/"
+   ],
+   "expected": "Все пункты меню на IT",
+   "actual": "На английском: Home, Shop, Studio, Sell, Saved",
+   "sig": "menutr|phone|it",
+   "where": [
+    "/it/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/034.jpg",
+   "streak": 1,
+   "isNew": true
   },
   {
    "sev": "check",
@@ -325,13 +437,11 @@
     "компьютер",
     "телефон"
    ],
-   "shot": "shots/19_004.jpg",
-   "streak": 3,
+   "shot": "shots/035.jpg",
+   "streak": 4,
    "isNew": false
   }
  ],
- "notChecked": [
-  "Ссылка /license/ — сервер не ответил (защита от частых запросов)"
- ],
+ "notChecked": [],
  "l10nSkipped": 46
 }
