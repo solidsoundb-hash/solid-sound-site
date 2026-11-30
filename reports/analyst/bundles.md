@@ -1,8 +1,8 @@
-# Бандлы конкурентов — 2026-11-27 04:32 UTC (run)
+# Бандлы конкурентов — 2026-11-30 04:43 UTC (run)
 
 Публичные каталоги. «Скидка к частям» = 1 − цена бандла / сумма цен найденных частей (если части нашлись в описании).
 
-## Scraps Audio — бандлов 15 из 672 товаров
+## Scraps Audio — бандлов 15 из 673 товаров
 
 | Бандл | Что | Цена | Было | Частей | Сумма частей | Скидка к частям | Жанры |
 |---|---|---|---|---|---|---|---|
@@ -52,10 +52,14 @@
 | [Serum Presets Collection Vol. 2](https://productionmusiclive.com/products/serum-presets-collection-vol-2) | пресеты | $298 | — | 4 | $150.9 | — | melodic techno, tech house, progressive house |
 | [Serum Presets Bundle](https://productionmusiclive.com/products/serum-preset-bundle) | пресеты | $294 | $274 (−null%) | ? | — | — | house, techno |
 
-## Cymatics — бандлов 78 из 1000 товаров
+## Cymatics — бандлов 80 из 1000 товаров
 
 | Бандл | Что | Цена | Было | Частей | Сумма частей | Скидка к частям | Жанры |
 |---|---|---|---|---|---|---|---|
+| [OMEGA - Production Suite](https://cymatics.fm/products/omega-production-suite-offer) | сэмплы/паки | $297 | $317 (−6%) | ? | — | — | — |
+| [Analog Mega Bundle](https://cymatics.fm/products/analog-mega-bundle) | сэмплы/паки | $127 | — | ? | — | — | — |
+| [Lofi Mega Collection](https://cymatics.fm/products/lofi-mega-collection-offer) | сэмплы/паки | $5 | $190 (−97%) | ? | — | — | — |
+| [Vocals Mega Bundle](https://cymatics.fm/products/vocals-mega-bundle-offer) | сэмплы/паки | $5 | $393 (−99%) | ? | — | — | — |
 | [9 for $3 Fall Bundle](https://cymatics.fm/products/9-for-3-fall-bundle) | сэмплы/паки | $3 | $135 (−98%) | ? | — | — | — |
 | [SLYDE - Early Access Bundle](https://cymatics.fm/products/slyde-early-access-bundle) | сэмплы/паки | $47 | — | ? | — | — | — |
 | [SLYCE Bundle](https://cymatics.fm/products/slyce-bundle) | сэмплы/паки | $37 | — | ? | — | — | — |
@@ -77,10 +81,6 @@
 | [VAULT: SHRINE - Hypnotic - Drum Kit](https://cymatics.fm/products/vault-shrine-hypnotic-drum-kit) | сэмплы/паки | $20 | — | ? | — | — | — |
 | [VAULT: SHRINE - Noir - 808 & Bass](https://cymatics.fm/products/vault-shrine-noir-808-bass) | сэмплы/паки | $20 | — | ? | — | — | — |
 | [VAULT: ETERNAL - Ambient Melodies](https://cymatics.fm/products/vault-eternal-ambient-melodies) | сэмплы/паки | $20 | — | ? | — | — | ambient |
-| [VAULT: ETERNAL - Spectral - Drill Melodies](https://cymatics.fm/products/vault-eternal-spectral-drill-melodies) | сэмплы/паки | $20 | — | ? | — | — | — |
-| [VAULT: ETERNAL - Meteor - Vintage Melodies](https://cymatics.fm/products/vault-eternal-meteor-vintage-melodies) | сэмплы/паки | $20 | — | ? | — | — | — |
-| [VAULT: ETERNAL - Arcs - RnB Melodies](https://cymatics.fm/products/vault-eternal-arcs-rnb-melodies) | сэмплы/паки | $20 | — | ? | — | — | — |
-| [VAULT: ETERNAL - Terra - Trap Melodies](https://cymatics.fm/products/vault-eternal-terra-trap-melodies) | сэмплы/паки | $20 | — | ? | — | — | trap |
 
 ## Zenhiser — бандлов 3 из 716 товаров
 
@@ -90,7 +90,7 @@
 | [Psy FX Vault](https://zenhiser.com/products/psytrance-psy-fx-vault) | сэмплы/паки | $35 | — | ? | — | — | trance |
 | [80s Mega Kicks](https://zenhiser.com/products/80s-mega-kick-drums) | сэмплы/паки | $19 | — | ? | — | — | — |
 
-## Black Octopus — бандлов 106 из 390 товаров
+## Black Octopus — бандлов 106 из 388 товаров
 
 | Бандл | Что | Цена | Было | Частей | Сумма частей | Скидка к частям | Жанры |
 |---|---|---|---|---|---|---|---|
@@ -111,14 +111,14 @@
 | [TECHNO HOLIDAY BUNDLE – 10 PACKS FOR $25](https://blackoctopus-sound.com/product/royalty-free-techno-samples-on-sale-holiday-bundle-10-packs-for-25/) | пресеты | $315.5 | — | 10 | — | — | techno |
 | [GForce Oberheim Bundle](https://blackoctopus-sound.com/product/gforce-oberheim-bundle/) | сэмплы/паки | $299.99 | $449.99 (−33%) | ? | — | — | — |
 | [Eventide Ultra Essentials Bundle](https://blackoctopus-sound.com/product/eventide-ultra-essentials-bundle/) | пресеты | $299 | — | 1 | — | — | — |
-| [Leviathan Anthology Bundle (I-IV)](https://blackoctopus-sound.com/product/leviathan-anthology-bundle-i-iv/) | пресеты | $299 | — | 3 | $148.5 | — | dubstep, edm |
 | [Leviathan Anthology Bundle (I-IV) – Bedroom Producers Blog](https://blackoctopus-sound.com/product/leviathan-anthology-bundle-i-iv-bedroom-producers-blog/) | пресеты | $299 | — | 3 | $148.5 | — | dubstep, edm |
 | [Baby Audio Complete Bundle](https://blackoctopus-sound.com/product/baby-audio-complete-bundle/) | сэмплы/паки | $299 | $399 (−25%) | 1 | — | — | — |
 | [MPC Spectral Compressor & X-Echo bundle](https://blackoctopus-sound.com/product/mpc-spectral-compressor-x-echo-bundle/) | сэмплы/паки | $289.99 | — | ? | — | — | — |
 | [Drum Monster Holiday Bundle 2025](https://blackoctopus-sound.com/product/drum-monster-holiday-bundle-2025/) | пресеты | $271.54 | — | ? | — | — | techno |
 | [Drum Monster Bundle – Bedroom Producers Blog](https://blackoctopus-sound.com/product/drum-monster-bundle-bpb/) | сэмплы/паки | $271.54 | — | ? | — | — | techno |
 | [Arturia FX Collection 6 Pro](https://blackoctopus-sound.com/product/arturia-fx-collection-6-pro/) | сэмплы/паки | $249.99 | $499 (−50%) | ? | — | — | lo-fi, ambient |
-| [Black Octopus Mega Vocal Bundle 2](https://blackoctopus-sound.com/product/black-octopus-mega-vocal-bundle-2/) | сэмплы/паки | $249 | — | ? | — | — | bass house, pop |
+| [Polyverse Filter Bundle](https://blackoctopus-sound.com/product/polyverse-filter-bundle/) | сэмплы/паки | $249 | — | ? | — | — | cinematic |
+| [Mega Guitar Bundle](https://blackoctopus-sound.com/product/mega-guitar-bundle/) | сэмплы/паки | $220.6 | — | ? | — | — | ambient |
 
 ## ADSR Sounds — бандлов 196 из 481 товаров
 
@@ -134,6 +134,7 @@
 | [LandR Super Bundle 2](https://www.adsrsounds.com/product/software/landr-super-bundle-2-plugin-bundle/) | сэмплы/паки | $199.5 | $399 (−50%) | ? | — | — | — |
 | [NoiseWorks Dynamic Bundle](https://www.adsrsounds.com/product/software/noiseworks-dynamic-bundle/) | сэмплы/паки | $199 | — | ? | — | — | — |
 | [V Collection 11 Intro](https://www.adsrsounds.com/product/software/arturia-v-collection-11-intro-plugin-suite/) | сэмплы/паки | $199 | — | ? | — | — | — |
+| [Creative FX Collection 2](https://www.adsrsounds.com/product/software/air-music-tech-creative-fx-collection-2-plugin-suite/) | сэмплы/паки | $199 | — | ? | — | — | — |
 | [Year One Collection](https://www.adsrsounds.com/product/software/cherry-audio-year-one-collection/) | сэмплы/паки | $199 | — | ? | — | — | — |
 | [United PRO Bundle](https://www.adsrsounds.com/product/software/united-plugins-united-pro-bundle/) | сэмплы/паки | $198.99 | $349 (−43%) | ? | — | — | — |
 | [NoiseWorks Vocal Bundle](https://www.adsrsounds.com/product/software/noiseworks-vocal-bundle/) | сэмплы/паки | $159 | — | ? | — | — | — |
@@ -148,7 +149,6 @@
 | [FX Collection 6 INTRO – Streamlined Essential Effects Bundle](https://www.adsrsounds.com/product/software/arturia-fx-collection-6-intro-streamlined-essential-effects-bundle/) | сэмплы/паки | $99 | — | ? | — | — | — |
 | [pure:bundle](https://www.adsrsounds.com/product/software/sonible-pure-bundle-multi-fx-bundle/) | сэмплы/паки | $99 | $179 (−45%) | ? | — | — | — |
 | [ADSR Drum Machine + 10 Expansions Bundle!](https://www.adsrsounds.com/product/comprised-bundle/adsr-drum-machine-10-expansions-bundle/) | сэмплы/паки | $99 | $329 (−70%) | ? | — | — | — |
-| [Soft Dreams Pop Vocals Bundle – Emotional & Soulful Pop Vocals](https://www.adsrsounds.com/product/presets/barbie-mak-soft-dreams-pop-vocals-bundle/) | пресеты | $89.99 | — | ? | — | — | pop |
 
 ## Sample Tools by Cr2 — бандлов 88 из 385 товаров
 
@@ -227,9 +227,9 @@
 
 ## Итог
 
-- Бандлов всего: 552, из них шаблонов/проектов: 83.
+- Бандлов всего: 554, из них шаблонов/проектов: 83.
 - Цена бандла шаблонов: медиана $88.38, частей в бандле: медиана 3, цена за 1 шаблон в бандле: медиана $48.5.
-- Скидка к сумме частей (где посчитать удалось): медиана −51% (бандлов с расчётом: 8).
+- Скидка к сумме частей (где посчитать удалось): медиана −51% (бандлов с расчётом: 9).
 - Скидка к «было» / заявленная в названии: медиана −60%; в house/techno: −61%, цена бандла house/techno: медиана $39.99.
 - Жанры бандлов: house 56 · trap 54 · techno 49 · pop 37 · melodic techno 29 · tech house 28 · hip hop 21 · cinematic 19 · ambient 18 · afro house 15
 

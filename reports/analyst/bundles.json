@@ -1,9 +1,9 @@
 {
- "date": "2026-11-27",
+ "date": "2026-11-30",
  "shops": [
   {
    "name": "Scraps Audio",
-   "catalog": 672,
+   "catalog": 673,
    "bundles": [
     {
      "shop": "Scraps Audio",
@@ -1455,6 +1455,66 @@
    "bundles": [
     {
      "shop": "Cymatics",
+     "title": "OMEGA - Production Suite",
+     "url": "https://cymatics.fm/products/omega-production-suite-offer",
+     "price": 297,
+     "was": 317,
+     "created": "2026-11-27",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": 6,
+     "genres": [],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Cymatics",
+     "title": "Analog Mega Bundle",
+     "url": "https://cymatics.fm/products/analog-mega-bundle",
+     "price": 127,
+     "was": null,
+     "created": "2026-11-27",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Cymatics",
+     "title": "Lofi Mega Collection",
+     "url": "https://cymatics.fm/products/lofi-mega-collection-offer",
+     "price": 5,
+     "was": 190,
+     "created": "2026-11-27",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": 97,
+     "genres": [],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Cymatics",
+     "title": "Vocals Mega Bundle",
+     "url": "https://cymatics.fm/products/vocals-mega-bundle-offer",
+     "price": 5,
+     "was": 393,
+     "created": "2026-11-27",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": 99,
+     "genres": [],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Cymatics",
      "title": "9 for $3 Fall Bundle",
      "url": "https://cymatics.fm/products/9-for-3-fall-bundle",
      "price": 3,
@@ -2620,36 +2680,6 @@
      "offWas": null,
      "genres": [],
      "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Cymatics",
-     "title": "WILLOW - Collection",
-     "url": "https://cymatics.fm/products/willow-collection",
-     "price": 35,
-     "was": 437,
-     "created": "2025-01-11",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 92,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Cymatics",
-     "title": "LUXE - Studio Collection",
-     "url": "https://cymatics.fm/products/luxe-studio-collection",
-     "price": 67,
-     "was": 482,
-     "created": "2025-01-06",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 86,
-     "genres": [],
-     "kind": "сэмплы/паки"
     }
    ]
   },
@@ -2711,7 +2741,7 @@
   },
   {
    "name": "Black Octopus",
-   "catalog": 390,
+   "catalog": 388,
    "bundles": [
     {
      "shop": "Black Octopus",
@@ -2997,28 +3027,6 @@
     },
     {
      "shop": "Black Octopus",
-     "title": "Leviathan Anthology Bundle (I-IV)",
-     "url": "https://blackoctopus-sound.com/product/leviathan-anthology-bundle-i-iv/",
-     "price": 299,
-     "was": null,
-     "created": "",
-     "items": 3,
-     "parts": [
-      "FL Studio $99",
-      "Leviathan 4 $24.75",
-      "Leviathan 3 $24.75"
-     ],
-     "sumParts": 148.5,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "dubstep",
-      "edm"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "Black Octopus",
      "title": "Leviathan Anthology Bundle (I-IV) – Bedroom Producers Blog",
      "url": "https://blackoctopus-sound.com/product/leviathan-anthology-bundle-i-iv-bedroom-producers-blog/",
      "price": 299,
@@ -3120,24 +3128,6 @@
      "genres": [
       "lo-fi",
       "ambient"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Black Octopus Mega Vocal Bundle 2",
-     "url": "https://blackoctopus-sound.com/product/black-octopus-mega-vocal-bundle-2/",
-     "price": 249,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "bass house",
-      "pop"
      ],
      "kind": "сэмплы/паки"
     },
@@ -3371,23 +3361,6 @@
      "offWas": 47,
      "genres": [],
      "kind": "пресеты"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Mega Ambient Bundle",
-     "url": "https://blackoctopus-sound.com/product/mega-ambient-bundle/",
-     "price": 142,
-     "was": 568,
-     "created": "",
-     "items": 20,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 75,
-     "genres": [
-      "ambient"
-     ],
-     "kind": "сэмплы/паки"
     },
     {
      "shop": "Black Octopus",
@@ -3688,6 +3661,28 @@
     },
     {
      "shop": "Black Octopus",
+     "title": "Leviathan Anthology Bundle (I-IV)",
+     "url": "https://blackoctopus-sound.com/product/leviathan-anthology-bundle-i-iv/",
+     "price": 60,
+     "was": 299,
+     "created": "",
+     "items": 3,
+     "parts": [
+      "FL Studio $99",
+      "Leviathan 4 $24.75",
+      "Leviathan 3 $24.75"
+     ],
+     "sumParts": 148.5,
+     "offParts": 60,
+     "offWas": 80,
+     "genres": [
+      "dubstep",
+      "edm"
+     ],
+     "kind": "пресеты"
+    },
+    {
+     "shop": "Black Octopus",
      "title": "StormDrum 2 Pro Bundle",
      "url": "https://blackoctopus-sound.com/product/stormdrum-2-pro-bundle/",
      "price": 59,
@@ -3817,6 +3812,41 @@
       "techno"
      ],
      "kind": "шаблоны/проекты"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Mega Ambient Bundle",
+     "url": "https://blackoctopus-sound.com/product/mega-ambient-bundle/",
+     "price": 30,
+     "was": 568,
+     "created": "",
+     "items": 20,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": 95,
+     "genres": [
+      "ambient"
+     ],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Black Octopus Mega Vocal Bundle 2",
+     "url": "https://blackoctopus-sound.com/product/black-octopus-mega-vocal-bundle-2/",
+     "price": 30,
+     "was": 249,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": 88,
+     "genres": [
+      "bass house",
+      "pop"
+     ],
+     "kind": "сэмплы/паки"
     },
     {
      "shop": "Black Octopus",
@@ -4665,6 +4695,21 @@
     },
     {
      "shop": "ADSR Sounds",
+     "title": "Creative FX Collection 2",
+     "url": "https://www.adsrsounds.com/product/software/air-music-tech-creative-fx-collection-2-plugin-suite/",
+     "price": 199,
+     "was": null,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "ADSR Sounds",
      "title": "Year One Collection",
      "url": "https://www.adsrsounds.com/product/software/cherry-audio-year-one-collection/",
      "price": 199,
@@ -5368,21 +5413,6 @@
      "sumParts": null,
      "offParts": null,
      "offWas": 80,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Creative FX Collection 2",
-     "url": "https://www.adsrsounds.com/product/software/air-music-tech-creative-fx-collection-2-plugin-suite/",
-     "price": 44,
-     "was": 199,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 78,
      "genres": [],
      "kind": "сэмплы/паки"
     },
@@ -9292,7 +9322,7 @@
   }
  ],
  "summary": {
-  "bundles": 552,
+  "bundles": 554,
   "templateBundles": 83,
   "medPrice": 88.38,
   "medItems": 3,
