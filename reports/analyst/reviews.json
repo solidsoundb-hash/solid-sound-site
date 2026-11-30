@@ -1,10 +1,189 @@
 {
- "date": "2026-11-27",
+ "date": "2026-11-30",
  "mode": "run",
  "shops": [
   {
    "name": "Black Octopus",
    "reviews": [
+    {
+     "product": "Monster Kicks V1",
+     "rating": 5,
+     "date": "2026-11-28",
+     "verified": true,
+     "gist": "I started without knowing anything; I just kept at it every day, and that’s how I reached this point.",
+     "themes": []
+    },
+    {
+     "product": "Acoustic Indie Rhythms",
+     "rating": 4,
+     "date": "2026-11-28",
+     "verified": true,
+     "gist": "It is a bit more \"atmospherical\" and \"folkish\" than what I would call indie, but good sounds anyway",
+     "themes": [
+      "звук/качество"
+     ]
+    },
+    {
+     "product": "Breaks by AK & Andrew Applepie",
+     "rating": 5,
+     "date": "2026-11-28",
+     "verified": true,
+     "gist": "Great pack for chopping, overall very lively and good sounding",
+     "themes": [
+      "звук/качество"
+     ]
+    },
+    {
+     "product": "Drums Through the Eras by Influx Studios",
+     "rating": 5,
+     "date": "2026-11-28",
+     "verified": true,
+     "gist": "Very usable sounds for rock/pop instrument based productions.",
+     "themes": [
+      "звук/качество"
+     ]
+    },
+    {
+     "product": "Just Organic Shakers",
+     "rating": 5,
+     "date": "2026-11-28",
+     "verified": true,
+     "gist": "Literally that: good sounding shakers",
+     "themes": [
+      "звук/качество"
+     ]
+    },
+    {
+     "product": "Tropical Funk by Basement Freaks",
+     "rating": 4,
+     "date": "2026-11-28",
+     "verified": true,
+     "gist": "Samples are good; I would just not call it \"tropical funk\"",
+     "themes": [
+      "midi/stems"
+     ]
+    },
+    {
+     "product": "Batteria Campeon by Basement Freaks",
+     "rating": 5,
+     "date": "2026-11-28",
+     "verified": true,
+     "gist": "The fact that it contains loops of individual instruments makes it perfect for layering tropical/latin/samba sounds",
+     "themes": [
+      "звук/качество"
+     ]
+    },
+    {
+     "product": "Basement Freaks Presents Latin American Percussion",
+     "rating": 5,
+     "date": "2026-11-28",
+     "verified": true,
+     "gist": "Love it, but you have to know what you are doing to layer it well, it is very specific",
+     "themes": []
+    },
+    {
+     "product": "Organic Disco By Basement Freaks",
+     "rating": 5,
+     "date": "2026-11-28",
+     "verified": true,
+     "gist": "Shaggy and dancy",
+     "themes": []
+    },
+    {
+     "product": "Spaghetti Trumpet by Basement Freaks",
+     "rating": 5,
+     "date": "2026-11-28",
+     "verified": true,
+     "gist": "Very good and high quality sounds",
+     "themes": [
+      "звук/качество"
+     ]
+    },
+    {
+     "product": "Basement Freaks Presents Argonautica – Kemençe of the Black Sea",
+     "rating": 5,
+     "date": "2026-11-27",
+     "verified": true,
+     "gist": "Another winner from Basement Freaks if you're looking for that Mediterranean sound",
+     "themes": [
+      "звук/качество"
+     ]
+    },
+    {
+     "product": "Samsara Goa Trance by Blackwarp",
+     "rating": 5,
+     "date": "2026-11-27",
+     "verified": true,
+     "gist": "Not super into Trance but there's some winning sounds in here",
+     "themes": [
+      "звук/качество"
+     ]
+    },
+    {
+     "product": "Basement Freaks Presents Calcutta Bamboo",
+     "rating": 5,
+     "date": "2026-11-27",
+     "verified": true,
+     "gist": "I have a harder time using woodwinds in my songs, but these are high quality",
+     "themes": [
+      "звук/качество",
+      "быстро/готовый трек"
+     ]
+    },
+    {
+     "product": "Live Electro Swing by High Step Society",
+     "rating": 5,
+     "date": "2026-11-27",
+     "verified": true,
+     "gist": "So happy this one exists, the genre might be a bit dated now and not that popular but it's fun to make",
+     "themes": []
+    },
+    {
+     "product": "Mystical Indian Percussion by KV Balakrishnan",
+     "rating": 5,
+     "date": "2026-11-27",
+     "verified": true,
+     "gist": "Good quality with a decent variety.",
+     "themes": [
+      "звук/качество"
+     ]
+    },
+    {
+     "product": "Basement Freaks Presents Middle East Guitars",
+     "rating": 5,
+     "date": "2026-11-27",
+     "verified": true,
+     "gist": "I really like this pack for exactly what it says. You need middle eastern guitars, you get middle eastern guitars.",
+     "themes": []
+    },
+    {
+     "product": "Funk and Soul Starter Deck",
+     "rating": 5,
+     "date": "2026-11-27",
+     "verified": true,
+     "gist": "If you need to start filling in your library and want to make funk, nudisco etc, this is a good place to start",
+     "themes": []
+    },
+    {
+     "product": "Minimal Jump Up by Blackwarp",
+     "rating": 5,
+     "date": "2026-11-27",
+     "verified": true,
+     "gist": "Great samples, not only for jump up, but really any genre of dnb if cut well!",
+     "themes": [
+      "midi/stems"
+     ]
+    },
+    {
+     "product": "1K Golden Breaks by Neighborhood Productions",
+     "rating": 5,
+     "date": "2026-11-27",
+     "verified": true,
+     "gist": "Tones & cuts you'd find on any classic break pack worth its name - this one is heavy with tons of variety!",
+     "themes": [
+      "цена/выгода"
+     ]
+    },
     {
      "product": "Divine Vocal Lullabies by KV Balakrishnan",
      "rating": 5,
@@ -1157,178 +1336,37 @@
       "звук/качество",
       "midi/stems"
      ]
-    },
-    {
-     "product": "RS – Ambient House Tools",
-     "rating": 5,
-     "date": "2026-10-16",
-     "verified": true,
-     "gist": "Very good indeed",
-     "themes": []
-    },
-    {
-     "product": "Mystical Indian Percussion by KV Balakrishnan",
-     "rating": 5,
-     "date": "2026-10-15",
-     "verified": true,
-     "gist": "Great for adding exotic textures!",
-     "themes": []
-    },
-    {
-     "product": "Trident Tech",
-     "rating": 5,
-     "date": "2026-10-15",
-     "verified": true,
-     "gist": "Whoopin techno",
-     "themes": []
-    },
-    {
-     "product": "Lunar – Progressive Techno Presets for Serum 2 by Imaginate Sound",
-     "rating": 5,
-     "date": "2026-10-15",
-     "verified": true,
-     "gist": "Will make use of",
-     "themes": []
-    },
-    {
-     "product": "Ear Candy FX Bundle",
-     "rating": 5,
-     "date": "2026-10-15",
-     "verified": true,
-     "gist": "Good candy",
-     "themes": []
-    },
-    {
-     "product": "Deep Sea Dubstep by Screamarts",
-     "rating": 5,
-     "date": "2026-10-15",
-     "verified": true,
-     "gist": "Dark pristine",
-     "themes": []
-    },
-    {
-     "product": "Woodwinds Of The World",
-     "rating": 5,
-     "date": "2026-10-15",
-     "verified": true,
-     "gist": "Good blow",
-     "themes": []
-    },
-    {
-     "product": "Mystical Indian Percussion by KV Balakrishnan",
-     "rating": 5,
-     "date": "2026-10-15",
-     "verified": true,
-     "gist": "Very mystical",
-     "themes": []
-    },
-    {
-     "product": "Free 1GB of Black Octopus Samples",
-     "rating": 5,
-     "date": "2026-10-14",
-     "verified": true,
-     "gist": "Nice",
-     "themes": []
-    },
-    {
-     "product": "1GB of Free Samples From Black Octopus Sound",
-     "rating": 5,
-     "date": "2026-10-14",
-     "verified": true,
-     "gist": "Excellentt",
-     "themes": []
-    },
-    {
-     "product": "1 GB of Free Samples From Black Octopus Sound",
-     "rating": 5,
-     "date": "2026-10-14",
-     "verified": true,
-     "gist": "Great",
-     "themes": []
-    },
-    {
-     "product": "Hyperbits + Black Octopus Sound Collaboration FREE Pack",
-     "rating": 5,
-     "date": "2026-10-14",
-     "verified": true,
-     "gist": "Good",
-     "themes": []
-    },
-    {
-     "product": "Event Horizon for John Bowen Solaris",
-     "rating": 5,
-     "date": "2026-10-14",
-     "verified": true,
-     "gist": "Sounds Good",
-     "themes": [
-      "звук/качество"
-     ]
-    },
-    {
-     "product": "Macrosurfing – 200 Serum Wavetables by Psymbionic",
-     "rating": 5,
-     "date": "2026-10-14",
-     "verified": true,
-     "gist": "Nice",
-     "themes": []
-    },
-    {
-     "product": "Magnetic Mag x Black Octopus Sound – Elements of House – FREE PACK",
-     "rating": 5,
-     "date": "2026-10-14",
-     "verified": true,
-     "gist": "Cool",
-     "themes": []
-    },
-    {
-     "product": "Free Indian Instrument Samples",
-     "rating": 5,
-     "date": "2026-10-14",
-     "verified": true,
-     "gist": "Good",
-     "themes": []
-    },
-    {
-     "product": "Hollywood Fantasy Orchestra",
-     "rating": 5,
-     "date": "2026-10-14",
-     "verified": true,
-     "gist": "Haven't used as of yet, I am looking forward to the creation of works.......",
-     "themes": []
-    },
-    {
-     "product": "SOR Ultimate Bundle",
-     "rating": 5,
-     "date": "2026-10-14",
-     "verified": true,
-     "gist": "There are too many good bits and bobs in this bundle to cover. It's a great collection of sounds, plinks, plops and everything else at a ridiculous discount. Much worth the buy.",
-     "themes": [
-      "звук/качество",
-      "цена/выгода"
-     ]
-    },
-    {
-     "product": "Ilkay Sencan’s Secret LAB Vol.1",
-     "rating": 5,
-     "date": "2026-10-14",
-     "verified": true,
-     "gist": "Got this on sale, and have found the Serum presets quite useful. Enough to buy Vol 2 which has equally great presets. I recommend this pack for anyone interested, as well as vol 2.",
-     "themes": [
-      "midi/stems",
-      "просят ещё такого"
-     ]
     }
    ],
    "themes": {
-    "просят ещё такого": 5,
-    "звук/качество": 42,
-    "midi/stems": 6,
+    "звук/качество": 50,
+    "midi/stems": 7,
+    "быстро/готовый трек": 3,
     "цена/выгода": 4,
-    "быстро/готовый трек": 2,
+    "просят ещё такого": 4,
     "файлы/версия/проблемы": 2
    },
    "low": 2,
    "products": {
+    "Monster Kicks V1": 1,
+    "Acoustic Indie Rhythms": 1,
+    "Breaks by AK & Andrew Applepie": 1,
+    "Drums Through the Eras by Influx Studios": 1,
+    "Just Organic Shakers": 1,
+    "Tropical Funk by Basement Freaks": 1,
+    "Batteria Campeon by Basement Freaks": 1,
+    "Basement Freaks Presents Latin American Percussion": 1,
+    "Organic Disco By Basement Freaks": 1,
+    "Spaghetti Trumpet by Basement Freaks": 1,
+    "Basement Freaks Presents Argonautica – Kemençe of the Black Sea": 1,
+    "Samsara Goa Trance by Blackwarp": 2,
+    "Basement Freaks Presents Calcutta Bamboo": 1,
+    "Live Electro Swing by High Step Society": 2,
+    "Mystical Indian Percussion by KV Balakrishnan": 2,
+    "Basement Freaks Presents Middle East Guitars": 1,
+    "Funk and Soul Starter Deck": 2,
+    "Minimal Jump Up by Blackwarp": 1,
+    "1K Golden Breaks by Neighborhood Productions": 2,
     "Divine Vocal Lullabies by KV Balakrishnan": 11,
     "City Pop Night Drive": 1,
     "Latina House Vocals": 1,
@@ -1336,7 +1374,6 @@
     "Minimal Ambient Percussion by AK": 1,
     "Modern DNB For Pigments by ARTFX": 1,
     "AMB – Artist Pack": 1,
-    "1K Golden Breaks by Neighborhood Productions": 1,
     "Dusk – Future Garage & Chillstep": 1,
     "Old School Love": 1,
     "Deep Tech Bundle": 1,
@@ -1345,10 +1382,8 @@
     "Techno Bundle 2": 1,
     "Cinematic Indian Loops": 1,
     "Stephane Deschezeaux Rare Funk Collection 2": 1,
-    "Live Electro Swing by High Step Society": 1,
     "Chop Shop Techno Bundle": 1,
     "Tech House Bundle 2": 1,
-    "Funk and Soul Starter Deck": 1,
     "Vocal Atmospheres by Amy Kirkpatrick": 1,
     "Vocal Atmospheres by Holly Drummond": 1,
     "Basement Freaks presents Spaghetti Western Psychedelia": 1,
@@ -1368,14 +1403,14 @@
     "Bitcrushed Foley by AK": 1,
     "Ambix 2 – Ambient Tools & Foley": 1,
     "Ambient Jungle Volume 2 by Blackwarp": 1,
-    "Woodwinds Of The World": 2,
+    "Woodwinds Of The World": 1,
     "Ambient Garage & Techno": 1,
     "Vocal Atmospheres Bundle": 2,
     "Leviathan 4": 1,
     "Landscapes – Experimental Garage": 1,
     "Mirrors – Dark Ambient & Cinematic": 1,
     "Ambix – Ambient Tools & Foley": 1,
-    "Free 1GB of Black Octopus Samples": 5,
+    "Free 1GB of Black Octopus Samples": 4,
     "XLN RC-20 Retro Color V2": 1,
     "Soulful Drum and Bass": 1,
     "FL Studio": 2,
@@ -1385,18 +1420,17 @@
     "Organic Elements": 1,
     "Deep Tech Mood": 1,
     "Melodic & Dark Techno 2": 1,
-    "Free Indian Instrument Samples": 5,
-    "Magnetic Mag x Black Octopus Sound – Elements of House – FREE PACK": 5,
-    "Hyperbits + Black Octopus Sound Collaboration FREE Pack": 4,
-    "Event Horizon for John Bowen Solaris": 2,
-    "Macrosurfing – 200 Serum Wavetables by Psymbionic": 2,
+    "Free Indian Instrument Samples": 4,
+    "Magnetic Mag x Black Octopus Sound – Elements of House – FREE PACK": 4,
+    "Hyperbits + Black Octopus Sound Collaboration FREE Pack": 3,
+    "Event Horizon for John Bowen Solaris": 1,
+    "Macrosurfing – 200 Serum Wavetables by Psymbionic": 1,
     "The Karen – Angry Vocal Samples": 3,
-    "1 GB of Free Samples From Black Octopus Sound": 4,
-    "1GB of Free Samples From Black Octopus Sound": 5,
+    "1 GB of Free Samples From Black Octopus Sound": 3,
+    "1GB of Free Samples From Black Octopus Sound": 4,
     "MoBlack Records Presents Afro House Collection": 1,
     "Carbon – Melodic Techno": 1,
     "Rezonance – Melodic Techno": 1,
-    "Samsara Goa Trance by Blackwarp": 1,
     "Psychedelic Voyage by Futuretone": 1,
     "Psytrance Reflection": 1,
     "Euphorbia for Thorn by Protoculture": 1,
@@ -1404,7 +1438,6 @@
     "Solar – Progressive Techno Samples by Imaginate Sound": 1,
     "Pure Analog Sweeps III": 1,
     "Isolate by iamhill – Sample Pack": 1,
-    "Mystical Indian Percussion by KV Balakrishnan": 3,
     "Wicked Drum Hits 2": 1,
     "Neurofunk Machinery Vol 3": 1,
     "Neurofunk Machinery Vol. 4": 1,
@@ -1427,15 +1460,7 @@
     "SOR – Deep Organic Dirty": 1,
     "RS – Deep Techno": 1,
     "RS – Melodic Elements 05 – Analog Chords": 1,
-    "Tranquil Liquid DnB by Imaginate": 1,
-    "RS – Ambient House Tools": 1,
-    "Trident Tech": 1,
-    "Lunar – Progressive Techno Presets for Serum 2 by Imaginate Sound": 1,
-    "Ear Candy FX Bundle": 1,
-    "Deep Sea Dubstep by Screamarts": 1,
-    "Hollywood Fantasy Orchestra": 1,
-    "SOR Ultimate Bundle": 1,
-    "Ilkay Sencan’s Secret LAB Vol.1": 1
+    "Tranquil Liquid DnB by Imaginate": 1
    }
   }
  ]
