@@ -539,7 +539,7 @@
   },
   "live-set-start-to-finish-academy": {
    "t": "Live Set Start To Finish Academy",
-   "p": 194,
+   "p": 247,
    "cmp": 0
   },
   "masterclass-becoming-monolink": {
@@ -1539,6 +1539,691 @@
   }
  },
  "Cymatics": {
+  "ember-ear-candy": {
+   "t": "Ember - Ear Candy",
+   "p": 0,
+   "cmp": 0
+  },
+  "crimson-percussion-loops": {
+   "t": "Crimson - Percussion Loops",
+   "p": 0,
+   "cmp": 0
+  },
+  "auburn-hihat-loops-midi": {
+   "t": "Auburn - Hihat Loops & MIDI",
+   "p": 0,
+   "cmp": 0
+  },
+  "cinder-midi": {
+   "t": "Cinder - MIDI",
+   "p": 0,
+   "cmp": 0
+  },
+  "bronze-vocal-loops": {
+   "t": "Bronze - Vocal Loops",
+   "p": 0,
+   "cmp": 0
+  },
+  "velour-drum-loops": {
+   "t": "Velour - Drum Loops",
+   "p": 0,
+   "cmp": 0
+  },
+  "sepia-melodies": {
+   "t": "Sepia - Melodies",
+   "p": 0,
+   "cmp": 0
+  },
+  "pedalbox-pro": {
+   "t": "PEDALBOX Pro",
+   "p": 67,
+   "cmp": 0
+  },
+  "pedalbox": {
+   "t": "PEDALBOX",
+   "p": 47,
+   "cmp": 0
+  },
+  "bayse-pro": {
+   "t": "BAYSE Pro",
+   "p": 47,
+   "cmp": 0
+  },
+  "bayse": {
+   "t": "BAYSE",
+   "p": 37,
+   "cmp": 0
+  },
+  "mirage-vocal-collection-free": {
+   "t": "Mirage - Vocal Collection",
+   "p": 0,
+   "cmp": 0
+  },
+  "legends-placement-pack-free": {
+   "t": "Legends - Placement Pack",
+   "p": 0,
+   "cmp": 0
+  },
+  "sizzle-hihat-midi-loops-free": {
+   "t": "Sizzle - Hihat MIDI & Loops",
+   "p": 0,
+   "cmp": 0
+  },
+  "lofi-mega-collection-offer": {
+   "t": "Lofi Mega Collection",
+   "p": 5,
+   "cmp": 190
+  },
+  "vocals-mega-bundle-offer": {
+   "t": "Vocals Mega Bundle",
+   "p": 5,
+   "cmp": 393
+  },
+  "omega-production-suite-offer": {
+   "t": "OMEGA - Production Suite",
+   "p": 297,
+   "cmp": 317
+  },
+  "impulse-percussion": {
+   "t": "Impulse - Percussion",
+   "p": 0,
+   "cmp": 0
+  },
+  "rogue-midi": {
+   "t": "Rogue - MIDI",
+   "p": 0,
+   "cmp": 0
+  },
+  "spawn-hihat-midi": {
+   "t": "Spawn - Hihat & MIDI",
+   "p": 0,
+   "cmp": 0
+  },
+  "voyage-bass": {
+   "t": "Voyage - Bass",
+   "p": 0,
+   "cmp": 0
+  },
+  "roses-ear-candy": {
+   "t": "Roses - Ear Candy",
+   "p": 0,
+   "cmp": 0
+  },
+  "midnight-drum-loops": {
+   "t": "Midnight - Drum Loops",
+   "p": 0,
+   "cmp": 0
+  },
+  "velvet-melodies": {
+   "t": "Velvet - Melodies",
+   "p": 0,
+   "cmp": 0
+  },
+  "slayer-production-suite-offer": {
+   "t": "SLAYER - Production Suite",
+   "p": 297,
+   "cmp": 1195
+  },
+  "phoenix-launch-edition-offer": {
+   "t": "PHOENIX - Launch Edition",
+   "p": 297,
+   "cmp": 1050
+  },
+  "predator-production-suite-offer": {
+   "t": "PREDATOR - Production Suite",
+   "p": 297,
+   "cmp": 1292
+  },
+  "ghost-production-suite-offer": {
+   "t": "GHOST - Production Suite",
+   "p": 297,
+   "cmp": 1445
+  },
+  "utopia-plugin-pro": {
+   "t": "UTOPIA Pro",
+   "p": 37,
+   "cmp": 0
+  },
+  "utopia-plugin": {
+   "t": "UTOPIA",
+   "p": 27,
+   "cmp": 0
+  },
+  "analog-mega-bundle": {
+   "t": "Analog Mega Bundle",
+   "p": 127,
+   "cmp": 0
+  },
+  "backbeat-pro": {
+   "t": "BACKBEAT Pro",
+   "p": 47,
+   "cmp": 0
+  },
+  "backbeat": {
+   "t": "BACKBEAT",
+   "p": 37,
+   "cmp": 0
+  },
+  "mystery-vol-18-moonlight-offer": {
+   "t": "Mystery Sample Pack Vol. 18 - Moonlight Edition",
+   "p": 5,
+   "cmp": 25
+  },
+  "mystery-vol-12-gold-offer": {
+   "t": "Mystery Sample Pack Vol. 12 - Gold Edition",
+   "p": 5,
+   "cmp": 25
+  },
+  "paradox-phonk-offer": {
+   "t": "PARADOX - Phonk Collection",
+   "p": 1,
+   "cmp": 40
+  },
+  "8-for-1-anniversary-bundle": {
+   "t": "8 for 8 Anniversary Bundle",
+   "p": 1,
+   "cmp": 200
+  },
+  "mystery-vol-24-gold-offer": {
+   "t": "Mystery Sample Pack Vol. 24 - Gold Edition",
+   "p": 5,
+   "cmp": 25
+  },
+  "ultimate-trap-bundle-offer": {
+   "t": "Ultimate - Trap Bundle",
+   "p": 1,
+   "cmp": 109
+  },
+  "9-for-3-fall-bundle": {
+   "t": "9 for $3 Fall Bundle",
+   "p": 3,
+   "cmp": 135
+  },
+  "legacy-mystery-gold-offer": {
+   "t": "Mystery Legacy Pack - Gold Edition",
+   "p": 5,
+   "cmp": 25
+  },
+  "omnichoir-pro": {
+   "t": "OMNICHOIR Pro",
+   "p": 67,
+   "cmp": 0
+  },
+  "omnichoir": {
+   "t": "OMNICHOIR",
+   "p": 47,
+   "cmp": 0
+  },
+  "spectre-pro": {
+   "t": "SPECTRE Pro",
+   "p": 25,
+   "cmp": 0
+  },
+  "spectre": {
+   "t": "SPECTRE",
+   "p": 0,
+   "cmp": 0
+  },
+  "luna-pro": {
+   "t": "LUNA Pro",
+   "p": 147,
+   "cmp": 0
+  },
+  "luna": {
+   "t": "LUNA",
+   "p": 97,
+   "cmp": 0
+  },
+  "ocean-pluck-2-pro": {
+   "t": "OCEAN PLUCK 2 Pro",
+   "p": 47,
+   "cmp": 0
+  },
+  "ocean-pluck-2": {
+   "t": "OCEAN PLUCK 2",
+   "p": 37,
+   "cmp": 0
+  },
+  "matrix-pro": {
+   "t": "MATRIX Pro",
+   "p": 47,
+   "cmp": 0
+  },
+  "matrix": {
+   "t": "MATRIX",
+   "p": 37,
+   "cmp": 0
+  },
+  "notebook-pro": {
+   "t": "NOTEBOOK Pro",
+   "p": 47,
+   "cmp": 0
+  },
+  "notebook": {
+   "t": "NOTEBOOK",
+   "p": 37,
+   "cmp": 0
+  },
+  "aura-pro": {
+   "t": "AURA Pro",
+   "p": 67,
+   "cmp": 0
+  },
+  "aura": {
+   "t": "AURA",
+   "p": 47,
+   "cmp": 0
+  },
+  "flame-pro": {
+   "t": "FLAME Pro",
+   "p": 25,
+   "cmp": 0
+  },
+  "flame": {
+   "t": "FLAME",
+   "p": 0,
+   "cmp": 0
+  },
+  "acid303-pro": {
+   "t": "ACID303 Pro",
+   "p": 47,
+   "cmp": 0
+  },
+  "acid303": {
+   "t": "ACID303",
+   "p": 37,
+   "cmp": 0
+  },
+  "venom-pro": {
+   "t": "VENOM Pro",
+   "p": 97,
+   "cmp": 0
+  },
+  "venom": {
+   "t": "VENOM",
+   "p": 67,
+   "cmp": 0
+  },
+  "bloom-pro": {
+   "t": "BLOOM Pro",
+   "p": 47,
+   "cmp": 0
+  },
+  "bloom": {
+   "t": "BLOOM",
+   "p": 37,
+   "cmp": 0
+  },
+  "201-tape-echo-pro": {
+   "t": "201 TAPE ECHO Pro",
+   "p": 25,
+   "cmp": 0
+  },
+  "201-tape-echo": {
+   "t": "201 TAPE ECHO",
+   "p": 0,
+   "cmp": 0
+  },
+  "octane-pro": {
+   "t": "OCTANE Pro",
+   "p": 25,
+   "cmp": 0
+  },
+  "octane": {
+   "t": "OCTANE",
+   "p": 0,
+   "cmp": 0
+  },
+  "mythos-pro": {
+   "t": "MYTHOS Pro",
+   "p": 25,
+   "cmp": 0
+  },
+  "mythos": {
+   "t": "MYTHOS",
+   "p": 0,
+   "cmp": 0
+  },
+  "osmora-pro": {
+   "t": "OSMORA Pro",
+   "p": 47,
+   "cmp": 0
+  },
+  "osmora": {
+   "t": "OSMORA",
+   "p": 37,
+   "cmp": 0
+  },
+  "syntax-pro": {
+   "t": "SYNTAX Pro",
+   "p": 25,
+   "cmp": 0
+  },
+  "syntax": {
+   "t": "SYNTAX",
+   "p": 0,
+   "cmp": 0
+  },
+  "slyde-plugin": {
+   "t": "SLYDE",
+   "p": 47,
+   "cmp": 0
+  },
+  "firestorm": {
+   "t": "Firestorm",
+   "p": 0,
+   "cmp": 0
+  },
+  "havoc": {
+   "t": "Havoc",
+   "p": 0,
+   "cmp": 0
+  },
+  "trap-demons-free": {
+   "t": "Trap Demons",
+   "p": 0,
+   "cmp": 0
+  },
+  "dystopia-launch-edition-free": {
+   "t": "Dystopia - Launch Edition",
+   "p": 0,
+   "cmp": 0
+  },
+  "analog-evolution": {
+   "t": "Analog Evolution",
+   "p": 0,
+   "cmp": 0
+  },
+  "dreams-production-suite-free": {
+   "t": "Dreams - Production Suite",
+   "p": 0,
+   "cmp": 0
+  },
+  "artist-series-bundle-free": {
+   "t": "Artist Series Bundle",
+   "p": 0,
+   "cmp": 0
+  },
+  "flavor-drum-loops-free": {
+   "t": "Flavor - Drum Loops",
+   "p": 0,
+   "cmp": 0
+  },
+  "2023-808-collection-free": {
+   "t": "2023 - 808 Collection",
+   "p": 0,
+   "cmp": 0
+  },
+  "2023-midi-collection-free": {
+   "t": "2023 - MIDI Collection",
+   "p": 0,
+   "cmp": 0
+  },
+  "2023-fx-samples-free": {
+   "t": "2023 - FX Samples",
+   "p": 0,
+   "cmp": 0
+  },
+  "2023-melody-collection-free": {
+   "t": "2023 - Melody Collection",
+   "p": 0,
+   "cmp": 0
+  },
+  "rumble-bass-multi-kit-free-2026": {
+   "t": "Rumble - Bass Multi-Kit",
+   "p": 0,
+   "cmp": 0
+  },
+  "cascade-vocal-loops-free": {
+   "t": "Cascade - Vocal Loops",
+   "p": 0,
+   "cmp": 0
+  },
+  "fusion-midi-collection-free": {
+   "t": "Fusion - MIDI Collection",
+   "p": 0,
+   "cmp": 0
+  },
+  "arcadia-bass-one-shots": {
+   "t": "Arcadia - Bass One Shots",
+   "p": 0,
+   "cmp": 0
+  },
+  "descent-trap-drum-kit-free": {
+   "t": "Descent - Trap Drum Kit",
+   "p": 0,
+   "cmp": 0
+  },
+  "shuffle-drums-for-house-free": {
+   "t": "Shuffle - Drums for House",
+   "p": 0,
+   "cmp": 0
+  },
+  "aurora-essential-edm-drum-kit-free-2026": {
+   "t": "Aurora - Essential EDM Drum Kit",
+   "p": 0,
+   "cmp": 0
+  },
+  "galaxy-tonal-ambience-textures-free": {
+   "t": "Galaxy - Tonal Ambience & Textures",
+   "p": 0,
+   "cmp": 0
+  },
+  "phoenix-vocal-loops-free": {
+   "t": "Phoenix - Vocal Loops",
+   "p": 0,
+   "cmp": 0
+  },
+  "solaris-808-bass": {
+   "t": "Solaris - 808 & Bass",
+   "p": 0,
+   "cmp": 0
+  },
+  "azura-drum-loops": {
+   "t": "Azura - Drum Loops",
+   "p": 0,
+   "cmp": 0
+  },
+  "pluto-drum-one-shots-free": {
+   "t": "Pluto - Drum One Shots",
+   "p": 0,
+   "cmp": 0
+  },
+  "risen-midi-compositions": {
+   "t": "Risen - MIDI Compositions",
+   "p": 0,
+   "cmp": 0
+  },
+  "descent-drum-kit": {
+   "t": "Descent - Drum Kit",
+   "p": 0,
+   "cmp": 0
+  },
+  "utopia-hip-hop-sample-pack": {
+   "t": "Utopia - Hip Hop Sample Pack",
+   "p": 0,
+   "cmp": 0
+  },
+  "dawgs-hip-hop-sample-pack-free": {
+   "t": "Dawgs - Hip Hop Sample Pack",
+   "p": 0,
+   "cmp": 0
+  },
+  "spices-hip-hop-sample-pack": {
+   "t": "Spices - Hip Hop Sample Pack",
+   "p": 0,
+   "cmp": 0
+  },
+  "jewel-vocal-loops": {
+   "t": "Jewel - Vocal Loops",
+   "p": 0,
+   "cmp": 0
+  },
+  "garnet-hihat-loops-midi": {
+   "t": "Garnet - Hihat Loops & MIDI",
+   "p": 0,
+   "cmp": 0
+  },
+  "wrld-hip-hop-sample-pack": {
+   "t": "WRLD - Hip Hop Sample Pack",
+   "p": 0,
+   "cmp": 0
+  },
+  "posty-post-malone-type-sample-pack": {
+   "t": "Posty - Post Malone Type Sample Pack",
+   "p": 0,
+   "cmp": 0
+  },
+  "ethereal-vocal-collection": {
+   "t": "Ethereal - Vocal Collection",
+   "p": 0,
+   "cmp": 0
+  },
+  "equinox-platinum-expansion-free-2026": {
+   "t": "Equinox - Platinum Expansion",
+   "p": 0,
+   "cmp": 0
+  },
+  "heartbreak-hip-hop-guitars-free": {
+   "t": "Heartbreak - Hip-Hop Guitars",
+   "p": 0,
+   "cmp": 0
+  },
+  "evolution-mystery-melodies": {
+   "t": "Evolution - Mystery Melodies",
+   "p": 0,
+   "cmp": 0
+  },
+  "evolution-guitar-melodies-free": {
+   "t": "Evolution - Guitar Melodies",
+   "p": 0,
+   "cmp": 0
+  },
+  "evolution-trap-melodies": {
+   "t": "Evolution - Trap Melodies",
+   "p": 0,
+   "cmp": 0
+  },
+  "evolution-rnb-melodies": {
+   "t": "Evolution - RnB Melodies",
+   "p": 0,
+   "cmp": 0
+  },
+  "unreal-sexy-drill-drum-loops": {
+   "t": "Unreal - Sexy Drill Drum Loops",
+   "p": 0,
+   "cmp": 0
+  },
+  "deceit-ear-candy": {
+   "t": "Deceit - Ear Candy",
+   "p": 0,
+   "cmp": 0
+  },
+  "spectral-vocal-loops": {
+   "t": "Spectral - Vocal Loops",
+   "p": 0,
+   "cmp": 0
+  },
+  "sultan-fx": {
+   "t": "Sultan - FX",
+   "p": 0,
+   "cmp": 0
+  },
+  "kings-ear-candy": {
+   "t": "Kings - Ear Candy",
+   "p": 0,
+   "cmp": 0
+  },
+  "triad-percussion-loops": {
+   "t": "Triad - Percussion Loops",
+   "p": 0,
+   "cmp": 0
+  },
+  "grand-hihat-loops-midi": {
+   "t": "Grand - Hihat Loops & MIDI",
+   "p": 0,
+   "cmp": 0
+  },
+  "motto-midi": {
+   "t": "Motto - MIDI",
+   "p": 0,
+   "cmp": 0
+  },
+  "roman-drum-loops": {
+   "t": "Roman - Drum Loops",
+   "p": 0,
+   "cmp": 0
+  },
+  "emperor-melodies": {
+   "t": "Emperor - Melodies",
+   "p": 0,
+   "cmp": 0
+  },
+  "vanish-ear-candy": {
+   "t": "Vanish - Ear Candy",
+   "p": 0,
+   "cmp": 0
+  },
+  "crystal-midi": {
+   "t": "Crystal - MIDI",
+   "p": 0,
+   "cmp": 0
+  },
+  "blizzard-percussion-loops": {
+   "t": "Blizzard - Percussion Loops",
+   "p": 0,
+   "cmp": 0
+  },
+  "rewind-hihat-loops-midi": {
+   "t": "Rewind - Hihat Loops & MIDI",
+   "p": 0,
+   "cmp": 0
+  },
+  "magic-808s": {
+   "t": "Magic - 808s",
+   "p": 0,
+   "cmp": 0
+  },
+  "scorch-drum-loops": {
+   "t": "Scorch - Drum Loops",
+   "p": 0,
+   "cmp": 0
+  },
+  "exodia-melodies": {
+   "t": "Exodia - Melodies",
+   "p": 0,
+   "cmp": 0
+  },
+  "analog-dreams-melody-creation-suite-free": {
+   "t": "Analog Dreams - Melody Creation Suite",
+   "p": 0,
+   "cmp": 0
+  },
+  "slyde-offer-bundle": {
+   "t": "SLYDE - Pro",
+   "p": 67,
+   "cmp": 0
+  },
+  "cobra-mystery-expansion": {
+   "t": "COBRA - Mystery Expansion",
+   "p": 25,
+   "cmp": 0
+  },
+  "cobra-platinum-expansion": {
+   "t": "COBRA - Platinum Expansion",
+   "p": 67,
+   "cmp": 0
+  },
+  "cobra-production-suite-payment-plan": {
+   "t": "COBRA - Production Suite - Payment Plan",
+   "p": 87,
+   "cmp": 2474
+  },
+  "cobra-production-suite": {
+   "t": "COBRA - Production Suite",
+   "p": 297,
+   "cmp": 2354
+  },
   "opal-drum-loops": {
    "t": "Opal - Drum Loops",
    "p": 0,
@@ -1565,7 +2250,7 @@
    "cmp": 0
   },
   "golden-hour-pro": {
-   "t": "GOLDEN HOUR - Early Access Bundle",
+   "t": "GOLDEN HOUR PRO",
    "p": 47,
    "cmp": 0
   },
@@ -1659,13 +2344,13 @@
    "p": 47,
    "cmp": 0
   },
-  "slyce-early-access-bundle": {
-   "t": "SLYCE - Early Access Bundle",
+  "slyce-bundle": {
+   "t": "SLYCE Bundle",
    "p": 37,
    "cmp": 0
   },
-  "crystal-early-access-bundle": {
-   "t": "CRYSTAL - Early Access Bundle",
+  "crystal-bundle": {
+   "t": "CRYSTAL Bundle",
    "p": 37,
    "cmp": 0
   },
@@ -1769,8 +2454,8 @@
    "p": 0,
    "cmp": 0
   },
-  "omnikey-early-access-bundle": {
-   "t": "OMNIKEY - Early Access Bundle",
+  "omnikey-bundle": {
+   "t": "OMNIKEY Bundle",
    "p": 47,
    "cmp": 0
   },
@@ -2101,691 +2786,6 @@
   },
   "empire-world-guitars": {
    "t": "Empire - World Guitars",
-   "p": 0,
-   "cmp": 0
-  },
-  "particles-percussion-loops": {
-   "t": "Particles - Percussion Loops",
-   "p": 0,
-   "cmp": 0
-  },
-  "hover-ear-candy": {
-   "t": "Hover - Ear Candy",
-   "p": 0,
-   "cmp": 0
-  },
-  "unbound-melody-loops": {
-   "t": "Unbound - Melody Loops",
-   "p": 0,
-   "cmp": 0
-  },
-  "horizon-drum-loops": {
-   "t": "Horizon - Drum Loops",
-   "p": 0,
-   "cmp": 0
-  },
-  "siege-midi-collection": {
-   "t": "Siege - MIDI Collection",
-   "p": 0,
-   "cmp": 0
-  },
-  "counter-drum-loops": {
-   "t": "Counter - Drum Loops",
-   "p": 0,
-   "cmp": 0
-  },
-  "barrage-percussion-loops": {
-   "t": "Barrage - Percussion Loops",
-   "p": 0,
-   "cmp": 0
-  },
-  "generations-2-2000s": {
-   "t": "Generations 2 - 2000s",
-   "p": 0,
-   "cmp": 0
-  },
-  "drill-gods-drum-loops": {
-   "t": "Drill Gods - Drum Loops",
-   "p": 0,
-   "cmp": 0
-  },
-  "drill-gods-vocal-loops": {
-   "t": "Drill Gods - Vocal Loops",
-   "p": 0,
-   "cmp": 0
-  },
-  "drill-gods-808s": {
-   "t": "Drill Gods - 808s",
-   "p": 0,
-   "cmp": 0
-  },
-  "generations-3-1990s": {
-   "t": "Generations 3 - 1990s",
-   "p": 0,
-   "cmp": 0
-  },
-  "apex-analog-drums": {
-   "t": "Apex - Analog Drums",
-   "p": 0,
-   "cmp": 0
-  },
-  "gameover-max": {
-   "t": "GAMEOVER Max",
-   "p": 35,
-   "cmp": 0
-  },
-  "gameover": {
-   "t": "GAMEOVER",
-   "p": 15,
-   "cmp": 0
-  },
-  "rwnd-pro": {
-   "t": "RWND Pro",
-   "p": 25,
-   "cmp": 0
-  },
-  "rwnd": {
-   "t": "RWND",
-   "p": 0,
-   "cmp": 0
-  },
-  "atlas-pro": {
-   "t": "ATLAS Pro",
-   "p": 35,
-   "cmp": 0
-  },
-  "atlas": {
-   "t": "ATLAS",
-   "p": 15,
-   "cmp": 0
-  },
-  "inferno-pro": {
-   "t": "INFERNO Pro",
-   "p": 45,
-   "cmp": 0
-  },
-  "inferno": {
-   "t": "INFERNO",
-   "p": 25,
-   "cmp": 0
-  },
-  "fan-pro": {
-   "t": "FAN Pro",
-   "p": 25,
-   "cmp": 0
-  },
-  "fan": {
-   "t": "FAN",
-   "p": 0,
-   "cmp": 0
-  },
-  "mantis-pro": {
-   "t": "MANTIS Pro",
-   "p": 25,
-   "cmp": 0
-  },
-  "mantis": {
-   "t": "MANTIS",
-   "p": 0,
-   "cmp": 0
-  },
-  "vanish-pro": {
-   "t": "VANISH Pro",
-   "p": 25,
-   "cmp": 0
-  },
-  "vanish": {
-   "t": "VANISH",
-   "p": 0,
-   "cmp": 0
-  },
-  "24k-pro": {
-   "t": "24K Pro",
-   "p": 35,
-   "cmp": 0
-  },
-  "cm-1b-pro": {
-   "t": "CM-1B Pro",
-   "p": 35,
-   "cmp": 0
-  },
-  "cm-1b": {
-   "t": "CM-1B",
-   "p": 15,
-   "cmp": 0
-  },
-  "paradigm-max": {
-   "t": "PARADIGM Max",
-   "p": 45,
-   "cmp": 0
-  },
-  "paradigm-lite": {
-   "t": "PARADIGM",
-   "p": 25,
-   "cmp": 0
-  },
-  "sketch-max": {
-   "t": "SKETCH Max",
-   "p": 35,
-   "cmp": 0
-  },
-  "night-drive-max": {
-   "t": "NIGHT DRIVE Max",
-   "p": 45,
-   "cmp": 0
-  },
-  "night-drive-lite": {
-   "t": "NIGHT DRIVE",
-   "p": 25,
-   "cmp": 0
-  },
-  "24k": {
-   "t": "24K",
-   "p": 15,
-   "cmp": 0
-  },
-  "monarch-max": {
-   "t": "MONARCH Max",
-   "p": 45,
-   "cmp": 0
-  },
-  "monarch-lite": {
-   "t": "MONARCH",
-   "p": 0,
-   "cmp": 0
-  },
-  "infinity-house-samplepack": {
-   "t": "Infinity House Samplepack",
-   "p": 97,
-   "cmp": 0
-  },
-  "cxdy-x-cymatics-collab-pack": {
-   "t": "CXDY x Cymatics - Collab Pack",
-   "p": 0,
-   "cmp": 0
-  },
-  "producer-royale-premium-contest-kit-ls": {
-   "t": "Producer Royale - Premium Contest Kit - LS",
-   "p": 25,
-   "cmp": 0
-  },
-  "producer-royale-free-contest-kit-ig": {
-   "t": "Producer Royale - Free Contest Kit - IG",
-   "p": 0,
-   "cmp": 0
-  },
-  "producer-royale-premium-contest-kit-ig": {
-   "t": "Producer Royale - Premium Contest Kit - IG",
-   "p": 25,
-   "cmp": 0
-  },
-  "sketch": {
-   "t": "SKETCH",
-   "p": 0,
-   "cmp": 0
-  },
-  "11-year-anniversary-gold-edition-usb-shipping": {
-   "t": "11 Year Anniversary: Gold Edition - USB Shipping",
-   "p": 0,
-   "cmp": 0
-  },
-  "producer-royale-free-contest-kit-a": {
-   "t": "Producer Royale - Free Contest Kit - A",
-   "p": 0,
-   "cmp": 0
-  },
-  "producer-royale-premium-contest-kit-a": {
-   "t": "Producer Royale - Premium Contest Kit - A",
-   "p": 25,
-   "cmp": 0
-  },
-  "producer-royale-premium-contest-kit": {
-   "t": "Producer Royale - Premium Contest Kit",
-   "p": 25,
-   "cmp": 0
-  },
-  "producer-royale-free-contest-kit": {
-   "t": "Producer Royale - Free Contest Kit",
-   "p": 0,
-   "cmp": 0
-  },
-  "ripple": {
-   "t": "RIPPLE",
-   "p": 0,
-   "cmp": 0
-  },
-  "entity": {
-   "t": "Entity",
-   "p": 0,
-   "cmp": 0
-  },
-  "journeys-launch-edition-1": {
-   "t": "Journeys - Launch Edition",
-   "p": 0,
-   "cmp": 575
-  },
-  "ultimate-trap-bundle-1": {
-   "t": "Ultimate - Trap Bundle",
-   "p": 0,
-   "cmp": 109
-  },
-  "exodus-various-drums": {
-   "t": "Exodus - Various Drums",
-   "p": 0,
-   "cmp": 0
-  },
-  "exodus-various-melodies": {
-   "t": "Exodus - Various Melodies",
-   "p": 0,
-   "cmp": 0
-  },
-  "chili-clip-max": {
-   "t": "Chili Clip MAX",
-   "p": 25,
-   "cmp": 0
-  },
-  "chili-clip": {
-   "t": "Chili Clip",
-   "p": 0,
-   "cmp": 0
-  },
-  "mystery-11-year-anniversary-gold-edition": {
-   "t": "Mystery - 11 Year Anniversary - Gold Edition",
-   "p": 297,
-   "cmp": 0
-  },
-  "mystery-11-year-anniversary-standard-edition": {
-   "t": "Mystery - 11 Year Anniversary - Standard Edition",
-   "p": 0,
-   "cmp": 0
-  },
-  "horizon": {
-   "t": "HORIZON",
-   "p": 0,
-   "cmp": 0
-  },
-  "drumpod-max": {
-   "t": "DrumPod MAX",
-   "p": 37,
-   "cmp": 0
-  },
-  "drumpod-lite": {
-   "t": "DrumPod Lite",
-   "p": 0,
-   "cmp": 0
-  },
-  "occular-max": {
-   "t": "OCCULAR MAX",
-   "p": 37,
-   "cmp": 0
-  },
-  "occular": {
-   "t": "OCCULAR",
-   "p": 15,
-   "cmp": 0
-  },
-  "pandora-plugin-1": {
-   "t": "PANDORA Plugin",
-   "p": 0,
-   "cmp": 0
-  },
-  "pandora-soundbanks-bonus-collection": {
-   "t": "PANDORA - Soundbanks + Bonus Collection",
-   "p": 47,
-   "cmp": 661
-  },
-  "daydream-max": {
-   "t": "DAYDREAM MAX",
-   "p": 47,
-   "cmp": 0
-  },
-  "daydream-lite": {
-   "t": "DAYDREAM Lite",
-   "p": 0,
-   "cmp": 0
-  },
-  "prism-max": {
-   "t": "PRISM MAX",
-   "p": 25,
-   "cmp": 0
-  },
-  "prism-1": {
-   "t": "PRISM",
-   "p": 0,
-   "cmp": 0
-  },
-  "radar-max": {
-   "t": "RADAR MAX",
-   "p": 37,
-   "cmp": 0
-  },
-  "radar": {
-   "t": "RADAR",
-   "p": 15,
-   "cmp": 0
-  },
-  "midi-printer-max": {
-   "t": "MIDI Printer MAX",
-   "p": 35,
-   "cmp": 0
-  },
-  "dream-cassette-max": {
-   "t": "Dream Cassette MAX",
-   "p": 37,
-   "cmp": 0
-  },
-  "dream-cassette": {
-   "t": "Dream Cassette",
-   "p": 0,
-   "cmp": 0
-  },
-  "gamma-pro": {
-   "t": "GAMMA PRO",
-   "p": 47,
-   "cmp": 0
-  },
-  "gamma-lite": {
-   "t": "GAMMA Lite",
-   "p": 15,
-   "cmp": 0
-  },
-  "hotline-max": {
-   "t": "HOTLINE MAX",
-   "p": 37,
-   "cmp": 0
-  },
-  "hotline": {
-   "t": "HOTLINE",
-   "p": 0,
-   "cmp": 0
-  },
-  "roam-delay-bonus-edition": {
-   "t": "ROAM DELAY - Bonus Edition",
-   "p": 50,
-   "cmp": 0
-  },
-  "roam-delay": {
-   "t": "ROAM DELAY",
-   "p": 30,
-   "cmp": 0
-  },
-  "mystery-11-year-anniversary-edition": {
-   "t": "Mystery - 11 Year Anniversary Edition",
-   "p": 0,
-   "cmp": 0
-  },
-  "duality-ambient-melodies": {
-   "t": "Duality - Ambient Melodies",
-   "p": 0,
-   "cmp": 0
-  },
-  "ripple-pop-guitars": {
-   "t": "Ripple - Pop Guitars",
-   "p": 0,
-   "cmp": 0
-  },
-  "evolution-guitar-melodies": {
-   "t": "Evolution - Guitar Melodies",
-   "p": 0,
-   "cmp": 0
-  },
-  "duality-vintage-melodies": {
-   "t": "Duality - Vintage Melodies",
-   "p": 0,
-   "cmp": 0
-  },
-  "destiny-analog-melodies": {
-   "t": "Destiny - Analog Melodies",
-   "p": 0,
-   "cmp": 0
-  },
-  "comet-drum-loops": {
-   "t": "Comet - Drum Loops",
-   "p": 0,
-   "cmp": 0
-  },
-  "phalanx-808-bass": {
-   "t": "Phalanx - 808 & Bass",
-   "p": 0,
-   "cmp": 0
-  },
-  "terra-trap-melodies": {
-   "t": "Terra - Trap Melodies",
-   "p": 0,
-   "cmp": 0
-  },
-  "whisper-melody-collection": {
-   "t": "Whisper - Melody Collection",
-   "p": 0,
-   "cmp": 0
-  },
-  "trinity-midi-collection": {
-   "t": "Trinity - MIDI Collection",
-   "p": 0,
-   "cmp": 0
-  },
-  "trinity-wet-percussion": {
-   "t": "Trinity - Wet Percussion",
-   "p": 0,
-   "cmp": 0
-  },
-  "casino-baby-keem-inspired-pack": {
-   "t": "Casino - Baby Keem Inspired Pack",
-   "p": 0,
-   "cmp": 0
-  },
-  "boom-n-drum-loops": {
-   "t": "BOOM’N - Drum Loops",
-   "p": 0,
-   "cmp": 0
-  },
-  "boomn-melodies": {
-   "t": "BOOM'N - Melodies",
-   "p": 0,
-   "cmp": 0
-  },
-  "octagon-don-toliver-pack": {
-   "t": "Octagon - Don Toliver Pack",
-   "p": 0,
-   "cmp": 0
-  },
-  "test-product-2": {
-   "t": "Test Product 2",
-   "p": 1,
-   "cmp": 0
-  },
-  "vintage-plugin-bundle-test": {
-   "t": "Vintage Plugin Bundle Test",
-   "p": 1,
-   "cmp": 0
-  },
-  "test-product-1": {
-   "t": "Test Product",
-   "p": 0,
-   "cmp": 0
-  },
-  "destiny-melody-loops-1": {
-   "t": "Destiny Melody Loops",
-   "p": 0,
-   "cmp": 0
-  },
-  "destiny-production-suite-1": {
-   "t": "DESTINY - Production Suite",
-   "p": 0,
-   "cmp": 1705
-  },
-  "dreams-production-suite": {
-   "t": "DREAMS - Production Suite",
-   "p": 67,
-   "cmp": 1200
-  },
-  "vintage-plugin-bundle": {
-   "t": "Vintage Plugin Bundle",
-   "p": 47,
-   "cmp": 0
-  },
-  "trace-life-recordings": {
-   "t": "Trace - Life Recordings",
-   "p": 0,
-   "cmp": 17
-  },
-  "pharaoh-beta-pack-1": {
-   "t": "Pharaoh - Beta Pack",
-   "p": 0,
-   "cmp": 0
-  },
-  "paradox-3-vintage-drums": {
-   "t": "Paradox 3 - Vintage Drums",
-   "p": 0,
-   "cmp": 0
-  },
-  "paradox-3-vintage-melodies-1": {
-   "t": "Paradox 3 - Vintage Melodies",
-   "p": 0,
-   "cmp": 0
-  },
-  "paradox-3-vintage-midi": {
-   "t": "Paradox 3 - Vintage MIDI",
-   "p": 0,
-   "cmp": 0
-  },
-  "horizon-house-sample-pack": {
-   "t": "Horizon - House Sample Pack",
-   "p": 0,
-   "cmp": 0
-  },
-  "heaven-future-bass-melodies-1": {
-   "t": "Heaven - Future Bass Melodies",
-   "p": 0,
-   "cmp": 0
-  },
-  "prism": {
-   "t": "PRISM",
-   "p": 0,
-   "cmp": 0
-  },
-  "midi-printer": {
-   "t": "MIDI Printer",
-   "p": 15,
-   "cmp": 0
-  },
-  "solaris-808-bass-collection": {
-   "t": "Solaris - 808 & Bass Collection",
-   "p": 0,
-   "cmp": 0
-  },
-  "azura-drum-loop-collection": {
-   "t": "Azura - Drum Loop Collection",
-   "p": 0,
-   "cmp": 0
-  },
-  "pluto-drum-one-shots": {
-   "t": "Pluto -  Drum One Shots",
-   "p": 0,
-   "cmp": 0
-  },
-  "infinite-guitar-loops": {
-   "t": "Infinite - Guitar Loops",
-   "p": 0,
-   "cmp": 0
-  },
-  "2023-808-collection-1": {
-   "t": "2023 - 808 Collection",
-   "p": 0,
-   "cmp": 20
-  },
-  "caverns-percussion-kit": {
-   "t": "Caverns - Percussion Kit",
-   "p": 0,
-   "cmp": 15
-  },
-  "diamonds-hip-hop-samples": {
-   "t": "Diamonds – Hip Hop Samples",
-   "p": 0,
-   "cmp": 17
-  },
-  "journey-guitar-loops-1": {
-   "t": "Journey - Guitar Loops",
-   "p": 0,
-   "cmp": 47
-  },
-  "tsunami-house-sample-pack": {
-   "t": "Tsunami - House Sample Pack",
-   "p": 0,
-   "cmp": 15
-  },
-  "ultimate-basses": {
-   "t": "Ultimate - Basses Vol 1",
-   "p": 0,
-   "cmp": 17
-  },
-  "build-fx-bundle": {
-   "t": "Build FX Bundle",
-   "p": 15,
-   "cmp": 830
-  },
-  "paradise": {
-   "t": "PARADISE",
-   "p": 97,
-   "cmp": 830
-  },
-  "apocalypse-launch-edition-offer": {
-   "t": "Apocalypse - Launch Edition - Offer",
-   "p": 1,
-   "cmp": 702
-  },
-  "trap-demons": {
-   "t": "TRAP DEMONS",
-   "p": 97,
-   "cmp": 625
-  },
-  "8bit-retro-synthesizer-bonus-edition": {
-   "t": "8BIT - Retro Synthesizer - Bonus Edition",
-   "p": 25,
-   "cmp": 0
-  },
-  "relapse-bonus-edition": {
-   "t": "RELAPSE - Bonus Edition",
-   "p": 25,
-   "cmp": 0
-  },
-  "relapse": {
-   "t": "RELAPSE",
-   "p": 15,
-   "cmp": 0
-  },
-  "roam-reverb-bonus-edition": {
-   "t": "ROAM REVERB - Bonus Edition",
-   "p": 50,
-   "cmp": 0
-  },
-  "roam-reverb": {
-   "t": "ROAM REVERB",
-   "p": 30,
-   "cmp": 0
-  },
-  "equinox-ambient-melodies": {
-   "t": "Equinox - Ambient Melodies",
-   "p": 0,
-   "cmp": 0
-  },
-  "aether-guitar-melodies": {
-   "t": "Aether - Guitar Melodies",
-   "p": 0,
-   "cmp": 0
-  },
-  "amber-premium-melodies": {
-   "t": "Amber - Premium Melodies",
-   "p": 0,
-   "cmp": 0
-  },
-  "mirage-lofi-one-shots": {
-   "t": "Mirage - Lofi One Shots",
-   "p": 0,
-   "cmp": 0
-  },
-  "gems-vol-6-future-rnb-melodies": {
-   "t": "Gems Vol. 6 - Future RnB Melodies",
    "p": 0,
    "cmp": 0
   }

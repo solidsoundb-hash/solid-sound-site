@@ -1,4 +1,4 @@
-# Еженедельный отчёт ботов — 2026-11-23
+# Еженедельный отчёт ботов — 2026-11-30
 
 Что делать: ⚠️ и 💡 — задачи; ⏸ — бот ждёт доступа (см. `docs/bots.md`). Скорость — `speed/latest.md`, баги — `qa/latest/report.md`.
 
@@ -23,19 +23,20 @@
 - **Scraps Audio (Ableton templates)**: товаров 57, цены 2–30 (медиана 15), со скидкой 0
   - без изменений
 - **Production Music Live**: товаров 250, цены 24.9–997 (медиана 57), со скидкой 17
-  - без изменений
-- **Cymatics**: товаров 250, цены 1–297 (медиана 25), со скидкой 16
-  - без изменений
+  - 💲 изменили цену: Live Set Start To Finish Academy 194 → 247
+- **Cymatics**: товаров 250, цены 1–297 (медиана 37), со скидкой 17
+  - 🆕 новые: [Ember - Ear Candy](https://cymatics.fm/products/ember-ear-candy) (0), [Crimson - Percussion Loops](https://cymatics.fm/products/crimson-percussion-loops) (0), [Auburn - Hihat Loops & MIDI](https://cymatics.fm/products/auburn-hihat-loops-midi) (0), [Cinder - MIDI](https://cymatics.fm/products/cinder-midi) (0), [Bronze - Vocal Loops](https://cymatics.fm/products/bronze-vocal-loops) (0), [Velour - Drum Loops](https://cymatics.fm/products/velour-drum-loops) (0), [Sepia - Melodies](https://cymatics.fm/products/sepia-melodies) (0), [PEDALBOX Pro](https://cymatics.fm/products/pedalbox-pro) (67) и ещё 132
+  - убрали: 140
 
 _Для решения: если конкуренты массово снижают цены или запускают акцию — подумать о своей акции или бандле._
 
 ## 📅 Акции и поводы на ближайшие 5 недель
 
-- **27.11** — Black Friday — главная распродажа года (готовить за 2 недели: баннер, письма, соцсети) (через 4 дн.)
-- **30.11** — Cyber Monday (через 7 дн.)
-- **01.12** — Старт «Black Month» / Cyber Monday (через 8 дн.)
-- **15.12** — Подарки к Рождеству — сертификаты, бандлы (через 22 дн.)
-- **26.12** — Boxing Day / итоги года — распродажа остатков (через 33 дн.)
+- **30.11** — Cyber Monday (через 0 дн.)
+- **01.12** — Старт «Black Month» / Cyber Monday (через 1 дн.)
+- **15.12** — Подарки к Рождеству — сертификаты, бандлы (через 15 дн.)
+- **26.12** — Boxing Day / итоги года — распродажа остатков (через 26 дн.)
+- **01.01** — Новый год — подборки «старт года», скидка на бандлы (через 32 дн.)
 
 Сейчас на сайте акция: «SALE».
 
@@ -48,13 +49,13 @@ _Для решения: если конкуренты массово снижа�
 | Плагин | Стоит | Новая |
 |---|---|---|
 | Advanced Custom Fields | 6.8.10 | 6.8.12 |
-| AI Engine | 3.9.0 | 3.9.5 |
+| AI Engine | 3.9.0 | 3.9.7 |
 | Amazon Pay for WooCommerce | 2.6.2 | 2.6.4 |
 | Brevo | 3.3.5 | 3.3.6 |
 | Category Order and Taxonomy Terms Order | 2.0 | 2.1 |
 | FileBird | 4.9.3 | 6.5.9 |
 | FluentSMTP | 2.4.1 | 2.4.5 |
-| Google for WooCommerce | 3.9.6 | 3.10.1 |
+| Google for WooCommerce | 3.9.6 | 3.11.0 |
 | Jetpack CRM | 6.8.5 | 6.8.7 |
 | Meta for WooCommerce | 3.7.8 | 3.7.9 |
 | Polylang | 3.8.11 | 3.9.2 |
