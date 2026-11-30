@@ -1,4 +1,4 @@
-# Утренняя сводка поддержки — 2026-11-29 05:26 UTC (за 24 ч)
+# Утренняя сводка поддержки — 2026-11-30 05:40 UTC (за 24 ч)
 
 **Сделать сегодня:** неоплаченных заказов нет; новые темы на форуме — ответить.
 
@@ -6,22 +6,24 @@
 _Новых заказов нет._
 
 ## Корзина без заказа (Solid Stats, последний день)
-_нет данных_
+2026-11-30: товар 0 → корзина 0 → оформление 0 → «спасибо» 0; заказов 0.
 
 ## Форум — темы (10, новых 10)
-- 🆕 RE: Hi, I'm Warnxhku &#x1f44b; (2026-11-29) — https://solid-sound.net/en/community/say-hi/hi-im-warnxhku-%f0%9f%91%8b/
-- 🆕 Hi, I'm Warnxhku &#x1f44b; (2026-11-29) — https://solid-sound.net/en/community/say-hi/hi-im-warnxhku-%f0%9f%91%8b/
-- 🆕 RE: Hi, I'm Lena &#x1f44b; (2026-11-29) — https://solid-sound.net/en/community/say-hi/hi-im-lena-%f0%9f%91%8b-4/
-- 🆕 Hi, I'm Lena &#x1f44b; (2026-11-29) — https://solid-sound.net/en/community/say-hi/hi-im-lena-%f0%9f%91%8b-4/
-- 🆕 RE: Hi, I'm Dkhz &#x1f44b; (2026-11-29) — https://solid-sound.net/en/community/say-hi/hi-im-dkhz-%f0%9f%91%8b/
-- 🆕 Hi, I'm Dkhz &#x1f44b; (2026-11-29) — https://solid-sound.net/en/community/say-hi/hi-im-dkhz-%f0%9f%91%8b/
-- 🆕 RE: Hi, I'm Crmcq &#x1f44b; (2026-11-28) — https://solid-sound.net/en/community/say-hi/hi-im-crmcq-%f0%9f%91%8b/
-- 🆕 Hi, I'm Crmcq &#x1f44b; (2026-11-28) — https://solid-sound.net/en/community/say-hi/hi-im-crmcq-%f0%9f%91%8b/
-- 🆕 RE: Hi, I'm Oqfroxt &#x1f44b; (2026-11-28) — https://solid-sound.net/en/community/say-hi/hi-im-oqfroxt-%f0%9f%91%8b/
-- 🆕 Hi, I'm Oqfroxt &#x1f44b; (2026-11-28) — https://solid-sound.net/en/community/say-hi/hi-im-oqfroxt-%f0%9f%91%8b/
+- 🆕 RE: Hi, I'm Lena &#x1f44b; (2026-11-30) — https://solid-sound.net/en/community/say-hi/hi-im-lena-%f0%9f%91%8b-5/
+- 🆕 Hi, I'm Lena &#x1f44b; (2026-11-30) — https://solid-sound.net/en/community/say-hi/hi-im-lena-%f0%9f%91%8b-5/
+- 🆕 RE: Hi, I'm Cvcaanks &#x1f44b; (2026-11-30) — https://solid-sound.net/en/community/say-hi/hi-im-cvcaanks-%f0%9f%91%8b/
+- 🆕 Hi, I'm Cvcaanks &#x1f44b; (2026-11-30) — https://solid-sound.net/en/community/say-hi/hi-im-cvcaanks-%f0%9f%91%8b/
+- 🆕 RE: Hi, I'm Jxosdqws &#x1f44b; (2026-11-29) — https://solid-sound.net/en/community/say-hi/hi-im-jxosdqws-%f0%9f%91%8b/
+- 🆕 Hi, I'm Jxosdqws &#x1f44b; (2026-11-29) — https://solid-sound.net/en/community/say-hi/hi-im-jxosdqws-%f0%9f%91%8b/
+- 🆕 RE: Hi, I'm Pywlrum &#x1f44b; (2026-11-29) — https://solid-sound.net/en/community/say-hi/hi-im-pywlrum-%f0%9f%91%8b/
+- 🆕 Hi, I'm Pywlrum &#x1f44b; (2026-11-29) — https://solid-sound.net/en/community/say-hi/hi-im-pywlrum-%f0%9f%91%8b/
+- 🆕 RE: Hi, I'm Kkxcq &#x1f44b; (2026-11-29) — https://solid-sound.net/en/community/say-hi/hi-im-kkxcq-%f0%9f%91%8b/
+- 🆕 Hi, I'm Kkxcq &#x1f44b; (2026-11-29) — https://solid-sound.net/en/community/say-hi/hi-im-kkxcq-%f0%9f%91%8b/
 
-## Заявки с форм (0)
-_нет данных_
-
-## Ошибки робота
-- вход не удался (нет ключа REST)
+## Заявки с форм (6)
+- 2026-11-30 00:41 — Message from Solid Sound — ответить: wp-admin → Requests #2671
+- 2026-11-29 22:42 — Message from Solid Sound — ответить: wp-admin → Requests #2670
+- 2026-11-29 21:06 — Message from Solid Sound — ответить: wp-admin → Requests #2669
+- 2026-11-29 19:04 — Message from Solid Sound — ответить: wp-admin → Requests #2668
+- 2026-11-29 15:04 — Message from Solid Sound — ответить: wp-admin → Requests #2667
+- 2026-11-29 12:28 — Message from Solid Sound — ответить: wp-admin → Requests #2666

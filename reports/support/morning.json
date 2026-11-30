@@ -1,82 +1,130 @@
 {
- "updated": "2026-11-29T05:26:59.262Z",
+ "updated": "2026-11-30T05:40:06.394Z",
  "hours": 24,
  "orders": [],
- "funnel": null,
- "leads": null,
+ "funnel": {
+  "day": "2026-11-30",
+  "product": 0,
+  "cart": 0,
+  "checkout": 0,
+  "thanks": 0,
+  "orders": 0
+ },
+ "leads": [
+  {
+   "id": 2671,
+   "date": "2026-11-30T00:41:07+00:00",
+   "form": "Message from Solid Sound",
+   "test": false,
+   "reply": true
+  },
+  {
+   "id": 2670,
+   "date": "2026-11-29T22:42:13+00:00",
+   "form": "Message from Solid Sound",
+   "test": false,
+   "reply": true
+  },
+  {
+   "id": 2669,
+   "date": "2026-11-29T21:06:59+00:00",
+   "form": "Message from Solid Sound",
+   "test": false,
+   "reply": true
+  },
+  {
+   "id": 2668,
+   "date": "2026-11-29T19:04:29+00:00",
+   "form": "Message from Solid Sound",
+   "test": false,
+   "reply": true
+  },
+  {
+   "id": 2667,
+   "date": "2026-11-29T15:04:29+00:00",
+   "form": "Message from Solid Sound",
+   "test": false,
+   "reply": true
+  },
+  {
+   "id": 2666,
+   "date": "2026-11-29T12:28:51+00:00",
+   "form": "Message from Solid Sound",
+   "test": false,
+   "reply": true
+  }
+ ],
  "forum": [
   {
-   "title": "RE: Hi, I'm Warnxhku &#x1f44b;",
-   "url": "https://solid-sound.net/en/community/say-hi/hi-im-warnxhku-%f0%9f%91%8b/",
-   "date": "2026-11-29T05:02:22.000Z",
-   "question": false,
-   "fresh": true
-  },
-  {
-   "title": "Hi, I'm Warnxhku &#x1f44b;",
-   "url": "https://solid-sound.net/en/community/say-hi/hi-im-warnxhku-%f0%9f%91%8b/",
-   "date": "2026-11-29T04:57:44.000Z",
-   "question": false,
-   "fresh": true
-  },
-  {
    "title": "RE: Hi, I'm Lena &#x1f44b;",
-   "url": "https://solid-sound.net/en/community/say-hi/hi-im-lena-%f0%9f%91%8b-4/",
-   "date": "2026-11-29T03:05:25.000Z",
+   "url": "https://solid-sound.net/en/community/say-hi/hi-im-lena-%f0%9f%91%8b-5/",
+   "date": "2026-11-30T03:18:14.000Z",
    "question": false,
    "fresh": true
   },
   {
    "title": "Hi, I'm Lena &#x1f44b;",
-   "url": "https://solid-sound.net/en/community/say-hi/hi-im-lena-%f0%9f%91%8b-4/",
-   "date": "2026-11-29T03:03:12.000Z",
+   "url": "https://solid-sound.net/en/community/say-hi/hi-im-lena-%f0%9f%91%8b-5/",
+   "date": "2026-11-30T03:16:52.000Z",
    "question": false,
    "fresh": true
   },
   {
-   "title": "RE: Hi, I'm Dkhz &#x1f44b;",
-   "url": "https://solid-sound.net/en/community/say-hi/hi-im-dkhz-%f0%9f%91%8b/",
-   "date": "2026-11-29T02:09:21.000Z",
+   "title": "RE: Hi, I'm Cvcaanks &#x1f44b;",
+   "url": "https://solid-sound.net/en/community/say-hi/hi-im-cvcaanks-%f0%9f%91%8b/",
+   "date": "2026-11-30T00:45:43.000Z",
    "question": false,
    "fresh": true
   },
   {
-   "title": "Hi, I'm Dkhz &#x1f44b;",
-   "url": "https://solid-sound.net/en/community/say-hi/hi-im-dkhz-%f0%9f%91%8b/",
-   "date": "2026-11-29T02:07:58.000Z",
+   "title": "Hi, I'm Cvcaanks &#x1f44b;",
+   "url": "https://solid-sound.net/en/community/say-hi/hi-im-cvcaanks-%f0%9f%91%8b/",
+   "date": "2026-11-30T00:43:29.000Z",
    "question": false,
    "fresh": true
   },
   {
-   "title": "RE: Hi, I'm Crmcq &#x1f44b;",
-   "url": "https://solid-sound.net/en/community/say-hi/hi-im-crmcq-%f0%9f%91%8b/",
-   "date": "2026-11-28T23:15:08.000Z",
+   "title": "RE: Hi, I'm Jxosdqws &#x1f44b;",
+   "url": "https://solid-sound.net/en/community/say-hi/hi-im-jxosdqws-%f0%9f%91%8b/",
+   "date": "2026-11-29T21:10:45.000Z",
    "question": false,
    "fresh": true
   },
   {
-   "title": "Hi, I'm Crmcq &#x1f44b;",
-   "url": "https://solid-sound.net/en/community/say-hi/hi-im-crmcq-%f0%9f%91%8b/",
-   "date": "2026-11-28T23:11:58.000Z",
+   "title": "Hi, I'm Jxosdqws &#x1f44b;",
+   "url": "https://solid-sound.net/en/community/say-hi/hi-im-jxosdqws-%f0%9f%91%8b/",
+   "date": "2026-11-29T21:09:07.000Z",
    "question": false,
    "fresh": true
   },
   {
-   "title": "RE: Hi, I'm Oqfroxt &#x1f44b;",
-   "url": "https://solid-sound.net/en/community/say-hi/hi-im-oqfroxt-%f0%9f%91%8b/",
-   "date": "2026-11-28T21:17:38.000Z",
+   "title": "RE: Hi, I'm Pywlrum &#x1f44b;",
+   "url": "https://solid-sound.net/en/community/say-hi/hi-im-pywlrum-%f0%9f%91%8b/",
+   "date": "2026-11-29T15:14:52.000Z",
    "question": false,
    "fresh": true
   },
   {
-   "title": "Hi, I'm Oqfroxt &#x1f44b;",
-   "url": "https://solid-sound.net/en/community/say-hi/hi-im-oqfroxt-%f0%9f%91%8b/",
-   "date": "2026-11-28T21:16:10.000Z",
+   "title": "Hi, I'm Pywlrum &#x1f44b;",
+   "url": "https://solid-sound.net/en/community/say-hi/hi-im-pywlrum-%f0%9f%91%8b/",
+   "date": "2026-11-29T15:07:48.000Z",
+   "question": false,
+   "fresh": true
+  },
+  {
+   "title": "RE: Hi, I'm Kkxcq &#x1f44b;",
+   "url": "https://solid-sound.net/en/community/say-hi/hi-im-kkxcq-%f0%9f%91%8b/",
+   "date": "2026-11-29T12:37:27.000Z",
+   "question": false,
+   "fresh": true
+  },
+  {
+   "title": "Hi, I'm Kkxcq &#x1f44b;",
+   "url": "https://solid-sound.net/en/community/say-hi/hi-im-kkxcq-%f0%9f%91%8b/",
+   "date": "2026-11-29T12:32:42.000Z",
    "question": false,
    "fresh": true
   }
  ],
- "errors": [
-  "вход не удался (нет ключа REST)"
- ]
+ "errors": []
 }
