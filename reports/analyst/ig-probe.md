@@ -4,9 +4,9 @@
 
 ## 3 темы для нас (формат эталона «Why labels ignore your demo — 3 mistakes»)
 
-1. **First techno track in Ableton — 3 rules** — Kick and bass first · Copy a reference arrangement · Finish in a week, then the next. Конец: FOLLOW • LIKE • SAVE. _Почему:_ запас по умолчанию.
-2. **Your first club gig — 3 things nobody tells you** — Warm-up is not peak time · Bring USB backups · Watch the room, not the screen. Конец: FOLLOW • LIKE • SAVE. _Почему:_ запас по умолчанию.
-3. **3 royalties producers forget to collect** — Performance (PRO) · Neighbouring rights · Publishing / YouTube Content ID. Конец: FOLLOW • LIKE • SAVE. _Почему:_ запас по умолчанию.
+1. **3 signs that “label deal” is a scam** — They ask you to pay to release · No contract, or 100 years of rights · Never heard of their artists. Конец: FOLLOW • LIKE • SAVE. _Почему:_ запас по умолчанию.
+2. **Why DJs who produce get booked more — 3 reasons** — Your own track = your identity · Edits only you can play · Promoters can hear you before booking. Конец: FOLLOW • LIKE • SAVE. _Почему:_ запас по умолчанию.
+3. **Why your mixes sound amateur — 3 mistakes** — Clashing keys · Long blends of two full tracks · Same energy for an hour. Конец: FOLLOW • LIKE • SAVE. _Почему:_ запас по умолчанию.
 
 ## Выжимки
 
@@ -25,6 +25,8 @@
   - 2) Mixing before arranging
   - 3) Too many plugins, not enough decisions
   - концовка: FOLLOW • LIKE • SAVE
+  - _ответ локальной модели не прошёл проверку (копия заголовка оригинала) — тема по правилам_
+  - ответ модели (проверка): `{"technique":"number","why":["practical_value"],"topic_id":"djset","title":"Why your techno drop fails — 3 mistakes","points":["No tension in the build-up","Drop too long, loses energy","Weak kick leaves you flat"],"hook":"3 reasons your drop falls flat."}`
 
 **Для владельца (очень сильная тема):** 3 mistakes that kill your techno drop. Иначе — только в субботней сводке.
 
