@@ -50,3 +50,6 @@
 
 ## Источники
 monobank.ua/en/plata-by-mono · monobank.ua/compare/internet-acquiring · monobank.ua/en/api-docs/acquiring (invoice/create, fiscal-checks) · wordpress.org/plugins/mrkv-monobank-extended · wordpress.org/plugins/checkbox · morkva.co.ua · wiki.checkbox.ua/instructions/acquiring/internet-acquiring · kasa.vchasno.com.ua/pidklyuchennya-do-internet-ekvajryngu-vid-monobank · hostiq.ua/wiki/ukr/woocommerce-morkva-plata-by-mono · news.dtkt.ua (позиция ДПС: карта на сайте → РРО) · yankiv.com/prro-dlya-elektronnyh-poslug · avs.ua (ФОП 2 группы + иностранная карта) · taxer.ua/uk/kb/fop-2-hrupa-posluhy-nerezydentam · buh.ua/ua/fop-i-valyutni-nadhodzhennya · ain.ua (check by mono 180 грн).
+
+## Свой ПРРО? (вопрос владельца 01.12.2026)
+Законно: любой может сделать ПРРО (Закон 265 не ограничивает), API фискального сервера ДПС открыт, тест-среда бесплатно, нужен КЕП и включение в Реестр ПРРО. Но нецелесообразно: смены/Z-отчёты, офлайн-режим, подпись КЕП на сервере (ключ на хостинге = риск), ответственность и штрафы за ошибки, поддержка изменений ДПС. Экономия ~180–300 грн/мес против недель работы. Решение: берём готовый (Checkbox / check by mono). Вернуться к вопросу — если продаж станет много и тариф кассы ощутим.
