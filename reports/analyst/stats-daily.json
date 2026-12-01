@@ -1,32 +1,68 @@
 {
- "updated": "2026-11-30T05:22:48.256Z",
+ "updated": "2026-12-01T06:30:29.442Z",
  "currency": "EUR",
  "rows": [
   {
+   "d": "2026-12-01",
+   "dirty": false,
+   "rawS": 151,
+   "rawV": 152,
+   "rawCtry": "Singapore 30, United States 20, Other: Asia 18",
+   "rawPhone": 2,
+   "add": 0,
+   "s": 3,
+   "people": 3,
+   "bots": 0,
+   "v": 3,
+   "prod": 0,
+   "cart": 1,
+   "co": 0,
+   "thx": 0,
+   "orders": 0,
+   "paid": 0,
+   "sum": 0,
+   "phone": 2,
+   "src": "(direct) 3",
+   "ctry": "France 2, Other: Asia 1",
+   "funnelPaths": {
+    "/en/cart/": 1
+   },
+   "lang": "uk 2, en 1",
+   "sessCountry": {
+    "France": 2,
+    "Other: Asia": 1
+   }
+  },
+  {
    "d": "2026-11-30",
    "dirty": false,
-   "rawS": 5,
-   "rawV": 5,
-   "rawCtry": "Thailand 1, Singapore 1, United States 1",
+   "rawS": 225,
+   "rawV": 225,
+   "rawCtry": "Other: Asia 37, United States 31, Singapore 30",
    "rawPhone": 0,
    "add": 0,
-   "s": 0,
-   "people": 0,
+   "s": 2,
+   "people": 2,
    "bots": 0,
-   "v": 0,
+   "v": 2,
    "prod": 0,
-   "cart": 0,
+   "cart": 2,
    "co": 0,
    "thx": 0,
    "orders": 0,
    "paid": 0,
    "sum": 0,
    "phone": 0,
-   "src": "",
-   "ctry": "",
-   "funnelPaths": {},
-   "lang": "",
-   "sessCountry": []
+   "src": "(direct) 2",
+   "ctry": "Argentina 1, United States 1",
+   "funnelPaths": {
+    "/en/cart/": 2
+   },
+   "lang": "en 2",
+   "sessCountry": {
+    "Argentina": 1,
+    "United States": 1
+   }
   },
   {
    "d": "2026-11-29",
