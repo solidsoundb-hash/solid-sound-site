@@ -6,7 +6,9 @@ const fs = require('fs');
 const OUT = 'checks/latest';
 const S = 'https://solid-sound.net';
 const PAGES = {
-  guest: ['/en/', '/en/my-account/', '/product/infinity/', '/en/all-products/', '/en/vendor-register/', '/sell/'],
+  guest: ['/en/', '/en/my-account/', '/product/infinity/', '/en/all-products/', '/en/vendor-register/', '/sell/',
+    // 01.12 п.21: a preview link must send a guest to the login page (with a note), never a 404
+    '/en/?page_id=2665&preview=true'],
   user: ['/en/', '/en/my-account/', '/en/my-account/orders/', '/en/my-account/edit-account/', '/en/my-account/edit-address/'],
   admin: ['/en/my-account/', '/en/store-manager/', '/en/store-manager/ss-products/', '/add-product/', '/en/store-manager/ss-earnings/',
     '/en/store-manager/ss-payouts/', '/en/store-manager/ss-reviews/', '/en/store-manager/ss-settings/', '/en/store-manager/ss-help/'],
@@ -87,9 +89,10 @@ async function login(page, user, pass) {
             [...e.children].forEach(k => W(k, d + 1)); }; W(document.getElementById('wcfm-main-content') || document.body, 0); return out.join('\n'); });
           fs.writeFileSync(`${OUT}/dom_${role}_${d.name}_${slug(p)}.txt`, dom);
         }
+        const pvBad = role === 'guest' && /preview=/.test(p) && !(status < 400 && /\/my-account\//.test(page.url()) && await page.locator('.ss-pv-note:visible').count());
         const file = `${role}_${d.name}_${slug(p)}.jpg`;
         await page.screenshot({ path: `${OUT}/${file}`, type: 'jpeg', quality: 60, fullPage: false });
-        lines.push(`- ${p} → HTTP ${status}${info.hscroll ? ' · ⚠ horizontal scroll' : ''}${info.fatal ? ' · ❌ PHP ERROR' : ''}${errs.length ? ' · ⚠ ' + errs.length + ' console errors' : ''} · inline ${info.inlineKB} KB${info.oldPlayer ? ' · ⚠ old inline player' : ''}${info.playerFiles ? ' · player files' : ''} · [${file}](${file})`);
+        lines.push(`- ${p} → HTTP ${status}${info.hscroll ? ' · ⚠ horizontal scroll' : ''}${info.fatal ? ' · ❌ PHP ERROR' : ''}${pvBad ? ' · ❌ preview: guest not sent to login' : ''}${errs.length ? ' · ⚠ ' + errs.length + ' console errors' : ''} · inline ${info.inlineKB} KB${info.oldPlayer ? ' · ⚠ old inline player' : ''}${info.playerFiles ? ' · player files' : ''} · [${file}](${file})`);
         errs.slice(0, 5).forEach(e => lines.push('    - ' + e));
       }
       await ctx.close();
