@@ -91,7 +91,7 @@ const OUT = path.join(ROOT, 'reports', 'analyst');
 const MODE = process.env.MODE || 'run';
 const TOKEN = process.env.IG_TOKEN, UID = process.env.IG_USER_ID;
 const cfg = JSON.parse(fs.readFileSync(path.join(__dirname, 'ig-watch.json'), 'utf8'));
-const histFile = path.join(OUT, MODE === 'probe' ? 'ig-history-probe.json' : 'ig-history.json');
+const histFile = path.join(OUT, /probe|llmtest/.test(MODE) ? 'ig-history-probe.json' : 'ig-history.json');
 const hist = fs.existsSync(histFile) ? JSON.parse(fs.readFileSync(histFile, 'utf8')) : { seen: {}, followers: {}, topics: {} };
 const today = new Date().toISOString().slice(0, 10);
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
@@ -114,7 +114,7 @@ const num = (n) => (Number.isFinite(n) ? n.toLocaleString('ru-RU') : '—');
   const lines = [], strong = [], fol = [], errs = [], tagTop = [];
   const capTopics = {};
   if (TOKEN && UID) {
-    const creators = MODE === 'probe' ? cfg.creators.slice(0, 3) : cfg.creators;
+    const creators = /probe|llmtest/.test(MODE) ? cfg.creators.slice(0, 3) : cfg.creators;
     for (const c of creators) {
       try {
         const f = `business_discovery.username(${c.nick}){followers_count,media_count,media.limit(25){caption,like_count,comments_count,media_type,media_product_type,permalink,timestamp,media_url}}`;
@@ -131,7 +131,7 @@ const num = (n) => (Number.isFinite(n) ? n.toLocaleString('ru-RU') : '—');
         }
       } catch (e) { errs.push(`@${c.nick}: ${e.message}`); }
     }
-    const tags = MODE === 'probe' ? cfg.hashtags.slice(0, 1) : cfg.hashtags.slice(0, 25);
+    const tags = /probe|llmtest/.test(MODE) ? cfg.hashtags.slice(0, 1) : cfg.hashtags.slice(0, 25);
     for (const tag of tags) {
       try {
         const id = ((await graph('ig_hashtag_search', { user_id: UID, q: tag })).data || [])[0]?.id;
@@ -179,7 +179,7 @@ const num = (n) => (Number.isFinite(n) ? n.toLocaleString('ru-RU') : '—');
   }
   lines.push(`_Запросов к Graph API: ${calls}._`);
   fs.mkdirSync(OUT, { recursive: true });
-  fs.writeFileSync(path.join(OUT, MODE === 'probe' ? 'ig-probe.md' : 'ig-daily.md'), lines.join('\n') + '\n');
+  fs.writeFileSync(path.join(OUT, /probe|llmtest/.test(MODE) ? 'ig-probe.md' : 'ig-daily.md'), lines.join('\n') + '\n');
   fs.writeFileSync(histFile, JSON.stringify(hist, null, 1));
   // Для робота выжимок (tools/bots/digest.js): сильные ролики с media_url (официально отдаёт Graph API).
   fs.mkdirSync(path.join(ROOT, 'tmp'), { recursive: true });

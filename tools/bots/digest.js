@@ -94,6 +94,7 @@ function delivery(c) {
   const speech = (c.segs || []).length > 0, screen = (c.frames || []).some(f => f.text);
   if (speech && screen) r.push('голос + текст на экране'); else if (speech) r.push('только голос'); else if (screen) r.push('текст на экране, без голоса');
   else if (c.frames && c.frames.length) r.push('без слов: картинка и звук');
+  if (speech && c.dur) { const w = c.segs.map(x => x.t).join(' ').split(/\s+/).filter(Boolean).length; r.push(`темп речи ${(w / c.dur).toFixed(1)} слов/с`); }
   if (c.cuts != null && c.dur) r.push(c.cuts ? `склейка в среднем каждые ${(c.dur / (c.cuts + 1)).toFixed(1)} с` : 'один план без склеек');
   return r.length ? r.join('; ') : 'нет кадров — по названию и описанию';
 }
@@ -124,6 +125,19 @@ function ours(c, used = {}, i = 0) {
   const type = hookType(c.title + ' ' + (c.hookText || ''))[0];
   return { id, name: (TOPICS.find(x => x[0] === id) || [])[1] || id, t: pick.t, p: pick.p, type, hook: ourHook(type, id, pick.t) };
 }
+// Ответ локальной модели (tools/bots/digest/llm.py) — проверяем строго; плохой ответ -> правила.
+function fromLlm(j, c) {
+  if (!j || j.error || !j.topic) return null;
+  const tp = j.topic, str = (x, a, b) => typeof x === 'string' && x.trim().length >= a && x.trim().length <= b;
+  if (!str(tp.title, 10, 120) || !str(tp.hook, 5, 120) || !Array.isArray(tp.points) || tp.points.length !== 3 || !tp.points.every(x => str(x, 3, 80))) return null;
+  const all = [tp.title, tp.hook, ...tp.points].join(' ');
+  if (/template|шаблон|[$€£]\s?\d|\d\s?[$€£]|[а-яё]/i.test(all)) return null;
+  const w = (x) => new Set(String(x || '').toLowerCase().match(/[a-zа-яё0-9']{3,}/g) || []);
+  const a = w(tp.title), b = w(c.title); const same = [...a].filter(x => b.has(x)).length;
+  if (a.size && same / a.size > 0.6) return null; // похоже на копию заголовка оригинала
+  const ru = (x) => (typeof x === 'string' && /[а-яё]/i.test(x) && x.length <= 400 ? x.trim() : null);
+  return { t: tp.title.trim(), p: tp.points.map(x => x.trim()), hook: tp.hook.trim(), technique: ru(j.technique), why: ru(j.why) };
+}
 const strong = (c) => (c.perDay || 0) >= 100000 || (c.power || 0) >= 5;
 // Очки темы для списка недели: ссылка владельца > сила ролика.
 const topicScore = (c) => (c.ref ? 100 : 0) + (c.perDay ? Math.log10(c.perDay + 1) * 10 : 0) + (c.power ? c.power * 5 : 0);
@@ -133,13 +147,14 @@ function weekTop(list, today, n = 5) {
     .filter(x => !seen.has(x.t) && seen.add(x.t)).slice(0, n);
 }
 
-if (require.main !== module) { module.exports = { isoDur, ytId, parseRefs, perDay, parseVtt, structure, hookWords, hookType, delivery, why, ourHook, ours, strong, topicScore, weekTop, HOOKS }; return; }
+if (require.main !== module) { module.exports = { isoDur, ytId, parseRefs, perDay, parseVtt, structure, hookWords, hookType, delivery, why, ourHook, ours, strong, topicScore, weekTop, fromLlm, HOOKS }; return; }
 
 // --- запуск ---
 const ROOT = path.join(__dirname, '..', '..');
 const TMP = path.join(ROOT, 'tmp');
 const MODE = process.env.MODE || 'run';
-const OUT = path.join(ROOT, 'reports', 'analyst', MODE === 'probe' ? 'ig-probe.md' : 'ig-daily.md');
+const TEST = MODE === 'probe' || MODE === 'llmtest'; // llmtest: проверка цепочки с локальной моделью на одном учебном ролике, итог в ig-probe.md
+const OUT = path.join(ROOT, 'reports', 'analyst', TEST ? 'ig-probe.md' : 'ig-daily.md');
 const HIST = path.join(ROOT, 'reports', 'analyst', 'digest-history.json');
 const REFS_DIR = path.join(ROOT, 'docs', 'marketing', 'refs');
 const step = process.argv[2] || 'collect';
@@ -193,6 +208,7 @@ async function collect() {
     ...cands.filter(c => !c.ref && c.kind === 'yt').sort((a, b) => b.perDay - a.perDay).slice(0, 3),
     ...cands.filter(c => !c.ref && c.kind === 'ig').sort((a, b) => (b.power || 0) - (a.power || 0)).slice(0, 2),
   ].slice(0, 5);
+  if (MODE === 'llmtest') pick.splice(0, pick.length, { kind: 'yt', id: 'llmtest0001', ref: false, url: 'https://www.youtube.com/shorts/llmtest0001', title: '3 mistakes that kill your techno drop', desc: 'Stop doing this in your drop. Mistake 1: no tension. Mistake 2: too long. Mistake 3: weak kick.', author: 'учебный пример', published: today, dur: 24, views: 120000, likes: 6000, comments: 400, perDay: 120000 });
   fs.writeFileSync(path.join(TMP, 'digest-queue.json'), JSON.stringify(pick, null, 1));
   fs.writeFileSync(path.join(TMP, 'digest-notes.json'), JSON.stringify(notes));
   console.log(`digest collect: кандидатов ${cands.length}, в выжимку ${pick.length}, запросов YouTube ${calls}`);
@@ -201,6 +217,8 @@ async function collect() {
 function render() {
   const pick = rd(path.join(TMP, 'digest-queue.json'), []);
   const text = rd(path.join(TMP, 'digest-text.json'), {});
+  const llm = rd(path.join(TMP, 'digest-llm.json'), {});
+  let llmOk = 0;
   const notes = rd(path.join(TMP, 'digest-notes.json'), []);
   const hist = rd(HIST, {});
   hist.done = hist.done || {}; hist.refs = hist.refs || {}; hist.topics = hist.topics || [];
@@ -233,27 +251,30 @@ function render() {
     c.text = c.segs.map(s => s.t).join(' ') + ' ' + c.frames.map(f => f.text || '').join(' ');
     const hw = hookWords(c.segs, c.frames);
     c.hookText = [hw.say, hw.screen].filter(Boolean).join(' ');
-    const o = ours(c, used, i);
+    let o = ours(c, used, i);
+    const m = fromLlm(llm[c.id], c);
+    if (m) { llmOk++; o = { ...o, t: m.t, p: m.p, hook: m.hook, type: o.type + ' / модель', name: o.name + ', локальная модель' }; }
     if (strong(c)) hot.push(c);
     L.push(`### ${i + 1}. ${c.ref ? '📌 ссылка владельца · ' : ''}${strong(c) ? '🔥 ' : ''}[${String(c.title || 'ролик').replace(/[[\]]/g, '')}](${c.url})`);
     L.push(`- **Где / кто / цифры на ${today}:** ${c.kind === 'yt' ? 'YouTube Shorts' : 'Instagram'} · ${c.author || '—'} · опубликован ${String(c.published || '').slice(0, 10)} · ${c.kind === 'yt' ? `просмотры ${n(c.views)} (${n(c.perDay)} в сутки) · ` : ''}лайки ${n(c.likes)} · комментарии ${n(c.comments)}${c.power ? ` · ×${c.power} к обычным роликам автора` : ''}`);
     const hk = hw.say || hw.screen ? [hw.say && `говорит «${hw.say}»`, hw.screen && `на экране «${hw.screen}»`].filter(Boolean).join(', ') : `нет текста — по названию «${words(c.title, 14)}»`;
-    L.push(`- **Хук (0–3 с):** ${hk}. Приём: ${hookType(c.title + ' ' + c.hookText).join(', ')}.`);
+    L.push(`- **Хук (0–3 с):** ${hk}. Приём: ${m && m.technique ? m.technique : hookType(c.title + ' ' + c.hookText).join(', ')}.`);
     const st = structure(c.segs, c.frames, c.dur);
     if (st.length) { L.push('- **Структура по секундам:**'); st.forEach(w => L.push(`  - ${w.a}–${w.b} с: ${[w.say && `«${w.say}…»`, w.screen && `экран: «${w.screen}»`].filter(Boolean).join(' · ')}`)); }
     else L.push(`- **Структура по секундам:** нет текста и кадров (${tx.note || 'распознавание не запускалось'}) — по описанию: ${words(c.desc || '—', 25)}`);
     L.push(`- **Приём подачи:** ${delivery(c)}.`);
-    L.push(`- **Чем цепляет:** ${why(c)}.`);
+    L.push(`- **Чем цепляет:** ${m && m.why ? `${m.why.replace(/\.$/, '')} (факты: ${why(c)})` : why(c)}.`);
     L.push(`- **Длина:** ${c.dur ? `${Math.round(c.dur)} с` : 'нет данных'}.`);
     L.push(...translate(o), '');
     hist.done[c.kind === 'yt' ? c.id : c.url] = today;
     hist.topics.push({ date: today, t: o.t, p: o.p, hook: o.hook, src: c.url, score: topicScore(c) });
   });
   if (hot.length) L.push(`**Для владельца (очень сильная тема):** ${hot.map(c => c.title).join('; ')}. Иначе — только в субботней сводке.`, '');
+  if (pick.length) L.push(`_Смысл (приём, чем цепляет, наша тема): локальная модель Qwen2.5-3B в GitHub Actions — ${llmOk} из ${pick.length}; остальное — правила робота. Claude не тратится._`, '');
   if (notes.length) L.push('_Источники: ' + notes.join(' · ') + '._', '');
   for (const [k, d] of Object.entries(hist.done)) if (Date.parse(today) - Date.parse(d) > 60 * DAY) delete hist.done[k];
   hist.topics = hist.topics.filter(x => Date.parse(today) - Date.parse(x.date) < 30 * DAY);
-  if (MODE !== 'probe') fs.writeFileSync(HIST, JSON.stringify(hist, null, 1));
+  if (!TEST) fs.writeFileSync(HIST, JSON.stringify(hist, null, 1));
   const prev = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : `# Instagram и YouTube: сильные ролики — ${today}\n\n`;
   const bodyAll = prev.replace(/\n## Выжимки[\s\S]*?(?=\n## |\n_Запросов|$)/, '\n');
   const at = bodyAll.indexOf('\n## Новые сильные ролики') >= 0 ? bodyAll.indexOf('\n## Новые сильные ролики') : bodyAll.indexOf('\n## Ролики блогеров');

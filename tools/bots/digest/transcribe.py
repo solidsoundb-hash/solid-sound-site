@@ -19,7 +19,7 @@ def whisper(path):
     global model
     if model is None:
         from faster_whisper import WhisperModel
-        model = WhisperModel('base', device='cpu', compute_type='int8')
+        model = WhisperModel('small', device='cpu', compute_type='int8')
     segs, _ = model.transcribe(path, vad_filter=True)
     return [{'s': round(s.start, 1), 'e': round(s.end, 1), 't': s.text.strip()} for s in segs if s.text.strip()]
 
@@ -54,6 +54,8 @@ for d in ('subs', 'media'): os.makedirs(os.path.join(TMP, d), exist_ok=True)
 for c in queue:
     cid, rec = c['id'], {}
     try:
+        if cid.startswith('llmtest'):
+            rec['note'] = 'учебный пример, без видео'; out[cid] = rec; continue
         if c['kind'] == 'yt':
             url = 'https://www.youtube.com/watch?v=' + cid
             _, _, err = run(['yt-dlp', '--no-warnings', '--no-playlist', '--skip-download', '--write-subs', '--write-auto-subs', '--sub-langs', 'en.*,ru.*,en,ru', '--sub-format', 'vtt', '-o', os.path.join(TMP, 'subs', cid), url])

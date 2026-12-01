@@ -10,7 +10,7 @@ on:
     - cron: "47 4 * * *"
   workflow_dispatch:
     inputs:
-      mode: { description: "probe / run / week (5 тем недели)", default: run }
+      mode: { description: "probe / run / week (5 тем недели) / llmtest (проверка локальной модели)", default: run }
   push:
     branches: [main]
     paths: [".github/ig-watch.txt", ".github/refs.txt", "docs/marketing/refs/**"]
@@ -20,7 +20,7 @@ concurrency: ig-watch
 jobs:
   watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
@@ -48,6 +48,24 @@ jobs:
           sudo apt-get update -qq >/dev/null; sudo apt-get install -y -qq ffmpeg tesseract-ocr tesseract-ocr-rus >/dev/null
           pip install -q yt-dlp faster-whisper
           python3 tools/bots/digest/transcribe.py
+      - name: Local model cache (Qwen2.5-3B, ~2 GB)
+        uses: actions/cache@v4
+        with:
+          path: ~/.ollama-models
+          key: ollama-qwen2.5-3b-v1
+      - name: Meaning by a local model (free, no Claude; max 10 videos, 20 min)
+        continue-on-error: true
+        timeout-minutes: 20
+        env:
+          OLLAMA_MODELS: /home/runner/.ollama-models
+        run: |
+          if [ "$(node -e "console.log(require('./tmp/digest-queue.json').length)")" = "0" ]; then echo "nothing to analyse"; exit 0; fi
+          curl -fsSL https://ollama.com/install.sh | OLLAMA_VERSION=0.5.7 sh
+          sudo systemctl stop ollama 2>/dev/null || true
+          (ollama serve > /tmp/ollama.log 2>&1 &)
+          for i in $(seq 1 30); do curl -s http://127.0.0.1:11434/api/tags >/dev/null && break; sleep 1; done
+          ollama pull qwen2.5:3b
+          python3 tools/bots/digest/llm.py
       - name: Digest
         run: node tools/bots/digest.js render
       - name: Save
