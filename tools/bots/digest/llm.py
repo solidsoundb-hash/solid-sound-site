@@ -16,28 +16,31 @@ TOPICS = ['label', 'release', 'promo', 'booking', 'first', 'money', 'scam', 'djp
 TECH = ['question', 'number', 'comparison', 'warning', 'pov', 'secret', 'how_to', 'result_first', 'artist_style']
 WHY = ['short', 'fast_cuts', 'text_on_screen', 'pain_point', 'curiosity_gap', 'before_after', 'practical_value', 'controversy', 'big_numbers']
 
-SYSTEM = """You analyse short music videos (Reels/Shorts) for Solid Sound. Our clients are ARTISTS and DJs, not engineers.
-Our topic ids: label = record labels and demos; release = releasing music; promo = promotion and social media; booking = getting gigs;
-first = finishing your first track; money = income and royalties; scam = scams and contracts; djprod = DJs who produce;
-djset = DJ sets and track selection; mixhire = label-ready mix and mastering.
-Given FACTS about someone else's video, reply ONLY with JSON matching the schema. ALL strings in ENGLISH.
-- technique: the hook technique of the first 3 seconds (one value from the list).
-- why: 1-3 values from the list: why the video holds attention.
-- topic_id: the closest of OUR topic ids for artists/DJs.
-- title: OUR new video title in the style "Why labels ignore your demo — 3 mistakes" (short, about artists/DJs, NOT the original title).
-- points: exactly 3 short points, max 8 words each.
-- hook: the first spoken line of OUR video, same technique as the original, our own words, max 12 words.
-Never copy phrases or points from the original: change the SUBJECT to artists/DJs, keep only the technique.
-Never use the word "template". No prices.
-Example. Original: "3 mixing mistakes that make your vocals muddy" (number + warning). Good answer:
-{"technique":"number","why":["pain_point","practical_value"],"topic_id":"label","title":"Why labels ignore your demo — 3 mistakes",
- "points":["Attachment instead of a private link","Empty subject line","Wrong label for your genre"],"hook":"3 reasons your demo email gets deleted."}
-(Do not reuse this example; write a new topic each time.)"""
+TOPIC_DESC = {
+  'label': 'getting signed: sending demos to record labels', 'release': 'releasing music: planning a release',
+  'promo': 'promoting music on Instagram/TikTok', 'booking': 'getting DJ bookings from promoters',
+  'first': 'finishing your first track as a new artist', 'money': 'earning money from music: royalties, gigs',
+  'scam': 'spotting scams and bad contracts', 'djprod': 'DJs who start producing their own tracks',
+  'djset': 'better DJ sets and track selection', 'mixhire': 'getting a track label-ready: mix and master'}
 
-SCHEMA = {"type": "object", "required": ["technique", "why", "topic_id", "title", "points", "hook"], "properties": {
+SYSTEM = """You write short video ideas for Solid Sound. Our viewers are ARTISTS and DJs.
+You get FACTS about someone else's successful video and OUR TOPIC.
+Take ONLY the hook technique and the structure from the other video. Write a NEW video about OUR TOPIC — a different subject, our own words.
+Reply ONLY with JSON matching the schema. ALL strings in ENGLISH.
+- technique: hook technique of the first 3 seconds of the OTHER video (one value from the list).
+- why: 1-3 values from the list: why the OTHER video holds attention.
+- title: OUR video title about OUR TOPIC, style "Why labels ignore your demo — 3 mistakes".
+- points: exactly 3 short points about OUR TOPIC, max 8 words each.
+- hook: first spoken line of OUR video, same technique as the other video, max 12 words.
+Never use words from the other video's title. Never use the word "template". No prices.
+Example. Other video: "3 mixing mistakes that make your vocals muddy". OUR TOPIC: getting signed: sending demos to record labels. Good answer:
+{"technique":"number","why":["pain_point","practical_value"],"title":"Why labels ignore your demo — 3 mistakes",
+ "points":["Attachment instead of a private link","Empty subject line","Wrong label for your genre"],"hook":"3 reasons your demo email gets deleted."}
+(Do not reuse the example; write a new idea.)"""
+
+SCHEMA = {"type": "object", "required": ["technique", "why", "title", "points", "hook"], "properties": {
   "technique": {"type": "string", "enum": TECH},
   "why": {"type": "array", "items": {"type": "string", "enum": WHY}, "minItems": 1, "maxItems": 3},
-  "topic_id": {"type": "string", "enum": TOPICS},
   "title": {"type": "string"}, "points": {"type": "array", "items": {"type": "string"}, "minItems": 3, "maxItems": 3}, "hook": {"type": "string"}}}
 
 def words(s, n): return ' '.join(str(s or '').split()[:n])
@@ -62,7 +65,7 @@ out = {}
 for c in queue:
     if time.time() > DEADLINE: print('time limit reached', file=sys.stderr); break
     body = json.dumps({'model': MODEL, 'stream': False, 'format': SCHEMA, 'options': {'temperature': 0.3, 'num_ctx': 4096},
-                       'messages': [{'role': 'system', 'content': SYSTEM}, {'role': 'user', 'content': 'FACTS:\n' + facts(c, text.get(c['id'], {}))}]}).encode()
+                       'messages': [{'role': 'system', 'content': SYSTEM}, {'role': 'user', 'content': 'FACTS about the other video:\n' + facts(c, text.get(c['id'], {})) + '\n\nOUR TOPIC: ' + TOPIC_DESC.get(c.get('topic'), TOPIC_DESC['first'])}]}).encode()
     try:
         r = urllib.request.urlopen(urllib.request.Request(URL, body, {'Content-Type': 'application/json'}), timeout=300)
         out[c['id']] = json.loads(json.loads(r.read())['message']['content'])

@@ -132,7 +132,7 @@ function llmReject(j, c) {
   if (!j) return 'нет ответа';
   if (j.error) return 'ошибка: ' + j.error;
   const str = (x, a, b) => typeof x === 'string' && x.trim().length >= a && x.trim().length <= b;
-  if (!BANK[j.topic_id]) return 'тема не из нашего списка';
+  if (j.topic_id && !BANK[j.topic_id]) return 'тема не из нашего списка';
   if (!str(j.title, 10, 120)) return 'заголовок пустой или длинный';
   if (!str(j.hook, 5, 120)) return 'хук пустой или длинный';
   if (!Array.isArray(j.points) || j.points.length !== 3 || !j.points.every(x => str(x, 3, 80))) return 'не 3 коротких пункта';
@@ -230,6 +230,9 @@ async function collect() {
     ...cands.filter(c => !c.ref && c.kind === 'ig').sort((a, b) => (b.power || 0) - (a.power || 0)).slice(0, 2),
   ].slice(0, 5);
   if (MODE === 'llmtest') pick.splice(0, pick.length, { kind: 'yt', id: 'llmtest0001', ref: false, url: 'https://www.youtube.com/shorts/llmtest0001', title: '3 mistakes that kill your techno drop', desc: 'Stop doing this in your drop. Mistake 1: no tension. Mistake 2: too long. Mistake 3: weak kick.', author: 'учебный пример', published: today, dur: 24, views: 120000, likes: 6000, comments: 400, perDay: 120000 });
+  // Нашу тему выбирает робот (тема ролика из вопросов артистов или по очереди) — модель только пишет ролик на неё, так она не копирует оригинал.
+  const day = Math.floor(Date.now() / DAY);
+  pick.forEach((c, i) => { c.topic = classify(`${c.title} ${c.desc || ''}`).filter(id => BANK[id])[0] || TOPIC_ORDER[(day + i) % TOPIC_ORDER.length]; });
   fs.writeFileSync(path.join(TMP, 'digest-queue.json'), JSON.stringify(pick, null, 1));
   fs.writeFileSync(path.join(TMP, 'digest-notes.json'), JSON.stringify(notes));
   console.log(`digest collect: кандидатов ${cands.length}, в выжимку ${pick.length}, запросов YouTube ${calls}`);
@@ -274,7 +277,7 @@ function render() {
     c.hookText = [hw.say, hw.screen].filter(Boolean).join(' ');
     let o = ours(c, used, i);
     const m = fromLlm(llm[c.id], c);
-    if (m) { llmOk++; o = { ...o, id: m.id, t: m.t, p: m.p, hook: m.hook, type: m.technique || o.type, name: ((TOPICS.find(x => x[0] === m.id) || [])[1] || m.id) + ', локальная модель' }; }
+    if (m) { llmOk++; m.id = c.topic || m.id; o = { ...o, id: m.id, t: m.t, p: m.p, hook: m.hook, type: m.technique || o.type, name: ((TOPICS.find(x => x[0] === m.id) || [])[1] || m.id) + ', локальная модель' }; }
     if (strong(c)) hot.push(c);
     L.push(`### ${i + 1}. ${c.ref ? '📌 ссылка владельца · ' : ''}${strong(c) ? '🔥 ' : ''}[${String(c.title || 'ролик').replace(/[[\]]/g, '')}](${c.url})`);
     L.push(`- **Где / кто / цифры на ${today}:** ${c.kind === 'yt' ? 'YouTube Shorts' : 'Instagram'} · ${c.author || '—'} · опубликован ${String(c.published || '').slice(0, 10)} · ${c.kind === 'yt' ? `просмотры ${n(c.views)} (${n(c.perDay)} в сутки) · ` : ''}лайки ${n(c.likes)} · комментарии ${n(c.comments)}${c.power ? ` · ×${c.power} к обычным роликам автора` : ''}`);
