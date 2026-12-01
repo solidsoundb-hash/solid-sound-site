@@ -51,8 +51,10 @@ jobs:
       - name: Local model cache (Qwen2.5-3B, ~2 GB)
         uses: actions/cache@v4
         with:
-          path: ~/.ollama-models
-          key: ollama-qwen2.5-3b-v1
+          path: |
+            ~/.ollama-models
+            ~/ollama-bin
+          key: ollama-0.5.7-qwen2.5-3b-v2
       - name: Meaning by a local model (free, no Claude; max 10 videos, 20 min)
         continue-on-error: true
         timeout-minutes: 20
@@ -60,11 +62,14 @@ jobs:
           OLLAMA_MODELS: /home/runner/.ollama-models
         run: |
           if [ "$(node -e "console.log(require('./tmp/digest-queue.json').length)")" = "0" ]; then echo "nothing to analyse"; exit 0; fi
-          curl -fsSL https://ollama.com/install.sh | OLLAMA_VERSION=0.5.7 sh
-          sudo systemctl stop ollama 2>/dev/null || true
+          if [ ! -x ~/ollama-bin/bin/ollama ]; then
+            mkdir -p ~/ollama-bin
+            for i in 1 2 3; do curl -fsSL https://github.com/ollama/ollama/releases/download/v0.5.7/ollama-linux-amd64.tgz | tar -xz -C ~/ollama-bin && break; sleep 10; done
+          fi
+          export PATH="$HOME/ollama-bin/bin:$PATH"
           (ollama serve > /tmp/ollama.log 2>&1 &)
           for i in $(seq 1 30); do curl -s http://127.0.0.1:11434/api/tags >/dev/null && break; sleep 1; done
-          ollama pull qwen2.5:3b
+          for i in 1 2 3; do ollama pull qwen2.5:3b && break; sleep 10; done
           python3 tools/bots/digest/llm.py
       - name: Digest
         run: node tools/bots/digest.js render

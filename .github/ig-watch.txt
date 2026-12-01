@@ -5,3 +5,4 @@
 01.12 Аналитик: llmtest с причиной отказа llmtest
 01.12 Аналитик: llmtest, ответ модели по спискам llmtest
 01.12 Аналитик: llmtest, проверка копий и фактов llmtest
+01.12 Аналитик: llmtest, ollama из релиза GitHub llmtest
