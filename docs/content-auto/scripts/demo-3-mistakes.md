@@ -1,7 +1,7 @@
 # Рилс «Why labels ignore your demo — 3 mistakes» (тема №2, выбор владельца 01.12.2026)
 
 Стиль, дизайн и озвучка — как эталон `tools/content/combine/examples/3-mic-rules.mp4` (SOLID WIKI, голос am_michael, CTA внизу).
-Раскадровка: `docs/marketing/video-packs/storyboard-04-v1.png` (исходник `storyboard-04.html`). ~26 с, 9:16.
+Раскадровка (одобрена владельцем 01.12): `docs/marketing/video-packs/storyboard-06-v1.png` (исходник `storyboard-06.html`): по образцу + метка серии «DEMO TIPS», бейдж номера ошибки, зелёная галочка справа внизу карточки на кадрах «как надо», БЕЗ оранжевых засветов на фоне. ~26 с, 9:16.
 
 | с | Кадр | Текст в кадре | Голос (EN) |
 |---|---|---|---|
