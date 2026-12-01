@@ -18,7 +18,7 @@ add_action( 'wp_head', function () {
 	if ( ! ss_one_on() ) return;
 	/* the same as every other page (custom.php «Global menu»): the shared menu file + its reserved place, no jump */
 	echo '<script>window.__ssg=1;window.__sslb=1;</script>';
-	$promo = time() < strtotime( '2026-11-30 23:59:59 +0100' ) ? 36 : 0;
+	$promo = time() < strtotime( '2026-12-06 23:59:59 +0100' ) ? 36 : 0;
 	echo '<style id="ss-one">.l-header,.l-subheader,.w-toplink{display:none!important}'
 		. '.l-canvas:not(:has(> #ssg))::before{content:"";display:block;height:' . ( 73 + $promo ) . 'px}'
 		. '@media(max-width:760px){.l-canvas:not(:has(> #ssg))::before{height:61px}}'

@@ -8,7 +8,7 @@ module.exports = function (a, window) {
     var P='https://solid-sound.net/product/';
     window.SS_URL={infinity:P+'infinity/',mutualism:P+'mutualism/',mtp:P+'melodic-techno-presets/',protos:P+'protos/',pitch:P+'pitch/',intricate:P+'intricate/',kratos:P+'kratos/',tgf:P+'time-goes-fast-documentary-piano/'};
     window.SS_MP3={Infinity:'Infinity_Tech_House_128Kbps.mp3',Mutualism:'Mutualism_Dark_Techno_128kbps.mp3','Melodic Techno Presets':'Solid-Sound-Presets-Melodic-Techno-Demo.mp3',Protos:'Protos_128kbps.mp3',Pitch:'Pitch_128_kbps.mp3',Intricate:'Intricate_Dark-Techno_128kbps.mp3',Kratos:'Kratos_Dark_Techno_128kbps.mp3','Time Goes Fast':'Time-Goes-Fast-Documentary-Piano-Watermark.mp3'};
-    a[0]=a[0].split('href: c.href, cardStyle').join('href: (window.SS_URL ? (window.SS_URL[c.id] || c.href) : c.href), cardStyle').split('this._end = Date.now() + ((2 * 24 + 14) * 3600 + 23 * 60) * 1000;').join('this._end = new Date(\'2026-11-30T23:59:59+01:00\').getTime();');
+    a[0]=a[0].split('href: c.href, cardStyle').join('href: (window.SS_URL ? (window.SS_URL[c.id] || c.href) : c.href), cardStyle').split('this._end = Date.now() + ((2 * 24 + 14) * 3600 + 23 * 60) * 1000;').join('this._end = new Date(\'2026-12-06T23:59:59+01:00\').getTime();');
     var UP='https://solid-sound.net/wp-content/uploads/', YT='https://www.youtube-nocookie.com/embed/';
     window.SS_AB=[
       {id:'e1',title:'Space Echo — client track',genre:'Before / after',g:'mix',service:'Demo turned into a wide, punchy, label-ready mix',video:true,src:UP+'Mixing-Example-Anouch-Space-Echo.mp4'},
@@ -99,7 +99,7 @@ module.exports = function (a, window) {
     a[0]=a[0].split("vis: on ? 'visibility: visible; opacity: 1; transform: none; transition: opacity .5s ease, transform .5s ease; z-index: 1' : 'visibility: hidden; opacity: 0; transform: translateY(8px); transition: opacity .3s ease, transform .3s ease, visibility 0s linear .3s; z-index: 0',").join("vis: on ? 'visibility: visible; opacity: 1; transform: translateX(0); transition: transform .6s cubic-bezier(.22,.61,.36,1), opacity .45s ease; z-index: 1' : 'visibility: hidden; opacity: 0; transform: translateX(' + (i < s.slide ? '-' : '') + '60%); transition: transform .6s cubic-bezier(.22,.61,.36,1), opacity .45s ease, visibility 0s linear .6s; z-index: 0',");
     a[0]=a[0].split('<div style="display: grid">\n    <sc-for list="{{allSlides}}"').join('<div style="display: grid; overflow: hidden; padding: 14px 18px; margin: -14px -18px">\n    <sc-for list="{{allSlides}}"'); /* clip the sliding slides */
     /* (11.11.2026) the seasonal slide (Black Month) shows only while the sale runs; slider adapts to the slide count */
-    var SALE_END = '2026-11-30T23:59:59+01:00';
+    var SALE_END = '2026-12-06T23:59:59+01:00';
     a[0]=a[0].split("cardHref: '#shop' }\n    ];").join("cardHref: '#shop' }\n    ];\n    if (Date.now() > new Date('" + SALE_END + "').getTime()) slides = slides.filter(function (x) { return !x.timer; });\n    window.SS_NSLIDES = slides.length;")
       .split('self.setState({ slide: (st.slide + 1) % 3 })').join('self.setState({ slide: (st.slide + 1) % (window.SS_NSLIDES || 3) })')
       .split('slide: (i + 3) % 3,').join('slide: (i + (window.SS_NSLIDES || 3)) % (window.SS_NSLIDES || 3),')

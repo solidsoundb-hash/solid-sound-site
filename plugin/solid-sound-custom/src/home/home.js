@@ -422,7 +422,7 @@ document.addEventListener('change',function(e){ var r=e.target; if(r.type!=='num
 
 /* (13.11.2026) Black Month −50% (until 30.11, see modules/sale.php): sale price on the first-screen offer */
 (window.ssOnDom||function(f){f();})(function(){
-  if(Date.now()>new Date('2026-11-30T23:59:59+01:00').getTime()) return;
+  if(Date.now()>new Date('2026-12-06T23:59:59+01:00').getTime()) return;
   document.querySelectorAll('#ss-app .ssx [data-bm]').forEach(function(b){ if(b.textContent===b.getAttribute('data-bm')) return; b.textContent=b.getAttribute('data-bm'); var o=b.parentNode.querySelector('[data-bms]'); if(o) o.hidden=false; });
 });
 
