@@ -4,9 +4,17 @@
 
 ## 3 темы для нас (формат эталона «Why labels ignore your demo — 3 mistakes»)
 
-1. **Your demo email gets deleted in 5 seconds — 3 reasons** — No private link, just an attachment · Subject line says nothing · Sent to the wrong label for your genre. Конец: FOLLOW • LIKE • SAVE. _Почему:_ тема «Лейбл и демо» — 1 сигн. (вопросы артистов + подписи сильных роликов).
-2. **Before you hit “release” — 3 things to check** — Master checked at Spotify loudness (−14 LUFS) · Metadata and ISRC are right · Pitch 4 weeks ahead. Конец: FOLLOW • LIKE • SAVE. _Почему:_ запас по умолчанию.
-3. **Promo that actually sells a track — 3 moves** — Show the drop, not the artwork · One clip, three platforms · Same hook for 2 weeks. Конец: FOLLOW • LIKE • SAVE. _Почему:_ запас по умолчанию.
+1. **Why your first track never gets finished — 3 mistakes** — 8-bar loop forever · Mixing before arranging · Too many plugins, not enough decisions. Конец: FOLLOW • LIKE • SAVE. _Почему:_ запас по умолчанию.
+2. **Why promoters never book you — 3 mistakes** — No short video of you playing · Mix is 2 hours, nobody listens · You ask for a gig, not offer a crowd. Конец: FOLLOW • LIKE • SAVE. _Почему:_ запас по умолчанию.
+3. **Why streams don’t pay your rent — 3 better incomes** — Sell sample packs or projects · Register with a PRO and collect royalties · Gigs and merch beat streams. Конец: FOLLOW • LIKE • SAVE. _Почему:_ запас по умолчанию.
+
+## Выжимки
+
+Самые сильные свежие ролики ниши. Цифры — на дату сбора. Текст, кадры и фразы не копируем: берём структуру и приём. Ссылки владельца (`.github/refs.txt`) разбираются первыми.
+
+Сегодня роликов для выжимки нет.
+
+_Источники: YouTube: ⏸ ждёт ключ YOUTUBE_KEY · Instagram: ⏸ ждёт ключ IG_TOKEN (или ig-watch не запускался)._
 
 ## Ролики блогеров
 
