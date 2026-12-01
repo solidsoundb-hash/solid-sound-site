@@ -8,7 +8,7 @@
 | Название | Techno Ableton Templates Bundle — 4 Full Tracks |
 | Слаг | techno-ableton-templates-bundle |
 | SEO title (≤60) | Techno Ableton Templates Bundle – 4 Projects \| Solid Sound |
-| Meta description (≤155) | Four full-length techno and dark techno Ableton projects by Grenør: Infinity, Kratos, Protos and Intricate. Native devices only, royalty-free. |
+| Meta description (≤155) | Four full-length dark techno Ableton projects by Grenør: Infinity, Kratos, Protos and Intricate. Native devices only, royalty-free. |
 | Формат / жанр / DAW | Templates · Techno · Ableton Live (версии 10 и 11 → «Ableton Live 10 or later») |
 | Теги | #Techno, dark techno, ableton template, ableton live project, royalty free |
 | Обложка | 4 обложки сеткой 2×2, ≥1000 px (просить Дизайнера) |
@@ -18,9 +18,9 @@ Four complete techno tracks as open Ableton Live projects, produced by Grenør: 
 
 ## Длинное описание (EN, 170 слов)
 ### What's inside this techno Ableton bundle
-- **Infinity** — 130 BPM, A minor, 5:21. Polyrhythmic, syncopated grooves and a pack of samples; 14 MIDI and 2 return tracks (Live 11).
+- **Infinity** — dark techno, 130 BPM, A minor, 5:21. Polyrhythmic, syncopated grooves and a pack of samples; 14 MIDI and 2 return tracks (Live 11).
 - **Kratos** — dark techno, 128 BPM, 6:46. The most detailed project of the four: 34 MIDI, 4 audio and 2 return tracks (Live 10).
-- **Protos** — techno, 128 BPM, 3:49. A compact full structure from intro to outro; 16 MIDI, 4 audio and 3 return tracks (Live 10).
+- **Protos** — dark techno, 128 BPM, 3:49. A compact full structure from intro to outro; 16 MIDI, 4 audio and 3 return tracks (Live 10).
 - **Intricate** — dark techno, 130 BPM, G, 7:34. Kick and hi-hats made with FM synthesis in stock devices; 31 MIDI, 3 audio and 2 return tracks (Live 11).
 
 ### Who it is for
