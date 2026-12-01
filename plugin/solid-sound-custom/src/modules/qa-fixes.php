@@ -35,15 +35,9 @@ add_action( 'template_redirect', function () {
 	wp_safe_redirect( add_query_arg( array( 'ss_pv' => 1, 'redirect_to' => rawurlencode( $back ) ), $h . '/en/my-account/' ), 302 );
 	exit;
 }, 1 );
-function ss_qf_pv_back() {
-	$r = isset( $_GET['redirect_to'] ) ? wp_unslash( (string) $_GET['redirect_to'] ) : '';
-	return ( $r && wp_validate_redirect( $r, '' ) && false !== strpos( $r, 'preview=' ) ) ? $r : '';
-}
 add_action( 'woocommerce_before_customer_login_form', function () {
+	/* WooCommerce itself sends the visitor back (redirect_to). The header popup has a second login form — the note is hidden there */
 	if ( empty( $_GET['ss_pv'] ) ) return;
-	echo '<div class="woocommerce-info" role="status">Please log in to view this preview.</div>';
-} );
-add_action( 'woocommerce_login_form_end', function () {
-	$r = ss_qf_pv_back();
-	if ( $r ) echo '<input type="hidden" name="redirect" value="' . esc_url( $r ) . '">';
+	static $css = 0; if ( ! $css++ ) echo '<style>.w-popup .ss-pv-note{display:none}</style>';
+	echo '<div class="woocommerce-info ss-pv-note" role="status">Please log in to view this preview.</div>';
 } );
