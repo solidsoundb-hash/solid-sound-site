@@ -1,11 +1,11 @@
 # DESIGN-WATCH (Designer, 28.11.2026, owner via «Задачи»): competitors' design ↔ ours from the DOM — see header of tools/bots/design-watch.js.
 # Public pages only, robots.txt, pauses, no clicks/forms/login. Daily 01:53 UTC -> reports/designer/ + pictures on branch shots-design.
-# On demand: a line in .github/design-watch.txt whose last word is the mode (probe = ours + 1 competitor / run = all).
+# On demand: a line in .github/design-watch.txt whose last word is the mode (probe = ours + 1 competitor / run = all / hero = first screens, tools/bots/design/hero-shots.js).
 name: design-watch robot
 on:
   workflow_dispatch:
     inputs:
-      mode: { description: "probe / run", default: run }
+      mode: { description: "probe / run / hero", default: run }
   schedule:
     - cron: "53 1 * * 1"   # 28.11 «Задачи»: раз в неделю, перед сменой Дизайнера
   push:
@@ -31,8 +31,8 @@ jobs:
         run: |
           MODE="${{ github.event.inputs.mode }}"
           if [ "${{ github.event_name }}" = "push" ]; then MODE=$(tail -n 1 .github/design-watch.txt | awk '{print $NF}'); fi
-          [ "$MODE" = probe ] || MODE=run; export MODE; echo "mode: $MODE"
-          node tools/bots/design-watch.js
+          case "$MODE" in probe|hero) ;; *) MODE=run ;; esac; export MODE; echo "mode: $MODE"
+          if [ "$MODE" = hero ]; then node tools/bots/design/hero-shots.js; else node tools/bots/design-watch.js; fi
       - name: Save report
         if: always()
         run: |
