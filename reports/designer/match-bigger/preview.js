@@ -1,9 +1,10 @@
-/* Designer 01.12.2026 preview: fold long chip lists in the home block #top to 3 + «+N». No logic change: the site's own
+/* Designer 01.12.2026 preview: chip lists in the home block #top that do NOT fit one row fold to 3 + selected + «+N». No logic change: the site's own
    click handler only reacts to «.chips span», the «+N» is a <button>, so matching/selection work exactly as before. */
 (function () {
   function fold(ch) {
     var items = [].filter.call(ch.children, function (x) { return x.tagName === 'SPAN'; });
     if (items.length <= 3 || ch.querySelector('.dw-more')) return;
+    var vis = items.filter(function (x) { return x.offsetParent; }); if (!vis.length || vis[vis.length - 1].offsetTop === vis[0].offsetTop) return; // fits one row → leave as is (PC genres, Key)
     if (ch.querySelector('.ss-more')) return; // the site already folds this list itself (Your style: em.ss-more «+3 more»)
     ch.classList.add('dw-fold');
     var b = document.createElement('button'); b.type = 'button'; b.className = 'dw-more';
