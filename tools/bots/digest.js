@@ -126,15 +126,26 @@ function ours(c, used = {}, i = 0) {
   return { id, name: (TOPICS.find(x => x[0] === id) || [])[1] || id, t: pick.t, p: pick.p, type, hook: ourHook(type, id, pick.t) };
 }
 // Ответ локальной модели (tools/bots/digest/llm.py) — проверяем строго; плохой ответ -> правила.
-function fromLlm(j, c) {
-  if (!j || j.error || !j.topic) return null;
+function llmReject(j, c) {
+  if (!j) return 'нет ответа';
+  if (j.error) return 'ошибка: ' + j.error;
   const tp = j.topic, str = (x, a, b) => typeof x === 'string' && x.trim().length >= a && x.trim().length <= b;
-  if (!str(tp.title, 10, 120) || !str(tp.hook, 5, 120) || !Array.isArray(tp.points) || tp.points.length !== 3 || !tp.points.every(x => str(x, 3, 80))) return null;
+  if (!tp) return 'нет темы';
+  if (!str(tp.title, 10, 120)) return 'заголовок пустой или длинный';
+  if (!str(tp.hook, 5, 120)) return 'хук пустой или длинный';
+  if (!Array.isArray(tp.points) || tp.points.length !== 3 || !tp.points.every(x => str(x, 3, 80))) return 'не 3 коротких пункта';
   const all = [tp.title, tp.hook, ...tp.points].join(' ');
-  if (/template|шаблон|[$€£]\s?\d|\d\s?[$€£]|[а-яё]/i.test(all)) return null;
+  if (/template|шаблон/i.test(all)) return 'слово template';
+  if (/[$€£]\s?\d|\d\s?[$€£]/.test(all)) return 'цена';
+  if (/[а-яё]/i.test(all)) return 'тема не по-английски';
   const w = (x) => new Set(String(x || '').toLowerCase().match(/[a-zа-яё0-9']{3,}/g) || []);
   const a = w(tp.title), b = w(c.title); const same = [...a].filter(x => b.has(x)).length;
-  if (a.size && same / a.size > 0.6) return null; // похоже на копию заголовка оригинала
+  if (a.size && same / a.size > 0.6) return 'копия заголовка оригинала';
+  return null;
+}
+function fromLlm(j, c) {
+  if (llmReject(j, c)) return null;
+  const tp = j.topic;
   const ru = (x) => (typeof x === 'string' && /[а-яё]/i.test(x) && x.length <= 400 ? x.trim() : null);
   return { t: tp.title.trim(), p: tp.points.map(x => x.trim()), hook: tp.hook.trim(), technique: ru(j.technique), why: ru(j.why) };
 }
@@ -147,7 +158,7 @@ function weekTop(list, today, n = 5) {
     .filter(x => !seen.has(x.t) && seen.add(x.t)).slice(0, n);
 }
 
-if (require.main !== module) { module.exports = { isoDur, ytId, parseRefs, perDay, parseVtt, structure, hookWords, hookType, delivery, why, ourHook, ours, strong, topicScore, weekTop, fromLlm, HOOKS }; return; }
+if (require.main !== module) { module.exports = { isoDur, ytId, parseRefs, perDay, parseVtt, structure, hookWords, hookType, delivery, why, ourHook, ours, strong, topicScore, weekTop, fromLlm, llmReject, HOOKS }; return; }
 
 // --- запуск ---
 const ROOT = path.join(__dirname, '..', '..');
@@ -265,7 +276,10 @@ function render() {
     L.push(`- **Приём подачи:** ${delivery(c)}.`);
     L.push(`- **Чем цепляет:** ${m && m.why ? `${m.why.replace(/\.$/, '')} (факты: ${why(c)})` : why(c)}.`);
     L.push(`- **Длина:** ${c.dur ? `${Math.round(c.dur)} с` : 'нет данных'}.`);
-    L.push(...translate(o), '');
+    L.push(...translate(o));
+    if (!m && llm[c.id]) L.push(`  - _ответ локальной модели не прошёл проверку (${llmReject(llm[c.id], c)}) — тема по правилам_`);
+    if (TEST && llm[c.id]) L.push('  - ответ модели (проверка): `' + JSON.stringify(llm[c.id]).replace(/`/g, "'").slice(0, 900) + '`');
+    L.push('');
     hist.done[c.kind === 'yt' ? c.id : c.url] = today;
     hist.topics.push({ date: today, t: o.t, p: o.p, hook: o.hook, src: c.url, score: topicScore(c) });
   });
