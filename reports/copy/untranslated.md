@@ -1,4 +1,4 @@
-# Непереведённые строки — 2026-11-30 02:50 UTC
+# Непереведённые строки — 2026-12-01 03:44 UTC
 
 Робот «Копирайтера» (только чтение): 3 яз. × 13 стр., 4 мин. Строка считается английской, если (1) в ней ≥ 3 слов и английские служебные слова (the, your, you, for…) явно перевешивают слова языка страницы, или (2) она слово в слово как на /en/ и в ней есть обычное слово со строчной буквы или номер раздела. Шум убирается через `reports/copy/memory.json` → `noise`.
 
@@ -30,19 +30,19 @@
 | fr | /fr/terms/ | 200 | — | 0 |
 | fr | /fr/license/ | 200 | — | 0 |
 | fr | /fr/creator-terms/ | 200 | — | 0 |
-| es | /es/refund_returns/ | 200 | — | 3 |
-| es | /es/services-prices/ | 200 | — | 21 |
-| es | /es/all-products/ | 200 | — | 85 |
-| es | /es/product/pitch/ | 200 | — | 10 |
-| es | /es/free/ | 200 | — | 2 |
-| es | /es/sell/ | 200 | — | 3 |
-| es | /es/faq/ | 200 | — | 4 |
-| es | /es/studio-calculator/?s=mixing | 200 | — | 5 |
-| es | /es/cart/ | 200 | — | 2 |
-| es | /es/my-account/ | 200 | — | 3 |
-| es | /es/terms/ | 200 | — | 2 |
-| es | /es/license/ | 200 | — | 2 |
-| es | /es/creator-terms/ | 200 | — | 2 |
+| es | /es/refund_returns/ | 200 | — | 2 |
+| es | /es/services-prices/ | 200 | — | 20 |
+| es | /es/all-products/ | 200 | — | 84 |
+| es | /es/product/pitch/ | 200 | — | 9 |
+| es | /es/free/ | 200 | — | 1 |
+| es | /es/sell/ | 200 | — | 2 |
+| es | /es/faq/ | 200 | — | 3 |
+| es | /es/studio-calculator/?s=mixing | 200 | — | 4 |
+| es | /es/cart/ | 200 | — | 1 |
+| es | /es/my-account/ | 200 | — | 2 |
+| es | /es/terms/ | 200 | — | 1 |
+| es | /es/license/ | 200 | — | 1 |
+| es | /es/creator-terms/ | 200 | — | 1 |
 
 ## DE — 86 уникальных строк
 
@@ -230,11 +230,10 @@
 | Tidio Chat code | title | /studio-calculator/?s=mixing |
 | Your Solid Sound account: orders, downloads and studio projects in one place. | description | /my-account/ |
 
-## ES — 96 уникальных строк
+## ES — 95 уникальных строк
 
 | Строка | Где | Страницы |
 |---|---|---|
-| on all Ableton templates & Serum presets · ends in | текст | /refund_returns/ /services-prices/ /all-products/ /product/pitch/ /free/ /sell/ /faq/ /studio-calculator/?s=mixing /cart/ /my-account/ /terms/ /license/ /creator-terms/ |
 | Main menu | aria-label | /refund_returns/ /services-prices/ /all-products/ /product/pitch/ /free/ /sell/ /faq/ /studio-calculator/?s=mixing /cart/ /my-account/ /terms/ /license/ /creator-terms/ |
 | Pitch – techno Ableton Live template cover | alt | /all-products/ /product/pitch/ |
 | Intricate – dark techno Ableton Live 11 template cover | alt | /all-products/ /product/pitch/ |
