@@ -1,7 +1,8 @@
 # IG-WATCH (Analyst, 01.12.2026): strong reels of Instagram creators (production, DJing, music; RU+EN) + 3 topics for us -> reports/analyst/ig-daily.md.
 # Official Instagram Graph API only (business_discovery + hashtag search). Secrets: IG_TOKEN, IG_USER_ID (docs/team/ig-token.md).
 # + DIGEST (tools/bots/digest.js): 3–5 strongest fresh reels/Shorts of the niche -> «## Выжимки» in ig-daily.md; owner links in .github/refs.txt go first.
-# Secret YOUTUBE_KEY for Shorts. Speech: YouTube subtitles or faster-whisper; if YouTube blocks GitHub servers — no workaround, title/description only.
+# Secret YOUTUBE_KEY for Shorts. Speech: subtitles or faster-whisper; frames: ffmpeg 1/2 s + tesseract (tmp/, never committed). YouTube blocks GitHub -> no workaround.
+# Instagram links the API can't give: Combine analyses on the PC -> docs/marketing/refs/<id>.md (picked up as a ready digest). Fridays: reports/analyst/topics-week.md.
 # Daily 04:47 UTC (after question-watch 04:31 — topics use its data). On demand: a line in .github/ig-watch.txt, last word = mode (probe / run).
 name: ig-watch robot
 on:
@@ -9,10 +10,10 @@ on:
     - cron: "47 4 * * *"
   workflow_dispatch:
     inputs:
-      mode: { description: "probe / run", default: run }
+      mode: { description: "probe / run / week (5 тем недели)", default: run }
   push:
     branches: [main]
-    paths: [".github/ig-watch.txt", ".github/refs.txt"]
+    paths: [".github/ig-watch.txt", ".github/refs.txt", "docs/marketing/refs/**"]
 permissions:
   contents: write
 concurrency: ig-watch
@@ -44,6 +45,7 @@ jobs:
         timeout-minutes: 12
         run: |
           if [ "$(node -e "console.log(require('./tmp/digest-queue.json').length)")" = "0" ]; then echo "nothing to transcribe"; exit 0; fi
+          sudo apt-get update -qq >/dev/null; sudo apt-get install -y -qq ffmpeg tesseract-ocr tesseract-ocr-rus >/dev/null
           pip install -q yt-dlp faster-whisper
           python3 tools/bots/digest/transcribe.py
       - name: Digest

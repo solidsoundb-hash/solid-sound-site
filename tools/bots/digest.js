@@ -1,11 +1,13 @@
-// DIGEST (Аналитик, 01.12.2026; «Задачи», владелец одобрил). Каждое утро — выжимки 3–5 самых сильных свежих роликов ниши
-// (музыка, продакшн, диджеинг; RU + EN) -> раздел «## Выжимки» в reports/analyst/ig-daily.md.
-// Выжимка: ссылка; реальные цифры с датой сбора; крючок первых 2 с; структура по секундам; почему зашло; «как сделать у нас»
-// (тема в формате эталона «Why labels ignore your demo — 3 mistakes», структура как у «3 MIC RULES»). Текст и кадры НЕ копируем — только приём.
-// Источники: 1) ссылки владельца из .github/refs.txt — первыми; 2) YouTube Shorts (YouTube Data API, секрет YOUTUBE_KEY);
-// 3) Instagram — сильные ролики из ig-watch (tmp/ig-strong.json, Graph API, секрет IG_TOKEN).
-// Текст ролика: субтитры YouTube или распознавание речи (tools/bots/digest/transcribe.py, faster-whisper) — если сервер GitHub не пустили, НЕ обходим:
-// выжимка по названию, описанию и цифрам.
+// DIGEST (Аналитик, 01.12.2026; «Задачи», владелец утвердил цепочку: чужой ролик → выжимка → наша тема → наш рилс).
+// Каждое утро — выжимки 3–5 самых сильных свежих роликов ниши (музыка, продакшн, диджеинг; RU + EN) -> раздел «## Выжимки» в reports/analyst/ig-daily.md.
+// Шаблон выжимки: хук 0–3 с (дословно + приём) · структура по секундам · приём подачи · чем цепляет · длина. Затем «перевод в нашу тему»:
+// 1 тема для артистов/диджеев в формате эталона «Why labels ignore your demo — 3 mistakes» (заголовок, 3 пункта, FOLLOW • LIKE • SAVE, хук по приёму оригинала).
+// Ничего не копируем — только структуру и приём.
+// Источники: 1) ссылки владельца из .github/refs.txt — первыми (Instagram, который API не отдаёт, разбирает Комбайн на ПК → docs/marketing/refs/<id>.md —
+// подхватываем как готовую выжимку); 2) YouTube Shorts (YouTube Data API, YOUTUBE_KEY); 3) Instagram — сильные ролики из ig-watch (Graph API, IG_TOKEN).
+// Текст и кадры: tools/bots/digest/transcribe.py — речь (субтитры или faster-whisper), кадры ffmpeg 1 в 2 с + текст на экране (tesseract), склейки.
+// Кадры в репо не кладём (tmp/). Если YouTube не пустил сервер GitHub — НЕ обходим: выжимка по названию, описанию и цифрам.
+// По пятницам (или MODE=week) — 5 лучших тем недели -> reports/analyst/topics-week.md, для выбора владельцем. Без платных API.
 // Шаги: `node digest.js collect` -> tmp/digest-queue.json; `python3 tools/bots/digest/transcribe.py`; `node digest.js render`.
 'use strict';
 const fs = require('fs');
@@ -20,6 +22,19 @@ const YT_Q = [
 ];
 // Ролик без темы артистов (обычно совет по звуку) -> ближайшие наши темы по очереди.
 const TOPIC_ORDER = ['first', 'mixhire', 'promo', 'release', 'djset', 'label'];
+// Хуки «по приёму оригинала» для наших тем (свои слова, по-английски — для клиентов).
+const HOOKS = {
+  label:   { q: 'Label never answered your demo?', ab: 'Demo A got signed. Demo B got deleted.', stop: 'Stop sending demos like this.', noun: 'demos' },
+  release: { q: 'Your release got 200 streams?', ab: 'Same track. 200 vs 20 000 streams.', stop: 'Stop releasing on a random day.', noun: 'releases' },
+  promo:   { q: 'Your reels stuck at 300 views?', ab: 'Same track. 300 vs 30 000 views.', stop: 'Stop posting your cover art.', noun: 'music promo' },
+  booking: { q: 'Promoters never call you back?', ab: 'Booked DJ vs ignored DJ — the difference.', stop: 'Stop asking promoters for gigs.', noun: 'bookings' },
+  first:   { q: 'Your tracks never get finished?', ab: 'Loop vs finished track — one habit.', stop: 'Stop looping 8 bars all night.', noun: 'your first track' },
+  money:   { q: 'Streams don’t pay your rent?', ab: '1 000 000 streams vs 1 gig — who earns more?', stop: 'Stop waiting for streaming money.', noun: 'music money' },
+  scam:    { q: 'Got a “label deal” in your DMs?', ab: 'Real label vs fake label — spot it.', stop: 'Stop paying to release.', noun: 'label contracts' },
+  djprod:  { q: 'DJ but no tracks of your own?', ab: 'DJ with own tracks vs without — who gets booked?', stop: 'Stop playing only other people’s tracks.', noun: 'DJs who produce' },
+  djset:   { q: 'Your mixes sound amateur?', ab: 'Amateur blend vs pro blend.', stop: 'Stop blending two full tracks.', noun: 'DJ mixes' },
+  mixhire: { q: 'Label said “not ready”?', ab: 'Rough mix vs label-ready mix.', stop: 'Stop sending unmixed tracks.', noun: 'label-ready mixes' },
+};
 
 // --- чистые функции (экзамен: tools/bots/digest/exam.js) ---
 const isoDur = (s) => { const m = String(s || '').match(/^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/); return m ? (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0) : 0; };
@@ -46,14 +61,19 @@ function parseVtt(vtt) {
   }
   return out;
 }
-// Структура по секундам: 0–2 с (крючок), дальше окна по 5 с; текст своими словами не пересказываем — даём первые слова окна.
-function structure(segs, dur) {
-  if (!segs || !segs.length) return [];
-  const end = Math.max(dur || 0, segs[segs.length - 1].e || 0);
-  const wins = [[0, 2]]; for (let a = 2; a < end; a += 5) wins.push([a, Math.min(a + 5, Math.ceil(end))]);
-  return wins.map(([a, b]) => ({ a, b, t: segs.filter(s => s.s >= a && s.s < b).map(s => s.t).join(' ').split(' ').slice(0, 9).join(' ') })).filter(w => w.t);
+const words = (s, n) => String(s || '').replace(/\s+/g, ' ').trim().split(' ').slice(0, n).join(' ');
+// Структура по секундам: 0–3 с (хук), дальше окна по 5 с: речь + текст на экране (кадр раз в 2 с).
+function structure(segs, frames, dur) {
+  segs = segs || []; frames = frames || [];
+  const end = Math.max(dur || 0, ...segs.map(s => s.e || 0), ...frames.map(f => f.s || 0));
+  if (!end) return [];
+  const wins = [[0, 3]]; for (let a = 3; a < end; a += 5) wins.push([a, Math.min(a + 5, Math.ceil(end))]);
+  return wins.map(([a, b]) => ({ a, b,
+    say: words(segs.filter(s => s.s >= a && s.s < b).map(s => s.t).join(' '), 12),
+    screen: words([...new Set(frames.filter(f => f.s >= a && f.s < b && f.text).map(f => f.text))].join(' / '), 10) })).filter(w => w.say || w.screen);
 }
-const firstWords = (segs, title) => { const t = (segs || []).filter(s => s.s < 2).map(s => s.t).join(' ').trim(); return t ? t.split(' ').slice(0, 10).join(' ') : null; };
+const hookWords = (segs, frames) => ({ say: words((segs || []).filter(s => s.s < 3).map(s => s.t).join(' '), 14) || null,
+  screen: words([...new Set((frames || []).filter(f => f.s < 3 && f.text).map(f => f.text))].join(' / '), 10) || null });
 // Приём крючка — по названию / первым словам.
 function hookType(text) {
   const t = String(text || '');
@@ -68,32 +88,60 @@ function hookType(text) {
   if (/\bsecret|nobody tells|никто не|секрет/i.test(t)) out.push('«секрет»');
   return out.length ? out : ['показ результата без слов'];
 }
+// Приём подачи: голос / текст на экране / темп склеек / без слов.
+function delivery(c) {
+  const r = [];
+  const speech = (c.segs || []).length > 0, screen = (c.frames || []).some(f => f.text);
+  if (speech && screen) r.push('голос + текст на экране'); else if (speech) r.push('только голос'); else if (screen) r.push('текст на экране, без голоса');
+  else if (c.frames && c.frames.length) r.push('без слов: картинка и звук');
+  if (c.cuts != null && c.dur) r.push(c.cuts ? `склейка в среднем каждые ${(c.dur / (c.cuts + 1)).toFixed(1)} с` : 'один план без склеек');
+  return r.length ? r.join('; ') : 'нет кадров — по названию и описанию';
+}
 function why(c) {
-  const r = [`крючок: ${hookType(c.title + ' ' + (c.hook || '')).join(', ')}`];
-  if (c.dur && c.dur <= 30) r.push(`короткий (${c.dur} с) — досматривают до конца`);
-  else if (c.dur) r.push(`${c.dur} с`);
+  const r = [`крючок: ${hookType(c.title + ' ' + (c.hookText || '')).join(', ')}`];
+  if (c.dur && c.dur <= 30) r.push('короткий — досматривают до конца');
   if (c.likes && c.comments / c.likes >= 0.05) r.push('много комментариев на лайк — зовёт спорить или ответить');
   if (c.perDay) r.push(`${c.perDay.toLocaleString('ru-RU')} просмотров в сутки`);
   if (c.power) r.push(`×${c.power} к обычным роликам автора`);
   return r.join('; ');
 }
-// «Как сделать у нас»: тема ролика -> наша тема из банка (формат эталона), приём крючка — их, текст — наш.
+// Хук для нас по приёму оригинала.
+function ourHook(type, id, title) {
+  const h = HOOKS[id] || HOOKS.first;
+  if (type === 'сравнение A/B') return h.ab;
+  if (type === 'запрет / ошибка') return h.stop;
+  if (type === 'число в заголовке') return `${title.split(' — ')[1] || '3 rules'} behind ${h.noun}.`;
+  if (type === 'POV') return `POV: ${h.q.replace(/\?$/, '')}.`;
+  if (type === '«секрет»') return `Nobody tells you this about ${h.noun}.`;
+  return h.q;
+}
+// «Перевод в нашу тему»: тема ролика -> наша тема из банка (формат эталона), хук — по приёму оригинала, слова — наши.
 function ours(c, used = {}, i = 0) {
   const ids = classify(`${c.title} ${c.text || ''}`).filter(id => BANK[id]);
   const id = ids[0] || TOPIC_ORDER[i % TOPIC_ORDER.length];
   const pick = BANK[id].find(x => !used[x.t]) || BANK[id][0];
   used[pick.t] = 1;
-  return { id, name: (TOPICS.find(x => x[0] === id) || [])[1] || id, t: pick.t, p: pick.p, hook: hookType(c.title + ' ' + (c.hook || ''))[0] };
+  const type = hookType(c.title + ' ' + (c.hookText || ''))[0];
+  return { id, name: (TOPICS.find(x => x[0] === id) || [])[1] || id, t: pick.t, p: pick.p, type, hook: ourHook(type, id, pick.t) };
 }
 const strong = (c) => (c.perDay || 0) >= 100000 || (c.power || 0) >= 5;
+// Очки темы для списка недели: ссылка владельца > сила ролика.
+const topicScore = (c) => (c.ref ? 100 : 0) + (c.perDay ? Math.log10(c.perDay + 1) * 10 : 0) + (c.power ? c.power * 5 : 0);
+function weekTop(list, today, n = 5) {
+  const seen = new Set();
+  return (list || []).filter(x => Date.parse(today) - Date.parse(x.date) < 7 * DAY).sort((a, b) => b.score - a.score)
+    .filter(x => !seen.has(x.t) && seen.add(x.t)).slice(0, n);
+}
 
-if (require.main !== module) { module.exports = { isoDur, ytId, parseRefs, perDay, parseVtt, structure, firstWords, hookType, why, ours, strong }; return; }
+if (require.main !== module) { module.exports = { isoDur, ytId, parseRefs, perDay, parseVtt, structure, hookWords, hookType, delivery, why, ourHook, ours, strong, topicScore, weekTop, HOOKS }; return; }
 
 // --- запуск ---
 const ROOT = path.join(__dirname, '..', '..');
 const TMP = path.join(ROOT, 'tmp');
-const OUT = path.join(ROOT, 'reports', 'analyst', process.env.MODE === 'probe' ? 'ig-probe.md' : 'ig-daily.md');
+const MODE = process.env.MODE || 'run';
+const OUT = path.join(ROOT, 'reports', 'analyst', MODE === 'probe' ? 'ig-probe.md' : 'ig-daily.md');
 const HIST = path.join(ROOT, 'reports', 'analyst', 'digest-history.json');
+const REFS_DIR = path.join(ROOT, 'docs', 'marketing', 'refs');
 const step = process.argv[2] || 'collect';
 const K = process.env.YOUTUBE_KEY;
 const rd = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
@@ -138,7 +186,7 @@ async function collect() {
     cands.push({ kind: 'ig', id: m.link.split('/').filter(Boolean).pop(), ref: refs.some(r => r.url === m.link), url: m.link, media_url: m.media_url, title: String(m.caption || '').split('\n')[0].slice(0, 120),
       desc: String(m.caption || '').slice(0, 300), author: m.nick, published: m.date, likes: m.likes || 0, comments: m.comments || 0, power: m.power });
   }
-  for (const r of refs.filter(r => r.kind === 'ig' && !cands.some(c => c.url === r.url))) notes.push(`Ссылка владельца ${r.url}: Instagram по API отдаёт только ролики бизнес-аккаунтов из нашего списка — добавьте автора в tools/bots/ig-watch.json`);
+  for (const r of refs.filter(r => r.kind === 'ig' && !cands.some(c => c.url === r.url))) notes.push(`Ссылка владельца ${r.url}: API Instagram её не отдаёт — разбирает Комбайн на ПК → docs/marketing/refs/${r.url.split('/').filter(Boolean).pop()}.md, подхватим автоматически`);
   // 3–5: ссылки владельца первыми, затем 3 лучших YouTube (по просмотрам в сутки) и 2 лучших Instagram (по силе).
   const pick = [
     ...cands.filter(c => c.ref),
@@ -154,40 +202,72 @@ function render() {
   const pick = rd(path.join(TMP, 'digest-queue.json'), []);
   const text = rd(path.join(TMP, 'digest-text.json'), {});
   const notes = rd(path.join(TMP, 'digest-notes.json'), []);
-  const hist = rd(HIST, { done: {} });
+  const hist = rd(HIST, {});
+  hist.done = hist.done || {}; hist.refs = hist.refs || {}; hist.topics = hist.topics || [];
   const used = {}; const L = [];
   const n = (x) => (Number.isFinite(x) ? x.toLocaleString('ru-RU') : '—');
   const hot = [];
-  L.push('## Выжимки', '', 'Самые сильные свежие ролики ниши. Цифры — на дату сбора. Текст, кадры и фразы не копируем: берём структуру и приём. Ссылки владельца (`.github/refs.txt`) разбираются первыми.', '');
-  if (!pick.length) L.push('Сегодня роликов для выжимки нет.', '');
+  const translate = (o) => [
+    `- **Перевод в нашу тему** (${o.name}): **${o.t}**`,
+    `  - хук 0–2 с (приём «${o.type}», наши слова): «${o.hook}»`,
+    ...o.p.map((x, k) => `  - ${k + 1}) ${x}`),
+    '  - концовка: FOLLOW • LIKE • SAVE',
+  ];
+  L.push('## Выжимки', '', 'Самые сильные свежие ролики ниши, по одному шаблону. Цифры — на дату сбора. Ничего не копируем: берём структуру и приём, тема и слова — наши. Ссылки владельца (`.github/refs.txt`) — первыми.', '');
+  // 1) Готовые разборы Комбайна (ролики Instagram, которые API не отдаёт): docs/marketing/refs/<id>.md.
+  const refFiles = fs.existsSync(REFS_DIR) ? fs.readdirSync(REFS_DIR).filter(f => /^[\w-]+\.md$/.test(f) && !hist.refs[f]) : [];
+  refFiles.forEach((f) => {
+    const body = fs.readFileSync(path.join(REFS_DIR, f), 'utf8').replace(/^# .*\n/, '').trim();
+    const c = { title: (body.match(/^.*\S.*$/m) || [''])[0], text: body, ref: true };
+    const o = ours(c, used, 0);
+    L.push(`### 📌 Разбор Комбайна: ${f.replace(/\.md$/, '')} (docs/marketing/refs/${f})`, '', body.split('\n').slice(0, 40).join('\n'), '', ...translate(o), '');
+    hist.refs[f] = today;
+    hist.topics.push({ date: today, t: o.t, p: o.p, hook: o.hook, src: `разбор Комбайна ${f}`, score: topicScore(c) });
+  });
+  if (!pick.length && !refFiles.length) L.push('Сегодня роликов для выжимки нет.', '');
+  // 2) Ролики YouTube и Instagram, по шаблону.
   pick.forEach((c, i) => {
     const tx = text[c.id] || {};
-    const segs = tx.vtt ? parseVtt(fs.existsSync(tx.vtt) ? fs.readFileSync(tx.vtt, 'utf8') : '') : (tx.segments || []);
-    c.text = segs.map(s => s.t).join(' ');
-    c.hook = firstWords(segs);
+    c.segs = tx.vtt ? parseVtt(fs.existsSync(tx.vtt) ? fs.readFileSync(tx.vtt, 'utf8') : '') : (tx.segments || []);
+    c.frames = tx.frames || []; c.cuts = tx.cuts; c.dur = c.dur || tx.dur;
+    c.text = c.segs.map(s => s.t).join(' ') + ' ' + c.frames.map(f => f.text || '').join(' ');
+    const hw = hookWords(c.segs, c.frames);
+    c.hookText = [hw.say, hw.screen].filter(Boolean).join(' ');
     const o = ours(c, used, i);
     if (strong(c)) hot.push(c);
     L.push(`### ${i + 1}. ${c.ref ? '📌 ссылка владельца · ' : ''}${strong(c) ? '🔥 ' : ''}[${String(c.title || 'ролик').replace(/[[\]]/g, '')}](${c.url})`);
-    L.push(`- **Где / кто:** ${c.kind === 'yt' ? 'YouTube Shorts' : 'Instagram'} · ${c.author || '—'} · опубликован ${String(c.published || '').slice(0, 10)}${c.dur ? ` · ${c.dur} с` : ''}`);
-    L.push(`- **Цифры на ${today}:** ${c.kind === 'yt' ? `просмотры ${n(c.views)} (${n(c.perDay)} в сутки) · ` : ''}лайки ${n(c.likes)} · комментарии ${n(c.comments)}${c.power ? ` · ×${c.power} к обычным роликам автора` : ''}`);
-    L.push(`- **Крючок первых 2 с:** ${c.hook ? `«${c.hook}»` : `нет текста — по названию: «${String(c.title || '').slice(0, 90)}»`} (приём: ${hookType(c.title + ' ' + (c.hook || '')).join(', ')})`);
-    const st = structure(segs, c.dur);
-    if (st.length) { L.push('- **Структура по секундам:**'); st.forEach(w => L.push(`  - ${w.a}–${w.b} с: ${w.t}…`)); }
-    else L.push(`- **Структура по секундам:** нет текста (${tx.note || 'субтитров нет, распознавание не запускалось'}) — по описанию: ${String(c.desc || '—').replace(/\s+/g, ' ').slice(0, 160)}`);
-    L.push(`- **Почему зашло:** ${why(c)}.`);
-    L.push(`- **Как сделать у нас** (${o.name}): **${o.t}** — ${o.p.join(' · ')}. Приём крючка — «${o.hook}», своими словами. Структура как у «3 MIC RULES»: хук-вопрос 0–2 с → «3» → правило 01–03 с метрами «до/после» → чек-лист → FOLLOW • LIKE • SAVE.`, '');
+    L.push(`- **Где / кто / цифры на ${today}:** ${c.kind === 'yt' ? 'YouTube Shorts' : 'Instagram'} · ${c.author || '—'} · опубликован ${String(c.published || '').slice(0, 10)} · ${c.kind === 'yt' ? `просмотры ${n(c.views)} (${n(c.perDay)} в сутки) · ` : ''}лайки ${n(c.likes)} · комментарии ${n(c.comments)}${c.power ? ` · ×${c.power} к обычным роликам автора` : ''}`);
+    const hk = hw.say || hw.screen ? [hw.say && `говорит «${hw.say}»`, hw.screen && `на экране «${hw.screen}»`].filter(Boolean).join(', ') : `нет текста — по названию «${words(c.title, 14)}»`;
+    L.push(`- **Хук (0–3 с):** ${hk}. Приём: ${hookType(c.title + ' ' + c.hookText).join(', ')}.`);
+    const st = structure(c.segs, c.frames, c.dur);
+    if (st.length) { L.push('- **Структура по секундам:**'); st.forEach(w => L.push(`  - ${w.a}–${w.b} с: ${[w.say && `«${w.say}…»`, w.screen && `экран: «${w.screen}»`].filter(Boolean).join(' · ')}`)); }
+    else L.push(`- **Структура по секундам:** нет текста и кадров (${tx.note || 'распознавание не запускалось'}) — по описанию: ${words(c.desc || '—', 25)}`);
+    L.push(`- **Приём подачи:** ${delivery(c)}.`);
+    L.push(`- **Чем цепляет:** ${why(c)}.`);
+    L.push(`- **Длина:** ${c.dur ? `${Math.round(c.dur)} с` : 'нет данных'}.`);
+    L.push(...translate(o), '');
     hist.done[c.kind === 'yt' ? c.id : c.url] = today;
+    hist.topics.push({ date: today, t: o.t, p: o.p, hook: o.hook, src: c.url, score: topicScore(c) });
   });
   if (hot.length) L.push(`**Для владельца (очень сильная тема):** ${hot.map(c => c.title).join('; ')}. Иначе — только в субботней сводке.`, '');
   if (notes.length) L.push('_Источники: ' + notes.join(' · ') + '._', '');
   for (const [k, d] of Object.entries(hist.done)) if (Date.parse(today) - Date.parse(d) > 60 * DAY) delete hist.done[k];
-  fs.writeFileSync(HIST, JSON.stringify(hist, null, 1));
+  hist.topics = hist.topics.filter(x => Date.parse(today) - Date.parse(x.date) < 30 * DAY);
+  if (MODE !== 'probe') fs.writeFileSync(HIST, JSON.stringify(hist, null, 1));
   const prev = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : `# Instagram и YouTube: сильные ролики — ${today}\n\n`;
-  const body = prev.replace(/\n## Выжимки[\s\S]*?(?=\n## |\n_Запросов|$)/, '\n');
-  const at = body.indexOf('\n## Новые сильные ролики') >= 0 ? body.indexOf('\n## Новые сильные ролики') : body.indexOf('\n## Ролики блогеров');
+  const bodyAll = prev.replace(/\n## Выжимки[\s\S]*?(?=\n## |\n_Запросов|$)/, '\n');
+  const at = bodyAll.indexOf('\n## Новые сильные ролики') >= 0 ? bodyAll.indexOf('\n## Новые сильные ролики') : bodyAll.indexOf('\n## Ролики блогеров');
   const block = '\n' + L.join('\n');
-  fs.writeFileSync(OUT, at >= 0 ? body.slice(0, at) + block + body.slice(at) : body.trimEnd() + '\n' + block + '\n');
-  console.log(`digest render: выжимок ${pick.length}, 🔥 ${hot.length}`);
+  fs.writeFileSync(OUT, at >= 0 ? bodyAll.slice(0, at) + block + bodyAll.slice(at) : bodyAll.trimEnd() + '\n' + block + '\n');
+  // 3) Пятница (или MODE=week): 5 лучших тем недели — для выбора владельцем.
+  if (new Date().getUTCDay() === 5 || MODE === 'week') {
+    const top = weekTop(hist.topics, today);
+    const W = [`# 5 тем недели для наших рилсов — ${today}`, '', 'Аналитик, автоматически из выжимок недели (чужой ролик → выжимка → наша тема). Владельцу — выбрать 1–2: дальше экспликация → раскадровка → сценарий → Комбайн (docs/team/content-pipeline.md).', ''];
+    if (!top.length) W.push('На этой неделе выжимок не было (ждут ключи YOUTUBE_KEY и IG_TOKEN или ссылки в .github/refs.txt).');
+    top.forEach((x, k) => W.push(`${k + 1}. **${x.t}**`, `   - хук: «${x.hook}»`, `   - ${x.p.join(' · ')} · FOLLOW • LIKE • SAVE`, `   - откуда: ${x.src} (${x.date})`, ''));
+    fs.writeFileSync(path.join(ROOT, 'reports', 'analyst', 'topics-week.md'), W.join('\n') + '\n');
+  }
+  console.log(`digest render: выжимок ${pick.length}, разборов Комбайна ${refFiles.length}, 🔥 ${hot.length}`);
 }
 
 (step === 'render' ? Promise.resolve(render()) : collect()).catch(e => { console.error(e); process.exit(1); });
