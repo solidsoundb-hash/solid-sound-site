@@ -1,0 +1,28 @@
+// Exam for ig-watch (docs/team/bots.md): run before every change; worse than before = change not accepted.
+'use strict';
+const { median, score, pickStrong, pickTopics, hook, igLink, BANK } = require('../ig-watch.js');
+let ok = 0, n = 0; const bad = [];
+const t = (pass, msg) => { n++; if (pass) ok++; else bad.push(msg); };
+const now = Date.parse('2026-12-01T08:00:00Z'), d = (h) => new Date(now - h * 36e5).toISOString();
+const R = (likes, com, h, type = 'REELS') => ({ like_count: likes, comments_count: com, timestamp: d(h), media_type: 'VIDEO', media_product_type: type, permalink: `https://www.instagram.com/reel/x${likes}/` });
+t(median([3, 1, 2]) === 2 && median([1, 2, 3, 4]) === 2.5 && median([]) === 0, 'median');
+t(score({ like_count: 10, comments_count: 2 }) === 16 && score({}) === 0, 'score');
+const media = [R(100, 0, 10), R(101, 0, 200), R(102, 0, 300), R(103, 0, 400), R(104, 0, 500), R(105, 0, 600), R(500, 10, 20), R(900, 0, 200), { ...R(800, 0, 5), media_type: 'IMAGE', media_product_type: 'FEED' }];
+const s = pickStrong(media, { now });
+t(s.length === 1 && s[0].like_count === 500, `pickStrong: свежий сильный ролик → ${s.map(x => x.like_count)}`);
+t(!s.some(x => x.like_count === 900), 'pickStrong: старый (>3 дн) не берёт');
+t(!s.some(x => x.like_count === 800), 'pickStrong: фото не берёт');
+t(pickStrong([], { now }).length === 0 && pickStrong(undefined, { now }).length === 0, 'pickStrong: пусто');
+const tp = pickTopics({ scam: 5, label: 2 }, {}, 0);
+t(tp.length === 3 && tp[0].id === 'scam' && tp[1].id === 'label', `pickTopics порядок → ${tp.map(x => x.id)}`);
+t(new Set(tp.map(x => x.id)).size === 3, 'pickTopics: разные темы');
+const used = Object.fromEntries(BANK.scam.map(x => [x.t, '2026-12-01']));
+t(pickTopics({ scam: 9 }, used, 0)[0].id !== 'scam', 'pickTopics: без повторов за 14 дней');
+t(pickTopics({}, {}, 0).length === 3, 'pickTopics: без данных — запас');
+t(Object.values(BANK).every(a => a.every(x => x.p.length === 3 && !/template|шаблон/i.test(x.t + x.p.join(' ')))), 'BANK: 3 пункта, без слова template');
+t(Object.values(BANK).flat().every(x => !/labels ignore your demo/i.test(x.t)), 'BANK: эталон не повторяем');
+t(hook('Stop doing this! #techno @someone https://x.y more text') === 'Stop doing this!', `hook → «${hook('Stop doing this! #techno @someone https://x.y more text')}»`);
+t(!/@/.test(hook('thanks @dj.name for the tip')), 'hook: без ников');
+t(!!igLink('https://www.instagram.com/reel/Cabc_12-/') && !igLink('https://www.instagram.com/somebody/') && !igLink('https://evil.com/reel/x/'), 'igLink');
+console.log(`Экзамен ig-watch: ${ok}/${n}`); bad.forEach(b => console.log('  ✗ ' + b));
+process.exit(ok === n ? 0 : 1);
