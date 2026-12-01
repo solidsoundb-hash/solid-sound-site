@@ -50,3 +50,34 @@
 - Опубликованы ли наши 7 рилсов и сколько у них просмотров.
 
 Источники: [vidIQ — Cymatics](https://vidiq.com/youtube-stats/channel/UCqK9dqyE1ct-hUMf5hGFsqQ/), [vidIQ — PML](https://vidiq.com/es/youtube-stats/channel/UCkL_BZn7BoVGDa_OBi16hIw), [sponsorradar — ADSR](https://sponsorradar.com/channels/adsrsounds), [Mixmag](https://mixmag.net/read/tiktok-electronic-music-indie-hashtag-views-video-genre-news), [MusicTech](https://musictech.com/features/opinion-analysis/new-soundcloud-era-youtube-daw-screen-captures/), [MusicRadar](https://www.musicradar.com/music-tech/i-cant-stand-it-it-feels-like-a-cheap-psychological-trick-how-negative-marketing-in-music-production-is-destroying-creativity), [Elektronauts](https://elektronauts.com/t/the-rise-fall-and-evolution-of-social-media-communicators/205974?page=2), [Loopy Pro](https://forum.loopypro.com/discussion/54797/open-letter-to-support-yt-presenters/p2), pains.md, content.md, reels-refs.md.
+
+## 6. Production Music Live — ориентир владельца (01.12, глубже)
+Владелец 01.12: из конкурентов приглянулись PML → их подача — ориентир (не копировать). YouTube из облака закрыт (ENOTFOUND), поэтому разбор — по их блогу «30 Best Tutorials for Melodic Techno» (30 роликов) и публичному поиску; просмотры Shorts — **досмотрит Комбайн на ПК**.
+
+**Цифры:** 185 тыс. подписчиков, 915 видео, 24 млн просмотров (vidIQ, 18.04.2025), ~26 тыс. на видео; на сайте пишут «200 000+». Есть отдельный канал Shorts «Ableton Tips by PML». Пример Short «Must know Ableton Live Grid shortcuts» — 4,7 тыс. просмотров, 146 лайков (03.10.2024). Самый просматриваемый на главной канала — урок для новичков «первый бит в Ableton», 249 тыс.
+
+**Темы (30 названий из блога):**
+- «Как звучит артист/лейбл»: Afterlife, Tale of Us, Anyma, Stephan Bodzin, Dahu, Radikon, Tim Engelhardt — в 15 из 30 названий.
+- Части трека: лид, бас, барабаны, аккорды, хэты, аранжировка дропа, FX к билду.
+- «С нуля / от начала до конца / за 30 минут»; разбор готового проекта («Project Walkthrough», «Ableton Project File»).
+
+**Хуки в названии (шаблоны):**
+1. «Style of / like [артист]» — имя, которое знает фанат жанра;
+2. число: «3 Afterlife LEADS», «3 Arrangement Tips», «3 Tom Grooves»;
+3. «Ableton only / Stock» — снимает страх «нужны плагины»;
+4. КАПСОМ одно-два слова: MELODIC TECHNO, PRO, START TO FINISH;
+5. обещание результата: «The Most Important Lead Bass…», «How to make PRO Drums».
+
+**Подача:** экран Ableton, ведущий-продюсер (часто приглашённый артист: Dahu, Jonas Saalbach, Tim Engelhardt) объясняет по ходу; длинные уроки 20–30 мин (часть 1 — 25:15), Shorts — один приём или горячие клавиши. Тон спокойный, «как сделать», без запугивания.
+
+**Продажа:** в каждом ролике мягко — «Get the Ableton Project File from this video», пресеты Diva, драм-паки, курс. Товар = то, что звучало в ролике. Цены в ролике нет, она на сайте.
+
+**Что берём для нас (не копируя):**
+- В названии ролика — стиль, который знает зритель («Afterlife-style», «hypnotic techno»), а не наше название товара.
+- Число в хуке («3 reverbs», «1 device»).
+- «Stock Ableton only» — у наших шаблонов это правда, говорить прямо.
+- Конец: «весь проект из ролика — в шаблоне X» = их «Get the Project File».
+- Наше отличие от PML: у них длинно (20–30 мин), у нас 20–25 с с одним сравнением на слух — то, чего у них в Shorts нет (у них Shorts — горячие клавиши и советы).
+
+Источники: [PML — 30 Best Tutorials for Melodic Techno](https://www.productionmusiclive.com/blogs/news/the-30-best-tutorials-for-melodic-techno-2023), [PML Short — Grid shortcuts](https://www.youtube.com/shorts/fWzUkYHgaaE), [Ableton Tips by PML](https://www.youtube.com/channel/UCcC6jZR2Lr4s_os4GoAhEog/shorts), [канал PML](https://www.youtube.com/@ProductionMusicLive).
+**Досмотреть Комбайну:** топ-10 Shorts обоих каналов PML по просмотрам (название, первые 2 с, длина, есть ли A/B, комментарии).
