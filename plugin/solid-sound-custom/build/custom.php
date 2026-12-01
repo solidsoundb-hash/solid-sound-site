@@ -624,7 +624,7 @@ if ( ! function_exists( 'ss_seo_pages' ) ) {
 			$f = get_the_terms( $id, 'product-format' );
 			if ( $f && ! is_wp_error( $f ) ) foreach ( $labels as $slug => $lab ) { foreach ( $f as $t ) if ( $t->slug === $slug ) { $type = $lab; break 2; } }
 			$g = get_the_terms( $id, 'product-genre' );
-			$genre = ( $g && ! is_wp_error( $g ) ) ? $g[0]->name : '';
+			$genre = ''; if ( $g && ! is_wp_error( $g ) ) foreach ( $g as $gt ) if ( mb_strlen( $gt->name ) > mb_strlen( $genre ) ) $genre = $gt->name; /* 01.12: the most specific genre («Dark Techno» over «Techno»), not the first term */
 			$nm = get_the_title( $id );
 			if ( $genre && false !== stripos( $nm, $genre ) ) $genre = ''; /* 25.11 SEO: «Melodic Techno Presets – Melodic Techno Serum Presets» */
 			$title = $nm . ( $type ? ' – ' . trim( $genre . ' ' . $type ) : '' ) . ' | Solid Sound';
@@ -2638,7 +2638,7 @@ if ( ! function_exists( 'ss_seo_ml' ) ) {
 			$types = array( 'ua' => array( 'Шаблон Ableton Live', 'Пресети Serum', 'Музика без роялті' ), 'de' => array( 'Ableton Live Vorlage', 'Serum-Presets', 'Lizenzfreie Musik' ), 'fr' => array( 'Template Ableton Live', 'Presets Serum', 'Musique libre de droits' ), 'pt' => array( 'Template Ableton Live', 'Presets Serum', 'Música livre de royalties' ), 'es' => array( 'Plantilla Ableton Live', 'Presets de Serum', 'Música libre de royalties' ), 'it' => array( 'Template Ableton Live', 'Preset per Serum', 'Musica royalty-free' ) );
 			$f = get_the_terms( $id, 'product-format' ); $k = 0;
 			if ( $f && ! is_wp_error( $f ) ) foreach ( $f as $t ) { if ( 'presets' === $t->slug ) $k = 1; elseif ( 'music' === $t->slug ) $k = 2; }
-			$g = get_the_terms( $id, 'product-genre' ); $genre = ( $g && ! is_wp_error( $g ) ) ? $g[0]->name . ' ' : '';
+			$g = get_the_terms( $id, 'product-genre' ); $genre = ''; if ( $g && ! is_wp_error( $g ) ) foreach ( $g as $gt ) if ( mb_strlen( $gt->name ) + 1 > mb_strlen( $genre ) ) $genre = $gt->name . ' '; /* 01.12: most specific genre */
 			if ( $genre && false !== stripos( get_the_title( $id ), trim( $genre ) ) ) $genre = ''; /* 25.11 SEO: no genre twice */
 			$title = get_the_title( $id ) . ' – ' . ( 2 === $k ? $types[ $l ][2] : $genre . $types[ $l ][ $k ] ) . ' | Solid Sound';
 			if ( mb_strlen( $title ) > 60 ) $title = mb_substr( $title, 0, -14 );
