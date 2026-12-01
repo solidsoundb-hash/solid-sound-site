@@ -32,7 +32,7 @@ function icon(b){if(!b||b.querySelector('.ss-cic'))return;b.insertAdjacentHTML('
 function init(){
   var btn=document.querySelector('form.cart .single_add_to_cart_button');if(!btn)return false;
   icon(btn);
-  var t=(document.querySelector('.product_title,h1')||{}).textContent||'';
+  var h1=document.querySelector('.product_title,h1'),t=h1?((h1.firstChild&&h1.firstChild.nodeType===3)?h1.firstChild.textContent:h1.textContent):'';
   var pr=document.querySelector('.summary .price, .ss-buyrow .price');
   var bar=document.createElement('div');bar.className='ss-sb';bar.setAttribute('aria-hidden','true');
   bar.innerHTML=(IMG?'<img src="'+IMG+'" alt="" width="44" height="44">':'')+'<span class="ss-sb-t"><b></b><span></span></span><button type="button" class="ss-sb-b" tabindex="-1"></button>';

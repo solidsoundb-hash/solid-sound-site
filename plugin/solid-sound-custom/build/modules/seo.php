@@ -170,5 +170,25 @@ add_filter( 'ss_pd_long', 'ss_about_lang', 10, 2 );
 /* 01.12 (SEO): the theme's old long-description block (wcz-product-long-desc) is only hidden by CSS — leave the About text out of it,
    so the HTML carries it once (in the ss-desc3 card above, which reads post_content itself, not via the_content) */
 add_filter( 'the_content', function ( $c ) { return ( false !== strpos( $c, 'ss-about' ) && is_singular( 'product' ) && in_the_loop() ) ? preg_replace( '#<div class="ss-about">.*?</div>#s', '', $c ) : $c; }, 11 );
+<<<<<<< Updated upstream
 /* 01.12 Копирайтер: DE/FR/ES переводы блоков About — в about-tr.php, файл читается только когда нужен перевод */
 add_filter( 'ss_about_tr', function ( $t ) { static $a; if ( null === $a ) $a = require __DIR__ . '/about-tr.php'; return $t + $a; } );
+=======
+
+/* 01.12 owner decision №6 («да»): genre + type under the product name, inside the H1 (keyword in H1):
+   «Pitch» + small grey «Techno Ableton Live Template». Text = the localized label of the page title (ss_seo_current/ss_seo_ml),
+   so every language gets its own words. Scripts that read the product name use the first text node of .product_title.
+   Off: option ss_h1_sub_off. */
+add_action( 'woocommerce_single_product_summary', function () { $GLOBALS['ss_h1_sub_on'] = 1; }, 4 );
+add_action( 'woocommerce_single_product_summary', function () { $GLOBALS['ss_h1_sub_on'] = 0; }, 6 );
+add_filter( 'the_title', function ( $t, $id = 0 ) {
+	if ( empty( $GLOBALS['ss_h1_sub_on'] ) || get_option( 'ss_h1_sub_off' ) || (int) $id !== (int) get_queried_object_id() || ! function_exists( 'ss_seo_current' ) ) return $t;
+	$s = ss_seo_current();
+	if ( ! $s || empty( $s[0] ) || ! preg_match( '/ – (.+?)(?: \| Solid Sound)?$/u', $s[0], $m ) ) return $t;
+	return $t . '<span class="ss-h1-sub">' . esc_html( $m[1] ) . '</span>';
+}, 20, 2 );
+add_action( 'wp_head', function () {
+	if ( ! function_exists( 'is_product' ) || ! is_product() || get_option( 'ss_h1_sub_off' ) ) return;
+	echo '<style>.single-product .product_title .ss-h1-sub{display:block;margin-top:4px;font-size:14px!important;line-height:1.35;font-weight:500;letter-spacing:0;color:#a8a29e}</style>' . "\n";
+}, 20 );
+>>>>>>> Stashed changes

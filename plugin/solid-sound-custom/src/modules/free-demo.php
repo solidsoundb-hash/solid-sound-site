@@ -172,7 +172,7 @@ function link(tag){var a=document.createElement(tag||'button');if(!tag||tag==='b
 function typeOf(cls){return /templates/.test(cls)?'templates':(/presets/.test(cls)?'presets':'music')}
 function run(){
   /* (owner 15.11) not on catalog / carousel cards any more — only on the product page and the home cards */
-  if(SINGLE){var f=document.querySelector('form.cart');var row=f&&(f.closest('.ss-buyrow')||f);if(row&&!document.querySelector('.single-product .ss-fd-l')){var l=link();l.dataset.n=((document.querySelector('.product_title,h1')||{}).textContent||'').trim();l.dataset.t=SINGLE;l.dataset.u=location.href.split('#')[0];l.dataset.p=PID;row.parentNode.insertBefore(l,row.nextSibling)}}
+  if(SINGLE){var f=document.querySelector('form.cart');var row=f&&(f.closest('.ss-buyrow')||f);if(row&&!document.querySelector('.single-product .ss-fd-l')){var l=link();var h1=document.querySelector('.product_title,h1');l.dataset.n=(h1?((h1.firstChild&&h1.firstChild.nodeType===3)?h1.firstChild.textContent:h1.textContent):'').trim();l.dataset.t=SINGLE;l.dataset.u=location.href.split('#')[0];l.dataset.p=PID;row.parentNode.insertBefore(l,row.nextSibling)}}
 }
 function act(e){
   var l=e.target.closest&&e.target.closest('.ss-fd-l');if(!l)return;
