@@ -51,10 +51,16 @@ add_action( 'wp_enqueue_scripts', function () {
    and the next request carries them to the server as before (Conversions API still reads them). Off: option ss_fbp_srv_on=1. */
 add_action( 'send_headers', function () {
 	if ( is_user_logged_in() || get_option( 'ss_fbp_srv_on' ) || headers_sent() ) return;
+	/* п.22 шаг 3: pll_language too (language is already in the URL) — only on pages that will be cached; cart/checkout/
+	   account and wc-ajax keep it, because wc-ajax goes to «/» and Polylang reads the language there from the cookie.
+	   Off: option ss_pll_cookie_on=1. */
+	$pll = ! get_option( 'ss_pll_cookie_on' ) && ! isset( $_GET['wc-ajax'] ) && ! wp_doing_ajax()
+		&& ! preg_match( '#/(cart|checkout|my-account|store-manager|add-product)(/|$)#', (string) strtok( $_SERVER['REQUEST_URI'] ?? '', '?' ) );
 	$keep = array(); $drop = 0;
 	foreach ( headers_list() as $h ) {
 		if ( 0 !== stripos( $h, 'Set-Cookie:' ) ) continue;
 		if ( preg_match( '/^Set-Cookie:\s*_fb[pc]=/i', $h ) ) { $drop++; continue; }
+		if ( $pll && preg_match( '/^Set-Cookie:\s*pll_language=/i', $h ) ) { $drop++; continue; }
 		$keep[] = $h;
 	}
 	if ( ! $drop ) return;
