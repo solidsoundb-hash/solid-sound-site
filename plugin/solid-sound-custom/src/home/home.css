@@ -141,3 +141,51 @@ html.ss-xdrag #ss-app .ssx{user-select:none;-webkit-user-select:none}
 /* (owner 19.11) no scrollbar under the "What are you working on?" tabs — the row still scrolls by finger / wheel */
 #ss-app .ssx .tasks{scrollbar-width:none;-ms-overflow-style:none}#ss-app .ssx .tasks::-webkit-scrollbar{display:none;height:0}
 #ss-app header nav,#ss-app .ss-nav{scrollbar-width:none}#ss-app header nav::-webkit-scrollbar,#ss-app .ss-nav::-webkit-scrollbar{display:none;height:0}
+
+/* ===== 01.12.2026 #top: bigger match covers + long chip lists folded on phones (Designer, reports/designer/match-bigger; owner: «по дизайну норм, выкладывай»). Rollback: delete this block and ssFold in home.js ===== */
+/* PC: right column 280 → 340 px, covers fill it (2 covers ≈ 150 px instead of 77) */
+@media (min-width: 1001px) {
+  /* only the «templates match» card (with covers), other tabs untouched */
+  body.ss-wow #ss-app#ss-app .ssx .card .left:has(> .ssw-match .cv) { grid-template-columns: minmax(0, 1fr) 340px !important; }
+  /* right side ends with the filters: covers next to Genre…Key, buttons on the Ableton row (no empty left bottom) */
+  body.ss-wow #ss-app#ss-app .ssx .card .left:has(> .ssw-match .cv) > .ssw-match { grid-row: 1 / span 5 !important; flex-direction: column !important; align-items: stretch !important; gap: 8px !important; }
+  body.ss-wow #ss-app#ss-app .ssx .card .left:has(> .ssw-match .cv) > .acts { grid-row: 6 / span 2 !important; grid-column: 2 !important; align-self: start !important; margin-top: 0 !important; padding-top: 0 !important; }
+  body.ss-wow #ss-app#ss-app .ssx .card .left:has(> .ssw-match .cv) > .ssw-match .cv { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)) !important; gap: 10px !important; width: 100% !important; }
+  body.ss-wow #ss-app#ss-app .ssx .ssw-match .mx, body.ss-wow #ss-app#ss-app .ssx .ssw-match .mx img { width: 100% !important; height: auto !important; aspect-ratio: 1 !important; }
+  body.ss-wow #ss-app#ss-app .ssx .ssw-match .mx img { object-fit: cover; border-radius: 6px; }
+  body.ss-wow #ss-app#ss-app .ssx .ssw-match b { font-size: 18px !important; }
+}
+/* A31 / phones: covers 30 → 64 px */
+@media (max-width: 1000px) {
+  #top .ssx .ssw-match .cv { gap: 6px !important; }
+  #top .ssx .ssw-match .mx, #top .ssx .ssw-match .mx img { width: 64px !important; height: 64px !important; }
+  #top .ssx .ssw-match .mx img { object-fit: cover; border-radius: 5px; }
+}
+/* (01.12 owner via «Задачи») long filter lists: first 3 + the selected ones visible, the rest under «+N» (preview.js);
+   nothing removed — «+N» unfolds the list in place. Chips one height; on phones tap zones ≥ 40 px. */
+html body #top#top#top#top .ssx .chips.dw-fold:not(.dw-open) > span:nth-child(n+4):not(.on) { display: none !important; }
+#top .ssx .chips .dw-more { font: inherit; font-weight: 700; color: #f59e0b; background: transparent; border: 1px dashed rgba(245,158,11,.6); border-radius: 6px; padding: 0 12px; cursor: pointer; }
+#top .ssx .chips .dw-more { min-height: 30px; display: inline-flex; align-items: center; box-sizing: border-box; }
+@media (max-width: 1000px) { /* tap zones ≥ 40 px, all chips one height */
+  html body #top#top#top .ssx .chips > span, html body #top#top#top .ssx .chips .dw-more { min-height: 40px !important; align-items: center !important; box-sizing: border-box !important; } /* no display here: the site hides some chips itself */
+}
+/* (01.12) phones ≤ 480 px: the whole block incl. «Show templates / Presets» must sit above the bottom bar on iPhone 393×660
+   and A31 412×700/780 → tighter spacing only (no logic, no element removed). */
+@media (max-width: 480px) {
+  html body #top#top#top .ssw-hero .slg { font-size: 20px !important; white-space: nowrap !important; margin-bottom: 0 !important; line-height: 1.25 !important; }
+  html body #top#top#top .ssx .ssx-t { margin-bottom: 4px !important; }
+  html body #top#top#top .ssx nav.tasks { margin: 2px 0 4px !important; }
+  html body #top#top#top .ssx .card .left { padding: 8px !important; }
+  html body #top#top#top .ssx .card .left > .f { margin-bottom: 6px !important; }
+  html body #top#top#top .ssx .chips { gap: 6px !important; }
+  html body #top#top#top .ssx .chips > span, html body #top#top#top .ssx .chips .dw-more { padding: 0 10px !important; font-size: 13px !important; }
+  html body #top#top#top .ssx .ssw-match { padding: 5px 8px !important; margin-top: 6px !important; }
+  html body #top#top#top .ssx .acts { padding-top: 6px !important; margin-top: 6px !important; }
+}
+/* narrow phones (iPhone 393): 3 genres + «+3» in one row */
+@media (max-width: 400px) {
+  html body #top#top#top .ssx { padding-left: 6px !important; padding-right: 6px !important; }
+  html body #top#top#top .ssx .card .left { padding: 8px 6px !important; }
+  html body #top#top#top .ssx .chips > span, html body #top#top#top .ssx .chips .dw-more { padding: 0 8px !important; }
+  #top .ssx .ssw-match .mx, #top .ssx .ssw-match .mx img { width: 58px !important; height: 58px !important; }
+}
