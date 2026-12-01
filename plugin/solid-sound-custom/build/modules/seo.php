@@ -170,3 +170,5 @@ add_filter( 'ss_pd_long', 'ss_about_lang', 10, 2 );
 /* 01.12 (SEO): the theme's old long-description block (wcz-product-long-desc) is only hidden by CSS — leave the About text out of it,
    so the HTML carries it once (in the ss-desc3 card above, which reads post_content itself, not via the_content) */
 add_filter( 'the_content', function ( $c ) { return ( false !== strpos( $c, 'ss-about' ) && is_singular( 'product' ) && in_the_loop() ) ? preg_replace( '#<div class="ss-about">.*?</div>#s', '', $c ) : $c; }, 11 );
+/* 01.12 Копирайтер: DE/FR/ES переводы блоков About — в about-tr.php, файл читается только когда нужен перевод */
+add_filter( 'ss_about_tr', function ( $t ) { static $a; if ( null === $a ) $a = require __DIR__ . '/about-tr.php'; return $t + $a; } );
