@@ -1,0 +1,17 @@
+/* Designer 01.12.2026 (owner: «просто увеличь блок с карточками как для пк так и для а31»). Only sizes of the
+   «N templates match» box in the home block #top; matching logic, texts and buttons untouched. Preview only, not on the site. */
+/* PC: right column 280 → 340 px, covers fill it (2 covers ≈ 150 px instead of 77) */
+@media (min-width: 1001px) {
+  body.ss-wow #ss-app#ss-app .ssx .card .left:has(> .ssw-match) { grid-template-columns: minmax(0, 1fr) 340px !important; }
+  body.ss-wow #ss-app#ss-app .ssx .card .left:has(> .ssw-match) > .ssw-match { flex-direction: column !important; align-items: stretch !important; gap: 10px !important; }
+  body.ss-wow #ss-app#ss-app .ssx .card .left:has(> .ssw-match) > .ssw-match .cv { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)) !important; gap: 10px !important; width: 100% !important; }
+  body.ss-wow #ss-app#ss-app .ssx .ssw-match .mx, body.ss-wow #ss-app#ss-app .ssx .ssw-match .mx img { width: 100% !important; height: auto !important; aspect-ratio: 1 !important; }
+  body.ss-wow #ss-app#ss-app .ssx .ssw-match .mx img { object-fit: cover; border-radius: 6px; }
+  body.ss-wow #ss-app#ss-app .ssx .ssw-match b { font-size: 18px !important; }
+}
+/* A31 / phones: covers 30 → 64 px */
+@media (max-width: 1000px) {
+  #top .ssx .ssw-match .cv { gap: 6px !important; }
+  #top .ssx .ssw-match .mx, #top .ssx .ssw-match .mx img { width: 64px !important; height: 64px !important; }
+  #top .ssx .ssw-match .mx img { object-fit: cover; border-radius: 5px; }
+}
