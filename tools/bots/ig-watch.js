@@ -117,7 +117,7 @@ const num = (n) => (Number.isFinite(n) ? n.toLocaleString('ru-RU') : '—');
     const creators = MODE === 'probe' ? cfg.creators.slice(0, 3) : cfg.creators;
     for (const c of creators) {
       try {
-        const f = `business_discovery.username(${c.nick}){followers_count,media_count,media.limit(25){caption,like_count,comments_count,media_type,media_product_type,permalink,timestamp}}`;
+        const f = `business_discovery.username(${c.nick}){followers_count,media_count,media.limit(25){caption,like_count,comments_count,media_type,media_product_type,permalink,timestamp,media_url}}`;
         const bd = (await graph(UID, { fields: f })).business_discovery || {};
         const prev = hist.followers[c.nick];
         hist.followers[c.nick] = bd.followers_count;
@@ -136,7 +136,7 @@ const num = (n) => (Number.isFinite(n) ? n.toLocaleString('ru-RU') : '—');
       try {
         const id = ((await graph('ig_hashtag_search', { user_id: UID, q: tag })).data || [])[0]?.id;
         if (!id) continue;
-        const media = (await graph(`${id}/top_media`, { user_id: UID, fields: 'caption,like_count,comments_count,media_type,media_product_type,permalink,timestamp', limit: 25 })).data || [];
+        const media = (await graph(`${id}/top_media`, { user_id: UID, fields: 'caption,like_count,comments_count,media_type,media_product_type,permalink,timestamp,media_url', limit: 25 })).data || [];
         const best = media.filter(isReel).sort((a, b) => score(b) - score(a))[0];
         if (best && igLink(best.permalink)) tagTop.push({ tag, m: best });
       } catch (e) { errs.push(`#${tag}: ${e.message}`); }
@@ -181,5 +181,11 @@ const num = (n) => (Number.isFinite(n) ? n.toLocaleString('ru-RU') : '—');
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(path.join(OUT, MODE === 'probe' ? 'ig-probe.md' : 'ig-daily.md'), lines.join('\n') + '\n');
   fs.writeFileSync(histFile, JSON.stringify(hist, null, 1));
+  // Для робота выжимок (tools/bots/digest.js): сильные ролики с media_url (официально отдаёт Graph API).
+  fs.mkdirSync(path.join(ROOT, 'tmp'), { recursive: true });
+  if (TOKEN && UID) fs.writeFileSync(path.join(ROOT, 'tmp', 'ig-strong.json'), JSON.stringify([
+    ...strong.map(s => ({ nick: s.c.nick, lang: s.c.lang, link: s.link, caption: s.m.caption, likes: s.m.like_count, comments: s.m.comments_count, date: s.m.timestamp, media_url: s.m.media_url, power: s.m.power })),
+    ...tagTop.map(x => ({ nick: '#' + x.tag, lang: '', link: igLink(x.m.permalink), caption: x.m.caption, likes: x.m.like_count, comments: x.m.comments_count, date: x.m.timestamp, media_url: x.m.media_url, power: null })),
+  ], null, 1));
   console.log(`ig-watch: сильных ${strong.length}, хэштегов ${tagTop.length}, ошибок ${errs.length}, запросов ${calls}, темы: ${topics.map(t => t.id).join(', ')}`);
 })().catch(e => { console.error(e); process.exit(1); });

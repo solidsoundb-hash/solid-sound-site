@@ -1,5 +1,7 @@
 # IG-WATCH (Analyst, 01.12.2026): strong reels of Instagram creators (production, DJing, music; RU+EN) + 3 topics for us -> reports/analyst/ig-daily.md.
 # Official Instagram Graph API only (business_discovery + hashtag search). Secrets: IG_TOKEN, IG_USER_ID (docs/team/ig-token.md).
+# + DIGEST (tools/bots/digest.js): 3–5 strongest fresh reels/Shorts of the niche -> «## Выжимки» in ig-daily.md; owner links in .github/refs.txt go first.
+# Secret YOUTUBE_KEY for Shorts. Speech: YouTube subtitles or faster-whisper; if YouTube blocks GitHub servers — no workaround, title/description only.
 # Daily 04:47 UTC (after question-watch 04:31 — topics use its data). On demand: a line in .github/ig-watch.txt, last word = mode (probe / run).
 name: ig-watch robot
 on:
@@ -10,31 +12,42 @@ on:
       mode: { description: "probe / run", default: run }
   push:
     branches: [main]
-    paths: [".github/ig-watch.txt"]
+    paths: [".github/ig-watch.txt", ".github/refs.txt"]
 permissions:
   contents: write
 concurrency: ig-watch
 jobs:
   watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Exam (docs/team/bots.md)
-        run: node tools/bots/ig-watch/exam.js
+        run: node tools/bots/ig-watch/exam.js && node tools/bots/digest/exam.js
       - name: Watch
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          YOUTUBE_KEY: ${{ secrets.YOUTUBE_KEY }}
         run: |
           MODE="${{ github.event.inputs.mode }}"
           if [ "${{ github.event_name }}" = "push" ]; then MODE=$(tail -n 1 .github/ig-watch.txt | awk '{print $NF}'); fi
-          export MODE="${MODE:-run}"; echo "mode: $MODE"
+          export MODE="${MODE:-run}"; echo "mode: $MODE"; echo "MODE=$MODE" >> "$GITHUB_ENV"
           git pull -q origin main || true
           node tools/bots/ig-watch.js
+          node tools/bots/digest.js collect
+      - name: Speech to text (only if there is something to digest)
+        continue-on-error: true
+        timeout-minutes: 12
+        run: |
+          if [ "$(node -e "console.log(require('./tmp/digest-queue.json').length)")" = "0" ]; then echo "nothing to transcribe"; exit 0; fi
+          pip install -q yt-dlp faster-whisper
+          python3 tools/bots/digest/transcribe.py
+      - name: Digest
+        run: node tools/bots/digest.js render
       - name: Save
         if: always()
         run: |
