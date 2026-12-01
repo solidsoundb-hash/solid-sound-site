@@ -12,5 +12,6 @@
 | Продажи и поддержка | session_01NPXKJgN4szBTkmbkuncpnF | 13:07 ✅ |
 | Менеджер авторов | session_01NPXKJf6GqXHbPTdyk3pPHn | 13:41 ✅ |
 | Юрист | session_01NPXKJgWzueVDvuo6rqmSgo | вт и пт 19:11 ✅ |
+| Контент Комбайн (ПК, Remote) — рилсы: ffmpeg, озвучка, Ableton | session_01NPXKJgvAC6V4epo4uXMwqV | по задаче от «Задачи»; работает только когда ПК владельца включён |
 | Разработчик (облако) | session_01NPXKJdk5sWTMWt27KeakAC | 20:17 — нельзя по расписанию (сессия только с доверенного устройства владельца) |
 | Разработчик B, Контент-комбайн | ПК владельца | по его включению |
