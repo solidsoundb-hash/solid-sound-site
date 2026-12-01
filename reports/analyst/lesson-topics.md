@@ -8,7 +8,7 @@
 ## Топ-10 тем
 | # | Тема урока (рабочее название, англ.) | Сравнение в кадре | Боль (pains.md): вопросов / просмотров | Куда ведёт | Ролик + статья |
 |---|---|---|---|---|---|
-| 1 | **-14 LUFS vs -8 LUFS: why louder isn't better on Spotify** | один дроп на двух громкостях, после нормализации Spotify; «which one hits harder?» | Трек тихий / LUFS: 16 / 180 569 (≈11 тыс. на вопрос — максимум) | мастеринг (от €35) | оба |
+| 1 | **-14 LUFS vs -8 LUFS: why louder isn't better on Spotify** | один дроп на двух громкостях, после нормализации Spotify; «which one hits harder?» | Трек тихий / LUFS: 16 / 180 569 (≈11 тыс. на вопрос — максимум) | мастеринг (от €35) | оба — статья уже есть: черновик WP 2665 «How Loud Should a Techno Master Be?», ждёт звук A/B (owner-decisions п.17); второй статьи не писать |
 | 2 | **Kick & bass: no sidechain vs sidechain vs EQ carve** | 3 версии одного луп-фрагмента techno | Кик+бас 7 / 12 647; грязный низ 11 / 24 412 | шаблоны Kratos / Protos | оба |
 | 3 | **Same synth, 3 reverbs: dry / plate / hall — what sits in a techno mix** | одна партия, три ревера; ширина в моно-проверке | Пространство 92 / 239 139 | пресеты · шаблоны | оба |
 | 4 | **Compressor attack: 1 ms vs 30 ms on the same drum loop** | барабанный луп, две атаки → «где панч?» | Компрессия 81 / 167 716 | шаблоны (видно настройки) | оба |
