@@ -1,0 +1,49 @@
+/* ===== 01.12.2026 (2) #top PC: the block must not «jump» (owner: «слайдер не должен скакать, если должны появиться — то стрелочки»)
+   + fits 15" laptops (1280–1536 × 650–730). Replaces the PC part of the «01.12.2026 #top» block. Designer, reports/designer/match-bigger. ===== */
+@media (min-width: 1001px) {
+  body.ss-wow #ss-app#ss-app .ssx .card .left:has(> .ssw-match .cv) {
+    --dw-cov: 132px;
+    grid-template-columns: minmax(0, 1fr) 340px !important;
+    grid-template-rows: repeat(6, auto) 1fr !important; /* filter rows keep their natural height; spare space goes to the last row */
+    align-content: start !important; align-items: start !important;
+  }
+  /* right column: covers box on top, buttons right under it — both over all rows, fixed heights → nothing stretches the filters */
+  body.ss-wow #ss-app#ss-app .ssx .card .left:has(> .ssw-match .cv) > .ssw-match {
+    grid-column: 2 !important; grid-row: 1 / -1 !important; align-self: start !important;
+    flex-direction: column !important; align-items: stretch !important; gap: 8px !important; position: relative !important; min-width: 0 !important;
+  }
+  body.ss-wow #ss-app#ss-app .ssx .card .left:has(> .ssw-match .cv) > .acts {
+    grid-column: 2 !important; grid-row: 1 / -1 !important; align-self: start !important; padding-top: 0 !important;
+    margin-top: var(--dw-mh, calc(var(--dw-cov) + 104px)) !important; /* = covers box height + 10, set exactly by home.js (dwCov) */
+  }
+  /* covers: ONE row, fixed size; 3+ matches scroll sideways with arrows ‹ › */
+  body.ss-wow #ss-app#ss-app .ssx .card .left:has(> .ssw-match .cv) > .ssw-match .cv {
+    display: flex !important; flex-wrap: nowrap !important; gap: 10px !important; width: 100% !important;
+    overflow-x: auto !important; overflow-y: hidden !important; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+  }
+  body.ss-wow #ss-app#ss-app .ssx .card .left:has(> .ssw-match .cv) > .ssw-match .cv::-webkit-scrollbar { display: none; }
+  body.ss-wow #ss-app#ss-app .ssx .ssw-match .cv .mx { flex: 0 0 var(--dw-cov) !important; width: var(--dw-cov) !important; height: var(--dw-cov) !important; scroll-snap-align: start; }
+  body.ss-wow #ss-app#ss-app .ssx .ssw-match .cv .mx img { width: 100% !important; height: 100% !important; aspect-ratio: auto !important; object-fit: cover; border-radius: 6px; }
+  /* one-line texts → the box height never changes */
+  body.ss-wow #ss-app#ss-app .ssx .card .left:has(> .ssw-match .cv) > .ssw-match b { font-size: 17px !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; display: block !important; }
+  body.ss-wow #ss-app#ss-app .ssx .card .left:has(> .ssw-match .cv) > .ssw-match small { white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; display: block !important; }
+  body.ss-wow #ss-app#ss-app .ssx .card .left:has(> .ssw-match .cv) > .ssw-match > span:not(.cv) { min-width: 0 !important; }
+  /* arrows (added by home.js only when covers overflow) */
+  #top .ssx .ssw-match .dw-arr { position: absolute; z-index: 2; width: 30px; height: 30px; border-radius: 6px; border: 1px solid rgba(245,158,11,.7); background: #121927; color: #f59e0b;
+    font: 700 18px/1 system-ui, sans-serif; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+  #top .ssx .ssw-match .dw-arr[disabled] { opacity: .35; cursor: default; }
+  #top .ssx .ssw-match .dw-arr.p { left: 4px; } #top .ssx .ssw-match .dw-arr.n { right: 4px; }
+}
+/* 15" laptops and other low windows: whole block incl. «Show templates / Presets» on the first screen */
+@media (min-width: 1001px) and (max-height: 800px) {
+  body.ss-wow #ss-app#ss-app .ssx .card .left:has(> .ssw-match .cv) { --dw-cov: 112px; }
+  html body #top#top#top .ssw-hero .slg { font-size: 30px !important; line-height: 1.15 !important; margin-bottom: 2px !important; }
+  html body #top#top#top .ssw-hero { padding-top: 0 !important; padding-bottom: 0 !important; }
+  html body #top#top#top .ssx { padding-top: 10px !important; padding-bottom: 8px !important; }
+  html body #top#top#top .ssx .ssx-t { margin-bottom: 4px !important; }
+  html body #top#top#top .ssx nav.tasks { margin-top: 0 !important; margin-bottom: 6px !important; }
+  html body #top#top#top .ssx .dots { margin-top: 4px !important; }
+}
+@media (min-width: 1001px) and (max-height: 690px) {
+  html body #top#top#top .ssw-hero .k { display: none !important; } /* «LEARN · CREATE · RELEASE» line, only on very low windows */
+}
