@@ -23,7 +23,7 @@
   }
   function setSt(el,k,v){ if(el.style.getPropertyValue(k)!==v) el.style.setProperty(k,v,'important'); }
   function paint(force){
-    var inp=document.getElementById('top-q'), chip=document.querySelector('#ss-app .ss-ai'), mic=document.querySelector('#ss-app .ss-mic');
+    var inp=(document.getElementById('top-q')||document.getElementById('ss-app-q')), chip=document.querySelector('#ss-app .ss-ai'), mic=document.querySelector('#ss-app .ss-mic');
     if(inp){ var p=phText(); if(inp.placeholder!==p) inp.placeholder=p; }
     if(chip){
       var ct=aiOn ? 'AI' : 'AI off'; if(chip.textContent!==ct) chip.textContent=ct;
@@ -107,7 +107,7 @@
   window.ssAI=function(q,lab){
     q=(q||'').trim(); if(!q) return; var hq=lab||q;
     try{ if(window.gtag) gtag('event','search',{search_term:q, search_mode:'ai'}); }catch(e){}
-    var inp=document.getElementById('top-q'); if(inp) inp.blur();
+    var inp=(document.getElementById('top-q')||document.getElementById('ss-app-q')); if(inp) inp.blur();
     show(hq,'<div style="color:#94A3B8;padding:8px 2px">Finding the best match…</div>');
     (window.ssRefScores ? Promise.resolve(null) : srv(q)).then(function(sr){ return sr || load().then(function(list){ return rank(q,list); }); }).then(function(r){
       var rsx=(window.ssRefScores=null), top=r.filter(function(x){return x.sc>0;}).slice(0,3), svc=SVC.test(q.toLowerCase()), h='';
@@ -126,7 +126,7 @@
     var t=e.target.closest ? e.target.closest('[data-ai],.ss-ai') : null;
     if(!t){ if(panel ? !panel.contains(e.target) : false){ if(!e.target.closest('#ss-app header form')) close(); } return; }
     if(t.classList.contains('ss-ai')){ e.preventDefault(); e.stopPropagation(); aiOn=!aiOn; try{ localStorage.setItem('ssAiOn', aiOn ? '1' : '0'); }catch(x){} if(!aiOn) close(); paint(true); try{ if(window.gtag) gtag('event','ai_search_toggle',{on:aiOn}); }catch(x){} return; }
-    var a=t.getAttribute('data-ai'), q=(document.getElementById('top-q')||{}).value||'';
+    var a=t.getAttribute('data-ai'), q=((document.getElementById('top-q')||document.getElementById('ss-app-q'))||{}).value||'';
     if(a==='x') close();
     if(a==='all') plain(q);
     if(a==='chat'){ close(); var b=document.querySelector('.ssb-fab,#ssb button'); if(b) b.click(); }

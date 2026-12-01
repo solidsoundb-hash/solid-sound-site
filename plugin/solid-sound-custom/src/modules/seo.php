@@ -158,9 +158,12 @@ add_action( 'init', function () {
 /* 29.11 (SEO → Tester): unique «About …» paragraphs in product descriptions are English only for now — wrapped in
    <div class="ss-about">. On other languages the block is left out until the Copywriter adds its translation
    (then: put the translated block in ss_about_tr below, keyed by product ID and language). */
-add_filter( 'the_content', function ( $c ) {
+function ss_about_lang( $c, $id = 0 ) {
 	if ( false === strpos( $c, 'ss-about' ) || ! function_exists( 'pll_current_language' ) ) return $c;
 	$l = pll_current_language(); if ( ! $l || 'en' === $l ) return $c;
-	$tr = apply_filters( 'ss_about_tr', array() ); $id = get_the_ID();
+	$tr = apply_filters( 'ss_about_tr', array() ); $id = $id ? $id : get_the_ID();
 	return preg_replace_callback( '#<div class="ss-about">.*?</div>#s', function () use ( $tr, $id, $l ) { return isset( $tr[ $id ][ $l ] ) ? '<div class="ss-about">' . $tr[ $id ][ $l ] . '</div>' : ''; }, $c );
-}, 9 );
+}
+add_filter( 'the_content', 'ss_about_lang', 9 );
+/* 01.12: the product page shows the long description in its own «Description» card (custom.php, ss-desc3), not via the_content */
+add_filter( 'ss_pd_long', 'ss_about_lang', 10, 2 );

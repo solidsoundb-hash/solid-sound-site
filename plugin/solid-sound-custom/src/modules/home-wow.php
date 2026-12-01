@@ -170,7 +170,7 @@ body.ss-wow .ssx.ss-hold .tasks button.on:after{animation-play-state:paused}
  body.ss-wow .ssx .tasks button,body.ss-wow #top .ssx [role=tablist] button,#top .ssx [role=tablist] button{padding:0 16px!important}body.ss-wow .ssx .cta,body.ss-wow .ssx .gbtn{padding:0 20px!important} /* owner 16.11: air on the sides of button text */
  body.ss-wow .ssx .card .f b{font-size:12px!important}
  body.ss-wow .ssx .rng .bpm input{height:35px!important;font-size:16px!important}
- body.ss-wow .ssx .chk{font-size:13.5px!important;white-space:nowrap;gap:5px!important}
+ body.ss-wow .ssx .chk{font-size:13.5px!important;white-space:nowrap;gap:5px!important;min-height:24px;align-items:center}
  body.ss-wow .ssx .f.row:has(.chk){flex-wrap:nowrap!important;align-items:flex-end;gap:8px!important}@media(max-width:600px){body.ss-wow .ssx .f.row:has(.chk){flex-wrap:wrap!important;row-gap:10px!important}body.ss-wow .ssx .f.row:has(.chk)>.chk{flex:1 0 100%}} /* (19.11) Key + checkbox: the checkbox on its own line on phones */body.ss-wow .ssx .f.row:has(.chk) .chips span{padding:0 12px!important}body.ss-wow .ssx .f.row:has(.chk) .chips{gap:5px!important}
 }
 @media(max-width:380px){.ssw-hero .slg{font-size:34px!important}}

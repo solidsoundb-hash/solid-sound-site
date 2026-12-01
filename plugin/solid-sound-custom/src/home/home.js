@@ -48,14 +48,14 @@ window.ssEN=function(s){s=String(s||'').trim();var m=window.SS_EN||{};return m[s
   })();
   /* real search + voice dictation in the header search */
   function ssSearch(q){ q=(q||'').trim(); if(!q) return; if(window.ssAI ? (window.ssAIon ? window.ssAIon() : true) : false){ window.ssAI(q); return; } try{if(window.gtag)gtag('event','search',{search_term:q});}catch(x){} location.href='https://solid-sound.net/?post_type=product'+String.fromCharCode(38)+'s='+encodeURIComponent(q); }
-  document.addEventListener('keydown',function(e){ if(e.key==='Enter' ? (e.target.id==='top-q') : false){ e.preventDefault(); ssSearch(e.target.value); } },true);
+  document.addEventListener('keydown',function(e){ if(e.key==='Enter' ? (e.target.id==='top-q'||e.target.id==='ss-app-q') : false){ e.preventDefault(); ssSearch(e.target.value); } },true);
   document.addEventListener('click',function(e){
     if(!e.target.closest) return;
     var f=e.target.closest('#ss-app header form button'); if(!f) return;
-    if(/^\s*Find\s*$/.test(ssEN(f.textContent))){ e.preventDefault(); ssSearch((document.getElementById('top-q')||{}).value); return; }
+    if(/^\s*Find\s*$/.test(ssEN(f.textContent))){ e.preventDefault(); ssSearch(((document.getElementById('top-q')||document.getElementById('ss-app-q'))||{}).value); return; }
     if(!f.classList.contains('ss-mic')) return;
     e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
-    var inp=document.getElementById('top-q'); var SR=window.SpeechRecognition || window.webkitSpeechRecognition;
+    var inp=(document.getElementById('top-q')||document.getElementById('ss-app-q')); var SR=window.SpeechRecognition || window.webkitSpeechRecognition;
     if(!SR){ if(window.ssMic) window.ssMic(false,'Voice not supported here, type instead'); if(inp){ inp.focus(); } return; }
     if(window.ssRec){ try{window.ssRec.stop();}catch(x){} window.ssRec=null; if(window.ssMic) window.ssMic(false); return; }
     var r=new SR(); window.ssRec=r; r.lang=(navigator.language||'en-US'); r.interimResults=true; r.maxAlternatives=1;

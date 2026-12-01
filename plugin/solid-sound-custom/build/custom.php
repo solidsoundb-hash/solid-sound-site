@@ -3468,7 +3468,7 @@ if ( ! defined( 'SS_PD3' ) ) {
 		}
 		$inside[] = ss_pd2_t( 'i_lic' );
 		$text = $GLOBALS['ss_pd3_text'];
-		$long = preg_replace( array( '#<iframe.*?</iframe>#is', '#<figure[^>]*>.*?</figure>#is', '#\[embed\].*?\[/embed\]#is', '#https?://(www\.)?(youtube\.com|youtu\.be)/\S+#i', '#\[/?[a-z_]+[^\]]*\]#i' ), '', (string) get_post_field( 'post_content', $id ) );
+		$long = preg_replace( array( '#<iframe.*?</iframe>#is', '#<figure[^>]*>.*?</figure>#is', '#\[embed\].*?\[/embed\]#is', '#https?://(www\.)?(youtube\.com|youtu\.be)/\S+#i', '#\[/?[a-z_]+[^\]]*\]#i' ), '', (string) apply_filters( 'ss_pd_long', (string) get_post_field( 'post_content', $id ), $id ) );
 		if ( '' !== trim( wp_strip_all_tags( $long ) ) ) $text .= "\n\n" . $long;
 		echo '<section class="ss-card ss-desc3"><h2>' . esc_html( ss_pd3_t( 'desc' ) ) . '</h2>';
 		if ( trim( wp_strip_all_tags( $text ) ) ) echo '<div class="ss-desc-text">' . wpautop( wp_kses_post( do_shortcode( $text ) ) ) . '</div>';
