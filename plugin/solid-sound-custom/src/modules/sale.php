@@ -1,13 +1,13 @@
 <?php
 /**
  * Black Month sale (owner 13.11.2026: "включи скидку"): −50% on Solid Sound's own Ableton templates and Serum presets
- * until 30.11.2026 23:59 (CET) — exactly what the top banner promises. Music and authors' products keep their price.
+ * until 30.11.2026, extended to 06.12.2026 23:59 (CET, owner 01.12) — exactly what the top banner promises. Music and authors' products keep their price.
  * Works by price filters: no product is edited, nothing to undo after the end date.
  * Admins can preview the normal prices with ?ss_sale=0.
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'SS_SALE_END', '2026-11-30 23:59:59 +0100' );
+define( 'SS_SALE_END', '2026-12-06 23:59:59 +0100' );
 define( 'SS_SALE_OFF', 0.5 );
 
 function ss_sale_on() {
@@ -66,7 +66,7 @@ add_action( 'init', function () {
 add_action( 'woocommerce_single_product_summary', function () {
 	global $product;
 	if ( ! $product || ! ss_sale_on() || ! ss_sale_applies( $product ) ) return;
-	echo '<div class="ss-bm" style="margin:-4px 0 12px;font-size:13px;color:#F59E0B;font-weight:700">Black Month −50% · until 30 November</div>';
+	echo '<div class="ss-bm" style="margin:-4px 0 12px;font-size:13px;color:#F59E0B;font-weight:700">Black Month −50% · until 6 December</div>';
 }, 11 );
 
 /* owner 21.11.2026: «убери полоску глобально, чтобы я её никогда больше не видел» — the old price's decorative strike

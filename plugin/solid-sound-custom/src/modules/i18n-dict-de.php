@@ -435,7 +435,7 @@ return json_decode( <<<'SSDE'
 "See all benefits": "Alle Vorteile ansehen",
 "Already a vendor? Log in": "Schon Creator? Anmelden",
 "Sale!": "Angebot!",
-"Black Month −50% · until 30 November": "Black Month −50 % · bis 30. November",
+"Black Month −50% · until 6 December": "Black Month −50 % · bis 6. Dezember",
 "Add mixing": "Mixing dazubuchen",
 "Original price was: €24.00.": "Ursprünglicher Preis: €24.00.",
 "Current price is: €12.00.": "Aktueller Preis: €12.00.",

@@ -534,7 +534,7 @@ return json_decode( <<<'SSES'
 "See all benefits": "Ver todas las ventajas",
 "Already a vendor? Log in": "¿Ya eres vendedor? Inicia sesión",
 "Sale!": "¡Oferta!",
-"Black Month −50% · until 30 November": "Black Month −50 % · hasta el 30 de noviembre",
+"Black Month −50% · until 6 December": "Black Month −50 % · hasta el 6 de diciembre",
 "Add mixing": "Añadir mezcla",
 "@prefix:Original price was: ": "Precio original: ",
 "@prefix:Current price is: ": "Precio actual: ",

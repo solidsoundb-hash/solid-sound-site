@@ -337,7 +337,7 @@ function mount(){
   hset(); if(window.ResizeObserver) new ResizeObserver(hset).observe(hd); window.addEventListener('resize',hset,{passive:true});
 }
 /* Promo strip above the menu, same as on the home page (desktop only). Hidden after the sale ends. */
-var PROMO_END=new Date('2026-11-30T23:59:59+01:00').getTime();
+var PROMO_END=new Date('2026-12-06T23:59:59+01:00').getTime();
 function promoLeft(){ var t=Math.max(0,PROMO_END-Date.now()), d=Math.floor(t/864e5), h=Math.floor(t%864e5/36e5), m=Math.floor(t%36e5/6e4); return d+'d '+h+'h '+m+'m'; }
 function promo(canvas,hd){
   if(Date.now()>PROMO_END) return;

@@ -534,7 +534,7 @@ return json_decode( <<<'SSFR'
 "See all benefits": "Voir tous les avantages",
 "Already a vendor? Log in": "Déjà créateur ? Se connecter",
 "Sale!": "Promo !",
-"Black Month −50% · until 30 November": "Black Month −50 % · jusqu’au 30 novembre",
+"Black Month −50% · until 6 December": "Black Month −50 % · jusqu’au 6 décembre",
 "Add mixing": "Ajouter le mixage",
 "@prefix:Original price was: ": "Prix initial : ",
 "@prefix:Current price is: ": "Prix actuel : ",

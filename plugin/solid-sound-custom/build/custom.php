@@ -5639,7 +5639,7 @@ add_action( 'wp_head', function () {
 	echo '<script>window.__ssg=1;window.__sslb=1;</script>';
 	/* (12.11.2026 speed) the old theme header is hidden from the first paint (it used to flash and pull in 3 icon fonts,
 	   ~450 KB) and the new menu's place is reserved before the script adds it (the whole page jumped down: CLS 0.54) */
-	$promo = time() < strtotime( '2026-11-30 23:59:59 +0100' ) ? 36 : 0;
+	$promo = time() < strtotime( '2026-12-06 23:59:59 +0100' ) ? 36 : 0;
 	echo '<style id="ss-ssg-reserve">.l-header,.l-subheader,.w-toplink{display:none!important}'
 		. '.l-canvas:not(:has(> #ssg))::before{content:"";display:block;height:' . ( 73 + $promo ) . 'px}'
 		. '@media(max-width:760px){.l-canvas:not(:has(> #ssg))::before{height:61px}}</style>';
