@@ -44,3 +44,20 @@ add_action( 'wp_enqueue_scripts', function () {
 		}
 	}
 }, 9999 );
+
+/* (01.12, п.22 «кэш и _fbp», решение владельца) «Meta pixel for WordPress» (ParamBuilder::server_setup) put _fbp/_fbc
+   into EVERY server response — such a page can never be served from a page cache (everyone would share one _fbp).
+   For guests the server no longer sends them; the Meta pixel in the browser sets the same first-party cookies itself,
+   and the next request carries them to the server as before (Conversions API still reads them). Off: option ss_fbp_srv_on=1. */
+add_action( 'send_headers', function () {
+	if ( is_user_logged_in() || get_option( 'ss_fbp_srv_on' ) || headers_sent() ) return;
+	$keep = array(); $drop = 0;
+	foreach ( headers_list() as $h ) {
+		if ( 0 !== stripos( $h, 'Set-Cookie:' ) ) continue;
+		if ( preg_match( '/^Set-Cookie:\s*_fb[pc]=/i', $h ) ) { $drop++; continue; }
+		$keep[] = $h;
+	}
+	if ( ! $drop ) return;
+	header_remove( 'Set-Cookie' );
+	foreach ( $keep as $h ) header( $h, false );
+}, 99 );
