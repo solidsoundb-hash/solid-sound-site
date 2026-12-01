@@ -80,11 +80,16 @@ add_filter( 'wp_mail', function ( $m ) {
 		if ( $id && ! is_wp_error( $id ) ) {
 			update_post_meta( $id, '_ss_form', $form ); update_post_meta( $id, '_ss_name', mb_substr( $name, 0, 120 ) );
 			update_post_meta( $id, '_ss_email', sanitize_email( $email ) ); update_post_meta( $id, '_ss_page', esc_url_raw( wp_get_referer() ?: '' ) );
-			if ( $test ) update_post_meta( $id, '_ss_test', 1 );
+			if ( $test ) { update_post_meta( $id, '_ss_test', 1 ); wp_schedule_single_event( time() + DAY_IN_SECONDS, 'ss_req_test_trash', array( (int) $id ) ); }
 		}
 	} catch ( \Throwable $e ) {} /* never break the e-mail */
 	return $m;
 }, 999 );
+
+/* (01.12, «Задачи») robot TEST requests go to the trash by themselves after a day (not deleted for good) */
+add_action( 'ss_req_test_trash', function ( $id ) {
+	if ( get_post_meta( (int) $id, '_ss_test', true ) && 'trash' !== get_post_status( (int) $id ) ) wp_trash_post( (int) $id );
+} );
 
 /* admin list: Date · Form · Name · E-mail · Text */
 add_filter( 'manage_ss_req_posts_columns', function () {
