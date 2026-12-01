@@ -14,3 +14,5 @@ only: plugins/us-core/functions/grid.php plugins/us-core/templates/us_grid/listi
 only: plugins/solid-sound-custom/build/modules/i18n-pages.php plugins/solid-sound-custom/build/modules/i18n-dict-de.php plugins/solid-sound-custom/build/custom.php plugins/solid-sound-custom/solid-sound-custom.php plugins/solid-sound-custom/.deployed
 pull 06:12:02 п.22: кто ставит _fbp (Meta плагины) + настройки WP Super Cache (A Тестировщик)
 only: plugins/official-facebook-pixel plugins/facebook-for-woocommerce/includes plugins/facebook-for-woocommerce/facebook-commerce.php plugins/facebook-for-woocommerce/class-wc-facebookcommerce.php wp-cache-config.php advanced-cache.php
+pull 10:55:34 п.22: core Meta pixel (ParamBuilder) — повтор после обрыва (A Тестировщик)
+only: plugins/official-facebook-pixel/core plugins/official-facebook-pixel/facebook-for-wordpress.php wp-cache-config.php advanced-cache.php
