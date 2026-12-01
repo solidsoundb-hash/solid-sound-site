@@ -610,6 +610,12 @@ if ( ! function_exists( 'ss_seo_pages' ) ) {
 	/* returns [title, description] for the current request or null */
 	function ss_seo_current() {
 		if ( is_admin() ) return null;
+		/* 01.12 SEO: hand-written title/description per language for one product (meta _ss_seo = JSON {"en":[title,desc],"de":[…]}) — bundles */
+		if ( function_exists( 'is_product' ) && is_product() ) {
+			$ov = json_decode( (string) get_post_meta( get_queried_object_id(), '_ss_seo', true ), true );
+			$ol = function_exists( 'pll_current_language' ) ? pll_current_language() : 'en'; if ( ! $ol || 'uk' === $ol ) $ol = $ol ? 'ua' : 'en';
+			if ( is_array( $ov ) && ! empty( $ov[ $ol ][0] ) ) return array( $ov[ $ol ][0], isset( $ov[ $ol ][1] ) ? $ov[ $ol ][1] : null );
+		}
 		$ss_ml = function_exists( 'ss_seo_ml' ) ? ss_seo_ml() : null;
 		if ( $ss_ml && $ss_ml[1] ) return $ss_ml;
 		$ss_tx = function_exists( 'ss_seo_tax' ) ? ss_seo_tax() : null;
