@@ -70,3 +70,4 @@
 2026-12-01 05:40:20 genre-after /product/pitch/ /de/product/kratos/ /product/time-goes-fast-documentary-piano/
 2026-12-01 05:50:53 genre-after2 /product/pitch/ /de/product/kratos/ /product/time-goes-fast-documentary-piano/
 2026-12-01 05:53:33 genre-fix-after-0112 /product/kratos/ /de/product/pitch/
+2026-12-01 wiki-before-0112 /en/wiki/ /en/wiki/techno-rumble-kick-ableton/
