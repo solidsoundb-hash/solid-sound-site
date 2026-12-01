@@ -1,0 +1,27 @@
+pc: tabs 7
+  0 Writing a track
+  1 Finishing a track
+  2 Release
+  3 DJ set
+  4 Video & ads
+  5 Just starting
+  6 More
+  measure: {"top":93,"h":672,"bottom":765,"vh":768,"bar":0,"hdr":73}
+a31: tabs 7
+  0 Writing a track
+  1 Finishing a track
+  2 Release
+  3 DJ set
+  4 Video & ads
+  5 Just starting
+  6 More
+  measure: {"top":57,"h":689,"bottom":746,"vh":780,"bar":726,"hdr":57}
+iphone: tabs 7
+  0 Writing a track
+  1 Finishing a track
+  2 Release
+  3 DJ set
+  4 Video & ads
+  5 Just starting
+  6 More
+  measure: {"top":57,"h":603,"bottom":660,"vh":660,"bar":606,"hdr":57}

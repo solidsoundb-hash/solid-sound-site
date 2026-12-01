@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" data-v="a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero redesign mock</title>
+<!-- Designer, 01.12.2026: mock of the home block #top — 3 looks (?v=a|b|c), same tabs, filters, buttons and texts as live.
+     Only the look changes. Flat colours, no blur/big shadows (fits html.ss-lite). Buttons rectangular, radius 6px. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070a12;--p1:#0d121d;--p2:#121927;--ln:#1f2838;--tx:#e9edf4;--mu:#8e98ab;--ac:#f59e0b;--ac2:#fbbf24;--acbg:rgba(245,158,11,.12);--r:6px;--f:"Exo 2",system-ui,sans-serif;--b:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 var(--b)}
+button{font:inherit;color:inherit}
+/* mock of the site chrome so heights are real: PC header 73 + promo 20, phone header 57 + bottom bar 54 */
+.promo{height:20px;background:#0b0f19;font:600 11px/20px var(--f);text-align:center;color:var(--mu)}.promo b{color:var(--ac)}
+.hdr{height:73px;border-bottom:1px solid var(--ln);display:flex;align-items:center;padding:0 24px;gap:18px;background:#0b0f19}
+.hdr .lg{font:800 26px var(--f);color:var(--ac)}.hdr .nv{display:flex;gap:22px;color:var(--mu);font:600 13px var(--f)}
+.bar{display:none}
+@media(max-width:640px){.promo{display:none}.hdr{height:57px;padding:0 12px}.hdr .nv{display:none}
+ .bar{display:flex;position:fixed;left:0;right:0;bottom:0;height:54px;background:#0b0f19;border-top:1px solid var(--ln);justify-content:space-around;align-items:center;font:600 11px var(--f);color:var(--mu);z-index:5}.bar b{color:var(--ac)}}
+/* ---------- shared block ---------- */
+.hx{max-width:1200px;margin:0 auto;padding:18px 24px 22px}
+.hx-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.hx-head h1{margin:0;font:800 30px/1.1 var(--f);letter-spacing:-.01em}.hx-head h1 em{font-style:normal;color:var(--ac)}
+.hx-head p{margin:0;color:var(--mu);font:600 13px var(--f);letter-spacing:.06em;text-transform:uppercase}
+.hx-tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.hx-tabs::-webkit-scrollbar{display:none}
+.hx-tabs button{flex:none;display:flex;align-items:center;gap:8px;border:1px solid transparent;background:none;cursor:pointer;padding:9px 14px;border-radius:var(--r);font:600 14px var(--f);color:var(--mu);white-space:nowrap}
+.hx-tabs button svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hx-tabs button small{display:none}
+.hx-tabs button.on{color:var(--tx)}.hx-tabs button.on svg{stroke:var(--ac)}
+.hx-body{display:grid;grid-template-columns:1fr 320px;gap:22px}
+.hx-main h2{margin:0;font:700 22px/1.2 var(--f)}.hx-main .d{margin:4px 0 14px;color:var(--mu);font-size:14px}
+.g{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:10px;margin:0 0 10px}
+.g>b{font:700 11px var(--f);letter-spacing:.08em;color:var(--mu);text-transform:uppercase}
+.ch{display:flex;flex-wrap:wrap;gap:6px}
+.c{border:1px solid var(--ln);background:var(--p2);border-radius:var(--r);padding:6px 11px;font:600 13px var(--f);cursor:pointer;color:var(--tx)}
+.c.on{border-color:var(--ac);color:var(--ac);background:var(--acbg)}.c.dash{border-style:dashed;color:var(--ac)}
+.sl{display:flex;align-items:center;gap:12px}.sl input{width:180px;accent-color:var(--ac)}.sl .n{border:1px solid var(--ln);background:var(--p2);border-radius:var(--r);padding:5px 10px;font:700 15px var(--f);min-width:56px;text-align:center}
+.ck{display:flex;align-items:center;gap:8px;font:600 13px var(--f)}.ck i{width:18px;height:18px;border-radius:4px;background:var(--ac);display:inline-grid;place-items:center;color:#111;font-style:normal;font-size:12px}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.tg .c{display:flex;justify-content:space-between;align-items:center}.tg .c:after{content:"+";color:var(--mu)}.tg .c.on:after{content:"✓";color:var(--ac)}
+.side{display:flex;flex-direction:column;gap:10px}.btns{display:flex;flex-direction:column;gap:8px}.fm{display:flex;flex-direction:column;gap:7px}
+.res{background:var(--p2);border:1px solid var(--ln);border-radius:var(--r);padding:12px}
+.res .cv{display:flex;gap:8px;margin-bottom:10px}.res .cv img{width:84px;height:84px;border-radius:4px;object-fit:cover;display:block}
+.res .cv .pl{position:relative}.res .cv .pl:after{content:"";position:absolute;left:8px;bottom:8px;width:0;height:0;border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;filter:drop-shadow(0 0 2px #000)}
+.res h3{margin:0;font:700 17px var(--f)}.res small{color:var(--mu);font-size:12.5px}.res .pr{color:var(--ac);font:700 15px var(--f);margin:2px 0 6px}.res p{margin:6px 0;font-size:13.5px}
+.cta{display:block;text-align:center;border-radius:var(--r);padding:11px 14px;font:700 15px var(--f);text-decoration:none;border:1px solid var(--ln);background:var(--p2);color:var(--tx);cursor:pointer}
+.cta.pri{background:var(--ac);border-color:var(--ac);color:#111}
+.lnk{font:600 13px var(--f);color:var(--mu)}.lnk a{color:var(--ac);text-decoration:none}
+.free{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.free a{border:1px solid var(--ln);background:var(--p2);border-radius:var(--r);padding:10px;text-decoration:none;color:var(--tx)}.free a b{display:block;font:700 13px var(--f)}.free a b em{font-style:normal;color:#22c55e;margin-right:4px}.free a small{color:var(--mu);font-size:12px}
+.fm input{width:100%;border:1px solid var(--ln);background:var(--p1);border-radius:var(--r);padding:10px;color:var(--tx);font:14px var(--b)}.fm .gb{background:#fff;color:#111}.fm small{display:block;color:var(--mu);font-size:11.5px;text-align:center}
+.hide{display:none!important}
+/* ---------- A: one flat panel, tabs on top, filters left, result right ---------- */
+[data-v=a] .hx-frame{background:var(--p1);border:1px solid var(--ln);border-radius:10px;overflow:hidden}
+[data-v=a] .hx-tabs{border-bottom:1px solid var(--ln);padding:6px 10px 0;gap:0}
+[data-v=a] .hx-tabs button{border-radius:0;border-bottom:2px solid transparent;padding:11px 14px 12px}
+[data-v=a] .hx-tabs button.on{border-bottom-color:var(--ac)}
+[data-v=a] .hx-body{padding:18px 20px 20px;min-height:300px}
+/* ---------- B: menu on the left with a hint per task, content right ---------- */
+[data-v=b] .hx-frame{display:grid;grid-template-columns:250px 1fr;background:var(--p1);border:1px solid var(--ln);border-radius:10px;overflow:hidden}
+[data-v=b] .hx-tabs{flex-direction:column;gap:2px;padding:10px;border-right:1px solid var(--ln);background:#0b101a}
+[data-v=b] .hx-tabs button{padding:9px 10px;flex-wrap:wrap;row-gap:0;text-align:left}
+[data-v=b] .hx-tabs button small{display:block;width:100%;padding-left:26px;font:500 11.5px var(--b);color:var(--mu)}
+[data-v=b] .hx-tabs button.on{background:var(--acbg);border-color:rgba(245,158,11,.45)}
+[data-v=b] .hx-body{padding:18px 20px;grid-template-columns:1fr 280px;min-height:380px}
+/* ---------- C: products/offer first — big result strip under compact filters ---------- */
+[data-v=c] .hx-tabs{gap:6px;margin-bottom:12px}
+[data-v=c] .hx-tabs button{border-color:var(--ln);background:var(--p1);padding:8px 13px}
+[data-v=c] .hx-tabs button.on{background:var(--ac);border-color:var(--ac);color:#111}[data-v=c] .hx-tabs button.on svg{stroke:#111}
+[data-v=c] .hx-frame .hx-body{grid-template-columns:1fr;gap:14px;background:var(--p1);border:1px solid var(--ln);border-radius:10px;padding:18px 20px;min-height:330px}
+[data-v=c] .side{display:grid;grid-template-columns:1fr 260px;gap:14px;align-items:end}
+[data-v=c] .res{display:flex;gap:14px;align-items:center}[data-v=c] .res .cv{margin:0}[data-v=c] .res .cv img{width:118px;height:118px}
+[data-v=c] .tg{grid-template-columns:repeat(6,1fr)}
+/* ---------- phones (A31 412, iPhone 393): whole block above the bottom bar ---------- */
+@media(max-width:640px){
+ .hx{padding:8px 10px 0}.hx-head{margin-bottom:6px;gap:0}.hx-head h1{font-size:20px}.hx-head p{display:none}
+ .hx-body{grid-template-columns:1fr!important;gap:8px}
+ .hx-main h2{font-size:17px;margin-bottom:8px}.hx-main .d{display:none}
+ .g{grid-template-columns:62px 1fr;gap:6px;margin:0 0 7px}.g>b{font-size:10px}
+ .ch{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.ch::-webkit-scrollbar{display:none}.c{padding:6px 9px;font-size:12.5px;flex:none}
+ .sl input{width:130px}.sl .n{min-width:48px;padding:4px 6px}
+ .tg{grid-template-columns:1fr 1fr!important}.tg .c{font-size:12px;padding:5px 8px}
+ .side{gap:7px}.res{padding:8px}.res .cv img{width:46px!important;height:46px!important}.res .cv{margin:0 0 0;gap:5px}
+ .res{display:flex;align-items:center;gap:10px}.res h3{font-size:15px}.res p{display:none}.res .pay{display:none}
+ .btns{display:grid!important;grid-template-columns:1fr 1fr;gap:7px}.cta{padding:10px 8px;font-size:14px}.cta.solo{grid-column:1/-1}
+ .lnk{display:none}.free{grid-template-columns:1fr;gap:5px;margin:0 0 6px}.free a{padding:6px 9px}.free a small{display:none}
+ .fm input,.fm .cta{padding:8px}.fm small{display:none}
+ [data-v=a] .hx-tabs{padding:0 4px}[data-v=a] .hx-tabs button{padding:9px 9px 10px;font-size:13px;gap:6px}
+ [data-v=a] .hx-body{padding:10px 10px 10px;min-height:0}
+ [data-v=b] .hx-frame{grid-template-columns:1fr}
+ [data-v=b] .hx-tabs{flex-direction:row;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px;border-right:0;border-bottom:1px solid var(--ln)}
+ [data-v=b] .hx-tabs button{flex-direction:column;gap:2px;padding:6px 2px;font-size:10.5px;white-space:normal;text-align:center;line-height:1.1}
+ [data-v=b] .hx-tabs button small{display:none}[data-v=b] .hx-tabs button svg{width:17px;height:17px}
+ [data-v=b] .hx-body{padding:10px;min-height:0}
+ [data-v=c] .hx-tabs{margin-bottom:7px;gap:5px}[data-v=c] .hx-tabs button{padding:7px 10px;font-size:13px}
+ [data-v=c] .hx-frame .hx-body{padding:10px;min-height:0;gap:8px}[data-v=c] .side{grid-template-columns:1fr}
+ [data-v=c] .res .cv img{width:58px!important;height:58px!important}
+}
+</style>
+</head>
+<body>
+<div class="promo"><b>BLACK MONTH</b> −50% on all Ableton templates &amp; Serum presets</div>
+<div class="hdr"><span class="lg">SD</span><span class="nv"><span>Home</span><span>Products</span><span>Services</span><span>Wiki</span><span>Forum</span><span>FAQ</span><span>Free</span><span>Sell</span></span></div>
+<section id="top" class="hx"><div class="hx-head"><h1>Turn Your Ideas into <em>Solid Sound</em></h1><p>What are you working on?</p></div><div class="hx-frame"><nav class="hx-tabs"></nav><div class="hx-body"></div></div></section>
+<div class="bar"><b>Home</b><span>Shop</span><span>Studio</span><span>Free</span><span>Sell</span><span>Saved</span></div>
+<script>
+// Same tabs, filters, buttons and texts as the live block (01.12.2026). Clicks only switch tabs / toggle chips in this mock.
+var I={pen:'<path d="M4 20h16M6 16l9-9 3 3-9 9H6z"/>',sl:'<path d="M5 4v16M12 4v16M19 4v16M3 9h4M10 15h4M17 7h4"/>',rk:'<path d="M5 19l3-1 9-9a3 3 0 0 0-4-4l-9 9-1 3zM14 6l4 4"/>',hp:'<path d="M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H4zM17 15h3v5h-3z"/>',fm:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 6v12M17 6v12"/>',gf:'<path d="M4 10h16v10H4zM2 7h20v3H2zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0"/>',pl:'<path d="M12 5v14M5 12h14"/>'};
+var COV=['infinity.jpg','kratos.jpg']; // copies of live covers (Infinity_Logo_JPG-400x400.jpg, Kratos_Logo_JPG-400x400.jpg)
+var T=[
+ {ic:'pen',l:'Writing a track',h:'Templates & presets',t:'Templates & presets for your next track',d:'Real Ableton projects you can open, learn from and finish.',
+  g:[['Genre','c',['Techno','Dark Techno','Melodic Techno','Tech House','House','Cinematic'],[0]],['BPM','s',130],['Key','c',['Am','Bm','G','Any'],[0]],['Ableton','c',['10','11','12'],[1],'No external plugins']],
+  r:{m:1,h:'2 templates match',s:'Techno · 130 BPM · Am — tap to listen'},b:['Show templates →','Presets'],k:'Only an idea? <a>Custom production →</a>'},
+ {ic:'sl',l:'Finishing a track',h:'Mixing & mastering',t:'Finish your track — release-ready',d:'Tell us where your track is — we show what helps and what it costs.',
+  g:[['Your style','c',['Pop','Hip-Hop','Rock','Afro House','House','Techno','+3 more','Other style…'],[],'',[6,7]],['What do you need?','c',['Rework in your project','Mixing','Mastering','Mixing + mastering','Live video call','Free track review'],[1]]],
+  r:{h:'Ready to mix?',p:'from €69 · 2–9 days',x:'Your stems mixed by our engineers — balance, EQ, space. Stereo master included.',y:'Pay 50 % to start, the rest when you love it.'},b:['See packages →','Hear examples']},
+ {ic:'rk',l:'Release',h:'Artwork, stores, playlists',t:'Release it — artwork, stores, playlists',d:'Your track is done? We help it go out and get heard.',
+  g:[['What do you need?','c',['Cover artwork','Spotify Canvas & clips','Distribution to stores','Playlist pitching','Label demo submission','Release plan'],[0,1]]],
+  r:{h:'Your release team',x:'New at Solid Sound — tell us about your release and we will put your team together.'},b:['Plan my release →']},
+ {ic:'hp',l:'DJ set',h:'Club-ready versions',t:'Play your own music — club-ready',d:'Get your tracks ready for your set: even loudness, DJ-friendly versions and a live set in Ableton.',
+  g:[['Tracks in your set','c',['1–5','6–10','11–20','20+'],[1]],['Your set pack','t',['Same loudness for the set','Club / extended versions','BPM & key map','Ableton live set (stems)','Mix / mixtape mastering','Transition tools'],[0,1]]],
+  r:{h:'Your set pack',x:'6–10 tracks · 2 of 6 selected · price in 1 minute'},b:['Get my price →','How it works']},
+ {ic:'fm',l:'Video & ads',h:'Sound for video',t:'Make your video sound professional',d:'Viewers forgive a so-so picture, not bad sound. Tell us what’s wrong — we fix it and deliver to your platform’s loudness.',
+  g:[['Where does it go?','c',['YouTube / social','Ad / TV','Film / festival','Podcast'],[0]],['What’s wrong now?','t',['Clean, clear voice','Echo / room sound','Music copyright claims','Even, platform-ready loudness','Sounds cheap / flat','No sound design'],[0,3]]],
+  r:{h:'Your fix',x:'YouTube / social · −14 LUFS'},b:['Get a quote in 24 h →','Before / after']},
+ {ic:'gf',l:'Just starting',h:'Free pack',t:'Start with a free pack',d:'A simple starter project or preset pack from our studio — free, plus a mix audit coupon.',free:1,
+  r:{form:1},b:['Get the free pack →'],k:'New to production? <a>Solid Wiki →</a> · <a>All free downloads →</a>'},
+ {ic:'pl',l:'More',h:'Feedback, live, vocals…',t:'More ways we can help',d:'Pick what fits you best.',
+  g:[['','c',['Stuck on a track — feedback & 1-on-1','Preparing a live set','Recording vocals','Selling my sounds','Learning production'],[]]],
+  r:{h:'Expert notes on your track',tag:'Track review',p:'€40',x:'Written + video feedback on arrangement, sound and mix in 2–3 days. Want it free? Use the free feedback form.'},b:['Get a review']}
+];
+var v=(location.search.match(/v=([abc])/)||[])[1]||'a';document.documentElement.setAttribute('data-v',v);
+var nav=document.querySelector('.hx-tabs'),body=document.querySelector('.hx-body'),cur=+((location.search.match(/t=(\d)/)||[])[1]||0);
+function svg(k){return '<svg viewBox="0 0 24 24">'+I[k]+'</svg>'}
+nav.innerHTML=T.map(function(t,i){return '<button data-i="'+i+'">'+svg(t.ic)+'<span>'+t.l+'</span><small>'+t.h+'</small></button>'}).join('');
+function chips(it,on,dash){return '<div class="ch">'+it.map(function(x,i){return '<span class="c'+(on.indexOf(i)>-1?' on':'')+((dash||[]).indexOf(i)>-1?' dash':'')+'">'+x+'</span>'}).join('')+'</div>'}
+function render(){var t=T[cur],h='<div class="hx-main"><h2>'+t.t+'</h2><p class="d">'+t.d+'</p>';
+ (t.g||[]).forEach(function(g){var c=g[1]==='s'?'<div class="sl"><input type="range" min="60" max="180" value="'+g[2]+'"><span class="n">'+g[2]+'</span><b class="lnk">BPM</b></div>':g[1]==='t'?'<div class="tg">'+g[2].map(function(x,i){return '<span class="c'+(g[3].indexOf(i)>-1?' on':'')+'">'+x+'</span>'}).join('')+'</div>':chips(g[2],g[3],g[5]);
+  if(g[4])c='<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">'+c+'<span class="ck"><i>✓</i>'+g[4]+'</span></div>';
+  h+=g[0]?'<div class="g"'+(g[1]==='t'?' style="align-items:start"':'')+'><b>'+g[0]+'</b>'+c+'</div>':c;});
+ if(t.free)h+='<div class="free"><a><b><em>FREE</em>Track feedback</b><small>An engineer tells you what to fix first</small></a><a><b><em>FREE</em>Promotion advice</b><small>Release plan, playlists, labels</small></a><a><b><em>FREE</em>Templates & presets</b><small>Starter projects and preset packs</small></a></div>';
+ h+='</div><aside class="side">';var r=t.r;
+ if(r.form)h+='<div class="fm"><a class="cta gb">Get it with Google</a><input placeholder="Your e-mail"><a class="cta pri">'+t.b[0]+'</a><small>By submitting, you agree to our Privacy Policy. You’ll get the pack and our emails. Unsubscribe anytime.</small></div>';
+ else{h+='<div class="res">'+(r.m?'<div class="cv">'+COV.map(function(s){return '<span class="pl"><img src="'+s+'" alt=""></span>'}).join('')+'</div>':'')+'<div>'+(r.tag?'<span class="c on" style="font-size:11px;padding:2px 7px">'+r.tag+'</span>':'')+'<h3>'+r.h+'</h3>'+(r.s?'<small>'+r.s+'</small>':'')+(r.p?'<div class="pr">'+r.p+'</div>':'')+(r.x?'<p>'+r.x+'</p>':'')+(r.y?'<small class="pay">'+r.y+'</small>':'')+'</div></div>';
+  h+='<div class="btns">'+t.b.map(function(b,i){return '<a class="cta'+(i?'':' pri')+(t.b.length===1?' solo':'')+'">'+b+'</a>'}).join('')+'</div>';}
+ if(t.k)h+='<div class="lnk">'+t.k+'</div>';
+ body.innerHTML=h+'</aside>';[].forEach.call(nav.children,function(b,i){b.classList.toggle('on',i===cur)});var a=nav.children[cur];nav.scrollLeft=a.offsetLeft-(nav.clientWidth-a.offsetWidth)/2; // active tab always visible
+}
+nav.addEventListener('click',function(e){var b=e.target.closest('button');if(b){cur=+b.dataset.i;render()}});
+body.addEventListener('click',function(e){var c=e.target.closest('.c');if(c&&!c.classList.contains('dash'))c.classList.toggle('on')});
+render();
+</script>
+</body>
+</html>
