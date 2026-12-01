@@ -21,6 +21,44 @@
 
 Не берём: строка 1 pains.md (DAW/железо/кабели — шум «за всё время», не наш товар), лицензии и релиз (мало спроса, нет звука для сравнения).
 
+## Запас: темы 11–40 (роликов много, выкладка 1 в неделю — пн ~08:00 Париж)
+Все — тот же приём: **один звук, меняется одна вещь**, хук = контраст/число, в конце «which one?». В скобках — боль из pains.md и куда ведёт.
+
+| # | Тема (англ.) | Сравнение в кадре |
+|---|---|---|
+| 11 | Mono vs stereo bass: why your low end disappears in the club | бас в стерео → в моно (пространство · мастеринг) |
+| 12 | Hi-hat: sample vs 3 layered hats | один хэт / слой из трёх (грув · сэмплы) |
+| 13 | 808 tuned vs untuned to the key | бас в тональности / мимо (низ · шаблоны) |
+| 14 | Saturation: none / tape / distortion on the same bass | 3 версии (саунд-дизайн · пресеты) |
+| 15 | Delay 1/8 vs 1/4 dotted on a techno stab | 2 версии (пространство · пресеты) |
+| 16 | Reverb pre-delay 0 ms vs 40 ms on vocals | вокал теряется / проступает (вокал · сведение) |
+| 17 | Low-cut on every track vs none: the "mud" test | весь микс до/после (EQ · сведение) |
+| 18 | Parallel compression vs normal on drums | 2 версии (компрессия · шаблоны) |
+| 19 | Glue compressor on the bus: off / 2 dB / 6 dB | 3 степени (компрессия · мастеринг) |
+| 20 | Limiter pushed vs gentle: the "loud but dead" test | одинаковая громкость, разная динамика (LUFS · мастеринг) |
+| 21 | Same chord: triad vs 7th vs sus2 in melodic techno | 3 аккорда (гармония · шаблоны с MIDI) |
+| 22 | Pad: static vs filter automation | 2 версии (аранжировка · пресеты) |
+| 23 | Drop without riser vs with riser + white noise | 2 перехода (аранжировка · шаблоны) |
+| 24 | 8-bar loop vs full 16-bar phrase with variation | луп / фраза (застрял в лупе · шаблоны) |
+| 25 | Kick: 909 sample vs layered kick (click + body + sub) | 2 версии (барабаны · шаблоны) |
+| 26 | Clap: dry vs room vs reverse reverb | 3 версии (барабаны · сэмплы) |
+| 27 | Your mix vs reference track at the same loudness | громкость выровнена (референс · бесплатный разбор) |
+| 28 | Headphones vs laptop speakers vs phone: the bass test | один микс, 3 условия (мониторы · мастеринг) |
+| 29 | De-esser off vs on | 2 версии (вокал · сведение) |
+| 30 | Vocal: centered vs doubled wide | 2 версии (вокал · сведение) |
+| 31 | Sidechain: compressor vs volume shaper (LFO Tool style) | 2 подхода (кик+бас · шаблоны) |
+| 32 | Wavetable position static vs modulated | 2 версии (саунд-дизайн · пресеты Serum) |
+| 33 | Unison 1 voice vs 7 voices on a lead | 2 версии (саунд-дизайн · пресеты) |
+| 34 | Mastering: unmastered vs our chain vs over-mastered | 3 версии (мастеринг от €35) |
+| 35 | 44.1 vs 48 kHz vs 96 kHz: can you hear it? (слепой тест, ответ в конце) | 3 версии (DAW · статья, без товара — охват) |
+| 36 | MP3 128 vs WAV: blind test | 2 версии (релиз · охват) |
+| 37 | Cheap plugin vs stock Ableton device: same result? | 2 версии (DAW · шаблоны Ableton) |
+| 38 | Swing in Ableton groove pool: 0 / 50 / 100 | 3 версии (грув · шаблоны) |
+| 39 | Arrangement: intro 16 bars vs 32 bars for DJs | 2 версии (аранжировка · шаблоны) |
+| 40 | Before/after: our free demo feedback on a real-style track (без имён) | до разбора / после (микс любительский · бесплатный разбор, разбор от €29) |
+
+Темы 35–36 — «слепой тест» как у ролика «Budget Mic vs Industry Standards» (reels-refs №6): ради охвата и комментариев, не продаж. 40 недель = до конца сентября 2027; пополняю из pains.md по понедельникам.
+
 ## Почему это должно работать (что видно у других)
 - Ролики «$X vs $Y microphone» — серия с одним приёмом, см. reels-refs.md №1–7; сила — **один звук, меняется одна вещь**, зритель досматривает, чтобы сравнить.
 - В блогах конкурентов (content.md) **аудио «до/после» внутри статей почти нет** (ADSR — видео, PML — картинки). Статья с плеером A/B — наша отличие.
