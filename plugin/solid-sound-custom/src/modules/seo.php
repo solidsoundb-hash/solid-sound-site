@@ -167,3 +167,5 @@ function ss_about_lang( $c, $id = 0 ) {
 add_filter( 'the_content', 'ss_about_lang', 9 );
 /* 01.12: the product page shows the long description in its own «Description» card (custom.php, ss-desc3), not via the_content */
 add_filter( 'ss_pd_long', 'ss_about_lang', 10, 2 );
+/* 01.12 Копирайтер: DE/FR/ES переводы блоков About — в about-tr.php, файл читается только когда нужен перевод */
+add_filter( 'ss_about_tr', function ( $t ) { static $a; if ( null === $a ) $a = require __DIR__ . '/about-tr.php'; return $t + $a; } );
