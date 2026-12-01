@@ -36,8 +36,8 @@ t(!/labels ignore your demo/i.test(o1.t + o2.t), 'ours: эталон не пов
 t(D.ours({ title: 'cool synth sound', text: '' }, {}, 2).id === 'promo', 'ours: без темы — по очереди');
 t(D.strong({ perDay: 120000 }) && D.strong({ power: 6 }) && !D.strong({ perDay: 5000, power: 2 }), 'strong 🔥');
 const good = { technique: 'question', why: ['short', 'fast_cuts'], topic_id: 'booking', title: 'Why promoters skip your mix — 3 mistakes', points: ['Two-hour mix', 'No video of you playing', 'Wrong genre for the club'], hook: 'Promoters skip your mix?' };
-const L1 = D.fromLlm(good, { title: 'Your kick is weak? 3 rules' });
-t(L1 && L1.p.length === 3 && L1.technique === 'вопрос о боли' && /короткий, быстрые склейки/.test(L1.why) && L1.id === 'booking', `fromLlm: хороший ответ → ${JSON.stringify(L1)}`);
+const L1 = D.fromLlm(good, { title: 'Your kick is weak?', dur: 20, cuts: 9, frames: [] });
+t(L1 && L1.p.length === 3 && L1.technique === 'вопрос о боли' && /короткий, быстрые склейки/.test(L1.why) && L1.id === 'booking' && !/без звука/.test(L1.why), `fromLlm: хороший ответ → ${JSON.stringify(L1)}`);
 t(D.fromLlm({ ...good, points: ['a', 'b'] }, { title: 'x' }) === null, 'fromLlm: не 3 пункта → правила');
 t(D.fromLlm({ ...good, title: 'Free Ableton template — 3 mistakes' }, { title: 'x' }) === null, 'fromLlm: слово template → правила');
 t(D.fromLlm({ ...good, title: 'Почему лейбл молчит — 3 ошибки' }, { title: 'x' }) === null, 'fromLlm: тема не по-английски → правила');
@@ -45,5 +45,8 @@ t(D.fromLlm(good, { title: 'Why promoters skip your mix — 3 mistakes' }) === n
 t(D.fromLlm({ error: 'timeout' }, { title: 'x' }) === null && D.fromLlm(undefined, {}) === null, 'fromLlm: ошибка → правила');
 t(D.fromLlm({ ...good, technique: 'xxx' }, { title: 'x' }).technique === null && D.fromLlm({ ...good, topic_id: 'mixing' }, { title: 'x' }) === null, 'fromLlm: приём/тема не из списка');
 t(/темп речи 2\.0 слов\/с/.test(D.delivery({ segs: [{ s: 0, e: 2, t: 'one two three four' }], frames: [], dur: 2 })), 'delivery: темп речи');
+t(D.llmReject({ ...good, points: ['No tension in the drop', 'Drop is too long', 'Weak kick drum'] }, { title: '3 mistakes that kill your drop', desc: 'Mistake 1: no tension. Mistake 2: too long. Mistake 3: weak kick.' }) === 'пункты похожи на оригинал', 'fromLlm: пункты из оригинала → правила');
+t(D.fromLlm({ ...good, why: ['text_on_screen', 'fast_cuts'] }, { title: 'x', dur: 60, cuts: 1, frames: [] }).why === null, 'fromLlm: причины без фактов убираем');
+t(D.fromLlm({ ...good, technique: 'pov' }, { title: '3 mistakes that kill your drop' }).technique === 'число в заголовке', 'fromLlm: приём — правила важнее модели');
 console.log(`Экзамен digest: ${ok}/${n}`); bad.forEach(b => console.log('  ✗ ' + b));
 process.exit(ok === n ? 0 : 1);

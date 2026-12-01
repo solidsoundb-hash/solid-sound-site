@@ -27,7 +27,12 @@ Given FACTS about someone else's video, reply ONLY with JSON matching the schema
 - title: OUR new video title in the style "Why labels ignore your demo — 3 mistakes" (short, about artists/DJs, NOT the original title).
 - points: exactly 3 short points, max 8 words each.
 - hook: the first spoken line of OUR video, same technique as the original, our own words, max 12 words.
-Never copy phrases from the original. Never use the word "template". No prices."""
+Never copy phrases or points from the original: change the SUBJECT to artists/DJs, keep only the technique.
+Never use the word "template". No prices.
+Example. Original: "3 mixing mistakes that make your vocals muddy" (number + warning). Good answer:
+{"technique":"number","why":["pain_point","practical_value"],"topic_id":"label","title":"Why labels ignore your demo — 3 mistakes",
+ "points":["Attachment instead of a private link","Empty subject line","Wrong label for your genre"],"hook":"3 reasons your demo email gets deleted."}
+(Do not reuse this example; write a new topic each time.)"""
 
 SCHEMA = {"type": "object", "required": ["technique", "why", "topic_id", "title", "points", "hook"], "properties": {
   "technique": {"type": "string", "enum": TECH},

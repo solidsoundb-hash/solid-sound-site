@@ -143,12 +143,21 @@ function llmReject(j, c) {
   const w = (x) => new Set(String(x || '').toLowerCase().match(/[a-zа-яё0-9']{3,}/g) || []);
   const a = w(j.title), b = w(c.title); const same = [...a].filter(x => b.has(x)).length;
   if (a.size && same / a.size > 0.6) return 'копия заголовка оригинала';
+  const orig = w(`${c.title} ${c.desc || ''} ${c.text || ''}`);
+  const STOP = new Set(['the', 'your', 'you', 'and', 'for', 'with', 'this', 'that', 'not', 'too', 'are', 'why', 'how', 'mistakes', 'mistake', 'track', 'tracks', 'music']);
+  if (j.points.some(x => { const pw = [...w(x)].filter(y => !STOP.has(y)); return pw.length && pw.filter(y => orig.has(y)).length / pw.length >= 0.5; })) return 'пункты похожи на оригинал';
   return null;
 }
 function fromLlm(j, c) {
   if (llmReject(j, c)) return null;
   const why = (Array.isArray(j.why) ? j.why : []).map(x => WHY_RU[x]).filter(Boolean);
-  return { id: j.topic_id, t: j.title.trim(), p: j.points.map(x => x.trim()), hook: j.hook.trim(), technique: TECH_RU[j.technique] || null, why: why.length ? why.join(', ') : null };
+  // Приём: правила по тексту надёжнее модели; модель — только если правила ничего не нашли. Причины — только подтверждённые фактами.
+  const rule = hookType(`${c.title} ${c.hookText || ''}`)[0];
+  const screen = (c.frames || []).some(f => f.text);
+  const ok = (x) => !((x === 'text_on_screen' && !screen) || (x === 'fast_cuts' && !(c.cuts && c.dur && c.dur / (c.cuts + 1) <= 3)) || (x === 'short' && !(c.dur && c.dur <= 30)) || (x === 'big_numbers' && !/\d/.test(c.title || '')));
+  const why2 = (Array.isArray(j.why) ? j.why : []).filter(ok).map(x => WHY_RU[x]).filter(Boolean);
+  return { id: j.topic_id, t: j.title.trim(), p: j.points.map(x => x.trim()), hook: j.hook.trim(),
+    technique: rule !== 'показ результата без слов' ? rule : (TECH_RU[j.technique] || null), why: why2.length ? why2.join(', ') : null };
 }
 const strong = (c) => (c.perDay || 0) >= 100000 || (c.power || 0) >= 5;
 // Очки темы для списка недели: ссылка владельца > сила ролика.
