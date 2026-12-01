@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Раскадровка Solid Motion</title>
+<style>
+:root{--am:#F59E0B;--am2:#FBBF24;--nv:#090E17;--nv2:#131B2E;--nv3:#1A2540;--sl:#94A3B8;--rd:#EF4444;--gr:#22C55E}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0c0f16;font-family:Inter,sans-serif;color:#e5e7eb;padding:24px;width:1080px}
+.hd b{font-size:14px;color:var(--am);letter-spacing:.08em}.hd h2{font-size:28px;font-weight:900;margin:4px 0 6px}
+.hd p{font-size:14px;color:#b6bfd3;line-height:1.45;margin-bottom:8px}.hd i{font-style:normal;color:var(--am);font-weight:700}
+.kit{display:flex;gap:10px;margin:10px 0 20px;flex-wrap:wrap}.kit span{font-size:12px;padding:5px 10px;border-radius:8px;background:#161d2c;border:1px solid #263049;color:#cbd5e1}
+.row{display:flex;gap:16px;margin-bottom:22px}.cell{width:246px}
+.f{width:246px;height:437px;border-radius:16px;position:relative;overflow:hidden;background:var(--nv);font-family:'Inter Display',Inter,sans-serif;isolation:isolate}
+.f:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);pointer-events:none;z-index:9}
+.noise{position:absolute;inset:0;background:radial-gradient(130% 80% at 50% 0%,#132046 0%,transparent 60%),radial-gradient(80% 50% at 100% 100%,rgba(245,158,11,.14),transparent 70%)}
+.hud{position:absolute;top:14px;left:14px;right:14px;z-index:5;font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--sl);letter-spacing:.08em}
+.hud .t{display:flex;justify-content:space-between;margin-bottom:5px}.hud .t b{color:#fff}
+.hud .m{height:6px;border-radius:3px;background:#1A2540;overflow:hidden;position:relative}.hud .m i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--am),var(--am2));box-shadow:0 0 10px var(--am)}
+.hud .m i.r{background:var(--rd);box-shadow:0 0 10px var(--rd)}
+.logo{position:absolute;bottom:14px;right:14px;z-index:5;font-weight:900;color:var(--am);font-size:13px;letter-spacing:-.04em}
+.tagl{position:absolute;bottom:16px;left:14px;z-index:5;font-family:'JetBrains Mono',monospace;font-size:7px;color:#64748B;letter-spacing:.2em}
+.ghost{position:absolute;font-weight:900;color:transparent;-webkit-text-stroke:1.5px rgba(245,158,11,.35);line-height:.8;z-index:1}
+.kt{position:absolute;left:16px;right:12px;z-index:4;font-weight:900;text-transform:uppercase;line-height:.92;color:#fff;letter-spacing:-.02em}
+.hl{background:var(--am);color:var(--nv);padding:0 5px;display:inline-block;transform:skew(-6deg)}
+.ca{text-shadow:-2px 0 rgba(239,68,68,.85),2px 0 rgba(34,211,238,.8)}
+.chip{position:absolute;z-index:4;font-size:10px;font-weight:700;padding:6px 10px;border-radius:8px;border:1.5px solid #2b3653;background:#131B2E;color:#e5e7eb;font-family:Inter}
+.chip.on{border-color:var(--am);color:var(--am);box-shadow:0 0 14px rgba(245,158,11,.35)}
+.chip.bad{border-color:var(--rd);color:#fff;background:rgba(239,68,68,.18)}
+.btn{position:absolute;z-index:4;background:var(--am);color:var(--nv);font-weight:800;font-size:12px;border-radius:10px;padding:10px 16px;font-family:Inter}
+.floor{position:absolute;left:-60px;right:-60px;bottom:-20px;height:210px;z-index:1;transform:perspective(260px) rotateX(58deg);transform-origin:50% 100%;
+ background-image:linear-gradient(rgba(245,158,11,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(245,158,11,.35) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(transparent,#000 60%)}
+.ptc{position:absolute;border-radius:50%;background:var(--am2);z-index:2}
+.cap{font-size:12px;line-height:1.42;color:#c9cfe4;margin-top:9px}.cap b{color:var(--am);display:block}
+.cap .fx{color:#7dd3fc}.cap .snd{color:#a7f3d0}
+</style></head><body>
+<div class="hd"><b>ДИЗАЙН-РАСКАДРОВКА · новый фирменный стиль «SOLID MOTION»</b><h2>«Why labels ignore your demo — 3 mistakes»</h2>
+<p><i>Чем отличается от эталона:</i> там спокойные карточки и сияние на тёмно-синем фоне. Здесь стиль сайта: плотный янтарный цвет, плашки и кнопки как на solid-sound.net, огромная кинетическая типографика, 3D-сетка, глитч. <i>Сквозная механика:</i> сверху всё время висит шкала «DEMO READINESS». Она стоит на 0 %, и после каждой исправленной ошибки скачком растёт до 100 %. Получается игра, которую хочется досмотреть. ~28–30 с, монтаж дольше, но красиво.</p>
+<p style="font-size:12px;color:#7dd3fc">Голубым — эффекты и анимация, зелёным — звук.</p></div>
+<div class="kit"><span>Цвета сайта: #F59E0B · #090E17 · #1A2540</span><span>Шрифты: Inter Display Black + JetBrains Mono (HUD)</span><span>Переходы: янтарная «шторка» по диагонали</span><span>Глитч RGB на ударах кика</span><span>3D-сетка пола, частицы</span><span>Стингер логотипа SD▷ со световым бликом</span></div>
+<div id="app"></div>
+<script>
+const hud=(p,r)=>`<div class="hud"><div class="t"><span>DEMO READINESS</span><b style="color:${r?'#EF4444':'#fff'}">${p}%</b></div><div class="m"><i class="${r?'r':''}" style="width:${Math.max(p,3)}%"></i></div></div>`;
+const base=(p,r)=>`<div class="noise"></div>${hud(p,r)}<div class="tagl">LEARN · CREATE · RELEASE</div><div class="logo">SD▷</div>`;
+const parts=(n,seed=1)=>Array.from({length:n},(_,i)=>{const x=(i*53*seed)%240,y=(i*97*seed)%420,s=1+(i%3);return `<i class="ptc" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px;opacity:${.25+(i%4)*.15}"></i>`}).join('');
+const wave=(w,h,k,col)=>{let p='';const n=60;for(let i=0;i<=n;i++){const x=i*w/n,b=i%6;let a=k=='clip'?.97:(b<1?.95:.22+.18*Math.abs(Math.sin(i*1.3)));p+=`M${x.toFixed(1)} ${(h/2-a*h/2).toFixed(1)}V${(h/2+a*h/2).toFixed(1)}`}return `<svg width="${w}" height="${h}"><path d="${p}" stroke="${col}" stroke-width="2"/></svg>`};
+const F=[
+[`${base(0,1)}${parts(30)}<div class="ghost ca" style="top:70px;left:8px;font-size:250px;-webkit-text-stroke:2px rgba(245,158,11,.9)">10</div>
+ <div class="kt" style="top:300px;font-size:30px">Seconds.<br><span class="hl">That's all</span><br>your demo gets</div>`,
+ '0–3 с · крючок','Огромная контурная «10» отсчитывает 10→0 рывками.','Каждая цифра влетает с размытием, на ударе — RGB-глитч. Частицы летят к камере. Шкала мигает красным на 0 %.','Тиканье часов, с цифры 3 — кик.'],
+[`${base(0,1)}<div style="position:absolute;top:66px;left:-10px;right:-10px;z-index:3;transform:perspective(500px) rotateY(-18deg) rotateX(8deg)">
+ ${['Demo – Melodic vibes','DEMO!!! pls listen','Re: Re: my track','final_v7.mp3','your_demo.wav','Demo submission'].map((t,i)=>`<div style="margin:6px 18px;padding:9px 10px;border-radius:8px;font-size:10px;font-family:Inter;background:${i==4?'rgba(239,68,68,.22)':'#131B2E'};border:1px solid ${i==4?'#EF4444':'#263049'};color:${i==4?'#fff':'#94A3B8'};${i==4?'transform:translateX(-46px)':''}"><b style="color:${i==4?'#EF4444':'#64748B'}">●</b> ${t}${i==4?' <b style="float:right;color:#EF4444">SKIP ⟵</b>':''}</div>`).join('')}</div>
+ <div class="kt ca" style="top:330px;font-size:40px;color:#EF4444">Skipped.</div>`,
+ '3–6 с · почта лейбла','3D-список писем в почте лейбла, на наклоне. Твоё письмо свайпается влево.','Список летит снизу вверх с motion blur, камера чуть поворачивается. На свайпе — красная вспышка, надпись «SKIPPED.» дрожит.','Свист скролла, звук «свайп-удаление».'],
+[`${base(0,1)}<div class="ghost" style="top:52px;right:-10px;font-size:210px">01</div>
+ <div class="kt" style="top:72px;font-size:13px;color:#F59E0B;letter-spacing:.1em">MISTAKE 01</div><div class="kt" style="top:92px;font-size:38px">Wrong<br><span class="hl">label</span></div>
+ <div class="chip bad" style="top:236px;left:22px;transform:rotate(-8deg)">Your track · Hard Techno</div>
+ <div class="chip on" style="top:282px;left:92px;transform:rotate(5deg)">Label · Melodic Techno</div>
+ <div style="position:absolute;top:252px;left:160px;z-index:5;font-size:34px;font-weight:900;color:#EF4444" class="ca">✕</div>`,
+ '6–10 с · ошибка 1','Янтарная «шторка» по диагонали открывает «01». Две плашки жанров, как на сайте: «твой Hard Techno» и «лейбл: Melodic».','Плашки летят навстречу, сталкиваются, отскакивают с тряской и красным крестом. Огромная контурная «01» на заднем плане медленно плывёт.','Удар-столкновение, сбой звука.'],
+[`${base(33)}<div style="position:absolute;top:66px;left:16px;right:16px;z-index:3;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;transform:perspective(400px) rotateX(14deg)">
+ ${Array.from({length:10},(_,i)=>`<div style="aspect-ratio:1;border-radius:6px;background:linear-gradient(135deg,${['#1A2540','#3b2a0a','#131B2E','#22304f','#2a1d05'][i%5]},#090E17);border:1px solid ${i<7?'#F59E0B':'#263049'};display:grid;place-items:center;font-size:9px;color:#F59E0B;font-weight:800">${i<7?'✓':''}</div>`).join('')}</div>
+ <div class="kt" style="top:200px;font-size:32px">Listen to<br>their <span class="hl">last 10</span><br>releases</div>
+ <div class="chip on" style="top:344px;left:18px">Your track · Melodic ✓ match</div>`,
+ '10–14 с · как надо','Сетка из 10 обложек их релизов переворачивается по одной, на каждой загорается ✓. Плашка жанра становится янтарной: «совпало».','Карточки переворачиваются волной, на каждой — короткая вспышка. Шкала прыгает 0 → 33 % с искрами.','Каждый переворот — хэт в ритм, на 33 % — «ding».'],
+[`${base(33)}<div class="floor"></div><div class="ghost" style="top:52px;right:-10px;font-size:210px">02</div>
+ <div class="kt" style="top:72px;font-size:13px;color:#F59E0B;letter-spacing:.1em">MISTAKE 02</div><div class="kt" style="top:92px;font-size:34px">Unfinished<br><span class="hl">mix</span></div>
+ <div style="position:absolute;top:212px;left:12px;z-index:3;transform:perspective(300px) rotateX(20deg)" class="ca">${wave(222,90,'clip','#EF4444')}</div>
+ <div class="kt" style="top:330px;font-size:17px">They master.<br><span style="color:#F59E0B">You mix.</span></div>`,
+ '14–18 с · ошибка 2','3D-сетка пола уходит вдаль, над ней «лента» волны трека — красная, срезанная сверху.','Камера летит вдоль ленты (наезд), на срезанных пиках — красные искры и дрожание. Текст «They master. You mix.» печатается рывками.','Звук перегруженного трека: срезанный, «плоский».'],
+[`${base(66)}<div class="floor" style="opacity:.8"></div>
+ <div style="position:absolute;top:120px;left:12px;z-index:3;transform:perspective(300px) rotateX(20deg)">${wave(222,90,'ok','#F59E0B')}</div>
+ <div style="position:absolute;top:128px;left:0;right:0;height:2px;background:#22D3EE;box-shadow:0 0 12px #22D3EE;z-index:4"></div>
+ <div class="chip" style="top:100px;right:14px;border-color:#22D3EE;color:#22D3EE;font-family:'JetBrains Mono';font-size:9px">PEAK −6 dB</div>
+ <div class="kt" style="top:250px;font-size:30px">Leave<br><span class="hl">headroom</span></div>
+ <div class="chip" style="top:350px;left:18px">A · before</div><div class="chip on" style="top:350px;left:96px">B · after ▶</div>`,
+ '18–21 с · как надо','Лента становится янтарной и «дышит». Голубой лазер-линия показывает пики на −6 dB.','Лазер проходит слева направо. Переключатель A/B, как на сайте, щёлкает в такт. Шкала 33 → 66 %.','A/B на слух: 1 такт «до», 1 такт «после».'],
+[`${base(100)}${parts(24,2)}<div class="ghost" style="top:52px;right:-10px;font-size:210px">03</div>
+ <div class="kt" style="top:72px;font-size:13px;color:#F59E0B;letter-spacing:.1em">MISTAKE 03</div>
+ <div class="kt ca" style="top:96px;font-size:20px;font-family:'JetBrains Mono';text-transform:none;color:#EF4444;opacity:.7;transform:skewX(-12deg)">final_v7_NEW.mp3</div>
+ <div style="position:absolute;top:150px;left:30px;font-size:26px;z-index:4;color:#F59E0B">⇣</div>
+ <div style="position:absolute;top:190px;left:16px;right:16px;z-index:4;background:#131B2E;border:1.5px solid #F59E0B;border-radius:12px;padding:12px;box-shadow:0 0 24px rgba(245,158,11,.3)">
+ <div style="font-size:8px;color:#94A3B8;font-family:'JetBrains Mono'">PRIVATE LINK · 320 kbps</div><div style="font-size:14px;font-weight:800;color:#fff;margin-top:4px;font-family:Inter">Artist – Title<br>(Original Mix)</div><div style="font-size:9px;color:#22C55E;margin-top:6px;font-family:Inter">✓ sent via their demo form</div></div>
+ <div class="kt" style="top:336px;font-size:26px">Name it.<br><span class="hl">Follow rules</span></div>`,
+ '21–25 с · ошибка 3 → как надо','Файл «final_v7_NEW.mp3» рассыпается на пиксели и собирается в аккуратную карточку: приватная ссылка, «Artist – Title (Original Mix)».','Глитч-распад → частицы → сборка, как трансформер. Шкала 66 → 100 %, взрыв искр, всё вспыхивает янтарным.','Цифровой «распад», затем подъём и удар на 100 %.'],
+[`<div style="position:absolute;inset:0;background:linear-gradient(160deg,#FBBF24,#F59E0B 60%,#d97706)"></div>
+ <div style="position:absolute;top:-40px;left:-80px;width:120px;height:560px;background:rgba(255,255,255,.35);transform:rotate(25deg);filter:blur(8px)"></div>
+ <div class="kt" style="top:40px;font-size:15px;color:#090E17;font-family:'JetBrains Mono';letter-spacing:.1em">DEMO READINESS 100%</div>
+ <div class="kt" style="top:74px;font-size:44px;color:#090E17">Free<br>demo<br>check</div>
+ ${['Right label','Finished mix','Clean submit'].map((t,i)=>`<div style="position:absolute;top:${236+i*30}px;left:16px;z-index:4;font-size:11px;font-weight:800;color:#090E17;font-family:Inter">✓ ${t}</div>`).join('')}
+ <div class="btn" style="top:340px;left:16px;background:#090E17;color:#F59E0B">DM “DEMO” →</div>
+ <div style="position:absolute;bottom:14px;right:14px;font-weight:900;font-size:22px;color:#090E17;letter-spacing:-.04em;z-index:4">SD▷</div>`,
+ '25–29 с · финал','Весь экран заливает янтарём. «Free demo check», три галочки, тёмная кнопка как на сайте «DM DEMO →».','Шторка-заливка, по экрану проходит световой блик. Стингер логотипа SD▷: собирается из линий, блик. Обрыв → снова «10».','Финальный удар + фирменный короткий звук-стингер.'],
+];
+document.getElementById('app').innerHTML=[0,4].map(s=>`<div class="row">${F.slice(s,s+4).map(([h,t,a,fx,snd])=>`<div class="cell"><div class="f">${h}</div><div class="cap"><b>${t}</b>${a}<br><span class="fx">${fx}</span><br><span class="snd">${snd}</span></div></div>`).join('')}</div>`).join('');
+</script></body></html>
