@@ -42,11 +42,11 @@ add_action( 'woocommerce_before_customer_login_form', function () {
 	echo '<div class="woocommerce-info ss-pv-note" role="status">Please log in to view this preview.</div>';
 } );
 
-/* 4) Product page: the Klarna line (Stripe #payment-method-message) had 0.8em padding around a ~29 px iframe — ~25 px of empty space
+/* 4) Product page (probe pdgap2: the block also had a fixed 64 px height around a 29 px iframe): the Klarna line (Stripe #payment-method-message) had 0.8em padding around a ~29 px iframe — ~25 px of empty space
  *    above «Black Month» (SEO 01.12, probe pdgap). Keep 4 px. */
 add_action( 'wp_head', function () {
 	if ( ! function_exists( 'is_product' ) || ! is_product() ) return;
-	echo '<style>.single-product .summary #payment-method-message{padding-top:4px!important;padding-bottom:4px!important}</style>' . "\n";
+	echo '<style>.single-product .summary #payment-method-message{padding-top:4px!important;padding-bottom:4px!important;min-height:0!important;height:auto!important}</style>' . "\n";
 }, 20 );
 
 /* 5) Checkout on a phone (owner п.18): a bottom bar «Place order · €12.00» while the real button is still below the screen.
