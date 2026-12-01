@@ -1,8 +1,8 @@
 # IG-WATCH (Analyst, 01.12.2026): strong reels of Instagram creators (production, DJing, music; RU+EN) + 3 topics for us -> reports/analyst/ig-daily.md.
 # Official Instagram Graph API only (business_discovery + hashtag search). Secrets: IG_TOKEN, IG_USER_ID (docs/team/ig-token.md).
-# + DIGEST (tools/bots/digest.js): 3–5 strongest fresh reels/Shorts of the niche -> «## Выжимки» in ig-daily.md; owner links in .github/refs.txt go first.
+# + DIGEST (tools/bots/digest.js): 3–5 strongest fresh reels/Shorts -> raw mechanics reports reports/analyst/raw/<id>.md (no LLM, no conclusions); owner links in .github/refs.txt go first.
 # Secret YOUTUBE_KEY for Shorts. Speech: subtitles or faster-whisper; frames: ffmpeg 1/2 s + tesseract (tmp/, never committed). YouTube blocks GitHub -> no workaround.
-# Instagram links the API can't give: Combine analyses on the PC -> docs/marketing/refs/<id>.md (picked up as a ready digest). Fridays: reports/analyst/topics-week.md.
+# Instagram links the API can't give: Combine analyses on the PC -> docs/marketing/refs/<id>.md (picked up as a ready digest).
 # Daily 04:47 UTC (after question-watch 04:31 — topics use its data). On demand: a line in .github/ig-watch.txt, last word = mode (probe / run).
 name: ig-watch robot
 on:
@@ -10,7 +10,7 @@ on:
     - cron: "47 4 * * *"
   workflow_dispatch:
     inputs:
-      mode: { description: "probe / run / week (5 тем недели) / llmtest (проверка локальной модели)", default: run }
+      mode: { description: "probe / run / sample (учебный ролик)", default: run }
   push:
     branches: [main]
     paths: [".github/ig-watch.txt", ".github/refs.txt", "docs/marketing/refs/**"]
@@ -48,29 +48,6 @@ jobs:
           sudo apt-get update -qq >/dev/null; sudo apt-get install -y -qq ffmpeg tesseract-ocr tesseract-ocr-rus >/dev/null
           pip install -q yt-dlp faster-whisper
           python3 tools/bots/digest/transcribe.py
-      - name: Local model cache (Qwen2.5-3B, ~2 GB)
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.ollama-models
-            ~/ollama-bin
-          key: ollama-0.5.7-qwen2.5-3b-v2
-      - name: Meaning by a local model (free, no Claude; max 10 videos, 20 min)
-        continue-on-error: true
-        timeout-minutes: 20
-        env:
-          OLLAMA_MODELS: /home/runner/.ollama-models
-        run: |
-          if [ "$(node -e "console.log(require('./tmp/digest-queue.json').length)")" = "0" ]; then echo "nothing to analyse"; exit 0; fi
-          if [ ! -x ~/ollama-bin/bin/ollama ]; then
-            mkdir -p ~/ollama-bin
-            for i in 1 2 3; do curl -fsSL https://github.com/ollama/ollama/releases/download/v0.5.7/ollama-linux-amd64.tgz | tar -xz -C ~/ollama-bin && break; sleep 10; done
-          fi
-          export PATH="$HOME/ollama-bin/bin:$PATH"
-          (ollama serve > /tmp/ollama.log 2>&1 &)
-          for i in $(seq 1 30); do curl -s http://127.0.0.1:11434/api/tags >/dev/null && break; sleep 1; done
-          for i in 1 2 3; do ollama pull qwen2.5:3b && break; sleep 10; done
-          python3 tools/bots/digest/llm.py
       - name: Digest
         run: node tools/bots/digest.js render
       - name: Save
