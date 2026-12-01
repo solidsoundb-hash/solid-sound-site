@@ -12,3 +12,5 @@ only: plugins/wc-frontend-manager/core/class-wcfm-frontend.php plugins/wc-fronte
 only: plugins/wc-frontend-manager/core/class-wcfm-template.php plugins/wc-frontend-manager/core/class-wcfm-product-popup.php
 only: plugins/us-core/functions/grid.php plugins/us-core/templates/us_grid/listing.php plugins/us-core/templates/elements/grid_filter.php
 only: plugins/solid-sound-custom/build/modules/i18n-pages.php plugins/solid-sound-custom/build/modules/i18n-dict-de.php plugins/solid-sound-custom/build/custom.php plugins/solid-sound-custom/solid-sound-custom.php plugins/solid-sound-custom/.deployed
+pull 06:12:02 п.22: кто ставит _fbp (Meta плагины) + настройки WP Super Cache (A Тестировщик)
+only: plugins/official-facebook-pixel plugins/facebook-for-woocommerce/includes plugins/facebook-for-woocommerce/facebook-commerce.php plugins/facebook-for-woocommerce/class-wc-facebookcommerce.php wp-cache-config.php advanced-cache.php
