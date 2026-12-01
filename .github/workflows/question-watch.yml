@@ -36,7 +36,7 @@ jobs:
           MODE="${{ github.event.inputs.mode }}"
           if [ "${{ github.event_name }}" = "push" ]; then MODE=$(tail -n 1 .github/question-watch.txt | awk '{print $NF}'); fi
           export MODE="${MODE:-run}"; echo "mode: $MODE"
-          node tools/bots/question-watch.js
+          SAMPLES=1 node tools/bots/question-watch.js
       - name: Save
         if: always()
         run: |

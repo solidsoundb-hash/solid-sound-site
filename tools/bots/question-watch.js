@@ -52,7 +52,9 @@ const RM_SECTION = /лейбл|релиз|продвиж|промо|бизнес
   fs.mkdirSync(OUT, { recursive: true });
   const today = new Date().toISOString().slice(0, 10);
   const items = []; const src = []; const waiting = [];
-  const add = (it) => { const t = clean(it.text); if (!isQuestion(t)) return 0; const ids = classify(t + ' ' + clean(it.extra || ''));
+  const rej = [];
+  const add = (it) => { const t = clean(it.text); if (rej.length < 40 && !rej.some(r => r.src === it.src && rej.filter(q => q.src === it.src).length >= 12)) rej.push({ src: it.src, t: t.slice(0, 100) });
+    if (!isQuestion(t)) return 0; const ids = classify(t + ' ' + clean(it.extra || ''));
     if (!ids.length) return 0; items.push({ ...it, text: t.slice(0, 220), ids, url: safeLink(it.url) }); return 1; };
 
   // 1) RMMedia — public forum RSS (XenForo): whole-forum feed + sections whose names match our clients' topics
@@ -144,6 +146,7 @@ const RM_SECTION = /лейбл|релиз|продвиж|промо|бизнес
     '| Тема | Новых вопросов | Среднее раньше | Что из нашего помогает |', '|---|---|---|---|');
   grow.forEach(g => L.push(`| ${g.avg != null && g.n >= 3 && g.n > g.avg * 1.3 ? '📈 ' : ''}${g.label} | ${g.n} | ${g.avg == null ? '—' : g.avg.toFixed(1)} | ${g.ours} |`));
   L.push('', '## Источники', ...src.map(s => '- ' + s));
+  if (process.env.SAMPLES || MODE === 'probe') L.push('', '## Примеры заголовков из лент (для настройки фильтра)', ...rej.map(r => `- ${r.src}: «${esc(r.t)}» ${items.some(x => x.text === r.t) ? '✅' : '—'}`));
   if (waiting.length) L.push('', `⏸ Ждут ключ от владельца: ${waiting.join('; ')}.`);
   L.push('', `_Вопросов артистов всего: ${uniq.length}, новых за 48 ч: ${fresh.length}. Запросов к сайтам: ${S.used()}._`);
   const name = MODE === 'probe' ? 'questions-probe' : 'questions-daily';
