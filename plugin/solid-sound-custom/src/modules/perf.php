@@ -49,7 +49,7 @@ add_action( 'wp_enqueue_scripts', function () {
    into EVERY server response — such a page can never be served from a page cache (everyone would share one _fbp).
    For guests the server no longer sends them; the Meta pixel in the browser sets the same first-party cookies itself,
    and the next request carries them to the server as before (Conversions API still reads them). Off: option ss_fbp_srv_on=1. */
-add_action( 'send_headers', function () {
+function ss_guest_cookie_strip() {
 	if ( is_user_logged_in() || get_option( 'ss_fbp_srv_on' ) || headers_sent() ) return;
 	/* п.22 шаг 3: pll_language too (language is already in the URL) — only on pages that will be cached; cart/checkout/
 	   account and wc-ajax keep it, because wc-ajax goes to «/» and Polylang reads the language there from the cookie.
@@ -66,7 +66,10 @@ add_action( 'send_headers', function () {
 	if ( ! $drop ) return;
 	header_remove( 'Set-Cookie' );
 	foreach ( $keep as $h ) header( $h, false );
-}, 99 );
+}
+add_action( 'send_headers', 'ss_guest_cookie_strip', 99 );
+/* Polylang sets pll_language later (on «wp»), so strip again right before the page is printed */
+add_action( 'template_redirect', 'ss_guest_cookie_strip', PHP_INT_MAX );
 
 /* (01.12, п.22 / «Задачи») WP Super Cache settings once leaked into the public repo — new random values are made ONCE,
    here on the server (they never appear in the repo or logs): the cache-bypass secret and the debug-log file name.
