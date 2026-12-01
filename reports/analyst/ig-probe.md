@@ -4,9 +4,9 @@
 
 ## 3 темы для нас (формат эталона «Why labels ignore your demo — 3 mistakes»)
 
-1. **Signed artists all did this before the label said yes — 3 habits** — Release on their own first · Send 1 track, not 10 · Follow up once, after 2 weeks. Конец: FOLLOW • LIKE • SAVE. _Почему:_ тема «Лейбл и демо» — 1 сигн. (вопросы артистов + подписи сильных роликов).
-2. **Why your release got 200 streams — 3 mistakes** — No pre-save, no plan · Released on a random Tuesday · Pitched to playlists after release day. Конец: FOLLOW • LIKE • SAVE. _Почему:_ запас по умолчанию.
-3. **Why your music reels get 300 views — 3 mistakes** — Logo or text intro, no sound in 1 s · Static cover, nothing moves · No reason to watch twice. Конец: FOLLOW • LIKE • SAVE. _Почему:_ запас по умолчанию.
+1. **Your demo email gets deleted in 5 seconds — 3 reasons** — No private link, just an attachment · Subject line says nothing · Sent to the wrong label for your genre. Конец: FOLLOW • LIKE • SAVE. _Почему:_ тема «Лейбл и демо» — 1 сигн. (вопросы артистов + подписи сильных роликов).
+2. **Before you hit “release” — 3 things to check** — Master checked at Spotify loudness (−14 LUFS) · Metadata and ISRC are right · Pitch 4 weeks ahead. Конец: FOLLOW • LIKE • SAVE. _Почему:_ запас по умолчанию.
+3. **Promo that actually sells a track — 3 moves** — Show the drop, not the artwork · One clip, three platforms · Same hook for 2 weeks. Конец: FOLLOW • LIKE • SAVE. _Почему:_ запас по умолчанию.
 
 ## Выжимки
 
@@ -25,6 +25,8 @@
   - 2) Mixing before arranging
   - 3) Too many plugins, not enough decisions
   - концовка: FOLLOW • LIKE • SAVE
+  - _ответ локальной модели не прошёл проверку (тема не по-английски) — тема по правилам_
+  - ответ модели (проверка): `{"technique":"Во первых же секунду вопрос: ваш трек не создает достаточного напряжения? Это важно для привлечения внимания зрителя.","why":"Этот хакатонный тезис на первый взгляд кажется банальным, но в контексте короткого видео он помогает сразу задать тему и вызвать интерес у аудитории. Видео демонстрирует три ошибки, которые могут привести к тому, что ваш трек не будет услышан.","topic":{"title":"3 сигнала, которые делают ваш трек невидимым","points":["Недостаточная напряженность в drop","Слишком длинное продолжение","Маленький ударный клапан"],"hook":"Вот три ошибки, которые делают ваш трек невидимым"}}`
 
 **Для владельца (очень сильная тема):** 3 mistakes that kill your techno drop. Иначе — только в субботней сводке.
 
