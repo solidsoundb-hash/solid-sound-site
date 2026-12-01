@@ -1,0 +1,87 @@
+<style>
+.ssa{max-width:820px;margin:0 auto;padding:24px 16px 56px;font-size:17.5px;line-height:1.75;color:#e6e2dc}
+.ssa h1{font-size:clamp(30px,4.4vw,44px);line-height:1.15;margin:8px 0 14px;color:#fff}
+.ssa h2{font-size:clamp(24px,3vw,31px);line-height:1.25;margin:52px 0 14px;color:#fff;scroll-margin-top:90px}
+.ssa h3{font-size:20px;margin:30px 0 8px;color:#fff}
+.ssa p,.ssa ul,.ssa ol{margin:0 0 18px}
+.ssa a{color:#e09900;text-decoration:underline;text-underline-offset:3px}
+.ssa a:hover{color:#f5ad12}
+.ssa strong{color:#fff}
+.ssa .kick{display:inline-block;padding:4px 12px;border:1px solid rgba(224,153,0,.5);border-radius:999px;color:#e09900;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.ssa .lead{font-size:19.5px;color:#cfcac4}
+.ssa figure{margin:28px 0}
+.ssa figure img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.08)}
+.ssa figcaption{margin-top:8px;font-size:14px;color:#9b9690;text-align:center}
+.ssa .box{padding:18px 22px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);margin:26px 0}
+.ssa .box.or{background:rgba(224,153,0,.08);border-color:rgba(224,153,0,.4)}
+.ssa .box h3{margin-top:0}
+.ssa .box ul,.ssa .box ol{margin-bottom:0}
+.ssa .toc ol{margin:0;padding-left:22px}
+.ssa .toc li{margin:3px 0}
+.ssa .check{list-style:none;padding:0}
+.ssa .check li{position:relative;padding:10px 12px 10px 44px;margin:8px 0;border-radius:10px;background:rgba(255,255,255,.04)}
+.ssa .check li:before{content:"\2713";position:absolute;left:14px;top:9px;width:20px;height:20px;border-radius:5px;background:#e09900;color:#111;font-weight:800;font-size:14px;line-height:20px;text-align:center}
+.ssa .fix{width:100%;border-collapse:collapse;margin:8px 0 22px;font-size:15.5px;line-height:1.5}
+.ssa .fix th,.ssa .fix td{color:#e6e2dc;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.09);text-align:left;vertical-align:top}
+.ssa .fix th{color:#fff !important;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.ssa .fix td:first-child{color:#fff !important;font-weight:700}
+.ssa .cta{padding:18px 22px;border-radius:14px;background:#1c1a18;border:1px solid rgba(224,153,0,.4);margin:26px 0}
+.ssa .cta b{display:block;color:#fff;margin-bottom:6px}
+.ssa .cta a{display:inline-block;margin-top:10px;padding:10px 18px;border-radius:10px;background:#e09900;color:#111;font-weight:700;text-decoration:none}
+.ssa details{border:1px solid rgba(255,255,255,.09);border-radius:12px;background:#1c1a18;margin:10px 0}
+.ssa summary{cursor:pointer;padding:14px 18px;font-weight:700;color:#fff}
+.ssa details p{padding:0 18px 4px;color:#cfcac4}
+.ssa .src{font-size:13.5px;color:#9b9690}
+@media(max-width:700px){.ssa{font-size:16.5px}.ssa .fix{font-size:14.5px}.ssa .fix th,.ssa .fix td{padding:8px 6px}}
+</style>
+<article class="ssa">
+<span class="kick">Solid Wiki · Mastering</span>
+<h1>How Loud Should a Techno Master Be? LUFS for Streaming vs Club</h1>
+<p class="lead">The numbers to aim for, how to measure them, and how to get there without crushing your kick.</p>
+<div class="box or"><b>Short answer:</b> for streaming, aim for about <strong>−14 LUFS integrated</strong>; Spotify, YouTube and Tidal turn louder tracks down to around that level anyway. For club and DJ use, techno masters usually sit around <strong>−9 to −6 LUFS integrated</strong>. Either way, keep the <strong>true peak at −1 dBTP</strong> or lower.</div>
+<p>"How loud is 0 dB, and what is a good dB to mix to?" "How do I make my tracks louder?" "Is it wrong to use compression on the master bus?" These are some of the most viewed questions producers ask on audio forums. Our mastering engineers answer them every week; here are the answers, with numbers you can copy.</p>
+<h2 id="targets">Loudness targets: streaming vs club</h2>
+<table class="fix"><thead><tr><th>Where</th><th>Integrated loudness</th><th>True peak</th><th>What happens</th></tr></thead><tbody>
+<tr><td>Spotify</td><td>−14 LUFS (default)</td><td>−1 dBTP</td><td>Louder tracks are turned down</td></tr>
+<tr><td>YouTube</td><td>about −14 LUFS</td><td>−1 dBTP</td><td>Louder tracks are turned down</td></tr>
+<tr><td>Apple Music</td><td>about −16 LUFS (Sound Check)</td><td>−1 dBTP</td><td>Normalized when Sound Check is on</td></tr>
+<tr><td>Club, DJ sets, Beatport</td><td>−9 to −6 LUFS</td><td>−1 dBTP</td><td>No normalization: louder plays louder</td></tr>
+</tbody></table>
+<p>0 dBFS is the digital ceiling, not a target: nothing can go above it. LUFS measures how loud a track <em>feels</em> over time, which is what streaming services and your ears care about.</p>
+<h2 id="step1">Step 1 — Measure before you touch anything</h2>
+<p>Put a loudness meter last on your master: the free Youlean Loudness Meter works in any DAW, including Ableton. Play the whole track, or at least the loudest drop, and read three numbers.</p>
+<p><b>Settings:</b> Integrated LUFS (whole track) · Short-term LUFS (loudest 3 s, the drop) · True peak in dBTP</p>
+<h2 id="step2">Step 2 — Pick one target and one version</h2>
+<p>Decide where the track will mostly be played. Releasing on Spotify only? Around −14 to −10 LUFS is plenty, since louder just gets turned down. DJ promos and Beatport? Around −9 to −6 LUFS. Many techno labels deliver one loud club master and let streaming services turn it down; that's fine if the master still sounds open at the louder level.</p>
+<p><b>Settings:</b> streaming-only: −14 to −10 LUFS · club/DJ: −9 to −6 LUFS integrated, drop around −6 to −5 short-term</p>
+<h2 id="step3">Step 3 — Leave headroom in the mix</h2>
+<p>Loudness starts in the mix, not on the limiter. If the master bus already hits 0 dB, every next step adds distortion. Turn the mix down so peaks land well below the ceiling, and check the kick and bass first: they eat most of the energy.</p>
+<p><b>Settings:</b> mix peaks −6 to −3 dBFS on the master · no limiter while mixing · kick and bass in mono below ~120 Hz</p>
+<div class="cta"><b>Free: a techno project to check your levels against</b>Download the free producer pack, open the project and look at the master: meter, bus compressor and limiter settings, ready to compare with your track.<br><a href="/en/free/?utm_source=wiki&amp;utm_medium=article&amp;utm_campaign=how-loud-should-techno-master-be&amp;utm_content=cta1">Get the free pack</a></div>
+<h2 id="step4">Step 4 — Glue with gentle bus compression</h2>
+<p>Is compression on the master bus wrong? No, if it's gentle. A slow, light compressor makes the track hold together and lets the limiter work less. If you see more than 2–3 dB of gain reduction, fix the mix instead.</p>
+<p><b>Settings:</b> Glue Compressor or Compressor: ratio 2:1 · attack 10–30 ms (lets the kick through) · release auto or 100–300 ms · gain reduction 1–2 dB</p>
+<h2 id="step5">Step 5 — Limit to the target</h2>
+<p>Put a limiter last, before the meter. Set the ceiling, then raise the input until the integrated loudness hits your target. Listen to the kick: if its punch gets smaller, you've gone too far.</p>
+<p><b>Settings:</b> Limiter: ceiling −1 dB (true-peak mode on if your limiter has it) · gain reduction up to ~3–4 dB on the loudest hits · lookahead on for clean transients</p>
+<p>Can't reach −7 LUFS without the kick flattening? The mix isn't ready for that level. Go back to Step 3: more often than not, a tighter low end gives you 2–3 dB of clean loudness.</p>
+<h2 id="step6">Step 6 — Compare at the same loudness</h2>
+<p>Louder always sounds "better" for a few seconds, so don't trust it. Load a released techno track you like, turn the louder one down until both read the same LUFS, then compare punch, low end and width. That's what a listener on Spotify will hear.</p>
+<p><b>Settings:</b> match references to the same integrated LUFS · listen on monitors, headphones and a phone</p>
+<h2 id="mistakes">3 common mistakes</h2>
+<ul>
+<li><strong>Chasing −5 LUFS on a mix that isn't ready.</strong> The limiter flattens the kick and the track sounds smaller, not bigger.</li>
+<li><strong>Judging loudness by the peak meter.</strong> Peaks say nothing about how loud a track feels. Read LUFS.</li>
+<li><strong>Ignoring true peak.</strong> A master at 0 dB can clip after MP3 or AAC conversion. Keep −1 dBTP.</li>
+</ul>
+<h2 id="done">Hear loud techno that still punches</h2>
+<p>Open a finished techno project and see how the kick, low end and bus processing are set up, then reshape it into your own track.</p>
+<div class="cta"><b>Techno Ableton templates</b>Full projects with Ableton's own devices: open, study, make it yours.<br><a href="/product/intricate/?utm_source=wiki&amp;utm_medium=article&amp;utm_campaign=how-loud-should-techno-master-be&amp;utm_content=cta2">See the Intricate template</a></div>
+<p class="more"><b>Also:</b> <a href="/product/kratos/?utm_source=wiki&amp;utm_medium=article&amp;utm_campaign=how-loud-should-techno-master-be&amp;utm_content=cta2">Kratos template</a> · not sure what holds your loudness back? <a href="/en/free-demo-feedback/?utm_source=wiki&amp;utm_medium=article&amp;utm_campaign=how-loud-should-techno-master-be&amp;utm_content=cta2">free track feedback</a> · want it done for you? <a href="/en/services-prices/?utm_source=wiki&amp;utm_medium=article&amp;utm_campaign=how-loud-should-techno-master-be&amp;utm_content=cta2">mastering prices</a> · <a href="/en/wiki/how-much-does-mixing-and-mastering-cost/">what mixing and mastering cost in 2026</a>.</p>
+<h2 id="faq">FAQ</h2>
+<details><summary>What LUFS should I master techno to?</summary><p>About −14 LUFS integrated if it's mainly for streaming, and about −9 to −6 LUFS for club and DJ use. Keep the true peak at −1 dBTP or lower.</p></details>
+<details><summary>Is −14 LUFS too quiet for techno?</summary><p>On Spotify and YouTube, no: louder masters are turned down to about −14 LUFS anyway. In a DJ set without normalization it will sound quieter than other tracks, so club masters are usually louder.</p></details>
+<details><summary>What is the difference between dB and LUFS?</summary><p>dBFS shows the peak level of the signal, with 0 dBFS as the digital ceiling. LUFS measures perceived loudness over time, which is what streaming platforms use for normalization.</p></details>
+<details><summary>Should I use compression on the master bus?</summary><p>Gentle compression is fine: ratio around 2:1, slow attack, 1–2 dB of gain reduction. If you need more, fix the mix first.</p></details>
+</article><script type="application/ld+json" class="ss-howto">{"@context": "https://schema.org", "@type": "HowTo", "name": "How Loud Should a Techno Master Be? LUFS for Streaming vs Club", "description": "Techno loudness targets: about −14 LUFS for streaming, −9 to −6 LUFS for club, true peak −1 dBTP. Measure, compress and limit in 6 steps.", "step": [{"@type": "HowToStep", "name": "Measure before you touch anything", "url": "https://solid-sound.net/en/wiki/how-loud-should-techno-master-be/#step1"}, {"@type": "HowToStep", "name": "Pick one target and one version", "url": "https://solid-sound.net/en/wiki/how-loud-should-techno-master-be/#step2"}, {"@type": "HowToStep", "name": "Leave headroom in the mix", "url": "https://solid-sound.net/en/wiki/how-loud-should-techno-master-be/#step3"}, {"@type": "HowToStep", "name": "Glue with gentle bus compression", "url": "https://solid-sound.net/en/wiki/how-loud-should-techno-master-be/#step4"}, {"@type": "HowToStep", "name": "Limit to the target", "url": "https://solid-sound.net/en/wiki/how-loud-should-techno-master-be/#step5"}, {"@type": "HowToStep", "name": "Compare at the same loudness", "url": "https://solid-sound.net/en/wiki/how-loud-should-techno-master-be/#step6"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "How Loud Should a Techno Master Be? LUFS for Streaming vs Club", "author": {"@type": "Organization", "name": "Solid Sound", "url": "https://solid-sound.net/"}, "publisher": {"@type": "Organization", "name": "Solid Sound"}, "inLanguage": "en", "description": "Techno loudness targets: about −14 LUFS for streaming, −9 to −6 LUFS for club, true peak −1 dBTP. Measure, compress and limit in 6 steps.", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "mainEntityOfPage": "https://solid-sound.net/en/wiki/how-loud-should-techno-master-be/"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What LUFS should I master techno to?", "acceptedAnswer": {"@type": "Answer", "text": "About −14 LUFS integrated if it's mainly for streaming, and about −9 to −6 LUFS for club and DJ use. Keep the true peak at −1 dBTP or lower."}}, {"@type": "Question", "name": "Is −14 LUFS too quiet for techno?", "acceptedAnswer": {"@type": "Answer", "text": "On Spotify and YouTube, no: louder masters are turned down to about −14 LUFS anyway. In a DJ set without normalization it will sound quieter than other tracks, so club masters are usually louder."}}, {"@type": "Question", "name": "What is the difference between dB and LUFS?", "acceptedAnswer": {"@type": "Answer", "text": "dBFS shows the peak level of the signal, with 0 dBFS as the digital ceiling. LUFS measures perceived loudness over time, which is what streaming platforms use for normalization."}}, {"@type": "Question", "name": "Should I use compression on the master bus?", "acceptedAnswer": {"@type": "Answer", "text": "Gentle compression is fine: ratio around 2:1, slow attack, 1–2 dB of gain reduction. If you need more, fix the mix first."}}]}]}</script>
