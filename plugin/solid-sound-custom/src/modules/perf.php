@@ -61,3 +61,16 @@ add_action( 'send_headers', function () {
 	header_remove( 'Set-Cookie' );
 	foreach ( $keep as $h ) header( $h, false );
 }, 99 );
+
+/* (01.12, п.22 / «Задачи») WP Super Cache settings once leaked into the public repo — new random values are made ONCE,
+   here on the server (they never appear in the repo or logs): the cache-bypass secret and the debug-log file name.
+   Done = option ss_wpsc_secret_0112 holds the date. */
+add_action( 'init', function () {
+	if ( get_option( 'ss_wpsc_secret_0112' ) ) return;
+	$f = WP_CONTENT_DIR . '/wp-cache-config.php';
+	if ( ! is_file( $f ) || ! is_writable( $f ) ) return;
+	$c = (string) file_get_contents( $f );
+	$n = preg_replace( '/^\$cache_page_secret\s*=\s*\'[^\']*\';/m', '$cache_page_secret = \'' . bin2hex( random_bytes( 16 ) ) . '\';', $c, 1, $a );
+	$n = preg_replace( '/^\$wp_cache_debug_username\s*=\s*\'[^\']*\';/m', '$wp_cache_debug_username = \'' . bin2hex( random_bytes( 16 ) ) . '\';', (string) $n, 1, $b );
+	if ( 1 === $a && $n && false !== file_put_contents( $f, $n, LOCK_EX ) ) update_option( 'ss_wpsc_secret_0112', gmdate( 'c' ) . ( $b ? ' +debug' : '' ), false );
+}, 99 );

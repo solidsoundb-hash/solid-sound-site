@@ -29,7 +29,7 @@ jobs:
           getf() { python3 tools/ftp_sync.py get "$1" "$2" >> $LOG 2>&1 && echo "ok  $1" >> $LOG || { rm -f "$2"; echo "--  $1 (missing)" >> $LOG; }; }
           # fast mode (19.11): the last line of .github/ftp-pull.txt "only: <dir or file under wp-content> ..." downloads only those
           L=$(tail -1 .github/ftp-pull.txt)
-          if [ "${L#only: }" != "$L" ]; then for P in ${L#only: }; do case "$P" in *.php|*.js|*.css|*.ini) getf $WPC/$P live/$P;; *) get $WPC/$P live/$P;; esac; done; find live \( -name 'wp-config*.php' -o -name 'wp-cache-config*.php' \) -delete; find live -type f -newer .github/ftp-pull.txt | sed 's/^/  /' >> $LOG; exit 0; fi
+          if [ "${L#only: }" != "$L" ]; then for P in ${L#only: }; do case "$P" in *.php|*.js|*.css|*.ini) getf $WPC/$P live/$P;; *) get $WPC/$P live/$P;; esac; done; find live \( -name 'wp-config*.php' -o -name 'wp-cache-config*.php' -o -name '*.env' -o -name '.env*' \) -delete; find live -type f -newer .github/ftp-pull.txt | sed 's/^/  /' >> $LOG; exit 0; fi
           get  $WPC/plugins/solid-sound-custom live/plugins/solid-sound-custom
           rm -rf live/plugins/solid-sound-custom/build
           getf $WPC/themes/Impreza/functions.php live/themes/Impreza/functions.php
@@ -52,7 +52,7 @@ jobs:
           getf $WPC/plugins/wc-frontend-manager/wc_frontend_manager.php live/plugins/wc-frontend-manager/wc_frontend_manager.php
           getf solid-sound.net/www/.user.ini live/root/.user.ini
           getf solid-sound.net/www/php.ini live/root/php.ini
-          find live \( -name 'wp-config*.php' -o -name 'wp-cache-config*.php' \) -delete
+          find live \( -name 'wp-config*.php' -o -name 'wp-cache-config*.php' -o -name '*.env' -o -name '.env*' \) -delete
           find live -type f | sed 's/^/  /' >> $LOG
       - name: Commit
         if: always()
