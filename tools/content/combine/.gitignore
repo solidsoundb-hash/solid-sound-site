@@ -1,0 +1,7 @@
+in/
+out/
+work/
+*.wav
+!voice/*.wav
+Статус.txt
+__pycache__/

@@ -1,0 +1,6 @@
+# имя_файла|текст (EN). Одна строка = один wav. Порядок имён = порядок в ролике.
+01_hook|Your vocal sounds like a bathroom?
+02_title|Three mic rules.
+03_distance|Rule one: distance. Too far, and the mic records the room, not your voice. Stay one hand-span away: ten to fifteen centimeters.
+04_angle|Rule two: angle. Sing straight in, and every P and B pops the capsule. Add a pop filter, and turn the mic twenty to thirty degrees.
+05_dontmove|Rule three: don't move. Every move changes the sound, and even compression won't save it. Same spot, every take, doubles included.
