@@ -30,3 +30,8 @@
 - Публикация — только с «ок» владельца (решение №5).
 
 _Дополнения Маркетолога и Копирайтера — ниже, после штурма._
+
+### Копирайтер (01.12)
+- Хуки ≤6 слов: 1) «Louder isn't harder. Listen.» 2) «Kick and bass fighting? Watch.» 3) «Three reverbs. Only one works.»
+- Своя серия **D. «Demo fix»**: 3 ошибки демо за 25 с (неверный лейбл / микс без запаса / «final_v7.mp3»), в конце — до/после одного трека. Первый выпуск уже есть: `docs/content-auto/scripts/demo-3-mistakes.md`.
+- Связка ролик → статья: 1 → WP 2665 (LUFS); 2 → статья dark techno (шаг про кик и бас) + Kratos; 7 и серия D → WP 2712 «Why Labels Ignore Your Techno Demo» + бесплатный разбор; 9 → будущая «Mixing vs Mastering». Ссылка на статью — в подписи к посту с UTM utm_source=reels.
