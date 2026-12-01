@@ -1,0 +1,37 @@
+{
+ "classify": [
+  {"t": "How do I send my demo to techno labels?", "has": ["label"]},
+  {"t": "Is DistroKid worth it for my first EP release?", "has": ["release", "first"]},
+  {"t": "How did you get your first gigs as a DJ?", "has": ["booking", "first"]},
+  {"t": "A label wants me to pay for mastering — is this a scam?", "has": ["scam", "label"]},
+  {"t": "How much should a DJ charge for a 2 hour set?", "has": ["money"]},
+  {"t": "Best way to promote a techno track on Instagram?", "has": ["promo"]},
+  {"t": "Do DJs need to produce their own tracks to get booked?", "has": ["djprod", "booking"]},
+  {"t": "Where do you guys find new techno tracks for sets?", "has": ["djset"]},
+  {"t": "Should I pay for mixing and mastering before sending to labels?", "has": ["mixhire", "label"]},
+  {"t": "Впервые отправляю трек на лейблы — что приложить?", "has": ["label"]},
+  {"t": "Какие самые эффективные способы раскрутки трека?", "has": ["promo"]},
+  {"t": "Контракт на выпуск трека на лейбле: на что смотреть?", "has": ["scam", "label"]},
+  {"t": "С чего начать начинающему диджею?", "has": ["first"]},
+  {"t": "Сколько платят диджею за выступление в клубе?", "has": ["money", "booking"]},
+  {"t": "How do I make my kick and bass not clash?", "none": true},
+  {"t": "Selling my Pioneer DJ controller, any offers?", "none": true},
+  {"t": "Weekly discussion thread: promote your music here", "none": true}
+ ],
+ "question": [
+  {"t": "How do I send a demo?", "ok": true},
+  {"t": "Подскажите лейбл для мелодик техно", "ok": true},
+  {"t": "My new release is out now", "ok": false},
+  {"t": "Мой новый релиз вышел", "ok": false}
+ ],
+ "clean": [
+  {"t": "thanks u/someone and @dj_name write me at a@b.com", "notHas": ["someone", "dj_name", "a@b.com"]}
+ ],
+ "safeLink": [
+  {"u": "https://www.reddit.com/r/DJs/comments/abc/how_to_get_gigs/", "ok": true},
+  {"u": "https://www.reddit.com/user/someone/", "ok": false},
+  {"u": "https://rmmedia.ru/members/someone.123/", "ok": false},
+  {"u": "https://rmmedia.ru/threads/vpervye-otpravljaju-trek-na-lejbly.123/", "ok": true}
+ ],
+ "rss": "<rss><channel><item><title><![CDATA[Требования к демотрекам?]]></title><link>https://rmmedia.ru/threads/x.1/</link><pubDate>Tue, 01 Dec 2026 10:00:00 +0000</pubDate><slash:comments>7</slash:comments><category>Лейблы</category></item></channel></rss>"
+}

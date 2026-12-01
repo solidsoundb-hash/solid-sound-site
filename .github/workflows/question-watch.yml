@@ -1,0 +1,43 @@
+# QUESTION-WATCH (Analyst, 01.12.2026): daily questions of artists and DJs -> reports/analyst/questions-daily.md. See header of tools/bots/question-watch.js.
+# Daily 04:31 UTC (before the 05:40 shift). On demand: a line in .github/question-watch.txt whose last word is the mode (probe / run).
+# Secrets (owner, free): REDDIT_ID + REDDIT_SECRET (reddit.com/prefs/apps -> «script»), YOUTUBE_KEY; optional BSKY_ID + BSKY_PASS.
+name: question-watch robot
+on:
+  schedule:
+    - cron: "31 4 * * *"
+  workflow_dispatch:
+    inputs:
+      mode: { description: "probe / run", default: run }
+  push:
+    branches: [main]
+    paths: [".github/question-watch.txt"]
+permissions:
+  contents: write
+concurrency: question-watch
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Exam (docs/team/bots.md)
+        run: node tools/bots/question-watch/exam.js
+      - name: Watch
+        env:
+          REDDIT_ID: ${{ secrets.REDDIT_ID }}
+          REDDIT_SECRET: ${{ secrets.REDDIT_SECRET }}
+          YOUTUBE_KEY: ${{ secrets.YOUTUBE_KEY }}
+          BSKY_ID: ${{ secrets.BSKY_ID }}
+          BSKY_PASS: ${{ secrets.BSKY_PASS }}
+        run: |
+          MODE="${{ github.event.inputs.mode }}"
+          if [ "${{ github.event_name }}" = "push" ]; then MODE=$(tail -n 1 .github/question-watch.txt | awk '{print $NF}'); fi
+          export MODE="${MODE:-run}"; echo "mode: $MODE"
+          node tools/bots/question-watch.js
+      - name: Save
+        if: always()
+        run: |
+          BOT_NAME=question-watch bash .github/save.sh "question-watch: $(date -u +%F)" reports/analyst
