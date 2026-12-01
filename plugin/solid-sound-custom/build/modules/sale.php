@@ -20,6 +20,8 @@ function ss_sale_applies( $product ) {
 	static $memo = array();
 	$id = $product->get_parent_id() ? $product->get_parent_id() : $product->get_id();
 	if ( isset( $memo[ $id ] ) ) return $memo[ $id ];
+	/* 01.12 owner «без скидок»: products marked _ss_no_sale (Bundle A, €35) never get −50 %, no strike, no «Black Month» line */
+	if ( get_post_meta( $id, '_ss_no_sale', true ) ) return $memo[ $id ] = false;
 	$fmt = wp_get_post_terms( $id, 'product-format', array( 'fields' => 'slugs' ) );
 	$fmt = is_wp_error( $fmt ) ? array() : $fmt;
 	$ok = ! in_array( 'music', $fmt, true );

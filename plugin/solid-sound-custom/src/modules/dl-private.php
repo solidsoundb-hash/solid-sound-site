@@ -116,3 +116,46 @@ add_action( 'init', function () {
 	}
 	update_option( 'ss_dl_check_0112', $r, false );
 }, 101 );
+
+/* 01.12 owner: Time Goes Fast buyers get WAV + MP3 in one zip named like the other products. The zip in the private folder
+ * already holds both → only the file name changes; the check (both files inside) goes to option ss_dl_tgf_0112. */
+add_action( 'init', function () {
+	if ( get_option( 'ss_dl_tgf_0112' ) || ! add_option( 'ss_dl_lock_tgf', time(), '', 'no' ) ) return;
+	$files = get_post_meta( 1541, '_downloadable_files', true ); $res = array();
+	foreach ( (array) $files as $k => $f ) {
+		$old = is_array( $f ) ? (string) ( $f['file'] ?? '' ) : '';
+		if ( ! is_file( $old ) || '.zip' !== strtolower( substr( $old, -4 ) ) ) continue;
+		$new = dirname( $old ) . '/TimeGoesFast_Masters_Wav_Mp3.zip';
+		if ( $old !== $new && ! file_exists( $new ) && @rename( $old, $new ) ) {
+			$map = (array) get_option( 'ss_dl_map', array() ); foreach ( $map as $a => $b ) if ( $b === $old ) $map[ $a ] = $new; update_option( 'ss_dl_map', $map, false );
+			$files[ $k ]['file'] = $new; update_post_meta( 1541, '_downloadable_files', $files ); if ( function_exists( 'wc_delete_product_transients' ) ) wc_delete_product_transients( 1541 );
+		}
+		$p = $files[ $k ]['file'];
+		if ( class_exists( 'ZipArchive' ) ) { $z = new ZipArchive(); if ( true === $z->open( $p ) ) { for ( $i = 0; $i < $z->numFiles; $i++ ) { $s = $z->statIndex( $i ); if ( false === strpos( $s['name'], '__MACOSX' ) ) $res[] = $s['name'] . ' ' . round( $s['size'] / 1048576, 1 ) . 'MB'; } $z->close(); } else $res[] = 'zip does not open'; }
+		$res[] = 'name=' . basename( $p ) . ' readable=' . ( is_readable( $p ) ? 1 : 0 );
+	}
+	update_option( 'ss_dl_tgf_0112', $res ? $res : array( 'no zip' ), false );
+}, 102 );
+
+/* 01.12 «Задачи» (owner «2 — да»): ONE free test order from admin, status Completed, guest with a reserved example.com address,
+ * no payment, no customer e-mails. Runs only when option ss_dl_testorder = 'go' (set by hand); result → ss_dl_testorder_res
+ * (order id + download links, database only). Afterwards the order goes to the trash. */
+add_action( 'init', function () {
+	if ( 'go' !== get_option( 'ss_dl_testorder' ) || ! function_exists( 'wc_create_order' ) || ! add_option( 'ss_dl_lock_to', time(), '', 'no' ) ) return;
+	update_option( 'ss_dl_testorder', 'done', false );
+	foreach ( array( 'customer_completed_order', 'customer_processing_order', 'customer_on_hold_order', 'customer_invoice', 'new_order' ) as $e ) add_filter( 'woocommerce_email_enabled_' . $e, '__return_false', 99 );
+	$res = array();
+	try {
+		$o = wc_create_order( array( 'customer_id' => 0, 'created_via' => 'admin' ) );
+		foreach ( ss_dl_products() as $pid ) { $pr = wc_get_product( $pid ); if ( $pr ) $o->add_product( $pr, 1, array( 'subtotal' => 0, 'total' => 0 ) ); }
+		$o->set_billing_first_name( '[TEST]' ); $o->set_billing_last_name( 'Download check' ); $o->set_billing_email( 'download-check@example.com' );
+		$o->add_order_note( '[TEST] 01.12 download check after moving paid files (no payment, no e-mails). Goes to trash after the check.' );
+		$o->calculate_totals( false ); $o->save();
+		$o->update_status( 'completed', '[TEST] ' );
+		wc_downloadable_product_permissions( $o->get_id(), true );
+		$o = wc_get_order( $o->get_id() );
+		$res['order'] = $o->get_id(); $res['total'] = $o->get_total();
+		foreach ( $o->get_downloadable_items() as $d ) $res['dl'][] = array( 'p' => $d['product_id'], 'url' => $d['download_url'], 'size' => ( is_readable( $d['file']['file'] ?? '' ) ? filesize( $d['file']['file'] ) : -1 ) );
+	} catch ( \Throwable $e ) { $res['err'] = $e->getMessage(); }
+	update_option( 'ss_dl_testorder_res', $res, false );
+}, 103 );
