@@ -181,7 +181,8 @@ add_action( 'woocommerce_single_product_summary', function () { $GLOBALS['ss_h1_
 add_action( 'woocommerce_single_product_summary', function () { $GLOBALS['ss_h1_sub_on'] = 0; }, 6 );
 add_filter( 'the_title', function ( $t, $id = 0 ) {
 	if ( empty( $GLOBALS['ss_h1_sub_on'] ) || get_option( 'ss_h1_sub_off' ) || (int) $id !== (int) get_queried_object_id() || ! function_exists( 'ss_seo_current' ) ) return $t;
-	$s = ss_seo_current();
+	static $in = 0; if ( $in ) return $t; /* 01.12: ss_seo_current() reads the title again — without this guard: endless loop, 512 MB fatal (run 426) */
+	$in = 1; $s = ss_seo_current(); $in = 0;
 	if ( ! $s || empty( $s[0] ) || ! preg_match( '/ – (.+?)(?: \| Solid Sound)?$/u', $s[0], $m ) ) return $t;
 	return $t . '<span class="ss-h1-sub">' . esc_html( $m[1] ) . '</span>';
 }, 20, 2 );
