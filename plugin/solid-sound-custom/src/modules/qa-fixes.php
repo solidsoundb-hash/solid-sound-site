@@ -72,3 +72,6 @@ addEventListener('resize',function(){requestAnimationFrame(pos)},{passive:true})
 if(window.jQuery)jQuery(document.body).on('updated_checkout',upd);upd();})();</script>
 	<?php
 }, 50 );
+
+/* 6) Paid files out of the web root (01.12) — one-time move, see the file */
+require_once __DIR__ . '/dl-private.php';
