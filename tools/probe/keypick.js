@@ -15,12 +15,12 @@ const DEV = [
     const ctx = await br.newContext({ ...d.o, locale: 'en-US' }); const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message.split('\n')[0]));
     try {
       await p.goto('https://solid-sound.net/en/', { waitUntil: 'load', timeout: 120000 }); await p.waitForTimeout(5000);
-      await p.evaluate(() => { const b = document.querySelector('#ss-app .ssx .tasks button[data-i="1"]'); if (b) b.click(); }); await p.waitForTimeout(1200);
-      const st = () => p.evaluate(() => { const card = document.querySelectorAll('#ss-app .ssx .card')[1]; if (!card) return 'no card';
+      await p.evaluate(() => { const cs = [...document.querySelectorAll('#ss-app .ssx .card')]; const i = cs.findIndex(c => [...c.querySelectorAll('.f b')].some(b => /^Key/i.test(b.textContent))); const b = document.querySelectorAll('#ss-app .ssx .tasks button')[i]; if (b) b.click(); window.__kc = i; }); await p.waitForTimeout(1200);
+      const st = () => p.evaluate(() => { const card = document.querySelectorAll('#ss-app .ssx .card')[window.__kc]; if (!card) return 'no card';
         const row = [...card.querySelectorAll('.f')].find(f => /^Key/.test((f.querySelector('b') || {}).textContent || ''));
         return { keyOn: row ? [...row.querySelectorAll('.chips span.on')].map(s => s.textContent) : 'no row', one: row ? row.querySelector('.chips').className : '', text: (card.innerText || '').replace(/\s+/g, ' ').slice(0, 400) }; });
       L('## ' + d.n + ' before tap ' + JSON.stringify(await st()));
-      await p.evaluate(() => { const card = document.querySelectorAll('#ss-app .ssx .card')[1]; const s = card && [...card.querySelectorAll('.chips span')].find(x => x.textContent.trim() === 'Bm'); if (s) s.click(); });
+      await p.evaluate(() => { const card = document.querySelectorAll('#ss-app .ssx .card')[window.__kc]; const s = card && [...card.querySelectorAll('.chips span')].find(x => x.textContent.trim() === 'Bm'); if (s) s.click(); });
       await p.waitForTimeout(1200);
       L('## ' + d.n + ' after Bm ' + JSON.stringify(await st()));
       await p.screenshot({ path: `${OUT}/${d.n}_templates_bm.jpg`, type: 'jpeg', quality: 60 });
