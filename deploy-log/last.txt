@@ -1,6 +1,6 @@
-run 426 2026-12-01T05:38:52Z commit d1addb30983762c549c047b0e726a1806d96da62
+run 427 2026-12-01T05:50:14Z commit 509db79c4472078a7c485b4fbfea17e36e783d4f
 https://solid-sound.net/en/?ss_v2=0 -> HTTP 200 
 https://solid-sound.net/en/?ss_v2=1 -> HTTP 200 
-https://solid-sound.net/product/infinity/?ss_v2=1 -> HTTP 200 FATAL: <b>Fatal error</b>: Allowed memory size of 536870912 bytes exhausted (tried to allocate 2097152 bytes) in <b>/home/cinearts/solid-sound.net/www/wp-includes/class-wp-hook.php</b> on line <b>355</b><br/>
+https://solid-sound.net/product/infinity/?ss_v2=1 -> HTTP 200 
 https://solid-sound.net/en/my-account/?ss_v2=1 -> HTTP 200 
-ROLLED BACK
+OK
