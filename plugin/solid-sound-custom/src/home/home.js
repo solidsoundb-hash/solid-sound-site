@@ -560,3 +560,21 @@ document.addEventListener('change',function(e){ var r=e.target; if(r.type!=='num
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   addEventListener('load',fit);
 })();
+/* 01.12.2026 #top: chip lists that do NOT fit one row (phones: genres, «What do you need?») show 3 + selected + «+N»; PC/Key/Ableton untouched.
+   «+N» is a <button>, the site's click handler only reacts to «.chips span» → matching works exactly as before. Rollback: delete this block + CSS block in home.css */
+(function(){
+  function vp(ch){ var r=ch.closest('.ssx'); if(!r||!window.ssxH) return; var v=r.querySelector('.vp'), cs=r.querySelectorAll('.card'), cur=[].indexOf.call(cs, ch.closest('.card')); if(v&&cur>=0) v.style.height=window.ssxH(r,cur)+'px'; }
+  function fold(ch){
+    if(ch.querySelector('.dw-more')||ch.querySelector('.ss-more')) return;
+    var items=[].filter.call(ch.children,function(x){ return x.tagName==='SPAN'; }); if(items.length<=3) return;
+    var vis=items.filter(function(x){ return x.offsetParent; }); if(!vis.length||vis[vis.length-1].offsetTop===vis[0].offsetTop) return;
+    ch.classList.add('dw-fold');
+    var b=document.createElement('button'); b.type='button'; b.className='dw-more';
+    function upd(){ var o=ch.classList.contains('dw-open'), hid=items.filter(function(x,i){ return i>=3&&!x.classList.contains('on'); }).length;
+      b.textContent=o?'−':'+'+hid; b.style.display=hid||o?'':'none'; b.setAttribute('aria-expanded',o); b.setAttribute('aria-label',o?'Show less':'Show '+hid+' more'); }
+    b.addEventListener('click',function(e){ e.stopPropagation(); ch.classList.toggle('dw-open'); upd(); requestAnimationFrame(function(){ vp(ch); }); });
+    ch.addEventListener('click',function(){ requestAnimationFrame(upd); });
+    ch.appendChild(b); upd(); requestAnimationFrame(function(){ vp(ch); });
+  }
+  (window.ssOnDom||function(f){f();})(function(){ [].forEach.call(document.querySelectorAll('#top .ssx .chips:not(.fixed):not(.dw-fold)'),fold); });
+})();
