@@ -41,3 +41,34 @@ add_action( 'woocommerce_before_customer_login_form', function () {
 	static $css = 0; if ( ! $css++ ) echo '<style>.w-popup .ss-pv-note{display:none}</style>';
 	echo '<div class="woocommerce-info ss-pv-note" role="status">Please log in to view this preview.</div>';
 } );
+
+/* 4) Product page: the Klarna line (Stripe #payment-method-message) had 0.8em padding around a ~29 px iframe — ~25 px of empty space
+ *    above «Black Month» (SEO 01.12, probe pdgap). Keep 4 px. */
+add_action( 'wp_head', function () {
+	if ( ! function_exists( 'is_product' ) || ! is_product() ) return;
+	echo '<style>.single-product .summary #payment-method-message{padding-top:4px!important;padding-bottom:4px!important}</style>' . "\n";
+}, 20 );
+
+/* 5) Checkout on a phone (owner п.18): a bottom bar «Place order · €12.00» while the real button is still below the screen.
+ *    Tap = click on the real #place_order, so WooCommerce validation and payment work as before. Hidden while typing
+ *    (keyboard open) and once the real button is on screen or scrolled past. Sits above the site's bottom menu if it is shown. */
+add_action( 'wp_footer', function () {
+	if ( ! function_exists( 'is_checkout' ) || ! is_checkout() || is_order_received_page() || is_checkout_pay_page() ) return;
+	?>
+<style>#ss-pob{display:none}@media(max-width:767px){#ss-pob:not([hidden]){display:block;position:fixed;left:12px;right:12px;bottom:calc(var(--ss-pob-b,12px) + env(safe-area-inset-bottom,0px));z-index:9990;height:48px;padding:0 12px;border:0;border-radius:12px;background:#F59E0B;color:#111;font-weight:700;font-size:16px;line-height:48px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 4px 14px rgba(0,0,0,.35)}html.ss-lite #ss-pob{box-shadow:none}}</style>
+<button type="button" id="ss-pob" hidden></button>
+<script>(function(){var b=document.getElementById('ss-pob'),io,cur,low=0,typing=0;if(!b||!('IntersectionObserver' in window))return;
+function po(){return document.getElementById('place_order')}
+function lab(){var p=po(),t=document.querySelector('.order-total .woocommerce-Price-amount');if(!p)return;var s=(p.textContent||p.value||'').trim();b.textContent=s+(t?' · '+t.textContent.trim():'')}
+function show(){var v=window.visualViewport,kb=v&&v.height<innerHeight*.75;b.hidden=!(low&&!typing&&!kb&&po())}
+function pos(){var n=document.getElementById('ssg-bar'),h=0;if(n){var r=n.getBoundingClientRect();if(r.height&&r.top<innerHeight&&getComputedStyle(n).display!=='none')h=innerHeight-r.top}b.style.setProperty('--ss-pob-b',(h?h+8:12)+'px')}
+function watch(){var p=po();if(!p||p===cur)return;cur=p;io.disconnect();io.observe(p)}
+io=new IntersectionObserver(function(e){var x=e[e.length-1];low=!x.isIntersecting&&x.boundingClientRect.top>0;show()});
+function upd(){watch();lab();requestAnimationFrame(pos);show()}
+b.addEventListener('click',function(){var p=po();if(p&&!p.disabled)p.click()});
+document.addEventListener('focusin',function(e){if(/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)){typing=1;show()}});
+document.addEventListener('focusout',function(){typing=0;setTimeout(show,150)});
+addEventListener('resize',function(){requestAnimationFrame(pos)},{passive:true});if(window.visualViewport)visualViewport.addEventListener('resize',show,{passive:true});
+if(window.jQuery)jQuery(document.body).on('updated_checkout',upd);upd();})();</script>
+	<?php
+}, 50 );
