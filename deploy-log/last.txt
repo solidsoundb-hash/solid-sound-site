@@ -1,6 +1,6 @@
-run 439 2026-12-01T11:29:06Z commit 8d6c37ed56417e7514f7c1e6ed883745a2cedeb3
-https://solid-sound.net/en/?ss_v2=0 -> HTTP 200 
-https://solid-sound.net/en/?ss_v2=1 -> HTTP 200 
-https://solid-sound.net/product/infinity/?ss_v2=1 -> HTTP 200 
+run 441 2026-12-01T14:50:41Z commit 8d044e5e7ee15b45372e1062ff4a1eb4c8d4bf42
+https://solid-sound.net/en/?ss_v2=0 -> HTTP 429 
+https://solid-sound.net/en/?ss_v2=1 -> HTTP 429 
+https://solid-sound.net/product/infinity/?ss_v2=1 -> HTTP 429 
 https://solid-sound.net/en/my-account/?ss_v2=1 -> HTTP 200 
 OK

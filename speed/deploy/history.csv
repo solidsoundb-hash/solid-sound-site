@@ -22,3 +22,5 @@ date,page,device,score,lcp_ms,fcp_ms,tbt_ms,cls,kb,requests
 2026-12-01T06:29:06.095Z,/en/all-products/,mobile,39,7441,3103,945,0.036,2353,103
 2026-12-01T10:59:53.441Z,/product/infinity/,mobile,61,10333,2746,103,0.003,5084,215
 2026-12-01T10:59:53.441Z,/en/all-products/,mobile,54,4850,3014,585,0.036,1288,86
+2026-12-01T14:56:46.023Z,/product/infinity/,mobile,60,10668,2890,171,0.068,5095,214
+2026-12-01T14:56:46.023Z,/en/all-products/,mobile,45,6380,3236,834,0.002,1288,86

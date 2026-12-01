@@ -1,21 +1,21 @@
 {
- "date": "2026-12-01T10:59:53.441Z",
+ "date": "2026-12-01T14:56:46.023Z",
  "results": {
   "/product/infinity/|mobile": {
-   "score": 61,
-   "lcp": 10333,
-   "fcp": 2746,
-   "tbt": 103,
-   "cls": 0.003,
-   "kb": 5084,
-   "requests": 215,
-   "ttfb": 3368,
+   "score": 60,
+   "lcp": 10668,
+   "fcp": 2890,
+   "tbt": 171,
+   "cls": 0.068,
+   "kb": 5095,
+   "requests": 214,
+   "ttfb": 1362,
    "field": "lighthouse на роботе",
    "why": {
     "heavy": [
-     "https://newassets.hcaptcha.com/c/784e6169c67c0075dcd738c36602b2c98dd52b122d19216c01fc7d103 710KB",
+     "https://newassets.hcaptcha.com/c/528e6fb77b078da263a5cf6148eb4a7a71382406ab684fc20a6a11ca4 710KB",
      "https://js.stripe.com/v3/fingerprinted/js/elements-inner-accessory-render-e614396dc94b5762 653KB",
-     "https://pay.google.com/gp/p/ui/pay 423KB",
+     "https://pay.google.com/gp/p/ui/pay 422KB",
      "https://js.stripe.com/v3/fingerprinted/js/controller-with-preconnect-f2a26be5952c5bcf14a6b 384KB",
      "https://newassets.hcaptcha.com/captcha/v1/a7305732738ccf3b7862eab7fe6d8f7b136a48f4/static/ 321KB",
      "https://js.stripe.com/v3/?ver=3.0 270KB",
@@ -23,33 +23,33 @@
      "https://hcaptcha.com/1/api.js?onload=captchaLoad&render=explicit 219KB"
     ],
     "cpu": [
-     "/product/infinity/ 1343ms",
-     "https://js.stripe.com/v3/?ver=3.0 651ms",
-     "Unattributable 572ms",
-     "/wp-content/plugins/solid-sound-custom/build/assets/ss-global.c3a39a7b25.js.pagespeed.ce.s 263ms",
-     "/wp-content/themes/Impreza/js/us.core.min.js,qver=8.7.pagespeed.ce.ACVwiv8arX.js 224ms",
-     "/wp-content/plugins/woocommerce-payments/dist/product-details.js?ver=11.2.1 202ms"
+     "/product/infinity/ 1477ms",
+     "Unattributable 633ms",
+     "https://js.stripe.com/v3/?ver=3.0 588ms",
+     "/wp-content/plugins/solid-sound-custom/build/assets/ss-global.c3a39a7b25.js.pagespeed.ce.s 432ms",
+     "/wp-content/themes/Impreza/js/us.core.min.js,qver=8.7.pagespeed.ce.ACVwiv8arX.js 237ms",
+     "https://www.googletagmanager.com/gtag/js?id=G-4J1F7EGCCW 204ms"
     ],
     "lcp": "",
     "save": [
-     "Reduce initial server response time −3368ms",
-     "Reduce unused JavaScript −1350ms",
-     "Reduce unused CSS −600ms",
-     "Defer offscreen images −300ms",
-     "Serve images in next-gen formats −300ms",
-     "Properly size images −300ms"
+     "Reduce unused JavaScript −1970ms",
+     "Reduce initial server response time −1362ms",
+     "Reduce unused CSS −700ms",
+     "Serve images in next-gen formats −470ms",
+     "Properly size images −470ms",
+     "Defer offscreen images −320ms"
     ]
    }
   },
   "/en/all-products/|mobile": {
-   "score": 54,
-   "lcp": 4850,
-   "fcp": 3014,
-   "tbt": 585,
-   "cls": 0.036,
+   "score": 45,
+   "lcp": 6380,
+   "fcp": 3236,
+   "tbt": 834,
+   "cls": 0.002,
    "kb": 1288,
    "requests": 86,
-   "ttfb": 3347,
+   "ttfb": 2341,
    "field": "lighthouse на роботе",
    "why": {
     "heavy": [
@@ -63,22 +63,26 @@
      "/wp-content/plugins/js_composer/assets/css/A.js_composer.min.css,qver=6.8.0.pagespeed.cf.C 46KB"
     ],
     "cpu": [
-     "/en/all-products/ 1246ms",
-     "/wp-content/themes/Impreza/js/us.core.min.js,qver=8.7.pagespeed.ce.ACVwiv8arX.js 1072ms",
-     "/wp-content/plugins/solid-sound-custom/build/assets/theme-player-js.868bec0162.js.pagespee 1019ms",
-     "/wp-includes/js/jquery/jquery.min.js,qver=3.7.1.pagespeed.ce.gm63foawKr.js 725ms",
-     "Unattributable 413ms",
-     "/wp-content/plugins/solid-sound-custom/build/assets/ss-global.c3a39a7b25.js.pagespeed.ce.s 342ms"
+     "/en/all-products/ 1535ms",
+     "/wp-content/plugins/solid-sound-custom/build/assets/theme-player-js.868bec0162.js.pagespee 1208ms",
+     "/wp-content/themes/Impreza/js/us.core.min.js,qver=8.7.pagespeed.ce.ACVwiv8arX.js 1134ms",
+     "/wp-includes/js/jquery/jquery.min.js,qver=3.7.1.pagespeed.ce.gm63foawKr.js 815ms",
+     "/wp-content/plugins/solid-sound-custom/build/assets/ss-global.c3a39a7b25.js.pagespeed.ce.s 405ms",
+     "Unattributable 354ms"
     ],
     "lcp": "",
     "save": [
-     "Reduce initial server response time −3347ms",
-     "Reduce unused CSS −1190ms",
-     "Defer offscreen images −890ms",
-     "Serve images in next-gen formats −590ms"
+     "Reduce initial server response time −2341ms",
+     "Defer offscreen images −960ms",
+     "Reduce unused CSS −640ms",
+     "Serve images in next-gen formats −640ms",
+     "Properly size images −280ms"
     ]
    }
   }
  },
- "warn": []
+ "warn": [
+  "/en/all-products/ (телефон): оценка упала 54 → 45",
+  "/en/all-products/ (телефон): главный блок появляется позже 4.8 → 6.4 с"
+ ]
 }
