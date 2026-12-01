@@ -14,18 +14,18 @@ const OUT = path.join(ROOT, 'reports', 'analyst');
 // Topics: id, Russian label, pattern (EN + RU), what of ours helps
 const TOPICS = [
   ['label', 'Лейбл и демо', /\b(record )?labels?\b|\bdemos?\b|\bA&R\b|\bget(ting)? signed\b|\bsign(ed)? (to|with|by)\b|лейбл|демо/i, 'статья «демо, которое открывают» · сведение · мастеринг'],
-  ['release', 'Релиз и дистрибуция', /\brelease (my|a|an|the|your|music|tracks?|songs?|ep|single)\b|\breleasing\b|\bdistribut\w*|distrokid|tunecore|cd ?baby|\bisrc\b|spotify for artists|\bstreaming\b|beatport|bandcamp|релиз|выпуст[а-яё]*|выпуск[а-яё]* трек|дистрибу[а-яё]*|стриминг/i, 'Release Ready (от €99) · мастеринг'],
+  ['release', 'Релиз и дистрибуция', /\brelease (my|your|our|music|tracks?|songs?|an? (ep|album|single|track|song))\b|\breleasing (my|music|an?|tracks?)\b|\bdistribut\w*|distrokid|tunecore|cd ?baby|\bisrc\b|spotify for artists|\bstreaming\b|beatport|bandcamp|релиз|выпуст[а-яё]*|выпуск[а-яё]* трек|дистрибу[а-яё]*|стриминг/i, 'Release Ready (от €99) · мастеринг'],
   ['promo', 'Промо и раскрутка', /\bpromot\w*|\bmarketing\b|\bplaylist\w*|\bpitch\w*|\bfollowers\b|\baudience\b|\bgrow (my|an?|the)\b|\binstagram\b|\btiktok\b|\breels?\b|\bpress kit\b|\bepk\b|\bsoundcloud\b|продвиж[а-яё]*|раскрут[а-яё]*|промо[а-яё]*|плейлист[а-яё]*|подписчик[а-яё]*|аудитори[а-яё]*/i, 'статьи о промо · ролики'],
   ['booking', 'Букинг и выступления', /\bgigs?\b|\bbook(ed|ing)\b|\bbooking agent\b|\bresidenc\w*|\bpromoters?\b|\bplay (out|at|in) (a |the )?(club|bar|festival|party)|\bget(ting)? (booked|gigs)\b|\bopening (set|slot)\b|букинг[а-яё]*|выступ[а-яё]*|гиг[а-яё]*|сыграть в клуб[а-яё]*|промоутер[а-яё]*|резиденц[а-яё]*/i, 'статья «как диджею получить букинг» · первый трек = шаблоны'],
   ['first', 'Первый трек, с чего начать', /\bfirst (tracks?|songs?|releases?|ep|gigs?|sets?|mix)\b|\bbeginner\b|\bjust start(ed|ing)\b|\bwhere (do i |to )?start\b|\bhow (do i |to )?(get )?start(ed)?\b|\bnew to (producing|djing|production)\b|перв[а-яё]+ трек|перв[а-яё]+ релиз|с чего начать|новичок|начинающ[а-яё]*/i, 'бесплатный пак · шаблоны · вики'],
   ['money', 'Деньги: заработок, гонорары, роялти', /\bmoney\b|\bpaid\b|\bearn\w*|\bincome\b|\broyalt\w*|\bfees?\b|\bhow much (do|should|does|to)\b|\bcharge\b|\bliving (from|off|as)\b|\bfull.?time\b|\bprofit\w*|деньг[а-яё]*|заработ[а-яё]*|гонорар[а-яё]*|роялти|сколько (платят|стоит|берут)|оплат[а-яё]*/i, 'честные статьи · Release Ready'],
-  ['scam', 'Обман и договоры', /\bscams?\b|\blegit\b|\bfake\b|\brip.?off\b|\bpay(ing)? to (release|play|be)\b|\bcontracts?\b|\bagreements?\b|\b(my )?rights\b|\bcopyright\w*|\bstolen\b|обман[а-яё]*|кида[а-яё]*|развод[а-яё]*|мошен[а-яё]*|договор[а-яё]*|контракт[а-яё]*|авторск[а-яё]* прав[а-яё]*/i, 'статья «как распознать фальшивый лейбл»'],
-  ['djprod', 'Диджей → продюсер: свои треки', /\bdjs? (who|that) (produce|make)\b|\bown (tracks|music|productions?)\b|\bdj.{0,30}(produc\w+|make (my|your) own)\b|\bproduc\w+.{0,20}as a dj\b|дидже[а-яё]*.{0,30}(сво[а-яё]* трек[а-яё]*|продюс[а-яё]*)/i, 'шаблоны · бесплатный пак'],
+  ['scam', 'Обман и договоры', /\bscams?\b|\blegit\b|\bfake\b|\brip.?off\b|\bpay(ing)? to (release|play|be)\b|\bcontracts?\b|\bagreements?\b|\b(my )?rights\b|\bcopyright\w*|обман[а-яё]*|кида[а-яё]*|развод[а-яё]*|мошен[а-яё]*|договор[а-яё]*|контракт[а-яё]*|авторск[а-яё]* прав[а-яё]*/i, 'статья «как распознать фальшивый лейбл»'],
+  ['djprod', 'Диджей → продюсер: свои треки', /\bdjs? (who|that) (produce|make)\b|\bdj.{0,30}(produc\w+|make (my|your) own)\b|\bproduc\w+.{0,20}as a dj\b|дидже[а-яё]*.{0,30}(сво[а-яё]* трек[а-яё]*|продюс[а-яё]*)/i, 'шаблоны · бесплатный пак'],
   ['djset', 'Диджей-сеты: подбор треков, переходы', /\b(track|music) selection\b|\bwhere (do|can|to)\b.{0,20}\b(find|get|buy|dig)\b.{0,25}\b(music|tracks)\b|\btransitions?\b|\bbeatmatch\w*|\bset (prep|building|structure)\b|\bphrasing\b|\bmixing (two|tracks)\b|подбор трек[а-яё]*|сведени[а-яё]* трек[а-яё]* в сете|переход[а-яё]*|где (брать|искать|покупать) (трек|музык)\w*/i, 'шаблоны (DJ-friendly интро) · сэмплы'],
   ['mixhire', 'Нанять сведение/мастеринг, качество для лейбла', /\b(pay|hire|hiring|paying) (for |a |an )?(mix\w*|master\w*|engineer)\b|\bmastering (service|engineer)\b|\b(label|club).?ready\b|\bprofessional (sound|mix|master)\b|свед[а-яё]+ (и|или) мастеринг[а-яё]*|заказать (сведение|мастеринг)|мастеринг[а-яё]* (для|под) лейбл/i, 'сведение (от €69) · мастеринг (от €35) · бесплатный разбор'],
 ];
 const NOISE = /\b(for sale|selling my|\[wts\]|\[wtb\]|job offer|we are hiring|giveaway|nsfw|crypto|nft|black friday|cyber monday|% off|discount code|weekly (thread|discussion)|megathread|daily (thread|discussion))\b|продам|куплю|вакансия/i;
-const QWORD = /\?|^(how|what|which|why|where|when|should|is|are|can|could|do|does|did|any|anyone|has|have|would|will|need|help|advice|tips?)\b|^(как|что|где|когда|почему|зачем|стоит|нужно|нужен|нужна|подскажите|посоветуйте|кто|какой|какая|какие|сколько|можно|есть ли|помогите)/i;
+const QWORD = /\?|^(how|what|which|why|where|should|is|are|can|could|do|does|did|any|anyone|has|have|would|need|help|advice)\b|^(как|что|где|когда|почему|зачем|стоит|нужно|нужен|нужна|подскажите|посоветуйте|кто|какой|какая|какие|сколько|можно|есть ли|помогите)/i;
 
 const isQuestion = (t) => QWORD.test(String(t || '').trim());
 function classify(text) { const t = String(text || ''); if (!t.trim() || NOISE.test(t)) return []; return TOPICS.filter(p => p[2].test(t)).map(p => p[0]); }
@@ -58,10 +58,12 @@ const RM_SECTION = /лейбл|релиз|продвиж|промо|бизнес
     if (!ids.length) return 0; items.push({ ...it, text: t.slice(0, 220), ids, url: safeLink(it.url) }); return 1; };
 
   // 1) RMMedia — public forum RSS (XenForo): whole-forum feed + sections whose names match our clients' topics
+  const rmAll = [];
   { let n = 0, hit = 0, err = ''; const feeds = ['https://rmmedia.ru/forums/-/index.rss'];
-    if (MODE !== 'probe') { const r = await S.get('https://rmmedia.ru/forums/');
-      if (r.error || r.status !== 200) err = r.error || 'HTTP ' + r.status;
-      else for (const m of r.text.matchAll(/href="(\/forums\/[a-z0-9._-]+\.\d+\/)"[^>]*>([^<]{3,80})</gi)) if (RM_SECTION.test(m[2]) && feeds.length < 10) feeds.push('https://rmmedia.ru' + m[1] + 'index.rss'); }
+    if (MODE !== 'probe') for (const home of ['https://rmmedia.ru/', 'https://rmmedia.ru/forums/']) { const r = await S.get(home);
+      if (r.error || r.status !== 200) { err = r.error || 'HTTP ' + r.status; continue; }
+      for (const m of r.text.matchAll(/href="(?:https?:\/\/rmmedia\.ru)?(\/forums\/[^"\/?#]+\.\d+\/)"[^>]*>(?:\s*<[^>]+>)*\s*([^<]{3,80})</gi)) { const nm = S.dec(m[2]).trim();
+        if (!rmAll.some(x => x[0] === m[1])) rmAll.push([m[1], nm]); if (RM_SECTION.test(nm) && feeds.length < 12) feeds.push('https://rmmedia.ru' + m[1] + 'index.rss'); } }
     const seen = new Set();
     for (const f of [...new Set(feeds)]) { const r = await S.get(f); if (r.error || r.status !== 200) { err = r.error || 'HTTP ' + r.status; continue; }
       for (const x of parseRss(r.text)) { if (seen.has(x.link)) continue; seen.add(x.link); n++;
@@ -118,7 +120,7 @@ const RM_SECTION = /лейбл|релиз|продвиж|промо|бизнес
 
   // 6) Stack Exchange (Music) — last: mostly engineers, kept only for business questions
   if (MODE !== 'probe') { let n = 0, hit = 0, err = '';
-    for (const q of ['record label', 'royalties', 'release', 'DJ']) { const r = await getJ(`https://api.stackexchange.com/2.3/search/advanced?order=desc&sort=creation&q=${encodeURIComponent(q)}&site=music&pagesize=30`);
+    for (const q of ['record label', 'royalties', 'music industry', 'demo']) { const r = await getJ(`https://api.stackexchange.com/2.3/search/advanced?order=desc&sort=creation&q=${encodeURIComponent(q)}&site=music&pagesize=30`);
       if (!r || r.error || !r.items) { err = (r && (r.error || r.error_message)) || 'нет ответа'; continue; }
       for (const x of r.items) { n++; hit += add({ src: 'Stack Exchange — Music', text: S.dec(x.title), extra: '', score: (x.answer_count || 0) + (x.score || 0), ans: x.answer_count || 0, votes: x.score || 0, ts: (x.creation_date || 0) * 1000, url: x.link }); } }
     src.push(`Stack Exchange — Music (в конце): вопросов ${n}, артистов ${hit}${err ? ' (' + err + ')' : ''}`); }
@@ -147,6 +149,7 @@ const RM_SECTION = /лейбл|релиз|продвиж|промо|бизнес
   grow.forEach(g => L.push(`| ${g.avg != null && g.n >= 3 && g.n > g.avg * 1.3 ? '📈 ' : ''}${g.label} | ${g.n} | ${g.avg == null ? '—' : g.avg.toFixed(1)} | ${g.ours} |`));
   L.push('', '## Источники', ...src.map(s => '- ' + s));
   if (process.env.SAMPLES || MODE === 'probe') L.push('', '## Примеры заголовков из лент (для настройки фильтра)', ...rej.map(r => `- ${r.src}: «${esc(r.t)}» ${items.some(x => x.text === r.t) ? '✅' : '—'}`));
+  if (process.env.SAMPLES || MODE === 'probe') L.push('', `## Разделы RMMedia (${rmAll.length}; взяты — те, где лейбл/релиз/промо/диджей/бизнес)`, rmAll.map(x => `${x[1]} (${x[0]})`).join(' · ') || '—');
   if (waiting.length) L.push('', `⏸ Ждут ключ от владельца: ${waiting.join('; ')}.`);
   L.push('', `_Вопросов артистов всего: ${uniq.length}, новых за 48 ч: ${fresh.length}. Запросов к сайтам: ${S.used()}._`);
   const name = MODE === 'probe' ? 'questions-probe' : 'questions-daily';
