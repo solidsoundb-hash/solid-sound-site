@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Раскадровки пакет 3</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#10131c;font-family:Inter,sans-serif;color:#e8ebf5;padding:24px}
+.var{background:#171b27;border-radius:16px;padding:22px 22px 26px;margin-bottom:28px;width:1240px}
+.n{font-size:15px;color:#F2A516;letter-spacing:.06em;font-weight:800}h2{font-size:26px;font-weight:800;margin-top:4px}
+.why{font-size:14px;color:#b8bfd8;margin:6px 0 16px;line-height:1.45}.why i{color:#F2A516;font-style:normal;font-weight:600}
+.row{display:flex;gap:14px}.cell{width:186px}.f{width:186px;height:330px;border-radius:14px;position:relative;overflow:hidden}
+.cap{font-size:12px;line-height:1.4;color:#c9cfe4;margin-top:8px}.cap b{color:#F2A516;display:block;margin-bottom:2px}
+/* A: документалка (архив) */
+.A{background:#e9dfc8;color:#2a2117;font-family:'DejaVu Serif',serif}
+.A:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.03) 3px 4px);pointer-events:none}
+.yr{position:absolute;top:22px;left:14px;font-size:34px;font-weight:700;letter-spacing:-.02em}
+.yr small{display:block;font-size:9px;font-family:Inter;letter-spacing:.2em;color:#7a6a50;font-weight:700}
+.ttA{position:absolute;left:14px;right:12px;font-size:15px;font-weight:700;line-height:1.15}
+.stamp{position:absolute;border:3px solid #c0392b;color:#c0392b;font-family:Inter;font-weight:900;font-size:16px;padding:2px 8px;transform:rotate(-12deg);letter-spacing:.06em}
+.dark{position:absolute;inset:0;background:#1e1e1e;color:#fff;font-family:Inter}
+/* B: игра */
+.B{background:radial-gradient(circle at 50% 30%,#7b2ff7,#2a0a5e 70%);color:#fff}
+.timer{position:absolute;top:16px;left:50%;transform:translateX(-50%);width:48px;height:48px;border-radius:50%;border:4px solid #ffe14a;display:grid;place-items:center;font-weight:900;font-size:20px}
+.q{position:absolute;top:74px;left:10px;right:10px;text-align:center;font-weight:900;font-size:15px;line-height:1.1;text-transform:uppercase}
+.opt{position:absolute;left:16px;right:16px;height:32px;border-radius:16px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.3);font-size:10px;font-weight:800;display:flex;align-items:center;padding-left:12px}
+.opt.ok{background:#3ef08a;color:#0b2a17;border-color:#3ef08a}.opt.no{opacity:.35}
+.sc{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:9px;font-weight:800;color:#ffe14a}
+/* C: кухня / телефон */
+.C{background:#2b2622}
+.ph{position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,#6b5a48,#2b2622 75%)}
+.obj{position:absolute;top:70px;left:0;right:0;text-align:center;font-size:76px}
+.lbl{position:absolute;left:8px;right:8px;text-align:center;font-weight:900;color:#fff;font-size:17px;text-transform:uppercase;line-height:1.05;text-shadow:0 2px 6px #000}
+.rec{position:absolute;top:12px;left:12px;font-size:9px;font-weight:800;color:#fff}.rec:before{content:"●";color:#ff3b30;margin-right:4px}
+.strip{position:absolute;bottom:28px;left:10px;right:10px;height:44px;background:#1e1e1e;border-radius:6px;padding:4px}
+.strip i{display:inline-block;width:19px;height:16px;margin:1px;border-radius:2px;background:#333}
+</style></head><body><div id="app"></div>
+<script>
+const wv=(c,w=150,h=30,k)=>{let p='';for(let i=0;i<=50;i++){const x=i*w/50;const b=i%6;const a=k=='acid'?.3+.6*Math.abs(Math.sin(i*.7)):b<1?.95:.25;p+=`M${x} ${h/2-a*h/2}V${h/2+a*h/2}`}return `<svg width="${w}" height="${h}"><path d="${p}" stroke="${c}" stroke-width="1.6"/></svg>`};
+const box=(name,knobs,col)=>`<svg width="150" height="70" viewBox="0 0 150 70"><rect x="2" y="2" width="146" height="66" rx="4" fill="${col}" stroke="#2a2117" stroke-width="2"/><text x="10" y="18" font-size="10" font-weight="700" font-family="Inter" fill="#2a2117">${name}</text>${Array.from({length:knobs},(_,k)=>`<circle cx="${16+k*20}" cy="34" r="6" fill="#2a2117"/>`).join('')}${Array.from({length:8},(_,k)=>`<rect x="${10+k*17}" y="50" width="12" height="9" fill="${k%4?'#f4efe2':'#e8743b'}" stroke="#2a2117"/>`).join('')}</svg>`;
+const strip=(n,cols)=>`<div class="strip">${Array.from({length:14},(_,k)=>`<i style="background:${k<n?cols[k%cols.length]:'#333'}"></i>`).join('')}</div>`;
+const opts=(a,ok)=>['A · Daft Punk — Da Funk','B · Laurent Garnier — Crispy Bacon','C · Jeff Mills — The Bells'].map((t,k)=>`<div class="opt ${ok===undefined?'':k==ok?'ok':'no'}" style="top:${150+k*40}px">${t}</div>`).join('');
+const V=[
+{c:'A',n:'ВАРИАНТ 1 · стиль «документалка»: архивная бумага, даты, штампы → резкий переход в Ableton',t:'«Машина-провал, которая создала техно» (TB-303 / TR-909)',
+ why:'<i>Почему:</i> так работает Лонгплей: история + факт «ты не знал», а не урок. Самый популярный ролик у них — про хиты The Prodigy, 2,1 млн просмотров. Факт проверенный: TB-303 сняли с производства через полтора года как провал, а TR-909 продали всего ~10 тыс. штук. Потом эти машины стали основой acid house и техно. Наш поворот: в конце за 5 секунд повторяем этот звук стоковыми средствами Ableton. <i>Ведёт на:</i> подписка, серия «история одного звука», пресеты/проекты.',
+ f:[[`<div class="yr"><small>TOKYO</small>1982</div><div style="position:absolute;top:96px;left:18px">${box('TB-303 Bass Line',6,'#c9c2b0')}</div><div class="ttA" style="top:190px">Roland makes a bass machine for guitarists.</div>`,'0–3 с · крючок','Старая бумага, дата «1982», рисунок коробки TB-303. Тихо пищит 303. Текст печатается машинкой.'],
+ [`<div class="yr"><small>RESULT</small>1984</div><div style="position:absolute;top:96px;left:18px;opacity:.5">${box('TB-303 Bass Line',6,'#c9c2b0')}</div><div class="stamp" style="top:120px;left:34px">DISCONTINUED</div><div class="ttA" style="top:190px">Nobody wants it. Sold off for cheap.</div>`,'3–6 с · провал','Штамп «СНЯТО С ПРОИЗВОДСТВА» с хлопком. Звук: скрежет иглы.'],
+ [`<div class="yr"><small>CHICAGO</small>1987</div><div class="ttA" style="top:90px">A few kids buy it second-hand…<br><br>…and turn every knob to the max.</div><div style="position:absolute;top:200px;left:18px">${wv('#2a2117',150,40,'acid')}</div>`,'6–10 с · поворот','Чикаго, 1987. «Кто-то купил с рук и выкрутил все ручки». Звук: тот самый квакающий acid.'],
+ [`<div class="yr"><small>TODAY</small>£3000</div><div class="ttA" style="top:96px">The flop became <span style="color:#c0392b">acid house</span>. A used one now costs more than a new laptop.</div><div class="stamp" style="top:200px;left:40px;border-color:#2a2117;color:#2a2117">LEGEND</div>`,'10–13 с · развязка','Цена сегодня — до £3000. Штамп «ЛЕГЕНДА».'],
+ [`<div class="dark"><div style="position:absolute;top:30px;left:0;right:0;text-align:center;font-weight:900;font-size:16px">YOU DON'T NEED ONE.</div><div style="position:absolute;top:80px;left:10px;right:10px;background:#3a3a3a;border-radius:4px;padding:8px;font-size:8px;font-weight:700;color:#ddd">STOCK ABLETON · Operator + Auto Filter<div style="margin-top:8px">${wv('#F2A516',148,40,'acid')}</div></div><div style="position:absolute;top:210px;left:0;right:0;text-align:center;font-size:12px;font-weight:900;color:#F2A516">RES 80% · ENV 60% · GLIDE ON</div></div>`,'13–18 с · наш поворот','Резкий переход на тёмный экран Ableton. Три ручки, и звучит такой же acid стоковыми средствами.'],
+ [`<div class="dark"><div style="position:absolute;top:110px;left:10px;right:10px;text-align:center;font-weight:900;font-size:18px;line-height:1.1">NEXT: THE 909<br><span style="color:#F2A516">FOLLOW</span> FOR PART 2</div><div style="position:absolute;bottom:20px;left:0;right:0;text-align:center;font-size:8px;color:#888">Solid Sound · history of one sound</div></div>`,'18–22 с · серия','«Дальше — история 909. Подпишись на часть 2». Получается серия, и люди возвращаются.']]},
+{c:'B',n:'ВАРИАНТ 2 · стиль «игра»: угадай классику по одному кику, таймер и 3 ответа',t:'«Угадай техно-классику только по кику»',
+ why:'<i>Почему:</i> у Лонгплея игры «угадай песню» — одна из главных рубрик. В комментариях спорят и пишут ответы, а это поднимает охват. Каждый ролик — новый трек, так что можно делать серию хоть на год. Звуки пересобираем сами в Ableton (не берём чужую запись), так что проблем с авторскими правами нет. <i>Ведёт на:</i> подписка; в конце «этот кик есть в нашем наборе».',
+ f:[[`<div class="timer">5</div><div class="q" style="top:90px">GUESS THE<br>TECHNO CLASSIC<br>BY THE KICK ONLY</div><div style="position:absolute;top:200px;left:18px">${wv('#ffe14a')}</div><div class="sc">LEVEL 1 / 5</div>`,'0–2 с · крючок','Фиолетовый «игровой» фон, таймер. Сразу звучит один кик.'],
+ [`<div class="timer">4</div><div class="q">ONLY THE KICK…</div>${opts([])}<div class="sc">comment before the reveal 👇</div>`,'2–6 с · варианты','Три варианта ответа. Звучит только кик, 2 такта.'],
+ [`<div class="timer">2</div><div class="q">+ HI-HAT</div>${opts([])}<div class="sc">HINT 1</div>`,'6–9 с · подсказка 1','Добавляется хэт. Таймер тикает.'],
+ [`<div class="timer">1</div><div class="q">+ BASS</div>${opts([])}<div class="sc">HINT 2 · last chance</div>`,'9–12 с · подсказка 2','Добавляется бас — уже почти узнаётся.'],
+ [`<div class="timer" style="border-color:#3ef08a;color:#3ef08a">✓</div><div class="q">IT'S…</div>${opts([],2)}<div class="sc">did you get it?</div>`,'12–16 с · ответ','Правильный ответ загорается зелёным, звучит наша пересборка узнаваемой части.'],
+ [`<div class="q" style="top:60px;font-size:18px">SCORE?<br>1 / 5</div><div style="position:absolute;top:140px;left:0;right:0;text-align:center;font-size:54px">🥁</div><div class="q" style="top:220px;font-size:11px;color:#ffe14a">LEVEL 2 TOMORROW<br>FOLLOW TO PLAY</div>`,'16–20 с · итог','«Сколько угадал? Уровень 2 завтра». Зритель подписывается, чтобы играть дальше.']]},
+{c:'C',n:'ВАРИАНТ 3 · стиль «челлендж на камеру»: техно из звуков кухни',t:'«Сделал техно-трек из звуков своей кухни»',
+ why:'<i>Почему:</i> это формат «я сделал X из Y» — гайды по рилсам для продюсеров называют «процесс как крючок» и «что если…» одними из самых сильных форматов. Понятно любому, даже не музыканту, поэтому охват шире ниши. Наш плюс — показываем, что звук делает обработка, а не дорогие сэмплы. Снять просто: 6 предметов на телефон. <i>Ведёт на:</i> подписка; «проект этого трека — в профиле».',
+ f:[[`<div class="ph"></div><div class="rec">REC</div><div class="obj">🍳</div><div class="lbl" style="top:200px">TECHNO FROM<br>MY KITCHEN</div>${strip(0,[])}`,'0–2 с · крючок','Камера телефона: удар по сковородке. Звук «бум» — и сразу он же, но уже как кик.'],
+ [`<div class="ph"></div><div class="rec">REC</div><div class="obj">🍳</div><div class="lbl" style="top:200px">PAN → <span style="color:#F2A516">KICK</span></div>${strip(2,['#e05a5a'])}`,'2–5 с · кик','Сковородка → кик: питч вниз, сатурация. Внизу заполняется полоска трека.'],
+ [`<div class="ph"></div><div class="rec">REC</div><div class="obj">🥄</div><div class="lbl" style="top:200px">SPOON → <span style="color:#F2A516">HI-HAT</span></div>${strip(5,['#e05a5a','#e0c45a'])}`,'5–8 с · хэт','Ложка о стакан → хэт (обрезал, высокий фильтр).'],
+ [`<div class="ph"></div><div class="rec">REC</div><div class="obj">🫙</div><div class="lbl" style="top:200px">JAR → <span style="color:#F2A516">BASS</span></div>${strip(8,['#e05a5a','#e0c45a','#5a8ee0'])}`,'8–11 с · бас','Гул в банку → бас (тон из сэмплера, сайдчейн).'],
+ [`<div class="ph"></div><div class="rec">REC</div><div class="obj">🫖</div><div class="lbl" style="top:200px">KETTLE → <span style="color:#F2A516">RISER</span></div>${strip(11,['#e05a5a','#e0c45a','#5a8ee0','#a35ae0'])}`,'11–14 с · подъём','Свист чайника → нарастание перед дропом.'],
+ [`<div class="dark"><div class="lbl" style="top:50px;font-size:15px">FULL TRACK</div><div style="position:absolute;top:110px;left:18px">${wv('#F2A516',150,60)}</div><div class="lbl" style="top:200px;font-size:11px">0 SAMPLE PACKS USED<br><span style="color:#F2A516">project → bio</span></div></div>`,'14–22 с · дроп','Полный дроп, только звуки кухни. «Ни одного сэмпл-пака. Проект — в профиле».']]}];
+document.getElementById('app').innerHTML=V.map((v,k)=>`<section class="var" id="v${k+1}"><div class="n">${v.n}</div><h2>${v.t}</h2><p class="why">${v.why}</p><div class="row">${v.f.map(([h,a,b])=>`<div class="cell"><div class="f ${v.c}">${h}</div><div class="cap"><b>${a}</b>${b}</div></div>`).join('')}</div></section>`).join('');
+</script></body></html>
