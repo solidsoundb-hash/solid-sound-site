@@ -89,3 +89,30 @@ add_action( 'init', function () {
 	update_option( 'ss_dl_log', $log, false );
 	update_option( 'ss_dl_private_0112', gmdate( 'c' ), false );
 }, 99 );
+
+/* One-time report for the owner: past orders with Kratos (61) / Protos (60) — number, date, status, whether the item had a download
+ * permission. No names or emails. Read via option ss_dl_orders_kp. */
+add_action( 'init', function () {
+	if ( get_option( 'ss_dl_orders_kp' ) || ! function_exists( 'wc_get_orders' ) || ! add_option( 'ss_dl_lock_kp', time(), '', 'no' ) ) return;
+	global $wpdb; $out = array();
+	$ids = $wpdb->get_col( "SELECT DISTINCT oi.order_id FROM {$wpdb->prefix}woocommerce_order_items oi JOIN {$wpdb->prefix}woocommerce_order_itemmeta m ON m.order_item_id = oi.order_item_id AND m.meta_key = '_product_id' AND m.meta_value IN ('60','61') ORDER BY oi.order_id" );
+	foreach ( (array) $ids as $oid ) {
+		$o = wc_get_order( (int) $oid ); if ( ! $o ) continue;
+		$p = array(); foreach ( $o->get_items() as $it ) if ( in_array( (int) $it->get_product_id(), array( 60, 61 ), true ) ) $p[] = 61 === (int) $it->get_product_id() ? 'Kratos' : 'Protos';
+		$perm = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->prefix}woocommerce_downloadable_product_permissions WHERE order_id = %d AND product_id IN (60,61)", $oid ) );
+		$out[] = '#' . $o->get_order_number() . ' ' . ( $o->get_date_created() ? $o->get_date_created()->date( 'Y-m-d' ) : '?' ) . ' ' . $o->get_status() . ' ' . implode( '+', $p ) . ' perm=' . $perm . ' ' . $o->get_total() . ' ' . $o->get_currency();
+	}
+	update_option( 'ss_dl_orders_kp', $out ? $out : array( 'none' ), false );
+}, 100 );
+
+/* Check after the move: every download of the shop products is a readable file (no names in the result, only product / ok / size). */
+add_action( 'init', function () {
+	if ( get_option( 'ss_dl_check_0112' ) || ! add_option( 'ss_dl_lock_ck', time(), '', 'no' ) ) return;
+	$r = array();
+	foreach ( ss_dl_products() as $pid ) {
+		$files = get_post_meta( $pid, '_downloadable_files', true ); $s = array();
+		foreach ( (array) $files as $f ) { $p = is_array( $f ) ? (string) ( $f['file'] ?? '' ) : ''; $s[] = ( is_readable( $p ) ? 'ok ' . round( filesize( $p ) / 1048576 ) . 'MB' : 'NOT-READABLE' ); }
+		$r[ $pid ] = implode( ', ', $s );
+	}
+	update_option( 'ss_dl_check_0112', $r, false );
+}, 101 );
