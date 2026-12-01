@@ -170,10 +170,8 @@ add_filter( 'ss_pd_long', 'ss_about_lang', 10, 2 );
 /* 01.12 (SEO): the theme's old long-description block (wcz-product-long-desc) is only hidden by CSS — leave the About text out of it,
    so the HTML carries it once (in the ss-desc3 card above, which reads post_content itself, not via the_content) */
 add_filter( 'the_content', function ( $c ) { return ( false !== strpos( $c, 'ss-about' ) && is_singular( 'product' ) && in_the_loop() ) ? preg_replace( '#<div class="ss-about">.*?</div>#s', '', $c ) : $c; }, 11 );
-<<<<<<< Updated upstream
 /* 01.12 Копирайтер: DE/FR/ES переводы блоков About — в about-tr.php, файл читается только когда нужен перевод */
 add_filter( 'ss_about_tr', function ( $t ) { static $a; if ( null === $a ) $a = require __DIR__ . '/about-tr.php'; return $t + $a; } );
-=======
 
 /* 01.12 owner decision №6 («да»): genre + type under the product name, inside the H1 (keyword in H1):
    «Pitch» + small grey «Techno Ableton Live Template». Text = the localized label of the page title (ss_seo_current/ss_seo_ml),
@@ -191,4 +189,3 @@ add_action( 'wp_head', function () {
 	if ( ! function_exists( 'is_product' ) || ! is_product() || get_option( 'ss_h1_sub_off' ) ) return;
 	echo '<style>.single-product .product_title .ss-h1-sub{display:block;margin-top:4px;font-size:14px!important;line-height:1.35;font-weight:500;letter-spacing:0;color:#a8a29e}</style>' . "\n";
 }, 20 );
->>>>>>> Stashed changes
