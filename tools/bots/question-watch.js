@@ -46,7 +46,7 @@ const DAY = 864e5, NOW = Date.now();
 const SUBS = ['DJs', 'Beatmatch', 'Techno', 'edmproduction', 'WeAreTheMusicMakers', 'musicmarketing'];
 const LEMMY = ['record label', 'demo label', 'dj gigs', 'release music', 'promote music', 'spotify artist'];
 const YT_Q = ['how to send demo to record labels', 'how to get dj gigs', 'techno producer release music label', 'how to promote your music as a dj', 'dj booking agent advice'];
-const RM_SECTION = /лейбл|релиз|продвиж|промо|бизнес|диджей|dj|авторск|право|карьер|монетиз|дистриб|electronic|электрон|клубн/i;
+const RM_FORUMS = [42, 58, 116, 41, 153, 17]; // DJ · Бизнес и Право · Для новичков · Дела электронные · Дела концертные · Ваша музыка
 
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
@@ -54,22 +54,17 @@ const RM_SECTION = /лейбл|релиз|продвиж|промо|бизнес
   const items = []; const src = []; const waiting = [];
   const rej = [];
   const add = (it) => { const t = clean(it.text); if (rej.length < 40 && !rej.some(r => r.src === it.src && rej.filter(q => q.src === it.src).length >= 12)) rej.push({ src: it.src, t: t.slice(0, 100) });
-    if (!isQuestion(t)) return 0; const ids = classify(t + ' ' + clean(it.extra || ''));
+    if (!it.q && !isQuestion(t)) return 0; const ids = classify(t + ' ' + clean(it.extra || ''));
     if (!ids.length) return 0; items.push({ ...it, text: t.slice(0, 220), ids, url: safeLink(it.url) }); return 1; };
 
   // 1) RMMedia — public forum RSS (XenForo): whole-forum feed + sections whose names match our clients' topics
-  const rmAll = [], rmHrefs = [];
-  { let n = 0, hit = 0, err = ''; const feeds = ['https://rmmedia.ru/forums/-/index.rss'];
-    if (MODE !== 'probe') for (const home of ['https://rmmedia.ru/', 'https://rmmedia.ru/forums/']) { const r = await S.get(home);
-      if (r.error || r.status !== 200) { err = r.error || 'HTTP ' + r.status; continue; }
-      for (const h of r.text.matchAll(/href="([^"]*forums[^"]*)"/gi)) if (rmHrefs.length < 30) rmHrefs.push(h[1]);
-      for (const m of r.text.matchAll(/href="(?:https?:\/\/rmmedia\.ru)?(\/forums\/(?:[^"\/?#]+\.)?\d+\/)"[^>]*>(?:\s*<[^>]+>)*\s*([^<]{3,80})</gi)) { const nm = S.dec(m[2]).trim();
-        if (!rmAll.some(x => x[0] === m[1])) rmAll.push([m[1], nm]); if (RM_SECTION.test(nm) && feeds.length < 12) feeds.push('https://rmmedia.ru' + m[1] + 'index.rss'); } }
+  // Sections chosen 01.12 from the forum map (109 sections): DJ, business & law, newbies, electronic, concerts, «your music»
+  { let n = 0, hit = 0, err = ''; const feeds = RM_FORUMS.map(f => `https://rmmedia.ru/forums/${f}/index.rss`);
     const seen = new Set();
     for (const f of [...new Set(feeds)]) { const r = await S.get(f); if (r.error || r.status !== 200) { err = r.error || 'HTTP ' + r.status; continue; }
       for (const x of parseRss(r.text)) { if (seen.has(x.link)) continue; seen.add(x.link); n++;
-        const t = Date.parse(x.date) || 0; hit += add({ src: 'RMMedia', text: S.dec(x.title), extra: x.cat, score: x.comments, ans: x.comments, votes: 0, ts: t, url: x.link }); } }
-    src.push(`RMMedia (RSS, лент ${feeds.length}): тем ${n}, вопросов артистов ${hit}${err ? ' (' + err + ')' : ''}`); }
+        const t = Date.parse(x.date) || 0; hit += add({ src: 'RMMedia', q: true, text: S.dec(x.title), extra: x.cat, score: x.comments, ans: x.comments, votes: 0, ts: t, url: x.link }); } }
+    src.push(`RMMedia (разделы DJ, Бизнес и Право, Для новичков, Электронные, Концертные, Ваша музыка): тем ${n}, вопросов артистов ${hit}${err ? ' (' + err + ')' : ''}`); }
 
   if (MODE !== 'probe') {
     // 2) Reddit — official API, app-only token (reddit.com/prefs/apps → «script»; secrets REDDIT_ID, REDDIT_SECRET)
@@ -150,8 +145,6 @@ const RM_SECTION = /лейбл|релиз|продвиж|промо|бизнес
   grow.forEach(g => L.push(`| ${g.avg != null && g.n >= 3 && g.n > g.avg * 1.3 ? '📈 ' : ''}${g.label} | ${g.n} | ${g.avg == null ? '—' : g.avg.toFixed(1)} | ${g.ours} |`));
   L.push('', '## Источники', ...src.map(s => '- ' + s));
   if (process.env.SAMPLES || MODE === 'probe') L.push('', '## Примеры заголовков из лент (для настройки фильтра)', ...rej.map(r => `- ${r.src}: «${esc(r.t)}» ${items.some(x => x.text === r.t) ? '✅' : '—'}`));
-  if ((process.env.SAMPLES || MODE === 'probe') && !rmAll.length) L.push('', 'RMMedia: ссылки на разделы не распознаны, образцы href: ' + (rmHrefs.slice(0, 15).join(' ') || 'нет'));
-  if (process.env.SAMPLES || MODE === 'probe') L.push('', `## Разделы RMMedia (${rmAll.length}; взяты — те, где лейбл/релиз/промо/диджей/бизнес)`, rmAll.map(x => `${x[1]} (${x[0]})`).join(' · ') || '—');
   if (waiting.length) L.push('', `⏸ Ждут ключ от владельца: ${waiting.join('; ')}.`);
   L.push('', `_Вопросов артистов всего: ${uniq.length}, новых за 48 ч: ${fresh.length}. Запросов к сайтам: ${S.used()}._`);
   const name = MODE === 'probe' ? 'questions-probe' : 'questions-daily';
