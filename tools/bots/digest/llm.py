@@ -12,20 +12,28 @@ DEADLINE = time.time() + 15 * 60
 queue = json.load(open(os.path.join(TMP, 'digest-queue.json')))[:10]
 text = json.load(open(os.path.join(TMP, 'digest-text.json'))) if os.path.exists(os.path.join(TMP, 'digest-text.json')) else {}
 
-SYSTEM = """You analyse short music videos (Reels/Shorts) for Solid Sound, a studio whose clients are ARTISTS and DJs
-(topics: record labels and demos, releases, promo, bookings, first track, money and royalties, scams and contracts, DJs who produce, DJ sets, label-ready mixes).
-Given FACTS about someone else's video, answer ONLY with JSON matching the schema:
-- technique: in Russian, 1 sentence: the hook technique of the first 3 seconds (question, number, comparison A/B, warning, POV, secret, result first...).
-- why: in Russian, 1-2 sentences: why it holds attention (use the facts: length, cuts, tempo, numbers).
-- topic: OUR new video for artists/DJs in English, format of our reference "Why labels ignore your demo — 3 mistakes":
-  title (short, "Why ... — 3 mistakes" / "3 signs ..." style, NEW, about artists/DJs, not about the original video),
-  points: exactly 3 short points (max 8 words each), hook: first 2 seconds line using the SAME technique as the original but our own words.
+TOPICS = ['label', 'release', 'promo', 'booking', 'first', 'money', 'scam', 'djprod', 'djset', 'mixhire']
+TECH = ['question', 'number', 'comparison', 'warning', 'pov', 'secret', 'how_to', 'result_first', 'artist_style']
+WHY = ['short', 'fast_cuts', 'text_on_screen', 'pain_point', 'curiosity_gap', 'before_after', 'practical_value', 'controversy', 'big_numbers']
+
+SYSTEM = """You analyse short music videos (Reels/Shorts) for Solid Sound. Our clients are ARTISTS and DJs, not engineers.
+Our topic ids: label = record labels and demos; release = releasing music; promo = promotion and social media; booking = getting gigs;
+first = finishing your first track; money = income and royalties; scam = scams and contracts; djprod = DJs who produce;
+djset = DJ sets and track selection; mixhire = label-ready mix and mastering.
+Given FACTS about someone else's video, reply ONLY with JSON matching the schema. ALL strings in ENGLISH.
+- technique: the hook technique of the first 3 seconds (one value from the list).
+- why: 1-3 values from the list: why the video holds attention.
+- topic_id: the closest of OUR topic ids for artists/DJs.
+- title: OUR new video title in the style "Why labels ignore your demo — 3 mistakes" (short, about artists/DJs, NOT the original title).
+- points: exactly 3 short points, max 8 words each.
+- hook: the first spoken line of OUR video, same technique as the original, our own words, max 12 words.
 Never copy phrases from the original. Never use the word "template". No prices."""
 
-SCHEMA = {"type": "object", "required": ["technique", "why", "topic"], "properties": {
-  "technique": {"type": "string"}, "why": {"type": "string"},
-  "topic": {"type": "object", "required": ["title", "points", "hook"], "properties": {
-    "title": {"type": "string"}, "points": {"type": "array", "items": {"type": "string"}, "minItems": 3, "maxItems": 3}, "hook": {"type": "string"}}}}}
+SCHEMA = {"type": "object", "required": ["technique", "why", "topic_id", "title", "points", "hook"], "properties": {
+  "technique": {"type": "string", "enum": TECH},
+  "why": {"type": "array", "items": {"type": "string", "enum": WHY}, "minItems": 1, "maxItems": 3},
+  "topic_id": {"type": "string", "enum": TOPICS},
+  "title": {"type": "string"}, "points": {"type": "array", "items": {"type": "string"}, "minItems": 3, "maxItems": 3}, "hook": {"type": "string"}}}
 
 def words(s, n): return ' '.join(str(s or '').split()[:n])
 

@@ -126,28 +126,29 @@ function ours(c, used = {}, i = 0) {
   return { id, name: (TOPICS.find(x => x[0] === id) || [])[1] || id, t: pick.t, p: pick.p, type, hook: ourHook(type, id, pick.t) };
 }
 // Ответ локальной модели (tools/bots/digest/llm.py) — проверяем строго; плохой ответ -> правила.
+const TECH_RU = { question: 'вопрос о боли', number: 'число в заголовке', comparison: 'сравнение A/B', warning: 'запрет / ошибка', pov: 'POV', secret: '«секрет»', how_to: '«как сделать»', result_first: 'сначала результат', artist_style: 'стиль известного артиста' };
+const WHY_RU = { short: 'короткий', fast_cuts: 'быстрые склейки', text_on_screen: 'текст на экране — понятно без звука', pain_point: 'бьёт в боль зрителя', curiosity_gap: 'интрига — хочется досмотреть', before_after: 'видно «до/после»', practical_value: 'практическая польза — сохраняют', controversy: 'спорно — пишут комментарии', big_numbers: 'большие цифры' };
 function llmReject(j, c) {
   if (!j) return 'нет ответа';
   if (j.error) return 'ошибка: ' + j.error;
-  const tp = j.topic, str = (x, a, b) => typeof x === 'string' && x.trim().length >= a && x.trim().length <= b;
-  if (!tp) return 'нет темы';
-  if (!str(tp.title, 10, 120)) return 'заголовок пустой или длинный';
-  if (!str(tp.hook, 5, 120)) return 'хук пустой или длинный';
-  if (!Array.isArray(tp.points) || tp.points.length !== 3 || !tp.points.every(x => str(x, 3, 80))) return 'не 3 коротких пункта';
-  const all = [tp.title, tp.hook, ...tp.points].join(' ');
+  const str = (x, a, b) => typeof x === 'string' && x.trim().length >= a && x.trim().length <= b;
+  if (!BANK[j.topic_id]) return 'тема не из нашего списка';
+  if (!str(j.title, 10, 120)) return 'заголовок пустой или длинный';
+  if (!str(j.hook, 5, 120)) return 'хук пустой или длинный';
+  if (!Array.isArray(j.points) || j.points.length !== 3 || !j.points.every(x => str(x, 3, 80))) return 'не 3 коротких пункта';
+  const all = [j.title, j.hook, ...j.points].join(' ');
   if (/template|шаблон/i.test(all)) return 'слово template';
   if (/[$€£]\s?\d|\d\s?[$€£]/.test(all)) return 'цена';
   if (/[а-яё]/i.test(all)) return 'тема не по-английски';
   const w = (x) => new Set(String(x || '').toLowerCase().match(/[a-zа-яё0-9']{3,}/g) || []);
-  const a = w(tp.title), b = w(c.title); const same = [...a].filter(x => b.has(x)).length;
+  const a = w(j.title), b = w(c.title); const same = [...a].filter(x => b.has(x)).length;
   if (a.size && same / a.size > 0.6) return 'копия заголовка оригинала';
   return null;
 }
 function fromLlm(j, c) {
   if (llmReject(j, c)) return null;
-  const tp = j.topic;
-  const ru = (x) => (typeof x === 'string' && /[а-яё]/i.test(x) && x.length <= 400 ? x.trim() : null);
-  return { t: tp.title.trim(), p: tp.points.map(x => x.trim()), hook: tp.hook.trim(), technique: ru(j.technique), why: ru(j.why) };
+  const why = (Array.isArray(j.why) ? j.why : []).map(x => WHY_RU[x]).filter(Boolean);
+  return { id: j.topic_id, t: j.title.trim(), p: j.points.map(x => x.trim()), hook: j.hook.trim(), technique: TECH_RU[j.technique] || null, why: why.length ? why.join(', ') : null };
 }
 const strong = (c) => (c.perDay || 0) >= 100000 || (c.power || 0) >= 5;
 // Очки темы для списка недели: ссылка владельца > сила ролика.
@@ -264,7 +265,7 @@ function render() {
     c.hookText = [hw.say, hw.screen].filter(Boolean).join(' ');
     let o = ours(c, used, i);
     const m = fromLlm(llm[c.id], c);
-    if (m) { llmOk++; o = { ...o, t: m.t, p: m.p, hook: m.hook, type: o.type + ' / модель', name: o.name + ', локальная модель' }; }
+    if (m) { llmOk++; o = { ...o, id: m.id, t: m.t, p: m.p, hook: m.hook, type: m.technique || o.type, name: ((TOPICS.find(x => x[0] === m.id) || [])[1] || m.id) + ', локальная модель' }; }
     if (strong(c)) hot.push(c);
     L.push(`### ${i + 1}. ${c.ref ? '📌 ссылка владельца · ' : ''}${strong(c) ? '🔥 ' : ''}[${String(c.title || 'ролик').replace(/[[\]]/g, '')}](${c.url})`);
     L.push(`- **Где / кто / цифры на ${today}:** ${c.kind === 'yt' ? 'YouTube Shorts' : 'Instagram'} · ${c.author || '—'} · опубликован ${String(c.published || '').slice(0, 10)} · ${c.kind === 'yt' ? `просмотры ${n(c.views)} (${n(c.perDay)} в сутки) · ` : ''}лайки ${n(c.likes)} · комментарии ${n(c.comments)}${c.power ? ` · ×${c.power} к обычным роликам автора` : ''}`);
