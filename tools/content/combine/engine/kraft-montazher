@@ -1,0 +1,2802 @@
+# -*- coding: utf-8 -*-
+"""
+Kraft montazher v2 — autonomous Reels editor for Solid Sound Studio.
+
+Two kinds of source video are detected automatically:
+  camera  — vertical phone clips (talking head, performance)
+  screen  — horizontal screen recordings (Ableton)
+
+Pipeline (per run):
+  1. analyse every new video (cached in work/cache): audio, motion, voice activity,
+     speech with word timings (faster-whisper, audio decoded by ffmpeg, no PyAV)
+  2. group takes of the same text, pick the best take, mark the rest as doubles
+  3. clean: trim walk-in / walk-out, cut pauses, remove false starts and fillers
+  4. choose reels: whole cleaned take (if short) or best highlights
+  5. local model (LM Studio) writes 2 hooks, caption, hashtags, rubric — optional
+  6. render 1080x1920: punch-in jump cuts, karaoke subtitles, hook + rubric label,
+     logo, progress bar, end card, voice chain + loudness -14 LUFS
+  7. out/: reels, captions with UTM, review sheet + plan.json, REPORT.md
+
+Lives in video\\engine\\kraft-montazher (no extension on purpose). Start it with the .bat buttons:
+  Нарезать.bat      process all new videos in in\\
+  Переделать.bat    process everything again
+Settings: video\\config.json (all keys optional, see DEFAULTS).
+"""
+import os, sys, json, re, math, subprocess, shutil, base64, time, difflib, hashlib, urllib.request, urllib.error
+
+VERSION = "3.0"
+CACHE_VER = "3.0"                  # analysis cache stays valid until the recognition changes
+_HERE = os.path.dirname(os.path.abspath(__file__))
+BASE = os.path.dirname(_HERE) if os.path.basename(_HERE).lower() == "engine" else _HERE   # D:\AI\video
+BASE = os.environ.get("KRAFT_BASE") or BASE   # repo: KRAFT_BASE=D:\AI\video (or any folder with in/ out/ assets/)
+IN_DIR, OUT_DIR = os.path.join(BASE, "in"), os.path.join(BASE, "out")
+ASSETS, WORK = os.path.join(BASE, "assets"), os.path.join(BASE, "work")
+CACHE = os.path.join(WORK, "cache")
+DONE_FILE = os.path.join(WORK, "done.json")
+VIDEO_EXT = (".mp4", ".mov", ".mkv", ".avi", ".webm", ".m4v")
+
+DEFAULTS = {
+    "lmstudio_url": "http://127.0.0.1:1234/v1",
+    "text_model": "auto",          # auto: prefers qwen3-4b-instruct, never a vision/embedding model
+    "vision_model": "",            # "" = off (4 GB GPU: a vision model does not fit next to the text model);
+                                   # "auto" = first model with "vl" in its id
+    "use_llm": True,
+    "use_whisper": True,
+    "whisper_size": "large-v3-turbo",   # most accurate that still runs on this CPU; falls back to "small"
+    "whisper_language": "",        # "" = auto-detect, or "en", "ru", "uk" ...
+    "whisper_languages": ["ru", "en", "uk"],  # auto-detect picks only from these (stops "pt"/"en" on quiet Russian)
+    "asr_target_db": -20,          # quiet phone audio is raised to this level (speech RMS, dBFS) before Whisper
+    "asr_max_gain_db": 30,
+    "content_mode": "auto",        # auto | camera | screen
+    "max_reel_s": 60,              # a cleaned take up to this length becomes one reel
+    "highlight_min_s": 15, "highlight_max_s": 45,
+    "n_reels": 3,                  # max reels per source video
+    "project_max_s": 90,
+    "loose_mode": "project",       # loose videos in in\ : "project" = all new ones are parts of ONE video,
+                                   # "clips" = every video is its own reel. Sub-folders of in\ are always one video each.           # project (folder of clips -> one video): target length for Instagram
+    "hook_variants": 2,            # 2 = also render a B version of the best reel (A/B test)
+    "pause_cut_s": 0.7,            # only real pauses longer than this are cut (camera) - natural, not choppy
+    "keep_pad_s": 0.18,            # breathing room kept around speech (no clipped consonants)
+    "verify_rounds": 3,
+    "caption_style": "pop",        # pop = Submagic/Hormozi look (heavy font, active word bigger + accent, pop-in) | karaoke
+    "sfx": True,                   # whoosh on zoom/cutaways, pop on the hook, ding on the end card (synthesised)
+    "sfx_db": -14,
+    "sfx_whoosh": False,
+    "end_hold_s": 0.8,
+    "music_duck": False,
+    "precheck": True,              # editor + sound engineer listen to the assembled cut BEFORE rendering and fix it
+    "precheck_rounds": 3,
+    "post_verify": False,          # old way: render first, check after (slow) - off
+    "grade_match": True,           # same light / colour / sharpness in every clip (shot matching)           # owner: no sidechain pumping on the music             # the reel does not stop on the last syllable
+    "stretch_s": 0.8,              # a short word longer than this = "aaand-eee" -> its tail is cut
+    "verify_max_word_loss": 1,     # a self-check cut that loses more real words than this is undone           # whoosh on framing changes - owner: off (only pop on the hook and ding on the end card)
+    "take_judge": True,            # the local model picks the better of two re-takes (meaning + clean delivery)
+    "take_judge_margin": 4.0,      # ask only when the automatic score cannot clearly tell them apart
+    "take_judge_max": 30,          # max questions per run (answers are cached in work\cache\takes.json)            # after rendering the video is listened to again; leftover uh/um -> cut harder and re-render (max N times)
+    "llm_editor": True,            # the local model reads the whole transcript and writes the script itself (falls back to rules)
+    "hesit_cut": False,            # acoustic "voiced gap" cutting: OFF - Whisper word times drift and it cut real words ("distance")
+    "tail_ring_s": 1.2,            # the last word of a phrase is kept while the voice still sounds (Whisper ends words too early)
+    "hesit_min_s": 0.3,            # a voiced stretch between words without any recognised word, at least this long, is cut as an "uh/ee"
+    "filler_cut_min_s": 0.2,       # a removed "э-э / мм" is cut out of the sound only if it lasts at least this long
+    "min_piece_s": 0.4,            # no pieces shorter than this (merged with neighbours)
+    "zoom_cut_min_s": 0.8,         # punch-in zoom changes only where at least this much was removed
+    "zoom_every_s": 2.5,
+    "only_english": True,          # Russian / Ukrainian speech (and swearing) is never used: only English phrases go in
+    "auto_select": True,           # project: pick the best phrases so the reel fits project_max_s
+    "min_phrase_score": 5.0,       # phrases scored below this (0-10) are not used while there is enough material
+    "min_total_s": 40,
+    "lead_pad_s": 0.25,            # extra audio before the first word of a phrase (Whisper often starts late)
+    "tail_pad_s": 0.45,            # extra audio after the last word (Whisper ends words early; also follows the voice activity)
+    "min_block_s": 4.0,            # a passage shorter than this is a scrap and is not used on its own
+    "max_block_s": 22.0,           # longer passages are cut at phrase boundaries
+    "block_gap_s": 2.0,            # phrases closer than this in one clip belong to one passage             # ...but the reel should not become shorter than this
+    "llm_phrase_rating": True,     # local model rates every phrase (value, completeness, no filming talk)
+    "broll": True,                 # clips without speech are laid over the speech as cutaways (voice keeps playing)
+    "broll_every_s": 9,            # at most one cutaway per this many seconds
+    "broll_len_s": 2.0,            # length of one cutaway           # ...and not more often than this
+    "dedupe_takes": True,          # a sentence said several times in one video -> keep only the last attempt
+    "idle_cut_s": 2.0,             # screen mode: idle stretches longer than this are cut
+    "punch_in": 1.12,              # zoom on every other jump cut (camera); 1.0 = off
+    "subtitles": True,
+    "sub_language": "en",          # "en" = English subtitles (speech in other languages is translated by the local model)
+                                   # "" = subtitles in the spoken language
+    "sub_margin_v": 340,           # distance of subtitles from the bottom edge (px of 1920); IG buttons sit below ~300
+    "sub_words": 3,                # words on screen at once
+    "sub_font": "auto",            # auto: Arial on Windows, DejaVu Sans elsewhere
+    "sub_size": 84,
+    "accent": "F7A01A",            # orange (RGB hex)
+    "template": "pml",             # pml: PML-style rubric label kept on screen + vote/feedback end cards | clean
+    "rubric": "auto",              # auto (model chooses) | "" none | fixed text e.g. "SOUND LIKE…"
+    "rubric_default": "QUICK TIP", # used by the pml template when no model is available
+    "rubric_cta": {"PRODUCER VOTE": "Vote in the comments: 1, 2 or 3?",
+                   "THIS OR THAT": "Which one? Comment 1 or 2",
+                   "BEFORE / AFTER": "Want this on your track? Free demo feedback \u2192 link in bio",
+                   "STORE PICK": "Get it \u2192 link in bio"},
+    "rubrics": ["SOUND LIKE…", "BEFORE / AFTER", "STORE PICK", "PRODUCER VOTE", "THIS OR THAT", "QUICK TIP"],
+    "cta": "FOLLOW  \u2022  LIKE  \u2022  SAVE",   # neutral: never mentions templates unless the rubric is about the store
+    "hook_size": 68,               # hook text size (it sits ABOVE the head, never over the face)
+    "hook_margin": 250,            # distance of the hook from the top edge (px of 1920)
+    "rubric_margin": 150,          # distance of the rubric label from the top edge
+    "cta_margin": 190,             # end card distance from the bottom edge: chest area, below the face, above the subtitles
+    "cta_seconds": 2.5,
+    "hook_seconds": 2.6,
+    "progress_bar": True,
+    "logo": True,
+    "auto_grade": True,            # colour/light correction, only when a clip needs it (camera clips)
+    "grade_strength": 1.0,         # 0.5 = gentler, 1.5 = stronger
+    "voice_chain": True,           # denoise + compressor for speech
+    "music": "auto",               # auto: mix a random track from assets/music under speech, if any
+    "music_db": -26,
+    "utm_link": "https://solid-sound.net/links?utm_source=instagram&utm_medium=social&utm_campaign=reel-{name}",
+    "hashtags": "#ableton #abletonlive #musicproducer #techno #producertips #sounddesign",
+    "crf": 20, "preset": "veryfast",
+    "keep_words": [],              # words that are NEVER cut as fillers (e.g. ["вот", "like"]) - filled from lessons
+}
+CFG = dict(DEFAULTS)
+_cfg_path = os.path.join(BASE, "config.json")
+if os.path.isfile(_cfg_path):
+    try:
+        CFG.update(json.load(open(_cfg_path, encoding="utf-8")))
+    except Exception as _e:
+        print("config.json ignored:", _e)
+
+# always removed
+# Only clear hesitations. Single letters / sounds (б, п, в, м, ф, а...) are NEVER removed:
+# "а" is a normal word, and sound demos (mic tests, plosives) are content.
+LESSONS_FILE = None   # set after BASE is known
+
+def load_lessons(area, n=12):
+    """Lessons Claude wrote after reviewing drafts: [{"area": "copy|translate|cut", "rule": ..., "bad": ..., "good": ...}]"""
+    try:
+        data = json.load(open(os.path.join(BASE, "lessons.json"), encoding="utf-8"))
+        items = [x for x in data.get("lessons", []) if x.get("area") in (area, "all")]
+        return items[-n:]
+    except Exception:
+        return []
+
+def lessons_text(area):
+    items = load_lessons(area)
+    if not items:
+        return ""
+    lines = []
+    for x in items:
+        line = "- " + x.get("rule", "")
+        if x.get("bad") or x.get("good"):
+            line += f" (bad: {x.get('bad', '')} | good: {x.get('good', '')})"
+        lines.append(line)
+    return "\nLessons from the editor's past corrections - follow them:\n" + "\n".join(lines)
+
+FILLERS = {"um", "umm", "uh", "uhh", "uhm", "erm", "hmm", "mmm", "mhm",
+           "э", "ээ", "эээ", "ээээ", "эмм", "емм", "мм", "ммм", "хм", "ааа", "ээм", "mm", "er", "err", "eh", "ehh", "ah", "ahh", "aah", "uhh", "uhhh", "ummm", "hm", "hmmm", "huh", "mmhmm", "uh-huh", "uh-uh", "um-hmm"}
+# removed when used as fillers: at the start of a sentence or set off by commas
+SOFT_FILLERS = {"ну", "вот", "типа", "короче", "значит", "собственно", "кстати", "блин",
+                "like", "so", "basically", "actually", "well", "okay", "ok", "right", "literally"}
+MULTI_FILLERS = [("как", "бы"), ("в", "общем"), ("в", "общем-то"), ("это", "самое"), ("так", "сказать"),
+                 ("так", "вот"), ("you", "know"), ("i", "mean"), ("kind", "of"), ("sort", "of")]
+WHISPER_PROMPT = "Ээ, мм, ну, вот, короче, типа. Um, uh, like, you know, so."
+WHISPER_PROMPT_EN = ("Um, uh, so, uh, I think, um, we should, uhm, like, you know, er, uh... Hmm. "
+                     "Ah, well, uh, the microphone, um, is, uh, close to my mouth. "
+                     "I'm Grenor from Solid Sound. Ableton, pop filter, membrane, plosives, mixing engineer, compression.")
+
+# ------------------------------------------------------------------ utils
+def find_tool(name):
+    for p in [os.path.join(BASE, "..", "tools", "ffmpeg", "bin", name + ".exe"),
+              os.path.join(BASE, "..", "tools", "ffmpeg", "bin", name)]:
+        if os.path.isfile(p):
+            return os.path.abspath(p)
+    return shutil.which(name) or name
+
+FFMPEG, FFPROBE = find_tool("ffmpeg"), find_tool("ffprobe")
+os.environ.setdefault("HF_HOME", os.path.abspath(os.path.join(BASE, "..", "tools", "hf")))
+os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
+os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
+LOGF = None
+
+def log(*a):
+    line = time.strftime("%H:%M:%S ") + " ".join(str(x) for x in a)
+    print(line, flush=True)
+    if LOGF:
+        try:
+            LOGF.write(line + "\n"); LOGF.flush()
+        except Exception:
+            pass
+
+T0 = time.time()
+def status(step, total_steps, title, done=None, of=None, eta_s=None):
+    """One visible line: what runs now, how far, how long is left. Also written to Статус.txt (the owner and Claude read it)."""
+    pct = f" ({100 * done // of} %)" if (done is not None and of) else ""
+    cnt = f" — {done} из {of}" if (done is not None and of) else ""
+    eta = ""
+    if eta_s is not None:
+        eta = f", осталось ≈ {max(1, int(round(eta_s / 60)))} мин" if eta_s >= 60 else ", осталось < 1 мин"
+    line = f"Шаг {step}/{total_steps}: {title}{cnt}{pct}{eta}"
+    log(">>> " + line)
+    try:
+        el = int(time.time() - T0)
+        open(os.path.join(BASE, "Статус.txt"), "w", encoding="utf-8").write(
+            f"{line}\nПрошло: {el // 60} мин {el % 60} с. Обновлено: {time.strftime('%H:%M:%S')}\n")
+    except Exception:
+        pass
+
+def is_cached(path):
+    try:
+        c = json.load(open(os.path.join(CACHE, os.path.basename(path) + ".json"), encoding="utf-8"))
+        return c.get("key") == file_key(path)
+    except Exception:
+        return False
+
+def run(cmd, **kw):
+    return subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", **kw)
+
+def ffesc(p):
+    """Escape a path for use inside a single-quoted ffmpeg filter argument."""
+    return p.replace("\\", "/").replace(":", "\\:").replace("'", "\\'")
+
+def file_key(path):
+    st = os.stat(path)
+    return hashlib.md5(f"{os.path.basename(path)}|{st.st_size}|{int(st.st_mtime)}|{CACHE_VER}|{CFG['whisper_size']}".encode()).hexdigest()[:12]
+
+# ------------------------------------------------------------------ probe / signals
+def probe(path):
+    r = run([FFPROBE, "-v", "error", "-show_entries",
+             "format=duration:stream=codec_type,width,height:stream_side_data=rotation:stream_tags=rotate",
+             "-of", "json", path])
+    j = json.loads(r.stdout or "{}")
+    dur = float(j.get("format", {}).get("duration", 0) or 0)
+    w = h = 0; audio = False; rot = 0
+    for s in j.get("streams", []):
+        if s.get("codec_type") == "video" and not w:
+            w, h = int(s.get("width", 0)), int(s.get("height", 0))
+            try:
+                rot = int(float((s.get("tags") or {}).get("rotate", 0) or 0))
+            except Exception:
+                rot = 0
+            for sd in s.get("side_data_list", []) or []:
+                if "rotation" in sd:
+                    rot = int(float(sd["rotation"]))
+        if s.get("codec_type") == "audio":
+            audio = True
+    if abs(rot) % 180 == 90:
+        w, h = h, w
+    return dur, w, h, audio
+
+def load_audio16k(path):
+    """Mono float32 16 kHz via ffmpeg (no PyAV)."""
+    import numpy as np
+    p = subprocess.run([FFMPEG, "-v", "error", "-i", path, "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+                       capture_output=True)
+    return np.frombuffer(p.stdout, dtype=np.float32).copy()
+
+def frame_db(a, sr=16000, hop=0.02):
+    import numpy as np
+    n = int(sr * hop)
+    m = len(a) // n
+    if m == 0:
+        return np.zeros(0)
+    x = a[: m * n].reshape(m, n)
+    return 20 * np.log10(np.sqrt((x * x).mean(axis=1)) + 1e-7)
+
+def voice_activity(db, hop=0.02):
+    """Energy VAD relative to the noise floor -> list of (start, end) seconds."""
+    import numpy as np
+    if len(db) == 0:
+        return []
+    floor = float(np.percentile(db, 15)); peak = float(np.percentile(db, 98))
+    thr = max(floor + 0.35 * (peak - floor), floor + 8)
+    on = db > thr
+    # smooth: close gaps < 0.25 s, drop blips < 0.12 s
+    segs, i, n = [], 0, len(on)
+    while i < n:
+        if on[i]:
+            j = i
+            while j < n and on[j]:
+                j += 1
+            segs.append([i * hop, j * hop]); i = j
+        else:
+            i += 1
+    merged = []
+    for s in segs:
+        if merged and s[0] - merged[-1][1] < 0.25:
+            merged[-1][1] = s[1]
+        else:
+            merged.append(s)
+    return [(round(a, 2), round(b, 2)) for a, b in merged if b - a >= 0.12]
+
+def motion_profile(path, dur, landscape):
+    """Per-0.5 s motion amount and (for screen mode) motion centroid (cx, cy in 0..1)."""
+    import numpy as np
+    W, H = (96, 54) if landscape else (54, 96)
+    p = subprocess.run([FFMPEG, "-v", "error", "-i", path, "-an", "-vf", f"fps=2,scale={W}:{H},format=gray",
+                        "-f", "rawvideo", "-"], capture_output=True)
+    fr = np.frombuffer(p.stdout, dtype=np.uint8)
+    k = len(fr) // (W * H)
+    if k < 2:
+        return [], []
+    fr = fr[: k * W * H].reshape(k, H, W).astype(np.float32)
+    diff = np.abs(np.diff(fr, axis=0))
+    amount = [0.0] + [float(d.mean()) for d in diff]
+    cents = [(0.5, 0.5)]
+    ys, xs = np.mgrid[0:H, 0:W]
+    for d in diff:
+        m = d * (d > 12)
+        s = m.sum()
+        cents.append((float((m * xs).sum() / s / W), float((m * ys).sum() / s / H)) if s > 50 else (0.5, 0.5))
+    bright = [float(f.mean()) for f in fr]
+    return amount, cents, bright
+
+# ------------------------------------------------------------------ colour / light
+def measure_grade(path, dur):
+    """Look at 8 frames and decide if (and how) the clip needs correction. Returns dict or {}."""
+    import numpy as np
+    W, H = 90, 160
+    fps = 8 / max(dur, 1)
+    p = subprocess.run([FFMPEG, "-v", "error", "-i", path, "-an", "-vf", f"fps={fps:.4f},scale={W}:{H},format=rgb24",
+                        "-frames:v", "8", "-f", "rawvideo", "-"], capture_output=True)
+    px = np.frombuffer(p.stdout, dtype=np.uint8)
+    k = len(px) // (W * H * 3)
+    if k == 0:
+        return {}
+    img = px[: k * W * H * 3].reshape(-1, 3).astype(np.float32) / 255.0
+    luma = img @ np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
+    med = float(np.median(luma)); p5, p95 = float(np.percentile(luma, 5)), float(np.percentile(luma, 95))
+    mx, mn = img.max(axis=1), img.min(axis=1)
+    sat = float(np.mean((mx - mn) / (mx + 1e-6)))
+    S = CFG["grade_strength"]
+    g, notes = {}, []
+    # white balance: only from near-white pixels (shirt, paper, walls in light) -> they should be neutral
+    bright = img[(luma > np.percentile(luma, 96)) & (luma > 0.55) & ((mx - mn) < 0.25)]
+    if len(bright) > 40:
+        m = bright.mean(axis=0); ref = float(m.mean())
+        cast = float(np.max(np.abs(m - ref)))
+        if cast > 0.025:
+            gains = np.clip(1 + (ref / m - 1) * 0.8 * S, 0.88, 1.12)
+            g["wb"] = [round(float(x), 3) for x in gains]; notes.append(f"баланс белого ({cast * 100:.0f}%)")
+    # exposure: median luma target 0.42..0.58
+    if med < 0.34 or med > 0.68:
+        target = 0.46 if med < 0.34 else 0.58
+        gamma = math.log(max(target, 1e-3)) / math.log(max(med, 1e-3))
+        gamma = 1 + (1 / gamma - 1) * S                       # ffmpeg eq gamma > 1 = brighter
+        g["gamma"] = round(min(max(gamma, 0.75), 1.45), 3); notes.append("темно" if med < 0.34 else "пересвет")
+    # contrast: flat picture
+    rng = p95 - p5
+    if rng < 0.55:
+        g["contrast"] = round(min(1 + (0.62 - rng) * 0.9 * S, 1.25), 3); notes.append("мало контраста")
+    # saturation: washed out
+    if sat < 0.14:
+        g["saturation"] = round(min(1 + (0.18 - sat) * 3 * S, 1.3), 3); notes.append("блёкло")
+    if g:
+        g["notes"] = ", ".join(notes)
+        g["stats"] = {"median": round(med, 3), "range": round(rng, 3), "sat": round(sat, 3)}
+    return g
+
+def clip_look(path, dur):
+    """Raw picture statistics of a clip: median luma, contrast range, saturation, white balance, sharpness."""
+    import numpy as np
+    W, H = 180, 320
+    fps = 6 / max(dur, 1)
+    p = subprocess.run([FFMPEG, "-v", "error", "-i", path, "-an", "-vf", f"fps={fps:.4f},scale={W}:{H},format=rgb24",
+                        "-frames:v", "6", "-f", "rawvideo", "-"], capture_output=True)
+    px = np.frombuffer(p.stdout, dtype=np.uint8)
+    k = len(px) // (W * H * 3)
+    if k == 0:
+        return {}
+    im = px[: k * W * H * 3].reshape(k, H, W, 3).astype(np.float32) / 255.0
+    flat = im.reshape(-1, 3)
+    luma = flat @ np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
+    mx, mn = flat.max(axis=1), flat.min(axis=1)
+    L = im @ np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
+    lap = np.abs(L[:, 1:-1, 1:-1] * 4 - L[:, :-2, 1:-1] - L[:, 2:, 1:-1] - L[:, 1:-1, :-2] - L[:, 1:-1, 2:])
+    bright = flat[(luma > np.percentile(luma, 96)) & (luma > 0.5) & ((mx - mn) < 0.25)]
+    return {"med": float(np.median(luma)), "rng": float(np.percentile(luma, 95) - np.percentile(luma, 5)),
+            "sat": float(np.mean((mx - mn) / (mx + 1e-6))), "sharp": float(lap.var()),
+            "wbm": [float(x) for x in (bright.mean(axis=0) if len(bright) > 40 else flat.mean(axis=0))]}
+
+def grade_match(infos):
+    """Same light, colour and sharpness in every clip of the reel (a pro editor's shot matching):
+    every clip is pulled to the common look (median of the clips), white balance neutralised."""
+    import numpy as np
+    looks = {}
+    for i in infos:
+        if i["file"] in looks or i.get("mode") != "camera":
+            continue
+        try:
+            looks[i["file"]] = clip_look(i["file"], i.get("dur", 10))
+        except Exception:
+            looks[i["file"]] = {}
+    ok = [v for v in looks.values() if v]
+    if not ok:
+        return {}
+    tgt = {k: float(np.median([v[k] for v in ok])) for k in ("med", "rng", "sat", "sharp")}
+    tgt["med"] = min(max(tgt["med"], 0.42), 0.58)            # never match to a too dark / too bright look
+    tgt["rng"] = max(tgt["rng"], 0.6); tgt["sat"] = max(tgt["sat"], 0.16)
+    out = {}
+    for f, v in looks.items():
+        if not v:
+            continue
+        g = {}
+        m = np.array(v["wbm"]); ref = float(m.mean())
+        if float(np.max(np.abs(m - ref))) > 0.015:
+            g["wb"] = [round(float(x), 3) for x in np.clip(1 + (ref / m - 1) * 0.8, 0.88, 1.12)]
+        if abs(v["med"] - tgt["med"]) > 0.02:
+            gm = math.log(max(tgt["med"], 1e-3)) / math.log(max(v["med"], 1e-3))
+            g["gamma"] = round(min(max(1 / gm, 0.75), 1.45), 3)
+        if abs(v["rng"] - tgt["rng"]) > 0.03:
+            g["contrast"] = round(min(max(tgt["rng"] / max(v["rng"], 0.2), 0.85), 1.3), 3)
+        if abs(v["sat"] - tgt["sat"]) > 0.01:
+            g["saturation"] = round(min(max(tgt["sat"] / max(v["sat"], 0.05), 0.8), 1.35), 3)
+        if v["sharp"] < tgt["sharp"] * 0.75:
+            g["sharpen"] = round(min(1.2, 0.4 + (1 - v["sharp"] / max(tgt["sharp"], 1e-9)) * 1.2), 2)
+        out[f] = g
+    return out
+
+def grade_filter(g):
+    if not g:
+        return ""
+    f = []
+    if "wb" in g:
+        r, gg, b = g["wb"]
+        f.append(f"colorchannelmixer=rr={r}:gg={gg}:bb={b}")
+    eq = []
+    if "gamma" in g:
+        eq.append(f"gamma={g['gamma']}")
+    if "contrast" in g:
+        eq.append(f"contrast={g['contrast']}")
+    if "saturation" in g:
+        eq.append(f"saturation={g['saturation']}")
+    if eq:
+        f.append("eq=" + ":".join(eq))
+    if g.get("sharpen"):
+        f.append(f"unsharp=5:5:{g['sharpen']}:5:5:0")
+    return ",".join(f) + ("," if f else "")
+
+# ------------------------------------------------------------------ speech
+_WHISPER = None
+def asr_audio(a, vad):
+    """Loudness-normalise speech for recognition only (quiet phone clips were dropped by Whisper's VAD)."""
+    import numpy as np
+    if len(a) == 0:
+        return a, 0.0
+    sr = 16000
+    parts = [a[int(s * sr):int(e * sr)] for s, e in (vad or [])]
+    sp = np.concatenate(parts) if parts else a
+    if len(sp) < sr // 2:
+        sp = a
+    rms = float(np.sqrt(np.mean(sp.astype(np.float64) ** 2)) + 1e-9)
+    gain_db = CFG.get("asr_target_db", -20) - 20 * np.log10(rms)
+    gain_db = max(0.0, min(float(CFG.get("asr_max_gain_db", 30)), gain_db))
+    if gain_db < 1.0:
+        return a, 0.0
+    y = a * (10 ** (gain_db / 20))
+    y = np.tanh(y * 1.2) / np.tanh(1.2)          # soft limiter instead of hard clipping
+    return y.astype(np.float32), round(gain_db, 1)
+
+def _whisper_words(audio, lang, vad):
+    kw = dict(language=lang, word_timestamps=True, beam_size=5,
+              initial_prompt=(WHISPER_PROMPT_EN if lang == "en" else WHISPER_PROMPT), condition_on_previous_text=False)
+    if vad:
+        kw.update(vad_filter=True, vad_parameters={"threshold": 0.3, "min_silence_duration_ms": 400, "speech_pad_ms": 300})
+    else:
+        kw.update(vad_filter=False)
+    segs, info = _WHISPER.transcribe(audio, **kw)
+    return segs, info
+
+def _collect(segs):
+    words = []
+    for s in segs:
+        if getattr(s, "no_speech_prob", 0) > 0.8 and getattr(s, "avg_logprob", 0) < -1.0:
+            continue                                   # hallucination guard for the no-VAD retry
+        for w in (s.words or []):
+            txt = w.word.strip()
+            if txt:
+                words.append({"w": txt, "s": round(w.start, 2), "e": round(w.end, 2), "p": round(w.probability, 2)})
+    return words
+
+def transcribe(audio, speechy=0.0):
+    """Words with timings: [{"w": str, "s": float, "e": float, "p": float}], language."""
+    global _WHISPER
+    if not CFG["use_whisper"] or os.environ.get("MONTAZHER_WHISPER") == "0":
+        return [], ""
+    try:
+        from faster_whisper import WhisperModel
+    except Exception as e:
+        log("  whisper not installed:", e); return [], ""
+    try:
+        if _WHISPER is None:
+            t = time.time()
+            th = max(2, (os.cpu_count() or 4) - 2)
+            want = CFG["whisper_size"]
+            for size in dict.fromkeys([want, "large-v3-turbo", "small"]):
+                try:
+                    log(f"  loading whisper {size} (the first start downloads the model - this can take a while)...")
+                    _WHISPER = WhisperModel(size, device="cpu", compute_type="int8", cpu_threads=th)
+                    CFG["whisper_size"] = size
+                    break
+                except Exception as e:
+                    log(f"  whisper {size} unavailable ({str(e)[:160]})")
+            if _WHISPER is None:
+                raise RuntimeError("no whisper model could be loaded")
+            if CFG["whisper_size"] != want:
+                log(f"  !!! WARNING: using {CFG['whisper_size']} instead of {want}")
+            log(f"  whisper {CFG['whisper_size']} loaded in {time.time() - t:.0f}s")
+        lang = CFG["whisper_language"] or None
+        segs, info = _whisper_words(audio, lang, True)
+        allowed = CFG.get("whisper_languages") or []
+        if not lang and allowed:
+            probs = dict(getattr(info, "all_language_probs", None) or [])
+            best = max(allowed, key=lambda l: probs.get(l, 0.0))
+            if best != info.language:                  # detection outside the allowed set -> redo with best allowed
+                lang = best
+                segs, info = _whisper_words(audio, lang, True)
+            else:
+                lang = info.language
+        lang = lang or getattr(info, "language", "") or ""
+        # the prompt makes Whisper write down "uh / э-э" instead of hiding them, so they can be cut
+        words = _collect(segs)
+        if len(words) < max(2, speechy * 0.6):         # VAD still swallowed real speech -> retry without it
+            segs2, _ = _whisper_words(audio, lang, False)
+            w2 = _collect(segs2)
+            if len(w2) > len(words):
+                log(f"  retry without VAD: words {len(words)} -> {len(w2)}")
+                words = w2
+        return words, lang
+    except Exception as e:
+        log("  whisper failed:", repr(e)); return [], ""
+
+def norm_word(w):
+    return re.sub(r"[^\w']", "", w.lower())
+
+# ------------------------------------------------------------------ LM Studio
+class LLM:
+    def __init__(self):
+        self.text = self.vision = ""
+        self.ok = False
+        if not CFG["use_llm"]:
+            return
+        try:
+            with urllib.request.urlopen(CFG["lmstudio_url"] + "/models", timeout=5) as r:
+                ids = [m["id"] for m in json.loads(r.read().decode("utf-8")).get("data", [])]
+        except Exception as e:
+            log("LM Studio not reachable (" + str(e) + ") - working without local model"); return
+        vl = sorted([i for i in ids if "vl" in i.lower()], key=lambda i: (0 if "qwen3-vl" in i.lower() else 1, i))
+        plain = [i for i in ids if "vl" not in i.lower() and "embed" not in i.lower() and "bonsai" not in i.lower()]
+        # the editor needs the smartest model that is installed (a VL model reads text just as well); "thinking" variants are too slow
+        def _rank(i):
+            l = i.lower()
+            size = 0 if "14b" in l else 1 if "8b" in l else 2 if "4b" in l else 3
+            if "3.5" in l:
+                size -= 0.5          # newer generation wins against the same size
+            return (5 if "thinking" in l else 0) + size, 0 if "vl" not in l else 1, i
+        plain = sorted([i for i in ids if "embed" not in i.lower() and "bonsai" not in i.lower()], key=_rank)
+        self.vision = (vl[0] if vl else "") if CFG["vision_model"] == "auto" else CFG["vision_model"]
+        self.text = (plain[0] if plain else self.vision) if CFG["text_model"] == "auto" else CFG["text_model"]
+        self.ok = bool(self.text)
+        log(f"LM Studio models: text={self.text or '-'} vision={self.vision or '-'}")
+
+    def chat(self, messages, model, max_tokens=700, temperature=0.5):
+        if any(k in (model or "").lower() for k in ("3.5", "thinking", "r1")):
+            max_tokens = max(max_tokens, 3500)       # such models think first - the answer must still fit after the thinking
+        body = json.dumps({"model": model, "messages": messages, "max_tokens": max_tokens,
+                           "temperature": temperature, "stream": False}).encode("utf-8")
+        req = urllib.request.Request(CFG["lmstudio_url"] + "/chat/completions", data=body,
+                                     headers={"Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=900) as r:
+                txt = json.loads(r.read().decode("utf-8"))["choices"][0]["message"]["content"] or ""
+        except urllib.error.HTTPError as e:
+            detail = e.read().decode("utf-8", "replace")[:400]
+            raise RuntimeError(f"HTTP {e.code}: {detail}")
+        return re.sub(r"<think>.*?</think>", "", txt, flags=re.S).strip()
+
+    def json_call(self, system, user, model=None, max_tokens=700):
+        last = None
+        for attempt in range(2):
+            try:
+                raw = self.chat([{"role": "system", "content": system}, {"role": "user", "content": user}],
+                                model or self.text, max_tokens=max_tokens, temperature=0.5 if attempt == 0 else 0.2)
+                m = re.search(r"\{.*\}", raw, re.S)
+                if m:
+                    return json.loads(m.group(0))
+                last = "no JSON in answer: " + raw[:150]
+            except Exception as e:
+                last = str(e)
+        raise RuntimeError(last)
+
+    def describe(self, jpg_path, mode):
+        if not self.vision:
+            return ""
+        b64 = base64.b64encode(open(jpg_path, "rb").read()).decode()
+        q = ("Ableton Live screen. In max 12 words: which device or view is open and what is being changed?"
+             if mode == "screen" else "In max 12 words: what is the person doing and what do they hold?")
+        return self.chat([{"role": "user", "content": [{"type": "text", "text": q},
+                          {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + b64}}]}],
+                         self.vision, max_tokens=40, temperature=0.2).replace("\n", " ")
+
+# ------------------------------------------------------------------ analysis
+_HALLU = ("субтитры", "dimatorzok", "продолжение следует", "спасибо за просмотр", "подписывайтесь",
+          "thanks for watching", "thank you for watching", "amara.org")
+_HALLU_SHORT = ("thank you", "thanks", "you", "bye", "слава богу", "спасибо", "да", "ага")
+
+def clean_hallucinations(info):
+    """Whisper invents phrases on noise/silence: drop such clips' words; fix a wrong language label."""
+    words = info.get("words") or []
+    if not words:
+        return info
+    text = " ".join(w["w"] for w in words).lower()
+    flat = text.strip(" .!?,")
+    avg_p = sum(w.get("p", 1) for w in words) / len(words)
+    drop = (len(words) <= 8 and any(b in text for b in _HALLU)) \
+        or (len(words) <= 4 and (flat in _HALLU_SHORT and avg_p < 0.8 or avg_p < 0.5))
+    if drop:
+        info["words"] = []; info["lang"] = ""; info["text"] = ""; info["hallu"] = text[:60]
+        return info
+    cyr = sum(1 for ch in text if "\u0400" <= ch <= "\u04ff"); lat = sum(1 for ch in text if "a" <= ch <= "z")
+    if cyr > lat * 2 and info.get("lang") not in ("ru", "uk"):
+        info["lang"] = "ru"
+    elif lat > cyr * 2 and info.get("lang") in ("ru", "uk", ""):
+        info["lang"] = "en"
+    return info
+
+def analyse(path):
+    key = file_key(path)
+    cp = os.path.join(CACHE, os.path.basename(path) + ".json")
+    if os.path.isfile(cp):
+        try:
+            c = json.load(open(cp, encoding="utf-8"))
+            if c.get("key") == key:
+                c["file"] = path; c["name"] = os.path.splitext(os.path.basename(path))[0]
+                return clean_hallucinations(c)
+        except Exception:
+            pass
+    import numpy as np
+    dur, w, h, audio = probe(path)
+    mode = CFG["content_mode"] if CFG["content_mode"] != "auto" else ("camera" if h >= w else "screen")
+    info = {"key": key, "file": path, "name": os.path.splitext(os.path.basename(path))[0], "dur": round(dur, 2),
+            "w": w, "h": h, "audio": audio, "mode": mode, "words": [], "lang": "", "vad": [], "db": []}
+    if dur < 3:
+        info["skip"] = "too short"; return info
+    a = load_audio16k(path) if audio else np.zeros(0, dtype=np.float32)
+    db = frame_db(a)
+    info["vad"] = voice_activity(db)
+    info["db"] = [round(float(x), 1) for x in db[::5]]          # 0.1 s resolution for later scoring
+    mot, cents, bright = motion_profile(path, dur, w > h)
+    info["motion"] = [round(x, 2) for x in mot]
+    info["cent"] = [(round(x, 3), round(y, 3)) for x, y in cents]
+    info["bright"] = [round(x, 1) for x in bright]
+    info["grade"] = measure_grade(path, dur) if (CFG["auto_grade"] and mode == "camera") else {}
+    speechy = sum(b - s for s, b in info["vad"])
+    if audio and speechy > 1.0:
+        log(f"  speech recognition ({dur:.0f}s)...")
+        aa, gain = asr_audio(a, info["vad"])
+        if gain:
+            info["asr_gain_db"] = gain
+        info["words"], info["lang"] = transcribe(aa, speechy)
+    info["text"] = " ".join(x["w"] for x in info["words"])
+    clean_hallucinations(info)
+    os.makedirs(CACHE, exist_ok=True)
+    json.dump(info, open(cp, "w", encoding="utf-8"), ensure_ascii=False)
+    return info
+
+# ------------------------------------------------------------------ cleaning (camera / speech)
+def phrases_from_words(words, gap):
+    """Split words into phrases at pauses > gap."""
+    ph, cur = [], []
+    for w in words:
+        if cur and w["s"] - cur[-1]["e"] > gap:
+            ph.append(cur); cur = []
+        cur.append(w)
+    if cur:
+        ph.append(cur)
+    return ph
+
+def ends_sentence(w):
+    return bool(re.search(r"[.!?\u2026]$", w["w"]))
+
+KEEP_WORDS = set(w.lower() for w in CFG.get("keep_words", []))
+for _x in load_lessons("cut", n=200):
+    for _w in _x.get("keep_words", []) or []:
+        KEEP_WORDS.add(str(_w).lower())
+
+def drop_fillers(words):
+    """Remove hesitations (always) and filler words (when they work as fillers)."""
+    out, i, n = [], 0, len(words)
+    def starts(i):
+        return i == 0 or re.search(r"[.!?,\u2026:;\u2014-]$", words[i - 1]["w"]) is not None or words[i]["s"] - words[i - 1]["e"] > 0.5
+    while i < n:
+        nw = norm_word(words[i]["w"])
+        if nw and nw in KEEP_WORDS:
+            out.append(words[i]); i += 1; continue
+        if nw == "" or nw in FILLERS or re.fullmatch(r"(э{2,}|м{3,}|а{3,}|u+h{2,}|u+m{2,})", nw or "x"):
+            i += 1; continue
+        hit = None
+        for m in MULTI_FILLERS:
+            k = len(m)
+            if i + k <= n and tuple(norm_word(words[i + j]["w"]) for j in range(k)) == m:
+                last = words[i + k - 1]["w"]
+                if starts(i) or last.endswith(","):
+                    hit = k; break
+        if hit:
+            if out and words[i + hit - 1]["w"].endswith((".", "!", "?")) and not out[-1]["w"].endswith((".", "!", "?")):
+                out[-1] = dict(out[-1], w=out[-1]["w"].rstrip(",") + ".")
+            i += hit; continue
+        if nw in SOFT_FILLERS and (starts(i) or words[i]["w"].endswith(",")):
+            i += 1; continue
+        out.append(words[i]); i += 1
+    return out
+
+def drop_repeats(words):
+    """Stumbles inside a sentence: "the second technique, it's, the second technique, it's a position"
+    -> keep only the last attempt of a repeated run of 2+ words."""
+    changed = True
+    while changed:
+        changed = False
+        t = [norm_word(w["w"]) for w in words]
+        n = len(t)
+        for k in range(6, 1, -1):                      # longest repeated runs first
+            for i in range(0, n - k):
+                for j in range(i + k, min(n - k + 1, i + k + 4)):
+                    run = t[i:i + k]
+                    if run == t[j:j + k] and all(run) and sum(len(x) for x in run) >= 2 * k + 2:
+                        words = words[:i] + words[j:]
+                        changed = True; break
+                if changed: break
+            if changed: break
+        if not changed:                                 # single word stutter: "the the", "я я"
+            for i in range(n - 1):
+                if len(t[i]) >= 2 and t[i] == t[i + 1] and t[i] not in ("ха", "ha", "no", "нет", "да", "yes"):
+                    words = words[:i] + words[i + 1:]; changed = True; break
+    return words
+
+def sentences(words, gap=0.8):
+    """Group words into sentences (punctuation from Whisper or a longer pause)."""
+    out, cur = [], []
+    for k, w in enumerate(words):
+        if cur and w["s"] - cur[-1]["e"] > gap:
+            out.append(cur); cur = []
+        cur.append(w)
+        if ends_sentence(w):
+            out.append(cur); cur = []
+    if cur:
+        out.append(cur)
+    return out
+
+def dedupe_sentences(sents):
+    """The same sentence said again later (a re-take inside one video) -> keep only the last attempt.
+    Also drops false starts: an unfinished beginning that is repeated right after."""
+    if not CFG.get("dedupe_takes", True):
+        return sents
+    toks = [[norm_word(w["w"]) for w in s if norm_word(w["w"])] for s in sents]
+    keep = []
+    for i, a in enumerate(toks):
+        drop = False
+        for j in range(i + 1, min(len(toks), i + 8)):
+            b = toks[j]
+            if not a or not b or sents[j][0]["s"] - sents[i][-1]["e"] > 45:
+                continue
+            r = difflib.SequenceMatcher(None, a, b).ratio()
+            head = difflib.SequenceMatcher(None, a, b[:len(a)]).ratio() if len(b) >= len(a) else 0
+            if r >= 0.6 or (len(a) >= 2 and head >= 0.75) or (len(a) <= 3 and b[:len(a)] == a):
+                drop = True; break
+        if not drop:
+            keep.append(sents[i])
+    return keep
+
+def speech_keep(info):
+    """Intervals to keep for a talking clip + the words inside them."""
+    pad, gap = CFG["keep_pad_s"], CFG["pause_cut_s"]
+    if info["words"]:
+        sents = dedupe_sentences(sentences(drop_repeats(drop_fillers(info["words"]))))
+        words = [w for s_ in sents for w in s_]
+        spans = []
+        for p in phrases_from_words(words, gap):
+            spans.append([max(0.0, p[0]["s"] - pad), min(info["dur"], p[-1]["e"] + pad)])
+    else:
+        words = []
+        spans = [[max(0.0, s - pad), min(info["dur"], e + pad)] for s, e in info["vad"] if e - s >= 0.4]
+    merged = []
+    for s_ in spans:
+        if merged and s_[0] - merged[-1][1] <= 0.02:
+            merged[-1][1] = max(merged[-1][1], s_[1])
+        else:
+            merged.append(list(s_))
+    merged = [m for m in merged if m[1] - m[0] >= 0.25]
+    return [(round(a, 2), round(b, 2)) for a, b in merged], words
+
+def screen_keep(info, a, b):
+    """Screen recordings: keep active seconds, cut idle runs longer than idle_cut_s."""
+    mot = info.get("motion", [])
+    vad = info.get("vad", [])
+    def active(t):
+        i = int(t * 2)
+        m = max(mot[max(0, i - 1):i + 2] or [0])
+        sp = any(s <= t <= e for s, e in vad)
+        return m > 1.2 or sp
+    keep, t, step = [], a, 0.5
+    cur = None; idle = 0.0
+    while t < b:
+        if active(t):
+            if cur is None:
+                cur = [t, t + step]
+            else:
+                cur[1] = t + step
+            idle = 0.0
+        else:
+            idle += step
+            if cur is not None and idle <= CFG["idle_cut_s"]:
+                cur[1] = t + step
+            elif cur is not None:
+                keep.append(cur); cur = None
+        t += step
+    if cur:
+        keep.append(cur)
+    return [(round(x, 2), round(min(y, b), 2)) for x, y in keep if y - x >= 1.0] or [(a, b)]
+
+def total_len(iv):
+    return sum(x[-1] - x[-2] for x in iv)
+
+# ------------------------------------------------------------------ takes
+def group_takes(infos):
+    """Clips with very similar text are takes of the same script -> groups (lists of indices)."""
+    n = len(infos); parent = list(range(n))
+    def f(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]; x = parent[x]
+        return x
+    texts = [" ".join(norm_word(w["w"]) for w in i.get("words", [])) for i in infos]
+    for i in range(n):
+        for j in range(i + 1, n):
+            if len(texts[i]) > 30 and len(texts[j]) > 30:
+                r = difflib.SequenceMatcher(None, texts[i], texts[j]).ratio()
+                if r >= 0.55:
+                    parent[f(i)] = f(j)
+    groups = {}
+    for i in range(n):
+        groups.setdefault(f(i), []).append(i)
+    return list(groups.values())
+
+def take_score(info, keep, words):
+    """Higher = better take: complete, fluent, confident speech, few cuts."""
+    if not info["words"]:
+        return total_len(keep)
+    raw = info["words"]
+    hes = max(0, len(raw) - len(words))
+    conf = sum(w.get("p", 0.8) for w in words) / max(1, len(words))
+    ends = 1 if words and re.search(r"[.!?\u2026]$", words[-1]["w"]) else 0
+    return len(words) * 1.0 + conf * 20 - hes * 1.5 - max(0, len(keep) - 6) * 0.5 + ends * 3
+
+def take_why(info, words, best_info, best_words):
+    why = []
+    if len(words) < len(best_words) * 0.85:
+        why.append("неполный (договорил меньше)")
+    if len(info["words"]) - len(words) > len(best_info["words"]) - len(best_words) + 2:
+        why.append("больше заминок и повторов")
+    c = lambda ws: sum(w.get("p", 0.8) for w in ws) / max(1, len(ws))
+    if c(words) + 0.04 < c(best_words):
+        why.append("менее чёткая речь")
+    if words and not re.search(r"[.!?\u2026]$", words[-1]["w"]):
+        why.append("оборван в конце")
+    return ", ".join(why) or "чуть хуже по сумме"
+
+# ------------------------------------------------------------------ choosing reels
+def split_highlights(keep, words, info):
+    """Long cleaned takes -> best highlight windows that start/end at phrase borders."""
+    lo, hi = CFG["highlight_min_s"], CFG["highlight_max_s"]
+    db = info.get("db", [])
+    def energy(a, b):
+        seg = db[int(a * 10):int(b * 10)]
+        return sum(seg) / max(1, len(seg)) if seg else -60
+    cands = []
+    for i in range(len(keep)):
+        t = 0.0
+        for j in range(i, len(keep)):
+            t += keep[j][1] - keep[j][0]
+            if t > hi:
+                break
+            if t >= lo:
+                part = keep[i:j + 1]
+                nwords = sum(1 for w in words if any(a <= w["s"] < b for a, b in part))
+                sc = nwords / t * 3 + (energy(part[0][0], part[-1][1]) + 60) / 10 + min(t, 35) / 10
+                cands.append((sc, i, j))
+    cands.sort(reverse=True)
+    chosen = []
+    for sc, i, j in cands:
+        if all(j < a or i > b for a, b in chosen):
+            chosen.append((i, j))
+        if len(chosen) >= CFG["n_reels"]:
+            break
+    return [keep[i:j + 1] for i, j in sorted(chosen)]
+
+def screen_highlights(info):
+    mot = info.get("motion", []); n = len(mot)
+    if n == 0:
+        return [[(0, info["dur"])]]
+    L = int(min(CFG["highlight_max_s"], max(CFG["highlight_min_s"], info["dur"])) * 2)
+    if n <= L:
+        return [screen_keep(info, 0, info["dur"])]
+    pref = [0.0]
+    for m in mot:
+        pref.append(pref[-1] + min(m, 20))
+    wins = sorted(((pref[i + L] - pref[i], i) for i in range(0, n - L + 1, 4)), reverse=True)
+    chosen = []
+    for sc, i in wins:
+        if all(i + L <= a or i >= b for a, b in chosen):
+            chosen.append((i, i + L))
+        if len(chosen) >= CFG["n_reels"]:
+            break
+    return [screen_keep(info, a / 2, b / 2) for a, b in sorted(chosen)]
+
+LANG_NAMES = {"ru": "Russian", "uk": "Ukrainian", "fr": "French", "de": "German", "es": "Spanish", "pt": "Portuguese", "it": "Italian"}
+
+def translate_sentences(llm, texts, lang):
+    """Sentences -> natural spoken English (local model). Returns list (same length) or None."""
+    if not (llm and llm.ok) or not texts:
+        return None
+    src = LANG_NAMES.get(lang, "the original language")
+    system = ("You translate what a music producer says on camera into natural, confident spoken English for "
+              "Instagram subtitles. Keep the meaning, keep it short and punchy, no filler words, no quotes. "
+              "Keep music terms as producers say them (Ableton, kick, sidechain, mixdown, preset, template, mic). "
+              "Answer with ONE JSON object only." + lessons_text("translate"))
+    out = []
+    for k in range(0, len(texts), 10):
+        part = texts[k:k + 10]
+        user = (f"Translate from {src}. {len(part)} lines:\n" +
+                "\n".join(f"{i + 1}. {t}" for i, t in enumerate(part)) +
+                f'\nReturn {{"en": [exactly {len(part)} strings, same order]}}')
+        try:
+            d = llm.json_call(system, user, max_tokens=900)
+            en = [str(x).strip() for x in (d.get("en") or [])]
+            if len(en) != len(part):
+                raise RuntimeError(f"got {len(en)} lines for {len(part)}")
+            out += en
+        except Exception as e:
+            log("  translation failed:", e)
+            return None
+    return out
+
+def whisper_translate(info):
+    """Fallback without LM Studio: Whisper's own speech->English (segment timing)."""
+    if _WHISPER is None:
+        return []
+    try:
+        a = load_audio16k(info["file"])
+        segs, _ = _WHISPER.transcribe(a, task="translate", language=info.get("lang") or None, vad_filter=True)
+        words = []
+        for sg in segs:
+            ws = sg.text.split()
+            if not ws:
+                continue
+            step = (sg.end - sg.start) / len(ws)
+            for i, w in enumerate(ws):
+                words.append({"w": w, "s": round(sg.start + i * step, 2), "e": round(sg.start + (i + 1) * step, 2), "p": 0.8})
+        return words
+    except Exception as e:
+        log("  whisper translate failed:", e); return []
+
+def english_subtitles(llm, info, keep, words):
+    """Output-time English words for the subtitles + English text for the copy. (None, "") if not needed."""
+    lang = (info.get("lang") or "").lower()
+    if CFG.get("sub_language") != "en" or not words or lang in ("", "en"):
+        return None, ""
+    sents = sentences(words)
+    texts = [" ".join(w["w"] for w in s_) for s_ in sents]
+    en = translate_sentences(llm, texts, lang)
+    if en is None:
+        ww = whisper_translate(info)
+        if not ww:
+            return None, ""
+        log("  subtitles: Whisper translation (LM Studio unavailable)")
+        return map_words(keep, ww), " ".join(w["w"] for w in ww)
+    out = []
+    for s_, e_txt in zip(sents, en):
+        ow = map_words(keep, s_)
+        ew = e_txt.split()
+        if not ow or not ew:
+            continue
+        st, en_t = ow[0]["s"], ow[-1]["e"]
+        weights = [len(w) + 2 for w in ew]; tot = sum(weights); t = st
+        for w, wt in zip(ew, weights):
+            d = (en_t - st) * wt / tot
+            out.append({"w": w, "s": round(t, 2), "e": round(t + d, 2)}); t += d
+    log(f"  subtitles: translated {len(sents)} sentences {lang}->en (local model)")
+    return out, " ".join(en)
+
+def words_in(keep, words):
+    return [w for w in words if any(a <= (w["s"] + w["e"]) / 2 <= b for a, b in keep)]
+
+# ------------------------------------------------------------------ copy (hooks, captions)
+def heuristic_copy(text, mode):
+    ws = text.split()
+    hook = " ".join(ws[:6]).rstrip(",.;:") if ws else ("Watch this Ableton trick" if mode == "screen" else "Watch this")
+    alt = " ".join(ws[:4]).rstrip(",.;:") + "…" if len(ws) > 4 else "You need to hear this"
+    return {"hooks": [hook, alt], "caption": (text[:180] + ("…" if len(text) > 180 else "")) if text else "",
+            "hashtags": CFG["hashtags"], "src": "heuristic",
+            "rubric": (CFG["rubric_default"] if CFG["template"] == "pml" else "") if CFG["rubric"] == "auto" else CFG["rubric"]}
+
+def write_copy(llm, text, mode, frames_desc):
+    base = heuristic_copy(text, mode)
+    if not (llm and llm.ok):
+        return base
+    system = ("You write Instagram Reels copy for Solid Sound Studio, a studio for electronic music producers. "
+              "Audience: producers 25-45. Tone: confident, producer-to-producer, no hype words. "
+              "STRICT RULE: hooks and caption must be about exactly what the speaker says in the transcript "
+              "(the topic of THIS video). Never mention templates, presets, products or genres unless the "
+              "speaker mentions them. Always answer with ONE JSON object only." + lessons_text("copy"))
+    rub = CFG["rubrics"] if CFG["rubric"] == "auto" else [CFG["rubric"] or ""]
+    user = ("Video transcript (may be in any language): " + (text[:1500] or "(no speech)") +
+            ("\nWhat is on screen: " + frames_desc[:400] if frames_desc else "") +
+            "\nFirst find the topic of this video in the transcript, then write in English about that topic only:\n"
+            '{"hooks": ["2 different on-screen hooks, max 6 words each, curiosity or bold claim"], '
+            '"caption": "2 sentences: value + a question to the viewer", '
+            '"hashtags": "5-7 precise hashtags", '
+            '"rubric": "one of ' + json.dumps(rub, ensure_ascii=False) + ' or empty"}')
+    try:
+        d = llm.json_call(system, user)
+        hooks = [h.strip().strip('"') for h in (d.get("hooks") or []) if isinstance(h, str) and h.strip()]
+        hooks = [" ".join(h.split()[:7]) for h in hooks][:2]
+        if not hooks:
+            raise RuntimeError("no hooks")
+        while len(hooks) < 2:
+            hooks.append(base["hooks"][len(hooks)])
+        rubric = d.get("rubric", "") if CFG["rubric"] == "auto" else CFG["rubric"]
+        if rubric not in CFG["rubrics"]:
+            rubric = base["rubric"]
+        tags = d.get("hashtags", "")
+        if isinstance(tags, list):
+            tags = " ".join(str(t) for t in tags)
+        tags = " ".join(t if t.startswith("#") else "#" + t for t in re.findall(r"#?[\w]+", str(tags)))
+        return {"hooks": hooks, "caption": str(d.get("caption", ""))[:400] or base["caption"],
+                "hashtags": tags or CFG["hashtags"], "rubric": rubric, "src": "local model"}
+    except Exception as e:
+        log("  local model copy failed (using heuristic):", e)
+        return base
+
+# ------------------------------------------------------------------ subtitles (ASS)
+def ass_color(hexrgb, alpha=0):
+    r, g, b = hexrgb[0:2], hexrgb[2:4], hexrgb[4:6]
+    return f"&H{alpha:02X}{b}{g}{r}".upper()
+
+def ass_time(t):
+    t = max(0.0, t); h = int(t // 3600); m = int(t % 3600 // 60); s = t % 60
+    return f"{h}:{m:02d}:{s:05.2f}"
+
+def ass_text(s):
+    return s.replace("\\", "").replace("{", "(").replace("}", ")").replace("\n", " ")
+
+def wrap2(text, maxc):
+    ws, lines, cur = text.split(), [], ""
+    for w in ws:
+        if cur and len(cur) + 1 + len(w) > maxc:
+            lines.append(cur); cur = w
+        else:
+            cur = (cur + " " + w).strip()
+    if cur:
+        lines.append(cur)
+    return "\\N".join(lines)
+
+def wrap_max2(text, lo, hi):
+    """Wrap into at most 2 lines (the narrowest width that fits), so a label never grows into the face."""
+    for m in range(lo, hi + 1):
+        w = wrap2(text, m)
+        if w.count("\\N") <= 1:
+            return w
+    return wrap2(text, hi)
+
+def sub_font():
+    """Captions in the Submagic / Hormozi look need a heavy font."""
+    if CFG.get("caption_style", "pop") == "pop" and CFG["sub_font"] == "auto":
+        if os.name == "nt" and os.path.isfile(r"C:\Windows\Fonts\ariblk.ttf"):
+            return "Arial Black"
+    return font_name()
+
+def font_name():
+    if CFG["sub_font"] != "auto":
+        return CFG["sub_font"]
+    return "Arial" if os.name == "nt" else "DejaVu Sans"
+
+def build_ass(path, total, out_words, hook, rubric, cta):
+    acc = CFG["accent"]
+    fn = font_name()
+    pop = CFG.get("caption_style", "pop") == "pop"
+    sz = CFG["sub_size"] - (4 if pop and sub_font() == "Arial Black" else 0)
+    lines = ["[Script Info]", "ScriptType: v4.00+", "PlayResX: 1080", "PlayResY: 1920", "WrapStyle: 0",
+             "ScaledBorderAndShadow: yes", "", "[V4+ Styles]",
+             "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, "
+             "Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
+             f"Style: Sub,{sub_font()},{sz},&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,{8 if pop else 7},{3 if pop else 2},2,70,70,{int(CFG['sub_margin_v'])},1",
+             f"Style: Hook,{fn},{int(CFG['hook_size'])},&H00FFFFFF,&H00FFFFFF,&H00000000,&H28140B0B,-1,0,0,0,100,100,0,0,3,16,0,8,80,80,{int(CFG['hook_margin'])},1",
+             f"Style: Rubric,{fn},46,{ass_color('141210')},&H00FFFFFF,{ass_color(acc)},&H00000000,-1,0,0,0,100,100,3,0,3,14,0,8,80,80,{int(CFG['rubric_margin'])},1",
+             f"Style: Cta,{fn},58,{ass_color(acc)},&H00FFFFFF,&H00000000,&H20140B0B,-1,0,0,0,100,100,0,0,3,18,0,2,90,90,{int(CFG['cta_margin'])},1",
+             "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
+    hs = CFG["hook_seconds"]
+    if CFG["subtitles"] and out_words:
+        n = max(1, CFG["sub_words"])
+        chunks, cur = [], []
+        for w in out_words:
+            chars = sum(len(x["w"]) + 1 for x in cur) + len(w["w"])
+            if cur and (len(cur) >= n or chars > (14 if pop else 17) or w["s"] - cur[-1]["e"] > 0.6):
+                chunks.append(cur); cur = []
+            cur.append(w)
+        if cur:
+            chunks.append(cur)
+        for ci, ch in enumerate(chunks):
+            nxt = chunks[ci + 1][0]["s"] if ci + 1 < len(chunks) else total
+            for k, w in enumerate(ch):
+                st = w["s"]
+                en = ch[k + 1]["s"] if k + 1 < len(ch) else min(w["e"] + 0.15, nxt)   # never two caption lines at once
+                if st < hs and hook:
+                    st = max(st, 0.0)
+                parts = []
+                for m, x in enumerate(ch):
+                    t = ass_text(x["w"]).upper()
+                    if m == k and pop:      # active word: accent colour + bigger (Submagic / Hormozi style)
+                        parts.append("{\\c" + ass_color(acc) + "\\fscx114\\fscy114}" + t + "{\\c&H00FFFFFF&\\fscx100\\fscy100}")
+                    elif m == k:
+                        parts.append("{\\c" + ass_color(acc) + "}" + t + "{\\c&H00FFFFFF&}")
+                    else:
+                        parts.append(t)
+                # a new group of words pops in (70% -> 100% in 0.1 s)
+                pos = "{\\fscx70\\fscy70\\t(0,100,\\fscx100\\fscy100)}" if (pop and k == 0) else ""
+                lines.append(f"Dialogue: 1,{ass_time(st)},{ass_time(max(en, st + 0.08))},Sub,,0,0,0,,{pos}" + " ".join(parts))
+    if hook:
+        lines.append(f"Dialogue: 2,{ass_time(0)},{ass_time(min(hs, total))},Hook,,0,0,0,,{{\\fad(0,200)}}" + wrap_max2(ass_text(hook.upper()), 17, 26))
+    if rubric:
+        # pml template: the rubric label stays on screen for the whole reel (series recognition)
+        r_end = total + 1 if CFG["template"] == "pml" else min(hs, total)
+        lines.append(f"Dialogue: 3,{ass_time(0)},{ass_time(r_end)},Rubric,,0,0,0,," + ass_text(rubric.upper()))
+    if cta and total > CFG["cta_seconds"] + 3:
+        lines.append(f"Dialogue: 4,{ass_time(total - CFG['cta_seconds'])},{ass_time(total + 1)},Cta,,0,0,0,,{{\\fad(200,0)}}" + wrap_max2(ass_text(cta), 20, 28))
+    open(path, "w", encoding="utf-8").write("\n".join(lines) + "\n")
+
+# ------------------------------------------------------------------ render
+def cta_for(copy):
+    if (copy.get("cta") or "").strip():
+        return copy["cta"].strip()
+    return CFG["cta"]   # always the same end card: follow / like / save
+
+def pick_music():
+    if CFG["music"] in ("", "off", False, None):
+        return None
+    d = os.path.join(ASSETS, "music")
+    if CFG["music"] != "auto":
+        return CFG["music"] if os.path.isfile(CFG["music"]) else None
+    if os.path.isdir(d):
+        fs = sorted(f for f in os.listdir(d) if f.lower().endswith((".mp3", ".wav", ".m4a", ".aac", ".flac")))
+        if fs:
+            return os.path.join(d, fs[int(time.time()) % len(fs)])
+    return None
+
+def speech_level(info):
+    db = sorted(info.get("db") or [])
+    if not db:
+        return None
+    top = db[int(len(db) * 0.6):]
+    return top[len(top) // 2] if top else None
+
+def plan_broll(segs, brolls):
+    """{segment index: (broll info, start in broll, start in segment, length)} - cutaways over long speech pieces."""
+    plan = {}
+    if not CFG.get("broll") or not brolls:
+        return plan
+    pool = sorted([b for b in brolls if b.get("dur", 0) >= 1.5 and b.get("w", 0) <= b.get("h", 1)],
+                  key=lambda b: -sum((b.get("motion") or [0])))
+    if not pool:
+        return plan
+    d = float(CFG.get("broll_len_s", 2.0)); every = float(CFG.get("broll_every_s", 9))
+    t, last, k = 0.0, -99.0, 0
+    for i, (_, a, b) in enumerate(segs):
+        L = b - a
+        off = 0.8
+        if t + off >= 3.2 and L >= d + 1.6 and t + off - last >= every:
+            br = pool[k % len(pool)]
+            bd = min(d, br["dur"] - 0.2)
+            if bd >= 1.2:
+                bs = max(0.0, min(br["dur"] - bd - 0.1, br["dur"] * 0.35)) if k < len(pool) else max(0.0, br["dur"] - bd - 0.1)
+                plan[i] = (br, round(bs, 2), off, round(bd, 2))
+                last = t + off; k += 1
+        t += L
+    return plan
+
+def render(info, keep, out_words, copy, hook, out_path):
+    """keep: [(a, b)] of one clip, or [(info, a, b)] segments from several clips (project)."""
+    os.makedirs(WORK, exist_ok=True)
+    segs = [(x if len(x) == 3 else (info, x[0], x[1])) for x in keep]
+    if segs and CFG.get("end_hold_s", 0.8):          # do not stop on the last syllable: let the last word ring out
+        li, la, lb = segs[-1]
+        segs[-1] = (li, la, min(li.get("dur", lb), lb + CFG.get("end_hold_s", 0.8)))
+    mode = info["mode"]
+    has_audio = any(sg[0]["audio"] for sg in segs)
+    total = round(sum(b - a for _, a, b in segs), 3)
+    tag = hashlib.md5(out_path.encode()).hexdigest()[:8]
+    ass_name = f"subs_{tag}.ass"
+    build_ass(os.path.join(WORK, ass_name), total, out_words, hook, copy.get("rubric", ""), cta_for(copy))
+    # pass 1: every kept piece -> its own 1080x1920 intermediate (low memory for any source length)
+    z = CFG["punch_in"] if mode == "camera" else 1.0
+    pieces = []
+    zoomed, last_toggle, t_out = False, -99.0, 0.0
+    broll_plan = plan_broll(segs, info.get("_broll") or []) if mode == "camera" else {}
+    look = grade_match([sg[0] for sg in segs]) if (mode == "camera" and CFG.get("auto_grade", True)
+                                                   and CFG.get("grade_match", True)) else {}
+    def cam_vf(vinfo, zi):
+        W2, H2 = int(1080 * zi) // 2 * 2, int(1920 * zi) // 2 * 2
+        fx = (W2 - 1080) // 2
+        fy = int((H2 - 1920) * 0.35)        # zoom towards the face (upper third)
+        gr = look.get(vinfo["file"], vinfo.get("grade")) if CFG.get("grade_match", True) else vinfo.get("grade")
+        return (grade_filter(gr) + f"scale={W2}:{H2}:force_original_aspect_ratio=increase,crop={W2}:{H2},"
+                f"crop=1080:1920:{fx}:{fy},setsar=1,fps=30,format=yuv420p")
+    def piece(sinfo, a, b, vf, fade_in=True, fade_out=True, vsrc=None, vstart=0.0):
+        pf = os.path.join(WORK, f"p_{tag}_{len(pieces):03d}.mkv")
+        # whole frames only: video and audio of every piece end at the same instant -> no gaps/clicks at the joins
+        b = a + max(1, round((b - a) * 30)) / 30.0
+        src = sinfo["file"]
+        if vsrc:      # picture from a cutaway clip, sound from the speech clip
+            cmd = [FFMPEG, "-v", "error", "-y", "-ss", f"{vstart:.3f}", "-i", vsrc, "-ss", f"{a:.3f}", "-i", src,
+                   "-map", "0:v", "-map", "1:a" if sinfo["audio"] else "0:a?"]
+        else:
+            cmd = [FFMPEG, "-v", "error", "-y", "-ss", f"{a:.3f}", "-i", src]
+            if has_audio and not sinfo["audio"]:
+                cmd += ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-map", "0:v", "-map", "1:a", "-shortest"]
+        cmd += ["-t", f"{b - a:.3f}", "-vf", vf]
+        if has_audio:
+            lvl = speech_level(sinfo) if sinfo["audio"] else None
+            gain = 0.0 if lvl is None else max(-12.0, min(18.0, -20.0 - lvl))   # clips recorded at different levels sound even
+            af = f"aresample=48000,volume={gain:.1f}dB,apad,atrim=0:{b - a:.4f}"
+            if fade_in:
+                af += ",afade=t=in:d=0.03:curve=qsin"
+            if fade_out:
+                af += f",afade=t=out:st={max(0, b - a - 0.04):.4f}:d=0.04:curve=qsin"
+            cmd += ["-af", af, "-c:a", "pcm_s16le", "-ac", "2"]
+        else:
+            cmd += ["-an"]
+        cmd += ["-c:v", "libx264", "-preset", CFG.get("piece_preset", "veryfast"), "-crf", str(CFG.get("piece_crf", 14)), pf]
+        r = run(cmd)
+        if r.returncode != 0:
+            raise RuntimeError(f"piece {len(pieces)}: " + r.stderr[-800:])
+        pieces.append(pf)
+    t_r = time.time()
+    sfx_ev = []
+    for i, (sinfo, a, b) in enumerate(segs):
+        if i and i % 3 == 0:
+            status(3, 4, "рендер: нарезка кусков", i, len(segs), (time.time() - t_r) / i * (len(segs) - i) + 60)
+        src = sinfo["file"]; cents = sinfo.get("cent", [])
+        if mode == "camera":
+            # change framing only where a real chunk was removed or another clip starts (hides the jump)
+            big = i > 0 and (segs[i - 1][0]["file"] != src or a - segs[i - 1][2] >= CFG["zoom_cut_min_s"])
+            if big and z > 1.0 and t_out - last_toggle >= CFG["zoom_every_s"]:
+                zoomed = not zoomed; last_toggle = t_out
+                sfx_ev.append((t_out, "whoosh"))
+            zi = z if zoomed else 1.0
+            vf = cam_vf(sinfo, zi)
+            if i in broll_plan:
+                br, bs, off, bd = broll_plan[i]
+                m1, m2 = a + off, a + off + bd
+                sfx_ev.append((t_out + off, "whoosh"))
+                piece(sinfo, a, m1, vf, True, False)
+                piece(sinfo, m1, m2, cam_vf(br, 1.0), False, False, vsrc=br["file"], vstart=bs)
+                piece(sinfo, m2, b, vf, False, True)
+                t_out += b - a
+                continue
+        else:
+            # zoom into the area where things move (knobs, devices) over a blurred full frame
+            seg = cents[int(a * 2):int(b * 2) + 1] or [(0.5, 0.5)]
+            cx = sorted(c[0] for c in seg)[len(seg) // 2]; cy = sorted(c[1] for c in seg)[len(seg) // 2]
+            zz = 1.45
+            cw, chh = int(1920 / zz) // 2 * 2, int(1080 / zz) // 2 * 2
+            x0 = int(min(max(cx * 1920 - cw / 2, 0), 1920 - cw)); y0 = int(min(max(cy * 1080 - chh / 2, 0), 1080 - chh))
+            vf = ("scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30,"
+                  f"split[sa][sb];[sa]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:2,"
+                  f"eq=brightness=-0.18[bg];[sb]crop={cw}:{chh}:{x0}:{y0},scale=1080:-2[fg];"
+                  f"[bg][fg]overlay=(W-w)/2:(H-h)/2-80,format=yuv420p")
+        piece(sinfo, a, b, vf)
+        t_out += b - a
+    if broll_plan:
+        log(f"    cutaways: {len(broll_plan)} ({', '.join(v[0]['name'] for v in broll_plan.values())})")
+    lst = os.path.join(WORK, f"list_{tag}.txt")
+    open(lst, "w", encoding="utf-8").write("".join(f"file '{os.path.basename(p)}'\n" for p in pieces))
+    # pass 2: join + design + sound
+    status(3, 4, "рендер: сборка, субтитры, звук (последний этап, ≈1–3 мин)")
+    parts = []
+    last = "[0:v]"
+    inputs = ["-f", "concat", "-safe", "0", "-i", os.path.basename(lst)]
+    idx = 1
+    logo = os.path.join(ASSETS, "logo.png")
+    if CFG["logo"] and os.path.isfile(logo):
+        inputs += ["-i", logo]
+        parts.append(f"[{idx}:v]scale=130:-1,format=rgba,colorchannelmixer=aa=0.9[lg]")
+        parts.append(f"{last}[lg]overlay=W-w-48:70[wl]"); last = "[wl]"; idx += 1
+    if CFG["progress_bar"]:
+        inputs += ["-f", "lavfi", "-i", f"color=c=0x{CFG['accent']}:s=1080x10:r=30:d={total + 0.5:.2f}"]
+        parts.append(f"{last}[{idx}:v]overlay=x='-w+w*t/{max(total, 0.1):.3f}':y=0:shortest=1[pb]"); last = "[pb]"; idx += 1
+    fontsdir = "C:/Windows/Fonts" if os.name == "nt" else "/usr/share/fonts"
+    parts.append(f"{last}ass={ass_name}:fontsdir='{ffesc(fontsdir)}',format=yuv420p[vout]")
+    music = pick_music() if has_audio else None
+    if has_audio:
+        chain = "[0:a]"
+        if CFG["voice_chain"] and (out_words or mode == "camera"):
+            # voice mix: rumble off, mud -2 dB, presence +2.5 dB, harsh top -1.5 dB, gentle compression, safety limiter
+            parts.append("[0:a]highpass=f=85,afftdn=nf=-25,equalizer=f=250:t=q:w=1.2:g=-2.5,"
+                         "equalizer=f=3200:t=q:w=1.0:g=2.5,highshelf=f=10000:g=1.5,"
+                         "acompressor=threshold=-22dB:ratio=3.5:attack=8:release=120:makeup=3,alimiter=limit=0.95[cav]")
+            chain = "[cav]"
+        if music:
+            inputs += ["-stream_loop", "-1", "-i", music]
+            # music sits UNDER the voice: low cut, a dip where speech lives, fades, ducking by the voice
+            parts.append(f"[{idx}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{total:.3f},asetpts=PTS-STARTPTS,"
+                         f"highpass=f=40,equalizer=f=2500:t=q:w=1.0:g=-4,volume={CFG['music_db']}dB,"
+                         f"afade=t=in:d=1.5,afade=t=out:st={max(0.0, total - 2.5):.3f}:d=2.5[mus]")
+            if CFG.get("music_duck", False):
+                parts.append(f"{chain}asplit[vo1][vo2]")
+                parts.append("[mus][vo2]sidechaincompress=threshold=0.025:ratio=8:attack=15:release=400[duck]")
+                parts.append("[vo1][duck]amix=inputs=2:duration=first:normalize=0[mix]")
+            else:                       # constant bed under the voice (PML style), no pumping
+                parts.append(f"{chain}[mus]amix=inputs=2:duration=first:normalize=0[mix]")
+            chain = "[mix]"; idx += 1
+        if CFG.get("sfx", True):
+            if hook:
+                sfx_ev.append((0.05, "pop"))
+            if total > CFG["cta_seconds"] + 3:
+                sfx_ev.append((total - CFG["cta_seconds"], "ding"))
+            sfx_wav = os.path.join(WORK, f"sfx_{tag}.wav")
+            try:
+                make_sfx_track(sfx_wav, total, [e for e in sfx_ev if e[1] != "whoosh" or CFG.get("sfx_whoosh", False)])
+                inputs += ["-i", os.path.basename(sfx_wav)]
+                parts.append(f"[{idx}:a]aresample=48000,aformat=channel_layouts=stereo,volume={CFG.get('sfx_db', -14)}dB[sfx]")
+                parts.append(f"{chain}[sfx]amix=inputs=2:duration=first:normalize=0[wsfx]")
+                chain = "[wsfx]"; idx += 1
+                pieces.append(sfx_wav)          # removed with the temp files
+            except Exception as e:
+                log("    sfx skipped:", repr(e)[:100])
+        parts.append(f"{chain}loudnorm=I=-14:TP=-1.5:LRA=9,alimiter=limit=0.88:level=disabled[aout]")
+    cmd = [FFMPEG, "-v", "error", "-y"] + inputs + ["-filter_complex", ";".join(parts), "-map", "[vout]"]
+    if has_audio:
+        cmd += ["-map", "[aout]", "-c:a", "aac", "-b:a", "192k", "-ar", "48000"]
+    cmd += ["-c:v", "libx264", "-preset", CFG["preset"], "-crf", str(CFG["crf"]), "-r", "30",
+            "-t", f"{total:.3f}", "-movflags", "+faststart", os.path.abspath(out_path)]
+    r = run(cmd, cwd=WORK)
+    for f in pieces + [lst, os.path.join(WORK, ass_name)]:
+        try:
+            os.remove(f)
+        except Exception:
+            pass
+    if r.returncode != 0:
+        raise RuntimeError(r.stderr[-1500:])
+    return total
+
+def make_sfx_track(path, total, events, sr=48000):
+    """Sound design of short-form editors (CapCut / Submagic): whoosh on framing changes and cutaways, pop when a title
+    appears, a soft ding on the end card. Synthesised here - no downloads, no licences."""
+    import numpy as np, wave
+    rng = np.random.default_rng(7)
+    def whoosh(d=0.38):
+        n = int(sr * d); t = np.arange(n) / sr
+        noise = rng.standard_normal(n)
+        out = np.zeros(n); y = 0.0
+        a_ = 0.02 + 0.5 * np.sin(np.pi * t / d) ** 2            # brighter in the middle = sweep
+        for i in range(n):
+            y += a_[i] * (noise[i] - y); out[i] = y
+        return out * np.sin(np.pi * t / d) ** 1.5
+    def pop(d=0.09):
+        n = int(sr * d); t = np.arange(n) / sr
+        f = 700 * np.exp(-t * 18) + 180
+        return np.sin(2 * np.pi * np.cumsum(f) / sr) * np.exp(-t * 45)
+    def ding(d=0.7):
+        n = int(sr * d); t = np.arange(n) / sr
+        return (np.sin(2 * np.pi * 1318.5 * t) + 0.5 * np.sin(2 * np.pi * 1975.5 * t)) * np.exp(-t * 6) * 0.6
+    snd = {"whoosh": whoosh(), "pop": pop(), "ding": ding()}
+    for k in snd:
+        snd[k] = snd[k] / (np.max(np.abs(snd[k])) + 1e-9)
+    buf = np.zeros(int(sr * (total + 1)))
+    for t0, kind in events:
+        x = snd.get(kind)
+        if x is None:
+            continue
+        i0 = int(max(0.0, t0 - (0.18 if kind == "whoosh" else 0.0)) * sr)   # whoosh peaks on the cut
+        j = min(len(buf), i0 + len(x)); buf[i0:j] += x[:j - i0]
+    buf = np.clip(buf * 0.5, -1, 1)
+    pcm = (buf * 32767).astype("<i2")
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(pcm.tobytes())
+
+def review_sheet(video, out_jpg, total):
+    fps = 8 / max(total, 1)
+    run([FFMPEG, "-v", "error", "-y", "-i", video, "-vf", f"fps={fps:.4f},scale=216:-2,tile=8x1",
+         "-frames:v", "1", out_jpg])
+
+def check_output(path):
+    r = run([FFPROBE, "-v", "error", "-show_entries", "format=duration:stream=width,height", "-of", "json", path])
+    try:
+        j = json.loads(r.stdout)
+        st = [s for s in j["streams"] if s.get("width")][0]
+        return float(j["format"]["duration"]), st["width"], st["height"]
+    except Exception:
+        return 0, 0, 0
+
+# ------------------------------------------------------------------ main flow
+def map_words(keep, words):
+    """Source-time words -> output-time words (only those inside kept intervals)."""
+    out, off = [], 0.0
+    for a, b in keep:
+        for w in words:
+            mid = (w["s"] + w["e"]) / 2
+            if a <= mid <= b:
+                out.append({"w": w["w"], "s": round(off + max(w["s"], a) - a, 2), "e": round(off + min(w["e"], b) - a, 2)})
+        off += b - a
+    return out
+
+def frames_text(llm, info, keep):
+    if not (llm and llm.ok and llm.vision):
+        return ""
+    descs = []
+    for t in [keep[0][0] + 0.5, keep[len(keep) // 2][0] + 0.5]:
+        jpg = os.path.join(WORK, "frame.jpg")
+        run([FFMPEG, "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", info["file"], "-frames:v", "1", "-vf", "scale=640:-2", jpg])
+        if os.path.isfile(jpg):
+            try:
+                descs.append(llm.describe(jpg, info["mode"]))
+            except Exception as e:
+                log("  vision model failed:", e); break
+    return "; ".join(d for d in descs if d)
+
+REVIEW = os.path.join(WORK, "review")
+MODE_RUN = "normal"          # normal | draft | final
+
+# ---------- sentence-level script (what Claude reviews) ----------
+def sentence_lang(words, clip_lang=""):
+    """'ru' when the phrase is written in Cyrillic (Russian/Ukrainian), 'snd' for single-letter sound tests, else 'en'."""
+    txt = " ".join(w["w"] for w in words)
+    cyr = sum(1 for ch in txt if "\u0400" <= ch <= "\u04ff")
+    lat = sum(1 for ch in txt if "a" <= ch.lower() <= "z")
+    if cyr + lat == 0:
+        return clip_lang or "en"
+    if cyr and all(len(norm_word(w["w"])) <= 1 for w in words):
+        return "snd"                                  # б / п / в / м / ф ... = microphone sound test, not words
+    return "ru" if cyr > 0.25 * (cyr + lat) else "en"
+
+def sentence_records(info, dedupe=True):
+    """Every spoken sentence with: what was said, what is kept after cleaning, why something is dropped."""
+    recs = []
+    for i, s_ in enumerate(sentences(info["words"])):
+        clean = drop_repeats(drop_fillers(s_))
+        lg = sentence_lang(clean or s_, info.get("lang", ""))
+        foreign = bool(clean) and CFG.get("only_english", True) and lg == "ru"
+        recs.append({"id": i, "file": info["file"], "clip": info["name"], "lang": "en" if lg in ("en", "snd") else lg,
+                     "keep": bool(clean) and not foreign,
+                     "reason": "только заминки" if not clean else ("русская/украинская речь — не берём" if foreign else ""),
+                     "use_raw": False, "src": " ".join(w["w"] for w in s_),
+                     "clean": " ".join(w["w"] for w in clean), "en": "",
+                     "s": s_[0]["s"], "e": s_[-1]["e"], "_raw": s_, "_clean": clean})
+    if dedupe:
+        dedupe_records(recs)
+    return recs
+
+def dedupe_records(recs, ahead=8, max_gap_s=45, cross=False):
+    """Same sentence said again (re-take): keep the better attempt. cross=True: across clips of a project."""
+    if not CFG.get("dedupe_takes", True):
+        return
+    kept = [r for r in recs if r["keep"]]
+    toks = [[norm_word(w["w"]) for w in r["_clean"] if norm_word(w["w"])] for r in kept]
+    for i, a in enumerate(toks):
+        if not kept[i]["keep"]:
+            continue
+        for j in range(i + 1, min(len(toks), i + ahead)):
+            b = toks[j]
+            if not kept[j]["keep"] or not a or not b:
+                continue
+            if not cross and kept[j]["s"] - kept[i]["e"] > max_gap_s:
+                continue
+            r_ = difflib.SequenceMatcher(None, a, b).ratio()
+            head = difflib.SequenceMatcher(None, a, b[:len(a)]).ratio() if len(b) >= len(a) else 0
+            if r_ >= 0.6 or (len(a) >= 2 and head >= 0.75) or (len(a) <= 3 and b[:len(a)] == a):
+                si, sj = attempt_score(kept[i]), attempt_score(kept[j])
+                lose, win = (kept[i], kept[j]) if si <= sj + 0.5 else (kept[j], kept[i])
+                pick = judge_takes(kept[i], kept[j]) if abs(si - sj) <= CFG.get("take_judge_margin", 4.0) else None
+                if pick is not None:
+                    lose, win = (kept[i], kept[j]) if pick == 2 else (kept[j], kept[i])
+                lose["keep"] = False
+                where = f"{win['clip']} #{win['id']}" if cross else f"#{win['id']}"
+                lose["reason"] = f"неудачная попытка ({attempt_why(lose, win)}) — взята {where}"
+                if lose is kept[i]:
+                    break
+
+TAKE_JUDGE = {"llm": None, "calls": 0, "cache": None}
+
+def judge_takes(r1, r2):
+    """Local model chooses between two takes of the same sentence: meaning + how clean it was said.
+    Returns 1, 2 or None (model unavailable / limit reached -> the score decides). Decisions are cached on disk."""
+    llm = TAKE_JUDGE["llm"]
+    if not (llm and llm.ok and CFG.get("take_judge", True)):
+        return None
+    cp = os.path.join(CACHE, "takes.json")
+    if TAKE_JUDGE["cache"] is None:
+        try:
+            TAKE_JUDGE["cache"] = json.load(open(cp, encoding="utf-8"))
+        except Exception:
+            TAKE_JUDGE["cache"] = {}
+    t1, t2 = _ptxt(r1), _ptxt(r2)
+    key = hashlib.md5((t1 + "||" + t2).encode("utf-8")).hexdigest()
+    if key in TAKE_JUDGE["cache"]:
+        return TAKE_JUDGE["cache"][key]
+    if TAKE_JUDGE["calls"] >= CFG.get("take_judge_max", 30):
+        return None
+    TAKE_JUDGE["calls"] += 1
+    def facts(r):
+        hes = len(r["_raw"]) - len(r["_clean"])
+        conf = sum(w.get("p", 0.8) for w in r["_clean"]) / max(1, len(r["_clean"]))
+        done = "complete" if re.search(r"[.!?\u2026]$", r["_clean"][-1]["w"]) else "cut off"
+        return f"(hesitations removed: {hes}, clarity: {conf:.2f}, sentence {done})"
+    system = ("Two takes of the SAME sentence recorded for a short video. Choose the take a viewer should hear: "
+              "it says the idea fully and clearly, sounds natural and confident, has fewer hesitations and is not cut off. "
+              'Answer ONLY JSON: {"best": 1 or 2}')
+    user = f"1. {t1[:220]} {facts(r1)}\n2. {t2[:220]} {facts(r2)}"
+    try:
+        res = llm.json_call(system, user, max_tokens=40)
+        b = int(res.get("best"))
+        if b not in (1, 2):
+            return None
+    except Exception:
+        return None
+    TAKE_JUDGE["cache"][key] = b
+    try:
+        os.makedirs(CACHE, exist_ok=True)
+        json.dump(TAKE_JUDGE["cache"], open(cp, "w", encoding="utf-8"))
+    except Exception:
+        pass
+    return b
+
+def attempt_score(r):
+    """How good is one attempt of a sentence: complete, fluent, clear."""
+    raw, clean = r["_raw"], r["_clean"]
+    if not clean:
+        return -99
+    conf = sum(w.get("p", 0.8) for w in clean) / len(clean)
+    hes = len(raw) - len(clean)
+    complete = 1 if re.search(r"[.!?\u2026]$", clean[-1]["w"]) else 0
+    return len(clean) * 1.0 + conf * 6 - hes * 1.5 + complete * 2
+
+def attempt_why(lose, win):
+    why = []
+    if len(lose["_clean"]) < len(win["_clean"]) * 0.8:
+        why.append("оборвана / неполная")
+    if len(lose["_raw"]) - len(lose["_clean"]) > len(win["_raw"]) - len(win["_clean"]):
+        why.append("больше заминок")
+    cl = lambda r: sum(w.get("p", 0.8) for w in r["_clean"]) / max(1, len(r["_clean"]))
+    if cl(lose) + 0.05 < cl(win):
+        why.append("менее чётко")
+    return ", ".join(why) or "повтор"
+
+def rec_words(r):
+    return r["_raw"] if r.get("use_raw") else r["_clean"]
+
+def keep_from_recs(info, recs):
+    """Natural editing: keep speech blocks, cut only real pauses, retakes and long hesitations."""
+    pad, gap = CFG["keep_pad_s"], CFG["pause_cut_s"]
+    W, Rm = [], []
+    for r in recs:
+        if not r.get("keep"):
+            continue
+        ws = rec_words(r); W += ws
+        if not r.get("use_raw"):
+            kept_ids = {(w["s"], w["w"]) for w in ws}
+            Rm += [w for w in r["_raw"] if (w["s"], w["w"]) not in kept_ids]
+    W.sort(key=lambda w: w["s"]); Rm.sort(key=lambda w: w["s"])
+    if not W:
+        return [], []
+    allw = sorted(W + Rm, key=lambda w: w["s"])
+    lead, tail = max(pad, CFG.get("lead_pad_s", 0.25)), max(pad, CFG.get("tail_pad_s", 0.45))
+    every = sorted(info.get("words") or allw, key=lambda w: w["s"])
+    vad = info.get("vad") or []
+    spans = []
+    for p in phrases_from_words(allw, gap):
+        s0, e0, ls = p[0]["s"], p[-1]["e"], p[-1]["s"]
+        prev_e = max([w["e"] for w in every if w["s"] < s0 - 0.001 and w["e"] < e0], default=None)
+        next_s = min([w["s"] for w in every if w["s"] > ls + 0.001], default=None)
+        a_ = s0 - lead
+        if prev_e is not None:
+            a_ = max(a_, prev_e + 0.04)
+        a_ = max(0.0, min(a_, s0 - 0.02))
+        lim = (next_s - 0.04) if next_s is not None else info["dur"]
+        b_ = max(e0 + 0.05, min(e0 + tail, lim))
+        for vs, ve in vad:                              # the voice often rings on after Whisper's word end
+            if vs <= e0 + 0.05 <= ve and ve - e0 <= CFG.get("tail_ring_s", 1.2):
+                b_ = max(b_, min(ve + 0.08, lim))
+        spans.append([a_, min(info["dur"], b_)])
+    runs = []
+    # acoustic hesitations: voiced stretches between words that Whisper did not write down ("eee", "uhm")
+    dbl = info.get("db") or [] if CFG.get("hesit_cut", False) else []
+    if len(dbl) > 20:
+        import numpy as _np
+        fl = float(_np.percentile(dbl, 15)); pk = float(_np.percentile(dbl, 98))
+        thr_ = max(fl + 0.35 * (pk - fl), fl + 8)
+        ev = [(w["s"], w["e"]) for w in every]
+        bounds = [0.0] + [x for se in ev for x in se] + [info["dur"]]
+        for k in range(0, len(bounds) - 1, 2):
+            g0, g1 = bounds[k] + 0.08, bounds[k + 1] - 0.08       # gap between two words (or clip edge)
+            if g1 - g0 < CFG.get("hesit_min_s", 0.3):
+                continue
+            i0, i1 = int(g0 / 0.1), int(g1 / 0.1)
+            run0 = None
+            for i in range(i0, min(i1, len(dbl)) + 1):
+                on = i < min(i1, len(dbl)) and dbl[i] > thr_
+                if on and run0 is None:
+                    run0 = i
+                elif not on and run0 is not None:
+                    if (i - run0) * 0.1 >= CFG.get("hesit_min_s", 0.3):
+                        runs.append([run0 * 0.1, i * 0.1])
+                    run0 = None
+    for w in Rm:
+        if runs and w["s"] - runs[-1][1] < 0.15:
+            runs[-1][1] = max(runs[-1][1], w["e"])
+        else:
+            runs.append([w["s"], w["e"]])
+    runs.sort()
+    starts = [w["s"] for w in W]; ends = [w["e"] for w in W]
+    for rs, re_ in runs:
+        if re_ - rs < CFG["filler_cut_min_s"]:
+            continue
+        prev_end = max([e for e in ends if e <= rs + 0.01], default=None)
+        next_start = min([s_ for s_ in starts if s_ >= re_ - 0.01], default=None)
+        cs = max(rs, (prev_end + 0.06) if prev_end is not None else rs)
+        ce = min(re_, (next_start - 0.06) if next_start is not None else re_)
+        if ce - cs < 0.12:
+            continue
+        new = []
+        for a_, b_ in spans:
+            if ce <= a_ or cs >= b_:
+                new.append([a_, b_]); continue
+            if cs > a_:
+                new.append([a_, cs])
+            if ce < b_:
+                new.append([ce, b_])
+        spans = new
+    spans.sort()
+    merged = []
+    for s_ in spans:
+        if merged and s_[0] - merged[-1][1] <= 0.02:
+            merged[-1][1] = max(merged[-1][1], s_[1])
+        else:
+            merged.append(list(s_))
+    out = []
+    for m in merged:
+        if out and (m[1] - m[0] < CFG["min_piece_s"] or out[-1][1] - out[-1][0] < CFG["min_piece_s"]) and m[0] - out[-1][1] < 1.0:
+            out[-1][1] = m[1]
+        else:
+            out.append(m)
+    return [(round(a_, 2), round(b_, 2)) for a_, b_ in out if b_ - a_ >= 0.25], W
+
+def reel_windows(info, recs):
+    """Whole cleaned take if short enough, otherwise the best runs of consecutive sentences."""
+    keep, _ = keep_from_recs(info, recs)
+    if total_len(keep) <= CFG["max_reel_s"]:
+        return [recs]
+    lo, hi = CFG["highlight_min_s"], CFG["highlight_max_s"]
+    dur = [total_len(keep_from_recs(info, [r])[0]) if r["keep"] else 0 for r in recs]
+    cands = []
+    for i in range(len(recs)):
+        if not recs[i]["keep"]:
+            continue
+        t = nw = 0
+        for j in range(i, len(recs)):
+            t += dur[j]; nw += len(rec_words(recs[j])) if recs[j]["keep"] else 0
+            if t > hi:
+                break
+            if t >= lo and recs[j]["keep"]:
+                cands.append((nw / max(t, 1) * 3 + min(t, 35) / 10, i, j))
+    cands.sort(reverse=True)
+    chosen = []
+    for sc, i, j in cands:
+        if all(j < a or i > b for a, b in chosen):
+            chosen.append((i, j))
+        if len(chosen) >= CFG["n_reels"]:
+            break
+    return [recs[i:j + 1] for i, j in sorted(chosen)] or [recs]
+
+def segs_from_recs(infos_by_file, recs):
+    """Ordered recs (maybe from several clips) -> render segments [(info, a, b)] in the same order."""
+    segs, run, cur = [], [], None
+    def flush():
+        if run:
+            inf = infos_by_file[cur]
+            keep, _ = keep_from_recs(inf, run)
+            segs.extend((inf, a, b) for a, b in keep)
+    for r in recs:
+        f = r.get("file")
+        if f != cur:
+            flush(); run, cur = [], f
+        run.append(r)
+    flush()
+    return segs
+
+def map_words_segs(segs, words, file):
+    out, off = [], 0.0
+    for inf, a, b in segs:
+        if inf["file"] == file:
+            for w in words:
+                mid = (w["s"] + w["e"]) / 2
+                if a <= mid <= b:
+                    out.append({"w": w["w"], "s": round(off + max(w["s"], a) - a, 2), "e": round(off + min(w["e"], b) - a, 2)})
+        off += b - a
+    return out
+
+def segs_len(segs):
+    return sum(b - a for _, a, b in segs)
+
+def ensure_en(llm, info, recs):
+    """Fill the English line of every kept sentence that has none yet (local model)."""
+    if CFG.get("sub_language") != "en":
+        return
+    by_lang = {}
+    for r in recs:
+        lang = (r.get("lang") or info.get("lang") or "").lower()
+        if r.get("keep") and lang not in ("", "en") and not (r.get("en") or "").strip():
+            by_lang.setdefault(lang, []).append(r)
+    for lang, todo in by_lang.items():
+        tr = translate_sentences(llm, [" ".join(w["w"] for w in rec_words(r)) for r in todo], lang)
+        if tr:
+            for r, t in zip(todo, tr):
+                r["en"] = t
+            log(f"  subtitles: translated {len(todo)} sentences {lang}->en (local model)")
+        else:
+            log("  subtitles: no translation available - original language used")
+
+def out_words_from_recs(segs, recs):
+    out, texts = [], []
+    for r in recs:
+        if not r.get("keep"):
+            continue
+        ow = map_words_segs(segs, rec_words(r), r.get("file"))
+        if not ow:
+            continue
+        en = (r.get("en") or "").strip()
+        if en:
+            ew = en.split(); st, et = ow[0]["s"], ow[-1]["e"]
+            weights = [len(w) + 2 for w in ew]; tot = sum(weights); t = st
+            for w, wt in zip(ew, weights):
+                d = (et - st) * wt / tot
+                out.append({"w": w, "s": round(t, 2), "e": round(t + d, 2)}); t += d
+            texts.append(en)
+        else:
+            out += ow; texts.append(" ".join(w["w"] for w in rec_words(r)))
+    return out, " ".join(texts)
+
+# ---------- review files ----------
+def review_path(folder, k):
+    return os.path.join(REVIEW, f"{os.path.basename(folder)}__reel{k}.json")
+
+def save_review(path, data):
+    os.makedirs(REVIEW, exist_ok=True)
+    json.dump(data, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+def render_variants(info, keep, out_words, copy, folder, k, report, text):
+    made = []
+    variants = ["A", "B"][:max(1, min(2, CFG["hook_variants"]))] if k == 1 else ["A"]
+    for vi, v in enumerate(variants):
+        fname = f"Ролик {k}" + (f" ({v})" if (len(variants) > 1 or CFG.get("_force_A")) else "") + ".mp4"
+        if CFG.get("_preview"):
+            fname = "ПРЕВЬЮ (быстрое, не финал).mp4"
+        outp = os.path.join(folder, fname)
+        hook = copy["hooks"][min(vi, len(copy["hooks"]) - 1)]
+        t0 = time.time()
+        log(f"  render {os.path.basename(folder)}\\{fname}: {len(keep)} pieces, {total_len(keep):.1f}s, hook '{hook}'")
+        try:
+            total = render(info, keep, out_words, copy, hook, outp)
+        except Exception as e:
+            log("  render failed:", e); report.append(f"- {info['name']} {fname}: ошибка рендера"); continue
+        d, w, h = check_output(outp)
+        okq = abs(d - total) < 0.6 and (w, h) == (1080, 1920)
+        log(f"    -> {d:.1f}s {w}x{h} {'OK' if okq else 'CHECK!'} ({time.time() - t0:.0f}s)")
+        if vi == 0:
+            review_sheet(outp, os.path.join(folder, f"Раскадровка ролика {k}.jpg"), d)
+        made.append({"file": fname, "folder": folder, "source": info["name"], "dur": round(d, 1), "hook": hook,
+                     "variant": v, "copy": copy, "pieces": len(keep), "check": "OK" if okq else "CHECK",
+                     "lang": info.get("lang", ""), "text": text[:600], "grade": (info.get("grade") or {}).get("notes", "")})
+    return made
+
+def process_group(group, infos, llm, report):
+    cands = []
+    for gi in group:
+        info = infos[gi]
+        if info.get("skip"):
+            report.append(f"- {info['name']}: пропущено ({info['skip']})"); continue
+        if info["mode"] == "camera" and info["words"]:
+            recs = sentence_records(info)
+            keep, words = keep_from_recs(info, recs)
+            if not keep:
+                report.append(f"- {info['name']}: речь без содержания → пропущено"); continue
+            plans = [("speech", sub) for sub in reel_windows(info, recs)]
+            score = take_score(info, keep, words)
+            info["_words_kept"] = words
+        elif info["mode"] == "camera" and info["vad"]:
+            keep, words = speech_keep(info)
+            if not keep:
+                report.append(f"- {info['name']}: без речи → b-roll"); continue
+            plans = [("raw", keep)]; score = total_len(keep)
+        elif info["mode"] == "camera":
+            report.append(f"- {info['name']}: без речи → b-roll (в библиотеку, не ролик)"); continue
+        else:
+            plans = [("raw", h) for h in screen_highlights(info)]; score = info["dur"]
+        cands.append((score, gi, plans))
+    if not cands:
+        return []
+    cands.sort(key=lambda c: c[0], reverse=True)
+    _, best_i, plans = cands[0]
+    info = infos[best_i]
+    if len(cands) > 1:
+        report.append(f"- Дубли одного текста: {', '.join(infos[c[1]]['name'] for c in cands)} → лучший дубль **{info['name']}**")
+        for c in cands[1:]:
+            li = infos[c[1]]
+            if li.get("_words_kept") is not None and info.get("_words_kept") is not None:
+                report.append(f"  - {li['name']} — неудачный: {take_why(li, li['_words_kept'], info, info['_words_kept'])}")
+    made, folder = [], None
+    for k, (kind, plan) in enumerate(plans[:CFG["n_reels"]], 1):
+        if kind == "speech":
+            ensure_en(llm, info, plan)
+            keep, _ = keep_from_recs(info, plan)
+            out_words, text = out_words_from_recs([(info, a, b) for a, b in keep], plan)
+        else:
+            keep = plan
+            words = words_in(keep, info["words"])
+            out_words = map_words(keep, words); text = " ".join(w["w"] for w in words)
+            en_words, en_text = english_subtitles(llm, info, keep, words)
+            if en_words:
+                out_words, text = en_words, en_text
+        if not keep:
+            continue
+        copy = write_copy(llm, text, info["mode"], frames_text(llm, info, keep))
+        if folder is None:
+            folder = os.path.join(OUT_DIR, safe_name(f"{time.strftime('%Y-%m-%d')}  {info['name']} — {copy['hooks'][0]}"))
+            os.makedirs(folder, exist_ok=True)
+        made += render_variants(info, keep, out_words, copy, folder, k, report, text)
+        rv = {"status": "draft" if MODE_RUN == "draft" else "final", "version": VERSION,
+              "created": time.strftime("%Y-%m-%d %H:%M"), "source": info["file"], "name": info["name"],
+              "folder": folder, "reel": k, "kind": kind, "lang": info.get("lang", ""), "mode": info["mode"],
+              "hooks": copy["hooks"], "caption": copy["caption"], "hashtags": copy["hashtags"],
+              "rubric": copy.get("rubric", ""), "cta": "", "claude_notes": "", "history": []}
+        if kind == "speech":
+            rv["sentences"] = plan
+        else:
+            rv["keep"] = keep; rv["_out_words"] = out_words; rv["text"] = text
+        save_review(review_path(folder, k), rv)
+    return made
+
+def capture_time(path):
+    r = run([FFPROBE, "-v", "error", "-show_entries", "format_tags=creation_time", "-of", "default=nw=1:nk=1", path])
+    t = (r.stdout or "").strip()
+    if t:
+        try:
+            import datetime
+            return datetime.datetime.fromisoformat(t.replace("Z", "+00:00")).timestamp()
+        except Exception:
+            pass
+    return os.path.getmtime(path)
+
+_META = re.compile(r"(запись пошла|идёт запись|идет запись|ещё раз|еще раз|давай\s+(ещё|еще|заново)|дубль|"
+                   r"one more time|take\s*\d|let me (try|do) (it )?again|sorry|извин|ой[,.!]|блин)", re.I)
+
+def phrase_heuristic(r):
+    """0-10: how good is this phrase as reel material, from what Whisper measured (no model needed)."""
+    clean, raw = r["_clean"], r["_raw"]
+    n = len(clean)
+    if n == 0:
+        return 0.0
+    if all(len(norm_word(w["w"])) <= 2 for w in clean):
+        return 6.0                                   # b / p / v / m / f sound tests are content, not noise
+    conf = sum(w.get("p", 0.8) for w in clean) / n
+    hes = (len(raw) - n) / max(1, len(raw))
+    dur = max(0.3, clean[-1]["e"] - clean[0]["s"])
+    rate = n / dur
+    sc = 5.0 + (conf - 0.7) * 6 - hes * 4
+    sc += 1.0 if re.search(r"[.!?\u2026]$", clean[-1]["w"]) else -1.5
+    sc += 0.5 if n >= 6 else (-2.0 if n < 3 else 0)
+    if n > 45:
+        sc -= 1.0
+    if rate > 5.0 or rate < 0.8:
+        sc -= 1.0
+    if _META.search(" ".join(w["w"] for w in clean)):
+        sc -= 3.0
+    return max(0.0, min(10.0, sc))
+
+def rate_phrases_llm(llm, recs):
+    """Local model: value of each phrase for a short reel. Returns {id(rec): 0-10}; empty when the model is unavailable."""
+    out = {}
+    if not (llm and llm.ok and CFG.get("llm_phrase_rating", True)):
+        return out
+    system = ("You rate spoken phrases for ONE short vertical video (Instagram Reel) about music production and "
+              "microphone recording. Score each phrase 1-10. 10 = clear, complete, self-contained, informative or "
+              "engaging. 5 = acceptable. 1-3 = talk about the filming itself (checking the recording, 'one more time', "
+              "apologies), unfinished or confusing thought, empty filler. Sound tests like single letters are 6. "
+              'Answer ONLY JSON: {"scores":[...]} with exactly one number per phrase, in the same order.')
+    B = 12
+    for i in range(0, len(recs), B):
+        chunk = recs[i:i + B]
+        lines = "\n".join(f"{k + 1}. " + (r.get("en") or r["clean"] or r["src"])[:220] for k, r in enumerate(chunk))
+        try:
+            res = llm.json_call(system, lines, max_tokens=260)
+            sc = res.get("scores") or []
+            if len(sc) == len(chunk):
+                for r, v in zip(chunk, sc):
+                    out[id(r)] = max(0.0, min(10.0, float(v)))
+        except Exception as e:
+            log("  phrase rating failed:", str(e)[:120])
+    return out
+
+_STEP = re.compile(r"\b(first|second|third|fourth|next|last)( of all)?,? (technique|tip|way|thing|one|position|step)|\b(technique|tip|step) (number )?(one|two|three|1|2|3)\b|\bthe (first|second|third)\b", re.I)
+
+def order_passages_llm(llm, passages):
+    """Recording order is not story order (re-takes). The local model puts the middle passages in a logical order
+    (first technique -> second -> third). Falls back to the given order."""
+    if not (llm and llm.ok and len(passages) > 1):
+        return passages
+    system = ("You edit ONE short vertical video (a numbered list of tips). Below are numbered passages. "
+              "Put them in the best order for a viewer: explanations that belong to a tip stay right after that tip; "
+              "'first technique' before 'second' before 'third'; general remarks last. "
+              'Answer ONLY JSON: {"order":[numbers]} using every number exactly once.')
+    lines = "\n".join(f"{i + 1}. " + " ".join(_ptxt(r) for r in c["b"])[:260] for i, c in enumerate(passages))
+    try:
+        res = llm.json_call(system, lines, max_tokens=200)
+        o = [int(x) - 1 for x in res.get("order", [])]
+        if sorted(o) == list(range(len(passages))):
+            return [passages[i] for i in o]
+    except Exception as e:
+        log("  passage ordering failed:", str(e)[:120])
+    return passages
+
+_INTRO = re.compile(r"\b(today|i'?ll show|i will show|in this video|let me show|hello|welcome|hi everyone|three (main )?(techniques|tips|ways))\b", re.I)
+_OUTRO = re.compile(r"(good luck|i hope|hope (it|this|these)|thank you|thanks for|see you|bye\b|subscribe|let me know|write in the comments)", re.I)
+
+def _ptxt(r):
+    return " ".join(w["w"] for w in r["_clean"])
+
+LLM_PLAN = {"why": "", "lines": []}
+_FILM = re.compile(r"\b(one more time|again|let me|i can'?t|what did i|nervous|record(ing)? (this|it) again|for example,? this one|take (two|2|one)|hi,? guys)\b", re.I)
+
+def llm_editor(llm, cand, max_s, dur):
+    """The local model acts as the editor: it reads the whole transcript (numbered, with durations), thinks about the
+    story and returns the ids of the phrases to keep, in the order they should be played. Checked afterwards;
+    on any doubt returns None and the rule-based selection takes over."""
+    def _ok(r):                       # scraps ("Hi, guys.", "For example, this one.") are never offered to the model
+        t = _ptxt(r)
+        n = len(t.split())
+        if r.get("lang", "en") != "en" or n < 3:
+            return False
+        if _INTRO.search(t) or _OUTRO.search(t) or _STEP.search(t):
+            return n >= 4
+        return n >= 7 and not _FILM.search(t)
+    pool = [r for r in cand if _ok(r)]
+    pool.sort(key=lambda r: -(r.get("score") or 0))
+    pos0 = {id(r): i for i, r in enumerate(cand)}
+    pool = sorted(pool[:90], key=lambda r: pos0[id(r)])          # best 90, back in recording order
+    if len(pool) < 4:
+        return None
+    lines = "\n".join(f"{i + 1} | {dur(r):.0f}s | " + _ptxt(r)[:170] for i, r in enumerate(pool))
+    system = (
+        "You are the editor of ONE short vertical video (Instagram Reel) by a music producer about recording a voice "
+        "at home. You get a numbered transcript of everything he said while filming (many takes and re-takes, in the "
+        "order he recorded them; each line has its duration). Build the best script: think about the story.\n"
+        "Rules: 1) start with ONE greeting/intro line. 2) then the tips in their logical order (first technique, "
+        "second technique, third technique), each with a short explanation. 3) END with ONE closing line (hope it helps / "
+        "good luck). 4) take only complete, clear sentences; never take talk about the filming itself, mistakes, "
+        "swearing, 'one more time', or unfinished thoughts. 5) when the same idea was said several times, take only the "
+        "best take. 6) total duration of the chosen lines must be between "
+        f"{int(max_s * 0.6)} and {int(max_s)} seconds. 7) lines that belong together (a sentence and its continuation) "
+        "must be consecutive in your order.\n"
+        'Answer ONLY JSON: {"why":"one short sentence in Russian about the story", "order":[line numbers in playing order]}')
+    try:
+        res = llm.json_call(system, lines, max_tokens=500)
+        order, seen = [], set()
+        for x in res.get("order", []):
+            k = int(x) - 1
+            if 0 <= k < len(pool) and k not in seen:
+                seen.add(k); order.append(pool[k])
+        tot = sum(dur(r) for r in order)
+        if tot > max_s + 5 and len(order) > 6:     # the small model ignores the length limit: ask once more, then trim
+            try:
+                again = llm.json_call(system, lines + f"\n\nYour last script was {tot:.0f} s - TOO LONG. The limit is {int(max_s)} s. "
+                                      "Choose FEWER lines (about a third) and answer again.", max_tokens=500)
+                o2, s2 = [], set()
+                for x in again.get("order", []):
+                    k = int(x) - 1
+                    if 0 <= k < len(pool) and k not in s2:
+                        s2.add(k); o2.append(pool[k])
+                if len(o2) >= 4:
+                    order = o2; tot = sum(dur(r) for r in order)
+            except Exception:
+                pass
+        while tot > max_s - 3 and len(order) > 5:   # still long: drop the weakest middle lines, keep first and last
+            k = min(range(1, len(order) - 1), key=lambda i: order[i].get("score") or 0)
+            tot -= dur(order[k]); order.pop(k)
+        # the small model often forgets the frame of the story -> code guarantees it: intro first, outro last,
+        # and the numbered techniques must be present (otherwise the script is rejected)
+        step_all = [r for r in pool if _STEP.search(_ptxt(r))]
+        if len(step_all) >= 2 and sum(1 for r in order if _STEP.search(_ptxt(r))) < min(2, len(step_all)):
+            log("  LLM editor: script has no numbered techniques -> rule-based selection")
+            return None
+        intros = sorted([r for r in pool if _INTRO.search(_ptxt(r))], key=lambda r: -(r.get("score") or 0))
+        outros = sorted([r for r in pool if _OUTRO.search(_ptxt(r))], key=lambda r: -(r.get("score") or 0))
+        order = [r for r in order if not _INTRO.search(_ptxt(r)) and not _OUTRO.search(_ptxt(r))]
+        if intros:
+            order.insert(0, intros[0]); tot += dur(intros[0])
+        if outros:
+            order.append(outros[0]); tot += dur(outros[0])
+        if len(order) < 4 or tot < max_s * 0.4 or tot > max_s + 12:
+            log(f"  LLM editor: unusable answer ({len(order)} lines, {tot:.0f} s) -> rule-based selection")
+            return None
+        for rnd in range(2):                      # self-check: the model reads its own script as a viewer and fixes it
+            txt = "\n".join(f"{i + 1}. " + _ptxt(r)[:170] for i, r in enumerate(order))
+            crit = ("You are a strict reviewer of a short video script (numbered lines in playing order). Check: "
+                    "the same idea twice, wrong order (greeting first, tips in order first/second/third, closing last), a line "
+                    "that is cut off or makes no sense alone, talk about the filming itself. "
+                    'Answer ONLY JSON: {"ok":true} if it is good, otherwise {"ok":false,"problem":"short, Russian",'
+                    '"order":[line numbers of the FIXED script; drop bad lines, reorder if needed]}')
+            try:
+                rv_ = llm.json_call(crit, txt, max_tokens=300)
+            except Exception:
+                break
+            if rv_.get("ok") is True or not rv_.get("order"):
+                break
+            fixed, seen2 = [], set()
+            for x in rv_.get("order", []):
+                k = int(x) - 1
+                if 0 <= k < len(order) and k not in seen2:
+                    seen2.add(k); fixed.append(order[k])
+            tot2 = sum(dur(r) for r in fixed)
+            if len(fixed) < 4 or tot2 < max_s * 0.4:
+                break
+            log(f"  LLM editor self-check {rnd + 1}: {str(rv_.get('problem', ''))[:120]} -> {len(order)} to {len(fixed)} lines")
+            order = fixed
+        tot = sum(dur(r) for r in order)
+        LLM_PLAN["why"] = str(res.get("why", ""))[:300]
+        LLM_PLAN["lines"] = [_ptxt(r)[:160] for r in order]
+        log("  LLM editor: " + LLM_PLAN["why"])
+        for i, t in enumerate(LLM_PLAN["lines"], 1):
+            log(f"    {i}. {t}")
+        return order
+    except Exception as e:
+        log("  LLM editor failed:", str(e)[:150], "-> rule-based selection")
+        return None
+
+def select_phrases(llm, recs, max_s):
+    """Whole passages instead of scraps: score phrases -> join neighbours into blocks -> best blocks that fit max_s.
+    Order: one intro first, middle in recording order, one outro last."""
+    cand = [r for r in recs if r["keep"]]
+    if not cand or not CFG.get("auto_select", True):
+        return
+    dur = lambda r: max(0.4, r["_clean"][-1]["e"] - r["_clean"][0]["s"]) + 0.25
+    llm_sc = rate_phrases_llm(llm, cand)
+    for r in cand:
+        h = phrase_heuristic(r)
+        r["score_h"] = round(h, 1)
+        if id(r) in llm_sc:
+            r["score_llm"] = round(llm_sc[id(r)], 1)
+        elif r.get("score_llm") is not None:
+            llm_sc[id(r)] = r["score_llm"]
+        r["score"] = round(0.5 * h + 0.5 * llm_sc[id(r)] if id(r) in llm_sc else h, 1)
+        if _STEP.search(_ptxt(r)) and r["score"] >= 4.0:      # the numbered techniques are the skeleton of the story
+            r["score"] = round(min(10.0, r["score"] + 1.5), 1)
+    total_all = sum(dur(r) for r in cand)
+    if total_all <= max_s:
+        log(f"  selection: all {len(cand)} phrases fit ({total_all:.0f} s)")
+        return
+    if CFG.get("llm_editor", True) and llm and llm.ok:
+        picked_ids = llm_editor(llm, cand, max_s, dur)
+        if picked_ids:
+            pos_ = {id(r): i for i, r in enumerate(cand)}
+            ordered = picked_ids
+            sel = {id(r) for r in ordered}
+            for r in cand:
+                if id(r) not in sel:
+                    r["keep"] = False; r["reason"] = "модель-редактор не взяла в сценарий"
+                else:
+                    r["keep"] = True; r["reason"] = ""
+            recs[:] = ordered + [r for r in recs if id(r) not in sel]
+            log(f"  selection (LLM editor): {len(ordered)} phrases, ~{sum(dur(r) for r in ordered):.0f} s of {total_all:.0f} s")
+            return
+    thr = CFG.get("min_phrase_score", 5.0)
+    # one intro and one outro only (the best of each); other farewells / introductions are repeats
+    def best_of(rx):
+        c = [r for r in cand if rx.search(_ptxt(r))]
+        return max(c, key=lambda r: (r["score"], len(r["_clean"]))) if c else None
+    intro, outro = best_of(_INTRO), best_of(_OUTRO)
+    if intro is outro:
+        outro = None
+    for rx, keep_r, name in ((_INTRO, intro, "вступление"), (_OUTRO, outro, "прощание")):
+        for r in cand:
+            if r is not keep_r and rx.search(_ptxt(r)) and not (rx is _INTRO and r is outro) and not (rx is _OUTRO and r is intro):
+                r["keep"] = False
+                r["reason"] = f"повтор: {name} уже есть в другом месте"
+    pool = [r for r in cand if r["keep"]]
+    # the same idea said in another clip / another time -> keep only the better-scored one
+    cw = lambda r: {norm_word(w["w"]) for w in r["_clean"] if len(norm_word(w["w"])) > 3}
+    sets = {id(r): cw(r) for r in pool}
+    for i, r1 in enumerate(pool):
+        for r2 in pool[i + 1:]:
+            if not r1["keep"] or not r2["keep"] or r1 is intro or r2 is intro or r1 is outro or r2 is outro:
+                continue
+            a_, b_ = sets[id(r1)], sets[id(r2)]
+            if min(len(a_), len(b_)) < 3:
+                continue
+            same_place = r1["file"] == r2["file"] and abs(r1["s"] - r2["s"]) < 10
+            if not same_place and len(a_ & b_) / min(len(a_), len(b_)) >= 0.6:
+                lose = r1 if r1["score"] < r2["score"] else r2
+                lose["keep"] = False; lose["reason"] = "та же мысль уже есть в другом месте"
+    pool = [r for r in pool if r["keep"]]
+    # blocks: neighbours from one clip with a short gap; weak phrases break a block and are left out
+    gap, weak = CFG.get("block_gap_s", 2.0), thr - 0.5
+    blocks, cur = [], []
+    for r in pool:
+        special = r is intro or r is outro
+        if r["score"] < weak and not special:
+            if cur: blocks.append(cur); cur = []
+            r["keep"] = False; r["reason"] = f"слабая фраза (оценка {r['score']}/10)"
+            continue
+        if cur and (cur[-1]["file"] != r["file"] or r["s"] - cur[-1]["e"] > gap or special or cur[-1] is intro):
+            blocks.append(cur); cur = []
+        cur.append(r)
+        if special:
+            blocks.append(cur); cur = []
+    if cur: blocks.append(cur)
+    # long blocks are cut into chunks <= max_block_s at phrase boundaries
+    mb = CFG.get("max_block_s", 22.0)
+    chunks = []
+    for b in blocks:
+        part, d = [], 0.0
+        for r in b:
+            if part and d + dur(r) > mb:
+                chunks.append(part); part, d = [], 0.0
+            part.append(r); d += dur(r)
+        if part: chunks.append(part)
+    min_b = CFG.get("min_block_s", 4.0)
+    def info(b):
+        d = sum(dur(r) for r in b)
+        sc = sum(r["score"] * dur(r) for r in b) / d
+        words = sum(len(r["_clean"]) for r in b)
+        snd = all(len(norm_word(w["w"])) <= 2 for r in b for w in r["_clean"])
+        return d, sc, words, snd
+    cands = []
+    for b in chunks:
+        d, sc, words, snd = info(b)
+        spec = intro in b or outro in b
+        if not spec and (d < min_b or (words < 8 and not snd)):
+            continue                                     # a scrap: too short to stand alone
+        cands.append({"b": b, "d": d, "sc": sc, "spec": spec})
+    budget = max_s - 3.0
+    chosen, used = [], 0.0
+    forced = [c for c in cands if c["spec"]]
+    for c in forced:
+        chosen.append(c); used += c["d"]
+    rest = sorted([c for c in cands if not c["spec"]], key=lambda c: -(c["sc"] + 1.5 * min(c["d"], 20) / 20))
+    lo = thr
+    while True:
+        for c in rest:
+            if c not in chosen and c["sc"] >= lo and used + c["d"] <= budget:
+                chosen.append(c); used += c["d"]
+        if used >= CFG.get("min_total_s", 40) or lo <= 2.0:
+            break
+        lo -= 1.0
+    # order: intro, then the rest in recording order, then outro
+    idx = {id(r): i for i, r in enumerate(recs)}
+    first = lambda c: idx[id(c["b"][0])]
+    mid = order_passages_llm(llm, sorted([c for c in chosen if not c["spec"]], key=first))
+    head = [c for c in chosen if c["b"] and intro in c["b"]]
+    tail = [c for c in chosen if c["b"] and outro in c["b"]]
+    order = head + mid + tail
+    # a passage must not stop in the middle of a sentence: pull in the next phrase of the same clip
+    done_re = re.compile(r"[.!?\u2026]$")
+    pos = {id(r): i for i, r in enumerate(recs)}
+    added = 0
+    for c in order:
+        last = c["b"][-1]
+        i = pos[id(last)]
+        for _ in range(2):
+            if done_re.search(last["_clean"][-1]["w"]) or i + 1 >= len(recs):
+                break
+            nx = recs[i + 1]
+            if (nx["file"] != last["file"] or nx["s"] - last["e"] > gap or not nx["_clean"] or nx["lang"] != "en"
+                    or nx["reason"].startswith(("повтор", "та же мысль", "неудачная"))
+                    or sum(dur(r) for cc in order for r in cc["b"]) + dur(nx) > max_s - 1.0):
+                break
+            nx["keep"] = True; nx["reason"] = ""
+            if "score" not in nx:
+                nx["score"] = round(phrase_heuristic(nx), 1)
+            c["b"].append(nx); last = nx; i += 1; added += 1
+    if added:
+        log(f"  selection: {added} unfinished sentence(s) completed")
+    picked = {id(r) for c in order for r in c["b"]}
+    for r in cand:
+        if id(r) not in picked and r["keep"]:
+            r["keep"] = False
+            r["reason"] = f"не вошла в {max_s} с (оценка {r['score']}/10)"
+    ordered = [r for c in order for r in c["b"]]
+    others = [r for r in recs if id(r) not in picked]
+    recs[:] = ordered + others
+    n = len(ordered)
+    log(f"  selection: {len(order)} passages / {n} phrases, ~{used:.0f} s of {total_all:.0f} s; "
+        f"intro={'yes' if head else 'no'} outro={'yes' if tail else 'no'}; "
+        f"passages: " + ", ".join(f"{c['b'][0]['clip']} {c['d']:.0f}s" for c in order))
+
+def _hesitations(words):
+    """uh/um/ee and short words stretched into "aaand-eee" (word list with s/e in seconds)."""
+    bad = []
+    for w in words:
+        nw = norm_word(w["w"])
+        if nw in FILLERS or re.fullmatch(r"(э{2,}|м{3,}|а{3,}|u+h+|u+m+|e+r+m*)", nw or "x"):
+            bad.append({"w": w["w"], "s": float(w["s"]), "e": float(w["e"])})
+        elif (CFG.get("stretch_cut", False) and nw and len(nw) <= 5 and w["e"] - w["s"] > CFG.get("stretch_s", 0.8)
+              and w["s"] > 1.5):
+            keep_s = 0.12 + 0.07 * len(nw)
+            if w["e"] - w["s"] - keep_s > 0.25:
+                bad.append({"w": w["w"] + "~", "s": float(w["s"]) + keep_s, "e": float(w["e"]) - 0.02})
+    return bad
+
+def edl_audio(segs):
+    """The sound of the assembled cut (no video render): 16 kHz mono + start of every piece in the cut."""
+    import numpy as np
+    parts, offs, t = [], [], 0.0
+    for sg in segs:
+        info, a, b = sg[0], sg[1], sg[2]
+        n = int(round((b - a) * 16000))
+        if info.get("audio"):
+            p = subprocess.run([FFMPEG, "-v", "error", "-ss", f"{a:.3f}", "-t", f"{b - a:.3f}", "-i", info["file"],
+                                "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True)
+            x = np.frombuffer(p.stdout, dtype=np.float32)
+        else:
+            x = np.zeros(0, dtype=np.float32)
+        x = np.pad(x, (0, max(0, n - len(x))))[:n]
+        parts.append(x); offs.append(t); t += b - a
+    return (np.concatenate(parts) if parts else np.zeros(0, dtype=np.float32)), offs
+
+def precheck_edl(segs, recs, folder=None):
+    """MONTAZHER + SOUND ENGINEER check the assembled cut BEFORE the video is rendered:
+    listen to the cut (Whisper on its sound) -> cut leftover uh/um/stretched words, give back words that were
+    clipped at a join, report repeats. Several rounds, then the video is rendered once."""
+    import numpy as np
+    if not CFG.get("precheck", True) or not segs:
+        return segs
+    # what SHOULD be heard: the kept words of the script, with their place in the source
+    want, removed = [], []
+    for r in recs:
+        if r.get("keep"):
+            kept_ids = {(w["s"], w["w"]) for w in rec_words(r)}
+            for w in rec_words(r):
+                nw = norm_word(w["w"])
+                if nw and nw not in FILLERS:
+                    want.append((r["file"], float(w["s"]), float(w["e"]), nw))
+            for w in r.get("_raw") or []:
+                if (w["s"], w["w"]) not in kept_ids:
+                    removed.append((r["file"], float(w["s"]), float(w["e"])))
+    def blocked(f, t0, t1):          # widening must not bring back a removed stutter / repeat / filler
+        return any(x[0] == f and x[1] < t1 and x[2] > t0 for x in removed)
+    for rnd in range(1, int(CFG.get("precheck_rounds", 3)) + 1):
+        status(3, 4, f"проверка монтажа до рендера (монтажёр + звукорежиссёр), круг {rnd}")
+        a, offs = edl_audio(segs)
+        if len(a) < 16000:
+            return segs
+        aa, _g = asr_audio(a, [(0.0, len(a) / 16000.0)])
+        words, _l = transcribe(aa, len(a) / 16000.0)
+        heard = [norm_word(w["w"]) for w in words if norm_word(w["w"]) and norm_word(w["w"]) not in FILLERS]
+        # expected words of the cut, in cut order
+        exp = []
+        for k, sg in enumerate(segs):
+            f, x0, x1 = sg[0]["file"], sg[1], sg[2]
+            exp += [(k, w) for w in want if w[0] == f and w[1] >= x0 - 0.02 and w[2] <= x1 + 0.02]
+        missing = []
+        sm = difflib.SequenceMatcher(None, [w[3] for _, w in exp], heard, autojunk=False)
+        for op, i1, i2, j1, j2 in sm.get_opcodes():
+            if op in ("delete", "replace") and (op == "delete" or (i2 - i1) > (j2 - j1)):
+                missing += exp[i1:i2]
+        # clipped words: an expected word that is also partly OUTSIDE the piece (lies on a join) -> widen the piece
+        new = [list(x) for x in segs]; grow = 0
+        for k, sg in enumerate(segs):
+            f, x0, x1 = sg[0]["file"], sg[1], sg[2]
+            for w in want:
+                if w[0] != f:
+                    continue
+                if rnd > 1:
+                    break
+                if w[1] < x1 < w[2] + 0.12 and w[1] >= x0:          # word crosses the end of the piece
+                    ne = min(sg[0].get("dur", w[2] + 0.2), w[2] + 0.15, x1 + 0.3)
+                    if ne > new[k][2] and not blocked(f, x1, ne):
+                        new[k][2] = ne; grow += 1
+                if w[1] - 0.06 < x0 < w[2] and w[2] <= x1:          # word crosses the start
+                    ns = max(0.0, w[1] - 0.08, x0 - 0.3)
+                    if ns < new[k][1] and not blocked(f, ns, x0):
+                        new[k][1] = ns; grow += 1
+        segs2 = [tuple(x) for x in new]
+        bad = _hesitations(words)
+        ncut = 0
+        if bad:
+            segs2, ncut = cut_out_of_segs(segs2, bad)
+        # repeats heard in the cut
+        sents, cur = [], []
+        for w in words:
+            cur.append(w)
+            if re.search(r"[.!?\u2026]$", w["w"]):
+                sents.append(cur); cur = []
+        if cur:
+            sents.append(cur)
+        reps = []
+        for i in range(1, len(sents)):
+            t1 = [norm_word(x["w"]) for x in sents[i - 1] if norm_word(x["w"])]
+            t2 = [norm_word(x["w"]) for x in sents[i] if norm_word(x["w"])]
+            if t1 and t2 and difflib.SequenceMatcher(None, t1, t2).ratio() >= 0.6:
+                reps.append(f"{sents[i][0]['s']:.0f}s")
+        log(f"  precheck {rnd}: heard {len(heard)} words / script {len(exp)}; missing {len(missing)}; "
+            f"widened {grow} edge(s); hesitations cut {ncut}" + (f"; repeats at {', '.join(reps)}" if reps else ""))
+        if folder:
+            try:
+                os.makedirs(folder, exist_ok=True)
+                open(os.path.join(folder, "Проверка до рендера.txt"), "w", encoding="utf-8").write(
+                    f"Круг {rnd}. Слышно слов: {len(heard)}, по сценарию: {len(exp)}\n"
+                    f"Не услышаны ({len(missing)}): {' '.join(w[3] for _, w in missing[:40])}\n"
+                    f"Расширено краёв (обрезанные слова): {grow}\nВырезано заминок: {ncut} — "
+                    + ", ".join(f"{b_['w']}@{b_['s']:.1f}s" for b_ in bad[:30]) + "\n"
+                    + (f"Повторы: {', '.join(reps)}\n" if reps else "") + "\nТекст монтажа:\n"
+                    + " ".join(w["w"] for w in words) + "\n")
+            except Exception:
+                pass
+        if not grow and not ncut:
+            break
+        segs = segs2
+    return segs
+
+def verify_output(path, count_only=False):
+    """Listen to the finished video again (speech recognition on its own sound) and return leftover uh / um / ee."""
+    try:
+        import numpy as np
+        a = load_audio16k(path)
+        if len(a) < 16000:
+            return []
+        words, _lang = transcribe(a, len(a) / 16000.0)
+    except Exception as e:
+        log("  verify failed:", repr(e)[:120]); return []
+    real = [w for w in words if norm_word(w["w"]) and norm_word(w["w"]) not in FILLERS]
+    VERIFY["words"] = len(real)
+    if count_only:
+        return []
+    try:                                   # the finished video as text: what Claude reads to check it (cheap)
+        sents, cur = [], []
+        for w in words:
+            cur.append(w)
+            if re.search(r"[.!?\u2026]$", w["w"]):
+                sents.append(cur); cur = []
+        if cur:
+            sents.append(cur)
+        lines, prev = [], []
+        for sw in sents:
+            t = " ".join(x["w"] for x in sw).strip()
+            toks = [norm_word(x["w"]) for x in sw if norm_word(x["w"])]
+            flag = ""
+            for pt in prev[-3:]:
+                if toks and pt and difflib.SequenceMatcher(None, toks, pt).ratio() >= 0.6:
+                    flag = "  <<< ПОВТОР"
+            if toks and not re.search(r"[.!?\u2026]$", sw[-1]["w"]):
+                flag += "  <<< ОБОРВАНО?"
+            lines.append(f"[{sw[0]['s']:6.1f}s] {t}{flag}")
+            prev.append(toks)
+        open(os.path.splitext(path)[0] + " — что слышно.txt", "w", encoding="utf-8").write("\n".join(lines) + "\n")
+        nrep = sum(1 for l in lines if "ПОВТОР" in l)
+        if nrep:
+            log(f"  check: {nrep} repeated sentence(s) heard in the finished video")
+    except Exception as e:
+        log("  transcript of the video failed:", repr(e)[:100])
+    bad = []
+    for w in words:
+        nw = norm_word(w["w"])
+        if nw in FILLERS or re.fullmatch(r"(э{2,}|м{3,}|а{3,}|u+h+|u+m+|e+r+m*)", nw or "x"):
+            bad.append({"w": w["w"], "s": float(w["s"]), "e": float(w["e"])})
+        elif nw and len(nw) <= 5 and w["e"] - w["s"] > CFG.get("stretch_s", 0.6) and w["s"] > 1.5:
+            # "aaand-eeee", "it's-eeee": a short word that lasts too long = hesitation glued to the word
+            keep_s = 0.12 + 0.07 * len(nw)
+            if w["e"] - w["s"] - keep_s > 0.25:
+                bad.append({"w": w["w"] + "~", "s": float(w["s"]) + keep_s, "e": float(w["e"]) - 0.02})
+    return bad
+
+VERIFY = {"words": 0}
+
+def audio_report(path):
+    """Team role "Аудиоинженер": measures, not by ear. Loudness (LUFS), true peak, clipping and clicks at the joins.
+    Writes '<video> — звук (аудиоинженер).txt' next to the video and returns a one-line summary."""
+    import numpy as np
+    try:
+        r = run([FFMPEG, "-hide_banner", "-nostats", "-i", path, "-af", "ebur128=peak=true", "-f", "null", "-"])
+        txt = r.stderr
+        I = re.findall(r"I:\s*(-?[\d.]+) LUFS", txt); LRA = re.findall(r"LRA:\s*([\d.]+) LU", txt)
+        TP = re.findall(r"Peak:\s*(-?[\d.]+) dBFS", txt)
+        lufs = float(I[-1]) if I else None; lra = float(LRA[-1]) if LRA else None; tp = float(TP[-1]) if TP else None
+        raw = subprocess.run([FFMPEG, "-v", "error", "-i", path, "-vn", "-ac", "1", "-ar", "48000", "-f", "f32le", "-"],
+                             capture_output=True).stdout
+        x = np.frombuffer(raw, dtype=np.float32)
+        clipped = int(np.sum(np.abs(x) > 0.999))
+        clicks = []
+        if len(x) > 4800:
+            d = np.abs(np.diff(x))
+            fr = 480                                   # 10 ms frames
+            n = len(d) // fr
+            dm = d[:n * fr].reshape(n, fr).max(axis=1)
+            rms = np.sqrt((x[:n * fr].reshape(n, fr) ** 2).mean(axis=1)) + 1e-6
+            base = np.median(dm) + 1e-6
+            for i in np.where((dm > base * 12) & (dm > rms * 2.5))[0]:
+                t = i * fr / 48000.0
+                if not clicks or t - clicks[-1] > 0.3:
+                    clicks.append(round(t, 2))
+        lines = ["АУДИОИНЖЕНЕР — проверка звука (измерения, не на слух)",
+                 f"Громкость: {lufs} LUFS (цель Instagram -14, норма от -15 до -13)",
+                 f"True peak: {tp} dBFS (норма не выше -1.0)",
+                 f"Динамика LRA: {lra} LU",
+                 f"Клиппинг: {clipped} сэмплов (норма 0)",
+                 f"Щелчки/треск: {len(clicks)}" + (": " + ", ".join(f"{c:.1f}s" for c in clicks[:20]) if clicks else "")]
+        ok = (lufs is not None and -15.5 <= lufs <= -12.5) and (tp is None or tp <= -0.8) and clipped == 0 and len(clicks) <= 2
+        lines.append("ИТОГ: OK" if ok else "ИТОГ: ЕСТЬ ЗАМЕЧАНИЯ (см. выше)")
+        open(os.path.splitext(path)[0] + " — звук (аудиоинженер).txt", "w", encoding="utf-8").write("\n".join(lines) + "\n")
+        summ = f"LUFS {lufs}, TP {tp}, clip {clipped}, clicks {len(clicks)} -> {'OK' if ok else 'CHECK'}"
+        log("  audio engineer: " + summ)
+        return summ
+    except Exception as e:
+        log("  audio report failed:", repr(e)[:120]); return ""
+
+def verify_and_fix(made, segs, recs, rerender, folder):
+    """Listen to the finished video, cut every uh/um and stretched "aaand-eee", re-render; never lose real words
+    (if a cut makes words disappear it is undone). Rounds render only variant A; both variants at the end."""
+    if not made:
+        return made, segs
+    changed = False
+    hv = CFG.get("hook_variants", 2)
+    for attempt in range(1, int(CFG.get("verify_rounds", 3)) + 1):
+        left = verify_output(os.path.join(folder, made[0]["file"]))
+        n_now = VERIFY["words"]
+        if not left:
+            log("  self-check of the finished video: clean (no uh/um, no stretched words)"); break
+        log(f"  self-check {attempt}: {len(left)} hesitation(s): " +
+            ", ".join(f"{x['w']}@{x['s']:.1f}s" for x in left[:12]) + " -> cutting them")
+        new_segs, ncut = cut_out_of_segs(segs, left)
+        if not ncut:
+            break
+        CFG["hook_variants"] = 1; CFG["_force_A"] = hv > 1
+        try:
+            status(3, 4, f"повторный рендер после самопроверки ({attempt})")
+            out_words, text = out_words_from_recs(new_segs, recs)
+            made2 = rerender(new_segs, out_words, text)
+        finally:
+            CFG["hook_variants"] = hv; CFG["_force_A"] = False
+        verify_output(os.path.join(folder, made2[0]["file"]), count_only=True)
+        real_lost = n_now - VERIFY["words"]
+        if real_lost > CFG.get("verify_max_word_loss", 1):
+            log(f"  self-check: the cut removed {real_lost} real word(s) -> undone")
+            changed = True          # the test render overwrote the file -> render the accepted version again
+            break
+        segs, made, changed = new_segs, made2, True
+    if changed:                                    # final render of all variants with the accepted cuts
+        out_words, text = out_words_from_recs(segs, recs)
+        made = rerender(segs, out_words, text)
+    for m in made:
+        audio_report(os.path.join(folder, m["file"]))
+    return made, segs
+
+def cut_out_of_segs(segs, bad, pad=0.03):
+    """bad = fillers heard in the FINISHED video (output time). Map each back to its source clip and split the piece
+    around it, so exactly that "uh" disappears. Returns (new segs, number of cuts)."""
+    out, off, n = [], 0.0, 0
+    for sg in segs:
+        info, a, b = sg[0], sg[1], sg[2]
+        L = b - a
+        cuts = sorted((max(a, a + x["s"] - off - pad), min(b, a + x["e"] - off + pad))
+                      for x in bad if off - 0.05 <= x["s"] < off + L)
+        cur = a
+        for cs, ce in cuts:
+            if ce - cs < 0.08:
+                continue
+            if cs - cur >= 0.08:
+                out.append((info, cur, cs))
+            cur = max(cur, ce); n += 1
+        if b - cur >= 0.08:
+            out.append((info, cur, b))
+        off += L
+    return out, n
+
+def process_project(name, files, llm, report):
+    """Many clips of ONE video -> one finished reel: best takes from all clips, in recording order."""
+    log(f"== project «{name}»: {len(files)} clips")
+    files = sorted(files, key=capture_time)
+    infos = []
+    todo = [f for f in files if not is_cached(f)]
+    todo_s = sum((probe(f)[0] or 0) for f in todo) if todo else 0.0
+    done_s, t_a, n_fresh = 0.0, time.time(), 0
+    for n_f, f in enumerate(files, 1):
+        fresh = f in todo
+        if fresh:
+            el = time.time() - t_a
+            eta = (el / done_s * (todo_s - done_s)) if done_s > 5 else None
+            status(1, 4, f"распознавание речи ({todo_s / 60:.0f} мин видео)", n_fresh, len(todo), eta)
+        elif n_f == 1:
+            status(1, 4, "анализ клипов (всё уже в кэше)")
+        try:
+            i = analyse(f)
+            if fresh:
+                done_s += i.get("dur", 0); n_fresh += 1
+            if i.get("hallu"):
+                log(f"  {i['name']}: речи нет (шум распознан как «{i['hallu']}») -> перебивка")
+            log(f"  {i['name']}: {i['dur']:.0f}s words={len(i['words'])} gain=+{i.get('asr_gain_db', 0)}dB lang={i.get('lang') or '-'} "
+                f"grade={(i.get('grade') or {}).get('notes') or 'не нужна'}")
+            infos.append(i)
+        except Exception as e:
+            log("  analyse failed:", os.path.basename(f), repr(e))
+    speech = [i for i in infos if i["words"] and i["mode"] == "camera"]
+    broll_i = [i for i in infos if not i["words"] and not i.get("skip_broll")]
+    broll = [i["name"] for i in broll_i]
+    if not speech:
+        report.append(f"- Проект «{name}»: нет клипов с речью"); return []
+    recs = []
+    for i in speech:
+        recs += sentence_records(i, dedupe=True)
+    TAKE_JUDGE["llm"] = llm; TAKE_JUDGE["calls"] = 0
+    status(2, 4, "выбор лучших дублей (модель сравнивает попытки)")
+    dedupe_records(recs, ahead=80, cross=True)          # the same sentence in different clips -> best attempt
+    if TAKE_JUDGE["calls"]:
+        log(f"  takes: the model compared {TAKE_JUDGE['calls']} pair(s) of re-takes")
+    kept = [r for r in recs if r["keep"]]
+    if not kept:
+        report.append(f"- Проект «{name}»: после чистки ничего не осталось"); return []
+    status(2, 4, "отбор лучших фраз (оценка моделью)")
+    select_phrases(llm, recs, CFG["project_max_s"])
+    kept = [r for r in recs if r["keep"]]
+    if not kept:
+        report.append(f"- Проект «{name}»: ни одна фраза не прошла отбор"); return []
+    byf = {i["file"]: i for i in speech}
+    base = dict(speech[0]); base["_broll"] = broll_i
+    ensure_en(llm, base, recs)
+    segs = segs_from_recs(byf, kept)
+    out_words, text = out_words_from_recs(segs, recs)
+    copy = write_copy(llm, text, "camera", "")
+    folder = os.path.join(OUT_DIR, safe_name(f"{time.strftime('%Y-%m-%d')}  {name} — {copy['hooks'][0]}") + "  " + time.strftime("%H-%M"))
+    os.makedirs(folder, exist_ok=True)
+    L = segs_len(segs)
+    used = sorted(set(r["clip"] for r in kept))
+    report.append(f"- Проект «{name}»: {len(infos)} клипов, использовано {len(used)}, фраз {len(kept)} из {len(recs)}, "
+                  f"длина {L:.0f} с" + (f" (цель ≤{CFG['project_max_s']} с — сократит проверка)" if L > CFG["project_max_s"] else ""))
+    if broll:
+        report.append(f"  - без речи (перебивки поверх речи): {', '.join(broll)}")
+    status(3, 4, "рендер ролика (куски + дизайн + звук)")
+    segs = precheck_edl(segs, recs, folder)
+    out_words, text = out_words_from_recs(segs, recs)
+    made = render_variants(base, segs, out_words, copy, folder, 1, report, text)
+    if CFG.get("post_verify", False):
+        made, segs = verify_and_fix(made, segs, recs,
+                                    lambda sg, ow, tx: render_variants(base, sg, ow, copy, folder, 1, report, tx), folder)
+    else:
+        for m in made:
+            audio_report(os.path.join(folder, m["file"]))
+    status(4, 4, "готово, сохраняю сценарий")
+    rv = {"status": "draft" if MODE_RUN == "draft" else "final", "version": VERSION,
+          "created": time.strftime("%Y-%m-%d %H:%M"), "source": base["file"], "name": name, "project": name,
+          "folder": folder, "reel": 1, "kind": "project", "mode": "camera", "length_s": round(L, 1),
+          "target_max_s": CFG["project_max_s"], "clips_used": used, "broll": broll,
+          "broll_files": [i["file"] for i in broll_i],
+          "hooks": copy["hooks"], "caption": copy["caption"], "hashtags": copy["hashtags"],
+          "rubric": copy.get("rubric", ""), "cta": "", "claude_notes": "", "history": [], "llm_plan": dict(LLM_PLAN),
+          "_help": "sentences = full script in output order (reorder = change the order of this list). "
+                   "keep=false removes a sentence, use_raw=true keeps it without cleaning, en = English subtitle line.",
+          "sentences": recs}
+    save_review(review_path(folder, 1), rv)
+    return made
+
+def final_pass(llm, report):
+    """Re-render every reel whose review file says status "fix" (edited by Claude); "approved" -> "final"."""
+    made = []
+    if not os.path.isdir(REVIEW):
+        log("No review files"); return made
+    for fn in sorted(os.listdir(REVIEW)):
+        if not fn.endswith(".json"):
+            continue
+        path = os.path.join(REVIEW, fn)
+        try:
+            rv = json.load(open(path, encoding="utf-8"))
+        except Exception as e:
+            log("  bad review file", fn, e); continue
+        st = rv.get("status")
+        if st == "approved":
+            rv["status"] = "final"; rv["history"].append(time.strftime("%Y-%m-%d %H:%M") + " approved as is")
+            save_review(path, rv); log("  approved:", fn); continue
+        if st != "fix":
+            continue
+        log("fix:", fn)
+        try:
+            info = analyse(rv["source"] if rv.get("kind") != "project" else rv["sentences"][0]["file"])
+            if rv.get("kind") == "speech":
+                recs = rv["sentences"]
+                ensure_en(llm, info, recs)
+                keep, _ = keep_from_recs(info, recs)
+                out_words, text = out_words_from_recs([(info, a, b) for a, b in keep], recs)
+            elif rv.get("kind") == "project":
+                recs = rv["sentences"]
+                byf = {}
+                for f in dict.fromkeys(r["file"] for r in recs):
+                    byf[f] = analyse(f)
+                ensure_en(llm, info, recs)
+                info = dict(info); info["_broll"] = [analyse(f) for f in rv.get("broll_files", []) if os.path.isfile(f)]
+                keep = segs_from_recs(byf, [r for r in recs if r.get("keep")])
+                out_words, text = out_words_from_recs(keep, recs)
+            else:
+                keep = [tuple(x) for x in rv["keep"]]; out_words = rv.get("_out_words", []); text = rv.get("text", "")
+            copy = {"hooks": rv["hooks"][:2] or ["Watch this"], "caption": rv.get("caption", ""),
+                    "hashtags": rv.get("hashtags", ""), "rubric": rv.get("rubric", ""), "cta": rv.get("cta", ""), "src": "Claude"}
+            if len(copy["hooks"]) < 2:
+                copy["hooks"].append(copy["hooks"][0])
+            # every render gets its own folder (time stamp): an earlier version is never overwritten
+            base_f = rv.get("folder_base") or rv["folder"]
+            rv["folder_base"] = base_f
+            rv["folder"] = base_f + ("  ПРЕВЬЮ " if CFG.get("_preview") else "  ") + time.strftime("%H-%M")
+            os.makedirs(rv["folder"], exist_ok=True)
+            if rv.get("kind") == "project" and not CFG.get("_preview"):
+                keep = precheck_edl(keep, recs, rv["folder"])
+                out_words, text = out_words_from_recs(keep, recs)
+            mk = render_variants(info, keep, out_words, copy, rv["folder"], rv["reel"], report, text)
+            if rv.get("kind") == "project" and not CFG.get("post_verify", False):
+                for m_ in mk:
+                    audio_report(os.path.join(rv["folder"], m_["file"]))
+            elif rv.get("kind") == "project":
+                mk, keep = verify_and_fix(mk, keep, recs,
+                                          lambda sg, ow, tx: render_variants(info, sg, ow, copy, rv["folder"], rv["reel"], report, tx),
+                                          rv["folder"])
+            made += mk
+            if CFG.get("_preview"):
+                rv["history"].append(time.strftime("%Y-%m-%d %H:%M") + " preview rendered"); save_review(path, rv); continue
+            rv["status"] = "final"; rv["history"].append(time.strftime("%Y-%m-%d %H:%M") + " re-rendered after review")
+            save_review(path, rv)
+        except Exception as e:
+            log("  fix failed:", repr(e)); rv["history"].append(time.strftime("%Y-%m-%d %H:%M") + f" fix failed: {e}")
+            save_review(path, rv)
+    return made
+
+def safe_name(s, maxlen=90):
+    """Windows-safe folder name."""
+    s = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "", s).replace("’", "'").strip(" .")
+    return (s[:maxlen].rstrip(" .") or "reel")
+
+def write_folder_captions(folders):
+    """Подпись и хэштеги.txt for each folder, built from its review files (always current)."""
+    if not os.path.isdir(REVIEW):
+        return
+    for folder in set(folders):
+        items = []
+        for fn in sorted(os.listdir(REVIEW)):
+            if fn.endswith(".json"):
+                try:
+                    d_ = json.load(open(os.path.join(REVIEW, fn), encoding="utf-8"))
+                except Exception:
+                    continue
+                if fn.startswith(os.path.basename(folder) + "__reel") or d_.get("folder") == folder:
+                    items.append(d_)
+        out = []
+        for rv in sorted(items, key=lambda r: r.get("reel", 0)):
+            k = rv.get("reel", 1)
+            copy = {"rubric": rv.get("rubric", ""), "cta": rv.get("cta", "")}
+            tag = re.sub(r"[^a-z0-9]+", "-", f"{rv['name']}-reel{k}".lower()).strip("-")
+            link = CFG["utm_link"].replace("{name}", tag)
+            hooks = rv.get("hooks", [])
+            out.append(f"### Ролик {k}   (статус: {rv.get('status')})\n"
+                       f"Хук A: {hooks[0] if hooks else ''}\n" + (f"Хук B: {hooks[1]}\n" if len(hooks) > 1 and k == 1 else "") +
+                       f"Rubric: {rv.get('rubric') or '-'}\n\n"
+                       f"{rv.get('caption', '')}\n\n{cta_for(copy)}\n{link}\n\n{rv.get('hashtags', '')}\n")
+        if out and os.path.isdir(folder):
+            open(os.path.join(folder, "Подпись и хэштеги.txt"), "w", encoding="utf-8").write("\n".join(out))
+
+def write_report(report, made):
+    report += ["", f"Готово роликов: **{len(made)}**", ""]
+    for m in made:
+        report.append(f"- `{os.path.basename(m.get('folder', ''))}\\{m['file']}` — {m['dur']}s, хук «{m['hook']}», {m['pieces']} склеек, "
+                      f"коррекция: {m.get('grade') or 'не нужна'}, проверка: {m['check']}")
+    rp = os.path.join(OUT_DIR, "Отчёт.md")
+    old = open(rp, encoding="utf-8").read() if os.path.isfile(rp) else ""
+    open(rp, "w", encoding="utf-8").write("\n".join(report) + "\n\n---\n\n" + old)
+
+def main():
+    global LOGF, MODE_RUN
+    for d in (IN_DIR, OUT_DIR, ASSETS, WORK, CACHE, REVIEW):
+        os.makedirs(d, exist_ok=True)
+    lock = os.path.join(WORK, "running.lock")
+    def _alive():
+        """The lock counts only while the process that wrote it is still alive (a closed window leaves a dead lock)."""
+        try:
+            pid = int(open(lock).read().strip())
+            if pid == os.getpid():
+                return False
+            out = subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/FO", "CSV", "/NH"], capture_output=True,
+                                 text=True, errors="replace").stdout.lower()
+            return "python" in out
+        except Exception:
+            return False
+    if os.path.isfile(lock) and _alive() and "--force" not in sys.argv:
+        print("Монтажёр уже работает (work\\running.lock). Дождитесь окончания. Если он завис — удалите этот файл.")
+        return
+    open(lock, "w").write(str(os.getpid()))
+    import atexit
+    atexit.register(lambda: os.path.isfile(lock) and os.remove(lock))
+    # leftovers of a killed render (own temp files only: pieces, concat lists, subtitle files)
+    n_tmp = 0
+    for f in os.listdir(WORK):
+        if re.fullmatch(r"(p_[0-9a-f]{8}_\d+\.mkv|list_[0-9a-f]{8}\.txt|subs_[0-9a-f]{8}\.ass)", f):
+            try:
+                os.remove(os.path.join(WORK, f)); n_tmp += 1
+            except Exception:
+                pass
+    LOGF = open(os.path.join(WORK, "log.txt"), "a", encoding="utf-8")
+    MODE_RUN = "draft" if "--draft" in sys.argv else ("final" if ("--final" in sys.argv or "--preview" in sys.argv) else "normal")
+    if "--preview" in sys.argv:          # quick look at the edit: one variant, fast encoding, no self-check, status stays "fix"
+        CFG.update({"_preview": True, "hook_variants": 1, "verify_rounds": 0, "piece_preset": "ultrafast",
+                    "piece_crf": 23, "preset": "ultrafast", "crf": 28})
+    log(f"===== Kraft montazher v{VERSION} ({MODE_RUN}) =====")
+    if n_tmp:
+        log(f"  cleaned {n_tmp} temp file(s) from work\\")
+    if MODE_RUN == "final":
+        llm = LLM()
+        report = [f"# Монтажёр — чистовик {time.strftime('%Y-%m-%d %H:%M')}", ""]
+        made = final_pass(llm, report)
+        write_folder_captions([m["folder"] for m in made])
+        if made:
+            write_report(report, made)
+        log(f"Final pass done: {len(made)} reel file(s)")
+        return
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    redo = "--redo" in sys.argv
+    done = []
+    if os.path.isfile(DONE_FILE):
+        try:
+            done = json.load(open(DONE_FILE, encoding="utf-8"))
+        except Exception:
+            done = []
+    loose = [os.path.join(IN_DIR, f) for f in sorted(os.listdir(IN_DIR))
+             if f.lower().endswith(VIDEO_EXT) and (redo or f not in done)]
+    projects = []
+    if not args:
+        for d in sorted(os.listdir(IN_DIR)):
+            pd = os.path.join(IN_DIR, d)
+            if os.path.isdir(pd):
+                fs = [os.path.join(pd, f) for f in sorted(os.listdir(pd)) if f.lower().endswith(VIDEO_EXT)]
+                sig = "project:" + d + ":" + hashlib.md5("|".join(f"{os.path.basename(f)}:{os.path.getsize(f)}" for f in fs).encode()).hexdigest()[:10]
+                if fs and (redo or sig not in done):
+                    projects.append((d, fs, sig))
+        if loose and CFG.get("loose_mode") == "project":
+            sig = "project:loose:" + hashlib.md5("|".join(os.path.basename(f) for f in loose).encode()).hexdigest()[:10]
+            projects.append((f"Ролик {time.strftime('%d.%m')}", loose, sig))
+            loose = []
+    files = args or loose
+    if not files and not projects:
+        log("No new videos in", IN_DIR); return
+    log(f"{len(files)} single video(s), {len(projects)} project(s) to process")
+    infos = []
+    for f in files:
+        log("analyse", os.path.basename(f))
+        try:
+            i = analyse(f)
+            log(f"  {i['mode']} {i['dur']:.0f}s {i['w']}x{i['h']} speech={sum(b - a for a, b in i['vad']):.0f}s "
+                f"words={len(i['words'])} lang={i.get('lang') or '-'} "
+                f"grade={(i.get('grade') or {}).get('notes') or 'не нужна'}")
+            infos.append(i)
+        except Exception as e:
+            log("  analyse failed:", repr(e))
+    llm = LLM()
+    report = [f"# Монтажёр — {'черновики' if MODE_RUN == 'draft' else 'отчёт'} {time.strftime('%Y-%m-%d %H:%M')}", ""]
+    made = []
+    for g in group_takes(infos):
+        try:
+            made += process_group(g, infos, llm, report)
+        except Exception as e:
+            log("ERROR group", [infos[i]["name"] for i in g], repr(e))
+    for pname, pfiles, sig in projects:
+        try:
+            made += process_project(pname, pfiles, llm, report)
+            if sig not in done:
+                done.append(sig)
+            for f in pfiles:
+                if os.path.basename(f) not in done and os.path.dirname(os.path.abspath(f)) == os.path.abspath(IN_DIR):
+                    done.append(os.path.basename(f))
+        except Exception as e:
+            import traceback
+            log("ERROR project", pname, repr(e), traceback.format_exc()[-600:])
+    write_folder_captions([m["folder"] for m in made])
+    for i in infos:
+        if os.path.abspath(i["file"]).startswith(os.path.abspath(IN_DIR)) and os.path.basename(i["file"]) not in done:
+            done.append(os.path.basename(i["file"]))
+    json.dump(done, open(DONE_FILE, "w", encoding="utf-8"), ensure_ascii=False)
+    write_report(report, made)
+    log(f"All done: {len(made)} reel(s) -> {OUT_DIR}")
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,12 @@
+{
+  "_help": "Озвучка Контент Комбайна: Kokoro-82M через HyperFrames (`hyperframes tts`). Бесплатно, офлайн после первой загрузки модели (~300 МБ).",
+  "engine": "hyperframes tts (Kokoro-82M, Python kokoro-onnx)",
+  "voice": "am_michael",
+  "voice_alternatives": ["am_onyx", "bm_george"],
+  "speed": 0.95,
+  "lang": "en-us",
+  "long_line_atempo": 1.06,
+  "music_under_voice": 0.22,
+  "loudness": {"I_LUFS": -14, "TP_dB": -1.5},
+  "chosen": "2026-11-01, владелец: «с озвучкой выбираем am_michael», голос только до бонуса, дальше музыка затухает"
+}
