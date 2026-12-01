@@ -4,17 +4,17 @@
 
 ## 3 темы для нас (формат эталона «Why labels ignore your demo — 3 mistakes»)
 
-1. **First techno track in Ableton — 3 rules** — Kick and bass first · Copy a reference arrangement · Finish in a week, then the next. Конец: FOLLOW • LIKE • SAVE. _Почему:_ запас по умолчанию.
-2. **Your first club gig — 3 things nobody tells you** — Warm-up is not peak time · Bring USB backups · Watch the room, not the screen. Конец: FOLLOW • LIKE • SAVE. _Почему:_ запас по умолчанию.
-3. **3 royalties producers forget to collect** — Performance (PRO) · Neighbouring rights · Publishing / YouTube Content ID. Конец: FOLLOW • LIKE • SAVE. _Почему:_ запас по умолчанию.
+1. **3 signs that “label deal” is a scam** — They ask you to pay to release · No contract, or 100 years of rights · Never heard of their artists. Конец: FOLLOW • LIKE • SAVE. _Почему:_ запас по умолчанию.
+2. **Why DJs who produce get booked more — 3 reasons** — Your own track = your identity · Edits only you can play · Promoters can hear you before booking. Конец: FOLLOW • LIKE • SAVE. _Почему:_ запас по умолчанию.
+3. **Why your mixes sound amateur — 3 mistakes** — Clashing keys · Long blends of two full tracks · Same energy for an hour. Конец: FOLLOW • LIKE • SAVE. _Почему:_ запас по умолчанию.
 
 ## Выжимки
 
-Самые сильные свежие ролики ниши. Цифры — на дату сбора. Текст, кадры и фразы не копируем: берём структуру и приём. Ссылки владельца (`.github/refs.txt`) разбираются первыми.
+Самые сильные свежие ролики ниши, по одному шаблону. Цифры — на дату сбора. Ничего не копируем: берём структуру и приём, тема и слова — наши. Ссылки владельца (`.github/refs.txt`) — первыми.
 
 Сегодня роликов для выжимки нет.
 
-_Источники: YouTube: ⏸ ждёт ключ YOUTUBE_KEY · Instagram: ⏸ ждёт ключ IG_TOKEN (или ig-watch не запускался) · Ссылка владельца https://www.instagram.com/reel/DfwxcrZIdvt/: Instagram по API отдаёт только ролики бизнес-аккаунтов из нашего списка — добавьте автора в tools/bots/ig-watch.json._
+_Источники: YouTube: ⏸ ждёт ключ YOUTUBE_KEY · Instagram: ⏸ ждёт ключ IG_TOKEN (или ig-watch не запускался) · Ссылка владельца https://www.instagram.com/reel/DfwxcrZIdvt/: API Instagram её не отдаёт — разбирает Комбайн на ПК → docs/marketing/refs/DfwxcrZIdvt.md, подхватим автоматически._
 
 ## Ролики блогеров
 
