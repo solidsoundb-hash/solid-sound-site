@@ -25,3 +25,25 @@ add_action( 'wp_footer', function () {
 function go(){var p=document.getElementById('examples');if(!p)return false;new MutationObserver(function(ms){ms.forEach(function(m){if(m.target.classList&&m.target.classList.contains('sab'))sync(m.target)})}).observe(p,{subtree:true,attributes:true,attributeFilter:['class']});return true}
 if(!go())document.addEventListener('DOMContentLoaded',go)})();</script>
 <?php }, 100 );
+
+/* 3) Guest opens a draft preview link (?preview=true, e.g. shared from the editor): WordPress showed a 404.
+ *    Now: to the login page with a short note; after login the visitor comes back to the same preview (owner 01.12, п.21). */
+add_action( 'template_redirect', function () {
+	if ( is_user_logged_in() || empty( $_GET['preview'] ) || is_admin() ) return;
+	$h = untrailingslashit( (string) get_option( 'home' ) ); /* not home_url(): Polylang adds the language to it */
+	$back = $h . (string) ( $_SERVER['REQUEST_URI'] ?? '/' );
+	wp_safe_redirect( add_query_arg( array( 'ss_pv' => 1, 'redirect_to' => rawurlencode( $back ) ), $h . '/en/my-account/' ), 302 );
+	exit;
+}, 1 );
+function ss_qf_pv_back() {
+	$r = isset( $_GET['redirect_to'] ) ? wp_unslash( (string) $_GET['redirect_to'] ) : '';
+	return ( $r && wp_validate_redirect( $r, '' ) && false !== strpos( $r, 'preview=' ) ) ? $r : '';
+}
+add_action( 'woocommerce_before_customer_login_form', function () {
+	if ( empty( $_GET['ss_pv'] ) ) return;
+	echo '<div class="woocommerce-info" role="status">Please log in to view this preview.</div>';
+} );
+add_action( 'woocommerce_login_form_end', function () {
+	$r = ss_qf_pv_back();
+	if ( $r ) echo '<input type="hidden" name="redirect" value="' . esc_url( $r ) . '">';
+} );
