@@ -1,0 +1,24 @@
+## pc product klarna {"h":64,"pt":"4px","gapToBM":-4}
+## pc checkout top {"bar":{"hidden":false,"shown":false,"text":"Place order · €12.00","r":{"top":0,"bottom":0,"h":0}},"place":{"top":1411,"bottom":1443,"h":32},"nav":{"top":0,"bottom":0,"h":0},"vh":768,"y":0} consentBtn=false
+## pc checkout mid {"bar":{"hidden":true,"shown":false,"text":"Place order · €12.00","r":{"top":0,"bottom":0,"h":0}},"place":{"top":750,"bottom":782,"h":32},"nav":{"top":0,"bottom":0,"h":0},"vh":768,"y":661}
+## pc checkout at button {"bar":{"hidden":true,"shown":false,"text":"Place order · €12.00","r":{"top":0,"bottom":0,"h":0}},"place":{"top":391,"bottom":423,"h":32},"nav":{"top":0,"bottom":0,"h":0},"vh":768,"y":1020}
+## pc typing {"bar":{"hidden":true,"shown":false,"text":"Place order · €12.00","r":{"top":0,"bottom":0,"h":0}},"place":{"top":836,"bottom":868,"h":32},"nav":{"top":0,"bottom":0,"h":0},"vh":768,"y":575}
+## pc js errors: none
+## a31 product klarna {"h":56,"pt":"4px","gapToBM":-4}
+## a31 checkout top {"bar":{"hidden":false,"shown":true,"text":"Place order · €12.00","r":{"top":670,"bottom":718,"h":48}},"place":{"top":1510,"bottom":1542,"h":32},"nav":{"top":726,"bottom":780,"h":54},"vh":780,"y":0} consentBtn=false
+## a31 checkout mid {"bar":{"hidden":true,"shown":false,"text":"Place order · €12.00","r":{"top":0,"bottom":0,"h":0}},"place":{"top":722,"bottom":754,"h":32},"nav":{"top":726,"bottom":780,"h":54},"vh":780,"y":788}
+## a31 checkout at button {"bar":{"hidden":true,"shown":false,"text":"Place order · €12.00","r":{"top":0,"bottom":0,"h":0}},"place":{"top":389,"bottom":421,"h":32},"nav":{"top":726,"bottom":780,"h":54},"vh":780,"y":1121}
+## a31 typing {"bar":{"hidden":true,"shown":false,"text":"Place order · €12.00","r":{"top":0,"bottom":0,"h":0}},"place":{"top":1492,"bottom":1524,"h":32},"nav":{"top":726,"bottom":780,"h":54},"vh":780,"y":18}
+## a31 js errors: none
+## a31s product klarna {"h":56,"pt":"4px","gapToBM":-4}
+## a31s checkout top {"bar":{"hidden":false,"shown":true,"text":"Place order · €12.00","r":{"top":590,"bottom":638,"h":48}},"place":{"top":1510,"bottom":1542,"h":32},"nav":{"top":646,"bottom":700,"h":54},"vh":700,"y":0} consentBtn=false
+## a31s checkout mid {"bar":{"hidden":false,"shown":true,"text":"Place order · €12.00","r":{"top":590,"bottom":638,"h":48}},"place":{"top":722,"bottom":754,"h":32},"nav":{"top":646,"bottom":700,"h":54},"vh":700,"y":788}
+## a31s checkout at button {"bar":{"hidden":true,"shown":false,"text":"Place order · €12.00","r":{"top":0,"bottom":0,"h":0}},"place":{"top":349,"bottom":381,"h":32},"nav":{"top":646,"bottom":700,"h":54},"vh":700,"y":1161}
+## a31s typing {"bar":{"hidden":true,"shown":false,"text":"Place order · €12.00","r":{"top":0,"bottom":0,"h":0}},"place":{"top":1195,"bottom":1227,"h":32},"nav":{"top":646,"bottom":700,"h":54},"vh":700,"y":315}
+## a31s js errors: none
+## iphone product klarna {"h":56,"pt":"4px","gapToBM":-4}
+## iphone checkout top {"bar":{"hidden":false,"shown":true,"text":"Place order · €12.00","r":{"top":550,"bottom":598,"h":48}},"place":{"top":1538,"bottom":1570,"h":32},"nav":{"top":606,"bottom":660,"h":54},"vh":660,"y":0} consentBtn=false
+## iphone checkout mid {"bar":{"hidden":false,"shown":true,"text":"Place order · €12.00","r":{"top":550,"bottom":598,"h":48}},"place":{"top":734,"bottom":766,"h":32},"nav":{"top":606,"bottom":660,"h":54},"vh":660,"y":804}
+## iphone checkout at button {"bar":{"hidden":true,"shown":false,"text":"Place order · €12.00","r":{"top":0,"bottom":0,"h":0}},"place":{"top":329,"bottom":361,"h":32},"nav":{"top":606,"bottom":660,"h":54},"vh":660,"y":1209}
+## iphone typing {"bar":{"hidden":true,"shown":false,"text":"Place order · €12.00","r":{"top":0,"bottom":0,"h":0}},"place":{"top":1203,"bottom":1235,"h":32},"nav":{"top":606,"bottom":660,"h":54},"vh":660,"y":335}
+## iphone js errors: none
