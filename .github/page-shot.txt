@@ -65,3 +65,4 @@
 2026-11-29 05:26:58 about-before-2911 /product/pitch/ /de/product/pitch/ /product/time-goes-fast-documentary-piano/
 2026-12-01 04:56:14 taps-before-0112 /en/ /en/templates/
 2026-12-01 05:12:17 taps-about-after-0112 /en/ /en/templates/ /product/pitch/ /de/product/pitch/ /product/time-goes-fast-documentary-piano/
+2026-12-01 05:32:42 genre-before /product/pitch/ /de/product/kratos/ /product/time-goes-fast-documentary-piano/
