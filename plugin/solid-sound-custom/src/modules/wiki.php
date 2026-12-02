@@ -187,19 +187,20 @@ function ss_wiki_index( $html ) {
 		. '@media(max-width:767px){.ssw .wp-s{grid-template-columns:1fr 1fr}}@media(max-width:420px){.ssw .wp-s{grid-template-columns:1fr}}</style>';
 	if ( ! $nav_b ) return $css . $html;
 	$css .= '<style id="ss-wiki-nav">.ssw .wpath{background:#131B2E!important;border-color:#1A2540!important}.ssw .st{background:#090E17!important;border-color:#1A2540!important}'
-		. '.ssw>.toc{position:sticky;top:var(--ssw-top,0px);z-index:40;flex-wrap:nowrap;scroll-snap-type:x proximity;padding:10px 16px;background:#090E17;border-bottom:1px solid #1A2540}'
-		. '.ssw>.toc a{flex:none;scroll-snap-align:start}.ssw>.toc a.on{background:#F59E0B!important;color:#090E17!important;border-color:#F59E0B!important}'
+		. '.ssw>nav.toc{position:sticky;top:var(--ssw-top,0px);z-index:40;flex-wrap:nowrap;scroll-snap-type:x proximity;padding:10px 16px;background:#090E17;border-bottom:1px solid #1A2540}'
+		. '.ssw>nav.toc a{flex:none;scroll-snap-align:start}.ssw>nav.toc a.on{background:#F59E0B!important;color:#090E17!important;border-color:#F59E0B!important}'
 		. '.ssw section{scroll-margin-top:calc(var(--ssw-top,0px) + 64px)}'
-		. '.ssw .grid{display:flex!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding-bottom:8px;grid-template-columns:none!important}'
-		. '.ssw .grid .card.wc{flex:0 0 280px;scroll-snap-align:start;min-height:0;background:#131B2E;border-color:#1A2540}'
-		. '.ssw .grid .card .ws{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}'
-		. '@media(max-width:767px){.ssw>.toc{padding:8px 16px}.ssw>.toc a{padding:6px 12px!important;font-size:13px!important}.ssw .wp-s{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.ssw .wp-s .st{flex:0 0 64%;scroll-snap-align:start}.ssw .grid .card.wc{flex-basis:78%}.ssw .sh h2{font-size:22px}.ssw section{margin-top:22px!important}}</style>';
+		. '.ssw div.grid{display:flex!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding-bottom:8px;grid-template-columns:none!important}'
+		. '.ssw div.grid .card.wc{flex:0 0 280px;scroll-snap-align:start;min-height:0;background:#131B2E;border-color:#1A2540}'
+		. '.ssw div.grid .card .ws{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}'
+		. '@media(max-width:767px){.ssw>nav.toc{padding:8px 16px}.ssw>nav.toc a{padding:6px 12px!important;font-size:13px!important}.ssw .wp-s{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.ssw .wp-s .st{flex:0 0 64%;scroll-snap-align:start}.ssw div.grid .card.wc{flex-basis:78%}.ssw .sh h2{font-size:22px}.ssw section{margin-top:22px!important}}</style>';
 	/* highlight the current topic: IntersectionObserver + rAF, no timers; no ampersands (wptexturize) */
-	$js = '<script>(function(){var w=document.querySelector(".ssw"),n=w?w.querySelector(".ssw>.toc"):null;if(!n||!window.IntersectionObserver)return;'
+	$js = '<script>(function(){function go(){var w=document.querySelector(".ssw"),n=w?w.querySelector(".ssw>nav.toc"):null;if(!n||!window.IntersectionObserver)return;'
 		. 'var H=document.getElementById("ssg"),hb=H?H.offsetHeight:0;w.style.setProperty("--ssw-top",hb+"px");'
 		. 'var L=[].slice.call(n.querySelectorAll("a")),m={},cur,raf=0;L.forEach(function(a){m[a.hash.slice(1)]=a});'
-		. 'var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)cur=e.target.id});cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){var a=m[cur];L.forEach(function(x){x.classList.toggle("on",x===a)});if(a)n.scrollTo({left:a.offsetLeft-16})})},{rootMargin:"-"+(hb+70)+"px 0px -60% 0px"});'
-		. '[].forEach.call(w.querySelectorAll("section[id]"),function(s){io.observe(s)})})()</script>';
+		. 'var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)cur=e.target.id});cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){var G=document.getElementById("ssg"),a=m[cur];if(G)w.style.setProperty("--ssw-top",G.offsetHeight+"px");L.forEach(function(x){x.classList.toggle("on",x===a)});if(a)n.scrollTo({left:a.offsetLeft-16})})},{rootMargin:"-"+(hb+70)+"px 0px -60% 0px"});'
+		. '[].forEach.call(w.querySelectorAll("section[id]"),function(s){io.observe(s)})}'
+		. 'if(document.readyState==="complete")go();else addEventListener("load",go)})()</script>';
 	return $css . $html . $js;
 }
 add_filter( 'the_content', function ( $html ) {
