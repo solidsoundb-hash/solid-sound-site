@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Раскадровки пакет 1</title>
+<style>
+:root{--or:#F2A516;--bg:#05070f;--tx:#fff;--mut:#8a93b8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#10131c;font-family:Inter,sans-serif;color:#e8ebf5;padding:24px}
+.var{background:#171b27;border-radius:16px;padding:22px 22px 26px;margin-bottom:28px;width:1240px}
+.vh{display:flex;align-items:baseline;gap:14px;margin-bottom:4px}
+.vh b{font-size:15px;color:var(--or);letter-spacing:.08em}
+.vh h2{font-size:26px;font-weight:800}
+.why{font-size:14px;color:#b8bfd8;margin:6px 0 16px;line-height:1.45}
+.why i{color:var(--or);font-style:normal;font-weight:600}
+.row{display:flex;gap:14px}
+.cell{width:186px}
+.f{width:186px;height:330px;border-radius:14px;position:relative;overflow:hidden;
+ background:radial-gradient(120% 70% at 70% 30%,rgba(242,165,22,.18),transparent 60%),radial-gradient(90% 60% at 30% 80%,#13235a,transparent 70%),linear-gradient(#0a1130,#04060d);font-family:Inter,sans-serif}
+.pill{position:absolute;top:16px;left:50%;transform:translateX(-50%);border:1.5px solid var(--or);border-radius:20px;font-size:8px;font-weight:800;padding:4px 10px 4px 16px;color:#fff;white-space:nowrap}
+.pill:before{content:"";position:absolute;left:7px;top:6px;width:4px;height:4px;border-radius:50%;background:var(--or)}
+.logo{position:absolute;top:13px;right:10px;width:20px;height:20px;border-radius:4px;background:#2a2560;color:var(--or);font-size:9px;font-weight:900;display:grid;place-items:center}
+.lab{position:absolute;top:48px;left:14px;font-size:8px;font-weight:800;color:var(--or);letter-spacing:.06em}
+.ttl{position:absolute;top:58px;left:14px;right:10px;font-size:19px;font-weight:900;line-height:1;text-transform:uppercase;color:#fff}
+.card{position:absolute;top:92px;left:12px;right:12px;height:118px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);overflow:hidden}
+.big{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:22px;font-weight:900;line-height:1.05;color:#fff;padding:0 14px;text-transform:uppercase}
+.sub{position:absolute;top:220px;left:0;right:0;text-align:center;font-size:12px;font-weight:900;color:var(--or);text-transform:uppercase}
+.sub2{position:absolute;top:237px;left:0;right:0;text-align:center;font-size:8px;color:#cfd5ee}
+.bars{position:absolute;left:14px;right:14px;bottom:30px}
+.bar{display:flex;align-items:center;gap:6px;font-size:7.5px;font-weight:800;margin-top:6px}
+.bar span{width:40px}
+.bar .t{flex:1;height:9px;border-radius:5px;background:#1e2541;overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:5px;background:var(--or)}
+.bar .t i.r{background:#f0475e}
+.bar em{width:22px;text-align:right;font-style:normal}
+.cta{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:6.5px;letter-spacing:.12em;color:var(--mut);font-weight:700}
+.btn{position:absolute;top:238px;left:50%;transform:translateX(-50%);background:#9c7a3c;color:#fff;font-size:8.5px;font-weight:800;padding:6px 14px;border-radius:12px;white-space:nowrap}
+.chk{position:absolute;top:70px;left:16px;right:10px}
+.chk div{font-size:9px;font-weight:800;margin-bottom:10px;display:flex;gap:7px;align-items:center}
+.chk div:before{content:"✓";width:14px;height:14px;border-radius:50%;background:var(--or);color:#0a1130;font-size:9px;display:grid;place-items:center;flex:none}
+.cap{font-size:12px;line-height:1.4;color:#c9cfe4;margin-top:8px}
+.cap b{color:#fff;display:block;font-size:12px;margin-bottom:2px}
+.cap u{text-decoration:none;color:var(--or)}
+/* ableton mock */
+.abl{position:absolute;top:92px;left:8px;right:8px;height:150px;background:#2b2b2b;border-radius:6px;overflow:hidden;border:1px solid #444}
+.abl .tb{height:12px;background:#1f1f1f;display:flex;gap:3px;align-items:center;padding:0 4px}
+.abl .tb i{width:6px;height:6px;background:#666;border-radius:1px}
+.abl .tb i.p{background:#6c6;}
+.lane{height:4px;margin:1.5px 0 0 22px;position:relative}
+.lane i{position:absolute;top:0;height:4px;border-radius:1px}
+.ph{position:absolute;top:12px;bottom:0;width:1.5px;background:#fff}
+.ovl{position:absolute;left:8px;right:8px;text-align:center;font-weight:900;text-transform:uppercase;color:#fff;font-size:15px;line-height:1.05;text-shadow:0 2px 6px #000}
+.cur{position:absolute;width:0;height:0;border-left:6px solid #fff;border-right:6px solid transparent;border-bottom:12px solid transparent;transform:rotate(-20deg)}
+.tag{position:absolute;font-size:7px;font-weight:800;background:var(--or);color:#111;padding:1px 4px;border-radius:3px}
+.note{font-size:13px;color:#b8bfd8;margin-top:14px}
+</style></head><body>
+<div id="app"></div>
+<script>
+const W=162;
+// helpers
+const wave=(kind,h=60,col='#F2A516')=>{let p='',n=80;for(let i=0;i<=n;i++){const x=i*W/n;let a;
+ if(kind=='brick')a=0.9-(i%2)*0.05;
+ else if(kind=='dyn'){const b=i%10;a=b<2?0.95:0.25+0.25*Math.abs(Math.sin(i*1.7))*(b<5?1:.5)}
+ else if(kind=='mud')a=0.75+0.2*Math.abs(Math.sin(i*0.9));
+ else if(kind=='pump'){const b=i%10;a=0.15+0.8*(b/10)}
+ else if(kind=='tight'){const b=i%10;a=b<3?0.8:0.05}
+ else if(kind=='plate'){const b=i%10;a=b<3?0.8:Math.max(0.05,0.55-0.12*(b-3))}
+ else if(kind=='hall'){const b=i%10;a=b<3?0.6:0.5}
+ p+=`M${x.toFixed(1)} ${(h/2-a*h/2).toFixed(1)}V${(h/2+a*h/2).toFixed(1)}`}
+ return `<svg width="${W}" height="${h}" viewBox="0 0 ${W} ${h}"><path d="${p}" stroke="${col}" stroke-width="1.4"/></svg>`};
+const bars=a=>`<div class="bars">${a.map(([n,v,r])=>`<div class="bar"><span>${n}</span><div class="t"><i class="${r?'r':''}" style="width:${v}%"></i></div><em>${v}%</em></div>`).join('')}</div>`;
+const head=(lab,t)=>`<div class="pill">SOLID WIKI</div><div class="logo">S▷</div>${lab?`<div class="lab">${lab}</div>`:''}${t?`<div class="ttl">${t}</div>`:''}`;
+const card=inner=>`<div class="card">${inner}</div>`;
+const rings=`<svg style="position:absolute;inset:0" width="186" height="330">${[30,55,80,105].map(r=>`<circle cx="93" cy="165" r="${r}" fill="none" stroke="rgba(242,165,22,${.5-r/300})"/>`).join('')}</svg>`;
+const cta='<div class="cta">FOLLOW • LIKE • SAVE</div>';
+const ableton=(hl,ph=60)=>{const cols=['#e05a5a','#e0a35a','#d6d65a','#7ed65a','#5ad6c4','#5a8ee0','#a35ae0','#e05ab4'];let l='';
+ for(let t=0;t<34;t++){const c=cols[Math.floor(t/4.5)%8];const dim=hl&&!hl.includes(Math.floor(t/9))?';opacity:.25':'';l+=`<div class="lane">${[0,1,2,3].map(k=>((t*7+k*3)%5)?`<i style="left:${k*35+((t*3)%8)}px;width:${22+(t%3)*6}px;background:${c}${dim}"></i>`:'').join('')}</div>`}
+ return `<div class="abl"><div class="tb"><i class="p"></i><i></i><i></i></div>${l}<div class="ph" style="left:${ph}%"></div></div>`};
+const device=(on)=>`<div class="abl" style="height:118px"><div class="tb"><i class="p"></i><i></i></div>
+ <div style="margin:8px;background:#3a3a3a;border-radius:4px;padding:6px;font-size:7px;font-weight:700;color:#ddd">COMPRESSOR · BASS
+ <div style="display:flex;gap:8px;margin-top:8px;align-items:center"><div style="width:26px;height:26px;border-radius:50%;border:3px solid #F2A516;border-right-color:#555"></div>
+ <div style="padding:4px 6px;border-radius:3px;background:${on?'#F2A516':'#555'};color:${on?'#111':'#999'}">SIDECHAIN ${on?'ON':'OFF'}</div></div>
+ <div style="margin-top:8px;color:#aaa">Audio from: 1-KICK</div></div></div>`;
+
+const V=[
+{n:'ВАРИАНТ 1 · стиль эталона «3 MIC RULES»',t:'-14 vs -8 LUFS: громкий мастер Spotify всё равно сделает тише',
+ why:'<i>Почему:</i> «почему мой трек тише чужих» — самый частый вопрос начинающих (181 тыс. просмотров на форумах). Коротко и на слух это никто не показывает. <i>Ведёт на:</i> мастеринг + статья «How loud should a techno master be».',
+ f:[
+ [head('','')+rings+'<div class="big">YOUR LOUD MASTER<br>GETS TURNED<br>DOWN</div>'+cta,'0–2 с · крючок','Круги «пульсируют» в такт. Звучит дроп, мастер −8 LUFS — очень громко.'],
+ [head('MASTER A','-8 LUFS')+card(`<div style="padding:28px 0 0">${wave('brick',60,'#f0475e')}</div>`)+'<div class="sub">LOUD = BRICK</div><div class="sub2">no peaks left</div>'+bars([['LOUD',95,1],['PUNCH',30,1]])+cta,'2–6 с · мастер A','Волна-«кирпич», красная. Шкалы: громкость 95 %, удар 30 %. Слышно A.'],
+ [head('MASTER B','-14 LUFS')+card(`<div style="padding:28px 0 0">${wave('dyn')}</div>`)+'<div class="sub">QUIETER. ALIVE.</div><div class="sub2">kick peaks breathe</div>'+bars([['LOUD',60],['PUNCH',88]])+cta,'6–10 с · мастер B','Волна живая, с пиками кика. Громкость 60 %, удар 88 %. Слышно B.'],
+ [head('SPOTIFY','−6 dB on A')+card(`<svg width="162" height="118"><circle cx="81" cy="58" r="32" fill="none" stroke="#333b63" stroke-width="8"/><path d="M81 26 A32 32 0 1 1 52 72" fill="none" stroke="#F2A516" stroke-width="8"/><text x="81" y="64" fill="#fff" font-size="16" font-weight="900" text-anchor="middle" font-family="Inter">-6</text><path d="M140 30v50m-8-8 8 10 8-10" stroke="#f0475e" stroke-width="3" fill="none"/></svg>`)+'<div class="sub">SPOTIFY TURNS IT DOWN</div><div class="sub2">both play at −14 now</div>'+bars([['A',60,1],['B',60]])+cta,'10–13 с · поворот','Ручка громкости сама уезжает вниз на A. Щелчок. Теперь A и B одинаково громкие.'],
+ [head('SAME LOUDNESS','WHICH HITS?')+card(`<div style="padding:8px 0 0;font-size:7px;font-weight:800;color:#f0475e;padding-left:6px">A</div>${wave('brick',34,'#f0475e').replace('<svg','<svg style="opacity:.7"')}<div style="font-size:7px;font-weight:800;color:#F2A516;padding-left:6px">B</div>${wave('dyn',34)}`)+'<div class="sub">WHICH ONE HITS HARDER?</div>'+bars([['PUNCH A',35,1],['PUNCH B',88]])+cta,'13–18 с · сравнение на слух','Две волны друг под другом, по такту: A → B → A → B. Подсвечивается та, что звучит.'],
+ [head('','')+'<div class="chk"><div>STREAMING · −14 LUFS</div><div>LEAVE HEADROOM · −1 dB</div><div>LOUDER ≠ BETTER</div></div><div class="big" style="top:90px;font-size:14px">A OR B?<br>COMMENT 👇</div><div class="btn">DM “MASTER” — free check</div>'+cta,'18–22 с · итог','Галочки появляются по одной. Кнопка «DM MASTER». Звук B, обрыв на сильную долю → ролик идёт по кругу.'],
+ ]},
+{n:'ВАРИАНТ 2 · новый стиль: экран Ableton + подписи (как у PML)',t:'Внутри техно-проекта: выключи 1 эффект — и грув умирает (Kratos)',
+ why:'<i>Почему:</i> никто не показывает, что внутри готового проекта, а «кик и бас мешают друг другу» — частая боль (37 тыс. просмотров). Это урок и наш товар одновременно, без рекламы. <i>Стиль:</i> живой экран Ableton, как у Production Music Live, но 20 сек и со сравнением на слух. <i>Ведёт на:</i> проект Kratos.',
+ f:[
+ [ableton(null,30)+'<div class="ovl" style="top:28px">POV: A PRO<br>TECHNO PROJECT</div><div class="cur" style="left:40px;top:250px"></div>'+cta,'0–2 с · крючок','Курсор жмёт Play, 34 дорожки, линия идёт. Дроп звучит сразу.'],
+ [ableton([0,1],55)+'<div class="ovl" style="top:28px">34 TRACKS<br>STOCK ABLETON</div><div class="tag" style="left:12px;top:106px">KICK</div><div class="tag" style="left:12px;top:160px">BASS</div><div class="tag" style="left:12px;top:214px;opacity:.5">FX</div>'+cta,'2–6 с · что внутри','Камера скользит по дорожкам, всплывают метки групп: KICK, BASS, GROOVE, FX.'],
+ [device(true)+'<div class="ovl" style="top:28px">MUTE<br>1 DEVICE…</div><div class="cur" style="left:110px;top:150px"></div>'+cta,'6–8 с · действие','Крупно: компрессор на басе, кнопка SIDECHAIN. Курсор её выключает. Щелчок.'],
+ [device(false)+'<div class="ovl" style="top:28px">…THE GROOVE<br>DIES</div><div style="position:absolute;top:222px;left:12px">'+wave('mud',40,'#f0475e')+'</div>'+cta,'8–12 с · «плохо»','Тот же дроп без сайдчейна: низ гудит. Волна баса — сплошная красная «каша».'],
+ [device(true)+'<div class="ovl" style="top:28px">SIDECHAIN<br>= GROOVE</div><div style="position:absolute;top:222px;left:12px">'+wave('pump',40)+'</div>'+cta,'12–17 с · «хорошо»','Кнопка снова горит. Волна баса «качает» под каждый удар кика. Слышно, как ожил грув.'],
+ [`<div class="card" style="top:70px;height:150px;display:grid;place-items:center;text-align:center"><div><div style="font-size:9px;color:#F2A516;font-weight:800;letter-spacing:.2em">ABLETON PROJECT</div><div style="font-size:30px;font-weight:900;letter-spacing:.05em">KRATOS</div><div style="font-size:8px;color:#aab">34 tracks · stock devices only</div></div></div><div class="sub" style="top:236px">THIS WHOLE PROJECT → BIO</div>`+head('','')+cta,'17–22 с · итог','Обложка проекта Kratos. «Весь этот проект — ссылка в профиле». Без цены. Дроп → по кругу.'],
+ ]},
+{n:'ВАРИАНТ 3 · новый стиль: викторина «угадай» (1 · 2 · 3)',t:'3 ревера на одну мелодию — подходит только один (Infinity)',
+ why:'<i>Почему:</i> «пространство, ревер, ширина» — третья по частоте тема вопросов (239 тыс. просмотров). Викторина заставляет досмотреть и написать ответ в комментариях, а комментарии поднимают охват. <i>Ведёт на:</i> пресеты Melodic Techno + проект Infinity.',
+ f:[
+ [head('','')+'<div class="big" style="top:-40px">3 REVERBS.<br>ONLY 1 WORKS.</div><div style="position:absolute;top:200px;left:0;right:0;display:flex;justify-content:center;gap:12px">'+[1,2,3].map(n=>`<div style="width:38px;height:38px;border-radius:50%;border:2px solid #F2A516;display:grid;place-items:center;font-weight:900;font-size:16px">${n}</div>`).join('')+'</div>'+cta,'0–2 с · крючок','Три номера мигают по очереди. Звучит мелодия в миксе с барабанами.'],
+ [head('1 · DRY','TOO CLOSE')+card(`<div style="padding:28px 0 0">${wave('tight')}</div>`)+'<div class="sub">NO SPACE</div><div class="sub2">lead sits on your nose</div>'+bars([['SPACE',5],['CLARITY',100]])+cta,'2–6 с · вариант 1','Ревер выключен. Волна — короткие сухие удары. Шкалы: пространство 5 %, чёткость 100 %.'],
+ [head('2 · SHORT PLATE','JUST RIGHT?')+card(`<div style="padding:28px 0 0">${wave('plate')}</div>`)+'<div class="sub">DECAY 1s · PRE-DELAY 30ms</div>'+bars([['SPACE',60],['CLARITY',85]])+cta,'6–10 с · вариант 2','Короткий хвост после каждой ноты. На экране настройки: Decay 1 с, Pre-delay 30 мс.'],
+ [head('3 · BIG HALL','TOO FAR')+card(`<div style="padding:28px 0 0">${wave('hall',60,'#f0475e')}</div>`)+'<div class="sub">KICK GETS WASHED OUT</div>'+bars([['SPACE',100,1],['CLARITY',25,1]])+cta,'10–14 с · вариант 3','Длинный хвост заливает всё, кик размыт. Волна сплошная, красная.'],
+ [head('','WHICH ONE SITS?')+'<div style="position:absolute;top:110px;left:0;right:0;display:flex;justify-content:center;gap:10px">'+[1,2,3].map(n=>`<div style="width:46px;height:64px;border-radius:8px;border:2px solid ${n==2?'#F2A516':'#333b63'};background:${n==2?'rgba(242,165,22,.15)':'transparent'};display:grid;place-items:center;font-weight:900;font-size:22px">${n}</div>`).join('')+'</div><div class="sub" style="top:196px">1 → 2 → 3 → 1…</div>'+cta,'14–18 с · угадай','Быстро по такту 1 → 2 → 3, подсвечивается то, что звучит. Пауза-вопрос.'],
+ [head('','')+'<div class="big" style="top:-60px;font-size:60px;color:#F2A516">#2</div><div class="sub" style="top:200px">YOUR ANSWER? COMMENT 👇</div><div class="btn" style="top:226px">Infinity · presets → bio</div>'+cta,'18–22 с · ответ','Большая «#2». Призыв написать свой ответ. Звучит вариант 2 → по кругу.'],
+ ]}];
+document.getElementById('app').innerHTML=V.map((v,k)=>`<section class="var" id="v${k+1}"><div class="vh"><b>${v.n}</b></div><div class="vh"><h2>${v.t}</h2></div><p class="why">${v.why}</p><div class="row">${v.f.map(([h,c1,c2])=>`<div class="cell"><div class="f">${h}</div><div class="cap"><b><u>${c1}</u></b>${c2}</div></div>`).join('')}</div><p class="note">Формат: 9:16, 20–22 с, без цены, звук с первого кадра, концовка переходит в начало. Тексты в кадре — английские (для клиентов).</p></section>`).join('');
+</script></body></html>

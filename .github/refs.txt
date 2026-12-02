@@ -1,0 +1,3 @@
+# Ссылки на ролики от владельца для робота выжимок (tools/bots/digest.js) — разбираются первыми, утром.
+# Одна ссылка на строку: YouTube (shorts/watch/youtu.be) или Instagram (reel/p). Строки с # — комментарии.
+https://www.instagram.com/reel/DfwxcrZIdvt/  # от владельца 01.12, разобрать первым

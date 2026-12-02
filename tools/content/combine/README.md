@@ -12,9 +12,9 @@
 | `engine/` | `kraft-montazher` — автомонтажёр съёмки с телефона и записей экрана (Python, faster-whisper, ffmpeg); `config.example.json` — настройки владельца | ролики **из съёмки**: лучшие дубли, без пауз и «ээ», субтитры, CTA |
 | `voice/` | `settings.json` (голос `am_michael`, скорость 0.95), `lines.example.txt`, `voice.sh` (Linux/облако), `voice.bat` (ПК владельца) | озвучка Kokoro через `hyperframes tts`, бесплатно |
 | `assets/fonts/` | Inter Display Black/Bold + `OFL.txt` (свободная лицензия) | шрифт всех роликов |
-| `assets/logo.png`, `assets/music/` | логотип и музыка владельца — **кладёт Claude B с ПК** из `D:\AI\video\assets` (см. «Сообщения» в SYNC.md) | подложка ролика |
+| `assets/logo.png`, `assets/music/` | логотип (в репо с 01.12); музыка владельца — пока только на ПК `D:\AI\video\assets\music\` (репо публичный, ждёт решения владельца) | подложка ролика |
 
-Пример готового ролика (голос `am_michael`, 44,6 с, −14,6 LUFS): релиз GitHub **`combine-example-2026-12-01`** → `3-mic-rules-example.mp4` (облачной сессии создавать релизы запрещено — загружает Claude B или владелец, см. «Сообщения» в SYNC.md). Видео в репозиторий не кладём.
+**Эталон (владелец 01.12: «он мне понравился — запушь»):** `examples/3-mic-rules.mp4` — «3 MIC RULES», голос `am_michael`, 44,6 с, 1080×1920, −14,6 LUFS, сжат до 9 МБ для Meta; обложка `examples/3-mic-rules-cover.jpg`. Новые ролики равняем на него. Остальные видео в репо не кладём (релиз GitHub; облаку релизы запрещены — загружает B или владелец).
 
 ## Моушн-ролик (без съёмки) — как запустить
 
