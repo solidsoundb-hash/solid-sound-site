@@ -1,0 +1,125 @@
+<style>
+.ssa{max-width:820px;margin:0 auto;padding:24px 16px 56px;font-size:17.5px;line-height:1.75;color:#e6e2dc}
+.ssa h1{font-size:clamp(30px,4.4vw,44px);line-height:1.15;margin:8px 0 14px;color:#fff}
+.ssa h2{font-size:clamp(24px,3vw,31px);line-height:1.25;margin:52px 0 14px;color:#fff;scroll-margin-top:90px}
+.ssa h3{font-size:20px;margin:30px 0 8px;color:#fff}
+.ssa p,.ssa ul,.ssa ol{margin:0 0 18px}
+.ssa a{color:#e09900;text-decoration:underline;text-underline-offset:3px}
+.ssa a:hover{color:#f5ad12}
+.ssa strong{color:#fff}
+.ssa .kick{display:inline-block;padding:4px 12px;border:1px solid rgba(224,153,0,.5);border-radius:999px;color:#e09900;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.ssa .lead{font-size:19.5px;color:#cfcac4}
+.ssa figure{margin:28px 0}
+.ssa figure img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.08)}
+.ssa figcaption{margin-top:8px;font-size:14px;color:#9b9690;text-align:center}
+.ssa .box{padding:18px 22px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);margin:26px 0}
+.ssa .box.or{background:rgba(224,153,0,.08);border-color:rgba(224,153,0,.4)}
+.ssa .box h3{margin-top:0}
+.ssa .box ul,.ssa .box ol{margin-bottom:0}
+.ssa .toc ol{margin:0;padding-left:22px}
+.ssa .toc li{margin:3px 0}
+.ssa .check{list-style:none;padding:0}
+.ssa .check li{position:relative;padding:10px 12px 10px 44px;margin:8px 0;border-radius:10px;background:rgba(255,255,255,.04)}
+.ssa .check li:before{content:"\2713";position:absolute;left:14px;top:9px;width:20px;height:20px;border-radius:5px;background:#e09900;color:#111;font-weight:800;font-size:14px;line-height:20px;text-align:center}
+.ssa .fix{width:100%;border-collapse:collapse;margin:8px 0 22px;font-size:15.5px;line-height:1.5}
+.ssa .fix th,.ssa .fix td{color:#e6e2dc;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.09);text-align:left;vertical-align:top}
+.ssa .fix th{color:#fff !important;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.ssa .fix td:first-child{color:#fff !important;font-weight:700}
+.ssa .cta{padding:18px 22px;border-radius:14px;background:#1c1a18;border:1px solid rgba(224,153,0,.4);margin:26px 0}
+.ssa .cta b{display:block;color:#fff;margin-bottom:6px}
+.ssa .cta a{display:inline-block;margin-top:10px;padding:10px 18px;border-radius:10px;background:#e09900;color:#111;font-weight:700;text-decoration:none}
+.ssa details{border:1px solid rgba(255,255,255,.09);border-radius:12px;background:#1c1a18;margin:10px 0}
+.ssa summary{cursor:pointer;padding:14px 18px;font-weight:700;color:#fff}
+.ssa details p{padding:0 18px 4px;color:#cfcac4}
+.ssa .src{font-size:13.5px;color:#9b9690}
+.ssa code{background:rgba(255,255,255,.07);padding:1px 6px;border-radius:6px;font-size:.92em}
+.ssa pre{white-space:pre-wrap;background:#1c1a18;border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:16px 18px;font-size:15px;line-height:1.6;color:#e6e2dc}
+@media(max-width:700px){.ssa{font-size:16.5px}.ssa .fix{font-size:14.5px}.ssa .fix th,.ssa .fix td{padding:8px 6px}}
+</style>
+<article class="ssa">
+<span class="kick">Solid Wiki · Mixing &amp; Mastering</span>
+<h1>Mixing vs Mastering: Which One Do You Need?</h1>
+<p class="lead">"Do I need mixing or just mastering?" It's one of the most common questions producers ask before a release. The answer depends on one thing: what's actually wrong with the track.</p>
+<div class="box or"><b>Short answer:</b> <strong>mixing</strong> works on the separate tracks of a song (kick, bass, synths, vocals) and fixes balance, space and clashes between sounds. <strong>Mastering</strong> works on the finished stereo file and makes it loud, consistent and ready for streaming and clubs. Mixing comes first. If the problem is inside the track (a muddy low end, a buried lead), you need mixing. If the mix already sounds right and only needs to be release-ready, mastering is enough.</div>
+
+<nav class="toc"><b>In this guide</b><ol><li><a href="#table">Mixing vs mastering at a glance</a></li><li><a href="#mixing">What mixing does</a></li><li><a href="#mastering">What mastering does</a></li><li><a href="#which">Which one does your track need?</a></li><li><a href="#mistakes">3 common mistakes</a></li><li><a href="#send">What to send</a></li><li><a href="#faq">FAQ</a></li></ol></nav>
+
+<h2 id="table">Mixing vs mastering at a glance</h2>
+<table class="fix"><thead><tr><th></th><th>Mixing</th><th>Mastering</th></tr></thead><tbody>
+<tr><td>Works on</td><td>Separate tracks (stems or the project)</td><td>One stereo file of the finished mix</td></tr>
+<tr><td>Fixes</td><td>Balance, kick vs bass, space, panning, harsh or buried sounds</td><td>Overall tone, loudness, consistency, small final corrections</td></tr>
+<tr><td>Typical tools</td><td>EQ, compression, sidechain, reverb and delay on each channel</td><td>EQ, compression, limiting, stereo control and metering on the whole track</td></tr>
+<tr><td>When</td><td>After the track is written and arranged</td><td>After the mix is finished</td></tr>
+<tr><td>Can it fix a bad mix?</td><td>Yes, that's its job</td><td>Only a little</td></tr>
+</tbody></table>
+
+<h2 id="mixing">What mixing does</h2>
+<p>Mixing is where all the parts of a track become one piece of music. In techno that usually means:</p>
+<ul class="check">
+<li><strong>Kick and bass work together.</strong> They share the same low frequencies, so mixing decides which one owns the sub, often with EQ and sidechain compression.</li>
+<li><strong>Every sound has its place.</strong> Hats, percussion, leads and pads are balanced in level, frequency and stereo width, so nothing is buried and nothing sticks out.</li>
+<li><strong>Space and depth.</strong> Reverb and delay are set so the track sounds wide and deep, without washing out the groove.</li>
+<li><strong>Problems are removed at the source.</strong> A harsh synth, a boomy clap or a click in a sample is fixed on that one channel, where it's easy to fix.</li>
+</ul>
+<p>Because mixing works on separate tracks, it can change almost anything: turn the lead down, make the kick shorter, move the pad back. This is why a mixing engineer needs stems or the project, not a single file.</p>
+
+<h2 id="mastering">What mastering does</h2>
+<p>Mastering takes the finished stereo mix and prepares it for release. It doesn't change the style of the track; it makes the mix sound its best everywhere it will be played.</p>
+<ul class="check">
+<li><strong>Loudness.</strong> The track is brought to a level that works on streaming services and in DJ sets, without crushing the kick. (See <a href="/en/wiki/how-loud-should-techno-master-be/">how loud a techno master should be</a>.)</li>
+<li><strong>Tone.</strong> Small EQ moves so the track isn't too dark, too bright or too boomy compared with other releases.</li>
+<li><strong>Consistency.</strong> On an EP, all tracks sound like they belong together, with similar loudness and tone.</li>
+<li><strong>A fresh pair of ears.</strong> A mastering engineer hears the mix on a different system and can catch problems the mix missed.</li>
+<li><strong>Final files.</strong> The right format for each platform, with clean starts and ends.</li>
+</ul>
+<p>What mastering can't do: rebalance one sound inside the mix. If the clap is too loud, every attempt to fix it on the master also changes everything else in that range.</p>
+<div class="cta"><b>Not sure which one your track needs?</b>Send it for free demo feedback: a mixing engineer listens and tells you if it needs mixing, mastering or both, and what to fix first.<br><a href="/en/free-demo-feedback/?utm_source=wiki&amp;utm_medium=article&amp;utm_campaign=mixing-vs-mastering&amp;utm_content=cta1">Get free demo feedback</a></div>
+
+<h2 id="which">Which one does your track need?</h2>
+<p>Play your track next to two or three releases you like, at the same loudness, on headphones and on speakers. Then check the list below.</p>
+<h3>You need mixing if…</h3>
+<ul class="check">
+<li>The kick and bass blur into one boom, or the kick disappears when the bass comes in.</li>
+<li>One sound is clearly too loud or too quiet in some parts.</li>
+<li>The track sounds narrow, flat or "small" next to the references, even at the same loudness.</li>
+<li>You keep asking yourself "Why is my mix sounding dull and amateurish?"</li>
+<li>You've been tweaking for weeks and can't hear what's wrong any more.</li>
+</ul>
+<h3>Mastering is enough if…</h3>
+<ul class="check">
+<li>At the same loudness, the balance already sounds as good as the references.</li>
+<li>The only real difference is that your track is quieter.</li>
+<li>The mix has headroom (peaks around −6 dBFS) and no limiter on the master bus.</li>
+<li>You need several tracks to sound consistent as an EP.</li>
+</ul>
+<h3>You need both if…</h3>
+<p>The track is going to a label, a distributor or a DJ promo list and the mix isn't finished yet. This is the most common case for independent techno producers: the mix is done by one engineer and then mastered, ideally with a final check between the two.</p>
+
+<h2 id="mistakes">3 common mistakes</h2>
+<h3>1. Mastering a mix that isn't finished</h3>
+<p>Sending a rough mix to mastering and hoping it fixes the low end is the most common mistake. Mastering will make the problems louder, not smaller. Fix the mix first, then master.</p>
+<h3>2. Mixing into a limiter</h3>
+<p>A limiter on the master bus while mixing makes the track feel loud and finished, but it leaves no room for mastering and hides balance problems. "Is it wrong to use compression on the master bus?" is a fair question: gentle bus compression can be part of a mix, but a limiter used for loudness belongs in mastering. Turn it off before you export.</p>
+<h3>3. Comparing at different loudness</h3>
+<p>A louder track almost always sounds "better" at first. If you compare your mix with a mastered release without matching the loudness, you'll chase volume instead of balance. Always compare at the same level.</p>
+
+<h2 id="send">What to send for mixing and for mastering</h2>
+<table class="fix"><thead><tr><th></th><th>For mixing</th><th>For mastering</th></tr></thead><tbody>
+<tr><td>Files</td><td>Stems: each track or group exported from bar 1, same length, WAV 24-bit</td><td>One stereo WAV, 24-bit, same sample rate as the project</td></tr>
+<tr><td>Level</td><td>No clipping on any stem</td><td>Peaks around −6 dBFS, no limiter on the master</td></tr>
+<tr><td>Effects</td><td>Keep effects that are part of the sound; leave mix-bus processing off</td><td>Mix-bus processing you like can stay; no loudness limiter</td></tr>
+<tr><td>Notes</td><td>Tempo, key, 1–2 reference tracks, what you like and what bothers you</td><td>1–2 reference tracks, where it will be released (streaming, vinyl, club)</td></tr>
+</tbody></table>
+
+<h2 id="done">Get it release-ready</h2>
+<p>If your track needs a mix, a master or both, a mixing engineer can take it from stems to a finished, release-ready file, and tell you honestly which steps you actually need.</p>
+<div class="cta"><b>Mixing and mastering for techno producers</b>Send your stems or your finished mix and get a track that sounds right next to the releases you love.<br><a href="/en/services-prices/?utm_source=wiki&amp;utm_medium=article&amp;utm_campaign=mixing-vs-mastering&amp;utm_content=cta2">See mixing &amp; mastering services</a></div>
+<p class="more"><b>Also:</b> <a href="/en/wiki/how-much-does-mixing-and-mastering-cost/">what mixing and mastering cost in 2026</a> · <a href="/en/wiki/how-loud-should-techno-master-be/">LUFS for streaming vs club</a> · <a href="/en/free-demo-feedback/?utm_source=wiki&amp;utm_medium=article&amp;utm_campaign=mixing-vs-mastering&amp;utm_content=cta2">free demo feedback</a>.</p>
+
+<h2 id="faq">FAQ</h2>
+<details><summary>Can I skip mixing and only master my track?</summary><p>Yes, if the mix already sounds balanced next to your reference tracks at the same loudness. If the kick and bass clash or some sounds are buried, mastering can't fix that; the track needs mixing first.</p></details>
+<details><summary>Should mixing and mastering be done by different people?</summary><p>It often helps: a mastering engineer hears the mix with fresh ears and can catch problems the mix missed. One engineer can do both, as long as there is a break and a final check between the two steps.</p></details>
+<details><summary>Is mastering just making the track louder?</summary><p>No. Loudness is one part. Mastering also corrects the overall tone, keeps an EP consistent and prepares the final files for each platform.</p></details>
+<details><summary>Do I need stems for mastering?</summary><p>Usually not. Mastering works on one stereo file of the finished mix. Some engineers offer stem mastering, using a few groups such as drums, bass and music, which gives a little more control.</p></details>
+<p class="src">Sources: <a href="https://www.izotope.com/en/learn/digital-audio-basics-mixing-and-mastering.html" rel="nofollow">iZotope: What is the difference between mixing and mastering?</a>, <a href="https://www.landr.com/mixing-vs-mastering" rel="nofollow">LANDR: Mixing vs mastering</a>, <a href="https://www.sweetwater.com/insync/what-is-the-difference-between-mixing-and-mastering/" rel="nofollow">Sweetwater</a>; producer questions quoted from <a href="https://sound.stackexchange.com/questions/32952/why-is-my-mix-sounding-dull-and-amateurish" rel="nofollow">Sound Design Stack Exchange</a>.</p>
+</article><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Mixing vs Mastering: Which One Do You Need?", "author": {"@type": "Organization", "name": "Solid Sound", "url": "https://solid-sound.net/"}, "publisher": {"@type": "Organization", "name": "Solid Sound"}, "inLanguage": "en", "description": "Mixing vs mastering explained for techno producers: what each step fixes, how to tell which one your track needs, and what to send. Solid Sound.", "datePublished": "2026-12-02", "dateModified": "2026-12-02", "mainEntityOfPage": "https://solid-sound.net/en/wiki/mixing-vs-mastering/"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I skip mixing and only master my track?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if the mix already sounds balanced next to your reference tracks at the same loudness. If the kick and bass clash or some sounds are buried, mastering can't fix that; the track needs mixing first."}}, {"@type": "Question", "name": "Should mixing and mastering be done by different people?", "acceptedAnswer": {"@type": "Answer", "text": "It often helps: a mastering engineer hears the mix with fresh ears and can catch problems the mix missed. One engineer can do both, as long as there is a break and a final check between the two steps."}}, {"@type": "Question", "name": "Is mastering just making the track louder?", "acceptedAnswer": {"@type": "Answer", "text": "No. Loudness is one part. Mastering also corrects the overall tone, keeps an EP consistent and prepares the final files for each platform."}}, {"@type": "Question", "name": "Do I need stems for mastering?", "acceptedAnswer": {"@type": "Answer", "text": "Usually not. Mastering works on one stereo file of the finished mix. Some engineers offer stem mastering, using a few groups such as drums, bass and music, which gives a little more control."}}]}]}</script>
