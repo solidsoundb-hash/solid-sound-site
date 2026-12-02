@@ -1,11 +1,11 @@
-# Утренняя сводка поддержки — 2026-12-02 16:40 UTC (за 24 ч)
+# Утренняя сводка поддержки — 2026-12-02 16:41 UTC (за 24 ч)
 
 **Сделать сегодня:** неоплаченных заказов нет; новые темы на форуме — ответить.
 
 ## Заказы
 | № | Статус | Что делать | Товары | Сумма | Страна | Оплата |
 |---|---|---|---|---|---|---|
-| #2707 | completed | оплачен — через 7 дней просьба об отзыве | Time Goes Fast Documentary Piano, Melodic Techno Presets, Pitch, Mutualism, Intricate, Infinity, Kratos, Protos, Techno Ableton Templates Bundle — 4 Full Tracks | 0.00 EUR |  |  |
+| #2707 | completed | €0 — тест или бесплатный, ничего не делать | Time Goes Fast Documentary Piano, Melodic Techno Presets, Pitch, Mutualism, Intricate, Infinity, Kratos, Protos, Techno Ableton Templates Bundle — 4 Full Tracks | 0.00 EUR |  |  |
 
 ## Корзина без заказа (Solid Stats, последний день)
 2026-12-02: товар 0 → корзина 1 → оформление 0 → «спасибо» 0; заказов 0.
