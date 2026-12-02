@@ -1,0 +1,27 @@
+{
+ "at118": [
+  "div. 109-5795 pt=20px mt=0px bt=0px bg=rgba(0, 0, 0, 0)",
+  "div. 109-5795 pt=0px mt=0px bt=0px bg=rgba(0, 0, 0, 0)",
+  "div. 109-5795 pt=0px mt=0px bt=0px bg=rgba(0, 0, 0, 0)",
+  "div. 109-5795 pt=0px mt=0px bt=0px bg=rgb(7, 10, 18)",
+  "div.sc-host 109-5795 pt=0px mt=0px bt=0px bg=rgba(0, 0, 0, 0)",
+  "div#dc-root. 109-5795 pt=0px mt=0px bt=0px bg=rgba(0, 0, 0, 0)",
+  "div#ss-app. 109-5795 pt=0px mt=0px bt=0px bg=rgba(0, 0, 0, 0)",
+  "main#page-content.l-main 109-5795 pt=0px mt=0px bt=0px bg=rgb(7, 10, 18)"
+ ],
+ "chain": [
+  "div.ssw-hero 129-226 pt=14px mt=0px bt=0px bg=rgba(0, 0, 0, 0)",
+  "section#top. 129-801 pt=0px mt=0px bt=0px bg=rgba(0, 0, 0, 0)",
+  "div. 129-5795 pt=0px mt=0px bt=0px bg=rgba(0, 0, 0, 0)",
+  "div. 109-5795 pt=20px mt=0px bt=0px bg=rgba(0, 0, 0, 0)",
+  "div. 109-5795 pt=0px mt=0px bt=0px bg=rgba(0, 0, 0, 0)",
+  "div. 109-5795 pt=0px mt=0px bt=0px bg=rgba(0, 0, 0, 0)",
+  "div. 109-5795 pt=0px mt=0px bt=0px bg=rgb(7, 10, 18)",
+  "div.sc-host 109-5795 pt=0px mt=0px bt=0px bg=rgba(0, 0, 0, 0)",
+  "div#dc-root. 109-5795 pt=0px mt=0px bt=0px bg=rgba(0, 0, 0, 0)",
+  "div#ss-app. 109-5795 pt=0px mt=0px bt=0px bg=rgba(0, 0, 0, 0)",
+  "main#page-content.l-main 109-5795 pt=0px mt=0px bt=0px bg=rgb(7, 10, 18)",
+  "div.l-canvas.type_wide 0-5795 pt=0px mt=0px bt=0px bg=rgb(7, 10, 18)"
+ ],
+ "header": "header#ssg. 36-109 pt=0px mt=0px bt=0px bg=rgb(30, 38, 48)"
+}
