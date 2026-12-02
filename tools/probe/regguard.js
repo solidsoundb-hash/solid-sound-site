@@ -25,7 +25,7 @@ const DEV = [
     });
     try {
       await p.goto('https://solid-sound.net/en/sell/', { waitUntil: 'load', timeout: 120000 }); await p.waitForTimeout(4000);
-      await p.evaluate(() => { const b = document.querySelector('.ss-ck-all, .cky-btn-accept'); if (b) b.click(); });
+      await p.getByText('Accept all', { exact: true }).first().click({ timeout: 4000 }).catch(() => {});
       const f = p.locator('#wcfm_membership_registration_form').first();
       L(`## ${d.n} sell fields: ` + JSON.stringify(await f.evaluate(el => ({ names: [...el.querySelectorAll('[name]')].map(i => i.name).filter((v, i, a) => a.indexOf(v) === i), hpVisible: (() => { const h = el.querySelector('[name=ss_hp]'); if (!h) return null; const r = h.getBoundingClientRect(); return r.right > 0 && r.left < innerWidth && r.width > 2; })(), h: Math.round(el.getBoundingClientRect().height) }))));
       await f.scrollIntoViewIfNeeded(); await p.waitForTimeout(500);
@@ -40,8 +40,11 @@ const DEV = [
         }
         for (const c of el.querySelectorAll('input[type=checkbox]')) if (/terms|agree|policy/i.test(c.name + c.id)) c.checked = true;
       });
-      await p.evaluate(() => { const b = document.querySelector('#wcfm_membership_register_button, #wcfm_membership_registration_form [type=submit], #wcfm_membership_registration_form .wcfm_submit_button'); if (b) b.click(); });
-      await p.waitForTimeout(4000);
+      L(`## ${d.n} buttons: ` + JSON.stringify(await p.evaluate(() => [...document.querySelectorAll('#wcfm_membership_container [type=submit], #wcfm_membership_container button, #wcfm_membership_container input[type=button], [id*=register_button], [name=save-data]')].map(b => (b.tagName + '#' + b.id + '.' + b.className + ' ' + (b.value || b.textContent || '')).slice(0, 80)))));
+      const btn = p.locator('[name=save-data], #wcfm_membership_register_button').first();
+      if (await btn.count()) await btn.click({ force: true }).catch(e => L('click err ' + e.message.split('\n')[0])); else await p.getByText(/send application/i).first().click({ force: true }).catch(() => {});
+      await p.waitForTimeout(5000);
+      await p.screenshot({ path: `${OUT}/${d.n}_sell_after_click.jpg`, type: 'jpeg', quality: 70 });
       L(`## ${d.n} sell submit POST keys: ` + (sent || 'NONE CAUGHT'));
       await p.goto('https://solid-sound.net/community/', { waitUntil: 'load', timeout: 120000 }); await p.waitForTimeout(3000);
       await p.screenshot({ path: `${OUT}/${d.n}_forum.jpg`, type: 'jpeg', quality: 70 });
