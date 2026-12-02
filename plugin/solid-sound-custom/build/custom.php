@@ -4980,7 +4980,8 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
 (function(){var ok=/(?:^|;\s*)ss_consent=yes/.test(document.cookie);
 gtag('consent','default',{analytics_storage:ok?'granted':'denied',ad_storage:ok?'granted':'denied',ad_user_data:ok?'granted':'denied',ad_personalization:ok?'granted':'denied',wait_for_update:500});
 var ID=<?php echo wp_json_encode( $id ); ?>,CUR=<?php echo wp_json_encode( $cur ); ?>,VI=<?php echo wp_json_encode( $vi ); ?>;
-if(ID){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);gtag('js',new Date());gtag('config',ID);if(VI)gtag('event','view_item',{currency:CUR,value:VI.price,items:[VI]})}
+/* 02.12.2026 speed: gtag.js (179 KB) loads after the page, when the browser is idle; events wait in dataLayer, nothing is lost */
+if(ID){var gl=function(){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s)},gi=function(){(window.requestIdleCallback||function(f){setTimeout(f,1)})(gl,{timeout:3000})};if(document.readyState==='complete')gi();else addEventListener('load',gi);gtag('js',new Date());gtag('config',ID);if(VI)gtag('event','view_item',{currency:CUR,value:VI.price,items:[VI]})}
 function ev(n,p){try{if(ID)gtag('event',n,p||{})}catch(e){}}
 function px(n,p,c){try{if(window.fbq)fbq(c?'trackCustom':'track',n,p||{})}catch(e){}}
 window.ssTrack=ev;
@@ -5208,7 +5209,7 @@ if ( ! function_exists( 'ss_free_follow_html' ) ) {
 <div class="ssfw"><div class="ssfw-t"><b><?php echo esc_html( $t[0] ); ?></b><span><?php echo esc_html( $t[1] ); ?></span></div><div class="ssfw-b">
 <a class="ssfw-ig" href="<?php echo esc_url( $ig ); ?>" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><?php echo esc_html( $t[2] ); ?></a>
 <a class="ssfw-yt" href="<?php echo esc_url( $yt ); ?>" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none"/></svg><?php echo esc_html( $t[3] ); ?></a></div></div>
-<?php ss_asset('css-l6490'); ?>
+<?php ss_asset('css-l6491'); ?>
 		<?php
 		return ob_get_clean();
 	}
