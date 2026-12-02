@@ -647,6 +647,15 @@ body.ss-wow #ss-app .ssx .dots{display:none!important}
 }
 /* 23.11 QA: unselected package items were 3.8:1 on the dark card — now readable (≥ 5:1), selected stay white */
 body.ss-wow #ss-app .ssx .ssw-rel .ri:not(.on){color:#8F9BB1}
+/* 02.12 owner (PC screenshot 1903×880): «слайдер чутка сжать, заголовок чуть больше, отступ чуть больше, полосу между шапкой и заголовком убрать».
+   Cards were all stretched to the tallest slide (422px) → empty space under the filters; now each card keeps its own height,
+   floor 350px so tabs don't jump much. Heading/pill gap only on windows tall enough (≥820px) so 1366×768 still fits. */
+body.ss-wow #ss-app div:has(>div>section#top){padding-top:0!important}
+@media(min-width:1001px){body.ss-wow #ss-app .ssx .vp .card{align-self:flex-start!important;min-height:350px}}
+@media(min-width:1001px) and (min-height:820px){
+ html body #top#top#top .ssw-hero{padding-top:14px!important;padding-bottom:14px!important;margin-bottom:0!important}
+ html body #top#top#top .ssw-hero .slg{font-size:44px!important;margin-bottom:8px!important}
+}
 </style>
 <script>(function(){
 var PRC=<?php echo wp_json_encode( function_exists( 'ss_pe_slider' ) ? ss_pe_slider() : array( 'mix' => 39, 'bundle' => 59, 'master' => 25, 'rework' => 109, 'live' => 39 ) ); ?>;
