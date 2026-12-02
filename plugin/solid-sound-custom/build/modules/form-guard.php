@@ -68,6 +68,9 @@ add_action( 'wp_ajax_us_ajax_cform', 'ss_fg_check', 0 );
 /* «Requests»: junk = name is a junk word, or at least two lines of the message are junk words */
 function ss_fg_lead_spam( $name, $body ) {
 	if ( ss_fg_junk( $name ) ) return true;
+	/* the theme's mail body comes as one line («…Solid SoundName:XyzEmail:…Message:…») — split before the labels */
+	$body = preg_replace( '~(Name|E-?mail|Message|Phone|Subject)\s*:~', "\n$1:", (string) $body );
+	if ( preg_match( '~^Name:\s*(\S+)\s*$~m', $body, $m ) && ss_fg_junk( $m[1] ) ) return true;
 	$n = 0;
 	foreach ( preg_split( '~\r?\n~', (string) $body ) as $line ) {
 		$line = trim( preg_replace( '~^[^:]{1,30}:\s*~', '', $line ) ); /* «Name: Xyz» → «Xyz» */

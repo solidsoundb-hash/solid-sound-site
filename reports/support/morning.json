@@ -1,27 +1,40 @@
 {
- "updated": "2026-12-02T16:41:49.992Z",
+ "updated": "2026-12-02T21:31:13.274Z",
  "hours": 24,
- "orders": [
-  {
-   "id": 2707,
-   "status": "completed",
-   "total": "0.00",
-   "currency": "EUR",
-   "country": "",
-   "items": "Time Goes Fast Documentary Piano, Melodic Techno Presets, Pitch, Mutualism, Intricate, Infinity, Kratos, Protos, Techno Ableton Templates Bundle — 4 Full Tracks",
-   "method": "",
-   "date": "2026-12-01T19:29:36"
-  }
- ],
+ "orders": [],
  "funnel": {
   "day": "2026-12-02",
-  "product": 0,
+  "product": 1,
   "cart": 1,
   "checkout": 0,
   "thanks": 0,
   "orders": 0
  },
  "leads": [
+  {
+   "id": 2724,
+   "date": "2026-12-02T19:14:40+00:00",
+   "form": "Message from Solid Sound",
+   "test": false,
+   "spam": false,
+   "reply": true
+  },
+  {
+   "id": 2723,
+   "date": "2026-12-02T17:57:40+00:00",
+   "form": "Message from Solid Sound",
+   "test": false,
+   "spam": false,
+   "reply": true
+  },
+  {
+   "id": 2722,
+   "date": "2026-12-02T17:21:59+00:00",
+   "form": "Message from Solid Sound",
+   "test": false,
+   "spam": false,
+   "reply": true
+  },
   {
    "id": 2721,
    "date": "2026-12-02T16:29:29+00:00",
@@ -45,72 +58,48 @@
    "test": false,
    "spam": false,
    "reply": true
-  },
-  {
-   "id": 2711,
-   "date": "2026-12-01T18:14:28+00:00",
-   "form": "Message from Solid Sound",
-   "test": false,
-   "spam": false,
-   "reply": true
-  },
-  {
-   "id": 2710,
-   "date": "2026-12-01T18:04:53+00:00",
-   "form": "Message from Solid Sound",
-   "test": false,
-   "spam": false,
-   "reply": true
-  },
-  {
-   "id": 2709,
-   "date": "2026-12-01T17:37:33+00:00",
-   "form": "Message from Solid Sound",
-   "test": false,
-   "spam": false,
-   "reply": true
   }
  ],
  "forum": [
   {
-   "title": "Hi, I'm Twaz 👋",
-   "url": "https://solid-sound.net/en/community/say-hi/hi-im-twaz-%f0%9f%91%8b/",
-   "date": "2026-12-02T14:41:37.000Z",
+   "title": "Hi, I'm Tyzbmrfd 👋",
+   "url": "https://solid-sound.net/en/community/say-hi/hi-im-tyzbmrfd-%f0%9f%91%8b/",
+   "date": "2026-11-30T21:02:26.000Z",
    "replies": 1,
    "question": false,
-   "fresh": true
+   "fresh": false
   },
   {
-   "title": "Hi, I'm Ovhd 👋",
-   "url": "https://solid-sound.net/en/community/say-hi/hi-im-ovhd-%f0%9f%91%8b/",
-   "date": "2026-12-02T00:06:40.000Z",
+   "title": "Hi, I'm Hjtsz 👋",
+   "url": "https://solid-sound.net/en/community/say-hi/hi-im-hjtsz-%f0%9f%91%8b/",
+   "date": "2026-11-30T20:39:29.000Z",
    "replies": 1,
    "question": false,
-   "fresh": true
+   "fresh": false
   },
   {
-   "title": "Hi, I'm Qwbl 👋",
-   "url": "https://solid-sound.net/en/community/say-hi/hi-im-qwbl-%f0%9f%91%8b/",
-   "date": "2026-12-01T18:19:09.000Z",
+   "title": "Hi, I'm Prmw 👋",
+   "url": "https://solid-sound.net/en/community/say-hi/hi-im-prmw-%f0%9f%91%8b/",
+   "date": "2026-11-30T15:23:57.000Z",
    "replies": 1,
    "question": false,
-   "fresh": true
+   "fresh": false
   },
   {
-   "title": "Hi, I'm Bdei 👋",
-   "url": "https://solid-sound.net/en/community/say-hi/hi-im-bdei-%f0%9f%91%8b/",
-   "date": "2026-12-01T18:08:02.000Z",
+   "title": "Hi, I'm Qxwz 👋",
+   "url": "https://solid-sound.net/en/community/say-hi/hi-im-qxwz-%f0%9f%91%8b/",
+   "date": "2026-11-30T14:10:23.000Z",
    "replies": 1,
    "question": false,
-   "fresh": true
+   "fresh": false
   },
   {
-   "title": "Hi, I'm Zwcrtpo 👋",
-   "url": "https://solid-sound.net/en/community/say-hi/hi-im-zwcrtpo-%f0%9f%91%8b/",
-   "date": "2026-12-01T17:40:51.000Z",
+   "title": "Hi, I'm Xjxjwxug 👋",
+   "url": "https://solid-sound.net/en/community/say-hi/hi-im-xjxjwxug-%f0%9f%91%8b/",
+   "date": "2026-11-30T13:20:57.000Z",
    "replies": 1,
    "question": false,
-   "fresh": true
+   "fresh": false
   }
  ],
  "errors": []
