@@ -4,7 +4,7 @@ const OUT = process.env.PROBE_OUT || 'probe-esm'; fs.mkdirSync(OUT, { recursive:
 const log = []; const L = (...a) => { const s = a.join(' '); log.push(s); console.log(s); };
 (async () => {
   const b = await chromium.launch({ channel: process.env.PW_CHANNEL || undefined });
-  for (const u of ['/es/faq/', '/de/faq/']) for (const dev of ['pc']) {
+  for (const u of ['/es/faq/', '/es/services-prices/', '/de/faq/']) for (const dev of ['phone', 'pc']) {
     const ctx = await b.newContext({ ...(dev === 'phone' ? { viewport: { width: 412, height: 780 }, isMobile: true, hasTouch: true } : { viewport: { width: 1366, height: 768 } }), locale: 'es-ES', timezoneId: 'Europe/Madrid', userAgent: dev === 'phone' ? 'Mozilla/5.0 (Linux; Android 12; SM-A315F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Mobile Safari/537.36' : 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36' });
     const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.goto('https://solid-sound.net' + u, { waitUntil: 'load', timeout: 90000 }).catch(e => L('goto', e.message));
