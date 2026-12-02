@@ -11,7 +11,7 @@ const C = {
   c: `${P}{grid-auto-rows:min-content!important}${P}>.acts{align-self:start!important}`,
 };
 (async () => {
-  const br = await chromium.launch();
+  const br = await chromium.launch({ channel: process.env.PW_CHANNEL || undefined });
   for (const [n, css] of Object.entries(C)) {
     const ctx = await br.newContext({ viewport: { width: 1903, height: 880 }, userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36 SolidSoundQA/1.0' });
     const p = await ctx.newPage();
