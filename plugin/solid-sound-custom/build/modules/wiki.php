@@ -173,7 +173,11 @@ function ss_wiki_index( $html ) {
 		$steps .= '<a class="st" href="' . esc_url( home_url( '/en/wiki/' . $slug . '/' ) ) . '"><span class="sn">' . (int) $c[3] . '</span><span class="wi">' . ss_wiki_icon( $c[0] ) . '</span><span class="sx">' . esc_html( array( 1 => 'Audio interface', 2 => 'Cables', 3 => 'Headphones', 4 => 'Mic technique' )[ $c[3] ] ) . '</span></a>';
 	}
 	$path = '<div class="wpath"><b class="wp-t">Start here: record at home in 4 steps</b><div class="wp-s">' . $steps . '</div></div>';
-	$html = preg_replace( '#(</nav>\s*</div>)#', '$1' . $path, $html, 1 );
+	/* 02.12.2026, owner chose mock B (docs/design/wiki-nav/): sticky topic menu + one-row card sliders.
+	   The menu leaves .hero so it can stick for the whole page; links stay plain <a> in HTML (SEO). Off: ?ss_wiki_nav=0 */
+	$nav_b = ! ( isset( $_GET['ss_wiki_nav'] ) && '0' === $_GET['ss_wiki_nav'] );
+	if ( $nav_b ) $html = preg_replace( '#(<nav class="toc"[^>]*>.*?</nav>)\s*</div>#s', '</div>$1' . $path, $html, 1, $moved );
+	if ( empty( $moved ) ) { $nav_b = false; $html = preg_replace( '#(</nav>\s*</div>)#', '$1' . $path, $html, 1 ); }
 	$css = '<style id="ss-wiki-home">.ssw .wc{display:flex;flex-direction:column;gap:8px}.ssw .wc .wi,.ssw .st .wi{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:rgba(224,153,0,.12);border:1px solid rgba(224,153,0,.3);color:#e09900}'
 		. '.ssw .wc .ws{color:#bdb8b1;font-size:14.5px;line-height:1.4}.ssw .wc .wm{margin-top:auto;color:#e09900;font-weight:700;font-size:14px}'
 		. '.ssw .wpath{margin:22px 0 8px;padding:16px;border-radius:14px;background:#1c1a18;border:1px solid rgba(224,153,0,.28)}.ssw .wp-t{display:block;color:#fff;font-size:17px;margin-bottom:12px}'
@@ -181,7 +185,22 @@ function ss_wiki_index( $html ) {
 		. '.ssw .st:hover{border-color:#e09900}.ssw .sn{flex:none;width:24px;height:24px;border-radius:50%;background:#e09900;color:#111;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}.ssw .sx{font-weight:700;font-size:14.5px;line-height:1.25}'
 		. '.ssw .sh{display:flex;align-items:center;gap:12px}.ssw .sh .ic{flex:none;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;background:rgba(224,153,0,.12);border:1px solid rgba(224,153,0,.3);color:#e09900}.ssw .sh .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}'
 		. '@media(max-width:767px){.ssw .wp-s{grid-template-columns:1fr 1fr}}@media(max-width:420px){.ssw .wp-s{grid-template-columns:1fr}}</style>';
-	return $css . $html;
+	if ( ! $nav_b ) return $css . $html;
+	$css .= '<style id="ss-wiki-nav">.ssw .wpath{background:#131B2E!important;border-color:#1A2540!important}.ssw .st{background:#090E17!important;border-color:#1A2540!important}'
+		. '.ssw>.toc{position:sticky;top:var(--ssw-top,0px);z-index:40;flex-wrap:nowrap;scroll-snap-type:x proximity;padding:10px 16px;background:#090E17;border-bottom:1px solid #1A2540}'
+		. '.ssw>.toc a{flex:none;scroll-snap-align:start}.ssw>.toc a.on{background:#F59E0B!important;color:#090E17!important;border-color:#F59E0B!important}'
+		. '.ssw section{scroll-margin-top:calc(var(--ssw-top,0px) + 64px)}'
+		. '.ssw .grid{display:flex!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding-bottom:8px;grid-template-columns:none!important}'
+		. '.ssw .grid .card.wc{flex:0 0 280px;scroll-snap-align:start;min-height:0;background:#131B2E;border-color:#1A2540}'
+		. '.ssw .grid .card .ws{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}'
+		. '@media(max-width:767px){.ssw>.toc{padding:8px 16px}.ssw>.toc a{padding:6px 12px!important;font-size:13px!important}.ssw .wp-s{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.ssw .wp-s .st{flex:0 0 64%;scroll-snap-align:start}.ssw .grid .card.wc{flex-basis:78%}.ssw .sh h2{font-size:22px}.ssw section{margin-top:22px!important}}</style>';
+	/* highlight the current topic: IntersectionObserver + rAF, no timers; no ampersands (wptexturize) */
+	$js = '<script>(function(){var w=document.querySelector(".ssw"),n=w?w.querySelector(".ssw>.toc"):null;if(!n||!window.IntersectionObserver)return;'
+		. 'var H=document.getElementById("ssg"),hb=H?H.offsetHeight:0;w.style.setProperty("--ssw-top",hb+"px");'
+		. 'var L=[].slice.call(n.querySelectorAll("a")),m={},cur,raf=0;L.forEach(function(a){m[a.hash.slice(1)]=a});'
+		. 'var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)cur=e.target.id});cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){var a=m[cur];L.forEach(function(x){x.classList.toggle("on",x===a)});if(a)n.scrollTo({left:a.offsetLeft-16})})},{rootMargin:"-"+(hb+70)+"px 0px -60% 0px"});'
+		. '[].forEach.call(w.querySelectorAll("section[id]"),function(s){io.observe(s)})})()</script>';
+	return $css . $html . $js;
 }
 add_filter( 'the_content', function ( $html ) {
 	if ( is_admin() || false === strpos( $html, '<div class="ssw">' ) || false === strpos( $html, 'class="card"' ) ) return $html;
