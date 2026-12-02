@@ -663,6 +663,8 @@ body.ss-wow #ss-app .ssx .ssw-rel .ri:not(.on){color:#8F9BB1}
  /* owner still saw a thin strip: the hero «stage» had a 1px top border + a 3px glow line on top — gone on PC */
  body.ss-wow #ss-app .ssw-hero .ssw-wall.stage{border-color:transparent!important} /* top + side edges (owner: «справа тоже убери») */
  body.ss-wow #ss-app .ssw-hero .ssw-wall.stage::before{display:none!important}
+ /* owner: faint vertical edge of the blue stage under the header (right) — fade the sides out instead of a hard edge */
+ body.ss-wow #ss-app .ssw-hero .ssw-wall.stage{-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 }
 @media(min-width:1001px) and (min-height:820px){
  html body #top#top#top .ssw-hero{padding-top:14px!important;padding-bottom:14px!important;margin-bottom:0!important}
