@@ -14,7 +14,7 @@ const log = []; const L = (...a) => { const s = a.join(' '); log.push(s); consol
       const promo = document.getElementById('ssg-promo');
       const scripts = [...document.scripts].map(s => s.id || (s.src || '').replace(/^.*\//, '').slice(0, 40)).filter(x => /ss-vp|ss-global/.test(x));
       const sc = document.getElementById('ss-vp-js'); const tx = sc ? sc.textContent : ''; const d = document.createElement('div'); d.textContent = 'Main menu'; document.body.appendChild(d);
-      return { t1: window.ssVPT ? ssVPT('Main menu') : '-', t2: window.ssVPT ? ssVPT('on all Ableton templates & Serum presets · ends in') : '-', len: tx.length, hasMM: tx.indexOf('Main menu'), head: tx.slice(0, 160), en, promo: promo ? promo.innerText.replace(/\s+/g, ' ').slice(0, 140) : 'none', vp: typeof window.ssVPT, order: scripts, lang: document.documentElement.lang };
+      return { t1: window.ssVPT ? ssVPT('Main menu') : '-', t2: window.ssVPT ? ssVPT('on all Ableton templates & Serum presets · ends in') : '-', len: tx.length, hasMM: tx.indexOf('Main menu'), head: tx.slice(0, 160), around: (i => i < 0 ? 'no Close search' : tx.slice(i - 20, i + 260))(tx.indexOf('Close search')), nkeys: (tx.match(/":"/g) || []).length, en, promo: promo ? promo.innerText.replace(/\s+/g, ' ').slice(0, 140) : 'none', vp: typeof window.ssVPT, order: scripts, lang: document.documentElement.lang };
     });
     await p.waitForTimeout(500); r.added = await p.evaluate(() => document.body.lastElementChild.textContent);
     L(`\n== ${u} ${dev} ==`, JSON.stringify(r), 'errors:', JSON.stringify(errs.slice(0, 3)));
