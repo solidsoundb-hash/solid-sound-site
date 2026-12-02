@@ -652,8 +652,13 @@ body.ss-wow #ss-app .ssx .ssw-rel .ri:not(.on){color:#8F9BB1}
    floor 350px so tabs don't jump much. Heading/pill gap only on windows tall enough (≥820px) so 1366×768 still fits.
    (probe herofitafter: on 1366×768 and phones the strip removal glued the heading to the header — strip kept there.) */
 @media(min-width:1001px){body.ss-wow #ss-app .ssx .vp .card{align-self:flex-start!important;min-height:350px}}
-@media(min-width:1001px) and (min-height:820px){
+/* 02.12 owner again (short PC window): strip must go on every PC window, pill must not touch the slider, heading a bit bigger */
+@media(min-width:1001px){
  body.ss-wow #ss-app div:has(>div>section#top){padding-top:0!important}
+ html body #top#top#top .ssw-hero{padding-top:10px!important;padding-bottom:12px!important;margin-bottom:0!important}
+ html body #top#top#top .ssw-hero .slg{font-size:36px!important;margin-bottom:6px!important}
+}
+@media(min-width:1001px) and (min-height:820px){
  html body #top#top#top .ssw-hero{padding-top:14px!important;padding-bottom:14px!important;margin-bottom:0!important}
  html body #top#top#top .ssw-hero .slg{font-size:44px!important;margin-bottom:8px!important}
 }
