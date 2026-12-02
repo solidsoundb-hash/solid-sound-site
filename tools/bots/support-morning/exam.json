@@ -89,5 +89,49 @@
   "f": "parseRss",
   "in": "<rss><channel></channel></rss>",
   "want": []
+ },
+ {
+  "f": "decode",
+  "in": "Hi, I'm Lena &#x1f44b;",
+  "want": "Hi, I'm Lena 👋"
+ },
+ {
+  "f": "decode",
+  "in": "Mix &amp; Master",
+  "want": "Mix & Master"
+ },
+ {
+  "f": "groupTopics",
+  "in": [
+   {
+    "title": "RE: Hi",
+    "link": "u1",
+    "date": "2026-12-01T10:00:00.000Z"
+   },
+   {
+    "title": "Hi",
+    "link": "u1",
+    "date": "2026-12-01T09:00:00.000Z"
+   },
+   {
+    "title": "Help?",
+    "link": "u2",
+    "date": "2026-12-01T08:00:00.000Z"
+   }
+  ],
+  "want": [
+   {
+    "title": "Hi",
+    "url": "u1",
+    "date": "2026-12-01T09:00:00.000Z",
+    "replies": 1
+   },
+   {
+    "title": "Help?",
+    "url": "u2",
+    "date": "2026-12-01T08:00:00.000Z",
+    "replies": 0
+   }
+  ]
  }
 ]

@@ -27,9 +27,18 @@ const parseRss = (xml) => (String(xml).match(/<item>[\s\S]*?<\/item>/g) || []).m
   const g = (t) => { const m = it.match(new RegExp('<' + t + '>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?</' + t + '>')); return m ? m[1].trim() : ''; };
   return { title: g('title').replace(/&amp;/g, '&').replace(/&#0?39;|&apos;/g, "'").replace(/&quot;/g, '"'), link: g('link').replace(/[?#].*$/, ''), date: g('pubDate') ? new Date(g('pubDate')).toISOString() : '' };
 });
+// HTML entities in RSS titles (&#x1f44b; → 👋)
+const decode = (t) => String(t || '').replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d))
+  .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+// forum feed has topics and replies («RE: …») → one row per topic with the number of new replies
+const groupTopics = (items) => { const m = new Map();
+  for (const it of items) { const reply = /^RE:\s*/i.test(it.title); const k = it.link;
+    if (!m.has(k)) m.set(k, { title: it.title.replace(/^RE:\s*/i, ''), url: k, date: it.date, replies: 0 });
+    const g = m.get(k); if (reply) g.replies++; else { g.title = it.title; g.date = it.date || g.date; } }
+  return [...m.values()]; };
 const isQuestion = (title) => /\?|^(how|why|what|where|which|can|does|is|help|wie|comment|cómo|как|чому|чем|що)\b/i.test(String(title || '').trim());
 
-if (require.main !== module) { module.exports = { scrub, action, urgent, isQuestion, parseRss }; return; }
+if (require.main !== module) { module.exports = { scrub, action, urgent, isQuestion, parseRss, decode, groupTopics }; return; }
 
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
@@ -72,7 +81,7 @@ if (require.main !== module) { module.exports = { scrub, action, urgent, isQuest
 
     // 2b. requests from site forms (modules/site-leads.php, admin «Requests») — form, time, TEST flag only (no names / e-mails)
     const l = await ctx.request.get(`${S}/wp-json/ss/v1/leads?days=${Math.max(1, Math.ceil(HOURS / 24))}`, H);
-    if (l.status() === 200) { const d = await l.json(); R.leads = (d.leads || []).map(x => ({ id: x.id, date: x.date, form: scrub(x.form), test: !!x.test, reply: !!x.has_email })); }
+    if (l.status() === 200) { const d = await l.json(); R.leads = (d.leads || []).map(x => ({ id: x.id, date: x.date, form: scrub(x.form), test: !!x.test, spam: !!x.spam, reply: !!x.has_email })); }
     else R.errors.push('заявки: ответ ' + l.status());
   } catch (e) { R.errors.push(e.message.split('\n')[0]); }
 
@@ -81,8 +90,9 @@ if (require.main !== module) { module.exports = { scrub, action, urgent, isQuest
     let r = null;
     for (let i = 0; i < 3; i++) { r = await ctx.request.get(S + '/en/forum/?type=rss2&forum=g&topic=g', { timeout: 90000 }); if (r.status() < 400) break; await page.waitForTimeout(45000); }
     if (r.status() >= 400) throw new Error('лента форума ответила ' + r.status());
-    for (const it of parseRss(await r.text()).slice(0, 15)) {
-      R.forum.push({ title: scrub(it.title), url: it.link, date: it.date, question: isQuestion(it.title), fresh: !!it.date && Date.parse(it.date) > Date.now() - HOURS * 3600e3 });
+    const items = parseRss(await r.text()).map(it => ({ ...it, title: decode(it.title) }));
+    for (const t of groupTopics(items).slice(0, 15)) {
+      R.forum.push({ title: scrub(t.title), url: t.url, date: t.date, replies: t.replies, question: isQuestion(t.title), fresh: !!t.date && Date.parse(t.date) > Date.now() - HOURS * 3600e3 });
     }
   } catch (e) { R.errors.push('форум: ' + e.message.split('\n')[0]); }
   await browser.close();
@@ -97,10 +107,11 @@ if (require.main !== module) { module.exports = { scrub, action, urgent, isQuest
   L.push('', '## Корзина без заказа (Solid Stats, последний день)');
   L.push(R.funnel ? `${R.funnel.day}: товар ${R.funnel.product} → корзина ${R.funnel.cart} → оформление ${R.funnel.checkout} → «спасибо» ${R.funnel.thanks}; заказов ${R.funnel.orders}.` +
     (R.funnel.checkout > R.funnel.orders ? ' ⚠ дошли до оформления, но не купили — вероятно, мешает оплата.' : '') : '_нет данных_');
-  L.push('', `## Форум — темы (${R.forum.length}, новых ${R.forum.filter(f => f.fresh).length})`, R.forum.length ? R.forum.map(f => `- ${f.fresh ? '🆕 ' : ''}${f.question ? '❓ ' : ''}${f.title} (${(f.date || '').slice(0, 10)}) — ${f.url}`).join('\n') : '_тем не найдено_');
-  const real = (R.leads || []).filter(x => !x.test);
-  L.push('', `## Заявки с форм (${real.length}${(R.leads || []).length > real.length ? ', тестовых ' + ((R.leads || []).length - real.length) : ''})`,
-    R.leads ? (R.leads.length ? R.leads.map(x => `- ${x.test ? '🧪 TEST ' : ''}${x.date.slice(0, 16).replace('T', ' ')} — ${x.form}${x.reply ? '' : ' (без e-mail)'} — ответить: wp-admin → Requests #${x.id}`).join('\n') : '_Новых заявок нет._') : '_нет данных_');
+  L.push('', `## Форум — темы (${R.forum.length}, новых ${R.forum.filter(f => f.fresh).length})`, R.forum.length ? R.forum.map(f => `- ${f.fresh ? '🆕 ' : ''}${f.question ? '❓ ' : ''}${f.title} (${(f.date || '').slice(0, 10)}${f.replies ? ', ответов ' + f.replies : ''}) — ${f.url}`).join('\n') : '_тем не найдено_');
+  const all = R.leads || [], real = all.filter(x => !x.test && !x.spam), junk = all.length - real.length;
+  const byForm = Object.entries(real.reduce((o, x) => (o[x.form] = (o[x.form] || 0) + 1, o), {})).map(([f, n]) => `${f} ${n}`).join(', ');
+  L.push('', `## Заявки с форм (${real.length}${junk ? ', спам/тест ' + junk : ''})`, !R.leads ? '_нет данных_' : !real.length ? '_Новых заявок нет._' :
+    (real.length > 10 ? `⚠ Много одинаковых — проверь на спам: ${byForm}\n` : '') + real.slice(0, 10).map(x => `- ${x.date.slice(0, 16).replace('T', ' ')} — ${x.form}${x.reply ? '' : ' (без e-mail)'} — ответить: wp-admin → Requests #${x.id}`).join('\n') + (real.length > 10 ? `\n- … и ещё ${real.length - 10}` : ''));
   if (R.errors.length) L.push('', '## Ошибки робота', ...R.errors.map(e => '- ' + e));
   const md = L.join('\n') + '\n';
   if (/[\w.+-]+@[\w-]+\.[a-z]{2,}/i.test(md.replace(/actions@users\.noreply\.github\.com/g, ''))) { console.log('STOP: в отчёте нашлась почта — не сохраняю'); process.exit(1); }
