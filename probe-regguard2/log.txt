@@ -1,0 +1,8 @@
+## pc sell fields: {"names":["first_name","last_name","user_email","store_name","wcfmvm_custom_infos[what-do-you-make]","wcfmvm_custom_infos[link-to-your-work]","wcfmvm_custom_infos[second-link-optional]","wcfmvm_custom_infos[anything-we-should-know]","wcfmvm_custom_infos[i-have-5-products-please-upload-them-for-me]","passoword",null,"confirm_pwd","wcfmvm_static_infos[terms]","save-data","ss_js","ss_h"],"hpVisible":null,"h":664}
+## pc buttons: ["BUTTON#.ss-eye ","BUTTON#.ss-eye ","INPUT#wcfm_membership_register_button.wcfm_submit_button Send application"]
+## pc sell submit POST keys: NONE CAUGHT
+## pc js errors: none
+## a31 sell fields: {"names":["first_name","last_name","user_email","store_name","wcfmvm_custom_infos[what-do-you-make]","wcfmvm_custom_infos[link-to-your-work]","wcfmvm_custom_infos[second-link-optional]","wcfmvm_custom_infos[anything-we-should-know]","wcfmvm_custom_infos[i-have-5-products-please-upload-them-for-me]","passoword",null,"confirm_pwd","wcfmvm_static_infos[terms]","save-data","ss_js","ss_h"],"hpVisible":null,"h":944}
+## a31 buttons: ["BUTTON#.ss-eye ","BUTTON#.ss-eye ","INPUT#wcfm_membership_register_button.wcfm_submit_button Send application"]
+## a31 sell submit POST keys: NONE CAUGHT
+## a31 js errors: none
