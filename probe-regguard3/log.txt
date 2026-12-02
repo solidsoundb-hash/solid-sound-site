@@ -1,0 +1,18 @@
+## pc sell fields: {"names":["first_name","last_name","user_email","store_name","wcfmvm_custom_infos[what-do-you-make]","wcfmvm_custom_infos[link-to-your-work]","wcfmvm_custom_infos[second-link-optional]","wcfmvm_custom_infos[anything-we-should-know]","wcfmvm_custom_infos[i-have-5-products-please-upload-them-for-me]","passoword",null,"confirm_pwd","wcfmvm_static_infos[terms]","save-data","ss_js","ss_h"],"hpVisible":null,"h":664}
+## pc buttons: ["BUTTON#.ss-eye ","BUTTON#.ss-eye ","INPUT#wcfm_membership_register_button.wcfm_submit_button Send application"]
+## pc sell submit POST keys: first_name&last_name&user_email&store_name&wcfmvm_custom_infos[what-do-you-make]&wcfmvm_custom_infos[link-to-your-work]&wcfmvm_custom_infos[second-link-optional]&wcfmvm_custom_infos[anything-we-should-know]&passoword&confirm_pwd&wcfmvm_static_infos[terms]&ss_js=ok-…&ss_h=
+## pc POSTs: https://solid-sound.net/ application/x-www-form-urlenco  | https://www.google-analytics.com/g/collect   | https://www.google-analytics.com/g/collect   | https://solid-sound.net/wp-admin/admin-ajax.php multipart/form-data; boundary= name="action"
+
+wcfm_ajax_controller,name="controller"
+
+wcfm-memberships-registration | https://www.google-analytics.com/g/collect  
+## pc js errors: none
+## a31 sell fields: {"names":["first_name","last_name","user_email","store_name","wcfmvm_custom_infos[what-do-you-make]","wcfmvm_custom_infos[link-to-your-work]","wcfmvm_custom_infos[second-link-optional]","wcfmvm_custom_infos[anything-we-should-know]","wcfmvm_custom_infos[i-have-5-products-please-upload-them-for-me]","passoword",null,"confirm_pwd","wcfmvm_static_infos[terms]","save-data","ss_js","ss_h"],"hpVisible":null,"h":944}
+## a31 buttons: ["BUTTON#.ss-eye ","BUTTON#.ss-eye ","INPUT#wcfm_membership_register_button.wcfm_submit_button Send application"]
+## a31 sell submit POST keys: first_name&last_name&user_email&store_name&wcfmvm_custom_infos[what-do-you-make]&wcfmvm_custom_infos[link-to-your-work]&wcfmvm_custom_infos[second-link-optional]&wcfmvm_custom_infos[anything-we-should-know]&passoword&confirm_pwd&wcfmvm_static_infos[terms]&ss_js=ok-…&ss_h=
+## a31 POSTs: https://solid-sound.net/ application/x-www-form-urlenco  | https://www.google-analytics.com/g/collect   | https://www.google-analytics.com/g/collect   | https://solid-sound.net/wp-admin/admin-ajax.php multipart/form-data; boundary= name="action"
+
+wcfm_ajax_controller,name="controller"
+
+wcfm-memberships-registration | https://www.google-analytics.com/g/collect  
+## a31 js errors: none
