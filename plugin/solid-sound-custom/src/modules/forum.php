@@ -137,6 +137,13 @@ function ss_fr_is_page() {
 add_action( 'wp_head', function () {
 	if ( ! ss_fr_ok() || ! ss_fr_is_page() ) return; ?>
 <style id="ss-forum-css">
+/* 02.12.2026: Ideas & other topic lists — wpForo default blue head + white rows → site palette */
+#wpforo #wpforo-wrap .wpforo-topic-head{background:#1A2540!important;color:#94A3B8!important;border:1px solid #1A2540!important}
+#wpforo #wpforo-wrap .wpforo-topic-head *{color:#94A3B8!important}
+#wpforo #wpforo-wrap .wpforo-topic-head,#wpforo #wpforo-wrap .wpforo-topic-head *{border-bottom-color:#1A2540!important;box-shadow:none!important}
+#wpforo #wpforo-wrap .wpforo-topic{background:#131B2E!important;border:1px solid #1A2540!important;border-top:0!important;color:#e2e8f0!important}
+#wpforo #wpforo-wrap .wpforo-topic .wpforo-topic-stat-posts,#wpforo #wpforo-wrap .wpforo-topic .wpforo-topic-stat-views,#wpforo #wpforo-wrap .wpforo-topic .wpforo-topic-info{color:#94A3B8!important}
+#wpforo #wpforo-wrap .wpforo-topic .fa-file,#wpforo #wpforo-wrap .wpforo-topic .wpforo-topic-status{color:#94A3B8!important}
 #wpforo #wpforo-wrap{--fbg:#0b1020;--fcard:#111a2e;--fcard2:#0f1626;--fline:rgba(255,255,255,.09);--ftx:#e2e8f0;--fmut:#94a3b8;--for:#f59e0b;color:var(--ftx);background:transparent!important;font-family:Roboto,system-ui,sans-serif;font-size:15px}
 #wpforo #wpforo-wrap a{color:#fbbf24}#wpforo #wpforo-wrap a:hover{color:#fff}
 #wpforo #wpforo-wrap .wpforo-main,#wpforo #wpforo-wrap .wpforo-content,#wpforo #wpforo-wrap .wpforo-subtop,#wpforo #wpforo-wrap .wpf-thread-box,#wpforo #wpforo-wrap .wpf-head-bar,#wpforo #wpforo-wrap .wpforo-section,#wpforo #wpforo-wrap .wpforo-category,#wpforo #wpforo-wrap .wpf-cat-forums,#wpforo #wpforo-wrap .wpforo-post,#wpforo #wpforo-wrap .wpf-forum-item,#wpforo #wpforo-wrap .wpf-threads,#wpforo #wpforo-wrap .wpf-stat-item,#wpforo #wpforo-wrap .wpf-head-box,#wpforo #wpforo-wrap .wpforo-footer,#wpforo #wpforo-wrap .wpf-footer-box,#wpforo #wpforo-wrap .wpf-stat{background:transparent!important;color:var(--ftx)!important;border-color:var(--fline)!important}
@@ -173,13 +180,15 @@ add_action( 'wp_footer', function () {
 <script id="ss-forum-js">(function(){
 var AJAX=<?php echo wp_json_encode( admin_url( 'admin-ajax.php' ) ); ?>,L=<?php echo wp_json_encode( $langs ); ?>,NAMES={en:'English',uk:'Ukrainian',de:'German',fr:'French',pt:'Portuguese',es:'Spanish',it:'Italian',pl:'Polish',nl:'Dutch',tr:'Turkish'};
 function get(k){try{return localStorage.getItem(k)}catch(e){return null}}function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-var lang=get('ss_fr_lang')||(navigator.language||'en').slice(0,2).toLowerCase();if(!L[lang])lang='en';
+/* 02.12.2026 owner: Ukrainian interface on /en/ — the language follows the site URL (/en/ → English), not the browser; another language only if the reader picks it */
+var PL=(location.pathname.match(/^[/](ua|uk|de|fr|pt|es|it|pl|nl|tr)(?=[/]|$)/)||[])[1]||'en';if(PL==='ua')PL='uk';
+var lang=get('ss_fr_pick')||PL;if(!L[lang])lang='en';
 var off=get('ss_fr_off')==='1';
 function bar(box,name){var b=document.createElement('div');b.className='ss-fr-bar';b.innerHTML='<span>🌐 Translated to <b></b> by AI</span><button type="button">Show original</button>';b.querySelector('b').textContent=name;b.querySelector('button').onclick=function(){var t=box.querySelector('.ss-fr-t'),o=box.querySelector('.ss-fr-o');var sh=t.style.display!=='none';t.style.display=sh?'none':'';o.style.display=sh?'':'none';this.textContent=sh?'Show translation':'Show original'};return b}
 function apply(map){Object.keys(map).forEach(function(id){var box=document.querySelector('.ss-fr[data-pid="'+id+'"]');if(!box||box.dataset.done)return;box.dataset.done=1;var o=document.createElement('div');o.className='ss-fr-o';while(box.firstChild)o.appendChild(box.firstChild);o.style.display='none';var t=document.createElement('div');t.className='ss-fr-t';t.textContent=map[id];box.appendChild(t);box.appendChild(o);box.appendChild(bar(box,NAMES[lang]||lang))})}
 function run(){if(off)return;var ids=[].map.call(document.querySelectorAll('.ss-fr[data-pid]:not([data-done]):not([data-asked])'),function(e){e.dataset.asked=1;return e.getAttribute('data-pid')});
  for(var i=0;i<ids.length;i+=15){var fd=new FormData();fd.append('action','ss_fr_tr');fd.append('lang',lang);fd.append('ids',ids.slice(i,i+15).join(','));fetch(AJAX,{method:'POST',body:fd,credentials:'same-origin'}).then(function(r){return r.json()}).then(function(j){if(j&&j.success)apply(j.data)}).catch(function(){})}}
-function picker(){var w=document.querySelector('#wpforo #wpforo-wrap');if(!w||document.querySelector('.ss-fr-lang'))return;var d=document.createElement('div');d.className='ss-fr-lang';var opts=Object.keys(L).map(function(k){return '<option value="'+k+'"'+(k===lang?' selected':'')+'>'+L[k]+'</option>'}).join('');d.innerHTML='<span>🌐 Read the forum in</span><select aria-label="Forum language">'+opts+'<option value="off"'+(off?' selected':'')+'>Original (no translation)</option></select>';d.querySelector('select').onchange=function(){if(this.value==='off'){set('ss_fr_off','1')}else{set('ss_fr_off','0');set('ss_fr_lang',this.value)}location.reload()};w.insertBefore(d,w.firstChild)}
+function picker(){var w=document.querySelector('#wpforo #wpforo-wrap');if(!w||document.querySelector('.ss-fr-lang'))return;var d=document.createElement('div');d.className='ss-fr-lang';var opts=Object.keys(L).map(function(k){return '<option value="'+k+'"'+(k===lang?' selected':'')+'>'+L[k]+'</option>'}).join('');d.innerHTML='<span>🌐 Read the forum in</span><select aria-label="Forum language">'+opts+'<option value="off"'+(off?' selected':'')+'>Original (no translation)</option></select>';d.querySelector('select').onchange=function(){if(this.value==='off'){set('ss_fr_off','1')}else{set('ss_fr_off','0');set('ss_fr_pick',this.value)}location.reload()};w.insertBefore(d,w.firstChild)}
 var TR=<?php echo wp_json_encode( (array) include __DIR__ . '/forum-i18n.php' ); ?>;
 /* interface in the reader's language: exact texts of menus, sections, labels (owner 17.11: «На форуме не работает перевод») */
 function ui(){var d=TR[lang];if(!d||off)return;var root=document.getElementById('wpforo');if(!root)return;
