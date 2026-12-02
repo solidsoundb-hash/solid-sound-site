@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T21:31:13.274Z",
+ "updated": "2026-12-02T21:35:06.058Z",
  "hours": 24,
  "orders": [],
  "funnel": {
@@ -16,7 +16,7 @@
    "date": "2026-12-02T19:14:40+00:00",
    "form": "Message from Solid Sound",
    "test": false,
-   "spam": false,
+   "spam": true,
    "reply": true
   },
   {
@@ -24,7 +24,7 @@
    "date": "2026-12-02T17:57:40+00:00",
    "form": "Message from Solid Sound",
    "test": false,
-   "spam": false,
+   "spam": true,
    "reply": true
   },
   {
@@ -32,7 +32,7 @@
    "date": "2026-12-02T17:21:59+00:00",
    "form": "Message from Solid Sound",
    "test": false,
-   "spam": false,
+   "spam": true,
    "reply": true
   },
   {
@@ -40,7 +40,7 @@
    "date": "2026-12-02T16:29:29+00:00",
    "form": "Message from Solid Sound",
    "test": false,
-   "spam": false,
+   "spam": true,
    "reply": true
   },
   {
@@ -48,7 +48,7 @@
    "date": "2026-12-02T14:39:18+00:00",
    "form": "Message from Solid Sound",
    "test": false,
-   "spam": false,
+   "spam": true,
    "reply": true
   },
   {
@@ -56,7 +56,7 @@
    "date": "2026-12-02T00:04:12+00:00",
    "form": "Message from Solid Sound",
    "test": false,
-   "spam": false,
+   "spam": true,
    "reply": true
   }
  ],

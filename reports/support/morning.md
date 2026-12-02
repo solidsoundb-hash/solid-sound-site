@@ -1,4 +1,4 @@
-# Утренняя сводка поддержки — 2026-12-02 21:31 UTC (за 24 ч)
+# Утренняя сводка поддержки — 2026-12-02 21:35 UTC (за 24 ч)
 
 **Сделать сегодня:** неоплаченных заказов нет.
 
@@ -15,10 +15,5 @@ _Новых заказов нет._
 - Hi, I'm Qxwz 👋 (2026-11-30, ответов 1) — https://solid-sound.net/en/community/say-hi/hi-im-qxwz-%f0%9f%91%8b/
 - Hi, I'm Xjxjwxug 👋 (2026-11-30, ответов 1) — https://solid-sound.net/en/community/say-hi/hi-im-xjxjwxug-%f0%9f%91%8b/
 
-## Заявки с форм (6)
-- 2026-12-02 19:14 — Message from Solid Sound — ответить: wp-admin → Requests #2724
-- 2026-12-02 17:57 — Message from Solid Sound — ответить: wp-admin → Requests #2723
-- 2026-12-02 17:21 — Message from Solid Sound — ответить: wp-admin → Requests #2722
-- 2026-12-02 16:29 — Message from Solid Sound — ответить: wp-admin → Requests #2721
-- 2026-12-02 14:39 — Message from Solid Sound — ответить: wp-admin → Requests #2720
-- 2026-12-02 00:04 — Message from Solid Sound — ответить: wp-admin → Requests #2714
+## Заявки с форм (0, спам/тест 6)
+_Новых заявок нет._
