@@ -5479,7 +5479,13 @@ if ( ! function_exists( 'ss_esit_map' ) ) {
 		if ( 'es' !== $l && 'it' !== $l ) return;
 		ob_start( function ( $html ) use ( $l ) {
 			if ( ! is_string( $html ) || false === stripos( $html, '<html' ) ) return $html;
-			return strtr( $html, ss_esit_map( $l ) );
+			$m = ss_esit_map( $l );
+			/* (02.12 Developer; Copywriter robot 28.11: ES «Main menu» / Black Month banner stayed English) the dictionary of
+			   modules/i18n-pages.php (<script id="ss-vp-js">) must stay as it is: strtr turned its key "Main menu" into
+			   "Menú principal", so the header text printed later was never found. Everything around it is swapped as before. */
+			$p = strpos( $html, '<script id="ss-vp-js">' ); $e = false === $p ? false : strpos( $html, '</script>', $p );
+			if ( false !== $e ) { $e += 9; return strtr( substr( $html, 0, $p ), $m ) . substr( $html, $p, $e - $p ) . strtr( substr( $html, $e ), $m ); }
+			return strtr( $html, $m );
 		} );
 	}, 1 );
 }
