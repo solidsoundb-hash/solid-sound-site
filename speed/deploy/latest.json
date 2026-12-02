@@ -1,55 +1,54 @@
 {
- "date": "2026-12-02T19:46:23.993Z",
+ "date": "2026-12-02T21:22:54.369Z",
  "results": {
   "/product/infinity/|mobile": {
-   "score": 51,
-   "lcp": 10871,
-   "fcp": 3199,
-   "tbt": 421,
-   "cls": 0.076,
-   "kb": 5378,
+   "score": 55,
+   "lcp": 10777,
+   "fcp": 2845,
+   "tbt": 345,
+   "cls": 0.072,
+   "kb": 5067,
    "requests": 211,
-   "ttfb": 1429,
+   "ttfb": 1285,
    "field": "lighthouse на роботе",
    "why": {
     "heavy": [
-     "https://js.stripe.com/v3/fingerprinted/js/elements-inner-accessory-render-1a4496f454938693 829KB",
-     "https://newassets.hcaptcha.com/c/1f87bca76f8b1372218b374a6280f5e652c66ba0354a87b432009ac94 688KB",
-     "https://js.stripe.com/v3/fingerprinted/js/controller-with-preconnect-3a96fe28a71c025415062 485KB",
-     "https://pay.google.com/gp/p/ui/pay 424KB",
-     "https://newassets.hcaptcha.com/captcha/v1/a7305732738ccf3b7862eab7fe6d8f7b136a48f4/static/ 321KB",
-     "https://js.stripe.com/v3/?ver=3.0 297KB",
-     "https://js.stripe.com/v3/fingerprinted/js/elements-inner-payment-method-messaging-2257a085 252KB",
+     "https://newassets.hcaptcha.com/c/70bcc78260a4fbb9c32aea20bc2717df9acd84ae07e65eef1a15818f7 685KB",
+     "https://js.stripe.com/v3/fingerprinted/js/elements-inner-accessory-render-1a4496f454938693 654KB",
+     "https://pay.google.com/gp/p/ui/pay 426KB",
+     "https://js.stripe.com/v3/fingerprinted/js/controller-with-preconnect-3a96fe28a71c025415062 386KB",
+     "https://newassets.hcaptcha.com/captcha/v1/a7305732738ccf3b7862eab7fe6d8f7b136a48f4/static/ 322KB",
+     "https://js.stripe.com/v3/?ver=3.0 272KB",
+     "https://js.stripe.com/v3/fingerprinted/js/elements-inner-payment-method-messaging-2257a085 247KB",
      "https://hcaptcha.com/1/api.js?onload=captchaLoad&render=explicit 219KB"
     ],
     "cpu": [
-     "/product/infinity/ 1833ms",
-     "https://js.stripe.com/v3/?ver=3.0 755ms",
-     "Unattributable 689ms",
-     "/wp-content/plugins/solid-sound-custom/build/assets/ss-global.c3a39a7b25.js.pagespeed.ce.s 555ms",
-     "https://www.googletagmanager.com/gtag/js?id=G-4J1F7EGCCW 325ms",
-     "/wp-content/plugins/woocommerce-payments/dist/product-details.js?ver=11.2.1 316ms"
+     "/product/infinity/ 1572ms",
+     "https://js.stripe.com/v3/?ver=3.0 914ms",
+     "Unattributable 669ms",
+     "/wp-content/plugins/solid-sound-custom/build/assets/ss-global.c4e02c79d2.js.pagespeed.ce.F 466ms",
+     "/wp-content/themes/Impreza/js/us.core.min.js,qver=8.7.pagespeed.ce.ACVwiv8arX.js 358ms",
+     "/wp-includes/js/jquery/jquery.min.js,qver=3.7.1.pagespeed.ce.gm63foawKr.js 323ms"
     ],
     "lcp": "",
     "save": [
-     "Reduce unused JavaScript −1480ms",
-     "Reduce initial server response time −1429ms",
-     "Reduce unused CSS −360ms",
-     "Properly size images −250ms",
-     "Serve images in next-gen formats −160ms",
-     "Efficiently encode images −160ms"
+     "Reduce unused JavaScript −1570ms",
+     "Reduce initial server response time −1285ms",
+     "Reduce unused CSS −640ms",
+     "Defer offscreen images −320ms",
+     "Properly size images −320ms"
     ]
    }
   },
   "/en/all-products/|mobile": {
-   "score": 41,
-   "lcp": 5712,
-   "fcp": 3807,
-   "tbt": 1030,
-   "cls": 0.051,
-   "kb": 1251,
+   "score": 40,
+   "lcp": 7445,
+   "fcp": 3202,
+   "tbt": 1177,
+   "cls": 0.036,
+   "kb": 1288,
    "requests": 86,
-   "ttfb": 1931,
+   "ttfb": 1375,
    "field": "lighthouse на роботе",
    "why": {
     "heavy": [
@@ -63,26 +62,25 @@
      "/wp-content/plugins/js_composer/assets/css/A.js_composer.min.css,qver=6.8.0.pagespeed.cf.C 46KB"
     ],
     "cpu": [
-     "/en/all-products/ 2639ms",
-     "/wp-content/plugins/solid-sound-custom/build/assets/theme-player-js.868bec0162.js.pagespee 1480ms",
-     "/wp-includes/js/jquery/jquery.min.js,qver=3.7.1.pagespeed.ce.gm63foawKr.js 1021ms",
-     "/wp-content/themes/Impreza/js/us.core.min.js,qver=8.7.pagespeed.ce.ACVwiv8arX.js 696ms",
-     "/wp-content/plugins/solid-sound-custom/build/assets/ss-global.c3a39a7b25.js.pagespeed.ce.s 514ms",
-     "Unattributable 399ms"
+     "/wp-content/themes/Impreza/js/us.core.min.js,qver=8.7.pagespeed.ce.ACVwiv8arX.js 1726ms",
+     "/en/all-products/ 1711ms",
+     "/wp-content/plugins/solid-sound-custom/build/assets/theme-player-js.868bec0162.js.pagespee 1378ms",
+     "/wp-includes/js/jquery/jquery.min.js,qver=3.7.1.pagespeed.ce.gm63foawKr.js 943ms",
+     "/wp-content/plugins/solid-sound-custom/build/assets/ss-global.c4e02c79d2.js.pagespeed.ce.F 704ms",
+     "Unattributable 415ms"
     ],
     "lcp": "",
     "save": [
-     "Reduce initial server response time −1931ms",
-     "Defer offscreen images −780ms",
-     "Reduce unused CSS −780ms",
-     "Serve images in next-gen formats −780ms",
-     "Reduce unused JavaScript −390ms"
+     "Reduce initial server response time −1375ms",
+     "Reduce unused CSS −950ms",
+     "Defer offscreen images −900ms",
+     "Serve images in next-gen formats −630ms",
+     "Reduce unused JavaScript −320ms"
     ]
    }
   }
  },
  "warn": [
-  "/product/infinity/ (телефон): оценка упала 62 → 51",
-  "/en/all-products/ (телефон): оценка упала 48 → 41"
+  "/en/all-products/ (телефон): главный блок появляется позже 5.7 → 7.4 с"
  ]
 }
