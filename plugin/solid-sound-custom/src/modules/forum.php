@@ -232,3 +232,22 @@ add_action( 'wp_footer', function () {
 	else { $items[] = array( 'Sign in', add_query_arg( 'ss_tab', 'login', $acc ), '' ); $items[] = array( 'Join the community', add_query_arg( 'ss_tab', 'reg', $acc ), 'pri' ); }
 	echo '<script>(function(){var I=' . wp_json_encode( $items ) . ';function go(){var m=document.querySelector("#wpforo #wpforo-menu"),l=m&&m.querySelector(".wpf-left");if(!l||l.querySelector(".ss-fm"))return;var here=location.href.split(/[?#]/)[0].replace(/\/$/,"");I.forEach(function(x){var a=document.createElement("a");a.className="ss-fm"+(x[2]?" "+x[2]:"")+(x[1].split(/[?#]/)[0].replace(/\/$/,"")===here?" on":"");a.href=x[1];a.textContent=x[0];l.appendChild(a)});var s=m.querySelector(".wpf-search-field");if(s&&!s.placeholder)s.placeholder="Search the forum";}if(document.readyState!=="loading")go();else document.addEventListener("DOMContentLoaded",go);})();</script>';
 }, 40 );
+
+/* ---------- 02.12.2026 one-off: hide 32 junk «Hi, I'm …» topics in Say hi (owner: «Выкладывай и удаляй»).
+   List: docs/forum-cleanup-2026-12-02.md. Topics + their posts get status 1 (unapproved = hidden, like a trash; users untouched).
+   Backup of the rows (id, title, slug, old status) → option ss_forum_cleanup_0212. Undo: set status back from that option. ---------- */
+add_action( 'wp_loaded', function () {
+	if ( ! ss_fr_ok() || get_option( 'ss_forum_cleanup_0212' ) || get_transient( 'ss_forum_cleanup_lock' ) ) return;
+	set_transient( 'ss_forum_cleanup_lock', 1, 120 );
+	global $wpdb; $tt = WPF()->tables->topics; $tp = WPF()->tables->posts;
+	$slugs = array( 'hi-im-twaz-%f0%9f%91%8b','hi-im-ovhd-%f0%9f%91%8b','hi-im-qwbl-%f0%9f%91%8b','hi-im-bdei-%f0%9f%91%8b','hi-im-zwcrtpo-%f0%9f%91%8b','hi-im-jjjz-%f0%9f%91%8b','hi-im-rfdqxyok-%f0%9f%91%8b','hi-im-kmid-%f0%9f%91%8b','hi-im-pwsu-%f0%9f%91%8b','hi-im-uzrcr-%f0%9f%91%8b','hi-im-lgbaajne-%f0%9f%91%8b','hi-im-dzpu-%f0%9f%91%8b','hi-im-lena-%f0%9f%91%8b-6','hi-im-grbu-%f0%9f%91%8b','hi-im-gtwgf-%f0%9f%91%8b','hi-im-hcdvcmo-%f0%9f%91%8b','hi-im-lasa-%f0%9f%91%8b','hi-im-hvdncbyj-%f0%9f%91%8b','hi-im-yoxd-%f0%9f%91%8b','hi-im-xlemwu-%f0%9f%91%8b','hi-im-jxosdqws-%f0%9f%91%8b','hi-im-pywlrum-%f0%9f%91%8b','hi-im-kkxcq-%f0%9f%91%8b','hi-im-warnxhku-%f0%9f%91%8b','hi-im-lena-%f0%9f%91%8b-4','hi-im-dkhz-%f0%9f%91%8b','hi-im-crmcq-%f0%9f%91%8b','hi-im-oqfroxt-%f0%9f%91%8b','hi-im-lena-%f0%9f%91%8b-3','hi-im-azos-%f0%9f%91%8b','hi-im-lena-%f0%9f%91%8b-2','hi-im-lena-%f0%9f%91%8b' );
+	$all = array_unique( array_merge( $slugs, array_map( 'urldecode', $slugs ) ) );
+	$in = implode( ',', array_fill( 0, count( $all ), '%s' ) );
+	$rows = $wpdb->get_results( $wpdb->prepare( "SELECT topicid, forumid, userid, title, slug, status FROM $tt WHERE title LIKE %s AND slug IN ($in)", array_merge( array( 'Hi, I%' ), $all ) ), ARRAY_A );
+	update_option( 'ss_forum_cleanup_0212', array( 'time' => time(), 'found' => count( $rows ), 'rows' => $rows ), false );
+	foreach ( $rows as $r ) {
+		$wpdb->update( $tt, array( 'status' => 1 ), array( 'topicid' => (int) $r['topicid'] ) );
+		$wpdb->update( $tp, array( 'status' => 1 ), array( 'topicid' => (int) $r['topicid'] ) );
+	}
+	if ( function_exists( 'wpforo_clean_cache' ) ) wpforo_clean_cache();
+} );
