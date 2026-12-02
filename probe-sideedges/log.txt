@@ -1,0 +1,6 @@
+section#shop < div < div [x112-1780 y740+764] L=1px rgba(96, 165, 250, 0.1) T=0px rgb(255, 255, 255) B=1px r=0px sh=none ol=none
+section#services < div < div [x112-1780 y1520+665] L=1px rgba(96, 165, 250, 0.1) T=0px rgb(255, 255, 255) B=1px r=0px sh=none ol=none
+section#examples < div < div [x112-1780 y2200+484] L=1px rgba(96, 165, 250, 0.1) T=0px rgb(255, 255, 255) B=1px r=0px sh=none ol=none
+section#dashboard < div < div [x112-1780 y2701+2254] L=1px rgba(96, 165, 250, 0.1) T=0px rgb(255, 255, 255) B=1px r=0px sh=none ol=none
+section#reviews < div < div [x112-1780 y4970+324] L=1px rgba(96, 165, 250, 0.1) T=0px rgb(255, 255, 255) B=1px r=0px sh=none ol=none
+section#free < div < div [x112-1780 y5310+408] L=1px rgba(96, 165, 250, 0.1) T=0px rgb(255, 255, 255) B=1px r=0px sh=none ol=none
