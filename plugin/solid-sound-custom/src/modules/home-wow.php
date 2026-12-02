@@ -654,12 +654,12 @@ body.ss-wow #ss-app .ssx .ssw-rel .ri:not(.on){color:#8F9BB1}
 @media(min-width:1001px){body.ss-wow #ss-app .ssx .vp .card{align-self:flex-start!important;min-height:350px}}
 /* 02.12 owner again (short PC window): strip must go on every PC window, pill must not touch the slider, heading a bit bigger */
 @media(min-width:1001px){
- body.ss-wow #ss-app div:has(>div>section#top){padding-top:8px!important} /* owner 02.12: small gap looks better than none (was 20px) */
+ body.ss-wow #ss-app div:has(>div>section#top){padding-top:0!important} /* owner 02.12: tried 8px, owner prefers no gap */
  html body #top#top#top .ssw-hero{padding-top:10px!important;padding-bottom:12px!important;margin-bottom:0!important}
  html body #top#top#top .ssw-hero .slg{font-size:36px!important;margin-bottom:6px!important}
 
  /* owner still saw a thin strip: the hero «stage» had a 1px top border + a 3px glow line on top — gone on PC */
- body.ss-wow #ss-app .ssw-hero .ssw-wall.stage{border-top-color:transparent!important}
+ body.ss-wow #ss-app .ssw-hero .ssw-wall.stage{border-color:transparent!important} /* top + side edges (owner: «справа тоже убери») */
  body.ss-wow #ss-app .ssw-hero .ssw-wall.stage::before{display:none!important}
 }
 @media(min-width:1001px) and (min-height:820px){
