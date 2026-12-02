@@ -133,5 +133,29 @@
     "replies": 0
    }
   ]
+ },
+ {
+  "f": "orderAction",
+  "in": {
+   "status": "completed",
+   "total": "0.00"
+  },
+  "want": "€0 — тест или бесплатный, ничего не делать"
+ },
+ {
+  "f": "orderAction",
+  "in": {
+   "status": "completed",
+   "total": "35.00"
+  },
+  "want": "оплачен — через 7 дней просьба об отзыве"
+ },
+ {
+  "f": "orderAction",
+  "in": {
+   "status": "pending",
+   "total": "12.50"
+  },
+  "want": "не оплачен — напомнить (шаблон 19, письмо корзины)"
  }
 ]

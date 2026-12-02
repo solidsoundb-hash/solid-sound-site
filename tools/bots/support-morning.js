@@ -21,6 +21,8 @@ const action = (status) => ({
   'on-hold': 'ждёт подтверждения оплаты — проверить', processing: 'оплачен — проверить, что скачал', completed: 'оплачен — через 7 дней просьба об отзыве',
   cancelled: 'отменён — узнать причину', refunded: 'возврат — проверить причину', 'checkout-draft': 'бросил оформление — напомнить',
 }[status] || 'проверить вручную');
+// €0 order = test or free download → nothing to do (25.11 exam: tester's order #2707 asked for a review)
+const orderAction = (o) => Number(o.total) > 0 ? action(o.status) : '€0 — тест или бесплатный, ничего не делать';
 const urgent = (status) => ['pending', 'failed', 'on-hold', 'checkout-draft'].includes(status);
 // RSS 2.0 → [{title, link, date}] (wpForo topic feed)
 const parseRss = (xml) => (String(xml).match(/<item>[\s\S]*?<\/item>/g) || []).map(it => {
@@ -38,7 +40,7 @@ const groupTopics = (items) => { const m = new Map();
   return [...m.values()]; };
 const isQuestion = (title) => /\?|^(how|why|what|where|which|can|does|is|help|wie|comment|cómo|как|чому|чем|що)\b/i.test(String(title || '').trim());
 
-if (require.main !== module) { module.exports = { scrub, action, urgent, isQuestion, parseRss, decode, groupTopics }; return; }
+if (require.main !== module) { module.exports = { scrub, action, orderAction, urgent, isQuestion, parseRss, decode, groupTopics }; return; }
 
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
@@ -99,11 +101,11 @@ if (require.main !== module) { module.exports = { scrub, action, urgent, isQuest
 
   // ---- report (Russian, for the role) ----
   const L = [`# Утренняя сводка поддержки — ${R.updated.slice(0, 16).replace('T', ' ')} UTC (за ${HOURS} ч)`, ''];
-  const todo = R.orders.filter(x => urgent(x.status));
+  const todo = R.orders.filter(x => urgent(x.status) && Number(x.total) > 0);
   L.push(`**Сделать сегодня:** ${todo.length ? todo.length + ' заказ(ов) без оплаты — написать клиенту' : 'неоплаченных заказов нет'}` +
     `${R.forum.some(f => f.fresh) ? '; новые темы на форуме — ответить' : ''}.`, '');
   L.push('## Заказы', R.orders.length ? '| № | Статус | Что делать | Товары | Сумма | Страна | Оплата |' : '_Новых заказов нет._');
-  if (R.orders.length) { L.push('|---|---|---|---|---|---|---|'); for (const x of R.orders) L.push(`| #${x.id} | ${x.status} | ${action(x.status)} | ${x.items} | ${x.total} ${x.currency} | ${x.country} | ${x.method} |`); }
+  if (R.orders.length) { L.push('|---|---|---|---|---|---|---|'); for (const x of R.orders) L.push(`| #${x.id} | ${x.status} | ${orderAction(x)} | ${x.items} | ${x.total} ${x.currency} | ${x.country} | ${x.method} |`); }
   L.push('', '## Корзина без заказа (Solid Stats, последний день)');
   L.push(R.funnel ? `${R.funnel.day}: товар ${R.funnel.product} → корзина ${R.funnel.cart} → оформление ${R.funnel.checkout} → «спасибо» ${R.funnel.thanks}; заказов ${R.funnel.orders}.` +
     (R.funnel.checkout > R.funnel.orders ? ' ⚠ дошли до оформления, но не купили — вероятно, мешает оплата.' : '') : '_нет данных_');
