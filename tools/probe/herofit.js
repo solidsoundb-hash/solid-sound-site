@@ -15,7 +15,7 @@ const measure = () => {
   const q = (s) => document.querySelector(s);
   const card = q('#top .ssx .card'), left = card && card.querySelector('.left'), slg = q('.ssw-hero .slg');
   let inner = 0; if (card) for (const c of card.children) { const b = c.getBoundingClientRect(); if (b.height) inner = Math.max(inner, Math.round(b.bottom - card.getBoundingClientRect().top)); }
-  return { vh: innerHeight, hero: r(q('.ssw-hero')), slg: r(slg), slgFont: slg && getComputedStyle(slg).fontSize, pill: r(q('.ssw-hero .k')), ssx: r(q('#top .ssx')), card: r(card), cardMinH: card && getComputedStyle(card).minHeight, cardH: card && getComputedStyle(card).height, contentBottom: inner, left: r(left), dots: r(q('#top .ssx .dots')) };
+  return { vh: innerHeight, hero: r(q('.ssw-hero')), slg: r(slg), slgFont: slg && getComputedStyle(slg).fontSize, pill: r(q('.ssw-hero .k')), ssx: r(q('#top .ssx')), card: r(card), cardMinH: card && getComputedStyle(card).minHeight, cardH: card && getComputedStyle(card).height, contentBottom: inner, left: r(left), kids: left ? [...left.children].map(c => (c.className || c.tagName).toString().slice(0, 40) + ':' + Math.round(c.getBoundingClientRect().top) + '+' + Math.round(c.getBoundingClientRect().height) + (getComputedStyle(c).display === 'none' ? ':none' : '')) : null, leftCss: left && (({ display, gridTemplateRows, alignContent, minHeight, height }) => ({ display, gridTemplateRows, alignContent, minHeight, height }))(getComputedStyle(left)), dots: r(q('#top .ssx .dots')) };
 };
 (async () => {
   const br = await chromium.launch({ channel: process.env.PW_CHANNEL || undefined });
