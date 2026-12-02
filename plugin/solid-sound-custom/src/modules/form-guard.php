@@ -78,3 +78,80 @@ function ss_fg_lead_spam( $name, $body ) {
 	}
 	return false;
 }
+
+/* ═══ 02.12.2026 «Задачи»: sign-up + forum guard. Bots signed up as creators through /sell/ (WCFM's own AJAX form,
+   controller wcfm-memberships-registration — it creates the user with wp_insert_user, so the honeypot check on the
+   Woo / WP sign-up forms never ran there) and then got «Hi, I'm …» intro topics. Same light approach as above:
+   honeypot + signed fill-time stamp + junk names + Gmail «dot trick» addresses (b.r.emda.le…: 3+ dots or «..»
+   in the part before @ — one inbox, endless «new» accounts). Strict (no stamp = bot) only with ss_fg_reg_strict = 1,
+   switched on after a probe saw the real form send the stamp. ═══ */
+function ss_fg_dotmail( $email ) {
+	$l = strtolower( (string) strstr( (string) $email, '@', true ) );
+	return '' !== $l && ( false !== strpos( $l, '..' ) || substr_count( $l, '.' ) >= 3 );
+}
+function ss_fg_count( $why ) {
+	$st = (array) get_option( 'ss_fg_stats', array() );
+	$st['count'] = (int) ( $st['count'] ?? 0 ) + 1; $st['last'] = gmdate( 'c' ); $st['why'] = $why;
+	$st['by'][ $why ] = (int) ( $st['by'][ $why ] ?? 0 ) + 1;
+	update_option( 'ss_fg_stats', $st, false );
+}
+function ss_fg_fields() {
+	return '<div aria-hidden="true" style="position:absolute!important;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden">'
+		. '<input type="text" name="ss_hp" value="" tabindex="-1" autocomplete="off"></div>'
+		. '<input type="hidden" name="ss_ft" value="' . esc_attr( ss_fg_stamp( time() ) ) . '">';
+}
+/* the creator form on /sell/ ([wcfm_vendor_registration] inside [ss_sell]) */
+add_filter( 'do_shortcode_tag', function ( $out, $tag ) {
+	if ( 'wcfm_vendor_registration' !== $tag || is_admin() || get_option( 'ss_fg_off' ) || false === strpos( $out, '</form>' ) ) return $out;
+	return preg_replace( '~</form>~', ss_fg_fields() . '</form>', $out, 1 );
+}, 20, 2 );
+/* reason a sign-up looks like a bot, or '' */
+function ss_fg_reg_why( $d, $email ) {
+	if ( ( isset( $d['ss_hp'] ) && '' !== trim( (string) $d['ss_hp'] ) ) || ! empty( $d['ss_h'] ) ) return 'reg honeypot';
+	if ( isset( $d['ss_ft'] ) ) {
+		$a = explode( '.', (string) $d['ss_ft'] );
+		if ( 2 !== count( $a ) || ! hash_equals( ss_fg_stamp( (int) $a[0] ), (string) $d['ss_ft'] ) ) return 'reg bad stamp';
+		if ( time() - (int) $a[0] < 3 ) return 'reg too fast';
+	} elseif ( get_option( 'ss_fg_reg_strict' ) ) return 'reg no stamp';
+	if ( ss_fg_dotmail( $email ) ) return 'reg dot mail';
+	$f = (string) ( $d['first_name'] ?? '' ); $l = (string) ( $d['last_name'] ?? '' );
+	if ( ss_fg_junk( $f ) && ( '' === $l || ss_fg_junk( $l ) ) ) return 'reg junk name';
+	return '';
+}
+function ss_fg_reg_msg( $why ) {
+	return 'reg dot mail' === $why ? 'Please sign up with your main e-mail address (without extra dots).' : 'Something went wrong. Please refresh the page and try again.';
+}
+add_action( 'wp_ajax_nopriv_wcfm_ajax_controller', function () {
+	if ( get_option( 'ss_fg_off' ) || 'wcfm-memberships-registration' !== ( $_POST['controller'] ?? '' ) ) return;
+	$d = array(); parse_str( (string) wp_unslash( $_POST['wcfm_membership_registration_form'] ?? '' ), $d );
+	$why = ss_fg_reg_why( $d, $d['user_email'] ?? '' );
+	if ( ! $why ) return;
+	ss_fg_count( $why );
+	wp_send_json( array( 'status' => false, 'message' => ss_fg_reg_msg( $why ) ) );
+}, 0 );
+/* Woo «My account» and wpForo / WP sign-up already have the JS token + honeypot (custom.php ss_spam_check); add the dot-trick + junk name */
+function ss_fg_reg_err( $err, $email ) {
+	if ( get_option( 'ss_fg_off' ) || ! is_wp_error( $err ) ) return $err;
+	$p = wp_unslash( $_POST ); $d = array( 'first_name' => $p['ss_first_name'] ?? ( $p['first_name'] ?? '' ), 'last_name' => $p['ss_last_name'] ?? ( $p['last_name'] ?? '' ) );
+	$why = ss_fg_dotmail( $email ) ? 'reg dot mail' : ( ss_fg_junk( $d['first_name'] ) && ( '' === $d['last_name'] || ss_fg_junk( $d['last_name'] ) ) ? 'reg junk name' : '' );
+	if ( $why ) { ss_fg_count( $why ); $err->add( 'ss_fg', ss_fg_reg_msg( $why ) ); }
+	return $err;
+}
+add_filter( 'woocommerce_process_registration_errors', function ( $err, $u = '', $pw = '', $email = '' ) { return ss_fg_reg_err( $err, $email ); }, 6, 4 );
+add_filter( 'registration_errors', function ( $err, $u = '', $email = '' ) { return ss_fg_reg_err( $err, $email ); }, 6, 3 );
+
+/* forum: accounts made by bots before this guard (dot-trick mail, no product, no order) can't open topics or post.
+   The site's own robots (ss_kd_as for intros / host replies) are untouched: they pass real creators/buyers only. */
+function ss_fg_forum_bot( $uid ) {
+	$u = $uid ? get_userdata( $uid ) : null;
+	if ( ! $u || user_can( $u, 'moderate_comments' ) || ! ss_fg_dotmail( $u->user_email ) ) return false;
+	if ( count_user_posts( $uid, 'product', true ) > 0 ) return false;
+	return ! ( function_exists( 'wc_get_customer_order_count' ) && wc_get_customer_order_count( $uid ) > 0 );
+}
+foreach ( array( 'wpforo_add_topic_data_filter', 'wpforo_add_post_data_filter' ) as $h ) {
+	add_filter( $h, function ( $a ) {
+		if ( get_option( 'ss_fg_off' ) || ! is_array( $a ) || ! ss_fg_forum_bot( (int) ( $a['userid'] ?? get_current_user_id() ) ) ) return $a;
+		ss_fg_count( 'forum bot' );
+		return array();
+	}, 5 );
+}
