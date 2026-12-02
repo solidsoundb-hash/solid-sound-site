@@ -14,10 +14,14 @@ const DEV = [
     const ctx = await br.newContext({ ...d.o, locale: 'en-US' }); const p = await ctx.newPage();
     const errs = []; p.on('pageerror', e => errs.push(e.message.split('\n')[0]));
     let sent = null;
-    await p.route('**/admin-ajax.php*', async (r) => {
-      const b = r.request().postData() || '';
+    const posts = [];
+    await p.route('**/*', async (r) => {
+      const q = r.request(); if (q.method() !== 'POST') return r.continue();
+      const b = (q.postDataBuffer() || Buffer.from('')).toString('latin1');
+      posts.push(q.url().replace(/\?.*/, '') + ' ' + (q.headers()['content-type'] || '').slice(0, 30) + ' ' + ((b.match(/(?:^|&|name=")(action|controller)(?:=|"\r\n\r\n)([\w-]+)/g) || []).join(',')));
       if (/wcfm-memberships-registration/.test(b)) {
-        const outer = new URLSearchParams(b); const inner = new URLSearchParams(outer.get('wcfm_membership_registration_form') || '');
+        let raw = ''; const mm = b.match(/name="wcfm_membership_registration_form"\r\n\r\n([^\r]*)/); if (mm) raw = mm[1]; else raw = new URLSearchParams(b).get('wcfm_membership_registration_form') || '';
+        const inner = new URLSearchParams(raw);
         sent = [...inner.keys()].map(k => /^ss_/.test(k) ? k + '=' + (inner.get(k) || '').replace(/^\d{6}(\d{4})\..*/, '…$1.sig').replace(/^ok-\d+/, 'ok-…') : k).join('&');
         return r.abort();
       }
@@ -46,6 +50,7 @@ const DEV = [
       await p.waitForTimeout(5000);
       await p.screenshot({ path: `${OUT}/${d.n}_sell_after_click.jpg`, type: 'jpeg', quality: 70 });
       L(`## ${d.n} sell submit POST keys: ` + (sent || 'NONE CAUGHT'));
+      L(`## ${d.n} POSTs: ` + posts.join(' | '));
       await p.goto('https://solid-sound.net/community/', { waitUntil: 'load', timeout: 120000 }); await p.waitForTimeout(3000);
       await p.screenshot({ path: `${OUT}/${d.n}_forum.jpg`, type: 'jpeg', quality: 70 });
       L(`## ${d.n} js errors: ` + (errs.join(' | ') || 'none'));
