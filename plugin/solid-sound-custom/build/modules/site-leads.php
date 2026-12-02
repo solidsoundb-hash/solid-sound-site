@@ -8,7 +8,7 @@
  * questions, free feedback, any other form plugin) or is a known request subject (Cancel an order).
  * System mails (price changes, copy alerts, product reviews) have no visitor Reply-To and are not stored.
  * Robots: GET /wp-json/ss/v1/leads?days=N (admins) — form, date, test flag only; &full=1 adds name, e-mail, text
- * (personal data: never save it into the public repository).
+ * (personal data: never save it into the public repository). spam:true = bot junk (random-letter name/text, form-guard.php).
  * Post type ss_req («Requests»). NOT ss_lead: that is «Chat questions» in custom.php (kept as is; the REST list shows both).
  * Requests are kept 365 days, then deleted (only ss_req; chat questions are never touched). Off: option ss_leads_off = 1.
  */
@@ -123,6 +123,7 @@ add_action( 'rest_api_init', function () {
 				$cq = 'ss_lead' === $p->post_type; /* «Chat questions» (custom.php): meta ss_email / ss_name */
 				$r = array( 'id' => $p->ID, 'date' => get_post_time( 'c', true, $p ), 'form' => $cq ? 'Chat question' : get_post_meta( $p->ID, '_ss_form', true ),
 					'test' => (bool) get_post_meta( $p->ID, '_ss_test', true ), 'has_email' => (bool) get_post_meta( $p->ID, $cq ? 'ss_email' : '_ss_email', true ), 'list' => $cq ? 'Chat questions' : 'Requests' );
+				$r['spam'] = function_exists( 'ss_fg_lead_spam' ) && ss_fg_lead_spam( get_post_meta( $p->ID, $cq ? 'ss_name' : '_ss_name', true ), $p->post_content ); /* 02.12: junk from bots (form-guard.php) */
 				if ( $full ) $r += array( 'subject' => $p->post_title, 'name' => get_post_meta( $p->ID, $cq ? 'ss_name' : '_ss_name', true ), 'email' => get_post_meta( $p->ID, $cq ? 'ss_email' : '_ss_email', true ), 'text' => $p->post_content );
 				$out[] = $r;
 			}
