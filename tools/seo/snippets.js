@@ -92,7 +92,7 @@ function parse(t) {
       if (lang !== 'en' && en.desc && p.desc && p.desc === en.desc) flags.push('description как в EN');
       const home = now['/' + lang + '/'] || {}; // 25.11: /de/all-products/ got the home title
       if (path !== '/' + lang + '/' && home.title && p.title === home.title) flags.push('title как у главной');
-      if (p.title.length > 60) flags.push('title ' + p.title.length + ' зн.');
+      if (p.title.length > 65) flags.push('title ' + p.title.length + ' зн.'); // 02.12: Google shows ~600 px ≈ 65 chars; 61–65 was noise
       if (!p.desc) flags.push('нет description'); else if (p.desc.length > 160) flags.push('description ' + p.desc.length + ' зн.');
       if (p.h1.length !== 1) flags.push('H1: ' + p.h1.length);
       if (p.canon && p.canon !== finalPath.split('?')[0]) flags.push('canonical → ' + p.canon);
