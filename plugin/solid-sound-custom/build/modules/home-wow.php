@@ -287,6 +287,8 @@ body.ss-wow #ss-app .ssx .ssw-match .mx.pl{box-shadow:0 0 0 2px #F59E0B}
 .ssw-wall{border-radius:0!important}
 body.ss-wow #ss-app :is(#shop,#services,#examples,#dashboard,#reviews,#free){position:relative;margin:16px -12px 0!important;padding-left:12px!important;padding-right:12px!important;background:radial-gradient(55% 70% at 50% -10%,rgba(59,130,246,.30),transparent 70%),radial-gradient(35% 55% at 12% 0%,rgba(37,99,235,.22),transparent 72%),radial-gradient(35% 55% at 88% 0%,rgba(29,78,216,.22),transparent 72%),radial-gradient(70% 40% at 50% 100%,rgba(30,58,138,.28),transparent 75%),linear-gradient(180deg,#0e1a36 0%,#0b1226 55%,#0a0f1f 100%);border:1px solid rgba(96,165,250,.10);border-radius:0}
 body.ss-wow #ss-app :is(#shop,#services,#examples,#dashboard,#reviews,#free):before{content:"";position:absolute;left:8%;right:8%;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(147,197,253,.45),transparent);pointer-events:none}
+/* owner 02.12: no vertical side lines on the background panels — only horizontal edges stay */
+body.ss-wow #ss-app :is(#shop,#services,#examples,#dashboard,#reviews,#free),body.ss-wow #ss-app .ssw-hero .ssw-wall.stage{border-left-color:transparent!important;border-right-color:transparent!important}
 /* Finishing card: A/B players inside the square card */
 body.ss-wow #ss-app .ssx .ssw-match.ssw-ab{cursor:default;text-align:left!important;justify-content:flex-start!important;gap:8px!important}
 body.ss-wow #ss-app .ssx .ssw-match.ssw-ab .abt{display:block;margin-top:6px;color:#fff;font:600 13.5px "Exo 2",sans-serif}
