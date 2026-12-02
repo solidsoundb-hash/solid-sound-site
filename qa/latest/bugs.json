@@ -1,11 +1,11 @@
 {
  "mode": "full",
- "date": "2026-12-02T05:48:07.712Z",
+ "date": "2026-12-02T18:48:09.107Z",
  "stats": {
-  "pages": 94,
-  "clicks": 602,
+  "pages": 98,
+  "clicks": 664,
   "sounds": 54,
-  "links": 1114,
+  "links": 1156,
   "blockedRequests": 39,
   "eyesTiles": 0,
   "eyesPages": 0,
@@ -195,10 +195,12 @@
     "/en/free-demo-feedback/",
     "/en/wiki/record-clean-vocals-at-home/",
     "/en/wiki/how-much-do-djs-get-paid/",
+    "/en/wiki/why-labels-ignore-your-techno-demo/",
     "/en/license/",
     "/en/prices/",
     "/en/terms/",
     "/en/wiki/how-to-promote-yourself-as-a-dj/",
+    "/en/wiki/mixing-vs-mastering/",
     "/en/contacts/",
     "/en/services-prices/",
     "/en/legal-notice/",
@@ -233,48 +235,8 @@
     "Samsung A31"
    ],
    "shot": "shots/10_002.jpg",
-   "streak": 1,
-   "isNew": true
-  },
-  {
-   "sev": "major",
-   "type": "link404",
-   "title": "Битая ссылка: /en/community/say-hi/hi-im-jjjz-%f0%9f%91%8b/ (код 404)",
-   "steps": [
-    "Открыть https://solid-sound.net/en/forum/",
-    "Нажать ссылку на /en/community/say-hi/hi-im-jjjz-%f0%9f%91%8b/"
-   ],
-   "expected": "Страница открывается",
-   "actual": "Ошибка 404. Ссылка есть на страницах: /en/forum/",
-   "sig": "link|/en/community/say-hi/hi-im-jjjz-%f0%9f%91%8b/",
-   "where": [
-    "/en/forum/"
-   ],
-   "devices": [],
-   "shot": "",
-   "streak": 1,
-   "isNew": true
-  },
-  {
-   "sev": "major",
-   "type": "kb-perf-weight",
-   "title": "↩ вернулся после исправления: Страница весит больше 3 МБ",
-   "steps": [
-    "Открыть https://solid-sound.net/en/my-account/edit-account/ (компьютер)"
-   ],
-   "expected": "Смотреть, что самое тяжёлое.",
-   "actual": "Скачано 3.1 МБ. Почему важно: На 3G/4G в дороге — долго и дорого.",
-   "sig": "kb|kb-perf-weight|Страница весит больше 3 МБ",
-   "where": [
-    "/en/my-account/edit-account/"
-   ],
-   "devices": [
-    "компьютер",
-    "телефон"
-   ],
-   "shot": "shots/19_005.jpg",
-   "streak": 1,
-   "isNew": true
+   "streak": 2,
+   "isNew": false
   },
   {
    "sev": "major",
@@ -293,6 +255,26 @@
     "Firefox ПК"
    ],
    "shot": "shots/21_012_firefox_en_.jpg",
+   "streak": 2,
+   "isNew": false
+  },
+  {
+   "sev": "major",
+   "type": "plus-js",
+   "sig": "plus-js|webkit|ResizeObserver loop completed with undelivered not",
+   "title": "Ошибка скрипта в Safari iPhone: «ResizeObserver loop completed with undelivered notifications.»",
+   "steps": [
+    "Открыть https://solid-sound.net/en/ (Safari iPhone)"
+   ],
+   "expected": "Без ошибок скриптов",
+   "actual": "ResizeObserver loop completed with undelivered notifications.",
+   "where": [
+    "/en/"
+   ],
+   "devices": [
+    "Safari iPhone"
+   ],
+   "shot": "shots/21_001_webkit_en_.jpg",
    "streak": 1,
    "isNew": true
   },
@@ -314,7 +296,7 @@
     "звук"
    ],
    "shot": "",
-   "streak": 2,
+   "streak": 3,
    "isNew": false
   },
   {
@@ -335,7 +317,7 @@
     "Клавиатура"
    ],
    "shot": "shots/22_001_keys_en_.jpg",
-   "streak": 2,
+   "streak": 3,
    "isNew": false
   },
   {
@@ -356,7 +338,7 @@
     "Клавиатура"
    ],
    "shot": "shots/22_005_keys_en_studio_calculator_.jpg",
-   "streak": 2,
+   "streak": 3,
    "isNew": false
   },
   {
@@ -377,7 +359,7 @@
     "Клавиатура"
    ],
    "shot": "shots/22_007_keys_en_sell_.jpg",
-   "streak": 2,
+   "streak": 3,
    "isNew": false
   },
   {
@@ -398,50 +380,31 @@
     "Клавиатура"
    ],
    "shot": "shots/22_007_keys_en_sell_.jpg",
-   "streak": 2,
+   "streak": 3,
    "isNew": false
   },
   {
    "sev": "check",
-   "type": "plus-visual",
-   "sig": "plus-vis|pc_product_infinity.png",
-   "title": "Страница сильно изменилась со вчера (компьютер) — так задумано?",
+   "type": "kb-perf-weight",
+   "title": "Страница весит больше 3 МБ",
    "steps": [
-    "Открыть https://solid-sound.net/product/infinity/"
+    "Открыть https://solid-sound.net/en/my-account/edit-account/ (компьютер)"
    ],
-   "expected": "Изменения только те, что делали",
-   "actual": "Изменилось 23% картинки, высота 8% (слева вчера, справа сегодня)",
+   "expected": "Смотреть, что самое тяжёлое.",
+   "actual": "Скачано 3.1 МБ. Почему важно: На 3G/4G в дороге — долго и дорого.",
+   "sig": "kb|kb-perf-weight|Страница весит больше 3 МБ",
    "where": [
-    "/product/infinity/"
+    "/en/my-account/edit-account/"
    ],
    "devices": [
-    "компьютер"
-   ],
-   "shot": "shots/23_001_visual_pc_product_infinity.jpg",
-   "streak": 1,
-   "isNew": true
-  },
-  {
-   "sev": "check",
-   "type": "plus-visual",
-   "sig": "plus-vis|phone_product_infinity.png",
-   "title": "Страница сильно изменилась со вчера (телефон) — так задумано?",
-   "steps": [
-    "Открыть https://solid-sound.net/product/infinity/"
-   ],
-   "expected": "Изменения только те, что делали",
-   "actual": "Изменилось 24% картинки, высота 7% (слева вчера, справа сегодня)",
-   "where": [
-    "/product/infinity/"
-   ],
-   "devices": [
+    "компьютер",
     "телефон"
    ],
-   "shot": "shots/23_002_visual_phone_product_infinity.jpg",
-   "streak": 1,
-   "isNew": true
+   "shot": "shots/19_005.jpg",
+   "streak": 2,
+   "isNew": false
   }
  ],
  "notChecked": [],
- "l10nSkipped": 48
+ "l10nSkipped": 50
 }
