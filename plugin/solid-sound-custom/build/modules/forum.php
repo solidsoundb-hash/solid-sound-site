@@ -267,3 +267,14 @@ add_action( 'wp_loaded', function () {
 	}
 	if ( function_exists( 'wpforo_clean_cache' ) ) wpforo_clean_cache();
 } );
+
+/* 02.12.2026 one-off #3: the last «Hi, I'm Lena» topic of our test robot (user 2835). Backup → option ss_forum_cleanup_0212c. */
+add_action( 'wp_loaded', function () {
+	if ( ! ss_fr_ok() || get_option( 'ss_forum_cleanup_0212c' ) || get_transient( 'ss_forum_cleanup_lock_c' ) ) return;
+	set_transient( 'ss_forum_cleanup_lock_c', 1, 120 );
+	global $wpdb; $tt = WPF()->tables->topics; $tp = WPF()->tables->posts;
+	$rows = $wpdb->get_results( $wpdb->prepare( "SELECT topicid, forumid, userid, title, slug, status FROM $tt WHERE forumid = 10 AND status = 0 AND userid = 2835 AND title LIKE %s", 'Hi, I%' ), ARRAY_A );
+	update_option( 'ss_forum_cleanup_0212c', array( 'time' => time(), 'found' => count( $rows ), 'rows' => $rows ), false );
+	foreach ( $rows as $r ) { $wpdb->update( $tt, array( 'status' => 1 ), array( 'topicid' => (int) $r['topicid'] ) ); $wpdb->update( $tp, array( 'status' => 1 ), array( 'topicid' => (int) $r['topicid'] ) ); }
+	if ( function_exists( 'wpforo_clean_cache' ) ) wpforo_clean_cache();
+} );
