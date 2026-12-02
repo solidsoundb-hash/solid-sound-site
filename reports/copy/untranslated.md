@@ -1,53 +1,55 @@
-# Непереведённые строки — 2026-12-01 03:44 UTC
+# Непереведённые строки — 2026-12-02 23:28 UTC
 
 Робот «Копирайтера» (только чтение): 3 яз. × 13 стр., 4 мин. Строка считается английской, если (1) в ней ≥ 3 слов и английские служебные слова (the, your, you, for…) явно перевешивают слова языка страницы, или (2) она слово в слово как на /en/ и в ней есть обычное слово со строчной буквы или номер раздела. Шум убирается через `reports/copy/memory.json` → `noise`.
 
 | Язык | Страница | Код | Куда пришли | Англ. строк |
 |---|---|---|---|---|
-| de | /de/refund_returns/ | 200 | — | 1 |
-| de | /de/services-prices/ | 200 | — | 9 |
-| de | /de/all-products/ | 200 | — | 81 |
-| de | /de/product/pitch/ | 200 | — | 7 |
-| de | /de/free/ | 200 | — | 0 |
-| de | /de/sell/ | 200 | — | 2 |
-| de | /de/faq/ | 200 | — | 2 |
-| de | /de/studio-calculator/?s=mixing | 200 | — | 3 |
-| de | /de/cart/ | 200 | — | 0 |
-| de | /de/my-account/ | 200 | — | 1 |
-| de | /de/terms/ | 200 | — | 0 |
-| de | /de/license/ | 200 | — | 0 |
-| de | /de/creator-terms/ | 200 | — | 0 |
-| fr | /fr/refund_returns/ | 200 | — | 1 |
-| fr | /fr/services-prices/ | 200 | — | 19 |
-| fr | /fr/all-products/ | 200 | — | 81 |
-| fr | /fr/product/pitch/ | 200 | — | 7 |
-| fr | /fr/free/ | 200 | — | 0 |
-| fr | /fr/sell/ | 200 | — | 1 |
-| fr | /fr/faq/ | 200 | — | 2 |
-| fr | /fr/studio-calculator/?s=mixing | 200 | — | 3 |
-| fr | /fr/cart/ | 200 | — | 0 |
-| fr | /fr/my-account/ | 200 | — | 1 |
-| fr | /fr/terms/ | 200 | — | 0 |
-| fr | /fr/license/ | 200 | — | 0 |
-| fr | /fr/creator-terms/ | 200 | — | 0 |
-| es | /es/refund_returns/ | 200 | — | 2 |
-| es | /es/services-prices/ | 200 | — | 20 |
-| es | /es/all-products/ | 200 | — | 84 |
-| es | /es/product/pitch/ | 200 | — | 9 |
-| es | /es/free/ | 200 | — | 1 |
-| es | /es/sell/ | 200 | — | 2 |
-| es | /es/faq/ | 200 | — | 3 |
-| es | /es/studio-calculator/?s=mixing | 200 | — | 4 |
-| es | /es/cart/ | 200 | — | 1 |
-| es | /es/my-account/ | 200 | — | 2 |
-| es | /es/terms/ | 200 | — | 1 |
-| es | /es/license/ | 200 | — | 1 |
-| es | /es/creator-terms/ | 200 | — | 1 |
+| de | /de/refund_returns/ | 200 | — | 4 |
+| de | /de/services-prices/ | 200 | — | 12 |
+| de | /de/all-products/ | 200 | — | 83 |
+| de | /de/product/pitch/ | 200 | — | 10 |
+| de | /de/free/ | 200 | — | 3 |
+| de | /de/sell/ | 200 | — | 5 |
+| de | /de/faq/ | 200 | — | 5 |
+| de | /de/studio-calculator/?s=mixing | 200 | — | 6 |
+| de | /de/cart/ | 200 | — | 3 |
+| de | /de/my-account/ | 200 | — | 4 |
+| de | /de/terms/ | 200 | — | 3 |
+| de | /de/license/ | 200 | — | 3 |
+| de | /de/creator-terms/ | 200 | — | 3 |
+| fr | /fr/refund_returns/ | 200 | — | 4 |
+| fr | /fr/services-prices/ | 200 | — | 22 |
+| fr | /fr/all-products/ | 200 | — | 83 |
+| fr | /fr/product/pitch/ | 200 | — | 10 |
+| fr | /fr/free/ | 200 | — | 3 |
+| fr | /fr/sell/ | 200 | — | 4 |
+| fr | /fr/faq/ | 200 | — | 5 |
+| fr | /fr/studio-calculator/?s=mixing | 200 | — | 6 |
+| fr | /fr/cart/ | 200 | — | 3 |
+| fr | /fr/my-account/ | 200 | — | 4 |
+| fr | /fr/terms/ | 200 | — | 3 |
+| fr | /fr/license/ | 200 | — | 3 |
+| fr | /fr/creator-terms/ | 200 | — | 3 |
+| es | /es/refund_returns/ | 200 | — | 4 |
+| es | /es/services-prices/ | 200 | — | 22 |
+| es | /es/all-products/ | 200 | — | 85 |
+| es | /es/product/pitch/ | 200 | — | 11 |
+| es | /es/free/ | 200 | — | 3 |
+| es | /es/sell/ | 200 | — | 4 |
+| es | /es/faq/ | 200 | — | 5 |
+| es | /es/studio-calculator/?s=mixing | 200 | — | 6 |
+| es | /es/cart/ | 200 | — | 3 |
+| es | /es/my-account/ | 200 | — | 4 |
+| es | /es/terms/ | 200 | — | 3 |
+| es | /es/license/ | 200 | — | 3 |
+| es | /es/creator-terms/ | 200 | — | 3 |
 
-## DE — 86 уникальных строк
+## DE — 87 уникальных строк
 
 | Строка | Где | Страницы |
 |---|---|---|
+| All guides | скрыт | /refund_returns/ /services-prices/ /all-products/ /product/pitch/ /free/ /sell/ /faq/ /studio-calculator/?s=mixing /cart/ /my-account/ /terms/ /license/ /creator-terms/ |
+| Account and more | скрыт | /refund_returns/ /services-prices/ /all-products/ /product/pitch/ /free/ /sell/ /faq/ /studio-calculator/?s=mixing /cart/ /my-account/ /terms/ /license/ /creator-terms/ |
 | Pitch – techno Ableton Live template cover | alt | /all-products/ /product/pitch/ |
 | Intricate – dark techno Ableton Live 11 template cover | alt | /all-products/ /product/pitch/ |
 | Infinity – tech house Ableton Live 11 template cover, 130 BPM | alt | /all-products/ /product/pitch/ |
@@ -94,7 +96,6 @@
 | ableton live project | скрыт | /all-products/ |
 | dark techno | скрыт | /all-products/ |
 | royalty free | скрыт | /all-products/ |
-| tech house | скрыт | /all-products/ |
 | positive | скрыт | /all-products/ |
 | inspirational | скрыт | /all-products/ |
 | uplifting | скрыт | /all-products/ |
@@ -135,10 +136,12 @@
 | Tidio Chat code | title | /studio-calculator/?s=mixing |
 | Your Solid Sound account: orders, downloads and studio projects in one place. | description | /my-account/ |
 
-## FR — 90 уникальных строк
+## FR — 91 уникальных строк
 
 | Строка | Где | Страницы |
 |---|---|---|
+| All guides | скрыт | /refund_returns/ /services-prices/ /all-products/ /product/pitch/ /free/ /sell/ /faq/ /studio-calculator/?s=mixing /cart/ /my-account/ /terms/ /license/ /creator-terms/ |
+| Account and more | скрыт | /refund_returns/ /services-prices/ /all-products/ /product/pitch/ /free/ /sell/ /faq/ /studio-calculator/?s=mixing /cart/ /my-account/ /terms/ /license/ /creator-terms/ |
 | Pitch – techno Ableton Live template cover | alt | /all-products/ /product/pitch/ |
 | Intricate – dark techno Ableton Live 11 template cover | alt | /all-products/ /product/pitch/ |
 | Infinity – tech house Ableton Live 11 template cover, 130 BPM | alt | /all-products/ /product/pitch/ |
@@ -190,7 +193,6 @@
 | ableton live project | скрыт | /all-products/ |
 | dark techno | скрыт | /all-products/ |
 | royalty free | скрыт | /all-products/ |
-| tech house | скрыт | /all-products/ |
 | positive | скрыт | /all-products/ |
 | inspirational | скрыт | /all-products/ |
 | uplifting | скрыт | /all-products/ |
@@ -234,7 +236,8 @@
 
 | Строка | Где | Страницы |
 |---|---|---|
-| Main menu | aria-label | /refund_returns/ /services-prices/ /all-products/ /product/pitch/ /free/ /sell/ /faq/ /studio-calculator/?s=mixing /cart/ /my-account/ /terms/ /license/ /creator-terms/ |
+| All guides | скрыт | /refund_returns/ /services-prices/ /all-products/ /product/pitch/ /free/ /sell/ /faq/ /studio-calculator/?s=mixing /cart/ /my-account/ /terms/ /license/ /creator-terms/ |
+| Account and more | скрыт | /refund_returns/ /services-prices/ /all-products/ /product/pitch/ /free/ /sell/ /faq/ /studio-calculator/?s=mixing /cart/ /my-account/ /terms/ /license/ /creator-terms/ |
 | Pitch – techno Ableton Live template cover | alt | /all-products/ /product/pitch/ |
 | Intricate – dark techno Ableton Live 11 template cover | alt | /all-products/ /product/pitch/ |
 | Infinity – tech house Ableton Live 11 template cover, 130 BPM | alt | /all-products/ /product/pitch/ |
@@ -289,7 +292,6 @@
 | ableton live project | скрыт | /all-products/ |
 | dark techno | скрыт | /all-products/ |
 | royalty free | скрыт | /all-products/ |
-| tech house | скрыт | /all-products/ |
 | positive | скрыт | /all-products/ |
 | inspirational | скрыт | /all-products/ |
 | uplifting | скрыт | /all-products/ |

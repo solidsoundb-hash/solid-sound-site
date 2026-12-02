@@ -1,6 +1,48 @@
 {
  "de": [
   {
+   "text": "All guides",
+   "pages": [
+    "/refund_returns/",
+    "/services-prices/",
+    "/all-products/",
+    "/product/pitch/",
+    "/free/",
+    "/sell/",
+    "/faq/",
+    "/studio-calculator/?s=mixing",
+    "/cart/",
+    "/my-account/",
+    "/terms/",
+    "/license/",
+    "/creator-terms/"
+   ],
+   "where": [
+    "скрыт"
+   ]
+  },
+  {
+   "text": "Account and more",
+   "pages": [
+    "/refund_returns/",
+    "/services-prices/",
+    "/all-products/",
+    "/product/pitch/",
+    "/free/",
+    "/sell/",
+    "/faq/",
+    "/studio-calculator/?s=mixing",
+    "/cart/",
+    "/my-account/",
+    "/terms/",
+    "/license/",
+    "/creator-terms/"
+   ],
+   "where": [
+    "скрыт"
+   ]
+  },
+  {
    "text": "Pitch – techno Ableton Live template cover",
    "pages": [
     "/all-products/",
@@ -398,15 +440,6 @@
    ]
   },
   {
-   "text": "tech house",
-   "pages": [
-    "/all-products/"
-   ],
-   "where": [
-    "скрыт"
-   ]
-  },
-  {
    "text": "positive",
    "pages": [
     "/all-products/"
@@ -751,6 +784,48 @@
   }
  ],
  "fr": [
+  {
+   "text": "All guides",
+   "pages": [
+    "/refund_returns/",
+    "/services-prices/",
+    "/all-products/",
+    "/product/pitch/",
+    "/free/",
+    "/sell/",
+    "/faq/",
+    "/studio-calculator/?s=mixing",
+    "/cart/",
+    "/my-account/",
+    "/terms/",
+    "/license/",
+    "/creator-terms/"
+   ],
+   "where": [
+    "скрыт"
+   ]
+  },
+  {
+   "text": "Account and more",
+   "pages": [
+    "/refund_returns/",
+    "/services-prices/",
+    "/all-products/",
+    "/product/pitch/",
+    "/free/",
+    "/sell/",
+    "/faq/",
+    "/studio-calculator/?s=mixing",
+    "/cart/",
+    "/my-account/",
+    "/terms/",
+    "/license/",
+    "/creator-terms/"
+   ],
+   "where": [
+    "скрыт"
+   ]
+  },
   {
    "text": "Pitch – techno Ableton Live template cover",
    "pages": [
@@ -1194,15 +1269,6 @@
    ]
   },
   {
-   "text": "tech house",
-   "pages": [
-    "/all-products/"
-   ],
-   "where": [
-    "скрыт"
-   ]
-  },
-  {
    "text": "positive",
    "pages": [
     "/all-products/"
@@ -1541,7 +1607,7 @@
  ],
  "es": [
   {
-   "text": "Main menu",
+   "text": "All guides",
    "pages": [
     "/refund_returns/",
     "/services-prices/",
@@ -1558,7 +1624,28 @@
     "/creator-terms/"
    ],
    "where": [
-    "aria-label"
+    "скрыт"
+   ]
+  },
+  {
+   "text": "Account and more",
+   "pages": [
+    "/refund_returns/",
+    "/services-prices/",
+    "/all-products/",
+    "/product/pitch/",
+    "/free/",
+    "/sell/",
+    "/faq/",
+    "/studio-calculator/?s=mixing",
+    "/cart/",
+    "/my-account/",
+    "/terms/",
+    "/license/",
+    "/creator-terms/"
+   ],
+   "where": [
+    "скрыт"
    ]
   },
   {
@@ -2019,15 +2106,6 @@
   },
   {
    "text": "royalty free",
-   "pages": [
-    "/all-products/"
-   ],
-   "where": [
-    "скрыт"
-   ]
-  },
-  {
-   "text": "tech house",
    "pages": [
     "/all-products/"
    ],
