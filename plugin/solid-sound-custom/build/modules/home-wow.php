@@ -657,6 +657,10 @@ body.ss-wow #ss-app .ssx .ssw-rel .ri:not(.on){color:#8F9BB1}
  body.ss-wow #ss-app div:has(>div>section#top){padding-top:0!important}
  html body #top#top#top .ssw-hero{padding-top:10px!important;padding-bottom:12px!important;margin-bottom:0!important}
  html body #top#top#top .ssw-hero .slg{font-size:36px!important;margin-bottom:6px!important}
+
+ /* owner still saw a thin strip: the hero «stage» had a 1px top border + a 3px glow line on top — gone on PC */
+ body.ss-wow #ss-app .ssw-hero .ssw-wall.stage{border-top-color:transparent!important}
+ body.ss-wow #ss-app .ssw-hero .ssw-wall.stage::before{display:none!important}
 }
 @media(min-width:1001px) and (min-height:820px){
  html body #top#top#top .ssw-hero{padding-top:14px!important;padding-bottom:14px!important;margin-bottom:0!important}
