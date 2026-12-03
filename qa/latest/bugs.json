@@ -1,12 +1,12 @@
 {
  "mode": "full",
- "date": "2026-12-02T18:48:09.107Z",
+ "date": "2026-12-03T22:48:46.681Z",
  "stats": {
   "pages": 98,
-  "clicks": 664,
+  "clicks": 554,
   "sounds": 54,
-  "links": 1156,
-  "blockedRequests": 39,
+  "links": 1110,
+  "blockedRequests": 38,
   "eyesTiles": 0,
   "eyesPages": 0,
   "audioFiles": 35,
@@ -14,6 +14,108 @@
   "robots": 23
  },
  "bugs": [
+  {
+   "sev": "critical",
+   "type": "http",
+   "title": "Страница /en/wiki/audio-interface-for-vocals/ не открывается (код 500)",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/audio-interface-for-vocals/"
+   ],
+   "expected": "Страница открывается",
+   "actual": "Сервер ответил ошибкой 500",
+   "sig": "http|/en/wiki/audio-interface-for-vocals/",
+   "where": [
+    "/en/wiki/audio-interface-for-vocals/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/16_007.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "critical",
+   "type": "http",
+   "title": "Страница /en/cancel-order/ не открывается (код 500)",
+   "steps": [
+    "Открыть https://solid-sound.net/en/cancel-order/"
+   ],
+   "expected": "Страница открывается",
+   "actual": "Сервер ответил ошибкой 500",
+   "sig": "http|/en/cancel-order/",
+   "where": [
+    "/en/cancel-order/"
+   ],
+   "devices": [
+    "компьютер",
+    "телефон"
+   ],
+   "shot": "shots/16_011.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "critical",
+   "type": "http",
+   "title": "Страница /en/free/ не открывается (код 500)",
+   "steps": [
+    "Открыть https://solid-sound.net/en/free/"
+   ],
+   "expected": "Страница открывается",
+   "actual": "Сервер ответил ошибкой 500",
+   "sig": "http|/en/free/",
+   "where": [
+    "/en/free/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/17_006.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "critical",
+   "type": "http",
+   "title": "Страница /en/wiki/closed-back-headphones-for-recording/ не открывается (код 500)",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/closed-back-headphones-for-recording/"
+   ],
+   "expected": "Страница открывается",
+   "actual": "Сервер ответил ошибкой 500",
+   "sig": "http|/en/wiki/closed-back-headphones-for-recording/",
+   "where": [
+    "/en/wiki/closed-back-headphones-for-recording/"
+   ],
+   "devices": [
+    "компьютер",
+    "телефон"
+   ],
+   "shot": "shots/17_010.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "critical",
+   "type": "http",
+   "title": "Страница /en/wiki/how-much-does-mixing-and-mastering-cost/ не открывается (код 500)",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/how-much-does-mixing-and-mastering-cost/"
+   ],
+   "expected": "Страница открывается",
+   "actual": "Сервер ответил ошибкой 500",
+   "sig": "http|/en/wiki/how-much-does-mixing-and-mastering-cost/",
+   "where": [
+    "/en/wiki/how-much-does-mixing-and-mastering-cost/"
+   ],
+   "devices": [
+    "компьютер"
+   ],
+   "shot": "shots/17_011.jpg",
+   "streak": 1,
+   "isNew": true
+  },
   {
    "sev": "major",
    "type": "kb-mob-tap",
@@ -30,11 +132,11 @@
     "/en/sitemap/",
     "/en/forum/",
     "/en/wiki/record-clean-vocals-at-home/",
+    "/en/sell/",
     "/en/wiki/balanced-vs-unbalanced-cables/",
     "/en/about/",
     "/en/templates/",
     "/en/creator-terms/",
-    "/en/wiki/closed-back-headphones-for-recording/",
     "/product/infinity/",
     "/forum/",
     "/en/my-account/"
@@ -212,10 +314,8 @@
     "/en/templates/",
     "/en/creator-terms/",
     "/en/wiki/audio-interface-for-vocals/",
-    "/en/cancel-order/",
     "/en/presets/",
     "/en/free/",
-    "/en/wiki/closed-back-headphones-for-recording/",
     "/en/wiki/how-much-does-mixing-and-mastering-cost/",
     "/product/infinity/",
     "/forum/",
@@ -235,7 +335,7 @@
     "Samsung A31"
    ],
    "shot": "shots/10_002.jpg",
-   "streak": 2,
+   "streak": 3,
    "isNew": false
   },
   {
@@ -255,7 +355,7 @@
     "Firefox ПК"
    ],
    "shot": "shots/21_012_firefox_en_.jpg",
-   "streak": 2,
+   "streak": 3,
    "isNew": false
   },
   {
@@ -275,6 +375,559 @@
     "Safari iPhone"
    ],
    "shot": "shots/21_001_webkit_en_.jpg",
+   "streak": 2,
+   "isNew": false
+  },
+  {
+   "sev": "major",
+   "type": "kb-seo-title",
+   "title": "Нет заголовка страницы (title) или он слишком длинный/короткий",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/audio-interface-for-vocals/ (телефон)"
+   ],
+   "expected": "title 15–65 символов, свой у каждой страницы.",
+   "actual": "Сейчас: «Database Error» (14 симв.). Почему важно: Заголовок — первая строка в выдаче Google. Пустой/обрезанный = меньше кликов.",
+   "sig": "kb|kb-seo-title|Нет заголовка страницы (title) или он слишком длинный/короткий",
+   "where": [
+    "/en/wiki/audio-interface-for-vocals/",
+    "/en/cancel-order/",
+    "/en/free/",
+    "/en/wiki/closed-back-headphones-for-recording/",
+    "/en/wiki/how-much-does-mixing-and-mastering-cost/"
+   ],
+   "devices": [
+    "телефон",
+    "компьютер"
+   ],
+   "shot": "shots/16_008.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "link404",
+   "title": "Битая ссылка: /en/wiki/ (код 500)",
+   "steps": [
+    "Открыть https://solid-sound.net/en/faq/",
+    "Нажать ссылку на /en/wiki/"
+   ],
+   "expected": "Страница открывается",
+   "actual": "Ошибка 500. Ссылка есть на страницах: /en/faq/, /en/sell/, /en/wiki/balanced-vs-unbalanced-cables/, /en/about/",
+   "sig": "link|/en/wiki/",
+   "where": [
+    "/en/faq/"
+   ],
+   "devices": [],
+   "shot": "",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "link404",
+   "title": "Битая ссылка: /en/forum/ (код 500)",
+   "steps": [
+    "Открыть https://solid-sound.net/en/faq/",
+    "Нажать ссылку на /en/forum/"
+   ],
+   "expected": "Страница открывается",
+   "actual": "Ошибка 500. Ссылка есть на страницах: /en/faq/, /en/sell/, /en/wiki/balanced-vs-unbalanced-cables/, /en/about/",
+   "sig": "link|/en/forum/",
+   "where": [
+    "/en/faq/"
+   ],
+   "devices": [],
+   "shot": "",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "link404",
+   "title": "Битая ссылка: /en/why-solid-sound/ (код 500)",
+   "steps": [
+    "Открыть https://solid-sound.net/en/faq/",
+    "Нажать ссылку на /en/why-solid-sound/"
+   ],
+   "expected": "Страница открывается",
+   "actual": "Ошибка 500. Ссылка есть на страницах: /en/faq/, /en/sell/, /en/wiki/balanced-vs-unbalanced-cables/, /en/about/",
+   "sig": "link|/en/why-solid-sound/",
+   "where": [
+    "/en/faq/"
+   ],
+   "devices": [],
+   "shot": "",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "link404",
+   "title": "Битая ссылка: /contacts (код 500)",
+   "steps": [
+    "Открыть https://solid-sound.net/en/faq/",
+    "Нажать ссылку на /contacts"
+   ],
+   "expected": "Страница открывается",
+   "actual": "Ошибка 500. Ссылка есть на страницах: /en/faq/, /en/sell/, /en/wiki/balanced-vs-unbalanced-cables/, /en/about/",
+   "sig": "link|/contacts",
+   "where": [
+    "/en/faq/"
+   ],
+   "devices": [],
+   "shot": "",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "link404",
+   "title": "Битая ссылка: /en/terms/ (код 500)",
+   "steps": [
+    "Открыть https://solid-sound.net/en/faq/",
+    "Нажать ссылку на /en/terms/"
+   ],
+   "expected": "Страница открывается",
+   "actual": "Ошибка 500. Ссылка есть на страницах: /en/faq/, /en/sell/, /en/wiki/balanced-vs-unbalanced-cables/, /en/about/",
+   "sig": "link|/en/terms/",
+   "where": [
+    "/en/faq/"
+   ],
+   "devices": [],
+   "shot": "",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "link404",
+   "title": "Битая ссылка: /refund_returns/ (код 500)",
+   "steps": [
+    "Открыть https://solid-sound.net/en/faq/",
+    "Нажать ссылку на /refund_returns/"
+   ],
+   "expected": "Страница открывается",
+   "actual": "Ошибка 500. Ссылка есть на страницах: /en/faq/, /en/sell/, /en/wiki/balanced-vs-unbalanced-cables/, /en/about/",
+   "sig": "link|/refund_returns/",
+   "where": [
+    "/en/faq/"
+   ],
+   "devices": [],
+   "shot": "",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "link404",
+   "title": "Битая ссылка: /license/ (код 500)",
+   "steps": [
+    "Открыть https://solid-sound.net/en/faq/",
+    "Нажать ссылку на /license/"
+   ],
+   "expected": "Страница открывается",
+   "actual": "Ошибка 500. Ссылка есть на страницах: /en/faq/, /en/sell/, /en/wiki/balanced-vs-unbalanced-cables/, /en/about/",
+   "sig": "link|/license/",
+   "where": [
+    "/en/faq/"
+   ],
+   "devices": [],
+   "shot": "",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "link404",
+   "title": "Битая ссылка: /privacy-policy/ (код 500)",
+   "steps": [
+    "Открыть https://solid-sound.net/en/faq/",
+    "Нажать ссылку на /privacy-policy/"
+   ],
+   "expected": "Страница открывается",
+   "actual": "Ошибка 500. Ссылка есть на страницах: /en/faq/, /en/sell/, /en/wiki/balanced-vs-unbalanced-cables/, /en/about/",
+   "sig": "link|/privacy-policy/",
+   "where": [
+    "/en/faq/"
+   ],
+   "devices": [],
+   "shot": "",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "link404",
+   "title": "Битая ссылка: /en/legal-notice/ (код 500)",
+   "steps": [
+    "Открыть https://solid-sound.net/en/faq/",
+    "Нажать ссылку на /en/legal-notice/"
+   ],
+   "expected": "Страница открывается",
+   "actual": "Ошибка 500. Ссылка есть на страницах: /en/faq/, /en/sell/, /en/wiki/balanced-vs-unbalanced-cables/, /en/about/",
+   "sig": "link|/en/legal-notice/",
+   "where": [
+    "/en/faq/"
+   ],
+   "devices": [],
+   "shot": "",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "link404",
+   "title": "Битая ссылка: /en/free/ (код 500)",
+   "steps": [
+    "Открыть https://solid-sound.net/en/faq/",
+    "Нажать ссылку на /en/free/"
+   ],
+   "expected": "Страница открывается",
+   "actual": "Ошибка 500. Ссылка есть на страницах: /en/faq/, /en/sell/, /en/wiki/balanced-vs-unbalanced-cables/, /en/about/",
+   "sig": "link|/en/free/",
+   "where": [
+    "/en/faq/"
+   ],
+   "devices": [],
+   "shot": "",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "link404",
+   "title": "Битая ссылка: /de/faq/ (код 500)",
+   "steps": [
+    "Открыть https://solid-sound.net/en/faq/",
+    "Нажать ссылку на /de/faq/"
+   ],
+   "expected": "Страница открывается",
+   "actual": "Ошибка 500. Ссылка есть на страницах: /en/faq/",
+   "sig": "link|/de/faq/",
+   "where": [
+    "/en/faq/"
+   ],
+   "devices": [],
+   "shot": "",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "link404",
+   "title": "Битая ссылка: /fr/faq/ (код 500)",
+   "steps": [
+    "Открыть https://solid-sound.net/en/faq/",
+    "Нажать ссылку на /fr/faq/"
+   ],
+   "expected": "Страница открывается",
+   "actual": "Ошибка 500. Ссылка есть на страницах: /en/faq/",
+   "sig": "link|/fr/faq/",
+   "where": [
+    "/en/faq/"
+   ],
+   "devices": [],
+   "shot": "",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "link404",
+   "title": "Битая ссылка: /es/faq/ (код 500)",
+   "steps": [
+    "Открыть https://solid-sound.net/en/faq/",
+    "Нажать ссылку на /es/faq/"
+   ],
+   "expected": "Страница открывается",
+   "actual": "Ошибка 500. Ссылка есть на страницах: /en/faq/",
+   "sig": "link|/es/faq/",
+   "where": [
+    "/en/faq/"
+   ],
+   "devices": [],
+   "shot": "",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "link404",
+   "title": "Битая ссылка: /ua/ (код 500)",
+   "steps": [
+    "Открыть https://solid-sound.net/en/faq/",
+    "Нажать ссылку на /ua/"
+   ],
+   "expected": "Страница открывается",
+   "actual": "Ошибка 500. Ссылка есть на страницах: /en/faq/, /en/sell/, /en/about/",
+   "sig": "link|/ua/",
+   "where": [
+    "/en/faq/"
+   ],
+   "devices": [],
+   "shot": "",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "link404",
+   "title": "Битая ссылка: /pt/ (код 500)",
+   "steps": [
+    "Открыть https://solid-sound.net/en/faq/",
+    "Нажать ссылку на /pt/"
+   ],
+   "expected": "Страница открывается",
+   "actual": "Ошибка 500. Ссылка есть на страницах: /en/faq/, /en/sell/, /en/about/",
+   "sig": "link|/pt/",
+   "where": [
+    "/en/faq/"
+   ],
+   "devices": [],
+   "shot": "",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "link404",
+   "title": "Битая ссылка: /it/ (код 500)",
+   "steps": [
+    "Открыть https://solid-sound.net/en/faq/",
+    "Нажать ссылку на /it/"
+   ],
+   "expected": "Страница открывается",
+   "actual": "Ошибка 500. Ссылка есть на страницах: /en/faq/, /en/sell/, /en/about/",
+   "sig": "link|/it/",
+   "where": [
+    "/en/faq/"
+   ],
+   "devices": [],
+   "shot": "",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "link404",
+   "title": "Битая ссылка: /en/faq/?currency=USD (код 500)",
+   "steps": [
+    "Открыть https://solid-sound.net/en/faq/",
+    "Нажать ссылку на /en/faq/?currency=USD"
+   ],
+   "expected": "Страница открывается",
+   "actual": "Ошибка 500. Ссылка есть на страницах: /en/faq/",
+   "sig": "link|/en/faq/?currency=USD",
+   "where": [
+    "/en/faq/"
+   ],
+   "devices": [],
+   "shot": "",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "link404",
+   "title": "Битая ссылка: /en/faq/?currency=EUR (код 500)",
+   "steps": [
+    "Открыть https://solid-sound.net/en/faq/",
+    "Нажать ссылку на /en/faq/?currency=EUR"
+   ],
+   "expected": "Страница открывается",
+   "actual": "Ошибка 500. Ссылка есть на страницах: /en/faq/",
+   "sig": "link|/en/faq/?currency=EUR",
+   "where": [
+    "/en/faq/"
+   ],
+   "devices": [],
+   "shot": "",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "link404",
+   "title": "Битая ссылка: /en/faq/?currency=GBP (код 500)",
+   "steps": [
+    "Открыть https://solid-sound.net/en/faq/",
+    "Нажать ссылку на /en/faq/?currency=GBP"
+   ],
+   "expected": "Страница открывается",
+   "actual": "Ошибка 500. Ссылка есть на страницах: /en/faq/",
+   "sig": "link|/en/faq/?currency=GBP",
+   "where": [
+    "/en/faq/"
+   ],
+   "devices": [],
+   "shot": "",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "link404",
+   "title": "Битая ссылка: /en/faq/?currency=CAD (код 500)",
+   "steps": [
+    "Открыть https://solid-sound.net/en/faq/",
+    "Нажать ссылку на /en/faq/?currency=CAD"
+   ],
+   "expected": "Страница открывается",
+   "actual": "Ошибка 500. Ссылка есть на страницах: /en/faq/",
+   "sig": "link|/en/faq/?currency=CAD",
+   "where": [
+    "/en/faq/"
+   ],
+   "devices": [],
+   "shot": "",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "link404",
+   "title": "Битая ссылка: /en/faq/?currency=AUD (код 500)",
+   "steps": [
+    "Открыть https://solid-sound.net/en/faq/",
+    "Нажать ссылку на /en/faq/?currency=AUD"
+   ],
+   "expected": "Страница открывается",
+   "actual": "Ошибка 500. Ссылка есть на страницах: /en/faq/",
+   "sig": "link|/en/faq/?currency=AUD",
+   "where": [
+    "/en/faq/"
+   ],
+   "devices": [],
+   "shot": "",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "res",
+   "title": "Не загружается файл или ресурс на странице",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/audio-interface-for-vocals/"
+   ],
+   "expected": "Все файлы загружаются",
+   "actual": "500 /en/wiki/audio-interface-for-vocals/",
+   "sig": "res|500 /en/wiki/audio-interface-for-vocals/",
+   "where": [
+    "/en/wiki/audio-interface-for-vocals/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "res",
+   "title": "Не загружается файл или ресурс на странице",
+   "steps": [
+    "Открыть https://solid-sound.net/en/cancel-order/"
+   ],
+   "expected": "Все файлы загружаются",
+   "actual": "500 /en/cancel-order/",
+   "sig": "res|500 /en/cancel-order/",
+   "where": [
+    "/en/cancel-order/"
+   ],
+   "devices": [
+    "компьютер",
+    "телефон"
+   ],
+   "shot": "",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "res",
+   "title": "Не загружается файл или ресурс на странице",
+   "steps": [
+    "Открыть https://solid-sound.net/en/free/"
+   ],
+   "expected": "Все файлы загружаются",
+   "actual": "500 /en/free/",
+   "sig": "res|500 /en/free/",
+   "where": [
+    "/en/free/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "res",
+   "title": "Не загружается файл или ресурс на странице",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/closed-back-headphones-for-recording/"
+   ],
+   "expected": "Все файлы загружаются",
+   "actual": "500 /en/wiki/closed-back-headphones-for-recording/",
+   "sig": "res|500 /en/wiki/closed-back-headphones-for-recording/",
+   "where": [
+    "/en/wiki/closed-back-headphones-for-recording/"
+   ],
+   "devices": [
+    "компьютер",
+    "телефон"
+   ],
+   "shot": "",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "res",
+   "title": "Не загружается файл или ресурс на странице",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/how-much-does-mixing-and-mastering-cost/"
+   ],
+   "expected": "Все файлы загружаются",
+   "actual": "500 /en/wiki/how-much-does-mixing-and-mastering-cost/",
+   "sig": "res|500 /en/wiki/how-much-does-mixing-and-mastering-cost/",
+   "where": [
+    "/en/wiki/how-much-does-mixing-and-mastering-cost/"
+   ],
+   "devices": [
+    "компьютер"
+   ],
+   "shot": "",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "plus-js",
+   "sig": "plus-js|monkey|Failed to execute 'define' on 'CustomElementRegist",
+   "title": "Ошибка скрипта в компьютер: «Failed to execute 'define' on 'CustomElementRegistry': the name \"wc-or»",
+   "steps": [
+    "Нажать label «Music»",
+    "Нажать button «Queue»",
+    "Нажать button «Queue»",
+    "Esc",
+    "Нажать button «Previous»",
+    "Нажать button «Queue»",
+    "Прокрутить вниз",
+    "Нажать button «Find»"
+   ],
+   "expected": "Без ошибок скриптов",
+   "actual": "Failed to execute 'define' on 'CustomElementRegistry': the name \"wc-order-attribution-inputs\" has already been used with this registry",
+   "where": [
+    "/en/studio-calculator/"
+   ],
+   "devices": [
+    "компьютер"
+   ],
+   "shot": "shots/22_009_monkey_en_studio_calculator_.jpg",
    "streak": 1,
    "isNew": true
   },
@@ -296,7 +949,7 @@
     "звук"
    ],
    "shot": "",
-   "streak": 3,
+   "streak": 4,
    "isNew": false
   },
   {
@@ -317,7 +970,7 @@
     "Клавиатура"
    ],
    "shot": "shots/22_001_keys_en_.jpg",
-   "streak": 3,
+   "streak": 4,
    "isNew": false
   },
   {
@@ -338,7 +991,7 @@
     "Клавиатура"
    ],
    "shot": "shots/22_005_keys_en_studio_calculator_.jpg",
-   "streak": 3,
+   "streak": 4,
    "isNew": false
   },
   {
@@ -359,7 +1012,7 @@
     "Клавиатура"
    ],
    "shot": "shots/22_007_keys_en_sell_.jpg",
-   "streak": 3,
+   "streak": 4,
    "isNew": false
   },
   {
@@ -380,8 +1033,58 @@
     "Клавиатура"
    ],
    "shot": "shots/22_007_keys_en_sell_.jpg",
-   "streak": 3,
+   "streak": 4,
    "isNew": false
+  },
+  {
+   "sev": "minor",
+   "type": "kb-seo-desc",
+   "title": "Нет описания страницы (meta description)",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/audio-interface-for-vocals/ (телефон)"
+   ],
+   "expected": "Описание 70–160 символов.",
+   "actual": "Описания нет. Почему важно: Google сам вырезает кусок текста — часто неудачный.",
+   "sig": "kb|kb-seo-desc|Нет описания страницы (meta description)",
+   "where": [
+    "/en/wiki/audio-interface-for-vocals/",
+    "/en/cancel-order/",
+    "/en/free/",
+    "/en/wiki/closed-back-headphones-for-recording/",
+    "/en/wiki/how-much-does-mixing-and-mastering-cost/"
+   ],
+   "devices": [
+    "телефон",
+    "компьютер"
+   ],
+   "shot": "shots/16_009.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "minor",
+   "type": "kb-seo-og",
+   "title": "Нет картинки/заголовка для превью в соцсетях (og:image, og:title)",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/audio-interface-for-vocals/ (телефон)"
+   ],
+   "expected": "og:title + og:image 1200×630.",
+   "actual": "og:title: нет, og:image: нет. Почему важно: Ссылка в Telegram/Facebook/Instagram без картинки — по ней почти не кликают.",
+   "sig": "kb|kb-seo-og|Нет картинки/заголовка для превью в соцсетях (og:image, og:title)",
+   "where": [
+    "/en/wiki/audio-interface-for-vocals/",
+    "/en/cancel-order/",
+    "/en/free/",
+    "/en/wiki/closed-back-headphones-for-recording/",
+    "/en/wiki/how-much-does-mixing-and-mastering-cost/"
+   ],
+   "devices": [
+    "телефон",
+    "компьютер"
+   ],
+   "shot": "shots/16_010.jpg",
+   "streak": 1,
+   "isNew": true
   },
   {
    "sev": "check",
@@ -397,14 +1100,34 @@
     "/en/my-account/edit-account/"
    ],
    "devices": [
-    "компьютер",
-    "телефон"
+    "компьютер"
    ],
    "shot": "shots/19_005.jpg",
-   "streak": 2,
+   "streak": 3,
    "isNew": false
+  },
+  {
+   "sev": "check",
+   "type": "menutarget",
+   "title": "Пункт меню «All guides» открывает страницу «wiki» — та ли это страница?",
+   "steps": [
+    "Открыть главную",
+    "Нажать в меню «All guides»"
+   ],
+   "expected": "Страница про «All guides»",
+   "actual": "Открывается /en/wiki/",
+   "sig": "menutarget|All guides",
+   "where": [
+    "/en/"
+   ],
+   "devices": [],
+   "shot": "",
+   "streak": 1,
+   "isNew": true
   }
  ],
- "notChecked": [],
- "l10nSkipped": 50
+ "notChecked": [
+  "Сценарий «Корзина» прервался: page.$: Execution context was destroyed, most likely because of a navigation"
+ ],
+ "l10nSkipped": 48
 }
