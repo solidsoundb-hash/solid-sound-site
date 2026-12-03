@@ -19,5 +19,9 @@ const rules = [
   ['checkbox', p => p.checkbox ? ['ok', 'Галочки отказа в коде оформления есть'] : ['bad', 'Галочки отказа пропали из кода оформления']],
   ['footer', p => { const h = (p.terms && p.terms.html) || ''; const miss = [['terms', /\/terms\//], ['privacy', /privacy/], ['refund', /refund/], ['license', /\/license\//], ['legal notice', /legal-notice/]].filter(([, re]) => !re.test(h)).map(x => x[0]);
     return miss.length ? ['bad', 'В подвале нет ссылок: ' + miss.join(', ')] : ['ok', 'В подвале все юр. ссылки']; }],
+  ['share', p => { if (!p.sell || p.sell.status !== 200 || !p.creator || p.creator.status !== 200) return ['warn', 'Не сравнить доли: нет /sell/ или Creator Terms'];
+    const pc = t => [...new Set(((t || '').match(/\b\d{2}\s?%/g) || []).map(x => parseInt(x)).filter(n => n >= 30 && n <= 95))].sort().join('/');
+    const a = pc(p.creator.text), b = pc(p.sell.text);
+    return a === b ? ['ok', 'Доля автора одинаковая на /sell/ и в Creator Terms (' + a + ' %)'] : ['bad', 'Доля автора расходится: Creator Terms ' + (a || '—') + ' %, /sell/ ' + (b || '—') + ' %']; }],
 ];
 module.exports = pages => rules.map(([id, f]) => { const [level, msg] = f(pages); return { id, level, msg }; });
