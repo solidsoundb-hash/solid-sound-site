@@ -16913,6 +16913,28 @@
    ],
    "note": "BF-скидки на плагины — фон, не наш товар; полезно: afro house новинки ADSR, бандлы. Stats: с 24.11 визиты≈просмотры (1 стр./сессию), 26.11 0 телефонов, 90 add — проверить счётчик/роботов.",
    "learned": true
+  },
+  {
+   "date": "2026-12-03",
+   "useful": [
+    "shop:adsrsounds.com",
+    "shop:sampletoolsbycr2.com",
+    "feed:rekkerd"
+   ],
+   "noise": [
+    "feed:musicradar",
+    "shop:cymatics.fm"
+   ],
+   "useful_words": [
+    "afro house",
+    "bundle",
+    "techno"
+   ],
+   "noise_words": [
+    "cyber monday",
+    "fabfilter"
+   ],
+   "note": "Плановый запуск в чт 02:47 не стартовал (GitHub cron) — Аналитик запустил вручную в 04:41"
   }
  ],
  "lessons": [
