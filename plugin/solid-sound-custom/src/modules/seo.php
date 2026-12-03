@@ -190,3 +190,45 @@ add_action( 'wp_head', function () {
 	if ( ! function_exists( 'is_product' ) || ! is_product() || get_option( 'ss_h1_sub_off' ) ) return;
 	echo '<style>.single-product .product_title .ss-h1-sub{display:block;margin-top:4px;font-size:14px!important;line-height:1.35;font-weight:500;letter-spacing:0;color:#a8a29e}</style>' . "\n";
 }, 20 );
+
+/* 02.12 (owner via «Задачи»: «в Google — список наших товаров и услуг»). Off: option ss_rich_off.
+   1) Catalog and category pages (All products, Templates, Presets, Music — on every language, the same page IDs) get an
+      ItemList of the product URLs: Google's «summary page» format for product lists.
+   2) Every product Offer gets shippingDetails (digital download: free, delivered at once) and hasMerchantReturnPolicy —
+      MerchantReturnNotPermitted, as in the Terms §5: the 14-day withdrawal right ends once the download is available
+      (Art. 16(m) Directive 2011/83/EU); faulty files are repaired, replaced or refunded under the legal guarantee (§6).
+   No aggregateRating/review: there are no real reviews yet — never invent them. */
+add_action( 'wp_head', function () {
+	if ( is_admin() || ! is_page() || get_option( 'ss_rich_off' ) || ! post_type_exists( 'product' ) ) return;
+	$slug = strtolower( (string) get_post_field( 'post_name', get_queried_object_id() ) );
+	$fmt = array( 'all-products' => '', 'templates' => 'templates', 'presets' => 'presets', 'music' => 'music' );
+	$src = function_exists( 'pll_get_post' ) ? (int) pll_get_post( get_queried_object_id(), 'en' ) : 0;
+	if ( $src && $src !== get_queried_object_id() ) $slug = strtolower( (string) get_post_field( 'post_name', $src ) );
+	if ( ! isset( $fmt[ $slug ] ) ) return;
+	$args = array( 'post_type' => 'product', 'post_status' => 'publish', 'posts_per_page' => 60, 'orderby' => 'date', 'order' => 'DESC', 'fields' => 'ids', 'no_found_rows' => true,
+		'tax_query' => array( array( 'taxonomy' => 'product_visibility', 'field' => 'name', 'terms' => array( 'exclude-from-catalog' ), 'operator' => 'NOT IN' ) ) );
+	if ( $fmt[ $slug ] ) $args['tax_query'][] = array( 'taxonomy' => 'product-format', 'field' => 'slug', 'terms' => array( $fmt[ $slug ] ) );
+	$ids = get_posts( $args );
+	if ( ! $ids ) return;
+	$items = array(); $i = 0;
+	foreach ( $ids as $pid ) $items[] = array( '@type' => 'ListItem', 'position' => ++$i, 'url' => get_permalink( $pid ) );
+	echo '<script type="application/ld+json">' . wp_json_encode( array( '@context' => 'https://schema.org', '@type' => 'ItemList', 'itemListElement' => $items ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
+}, 6 );
+add_filter( 'woocommerce_structured_data_product', function ( $markup ) {
+	if ( get_option( 'ss_rich_off' ) || empty( $markup['offers'] ) || ! is_array( $markup['offers'] ) ) return $markup;
+	$countries = array( 'FR', 'DE', 'ES', 'IT', 'PT', 'NL', 'BE', 'AT', 'PL', 'UA', 'GB', 'US', 'CA' );
+	$ship = array( '@type' => 'OfferShippingDetails',
+		'shippingRate' => array( '@type' => 'MonetaryAmount', 'value' => 0, 'currency' => 'EUR' ),
+		'shippingDestination' => array( '@type' => 'DefinedRegion', 'addressCountry' => $countries ),
+		'deliveryTime' => array( '@type' => 'ShippingDeliveryTime',
+			'handlingTime' => array( '@type' => 'QuantitativeValue', 'minValue' => 0, 'maxValue' => 0, 'unitCode' => 'DAY' ),
+			'transitTime' => array( '@type' => 'QuantitativeValue', 'minValue' => 0, 'maxValue' => 0, 'unitCode' => 'DAY' ) ) );
+	$ret = array( '@type' => 'MerchantReturnPolicy', 'applicableCountry' => $countries,
+		'returnPolicyCategory' => 'https://schema.org/MerchantReturnNotPermitted' );
+	foreach ( $markup['offers'] as $k => $o ) {
+		if ( ! is_array( $o ) ) continue;
+		if ( empty( $o['shippingDetails'] ) ) $markup['offers'][ $k ]['shippingDetails'] = $ship;
+		if ( empty( $o['hasMerchantReturnPolicy'] ) ) $markup['offers'][ $k ]['hasMerchantReturnPolicy'] = $ret;
+	}
+	return $markup;
+}, 20 );
