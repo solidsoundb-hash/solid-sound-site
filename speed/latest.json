@@ -1,15 +1,15 @@
 {
- "date": "2026-12-03T04:45:50.555Z",
+ "date": "2026-12-03T04:52:14.668Z",
  "results": {
   "/en/|mobile": {
-   "score": 32,
-   "lcp": 7604,
-   "fcp": 3591,
-   "tbt": 2457,
-   "cls": 0.024,
+   "score": 37,
+   "lcp": 8567,
+   "fcp": 2996,
+   "tbt": 1401,
+   "cls": 0.002,
    "kb": 1138,
    "requests": 67,
-   "ttfb": 1466,
+   "ttfb": 1252,
    "field": "lighthouse на роботе",
    "why": {
     "heavy": [
@@ -23,30 +23,30 @@
      "/wp-content/uploads/Infinity_Logo_JPG-400x400.jpg 48KB"
     ],
     "cpu": [
-     "/en/ 2749ms",
-     "/wp-content/themes/Impreza/js/us.core.min.js,qver=8.7.pagespeed.ce.ACVwiv8arX.js 1618ms",
-     "/wp-content/plugins/solid-sound-custom/build/assets/home-js.0a2f895600.js.pagespeed.ce.pVT 1355ms",
-     "Unattributable 857ms",
-     "/wp-content/plugins/solid-sound-custom/build/assets/react.d949f1c368.js.pagespeed.ce.6RsmF 823ms",
-     "/wp-content/plugins/solid-sound-custom/build/assets/theme-player-js.868bec0162.js.pagespee 823ms"
+     "/en/ 1683ms",
+     "/wp-content/plugins/solid-sound-custom/build/assets/home-js.0a2f895600.js.pagespeed.ce.pVT 1097ms",
+     "/wp-content/themes/Impreza/js/us.core.min.js,qver=8.7.pagespeed.ce.ACVwiv8arX.js 1078ms",
+     "Unattributable 1039ms",
+     "/wp-content/plugins/solid-sound-custom/build/assets/ss-global.def2319092.js.pagespeed.ce.k 665ms",
+     "/wp-content/plugins/solid-sound-custom/build/assets/theme-player-js.868bec0162.js.pagespee 536ms"
     ],
     "lcp": "",
     "save": [
-     "Reduce initial server response time −1466ms",
-     "Reduce unused CSS −630ms",
-     "Serve images in next-gen formats −310ms"
+     "Reduce initial server response time −1252ms",
+     "Reduce unused JavaScript −340ms",
+     "Serve images in next-gen formats −340ms"
     ]
    }
   },
   "/en/|desktop": {
-   "score": 75,
-   "lcp": 2482,
-   "fcp": 1492,
-   "tbt": 104,
-   "cls": 0.005,
+   "score": 70,
+   "lcp": 2859,
+   "fcp": 1751,
+   "tbt": 108,
+   "cls": 0.006,
    "kb": 1144,
    "requests": 71,
-   "ttfb": 1091,
+   "ttfb": 1109,
    "field": "lighthouse на роботе",
    "why": {
     "heavy": [
@@ -60,31 +60,28 @@
      "/wp-content/uploads/Infinity_Logo_JPG-400x400.jpg 48KB"
     ],
     "cpu": [
-     "/en/ 362ms",
-     "/wp-content/themes/Impreza/js/us.core.min.js,qver=8.7.pagespeed.ce.ACVwiv8arX.js 140ms",
-     "/wp-content/plugins/solid-sound-custom/build/assets/react.d949f1c368.js.pagespeed.ce.6RsmF 123ms",
-     "Unattributable 121ms",
-     "https://www.googletagmanager.com/gtag/js?id=G-4J1F7EGCCW 106ms",
-     "/wp-content/plugins/solid-sound-custom/build/assets/home-js.0a2f895600.js.pagespeed.ce.pVT 69ms"
+     "/en/ 270ms",
+     "/wp-content/themes/Impreza/js/us.core.min.js,qver=8.7.pagespeed.ce.ACVwiv8arX.js 259ms",
+     "Unattributable 119ms",
+     "/wp-content/plugins/solid-sound-custom/build/assets/react.d949f1c368.js.pagespeed.ce.6RsmF 79ms",
+     "https://www.googletagmanager.com/gtag/js?id=G-4J1F7EGCCW 56ms"
     ],
     "lcp": "",
     "save": [
-     "Reduce initial server response time −1091ms",
-     "Reduce unused CSS −400ms",
-     "Reduce unused JavaScript −200ms",
-     "Serve images in next-gen formats −190ms"
+     "Reduce initial server response time −1109ms",
+     "Reduce unused CSS −290ms"
     ]
    }
   },
   "/en/all-products/|mobile": {
-   "score": 41,
-   "lcp": 6494,
-   "fcp": 3090,
-   "tbt": 1217,
-   "cls": 0.036,
+   "score": 42,
+   "lcp": 8365,
+   "fcp": 3327,
+   "tbt": 899,
+   "cls": 0.002,
    "kb": 1289,
    "requests": 86,
-   "ttfb": 1412,
+   "ttfb": 1465,
    "field": "lighthouse на роботе",
    "why": {
     "heavy": [
@@ -98,31 +95,32 @@
      "/wp-content/plugins/js_composer/assets/css/A.js_composer.min.css,qver=6.8.0.pagespeed.cf.C 46KB"
     ],
     "cpu": [
-     "/en/all-products/ 1753ms",
-     "/wp-content/themes/Impreza/js/us.core.min.js,qver=8.7.pagespeed.ce.ACVwiv8arX.js 1629ms",
-     "/wp-content/plugins/solid-sound-custom/build/assets/theme-player-js.868bec0162.js.pagespee 1480ms",
-     "/wp-includes/js/jquery/jquery.min.js,qver=3.7.1.pagespeed.ce.gm63foawKr.js 1180ms",
-     "Unattributable 470ms",
-     "/wp-content/plugins/solid-sound-custom/build/assets/ss-global.def2319092.js.pagespeed.ce.k 440ms"
+     "/en/all-products/ 1145ms",
+     "/wp-content/plugins/solid-sound-custom/build/assets/theme-player-js.868bec0162.js.pagespee 994ms",
+     "/wp-content/themes/Impreza/js/us.core.min.js,qver=8.7.pagespeed.ce.ACVwiv8arX.js 990ms",
+     "/wp-includes/js/jquery/jquery.min.js,qver=3.7.1.pagespeed.ce.gm63foawKr.js 778ms",
+     "Unattributable 440ms",
+     "/wp-content/plugins/solid-sound-custom/build/assets/ss-global.def2319092.js.pagespeed.ce.k 367ms"
     ],
     "lcp": "",
     "save": [
-     "Reduce initial server response time −1412ms",
-     "Defer offscreen images −930ms",
-     "Reduce unused CSS −620ms",
-     "Serve images in next-gen formats −620ms"
+     "Reduce initial server response time −1465ms",
+     "Defer offscreen images −1010ms",
+     "Reduce unused CSS −1010ms",
+     "Reduce unused JavaScript −670ms",
+     "Serve images in next-gen formats −670ms"
     ]
    }
   },
   "/en/all-products/|desktop": {
-   "score": 68,
-   "lcp": 2086,
-   "fcp": 1496,
-   "tbt": 267,
-   "cls": 0.015,
-   "kb": 1328,
-   "requests": 92,
-   "ttfb": 1441,
+   "score": 78,
+   "lcp": 1900,
+   "fcp": 1674,
+   "tbt": 71,
+   "cls": 0.013,
+   "kb": 1303,
+   "requests": 94,
+   "ttfb": 1428,
    "field": "lighthouse на роботе",
    "why": {
     "heavy": [
@@ -136,31 +134,30 @@
      "/wp-content/plugins/js_composer/assets/css/A.js_composer.min.css,qver=6.8.0.pagespeed.cf.C 46KB"
     ],
     "cpu": [
-     "/en/all-products/ 508ms",
-     "/wp-content/plugins/solid-sound-custom/build/assets/theme-player-js.868bec0162.js.pagespee 448ms",
-     "/wp-content/themes/Impreza/js/us.core.min.js,qver=8.7.pagespeed.ce.ACVwiv8arX.js 327ms",
-     "/wp-includes/js/jquery/jquery.min.js,qver=3.7.1.pagespeed.ce.gm63foawKr.js 312ms",
-     "/wp-content/plugins/solid-sound-custom/build/assets/ss-global.def2319092.js.pagespeed.ce.k 302ms",
-     "Unattributable 107ms"
+     "/en/all-products/ 451ms",
+     "/wp-content/plugins/solid-sound-custom/build/assets/theme-player-js.868bec0162.js.pagespee 446ms",
+     "/wp-content/themes/Impreza/js/us.core.min.js,qver=8.7.pagespeed.ce.ACVwiv8arX.js 170ms",
+     "/wp-includes/js/jquery/jquery.min.js,qver=3.7.1.pagespeed.ce.gm63foawKr.js 159ms",
+     "Unattributable 99ms"
     ],
     "lcp": "",
     "save": [
-     "Reduce initial server response time −1441ms",
-     "Reduce unused CSS −370ms",
-     "Defer offscreen images −360ms",
-     "Serve images in next-gen formats −360ms"
+     "Reduce initial server response time −1428ms",
+     "Defer offscreen images −230ms",
+     "Reduce unused CSS −230ms",
+     "Serve images in next-gen formats −230ms"
     ]
    }
   },
   "/product/infinity/|mobile": {
-   "score": 65,
-   "lcp": 8647,
-   "fcp": 2778,
-   "tbt": 122,
-   "cls": 0.007,
+   "score": 63,
+   "lcp": 8801,
+   "fcp": 2993,
+   "tbt": 32,
+   "cls": 0.073,
    "kb": 1023,
    "requests": 76,
-   "ttfb": 1180,
+   "ttfb": 1214,
    "field": "lighthouse на роботе",
    "why": {
     "heavy": [
@@ -174,31 +171,33 @@
      "https://fonts.gstatic.com/s/exo2/v26/7cHmv4okm5zmbtYoK-4W4nIp.woff2 40KB"
     ],
     "cpu": [
-     "/product/infinity/ 1320ms",
-     "Unattributable 364ms",
-     "/wp-content/themes/Impreza/js/us.core.min.js,qver=8.7.pagespeed.ce.ACVwiv8arX.js 271ms",
-     "/wp-content/plugins/solid-sound-custom/build/assets/ss-global.def2319092.js.pagespeed.ce.k 246ms",
-     "https://www.googletagmanager.com/gtag/js?id=G-4J1F7EGCCW 238ms",
-     "/wp-includes/js/jquery/jquery.min.js,qver=3.7.1.pagespeed.ce.gm63foawKr.js 168ms"
+     "/product/infinity/ 927ms",
+     "Unattributable 319ms",
+     "/wp-content/themes/Impreza/js/us.core.min.js,qver=8.7.pagespeed.ce.ACVwiv8arX.js 210ms",
+     "https://www.googletagmanager.com/gtag/js?id=G-4J1F7EGCCW 207ms",
+     "/wp-content/plugins/solid-sound-custom/build/assets/ss-global.def2319092.js.pagespeed.ce.k 112ms",
+     "/wp-includes/js/jquery/jquery.min.js,qver=3.7.1.pagespeed.ce.gm63foawKr.js 104ms"
     ],
     "lcp": "",
     "save": [
-     "Reduce initial server response time −1180ms",
-     "Reduce unused CSS −620ms",
-     "Reduce unused JavaScript −620ms",
-     "Properly size images −310ms"
+     "Reduce initial server response time −1214ms",
+     "Reduce unused CSS −670ms",
+     "Reduce unused JavaScript −670ms",
+     "Defer offscreen images −340ms",
+     "Serve images in next-gen formats −340ms",
+     "Properly size images −340ms"
     ]
    }
   },
   "/product/infinity/|desktop": {
-   "score": 79,
-   "lcp": 2234,
-   "fcp": 1492,
+   "score": 72,
+   "lcp": 2937,
+   "fcp": 1798,
    "tbt": 0,
-   "cls": 0.034,
+   "cls": 0.013,
    "kb": 1023,
    "requests": 80,
-   "ttfb": 1170,
+   "ttfb": 1236,
    "field": "lighthouse на роботе",
    "why": {
     "heavy": [
@@ -212,27 +211,26 @@
      "https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBHMdazQ.woff2 37KB"
     ],
     "cpu": [
-     "/product/infinity/ 306ms",
-     "Unattributable 84ms",
-     "https://www.googletagmanager.com/gtag/js?id=G-4J1F7EGCCW 68ms",
-     "/wp-content/themes/Impreza/js/us.core.min.js,qver=8.7.pagespeed.ce.ACVwiv8arX.js 66ms",
-     "/wp-includes/js/jquery/jquery.min.js,qver=3.7.1.pagespeed.ce.gm63foawKr.js 63ms"
+     "/product/infinity/ 232ms",
+     "Unattributable 77ms",
+     "/wp-content/themes/Impreza/js/us.core.min.js,qver=8.7.pagespeed.ce.ACVwiv8arX.js 58ms"
     ],
     "lcp": "",
     "save": [
-     "Reduce initial server response time −1170ms"
+     "Reduce initial server response time −1236ms",
+     "Reduce unused JavaScript −230ms"
     ]
    }
   },
   "/en/studio-calculator/|mobile": {
-   "score": 82,
-   "lcp": 3401,
-   "fcp": 2472,
-   "tbt": 163,
+   "score": 80,
+   "lcp": 3734,
+   "fcp": 2649,
+   "tbt": 15,
    "cls": 0,
    "kb": 1177,
    "requests": 65,
-   "ttfb": 1051,
+   "ttfb": 1137,
    "field": "lighthouse на роботе",
    "why": {
     "heavy": [
@@ -246,31 +244,29 @@
      "/wp-content/themes/Impreza/js/us.core.min.js,qver=8.7.pagespeed.ce.ACVwiv8arX.js 40KB"
     ],
     "cpu": [
-     "/en/studio-calculator/ 666ms",
-     "Unattributable 408ms",
-     "https://code.tidio.co/widget-v4/1_489_0/static/js/widget.a91313039e12b11d9c5a.js 311ms",
-     "https://www.googletagmanager.com/gtag/js?id=G-4J1F7EGCCW 215ms",
-     "/wp-content/themes/Impreza/js/us.core.min.js,qver=8.7.pagespeed.ce.ACVwiv8arX.js 215ms",
-     "/wp-includes/js/jquery/jquery.min.js,qver=3.7.1.pagespeed.ce.gm63foawKr.js 192ms"
+     "/en/studio-calculator/ 501ms",
+     "Unattributable 276ms",
+     "https://code.tidio.co/widget-v4/1_489_0/static/js/widget.a91313039e12b11d9c5a.js 215ms",
+     "/wp-content/themes/Impreza/js/us.core.min.js,qver=8.7.pagespeed.ce.ACVwiv8arX.js 186ms",
+     "https://www.googletagmanager.com/gtag/js?id=G-4J1F7EGCCW 167ms",
+     "/wp-content/plugins/solid-sound-custom/build/assets/ss-global.def2319092.js.pagespeed.ce.k 104ms"
     ],
     "lcp": "",
     "save": [
-     "Reduce initial server response time −1051ms",
-     "Reduce unused CSS −620ms",
-     "Defer offscreen images −310ms",
-     "Serve images in next-gen formats −310ms"
+     "Reduce initial server response time −1137ms",
+     "Reduce unused CSS −330ms"
     ]
    }
   },
   "/en/studio-calculator/|desktop": {
-   "score": 86,
-   "lcp": 1486,
-   "fcp": 1299,
+   "score": 82,
+   "lcp": 1675,
+   "fcp": 1450,
    "tbt": 0,
-   "cls": 0.078,
-   "kb": 1177,
+   "cls": 0.077,
+   "kb": 1171,
    "requests": 65,
-   "ttfb": 1081,
+   "ttfb": 1229,
    "field": "lighthouse на роботе",
    "why": {
     "heavy": [
@@ -284,28 +280,25 @@
      "/wp-content/themes/Impreza/js/us.core.min.js,qver=8.7.pagespeed.ce.ACVwiv8arX.js 40KB"
     ],
     "cpu": [
-     "/en/studio-calculator/ 170ms",
-     "Unattributable 89ms",
-     "https://code.tidio.co/widget-v4/1_489_0/static/js/widget.a91313039e12b11d9c5a.js 70ms",
-     "https://www.googletagmanager.com/gtag/js?id=G-4J1F7EGCCW 63ms",
-     "/wp-content/themes/Impreza/js/us.core.min.js,qver=8.7.pagespeed.ce.ACVwiv8arX.js 60ms"
+     "/en/studio-calculator/ 119ms",
+     "Unattributable 72ms",
+     "https://code.tidio.co/widget-v4/1_489_0/static/js/widget.a91313039e12b11d9c5a.js 56ms"
     ],
     "lcp": "",
     "save": [
-     "Reduce initial server response time −1081ms",
-     "Reduce unused CSS −200ms"
+     "Reduce initial server response time −1229ms"
     ]
    }
   },
   "/en/wiki/|mobile": {
-   "score": 85,
-   "lcp": 3442,
-   "fcp": 2472,
-   "tbt": 62,
+   "score": 83,
+   "lcp": 3385,
+   "fcp": 2715,
+   "tbt": 24,
    "cls": 0,
    "kb": 700,
    "requests": 55,
-   "ttfb": 1086,
+   "ttfb": 1237,
    "field": "lighthouse на роботе",
    "why": {
     "heavy": [
@@ -319,31 +312,29 @@
      "https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBHMdazQ.woff2 37KB"
     ],
     "cpu": [
-     "/en/wiki/ 640ms",
-     "Unattributable 263ms",
-     "/wp-content/themes/Impreza/js/us.core.min.js,qver=8.7.pagespeed.ce.ACVwiv8arX.js 223ms",
-     "https://www.googletagmanager.com/gtag/js?id=G-4J1F7EGCCW 221ms",
-     "/wp-includes/js/jquery/jquery.min.js,qver=3.7.1.pagespeed.ce.gm63foawKr.js 207ms",
-     "/wp-content/plugins/solid-sound-custom/build/assets/ss-global.def2319092.js.pagespeed.ce.k 128ms"
+     "/en/wiki/ 446ms",
+     "Unattributable 254ms",
+     "/wp-content/themes/Impreza/js/us.core.min.js,qver=8.7.pagespeed.ce.ACVwiv8arX.js 204ms",
+     "https://www.googletagmanager.com/gtag/js?id=G-4J1F7EGCCW 167ms",
+     "/wp-includes/js/jquery/jquery.min.js,qver=3.7.1.pagespeed.ce.gm63foawKr.js 98ms",
+     "/wp-content/plugins/solid-sound-custom/build/assets/ss-global.def2319092.js.pagespeed.ce.k 91ms"
     ],
     "lcp": "",
     "save": [
-     "Reduce initial server response time −1086ms",
-     "Defer offscreen images −310ms",
-     "Reduce unused CSS −310ms",
-     "Serve images in next-gen formats −310ms"
+     "Reduce initial server response time −1237ms",
+     "Reduce unused CSS −330ms"
     ]
    }
   },
   "/en/wiki/|desktop": {
-   "score": 88,
-   "lcp": 1497,
-   "fcp": 1296,
+   "score": 84,
+   "lcp": 1677,
+   "fcp": 1452,
    "tbt": 0,
-   "cls": 0.002,
-   "kb": 655,
+   "cls": 0.003,
+   "kb": 649,
    "requests": 54,
-   "ttfb": 1100,
+   "ttfb": 1282,
    "field": "lighthouse на роботе",
    "why": {
     "heavy": [
@@ -353,22 +344,26 @@
      "/en/wiki/ 42KB",
      "/wp-content/themes/Impreza/js/us.core.min.js,qver=8.7.pagespeed.ce.ACVwiv8arX.js 40KB",
      "https://fonts.gstatic.com/s/exo2/v26/7cHmv4okm5zmbtYoK-4W4nIp.woff2 40KB",
-     "https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBHMdazQ.woff2 37KB",
+     "https://fonts.gstatic.com/l/font?kit=KFOBCnqEu92Fr1ME7kSn66aGLdTylUAMQXC89YmC2DPNWubEbQuYo 30KB",
      "/wp-includes/js/jquery/jquery.min.js,qver=3.7.1.pagespeed.ce.gm63foawKr.js 29KB"
     ],
     "cpu": [
-     "/en/wiki/ 162ms",
-     "https://www.googletagmanager.com/gtag/js?id=G-4J1F7EGCCW 55ms"
+     "/en/wiki/ 106ms",
+     "Unattributable 54ms"
     ],
     "lcp": "",
     "save": [
-     "Reduce initial server response time −1100ms"
+     "Reduce initial server response time −1282ms",
+     "Reduce unused CSS −230ms",
+     "Serve images in next-gen formats −230ms"
     ]
    }
   }
  },
  "warn": [
-  "/en/studio-calculator/ (телефон): оценка упала 87 → 82",
-  "/en/wiki/ (телефон): главный блок появляется позже 2.9 → 3.4 с"
+  "/en/ (компьютер): оценка упала 75 → 70",
+  "/en/all-products/ (телефон): главный блок появляется позже 6.5 → 8.4 с",
+  "/product/infinity/ (компьютер): оценка упала 79 → 72",
+  "/product/infinity/ (компьютер): главный блок появляется позже 2.2 → 2.9 с"
  ]
 }
