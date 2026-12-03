@@ -4980,8 +4980,8 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
 (function(){var ok=/(?:^|;\s*)ss_consent=yes/.test(document.cookie);
 gtag('consent','default',{analytics_storage:ok?'granted':'denied',ad_storage:ok?'granted':'denied',ad_user_data:ok?'granted':'denied',ad_personalization:ok?'granted':'denied',wait_for_update:500});
 var ID=<?php echo wp_json_encode( $id ); ?>,CUR=<?php echo wp_json_encode( $cur ); ?>,VI=<?php echo wp_json_encode( $vi ); ?>;
-/* 02.12.2026 speed: gtag.js (179 KB) loads after the page, when the browser is idle; events wait in dataLayer, nothing is lost */
-if(ID){var gl=function(){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s)},gi=function(){(window.requestIdleCallback||function(f){setTimeout(f,1)})(gl,{timeout:3000})};if(document.readyState==='complete')gi();else addEventListener('load',gi);gtag('js',new Date());gtag('config',ID);if(VI)gtag('event','view_item',{currency:CUR,value:VI.price,items:[VI]})}
+/* 03.12.2026: loading gtag.js after the page (02.12) moved its work into the window Lighthouse counts as blocking (home TBT 1.1 s → 2.5 s) — back to async */
+if(ID){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);gtag('js',new Date());gtag('config',ID);if(VI)gtag('event','view_item',{currency:CUR,value:VI.price,items:[VI]})}
 function ev(n,p){try{if(ID)gtag('event',n,p||{})}catch(e){}}
 function px(n,p,c){try{if(window.fbq)fbq(c?'trackCustom':'track',n,p||{})}catch(e){}}
 window.ssTrack=ev;
