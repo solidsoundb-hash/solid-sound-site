@@ -1,29 +1,30 @@
-# Разведка — 2026-11-30
+# Разведка — 2026-12-03
 
-_Робот: 7 конкурентов, 8 лент; запросов 31, 69 с. Память: 3591 известных записей._
+_Робот: 7 конкурентов, 8 лент; запросов 31, 65 с. Память: 3744 известных записей._
 
 ## Главное за ночь
-1. Thinking of switching DAWs? Today's the day to do it with 20% off Ableton Live 12 in its Black Friday sale (MusicRadar) — [ссылка](https://www.musicradar.com/music-tech/thinking-of-switching-daws-todays-the-day-to-do-it-with-20-percent-off-ableton-live-12-in-its-black-friday-sale) `[feed:musicradar]`
-2. ModeAudio Black Friday Sale: Save up to 50% on sound packs & Airspace (Rekkerd) — [ссылка](https://rekkerd.org/modeaudio-black-friday-sale-save-50-on-all-sound-packs/) `[feed:rekkerd]`
-3. RC MIX launches RC KICK and RC SNARE 2.0 at 50% off for Black Friday (Bedroom Producers Blog) — [ссылка](https://bedroomproducersblog.com/2026/11/27/rc-mix-black-friday/) `[feed:bedroom]`
-4. Cymatics: 9 новинк(и) — например «PEDALBOX Pro» за 67 `[shop:cymatics.fm]`
-5. ADSR Sounds: 8 новинк(и) — например «ECHOES: Melodic Deep House Vol. 1 – Euphoric Synth Loops, Pulsating Basslines & Songstarter Kits» за 11 `[shop:adsrsounds.com]`
+1. ADSR Sounds: 12 новинк(и) — например «Deeprest – Afrohouse (All In One) – 125 Tribal Drum & Melodic Loops, 80 One-Shots & 83 MIDI Files» за 7.5 `[shop:adsrsounds.com]`
+2. Cymatics: 9 новинк(и) — например «BONSAI Pro» за 25 `[shop:cymatics.fm]`
+3. Ultimate 30k Loop Bundle by Nine Volt Audio on sale for $25 USD (Rekkerd) — [ссылка](https://rekkerd.org/ultimate-30k-loops-bundle-nine-volt-audio-sale/) `[feed:rekkerd]`
+4. There's still time to save big on FabFilter's industry-leading plugins this Cyber Monday! (MusicRadar) — [ссылка](https://www.musicradar.com/music-tech/plugins/fabfilter-cyber-monday) `[feed:musicradar]`
+5. Sample Tools by Cr2: 4 новинк(и) — например «DARK DRILL / Full Pack» за 19.99 `[shop:sampletoolsbycr2.com]`
 
 ## Конкуренты
-- **Scraps Audio**: товаров 673, медиана цены 19, со скидкой 40
-  - 🆕 новинки: [Producer](https://scrapsaudio.com/products/producer-2) — 10
-  - 💲 цена: Mercenary 0.5 → 5; Wednesday 0.01 → 5; Ghost Producer 0.1 → 5
+- **Scraps Audio**: товаров 673, медиана цены 19, со скидкой 40 — без изменений
 - **Production Music Live**: товаров 488, медиана цены 39.9, со скидкой 20 — без изменений
-- **Cymatics**: товаров 1000, медиана цены 37, со скидкой 183
-  - 🆕 новинки: [PEDALBOX Pro](https://cymatics.fm/products/pedalbox-pro) — 67; [PEDALBOX](https://cymatics.fm/products/pedalbox) — 47; [BAYSE Pro](https://cymatics.fm/products/bayse-pro) — 47; [BAYSE](https://cymatics.fm/products/bayse) — 37; [UTOPIA Pro](https://cymatics.fm/products/utopia-plugin-pro) — 37; [UTOPIA](https://cymatics.fm/products/utopia-plugin) — 27 и ещё 3
-  - убрали товаров: 35
-- **Zenhiser**: товаров 716, медиана цены 37, со скидкой 3 — без изменений
-- **Sample Tools by Cr2**: товаров 100, медиана цены 15.99, со скидкой 8 — без изменений
-- **Black Octopus**: товаров 100, медиана цены 49, со скидкой 71
-  - 🆕 новинки: [Mega Ambient Bundle](https://blackoctopus-sound.com/product/mega-ambient-bundle/) — 30; [Complete World Percussion](https://blackoctopus-sound.com/product/complete-world-percussion/) — 30; [Leviathan Anthology Bundle (I-IV)](https://blackoctopus-sound.com/product/leviathan-anthology-bundle-i-iv/) — 60
-  - 💲 цена: Black Octopus Mega Vocal Bundle 2 249 → 30; Rob Papen Blade 2 99 → 69; Rob Papen FilterField 49 → 34; Rob Papen Raw-Kick 2 79 → 55
-- **ADSR Sounds**: товаров 100, медиана цены 19, со скидкой 93
-  - 🆕 новинки: [ECHOES: Melodic Deep House Vol. 1 – Euphoric Synth Loops, Pulsating Basslines & Songstarter Kits](https://www.adsrsounds.com/product/presets/sample-tools-by-cr2-echoes-melodic-deep-house-vol-1/) — 11; [Dub Tech House – Hypnotic Sub Basslines, Rolling Dub Drums, Songstarter Kits & MIDI](https://www.adsrsounds.com/product/presets/sample-tools-by-cr2-dub-tech-house/) — 11; [SOR Techno Percussion – 124 BPM Deep Rhythmic Grooves & Low-End Percussion Loops](https://www.adsrsounds.com/product/presets/resonance-sound-sor-techno-percussion-samples/) — 8.48; [’96 Jungle – Vol. 2 – Authentic 90s Jungle Breakbeats, Deep Sub-Basses & Cerebral Pads](https://www.adsrsounds.com/product/presets/element-one-96-jungle-vol-2-samples/) — 9.98; [DIAMONDS: Melodic Deep House (incl. Vocals) – Lush Synth Loops, Female Vocal Toplines & Songstarter Kits](https://www.adsrsounds.com/product/presets/sample-tools-by-cr2-diamonds-melodic-deep-house/) — 11; [Trance Kick Arsenal – 333 Uplifting, Progressive, Tech & Psy Trance Kicks](https://www.adsrsounds.com/product/presets/dnbn-trance-kick-arsenal-samples/) — 24.75 и ещё 2
+- **Cymatics**: товаров 1000, медиана цены 37, со скидкой 187
+  - 🆕 новинки: [BONSAI Pro](https://cymatics.fm/products/bonsai-pro) — 25; [BONSAI](https://cymatics.fm/products/bonsai) — 15; [XTRACT Pro](https://cymatics.fm/products/xtract-pro) — 25; [XTRACT](https://cymatics.fm/products/xtract) — 15; [Mystery Cyber Monday - Cyber Edition](https://cymatics.fm/products/mystery-cyber-monday-cyber-edition) — 25; [Mystery Cyber Monday - Standard Edition](https://cymatics.fm/products/mystery-cyber-monday-standard-edition) — 15 и ещё 3
+  - убрали товаров: 32
+- **Zenhiser**: товаров 717, медиана цены 37, со скидкой 3
+  - 🆕 новинки: [Frazzle - Tech House](https://zenhiser.com/products/frazzle-tech-house-sample-pack) — 60
+- **Sample Tools by Cr2**: товаров 100, медиана цены 19.99, со скидкой 8
+  - 🆕 новинки: [DARK DRILL / Full Pack](https://sampletoolsbycr2.com/product/dark-drill-full-pack/) — 19.99; [Dreamstate Lofi / Full Pack](https://sampletoolsbycr2.com/product/dreamstate-lofi-full-pack/) — 19.99; [Dreamstate Lo-Fi](https://sampletoolsbycr2.com/product/dreamstate-lo-fi/) — 19.99; [DARK DRILL](https://sampletoolsbycr2.com/product/dark-drill/) — 19.99
+- **Black Octopus**: товаров 100, медиана цены 49, со скидкой 59
+  - 🆕 новинки: [Black Friday Vocal Bundle – 10 packs for $15](https://blackoctopus-sound.com/product/black-friday-vocal-bundle-10-packs-for-15/) — 15; [Black Friday Drum and Bass Bundle – 10 packs for $15](https://blackoctopus-sound.com/product/black-friday-drum-and-bass-bundle-10-packs-for-15/) — 15; [Black Friday Techno Bundle – 10 packs for 15](https://blackoctopus-sound.com/product/black-friday-techno-bundle-10-packs-for-15/) — 15
+  - 💲 цена: GForce Oberheim Matrix-12 83.99 → 119.99; RS – Ambient House Tools 11.47 → 22.95; Soniqe Sound – Textural Beats 2 16.98 → 33.95; Total Studio 5 MAX 99.99 → 299.99; RS – Polaris Techno 16.98 → 33.95; RS – Inertia Techno 16.98 → 33.95
+- **ADSR Sounds**: товаров 100, медиана цены 17.48, со скидкой 91
+  - 🆕 новинки: [Deeprest – Afrohouse (All In One) – 125 Tribal Drum & Melodic Loops, 80 One-Shots & 83 MIDI Files](https://www.adsrsounds.com/product/presets/aotbb-deeprest-afrohouse-all-in-one/) — 7.5; [Sliced Soul – 317 Crate-Digging Soul Loops, Chopped Vocals & Dusty Hip-Hop Drum Breaks](https://www.adsrsounds.com/product/presets/black-octopus-sliced-soul-hip-hop-samples/) — 14.98; [Nu-Disco Mirrorball Nights – 123 BPM Synthesized Disco Bass, Funk Guitar, Strings & Groove Loops](https://www.adsrsounds.com/product/presets/sample-pack-off-nu-disco-mirrorball-nights/) — 8.49; [Phonk Cowbell Cartel – 140 BPM Drift Phonk Tuned Cowbell Loops, Driven 808s & Memphis Drums](https://www.adsrsounds.com/product/presets/sample-pack-off-phonk-cowbell-cartel-samples/) — 8.49; [Saturno – Vital Bank – 50 Melodic House, Progressive House & Future Rave Vital Presets](https://www.adsrsounds.com/product/presets/outro-saturno-vital-bank/) — 6; [E1 Detroit Techno – Vintage 909 Drum Grooves, Dubby Synth Chords & Analog Bass Loops](https://www.adsrsounds.com/product/presets/element-one-e1-detroit-techno-samples/) — 12.98 и ещё 6
+  - 💲 цена: FabFilter Creative Bundle – 4 Premium Plugins for Distortion, Synthesis, Delay & Filtering 295 → 389
 
 ## Что у них в топе
 - **Scraps Audio** — топ: [Track in 1 Hour](https://scrapsaudio.com/products/track-in-1-hour) (15), [The Juice (800 Sub Special)](https://scrapsaudio.com/products/the-juice-800-sub-special) (2), [Liquid Drum and Bass](https://scrapsaudio.com/products/liquid-drum-and-bass) (5), [MODERN TECH 2](https://scrapsaudio.com/products/modern-tech-2) (4), [Newage House Drop](https://scrapsaudio.com/products/newage-house-drop-bv) (5) _(как вчера)_
@@ -31,34 +32,30 @@ _Робот: 7 конкурентов, 8 лент; запросов 31, 69 с. �
 - **Zenhiser** — топ: [80s Retro Drummer](https://zenhiser.com/products/80s-retro-drummer) (30), [Antiutopia SFX](https://zenhiser.com/products/antiutopia-sfx-fx-sounds) (27), [Ultra 80's Drum Kit](https://zenhiser.com/products/ultra-80-s-drum-kit) (25), [Dark Techno FX](https://zenhiser.com/products/dark-techno-fx-sounds) (25), [Spinback And Tapestop FX](https://zenhiser.com/products/spinback-and-tapestop-fx) (25) _(как вчера)_
 
 ## Новости сферы
-- [Thinking of switching DAWs? Today's the day to do it with 20% off Ableton Live 12 in its Black Friday sale](https://www.musicradar.com/music-tech/thinking-of-switching-daws-todays-the-day-to-do-it-with-20-percent-off-ableton-live-12-in-its-black-friday-sale) — MusicRadar
-- [This Black Friday M-Vave FM-1 deal means that you can get 2026’s most-talked-about synth cheaper than ever](https://www.musicradar.com/music-tech/synths/this-black-friday-m-vave-fm-1-deal-means-that-you-can-get-2026s-most-talked-about-synth-cheaper-than-ever) — MusicRadar
-- [Ableton Move might be the best entry point into becoming an electronic musician – and it's temptingly cheap](https://www.musicradar.com/music-tech/i-think-ableton-move-might-be-the-best-entry-point-into-becoming-an-electronic-musician-and-if-youre-quick-you-can-get-it-at-the-cheapest-price-yet) — MusicRadar
-- [LANDR, Reason Studios & Synchro Arts Launch Black Friday Sales](https://www.attackmagazine.com/news/landr-reason-studios-synchro-arts-launch-black-friday-sales/) — Attack Magazine
-- [Black Friday 2026: The Deals Worth Your Time](https://www.attackmagazine.com/news/black-friday-2026-the-deals-worth-your-time/) — Attack Magazine
-- [Dreadbox Nymphes: Get One Before They’re Gone](https://www.gearnews.com/dreadbox-nymphes-6-voice-analog-synthesizer/) — Gearnews
-- [Valhalla Supermassive Update, Siren, BR108: Free Plugins of the Week](https://www.gearnews.com/supermassive-siren-br108-free-plugins/) — Gearnews
-- [Synth Explorer: Take Control of Your Oberheim and Sequential Synths and Convert Between Them](https://www.gearnews.com/synth-explorer/) — Gearnews
-- [ModeAudio Black Friday Sale: Save up to 50% on sound packs & Airspace](https://rekkerd.org/modeaudio-black-friday-sale-save-50-on-all-sound-packs/) — Rekkerd
-- [Pulsar Audio Black Friday Sale: Save up to 70% on plugins](https://rekkerd.org/pulsar-audio-black-friday-sale-plugins/) — Rekkerd
-- [Sample Logic Black Friday: Save up to 83% on Arpology X, Drum Fury Motion & Vocal AI](https://rekkerd.org/sample-logic-black-friday-sale-kontakt-instruments/) — Rekkerd
-- [RC MIX launches RC KICK and RC SNARE 2.0 at 50% off for Black Friday](https://bedroomproducersblog.com/2026/11/27/rc-mix-black-friday/) — Bedroom Producers Blog
-- [Ableton Live 13 arrives in early 2027, a major update without AI?](https://bedroomproducersblog.com/2026/11/28/ableton-live-13-beta/) — Bedroom Producers Blog
-- [Karanyi Sounds releases Brigade vocal multiplier as a FREE download](https://bedroomproducersblog.com/2026/11/28/karanyi-sounds-brigade-free/) — Bedroom Producers Blog
+- [There's still time to save big on FabFilter's industry-leading plugins this Cyber Monday!](https://www.musicradar.com/music-tech/plugins/fabfilter-cyber-monday) — MusicRadar
+- [$1,400 off our top-rated Kawai piano, plus 12 more serious discounts on keyboards, synths and pianos, makes this Cyber Monday easily the best I’ve seen for keys player](https://www.musicradar.com/music-tech/keyboards-pianos/this-cyber-monday-is-easily-the-best-ive-seen-for-keys-player-2026) — MusicRadar
+- [$1499 worth of IK Multimedia software for $49? No, that’s not a typo](https://www.musicradar.com/music-tech/usd1499-worth-of-ik-multimedia-software-for-usd49-no-thats-not-a-typo) — MusicRadar
+- [Not Afraid To Brick: How Serum Ended Up Running On A Cheap Chinese Synth](https://www.attackmagazine.com/features/long-read/not-afraid-to-brick-how-serum-ended-up-running-on-a-cheap-chinese-synth/) — Attack Magazine
+- [Analog Modeling Plugins: Hardware Sound with Software Flexibility](https://www.gearnews.com/analog-modeling-plugins-studio/) — Gearnews
+- [SUPERBOOTH 27: Ticket Presales Are Live Now!](https://www.gearnews.com/superbooth-rolling-report-news-synthesizer/) — Gearnews
+- [Moog Mariana, Infiltrator 2, and Klevgrand Tomofon up to 66% off: Plugin deals of the week](https://www.gearnews.com/moog-mariana-infiltrator-2-plugin-deals/) — Gearnews
+- [Ultimate 30k Loop Bundle by Nine Volt Audio on sale for $25 USD](https://rekkerd.org/ultimate-30k-loops-bundle-nine-volt-audio-sale/) — Rekkerd
+- [Save 73% on Legacy Bundle by Audio Tech Hub](https://rekkerd.org/legacy-bundle-by-audio-tech-hub-on-sale/) — Rekkerd
+- [IK Multimedia Total VI MAX 2 bundle on sale for $49.99 USD](https://rekkerd.org/ik-multimedia-total-vi-max-bundle-on-sale/) — Rekkerd
+- [The Crow Hill Company releases GUM, a plugin with 128 free instruments](https://bedroomproducersblog.com/2026/11/30/crow-hill-gum-free/) — Bedroom Producers Blog
+- [OD Examer is a FREE plugin and hardware analyzer for Windows, macOS, and Linux](https://bedroomproducersblog.com/2026/12/02/od-examer/) — Bedroom Producers Blog
+- [Get MNTRA QUASAR-106 filter and chorus FREE with any Plugin Boutique purchase](https://bedroomproducersblog.com/2026/12/02/mntra-quasar-106-free/) — Bedroom Producers Blog
 
 ## Новые конкуренты
 ⏸ Поиск новых конкурентов по Google-подобной выдаче ждёт ключ Brave Search (бесплатно, 2000 запросов в месяц) — секрет `BRAVE_KEY`. Пока новых ищу по ссылкам в новостных лентах.
 
 ## Тренды
-- жанры в новинках и топах сегодня: house (11), techno (11), melodic (6), trap (5), edm (4), lofi (4)
-- у конкурентов: товаров 3177, медиана цены 32, на скидке 13 %
+- жанры в новинках и топах сегодня: house (17), techno (13), melodic (7), lofi (7), edm (6), drum and bass (5)
+- у конкурентов: товаров 3178, медиана цены 32, на скидке 13 %
 
 ## Мы
 - товаров у нас: **8**, медиана цены 12 € (у конкурентов в списке — 32), со скидкой 7, с отзывами 0
 - ни одного отзыва на товарах — у конкурентов отзывы и «бестселлеры» на виду; первые отзывы = доверие
 - визиты, источники и путь покупки (Solid Stats) — добавляю утром в чате
-
-## Робот учится (раз в неделю)
-- источники в порядке, менять нечего
 
 _Обратная связь для обучения: утром Claude пишет в memory.json → feedback, какие пункты (`[ключ]`) были полезны, а какие — шум._
