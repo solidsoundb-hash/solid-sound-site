@@ -8,3 +8,4 @@ copy-after /de/creator-terms/,/fr/creator-terms/,/es/creator-terms/,/de/license/
 sell-before /sell/,/en/creator-terms/
 b30-before /sell/,/en/creator-terms/,/get-heard/,/de/sell/
 b30-after /sell/,/en/creator-terms/,/de/sell/,/de/creator-terms/
+b75-after /sell/,/en/creator-terms/,/de/sell/,/de/creator-terms/
