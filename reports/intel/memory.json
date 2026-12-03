@@ -16661,8 +16661,8 @@
  },
  "sources": {
   "shop:scrapsaudio.com": {
-   "runs": 7,
-   "ok": 7,
+   "runs": 8,
+   "ok": 8,
    "failStreak": 0,
    "items": 4,
    "useful": 0,
@@ -16671,8 +16671,8 @@
    "lastOk": "2026-12-03"
   },
   "shop:productionmusiclive.com": {
-   "runs": 7,
-   "ok": 7,
+   "runs": 8,
+   "ok": 8,
    "failStreak": 0,
    "items": 0,
    "useful": 0,
@@ -16681,8 +16681,8 @@
    "lastOk": "2026-12-03"
   },
   "feed:musicradar": {
-   "runs": 7,
-   "ok": 7,
+   "runs": 8,
+   "ok": 8,
    "failStreak": 0,
    "items": 23,
    "useful": 0,
@@ -16691,8 +16691,8 @@
    "lastOk": "2026-12-03"
   },
   "shop:cymatics.fm": {
-   "runs": 5,
-   "ok": 5,
+   "runs": 6,
+   "ok": 6,
    "failStreak": 0,
    "items": 27,
    "useful": 0,
@@ -16701,8 +16701,8 @@
    "lastOk": "2026-12-03"
   },
   "shop:zenhiser.com": {
-   "runs": 5,
-   "ok": 5,
+   "runs": 6,
+   "ok": 6,
    "failStreak": 0,
    "items": 1,
    "useful": 0,
@@ -16711,8 +16711,8 @@
    "lastOk": "2026-12-03"
   },
   "shop:sampletoolsbycr2.com": {
-   "runs": 5,
-   "ok": 5,
+   "runs": 6,
+   "ok": 6,
    "failStreak": 0,
    "items": 4,
    "useful": 0,
@@ -16721,8 +16721,8 @@
    "lastOk": "2026-12-03"
   },
   "shop:blackoctopus-sound.com": {
-   "runs": 5,
-   "ok": 5,
+   "runs": 6,
+   "ok": 6,
    "failStreak": 0,
    "items": 25,
    "useful": 2,
@@ -16731,8 +16731,8 @@
    "lastOk": "2026-12-03"
   },
   "shop:adsrsounds.com": {
-   "runs": 5,
-   "ok": 5,
+   "runs": 6,
+   "ok": 6,
    "failStreak": 0,
    "items": 31,
    "useful": 2,
@@ -16741,8 +16741,8 @@
    "lastOk": "2026-12-03"
   },
   "feed:attack": {
-   "runs": 5,
-   "ok": 5,
+   "runs": 6,
+   "ok": 6,
    "failStreak": 0,
    "items": 12,
    "useful": 0,
@@ -16751,8 +16751,8 @@
    "lastOk": "2026-12-03"
   },
   "feed:ableton": {
-   "runs": 5,
-   "ok": 5,
+   "runs": 6,
+   "ok": 6,
    "failStreak": 0,
    "items": 4,
    "useful": 0,
@@ -16761,8 +16761,8 @@
    "lastOk": "2026-12-03"
   },
   "feed:gearnews": {
-   "runs": 5,
-   "ok": 5,
+   "runs": 6,
+   "ok": 6,
    "failStreak": 0,
    "items": 12,
    "useful": 0,
@@ -16771,8 +16771,8 @@
    "lastOk": "2026-12-03"
   },
   "feed:rekkerd": {
-   "runs": 5,
-   "ok": 5,
+   "runs": 6,
+   "ok": 6,
    "failStreak": 0,
    "items": 138,
    "useful": 2,
@@ -16781,8 +16781,8 @@
    "lastOk": "2026-12-03"
   },
   "feed:bedroom": {
-   "runs": 5,
-   "ok": 5,
+   "runs": 6,
+   "ok": 6,
    "failStreak": 0,
    "items": 49,
    "useful": 2,
@@ -16791,8 +16791,8 @@
    "lastOk": "2026-12-03"
   },
   "feed:edmprod": {
-   "runs": 5,
-   "ok": 5,
+   "runs": 6,
+   "ok": 6,
    "failStreak": 0,
    "items": 6,
    "useful": 0,
@@ -16801,8 +16801,8 @@
    "lastOk": "2026-12-03"
   },
   "feed:producerhive": {
-   "runs": 5,
-   "ok": 4,
+   "runs": 6,
+   "ok": 5,
    "failStreak": 0,
    "items": 1,
    "useful": 0,
@@ -17079,7 +17079,22 @@
    },
    "median": 32,
    "sale": 13
+  },
+  {
+   "d": "2026-12-03",
+   "g": {
+    "drum and bass": 3,
+    "house": 3,
+    "future bass": 2,
+    "edm": 2,
+    "trap": 3,
+    "lofi": 3,
+    "melodic": 1,
+    "techno": 5
+   },
+   "median": 32,
+   "sale": 13
   }
  ],
- "updated": "2026-12-03T04:42:35.442Z"
+ "updated": "2026-12-03T04:57:15.635Z"
 }
