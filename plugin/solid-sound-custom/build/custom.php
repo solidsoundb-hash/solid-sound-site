@@ -1323,7 +1323,7 @@ function ss_sell_page() {
 	$terms   = home_url( '/sell/#terms' );
 	$faq = array(
 		array( 'Is it exclusive?', 'No. You keep all rights and can sell the same products anywhere else.' ),
-		array( 'How and when do I get paid?', 'Revenue terms are being finalised. We will send them to you in writing before any of your products go on sale, so you can decide then. Payouts start once our payment setup for creators is live — we will email you.' ),
+		array( 'How and when do I get paid?', 'You get 85% of the net sale price for your first 12 months, then 70%. Net means the price the buyer paid minus refunds, VAT and payment fees. Payouts start once our payment setup for creators is live — we will email you.' ),
 		array( 'What is a Founding Creator?', 'The first 20 producers get a Founding Creator badge and priority promotion on the homepage and our socials.' ),
 		array( 'Do I get a discount on mixing and mastering?', 'Yes. Every approved creator gets 20% off our mixing and mastering services.' ),
 		array( 'Can I use third-party samples?', 'Only royalty-free samples you are allowed to redistribute inside a project. No copyrighted loops or vocals.' ),
@@ -1354,7 +1354,7 @@ function ss_sell_page() {
 <h2>Why sell <em>here</em></h2>
 <p class="sssell-lead">Big marketplaces list thousands of products &mdash; new creators get buried. We put your work in front of buyers from day one.</p>
 <div class="sssell-g3">
-	<div class="sssell-card"><?php echo $ic( '<path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>' ); ?><h3>Clear terms first</h3><p>Revenue terms are being finalised. You get them in writing before your products go on sale &mdash; then you decide.</p></div>
+	<div class="sssell-card"><?php echo $ic( '<path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>' ); ?><h3>Clear terms first</h3><p>85% of every sale for your first 12 months, then 70%. All terms in one table below &mdash; no small print.</p></div>
 	<div class="sssell-card"><?php echo $ic( '<polygon points="12 2 15 9 22 9 16.5 13.5 18.5 21 12 16.5 5.5 21 7.5 13.5 2 9 9 9"/>' ); ?><h3>Featured, not buried</h3><p>New releases go to the homepage, Best Products and our Instagram, TikTok and YouTube &mdash; with your name.</p></div>
 	<div class="sssell-card"><?php echo $ic( '<path d="M2 12h3l3-8 4 16 3-8h7"/>' ); ?><h3>Waveform previews</h3><p>Buyers hear your track instantly, add it to a queue and compare &mdash; built for DJs and producers.</p></div>
 	<div class="sssell-card"><?php echo $ic( '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>' ); ?><h3>Found by BPM &amp; key</h3><p>Genre, BPM, key, Ableton version and plugins as filters &mdash; the right buyer finds your template in seconds.</p></div>
@@ -1365,7 +1365,7 @@ function ss_sell_page() {
 <h2 id="terms" style="scroll-margin-top:90px">The <em>terms</em>, in one table</h2>
 <p class="sssell-lead">No small print.</p>
 <table class="sssell-table">
-	<tr><th>Revenue share</th><td>Being finalised &mdash; sent to you in writing before your products go on sale</td></tr>
+	<tr><th>Revenue share</th><td>85% of the net sale price for your first 12 months, then 70%</td></tr>
 	<tr><th>Listing / membership fee</th><td>None</td></tr>
 	<tr><th>Exclusivity</th><td>Non-exclusive &mdash; keep selling anywhere</td></tr>
 	<tr><th>Who sets the price</th><td>You</td></tr>
@@ -2018,7 +2018,7 @@ if ( ! function_exists( 'ss_cp_pages' ) ) {
 		}
 		if ( 'ss-help' === $s ) {
 			$qa = array(
-				array( 'How much do I earn?', 'Revenue terms are being finalised. We will send them to you in writing before any of your products go on sale, so you can decide then.' ),
+				array( 'How much do I earn?', 'You get 85% of the net sale price for your first 12 months, then 70%. Net means the price the buyer paid minus refunds, VAT and payment fees.' ),
 				array( 'When and how do I get paid?', 'Payouts start once our payment setup for creators is live — we will email you. You can already add PayPal or bank details in Payouts.' ),
 				array( 'How long does product review take?', 'Every product is checked before it goes live. You get an email when your product is live.' ),
 				array( 'Is it exclusive?', 'No. You can sell the same products anywhere else.' ),

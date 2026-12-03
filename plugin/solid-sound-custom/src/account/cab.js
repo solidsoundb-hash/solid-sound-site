@@ -11,7 +11,7 @@
     'Last 30 days': 'Sales, your earnings and preview plays, day by day.',
     'My products': 'Live = on sale. In review = we are checking it. Draft = only you see it.',
     'Best sellers': 'Your top products by sales, then by preview plays.',
-    'Payouts': 'Your share is paid monthly once it reaches $25. Add PayPal or bank details to get paid.',
+    'Payouts': 'Your share is paid monthly once it reaches €25. Add PayPal or bank details to get paid.',
     'Profile strength': 'A full profile sells more: photo, cover, short bio, music links, country and payout method.',
     'Your profile page': 'Your public page. Share the link in your bio, under videos and in Discord.',
     'Active projects': 'Studio orders still in work',
