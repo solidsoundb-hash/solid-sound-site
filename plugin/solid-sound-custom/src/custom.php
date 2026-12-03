@@ -1620,7 +1620,7 @@ function ss_sell_page() {
 		<p>A marketplace made for producers and DJs: waveform previews, BPM &amp; key filters, a player that lets buyers compare tracks. No fees, non-exclusive, you set the price.</p>
 		<div class="sssell-ctas"><a class="btn" href="#apply">Apply now &mdash; takes 2 minutes</a><a class="btn ghost" href="#how">How it works</a></div>
 	</div>
-	<div class="sssell-big"><div class="n">€0</div><div class="l">to list your products</div><div class="s">Non-exclusive &middot; you set the price<br>Revenue terms in writing before your products go on sale</div></div>
+	<div class="sssell-big"><div class="n">€0</div><div class="l">to list your products</div><div class="s">Non-exclusive &middot; you set the price<br>75% of each sale for your first 12 months, then 70%</div></div>
 </section>
 <div class="sssell-stats">
 	<div class="sssell-stat"><b>€0</b><span>listing fees</span></div>
