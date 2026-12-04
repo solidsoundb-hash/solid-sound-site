@@ -1,4 +1,4 @@
-# Непереведённые строки — 2026-12-02 23:28 UTC
+# Непереведённые строки — 2026-12-04 02:37 UTC
 
 Робот «Копирайтера» (только чтение): 3 яз. × 13 стр., 4 мин. Строка считается английской, если (1) в ней ≥ 3 слов и английские служебные слова (the, your, you, for…) явно перевешивают слова языка страницы, или (2) она слово в слово как на /en/ и в ней есть обычное слово со строчной буквы или номер раздела. Шум убирается через `reports/copy/memory.json` → `noise`.
 
@@ -128,7 +128,7 @@
 | Pitch – what’s inside, video | alt | /product/pitch/ |
 | Pitch – video | alt | /product/pitch/ |
 | optional | текст | /sell/ |
-| Sell your Ableton templates, presets and sample packs on Solid Sound. Keep up to 85% per sale, no fees, non-exclusive, payouts from $25, approval within 24 h… | description | /sell/ |
+| Sell your Ableton templates, presets and sample packs on Solid Sound. Keep 75% of each sale for your first 12 months, then 50%. No fees, non-exclusive, your … | description | /sell/ |
 | Solid Sound® templates | скрыт | /faq/ |
 | Answers about payments, licenses, downloads and using Solid Sound templates in your own productions. | description | /faq/ |
 | €12 per vocal track | текст | /studio-calculator/?s=mixing |
@@ -224,7 +224,7 @@
 | Add to cart | title | /all-products/ |
 | Pitch – what’s inside, video | alt | /product/pitch/ |
 | Pitch – video | alt | /product/pitch/ |
-| Sell your Ableton templates, presets and sample packs on Solid Sound. Keep up to 85% per sale, no fees, non-exclusive, payouts from $25, approval within 24 h… | description | /sell/ |
+| Sell your Ableton templates, presets and sample packs on Solid Sound. Keep 75% of each sale for your first 12 months, then 50%. No fees, non-exclusive, your … | description | /sell/ |
 | Solid Sound® templates | скрыт | /faq/ |
 | Answers about payments, licenses, downloads and using Solid Sound templates in your own productions. | description | /faq/ |
 | €12 per vocal track | текст | /studio-calculator/?s=mixing |
@@ -324,7 +324,7 @@
 | Pitch is a techno template inspired by the legendary Dino Maggiorana. Use it to learn professional techniques and tricks built entirely with native Ableton plugins. The full-length arrangement is easy to customize, so you can shape the sound exactly the way you want. | текст | /product/pitch/ |
 | Pitch – what’s inside, video | alt | /product/pitch/ |
 | Pitch – video | alt | /product/pitch/ |
-| Sell your Plantillas Ableton, presets and sample packs on Solid Sound. Keep up to 85% per sale, no fees, non-exclusive, payouts from $25, approval within 24 h… | description | /sell/ |
+| Sell your Plantillas Ableton, presets and sample packs on Solid Sound. Keep 75% of each sale for your first 12 months, then 50%. No fees, non-exclusive, your … | description | /sell/ |
 | Solid Sound® templates | скрыт | /faq/ |
 | Answers about payments, licenses, downloads and using Solid Sound templates in your own productions. | description | /faq/ |
 | €12 per vocal track | текст | /studio-calculator/?s=mixing |
