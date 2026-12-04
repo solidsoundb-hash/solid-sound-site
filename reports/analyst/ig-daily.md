@@ -1,12 +1,10 @@
-# Instagram: сильные ролики блогеров и 3 темы для нас — 2026-12-03 (run)
+# Instagram: сильные ролики блогеров и 3 темы для нас — 2026-12-04 (run)
 
 Каждое утро. «Сила» = (лайки + 3 × комментарии) ролика, делённые на медиану последних 25 постов того же блогера; берём ролики за 3 дня с силой ≥ 2. Просмотры чужих роликов Instagram по API не отдаёт — только лайки и комментарии.
 
 ## 3 темы для нас (формат эталона «Why labels ignore your demo — 3 mistakes»)
 
-1. **Before you sign — 3 lines to read twice** — Term and territory · Who owns the masters · How and when you get paid. Конец: FOLLOW • LIKE • SAVE. _Почему:_ запас по умолчанию.
-2. **DJ to producer in 30 days — 3 steps** — Make edits of tracks you play · Rebuild one track you love · Test it in your set. Конец: FOLLOW • LIKE • SAVE. _Почему:_ запас по умолчанию.
-3. **Track selection like a headliner — 3 habits** — Dig weekly, not before the gig · Know the 3 best bars of every track · Plan the peak, improvise the rest. Конец: FOLLOW • LIKE • SAVE. _Почему:_ запас по умолчанию.
+1. **Paying for mastering? 3 things to send first** — Mix peaking around −6 dB, no limiter · A reference track · Notes: where it plays (club / stream). Конец: FOLLOW • LIKE • SAVE. _Почему:_ запас по умолчанию.
 
 ## Сырые отчёты роликов
 
