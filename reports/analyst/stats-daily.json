@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-03T03:48:03.516Z",
+ "updated": "2026-12-04T05:11:58.889Z",
  "currency": "EUR",
  "rows": [
   {
-   "d": "2026-12-03",
+   "d": "2026-12-04",
    "dirty": false,
-   "rawS": 38,
-   "rawV": 38,
-   "rawCtry": "Singapore 6, Japan 4, United States 4",
+   "rawS": 144,
+   "rawV": 144,
+   "rawCtry": "Other: Asia 29, Singapore 20, United States 18",
    "rawPhone": 0,
    "add": 0,
    "s": 0,
@@ -27,6 +27,38 @@
    "funnelPaths": {},
    "lang": "",
    "sessCountry": []
+  },
+  {
+   "d": "2026-12-03",
+   "dirty": false,
+   "rawS": 308,
+   "rawV": 319,
+   "rawCtry": "Other: Asia 55, Singapore 46, United States 43",
+   "rawPhone": 0,
+   "add": 1,
+   "s": 2,
+   "people": 2,
+   "bots": 0,
+   "v": 11,
+   "prod": 1,
+   "cart": 1,
+   "co": 1,
+   "thx": 0,
+   "orders": 0,
+   "paid": 0,
+   "sum": 0,
+   "phone": 0,
+   "src": "(direct) 2",
+   "ctry": "Ukraine 1, Netherlands 1",
+   "funnelPaths": {
+    "/en/checkout/": 1,
+    "/fr/cart": 1
+   },
+   "lang": "en 2",
+   "sessCountry": {
+    "Ukraine": 1,
+    "Netherlands": 1
+   }
   },
   {
    "d": "2026-12-02",
