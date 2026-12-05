@@ -139,7 +139,8 @@
   "plus-js|monkey|Failed to execute 'define' on 'CustomElementRegist": "2026-12-04",
   "kb|kb-seo-desc|Нет описания страницы (meta description)": "2026-12-04",
   "kb|kb-seo-og|Нет картинки/заголовка для превью в соцсетях (og:image, og:title)": "2026-12-04",
-  "menutarget|All guides": "2026-12-04"
+  "menutarget|All guides": "2026-12-04",
+  "kb|kb-perf-weight|Страница весит больше 3 МБ": "2026-12-05"
  },
  "must": [
   {

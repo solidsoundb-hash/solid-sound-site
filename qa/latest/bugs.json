@@ -1,9 +1,9 @@
 {
  "mode": "full",
- "date": "2026-12-04T12:19:13.393Z",
+ "date": "2026-12-05T04:51:13.796Z",
  "stats": {
   "pages": 98,
-  "clicks": 703,
+  "clicks": 682,
   "sounds": 54,
   "links": 1151,
   "blockedRequests": 38,
@@ -236,7 +236,7 @@
     "Samsung A31"
    ],
    "shot": "shots/10_002.jpg",
-   "streak": 4,
+   "streak": 5,
    "isNew": false
   },
   {
@@ -256,7 +256,7 @@
     "Firefox ПК"
    ],
    "shot": "shots/21_012_firefox_en_.jpg",
-   "streak": 4,
+   "streak": 5,
    "isNew": false
   },
   {
@@ -276,29 +276,8 @@
     "Safari iPhone"
    ],
    "shot": "shots/21_001_webkit_en_.jpg",
-   "streak": 3,
+   "streak": 4,
    "isNew": false
-  },
-  {
-   "sev": "major",
-   "type": "plus-focus-hidden",
-   "sig": "plus-fh|/en/all-products/",
-   "title": "↩ вернулся после исправления: Tab попадает на невидимые элементы",
-   "steps": [
-    "Открыть https://solid-sound.net/en/all-products/",
-    "Нажимать Tab"
-   ],
-   "expected": "Фокус только на видимых кнопках",
-   "actual": "a «Mutualism»",
-   "where": [
-    "/en/all-products/"
-   ],
-   "devices": [
-    "Клавиатура"
-   ],
-   "shot": "shots/22_002_keys_en_all_products_.jpg",
-   "streak": 1,
-   "isNew": true
   },
   {
    "sev": "minor",
@@ -318,7 +297,7 @@
     "звук"
    ],
    "shot": "",
-   "streak": 5,
+   "streak": 6,
    "isNew": false
   },
   {
@@ -339,7 +318,7 @@
     "Клавиатура"
    ],
    "shot": "shots/22_001_keys_en_.jpg",
-   "streak": 5,
+   "streak": 6,
    "isNew": false
   },
   {
@@ -360,7 +339,7 @@
     "Клавиатура"
    ],
    "shot": "shots/22_005_keys_en_studio_calculator_.jpg",
-   "streak": 5,
+   "streak": 6,
    "isNew": false
   },
   {
@@ -381,7 +360,7 @@
     "Клавиатура"
    ],
    "shot": "shots/22_007_keys_en_sell_.jpg",
-   "streak": 5,
+   "streak": 6,
    "isNew": false
   },
   {
@@ -402,33 +381,31 @@
     "Клавиатура"
    ],
    "shot": "shots/22_007_keys_en_sell_.jpg",
-   "streak": 5,
+   "streak": 6,
    "isNew": false
   },
   {
-   "sev": "check",
-   "type": "kb-perf-weight",
-   "title": "Страница весит больше 3 МБ",
+   "sev": "minor",
+   "type": "plus-focus-hidden",
+   "sig": "plus-fh|/en/all-products/",
+   "title": "Tab попадает на невидимые элементы",
    "steps": [
-    "Открыть https://solid-sound.net/en/my-account/edit-account/ (телефон)"
+    "Открыть https://solid-sound.net/en/all-products/",
+    "Нажимать Tab"
    ],
-   "expected": "Смотреть, что самое тяжёлое.",
-   "actual": "Скачано 3.1 МБ. Почему важно: На 3G/4G в дороге — долго и дорого.",
-   "sig": "kb|kb-perf-weight|Страница весит больше 3 МБ",
+   "expected": "Фокус только на видимых кнопках",
+   "actual": "a «Pitch»",
    "where": [
-    "/en/my-account/edit-account/"
+    "/en/all-products/"
    ],
    "devices": [
-    "телефон"
+    "Клавиатура"
    ],
-   "shot": "shots/19_006.jpg",
-   "streak": 4,
+   "shot": "shots/22_002_keys_en_all_products_.jpg",
+   "streak": 2,
    "isNew": false
   }
  ],
- "notChecked": [
-  "Ссылка /it/contacts-it/ — сервер не ответил (защита от частых запросов)",
-  "Сценарий «Корзина» прервался: page.$: Execution context was destroyed, most likely because of a navigation"
- ],
+ "notChecked": [],
  "l10nSkipped": 50
 }
