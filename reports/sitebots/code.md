@@ -1,6 +1,6 @@
 ## 🧹 Код: мёртвый код и ошибки
 
-Проверено файлов: **101** (2620 КБ).
+Проверено файлов: **104** (2707 КБ).
 
 | Проверка | Найдено |
 |---|---|
@@ -22,7 +22,7 @@
 - `modules/i18n-dict-fr.php`
 
 ### 🟡 PHP-функции, которые нигде не вызываются
-- `plugin/solid-sound-custom/src/custom.php:6933` — ss_is_vendor_user()
+- `plugin/solid-sound-custom/src/custom.php:6946` — ss_is_vendor_user()
 - `plugin/solid-sound-custom/src/modules/account.php:18` — ss_acc_is_vendor_only()
 - `plugin/solid-sound-custom/src/modules/packages.php:51` — ss_pk_html()
 
@@ -68,12 +68,12 @@
 
 ### 🟡 setInterval
 - `plugin/solid-sound-custom/src/account/dashboard.js:134` — `setInterval(function(){ var ta=D.querySelector('#ssb textarea, .ssb-in textarea'); n++; if`
-- `plugin/solid-sound-custom/src/custom.php:2028` — `setInterval(ss,1500);apply();`
-- `plugin/solid-sound-custom/src/custom.php:2655` — `setInterval(fix,600);})();</script>`
-- `plugin/solid-sound-custom/src/custom.php:4816` — `setInterval(upd,600);document.addEventListener('ssp:state',upd);`
-- `plugin/solid-sound-custom/src/custom.php:5041` — `setInterval(function(){if(!document.body.contains(root)||over||document.hidden||Date.now()`
-- `plugin/solid-sound-custom/src/custom.php:5512` — `setInterval(lift,800);addEventListener('resize',lift);`
-- `plugin/solid-sound-custom/src/custom.php:6265` — `setInterval(function(){if(wrapSSP()||++tries>40)clearInterval(iv)},500)}}`
+- `plugin/solid-sound-custom/src/custom.php:2034` — `setInterval(ss,1500);apply();`
+- `plugin/solid-sound-custom/src/custom.php:2661` — `setInterval(fix,600);})();</script>`
+- `plugin/solid-sound-custom/src/custom.php:4822` — `setInterval(upd,600);document.addEventListener('ssp:state',upd);`
+- `plugin/solid-sound-custom/src/custom.php:5047` — `setInterval(function(){if(!document.body.contains(root)||over||document.hidden||Date.now()`
+- `plugin/solid-sound-custom/src/custom.php:5518` — `setInterval(lift,800);addEventListener('resize',lift);`
+- `plugin/solid-sound-custom/src/custom.php:6272` — `setInterval(function(){if(wrapSSP()||++tries>40)clearInterval(iv)},500)}}`
 - `plugin/solid-sound-custom/src/home/app.template.html:669` — `setInterval(function () { self.setState({ tick: Date.now() }); }, 1000);`
 - `plugin/solid-sound-custom/src/home/app.template.html:670` — `setInterval(function () {`
 - `plugin/solid-sound-custom/src/home/patches.js:69` — `setInterval(function () { self.setState({ tick: Date.now() }); }, 60000);").join("this._cd`
@@ -81,40 +81,40 @@
 - `plugin/solid-sound-custom/src/home/patches.js:70` — `setInterval(function () { self.setState({ tick: Date.now() }); }, 1000);").join("this._cd `
 - `plugin/solid-sound-custom/src/home/patches.js:70` — `setInterval(function () { var L = self.cd(), S = self.cd(true), n = document.querySelector`
 - `plugin/solid-sound-custom/src/modules/new-slider.php:146` — `setInterval(function(){if(document.hidden)return;if(Date.now()<hold)return;if(R.querySelec`
-- `plugin/solid-sound-custom/src/ss-global.js:347` — `setInterval(function(){ var t=p.querySelector('.p-t'); if(t) t.textContent=promoLeft(); },`
-- `plugin/solid-sound-custom/src/ss-global.js:394` — `setInterval(playIcons,800);`
-- `plugin/solid-sound-custom/src/ss-global.js:443` — `setInterval(paint,700); window.addEventListener('resize',function(){ paint(true); },{passi`
+- `plugin/solid-sound-custom/src/ss-global.js:354` — `setInterval(function(){ var t=p.querySelector('.p-t'); if(t) t.textContent=promoLeft(); },`
+- `plugin/solid-sound-custom/src/ss-global.js:402` — `setInterval(playIcons,800);`
+- `plugin/solid-sound-custom/src/ss-global.js:451` — `setInterval(paint,700); window.addEventListener('resize',function(){ paint(true); },{passi`
 
 ### 🟡 Скрипты без defer
 - `plugin/solid-sound-custom/src/modules/prices.php:14`
 - `plugin/solid-sound-custom/src/modules/prices.php:15`
 
 ### ⚪ Повторы кода
-- `plugin/solid-sound-custom/src/audio/ss-audio.js:269` = `plugin/solid-sound-custom/src/custom.php:3355`
+- `plugin/solid-sound-custom/src/audio/ss-audio.js:269` = `plugin/solid-sound-custom/src/custom.php:3361`
+- `plugin/solid-sound-custom/src/modules/forum.php:248` = `plugin/solid-sound-custom/src/modules/forum.php:264`
 - `plugin/solid-sound-custom/src/modules/home-wow.php:239` = `plugin/solid-sound-custom/src/modules/home-wow.php:250`
-- `plugin/solid-sound-custom/src/home/ai-search.js:2` = `plugin/solid-sound-custom/src/ss-global.js:397`
-- `plugin/solid-sound-custom/src/home/ai-search.js:8` = `plugin/solid-sound-custom/src/ss-global.js:403`
-- `plugin/solid-sound-custom/src/home/ai-search.js:18` = `plugin/solid-sound-custom/src/ss-global.js:416`
-- `plugin/solid-sound-custom/src/home/ai-search.js:43` = `plugin/solid-sound-custom/src/ss-global.js:445`
-- `plugin/solid-sound-custom/src/home/ai-search.js:49` = `plugin/solid-sound-custom/src/ss-global.js:451`
-- `plugin/solid-sound-custom/src/home/ai-search.js:55` = `plugin/solid-sound-custom/src/ss-global.js:457`
-- `plugin/solid-sound-custom/src/home/ai-search.js:61` = `plugin/solid-sound-custom/src/ss-global.js:463`
-- `plugin/solid-sound-custom/src/home/ai-search.js:67` = `plugin/solid-sound-custom/src/ss-global.js:469`
-- `plugin/solid-sound-custom/src/home/ai-search.js:73` = `plugin/solid-sound-custom/src/ss-global.js:475`
-- `plugin/solid-sound-custom/src/home/ai-search.js:87` = `plugin/solid-sound-custom/src/ss-global.js:489`
-- `plugin/solid-sound-custom/src/home/ai-search.js:96` = `plugin/solid-sound-custom/src/ss-global.js:498`
-- `plugin/solid-sound-custom/src/home/ai-search.js:102` = `plugin/solid-sound-custom/src/ss-global.js:504`
-- `plugin/solid-sound-custom/src/home/ai-search.js:108` = `plugin/solid-sound-custom/src/ss-global.js:510`
+- `plugin/solid-sound-custom/src/home/ai-search.js:2` = `plugin/solid-sound-custom/src/ss-global.js:405`
+- `plugin/solid-sound-custom/src/home/ai-search.js:8` = `plugin/solid-sound-custom/src/ss-global.js:411`
+- `plugin/solid-sound-custom/src/home/ai-search.js:18` = `plugin/solid-sound-custom/src/ss-global.js:424`
+- `plugin/solid-sound-custom/src/home/ai-search.js:43` = `plugin/solid-sound-custom/src/ss-global.js:453`
+- `plugin/solid-sound-custom/src/home/ai-search.js:49` = `plugin/solid-sound-custom/src/ss-global.js:459`
+- `plugin/solid-sound-custom/src/home/ai-search.js:55` = `plugin/solid-sound-custom/src/ss-global.js:465`
+- `plugin/solid-sound-custom/src/home/ai-search.js:61` = `plugin/solid-sound-custom/src/ss-global.js:471`
+- `plugin/solid-sound-custom/src/home/ai-search.js:67` = `plugin/solid-sound-custom/src/ss-global.js:477`
+- `plugin/solid-sound-custom/src/home/ai-search.js:73` = `plugin/solid-sound-custom/src/ss-global.js:483`
+- `plugin/solid-sound-custom/src/home/ai-search.js:87` = `plugin/solid-sound-custom/src/ss-global.js:497`
+- `plugin/solid-sound-custom/src/home/ai-search.js:96` = `plugin/solid-sound-custom/src/ss-global.js:506`
+- `plugin/solid-sound-custom/src/home/ai-search.js:102` = `plugin/solid-sound-custom/src/ss-global.js:512`
 - … и ещё 11
 
 ### Самые большие файлы
 | Файл | КБ | Строк |
 |---|---|---|
-| `plugin/solid-sound-custom/src/custom.php` | 661 | 7031 |
+| `plugin/solid-sound-custom/src/custom.php` | 663 | 7045 |
 | `plugin/solid-sound-custom/src/home/app.template.html` | 130 | 1139 |
-| `plugin/solid-sound-custom/src/modules/i18n-dict-fr.php` | 120 | 1254 |
-| `plugin/solid-sound-custom/src/modules/i18n-dict-es.php` | 117 | 1254 |
-| `plugin/solid-sound-custom/src/modules/i18n-dict-de.php` | 116 | 1274 |
-| `plugin/solid-sound-custom/src/modules/home-wow.php` | 103 | 809 |
-| `plugin/solid-sound-custom/src/ss-global.js` | 73 | 637 |
+| `plugin/solid-sound-custom/src/modules/i18n-dict-fr.php` | 121 | 1262 |
+| `plugin/solid-sound-custom/src/modules/i18n-dict-de.php` | 118 | 1282 |
+| `plugin/solid-sound-custom/src/modules/i18n-dict-es.php` | 118 | 1262 |
+| `plugin/solid-sound-custom/src/modules/home-wow.php` | 105 | 832 |
+| `plugin/solid-sound-custom/src/ss-global.js` | 74 | 645 |
 | `plugin/solid-sound-custom/src/modules/services-prices-html.php` | 69 | 33 |
