@@ -1,17 +1,17 @@
 {
  "mode": "full",
- "date": "2026-12-05T04:51:13.796Z",
+ "date": "2026-12-06T04:38:56.173Z",
  "stats": {
   "pages": 98,
-  "clicks": 682,
+  "clicks": 520,
   "sounds": 54,
   "links": 1151,
-  "blockedRequests": 38,
+  "blockedRequests": 37,
   "eyesTiles": 0,
   "eyesPages": 0,
   "audioFiles": 35,
   "plusChecks": 106,
-  "robots": 23
+  "robots": 22
  },
  "bugs": [
   {
@@ -44,7 +44,7 @@
     "телефон",
     "Samsung A31"
    ],
-   "shot": "shots/10_007.jpg",
+   "shot": "shots/9_009.jpg",
    "streak": 16,
    "isNew": false
   },
@@ -74,7 +74,7 @@
     "телефон",
     "Samsung A31"
    ],
-   "shot": "shots/10_005.jpg",
+   "shot": "shots/9_007.jpg",
    "streak": 16,
    "isNew": false
   },
@@ -99,7 +99,7 @@
     "телефон",
     "Samsung A31"
    ],
-   "shot": "shots/11_003.jpg",
+   "shot": "shots/10_003.jpg",
    "streak": 16,
    "isNew": false
   },
@@ -123,7 +123,7 @@
     "телефон",
     "Samsung A31"
    ],
-   "shot": "shots/11_004.jpg",
+   "shot": "shots/10_004.jpg",
    "streak": 16,
    "isNew": false
   },
@@ -145,7 +145,7 @@
    "devices": [
     "телефон"
    ],
-   "shot": "shots/13_003.jpg",
+   "shot": "shots/12_003.jpg",
    "streak": 16,
    "isNew": false
   },
@@ -167,7 +167,7 @@
     "компьютер",
     "телефон"
    ],
-   "shot": "shots/12_005.jpg",
+   "shot": "shots/11_005.jpg",
    "streak": 16,
    "isNew": false
   },
@@ -235,8 +235,8 @@
     "телефон",
     "Samsung A31"
    ],
-   "shot": "shots/10_002.jpg",
-   "streak": 5,
+   "shot": "shots/9_002.jpg",
+   "streak": 6,
    "isNew": false
   },
   {
@@ -255,8 +255,8 @@
    "devices": [
     "Firefox ПК"
    ],
-   "shot": "shots/21_012_firefox_en_.jpg",
-   "streak": 5,
+   "shot": "shots/20_012_firefox_en_.jpg",
+   "streak": 6,
    "isNew": false
   },
   {
@@ -275,9 +275,72 @@
    "devices": [
     "Safari iPhone"
    ],
-   "shot": "shots/21_001_webkit_en_.jpg",
-   "streak": 4,
+   "shot": "shots/20_001_webkit_en_.jpg",
+   "streak": 5,
    "isNew": false
+  },
+  {
+   "sev": "major",
+   "type": "sound-click",
+   "title": "↩ вернулся после исправления: Кнопку ▶ «Play Infinity» невозможно нажать (её что-то закрывает)",
+   "steps": [
+    "Открыть https://solid-sound.net/en/",
+    "Нажать ▶ «Play Infinity»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "elementHandle.click: Timeout 5000ms exceeded.",
+   "sig": "sndclick|/en/|Play Infinity",
+   "where": [
+    "/en/"
+   ],
+   "devices": [
+    "компьютер"
+   ],
+   "shot": "shots/9_003.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "sound-click",
+   "title": "↩ вернулся после исправления: Кнопку ▶ «Play Kratos» невозможно нажать (её что-то закрывает)",
+   "steps": [
+    "Открыть https://solid-sound.net/en/",
+    "Нажать ▶ «Play Kratos»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "elementHandle.click: Timeout 5000ms exceeded.",
+   "sig": "sndclick|/en/|Play Kratos",
+   "where": [
+    "/en/"
+   ],
+   "devices": [
+    "компьютер"
+   ],
+   "shot": "shots/9_004.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "js",
+   "title": "Ошибка в коде страницы (JavaScript)",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/",
+    "Посмотреть консоль браузера"
+   ],
+   "expected": "Без ошибок",
+   "actual": "console: Permissions policy violation: compute-pressure is not allowed in this document.",
+   "sig": "js|console: Permissions policy violation: compute-pressure is not allowed in this document.",
+   "where": [
+    "/en/wiki/"
+   ],
+   "devices": [
+    "компьютер"
+   ],
+   "shot": "",
+   "streak": 1,
+   "isNew": true
   },
   {
    "sev": "minor",
@@ -297,7 +360,7 @@
     "звук"
    ],
    "shot": "",
-   "streak": 6,
+   "streak": 7,
    "isNew": false
   },
   {
@@ -317,8 +380,8 @@
    "devices": [
     "Клавиатура"
    ],
-   "shot": "shots/22_001_keys_en_.jpg",
-   "streak": 6,
+   "shot": "shots/21_001_keys_en_.jpg",
+   "streak": 7,
    "isNew": false
   },
   {
@@ -338,8 +401,8 @@
    "devices": [
     "Клавиатура"
    ],
-   "shot": "shots/22_005_keys_en_studio_calculator_.jpg",
-   "streak": 6,
+   "shot": "shots/21_005_keys_en_studio_calculator_.jpg",
+   "streak": 7,
    "isNew": false
   },
   {
@@ -359,8 +422,8 @@
    "devices": [
     "Клавиатура"
    ],
-   "shot": "shots/22_007_keys_en_sell_.jpg",
-   "streak": 6,
+   "shot": "shots/21_007_keys_en_sell_.jpg",
+   "streak": 7,
    "isNew": false
   },
   {
@@ -380,8 +443,8 @@
    "devices": [
     "Клавиатура"
    ],
-   "shot": "shots/22_007_keys_en_sell_.jpg",
-   "streak": 6,
+   "shot": "shots/21_007_keys_en_sell_.jpg",
+   "streak": 7,
    "isNew": false
   },
   {
@@ -394,18 +457,20 @@
     "Нажимать Tab"
    ],
    "expected": "Фокус только на видимых кнопках",
-   "actual": "a «Pitch»",
+   "actual": "a «Pitch»; a «Mutualism»",
    "where": [
     "/en/all-products/"
    ],
    "devices": [
     "Клавиатура"
    ],
-   "shot": "shots/22_002_keys_en_all_products_.jpg",
-   "streak": 2,
+   "shot": "shots/21_002_keys_en_all_products_.jpg",
+   "streak": 3,
    "isNew": false
   }
  ],
- "notChecked": [],
+ "notChecked": [
+  "Сценарий «Корзина» прервался: page.$: Execution context was destroyed, most likely because of a navigation"
+ ],
  "l10nSkipped": 50
 }
