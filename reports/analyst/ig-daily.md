@@ -1,10 +1,9 @@
-# Instagram: сильные ролики блогеров и 3 темы для нас — 2026-12-05 (run)
+# Instagram: сильные ролики блогеров и 3 темы для нас — 2026-12-06 (run)
 
 Каждое утро. «Сила» = (лайки + 3 × комментарии) ролика, делённые на медиану последних 25 постов того же блогера; берём ролики за 3 дня с силой ≥ 2. Просмотры чужих роликов Instagram по API не отдаёт — только лайки и комментарии.
 
 ## 3 темы для нас (формат эталона «Why labels ignore your demo — 3 mistakes»)
 
-1. **Why labels reject “almost finished” tracks — 3 mix mistakes** — Kick and bass fight · Too loud, no punch · Lead buried in reverb. Конец: FOLLOW • LIKE • SAVE. _Почему:_ запас по умолчанию.
 
 ## Сырые отчёты роликов
 
