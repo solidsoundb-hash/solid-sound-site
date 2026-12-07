@@ -323,3 +323,4 @@ date,page,device,score,lcp_ms,fcp_ms,tbt_ms,cls,kb,requests
 2026-12-07T14:14:20.055Z,/en/studio-calculator/,desktop,90,1197,1040,0,0.075,1166,65
 2026-12-07T14:14:20.055Z,/en/wiki/,mobile,89,2971,2139,65,0,700,55
 2026-12-07T14:14:20.055Z,/en/wiki/,desktop,92,1217,1048,0,0.002,655,54
+
