@@ -1,10 +1,118 @@
 {
- "date": "2026-11-30",
+ "date": "2026-12-07",
  "mode": "run",
  "shops": [
   {
    "name": "Black Octopus",
    "reviews": [
+    {
+     "product": "Mystical Indian Percussion by KV Balakrishnan",
+     "rating": 5,
+     "date": "2026-12-05",
+     "verified": true,
+     "gist": "fantastisch..... nicht nur dieses Produkt . ich kaufe sehr sehr viel hier und bin vollends zufrieden ! vielen Dank dafür ich bin ein zufriedener Kunde und bleibe Ihnen auch treu.... weiter so ! bis demnächst Lieben Gruß Jochen Korell",
+     "themes": []
+    },
+    {
+     "product": "Black Friday Ambient Bundle – 10 packs for $15",
+     "rating": 5,
+     "date": "2026-12-04",
+     "verified": true,
+     "gist": "Lots of awesome sounds, atmos and drones.",
+     "themes": [
+      "звук/качество"
+     ]
+    },
+    {
+     "product": "Black Friday Techno Bundle – 10 packs for 15",
+     "rating": 5,
+     "date": "2026-12-04",
+     "verified": true,
+     "gist": "Great collection of solid material.",
+     "themes": []
+    },
+    {
+     "product": "Westwood Sounds Vol 3 – Maha Quest",
+     "rating": 5,
+     "date": "2026-12-04",
+     "verified": true,
+     "gist": "Great sounding base parts for complex buildups. Awesome.",
+     "themes": [
+      "звук/качество"
+     ]
+    },
+    {
+     "product": "Mystical Indian Percussion by KV Balakrishnan",
+     "rating": 5,
+     "date": "2026-12-04",
+     "verified": true,
+     "gist": "Lively and rhythmically inspiration. Nice.",
+     "themes": [
+      "быстро/готовый трек"
+     ]
+    },
+    {
+     "product": "Black Friday Drum and Bass Bundle – 10 packs for $15",
+     "rating": 5,
+     "date": "2026-12-04",
+     "verified": true,
+     "gist": "A very good bundle with lots of amazing sounds.",
+     "themes": [
+      "звук/качество"
+     ]
+    },
+    {
+     "product": "Aylene – New Wave Trap Vocals",
+     "rating": 5,
+     "date": "2026-12-03",
+     "verified": true,
+     "gist": "so soid!",
+     "themes": []
+    },
+    {
+     "product": "Imaginate Element Series – Charta – Paper DnB",
+     "rating": 5,
+     "date": "2026-12-03",
+     "verified": true,
+     "gist": "so good",
+     "themes": []
+    },
+    {
+     "product": "Magnetic Mag x Black Octopus Sound – Elements of House – FREE PACK",
+     "rating": 5,
+     "date": "2026-11-30",
+     "verified": true,
+     "gist": "Love this pack",
+     "themes": []
+    },
+    {
+     "product": "Organic Drum & Bass",
+     "rating": 5,
+     "date": "2026-11-30",
+     "verified": true,
+     "gist": "Love these packs!",
+     "themes": []
+    },
+    {
+     "product": "Black Friday Techno Bundle – 10 packs for 15",
+     "rating": 5,
+     "date": "2026-11-30",
+     "verified": true,
+     "gist": "This bundle is an amazing deal with so much useful content and very little filler. Great bargain!",
+     "themes": [
+      "цена/выгода"
+     ]
+    },
+    {
+     "product": "Dennis Sheperd Album Sample Pack",
+     "rating": 5,
+     "date": "2026-11-29",
+     "verified": true,
+     "gist": "Kits are helpful for studying.",
+     "themes": [
+      "учит/понятно"
+     ]
+    },
     {
      "product": "Monster Kicks V1",
      "rating": 5,
@@ -1222,132 +1330,29 @@
      "verified": true,
      "gist": "A softer uplifting feeling for drum and bass",
      "themes": []
-    },
-    {
-     "product": "Drum and Bass Starter Deck",
-     "rating": 5,
-     "date": "2026-10-19",
-     "verified": true,
-     "gist": "Good sample pack bundle for dnb and neurofunk.",
-     "themes": []
-    },
-    {
-     "product": "Drift – Synthpop and Retrowave by Apex Audio",
-     "rating": 5,
-     "date": "2026-10-19",
-     "verified": true,
-     "gist": "Pretty good sounds for synthwave.",
-     "themes": [
-      "звук/качество"
-     ]
-    },
-    {
-     "product": "Crisp Melodic Techno by Imaginate Sound",
-     "rating": 5,
-     "date": "2026-10-19",
-     "verified": true,
-     "gist": "I enjoyed the good synth & bass",
-     "themes": []
-    },
-    {
-     "product": "Earthscapes by Amani Friend",
-     "rating": 5,
-     "date": "2026-10-19",
-     "verified": true,
-     "gist": "Good ambiance sounds to create lo-fi and cinematic film music, and a hint of ethnic style too",
-     "themes": [
-      "звук/качество"
-     ]
-    },
-    {
-     "product": "A New High – Vocals & Chops",
-     "rating": 4,
-     "date": "2026-10-19",
-     "verified": true,
-     "gist": "This pack is straight 🔥 !! Well organized and sounds great !!",
-     "themes": [
-      "звук/качество"
-     ]
-    },
-    {
-     "product": "Transcending Vocals by Robbie Hutton",
-     "rating": 4,
-     "date": "2026-10-19",
-     "verified": true,
-     "gist": "It's not easy to find nice male vocal loops. These are very good, Robbie Hutton has a sound which is quite versatile. Also, the lyrics are nott too cheesy - often a problem with commercial loops! 7 tracks gives you quite a bit of choice.",
-     "themes": [
-      "звук/качество"
-     ]
-    },
-    {
-     "product": "Deep Tech Journey",
-     "rating": 5,
-     "date": "2026-10-18",
-     "verified": true,
-     "gist": "Some very good deep tech sounds in this - and midi",
-     "themes": [
-      "звук/качество",
-      "midi/stems"
-     ]
-    },
-    {
-     "product": "M4AS – Minimal and Techno V1",
-     "rating": 4,
-     "date": "2026-10-18",
-     "verified": true,
-     "gist": "There are some pretty good dark synth sounds in this",
-     "themes": [
-      "звук/качество"
-     ]
-    },
-    {
-     "product": "SOR – Deep Organic Dirty",
-     "rating": 5,
-     "date": "2026-10-18",
-     "verified": true,
-     "gist": "Lots of good stuff in here",
-     "themes": []
-    },
-    {
-     "product": "RS – Deep Techno",
-     "rating": 5,
-     "date": "2026-10-18",
-     "verified": true,
-     "gist": "Luv the sounds in this",
-     "themes": [
-      "звук/качество"
-     ]
-    },
-    {
-     "product": "RS – Melodic Elements 05 – Analog Chords",
-     "rating": 5,
-     "date": "2026-10-18",
-     "verified": true,
-     "gist": "Lots of good stuff in here",
-     "themes": []
-    },
-    {
-     "product": "Tranquil Liquid DnB by Imaginate",
-     "rating": 5,
-     "date": "2026-10-16",
-     "verified": true,
-     "gist": "The perfect vibe for sunset or sunrise. Sounds good & feels good. Liquid stems for laid-back productions.",
-     "themes": [
-      "звук/качество",
-      "midi/stems"
-     ]
     }
    ],
    "themes": {
-    "звук/качество": 50,
-    "midi/stems": 7,
-    "быстро/готовый трек": 3,
-    "цена/выгода": 4,
+    "звук/качество": 45,
+    "быстро/готовый трек": 4,
+    "цена/выгода": 5,
+    "учит/понятно": 1,
+    "midi/stems": 5,
     "просят ещё такого": 4,
     "файлы/версия/проблемы": 2
    },
    "low": 2,
    "products": {
+    "Mystical Indian Percussion by KV Balakrishnan": 4,
+    "Black Friday Ambient Bundle – 10 packs for $15": 1,
+    "Black Friday Techno Bundle – 10 packs for 15": 2,
+    "Westwood Sounds Vol 3 – Maha Quest": 1,
+    "Black Friday Drum and Bass Bundle – 10 packs for $15": 1,
+    "Aylene – New Wave Trap Vocals": 1,
+    "Imaginate Element Series – Charta – Paper DnB": 1,
+    "Magnetic Mag x Black Octopus Sound – Elements of House – FREE PACK": 5,
+    "Organic Drum & Bass": 1,
+    "Dennis Sheperd Album Sample Pack": 1,
     "Monster Kicks V1": 1,
     "Acoustic Indie Rhythms": 1,
     "Breaks by AK & Andrew Applepie": 1,
@@ -1362,7 +1367,6 @@
     "Samsara Goa Trance by Blackwarp": 2,
     "Basement Freaks Presents Calcutta Bamboo": 1,
     "Live Electro Swing by High Step Society": 2,
-    "Mystical Indian Percussion by KV Balakrishnan": 2,
     "Basement Freaks Presents Middle East Guitars": 1,
     "Funk and Soul Starter Deck": 2,
     "Minimal Jump Up by Blackwarp": 1,
@@ -1421,7 +1425,6 @@
     "Deep Tech Mood": 1,
     "Melodic & Dark Techno 2": 1,
     "Free Indian Instrument Samples": 4,
-    "Magnetic Mag x Black Octopus Sound – Elements of House – FREE PACK": 4,
     "Hyperbits + Black Octopus Sound Collaboration FREE Pack": 3,
     "Event Horizon for John Bowen Solaris": 1,
     "Macrosurfing – 200 Serum Wavetables by Psymbionic": 1,
@@ -1448,19 +1451,7 @@
     "Pure Analog Sweeps IV": 1,
     "Melodic Techno Generation Vol 2 For Serum 2": 1,
     "Retrowave – Synthwave & 80s Retro": 1,
-    "Imaginate Elements Series – Aer – Anthemic Drum and Bass": 1,
-    "Drum and Bass Starter Deck": 1,
-    "Drift – Synthpop and Retrowave by Apex Audio": 1,
-    "Crisp Melodic Techno by Imaginate Sound": 1,
-    "Earthscapes by Amani Friend": 1,
-    "A New High – Vocals & Chops": 1,
-    "Transcending Vocals by Robbie Hutton": 1,
-    "Deep Tech Journey": 1,
-    "M4AS – Minimal and Techno V1": 1,
-    "SOR – Deep Organic Dirty": 1,
-    "RS – Deep Techno": 1,
-    "RS – Melodic Elements 05 – Analog Chords": 1,
-    "Tranquil Liquid DnB by Imaginate": 1
+    "Imaginate Elements Series – Aer – Anthemic Drum and Bass": 1
    }
   }
  ]
