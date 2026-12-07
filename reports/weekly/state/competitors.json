@@ -25,13 +25,13 @@
    "p": 2,
    "cmp": 0
   },
-  "trance-uplifting-drop-template": {
-   "t": "TRANCE UPLIFTING DROP TEMPLATE",
+  "modern-tech-house-vol-2": {
+   "t": "MODERN TECH HOUSE VOL. 2",
    "p": 2,
    "cmp": 0
   },
-  "modern-tech-house-vol-2": {
-   "t": "MODERN TECH HOUSE VOL. 2",
+  "trance-uplifting-drop-template": {
+   "t": "TRANCE UPLIFTING DROP TEMPLATE",
    "p": 2,
    "cmp": 0
   },
@@ -1539,6 +1539,166 @@
   }
  },
  "Cymatics": {
+  "bonsai-pro": {
+   "t": "BONSAI Pro",
+   "p": 25,
+   "cmp": 0
+  },
+  "bonsai": {
+   "t": "BONSAI",
+   "p": 15,
+   "cmp": 0
+  },
+  "xtract-pro": {
+   "t": "XTRACT Pro",
+   "p": 25,
+   "cmp": 0
+  },
+  "xtract": {
+   "t": "XTRACT",
+   "p": 15,
+   "cmp": 0
+  },
+  "whitney-vintage-drum-kit": {
+   "t": "Whitney - Vintage Drum Kit",
+   "p": 0,
+   "cmp": 0
+  },
+  "horizons-soul-midi": {
+   "t": "Horizons - Soul MIDI",
+   "p": 0,
+   "cmp": 0
+  },
+  "echoes-soul-midi": {
+   "t": "Echoes - Soul MIDI",
+   "p": 0,
+   "cmp": 0
+  },
+  "voyage-soul-midi": {
+   "t": "Voyage - Soul MIDI",
+   "p": 0,
+   "cmp": 0
+  },
+  "crackle-vinyl-tape": {
+   "t": "Crackle - Vinyl & Tape",
+   "p": 0,
+   "cmp": 0
+  },
+  "shimmer-hihat-midi": {
+   "t": "Shimmer - Hihat & MIDI",
+   "p": 0,
+   "cmp": 0
+  },
+  "pulse-percussion": {
+   "t": "Pulse - Percussion",
+   "p": 0,
+   "cmp": 0
+  },
+  "charm-ear-candy": {
+   "t": "Charm - Ear Candy",
+   "p": 0,
+   "cmp": 0
+  },
+  "lustre-drum-loops": {
+   "t": "Lustre - Drum Loops",
+   "p": 0,
+   "cmp": 0
+  },
+  "cipher-midi": {
+   "t": "Cipher - MIDI",
+   "p": 0,
+   "cmp": 0
+  },
+  "essence-melodies": {
+   "t": "Essence - Melodies",
+   "p": 0,
+   "cmp": 0
+  },
+  "project-one-production-suite-offer": {
+   "t": "PROJECT ONE - Production Suite",
+   "p": 297,
+   "cmp": 1170
+  },
+  "mystery-cyber-monday-cyber-edition": {
+   "t": "Mystery Cyber Monday - Cyber Edition",
+   "p": 25,
+   "cmp": 0
+  },
+  "mystery-cyber-monday-standard-edition": {
+   "t": "Mystery Cyber Monday - Standard Edition",
+   "p": 15,
+   "cmp": 0
+  },
+  "melodic-toolkit": {
+   "t": "Melodic Toolkit",
+   "p": 35,
+   "cmp": 141
+  },
+  "titan-platinum-expansion-offer": {
+   "t": "Titan: Platinum Expansion",
+   "p": 17,
+   "cmp": 67
+  },
+  "equinox-platinum-expansion-offer": {
+   "t": "EQUINOX - Platinum Expansion",
+   "p": 17,
+   "cmp": 67
+  },
+  "project-one-platinum-expansion-offer": {
+   "t": "PROJECT ONE - Platinum Expansion",
+   "p": 17,
+   "cmp": 67
+  },
+  "ghost-platinum-expansion-offer": {
+   "t": "GHOST - Platinum Expansion",
+   "p": 17,
+   "cmp": 67
+  },
+  "cyber-monday-gems-collection": {
+   "t": "Cyber Monday Gems Collection",
+   "p": 35,
+   "cmp": 440
+  },
+  "cyber-monday-mystery-collection": {
+   "t": "Cyber Monday Mystery Collection",
+   "p": 35,
+   "cmp": 0
+  },
+  "catalyst-midi": {
+   "t": "Catalyst - MIDI",
+   "p": 0,
+   "cmp": 0
+  },
+  "havoc-808s": {
+   "t": "Havoc - 808s",
+   "p": 0,
+   "cmp": 0
+  },
+  "surge-hihat-midi": {
+   "t": "Surge - Hihat & MIDI",
+   "p": 0,
+   "cmp": 0
+  },
+  "striker-percussion": {
+   "t": "Striker - Percussion",
+   "p": 0,
+   "cmp": 0
+  },
+  "monolith-ear-candy": {
+   "t": "Monolith - Ear Candy",
+   "p": 0,
+   "cmp": 0
+  },
+  "gridlock-drum-loops": {
+   "t": "Gridlock - Drum Loops",
+   "p": 0,
+   "cmp": 0
+  },
+  "overdrive-melodies": {
+   "t": "Overdrive - Melodies",
+   "p": 0,
+   "cmp": 0
+  },
   "ember-ear-candy": {
    "t": "Ember - Ear Candy",
    "p": 0,
@@ -2627,166 +2787,6 @@
   "breaker-pro": {
    "t": "BREAKER Pro",
    "p": 25,
-   "cmp": 0
-  },
-  "breaker": {
-   "t": "BREAKER",
-   "p": 0,
-   "cmp": 0
-  },
-  "archangel-pro": {
-   "t": "ARCHANGEL Pro",
-   "p": 35,
-   "cmp": 0
-  },
-  "archangel": {
-   "t": "ARCHANGEL",
-   "p": 15,
-   "cmp": 0
-  },
-  "slow-motion-pro": {
-   "t": "SLOW MOTION Pro",
-   "p": 35,
-   "cmp": 0
-  },
-  "slow-motion": {
-   "t": "SLOW MOTION",
-   "p": 15,
-   "cmp": 0
-  },
-  "onyx-plugin": {
-   "t": "ONYX",
-   "p": 15,
-   "cmp": 0
-  },
-  "onyx-pro": {
-   "t": "ONYX Pro",
-   "p": 35,
-   "cmp": 0
-  },
-  "boost-pro": {
-   "t": "BOOST Pro",
-   "p": 25,
-   "cmp": 0
-  },
-  "boost": {
-   "t": "BOOST",
-   "p": 0,
-   "cmp": 0
-  },
-  "wraith-pro": {
-   "t": "WRAITH Pro",
-   "p": 25,
-   "cmp": 0
-  },
-  "wraith": {
-   "t": "WRAITH",
-   "p": 0,
-   "cmp": 0
-  },
-  "filtermax-pro": {
-   "t": "FILTERMAX Pro",
-   "p": 35,
-   "cmp": 0
-  },
-  "filtermax": {
-   "t": "FILTERMAX",
-   "p": 15,
-   "cmp": 0
-  },
-  "rackz-max": {
-   "t": "RACKZ MAX",
-   "p": 47,
-   "cmp": 0
-  },
-  "rackz": {
-   "t": "RACKZ",
-   "p": 25,
-   "cmp": 0
-  },
-  "afterhours-max": {
-   "t": "AFTERHOURS MAX",
-   "p": 47,
-   "cmp": 0
-  },
-  "afterhours": {
-   "t": "AFTERHOURS",
-   "p": 25,
-   "cmp": 0
-  },
-  "mariachi-band-songs": {
-   "t": "MARIACHI Band Songs",
-   "p": 0,
-   "cmp": 0
-  },
-  "galaxy-pro": {
-   "t": "GALAXY Pro",
-   "p": 35,
-   "cmp": 0
-  },
-  "eq-4k": {
-   "t": "EQ-4K",
-   "p": 0,
-   "cmp": 0
-  },
-  "galaxy": {
-   "t": "GALAXY",
-   "p": 15,
-   "cmp": 0
-  },
-  "cm-570": {
-   "t": "CM-570",
-   "p": 0,
-   "cmp": 0
-  },
-  "buildup": {
-   "t": "BUILDUP",
-   "p": 0,
-   "cmp": 0
-  },
-  "infinity-vocals": {
-   "t": "Infinity - Vocals",
-   "p": 0,
-   "cmp": 0
-  },
-  "immortal-speed-house-melodies": {
-   "t": "Immortal - Speed House Melodies",
-   "p": 0,
-   "cmp": 0
-  },
-  "shade-euphoria-melodies": {
-   "t": "Shade - Euphoria Melodies",
-   "p": 0,
-   "cmp": 0
-  },
-  "fantasm-dnb-melodies": {
-   "t": "Fantasm - DnB Melodies",
-   "p": 0,
-   "cmp": 0
-  },
-  "element-one-shots-free": {
-   "t": "Element - One Shots",
-   "p": 0,
-   "cmp": 0
-  },
-  "essential-snare-collection-vol-1": {
-   "t": "Essential - Snare Collection Vol 1",
-   "p": 0,
-   "cmp": 0
-  },
-  "sessions-instrument-one-shots-free": {
-   "t": "Sessions - Instrument One Shots",
-   "p": 0,
-   "cmp": 0
-  },
-  "cyclone-ultimate-bass": {
-   "t": "Cyclone - Ultimate Bass",
-   "p": 0,
-   "cmp": 0
-  },
-  "empire-world-guitars": {
-   "t": "Empire - World Guitars",
-   "p": 0,
    "cmp": 0
   }
  }
