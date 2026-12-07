@@ -1,9 +1,9 @@
 {
- "date": "2026-11-30",
+ "date": "2026-12-07",
  "shops": [
   {
    "name": "Scraps Audio",
-   "catalog": 657,
+   "catalog": 658,
    "focus": 235,
    "fresh": [],
    "top": [
@@ -50,7 +50,7 @@
      "tpl": true
     },
     {
-     "r": 12,
+     "r": 13,
      "t": "No Hablo Español",
      "p": 19.95,
      "g": "melodic house",
@@ -78,14 +78,14 @@
      "tpl": true
     },
     {
-     "r": 19,
+     "r": 18,
      "t": "Waiting Outside",
      "p": 5,
      "g": "progressive house",
      "tpl": true
     },
     {
-     "r": 20,
+     "r": 19,
      "t": "Tech House Start Project",
      "p": 5,
      "g": "tech house",
@@ -133,7 +133,7 @@
   },
   {
    "name": "Cymatics",
-   "catalog": 510,
+   "catalog": 493,
    "focus": 1,
    "fresh": [],
    "top": [],
@@ -141,9 +141,16 @@
   },
   {
    "name": "Zenhiser",
-   "catalog": 716,
-   "focus": 345,
+   "catalog": 717,
+   "focus": 346,
    "fresh": [
+    {
+     "t": "Frazzle - Tech House",
+     "p": 60,
+     "g": "tech house",
+     "tpl": false,
+     "d": "2026-12-03"
+    },
     {
      "t": "PsyTechno",
      "p": 60,
@@ -157,13 +164,6 @@
      "g": "house",
      "tpl": false,
      "d": "2026-11-10"
-    },
-    {
-     "t": "Backroom - Tech House",
-     "p": 60,
-     "g": "tech house",
-     "tpl": false,
-     "d": "2026-11-05"
     }
    ],
    "top": [
@@ -287,23 +287,39 @@
      "tpl": false
     }
    ],
-   "newSince": []
+   "newSince": [
+    "Frazzle - Tech House"
+   ]
   },
   {
    "name": "Black Octopus",
    "catalog": 298,
-   "focus": 76,
+   "focus": 78,
    "fresh": [
     {
+     "t": "Black Friday Vocal Bundle – 10 packs for $15",
+     "p": 15,
+     "g": "house",
+     "tpl": false,
+     "d": ""
+    },
+    {
+     "t": "Black Friday Techno Bundle – 10 packs for 15",
+     "p": 15,
+     "g": "techno",
+     "tpl": false,
+     "d": ""
+    },
+    {
      "t": "Black Octopus Mega Vocal Bundle 2",
-     "p": 30,
+     "p": 249,
      "g": "house",
      "tpl": false,
      "d": ""
     },
     {
      "t": "Complete World Percussion",
-     "p": 30,
+     "p": 317.49,
      "g": "house",
      "tpl": false,
      "d": ""
@@ -317,7 +333,7 @@
     },
     {
      "t": "Soniqe Sound Bundle",
-     "p": 32.95,
+     "p": 136.8,
      "g": "tech house",
      "tpl": false,
      "d": ""
@@ -331,14 +347,14 @@
     },
     {
      "t": "GForce Oberheim Matrix-12",
-     "p": 83.99,
+     "p": 119.99,
      "g": "techno",
      "tpl": false,
      "d": ""
     },
     {
      "t": "Mainstage Techno Presets for Serum 2",
-     "p": 8.74,
+     "p": 34.95,
      "g": "techno",
      "tpl": false,
      "d": ""
@@ -359,29 +375,15 @@
     },
     {
      "t": "House Pop Vocals by Robbie Hutton",
-     "p": 8.74,
+     "p": 34.95,
      "g": "house",
-     "tpl": false,
-     "d": ""
-    },
-    {
-     "t": "Nightcall – Festival Deep House for Serum 2",
-     "p": 8.74,
-     "g": "deep house",
-     "tpl": false,
-     "d": ""
-    },
-    {
-     "t": "Deep House for Serum 2",
-     "p": 7.49,
-     "g": "deep house",
      "tpl": false,
      "d": ""
     }
    ],
    "top": [
     {
-     "r": 11,
+     "r": 12,
      "t": "Magnetic Mag x Black Octopus Sound – Elements of House – FREE PACK",
      "p": 0,
      "g": "house",
@@ -409,7 +411,7 @@
      "tpl": false
     },
     {
-     "r": 32,
+     "r": 30,
      "t": "Leviathan 5 – LEAKED Samples & Serum2 Presets",
      "p": 0,
      "g": "house",
@@ -418,360 +420,130 @@
     {
      "r": 36,
      "t": "Vocal Atmospheres by Cory Friesenhan",
-     "p": 7.49,
+     "p": 29.95,
      "g": "deep house",
      "tpl": false
     },
     {
      "r": 44,
      "t": "Deep India",
-     "p": 11.24,
+     "p": 44.95,
      "g": "deep house",
      "tpl": false
     },
     {
      "r": 46,
      "t": "Delicious House Drums & Loops by Bound to Divide",
-     "p": 4.99,
+     "p": 19.95,
      "g": "house",
      "tpl": false
     },
     {
      "r": 47,
      "t": "Tribal & African Percussion",
-     "p": 7.49,
+     "p": 29.95,
      "g": "house",
      "tpl": false
     },
     {
      "r": 59,
      "t": "Ilkay Sencan’s Secret LAB Vol.1",
-     "p": 8.74,
+     "p": 34.95,
      "g": "house",
      "tpl": false
     },
     {
      "r": 61,
      "t": "Basement Freaks Funk Legends",
-     "p": 8.74,
+     "p": 34.95,
      "g": "house",
      "tpl": false
     },
     {
      "r": 67,
      "t": "Zara Taylor In Pieces – Vocal Samples",
-     "p": 12.49,
+     "p": 49.95,
      "g": "progressive house",
      "tpl": false
     },
     {
      "r": 72,
      "t": "Crisp Melodic Techno by Imaginate Sound",
-     "p": 8.74,
+     "p": 34.95,
      "g": "melodic techno",
      "tpl": false
     },
     {
      "r": 73,
      "t": "Just Organic Shakers",
-     "p": 4.49,
+     "p": 17.95,
      "g": "deep house",
      "tpl": false
     },
     {
-     "r": 78,
+     "r": 77,
      "t": "Complete World Percussion",
-     "p": 30,
+     "p": 317.49,
      "g": "house",
      "tpl": false
     },
     {
      "r": 84,
      "t": "Blackwarp – Bass House Vol 1",
-     "p": 9.99,
+     "p": 39.95,
      "g": "house",
      "tpl": false
     },
     {
      "r": 85,
      "t": "Aftershock Tech House by Blackwarp",
-     "p": 8.74,
+     "p": 34.95,
      "g": "tech house",
      "tpl": false
     },
     {
      "r": 89,
      "t": "Warm Melodic House by Bound To Divide",
-     "p": 4.99,
+     "p": 19.95,
      "g": "melodic house",
      "tpl": false
     },
     {
      "r": 98,
      "t": "Bigroom Rave Techno Vol 1",
-     "p": 8.74,
+     "p": 34.95,
      "g": "techno",
      "tpl": false
     },
     {
-     "r": 100,
+     "r": 99,
      "t": "Enchanted Thailand & Burma by David Starfire",
-     "p": 9.99,
+     "p": 39.95,
      "g": "house",
      "tpl": false
     }
    ],
    "newSince": [
-    "Complete World Percussion"
+    "Black Friday Vocal Bundle – 10 packs for $15",
+    "Black Friday Techno Bundle – 10 packs for 15"
    ]
   },
   {
    "name": "ADSR Sounds",
-   "catalog": 300,
-   "focus": 57,
-   "fresh": [
-    {
-     "t": "ECHOES: Melodic Deep House Vol. 1 – Euphoric Synth Loops, Pulsating Basslines & Songstarter Kits",
-     "p": 11,
-     "g": "deep house",
-     "tpl": false,
-     "d": ""
-    },
-    {
-     "t": "Outsider House – Melancholic Synth Loops, Raw Underground Drums & Psychedelic Textures",
-     "p": 7,
-     "g": "house",
-     "tpl": false,
-     "d": ""
-    },
-    {
-     "t": "EDM Kick Arsenal – 333 Festival-Ready 128 BPM Kick Drum One-Shots for EDM, Big Room & House",
-     "p": 24.75,
-     "g": "house",
-     "tpl": false,
-     "d": ""
-    },
-    {
-     "t": "Dub Tech House – Hypnotic Sub Basslines, Rolling Dub Drums, Songstarter Kits & MIDI",
-     "p": 11,
-     "g": "tech house",
-     "tpl": false,
-     "d": ""
-    },
-    {
-     "t": "SOR Techno Percussion – 124 BPM Deep Rhythmic Grooves & Low-End Percussion Loops",
-     "p": 8.48,
-     "g": "techno",
-     "tpl": false,
-     "d": ""
-    },
-    {
-     "t": "DIAMONDS: Melodic Deep House (incl. Vocals) – Lush Synth Loops, Female Vocal Toplines & Songstarter Kits",
-     "p": 11,
-     "g": "deep house",
-     "tpl": false,
-     "d": ""
-    },
-    {
-     "t": "Techno Peak Time Tools – DSP-Synthesized 136 BPM Drum Loops, Tuned Kick Rumbles & Percussion",
-     "p": 8.49,
-     "g": "techno",
-     "tpl": false,
-     "d": ""
-    },
-    {
-     "t": "What About: Huba Afro House Vocals – Authentic African Vocal Chants, Harmonies & Construction Kits",
-     "p": 11.96,
-     "g": "afro house",
-     "tpl": false,
-     "d": ""
-    },
-    {
-     "t": "Baganda – Afro Melodic House Serum 2 Presets – 95 Organic Bass, Lead & Atmospheric Patches",
-     "p": 9.99,
-     "g": "melodic house",
-     "tpl": false,
-     "d": ""
-    },
-    {
-     "t": "Substance Techno – 140 BPM Dark Club Drums, Driving Basslines, Synth Phrases & MIDI",
-     "p": 16.98,
-     "g": "techno",
-     "tpl": false,
-     "d": ""
-    },
-    {
-     "t": "Constellation – Techno Serum Presets – 100 Peak-Time & Driving Techno Patches for Xfer Serum",
-     "p": 12.5,
-     "g": "techno",
-     "tpl": false,
-     "d": ""
-    },
-    {
-     "t": "Hardcore Kick Arsenal – High-Impact Hardcore, Gabber, Hard Dance & Hard Techno Kick One-Shots",
-     "p": 24.75,
-     "g": "techno",
-     "tpl": false,
-     "d": ""
-    }
-   ],
-   "top": [
-    {
-     "r": 8,
-     "t": "ADSR 20 Designers for 2020 – OST AUDIO",
-     "p": 0,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 14,
-     "t": "ADSR 20 Designers for 2020 – MODE AUDIO",
-     "p": 0,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 16,
-     "t": "ADSR 20 Designers for 2020 – RESONANCE SOUND",
-     "p": 0,
-     "g": "techno",
-     "tpl": false
-    },
-    {
-     "r": 17,
-     "t": "ADSR 20 Designers for 2020 – AUBIT SOUND",
-     "p": 0,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 18,
-     "t": "ADSR 20 Designers for 2020 – SAMPLESTAR",
-     "p": 0,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 19,
-     "t": "ADSR 20 Designers for 2020 – NEW NATION & THEDRUMBANK",
-     "p": 0,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 20,
-     "t": "ADSR 20 Designers for 2020 – RED SOUNDS",
-     "p": 0,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 23,
-     "t": "ADSR 20 Designers for 2020 – SEVEN SOUNDS",
-     "p": 0,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 24,
-     "t": "ADSR 20 Designers for 2020 – AUDENTITY RECORDS",
-     "p": 0,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 26,
-     "t": "ADSR 20 Designers for 2020 – NUT.FM",
-     "p": 0,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 29,
-     "t": "ADSR 20 Designers for 2020 – TOUCH LOOPS",
-     "p": 0,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 30,
-     "t": "ADSR 20 Designers for 2020 – UNMÜTE",
-     "p": 0,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 32,
-     "t": "Melbourne Anthems Demo – Free Massive Presets",
-     "p": 0,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 37,
-     "t": "NI Massive Wobble Madness Demo – Free Massive Presets",
-     "p": 0,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 47,
-     "t": "Techno Essentials Demo – Free Massive Presets",
-     "p": 0,
-     "g": "techno",
-     "tpl": false
-    },
-    {
-     "r": 51,
-     "t": "Tunecraft Deep House Elements Vol.1 Demo – Free Massive Presets",
-     "p": 0,
-     "g": "deep house",
-     "tpl": false
-    },
-    {
-     "r": 56,
-     "t": "Electro Dubstation Demo – Free Massive Presets",
-     "p": 0,
-     "g": "progressive house",
-     "tpl": false
-    },
-    {
-     "r": 70,
-     "t": "3300 Presets – Anniversary BUNDLE",
-     "p": 25,
-     "g": "deep house",
-     "tpl": false
-    },
-    {
-     "r": 74,
-     "t": "Electro Dubstation Vol 2 Demo – Free Massive Presets",
-     "p": 0,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 89,
-     "t": "Echo Sound Works CODA",
-     "p": 12.5,
-     "g": "house",
-     "tpl": false
-    }
-   ],
-   "newSince": [
-    "ECHOES: Melodic Deep House Vol. 1 – Euphoric Synth Loops, Pulsating Basslines & Songstarter Kits",
-    "Outsider House – Melancholic Synth Loops, Raw Underground Drums & Psychedelic Textures",
-    "EDM Kick Arsenal – 333 Festival-Ready 128 BPM Kick Drum One-Shots for EDM, Big Room & House",
-    "Dub Tech House – Hypnotic Sub Basslines, Rolling Dub Drums, Songstarter Kits & MIDI",
-    "SOR Techno Percussion – 124 BPM Deep Rhythmic Grooves & Low-End Percussion Loops",
-    "DIAMONDS: Melodic Deep House (incl. Vocals) – Lush Synth Loops, Female Vocal Toplines & Songstarter Kits",
-    "Techno Peak Time Tools – DSP-Synthesized 136 BPM Drum Loops, Tuned Kick Rumbles & Percussion"
-   ]
+   "error": "сайт ограничил доступ (не обходим)"
   },
   {
    "name": "Sample Tools by Cr2",
-   "catalog": 132,
-   "focus": 50,
+   "catalog": 136,
+   "focus": 51,
    "fresh": [
+    {
+     "t": "DARK DRILL",
+     "p": 19.99,
+     "g": "house",
+     "tpl": false,
+     "d": ""
+    },
     {
      "t": "ECHOES | Full Pack",
      "p": 19.99,
@@ -846,13 +618,6 @@
      "t": "DIAMONDS: Melodic Deep House (incl Vocals)",
      "p": 1.99,
      "g": "deep house",
-     "tpl": false,
-     "d": ""
-    },
-    {
-     "t": "Bass Hits & Loops",
-     "p": 1.99,
-     "g": "melodic techno",
      "tpl": false,
      "d": ""
     }
@@ -1041,7 +806,7 @@
      "tpl": false
     },
     {
-     "r": 49,
+     "r": 48,
      "t": "Full Pack",
      "p": 19.99,
      "g": "house",
@@ -1105,30 +870,30 @@
     },
     {
      "r": 63,
+     "t": "90s US Deep House | Full Pack",
+     "p": 4.99,
+     "g": "deep house",
+     "tpl": false
+    },
+    {
+     "r": 64,
      "t": "Full Pack",
      "p": 7.99,
      "g": "house",
      "tpl": false
     },
     {
-     "r": 64,
+     "r": 65,
      "t": "Full Pack",
      "p": 23.99,
      "g": "tech house",
      "tpl": false
     },
     {
-     "r": 65,
+     "r": 66,
      "t": "Full Pack",
      "p": 19.99,
      "g": "techno",
-     "tpl": false
-    },
-    {
-     "r": 66,
-     "t": "90s US Deep House | Full Pack",
-     "p": 4.99,
-     "g": "deep house",
      "tpl": false
     },
     {
@@ -1204,22 +969,22 @@
     {
      "r": 81,
      "t": "Full Pack",
-     "p": 19.99,
-     "g": "deep house",
+     "p": 4.99,
+     "g": "techno",
      "tpl": false
     },
     {
      "r": 82,
      "t": "Full Pack",
      "p": 19.99,
-     "g": "house",
+     "g": "deep house",
      "tpl": false
     },
     {
      "r": 83,
      "t": "Full Pack",
-     "p": 4.99,
-     "g": "techno",
+     "p": 19.99,
+     "g": "house",
      "tpl": false
     },
     {
@@ -1293,7 +1058,9 @@
      "tpl": false
     }
    ],
-   "newSince": []
+   "newSince": [
+    "DARK DRILL"
+   ]
   }
  ],
  "seen": {
@@ -1880,6 +1647,7 @@
   "Production Music Live|massive-presets-vol-1-deep-house": 1,
   "Production Music Live|deep-premium-vol-1-drum-sample-pack-ableton-project-midis": 1,
   "Cymatics|infinity-house-samplepack": 1,
+  "Zenhiser|frazzle-tech-house-sample-pack": 1,
   "Zenhiser|psytechno-sample-pack": 1,
   "Zenhiser|legacy-machines-vol1-low-tones-sample-pack": 1,
   "Zenhiser|backroom-tech-house-sample-pack": 1,
@@ -2225,6 +1993,8 @@
   "Zenhiser|pure-house-snares-claps-samples": 1,
   "Zenhiser|berlin-house-grooves-01": 1,
   "Zenhiser|total-club-kick-drum-samples": 1,
+  "Black Octopus|467568": 1,
+  "Black Octopus|467457": 1,
   "Black Octopus|420438": 1,
   "Black Octopus|106659": 1,
   "Black Octopus|496135": 1,
@@ -2301,63 +2071,7 @@
   "Black Octopus|368846": 1,
   "Black Octopus|367314": 1,
   "Black Octopus|368438": 1,
-  "ADSR Sounds|2330413": 1,
-  "ADSR Sounds|2332262": 1,
-  "ADSR Sounds|2329468": 1,
-  "ADSR Sounds|2330408": 1,
-  "ADSR Sounds|2331489": 1,
-  "ADSR Sounds|2330402": 1,
-  "ADSR Sounds|2331600": 1,
-  "ADSR Sounds|2331749": 1,
-  "ADSR Sounds|2329610": 1,
-  "ADSR Sounds|2331490": 1,
-  "ADSR Sounds|2329616": 1,
-  "ADSR Sounds|2329471": 1,
-  "ADSR Sounds|2330396": 1,
-  "ADSR Sounds|2329617": 1,
-  "ADSR Sounds|2330324": 1,
-  "ADSR Sounds|2329618": 1,
-  "ADSR Sounds|2329478": 1,
-  "ADSR Sounds|2329473": 1,
-  "ADSR Sounds|2330015": 1,
-  "ADSR Sounds|2330013": 1,
-  "ADSR Sounds|2328886": 1,
-  "ADSR Sounds|2329470": 1,
-  "ADSR Sounds|2328574": 1,
-  "ADSR Sounds|2328804": 1,
-  "ADSR Sounds|2328943": 1,
-  "ADSR Sounds|2328972": 1,
-  "ADSR Sounds|2328698": 1,
-  "ADSR Sounds|2328233": 1,
-  "ADSR Sounds|2328697": 1,
-  "ADSR Sounds|2328346": 1,
-  "ADSR Sounds|2325665": 1,
-  "ADSR Sounds|2325675": 1,
-  "ADSR Sounds|2327786": 1,
-  "ADSR Sounds|2327682": 1,
-  "ADSR Sounds|2326942": 1,
-  "ADSR Sounds|2327522": 1,
-  "ADSR Sounds|2325674": 1,
-  "ADSR Sounds|2326535": 1,
-  "ADSR Sounds|2326656": 1,
-  "ADSR Sounds|2325649": 1,
-  "ADSR Sounds|2325175": 1,
-  "ADSR Sounds|2325587": 1,
-  "ADSR Sounds|2324487": 1,
-  "ADSR Sounds|2325059": 1,
-  "ADSR Sounds|2319383": 1,
-  "ADSR Sounds|2324741": 1,
-  "ADSR Sounds|2324489": 1,
-  "ADSR Sounds|2325426": 1,
-  "ADSR Sounds|2325418": 1,
-  "ADSR Sounds|2324493": 1,
-  "ADSR Sounds|2324739": 1,
-  "ADSR Sounds|2325137": 1,
-  "ADSR Sounds|2319399": 1,
-  "ADSR Sounds|2324725": 1,
-  "ADSR Sounds|2324492": 1,
-  "ADSR Sounds|2324727": 1,
-  "ADSR Sounds|2324721": 1,
+  "Sample Tools by Cr2|1116123": 1,
   "Sample Tools by Cr2|1085494": 1,
   "Sample Tools by Cr2|1085476": 1,
   "Sample Tools by Cr2|885359": 1,
@@ -2411,43 +2125,43 @@
  },
  "byGenre": {
   "techno": {
-   "n": 232,
+   "n": 215,
    "tpl": 27,
-   "med": 34,
+   "med": 37,
    "medTpl": 32
   },
   "tech house": {
-   "n": 174,
+   "n": 166,
    "tpl": 64,
    "med": 20,
    "medTpl": 15
   },
   "house": {
-   "n": 241,
+   "n": 228,
    "tpl": 56,
-   "med": 29.99,
+   "med": 30,
    "medTpl": 19.9
   },
   "melodic techno": {
-   "n": 132,
+   "n": 131,
    "tpl": 39,
    "med": 40,
    "medTpl": 57
   },
   "deep house": {
-   "n": 106,
+   "n": 101,
    "tpl": 26,
-   "med": 30,
+   "med": 32,
    "medTpl": 14.9
   },
   "afro house": {
-   "n": 34,
-   "tpl": 11,
-   "med": 40,
+   "n": 27,
+   "tpl": 10,
+   "med": 57,
    "medTpl": 67
   },
   "melodic house": {
-   "n": 106,
+   "n": 104,
    "tpl": 38,
    "med": 47,
    "medTpl": 47
@@ -2477,8 +2191,8 @@
   },
   {
    "t": "Melodic Techno Presets",
-   "p": 4.5,
-   "was": 9,
+   "p": 9,
+   "was": null,
    "g": "melodic techno",
    "rating": 0,
    "reviews": 0,
@@ -2486,8 +2200,8 @@
   },
   {
    "t": "Pitch",
-   "p": 12,
-   "was": 24,
+   "p": 24,
+   "was": null,
    "g": "techno",
    "rating": 0,
    "reviews": 0,
@@ -2495,8 +2209,8 @@
   },
   {
    "t": "Mutualism",
-   "p": 12,
-   "was": 24,
+   "p": 24,
+   "was": null,
    "g": "techno",
    "rating": 0,
    "reviews": 0,
@@ -2504,8 +2218,8 @@
   },
   {
    "t": "Intricate",
-   "p": 12,
-   "was": 24,
+   "p": 24,
+   "was": null,
    "g": "techno",
    "rating": 0,
    "reviews": 0,
@@ -2513,17 +2227,17 @@
   },
   {
    "t": "Infinity",
-   "p": 12,
-   "was": 24,
-   "g": "tech house",
+   "p": 24,
+   "was": null,
+   "g": "techno",
    "rating": 0,
    "reviews": 0,
    "url": "https://solid-sound.net/product/infinity/"
   },
   {
    "t": "Kratos",
-   "p": 12,
-   "was": 24,
+   "p": 24,
+   "was": null,
    "g": "techno",
    "rating": 0,
    "reviews": 0,
@@ -2531,8 +2245,8 @@
   },
   {
    "t": "Protos",
-   "p": 12,
-   "was": 24,
+   "p": 24,
+   "was": null,
    "g": "techno",
    "rating": 0,
    "reviews": 0,
@@ -2544,120 +2258,99 @@
    "t": "Melodic Techno Presets",
    "g": "melodic techno",
    "kind": "пресеты",
-   "eur": 4.5,
-   "wasEur": 9,
-   "usd": 4.73,
+   "eur": 9,
+   "wasEur": null,
+   "usd": 9.45,
    "med": 40,
    "now": {
-    "r": 0.12,
-    "v": "дёшево"
-   },
-   "full": {
     "r": 0.24,
     "v": "дёшево"
-   }
+   },
+   "full": null
   },
   {
    "t": "Pitch",
    "g": "techno",
    "kind": "шаблон",
-   "eur": 12,
-   "wasEur": 24,
-   "usd": 12.6,
+   "eur": 24,
+   "wasEur": null,
+   "usd": 25.2,
    "med": 32,
    "now": {
-    "r": 0.39,
-    "v": "дёшево"
-   },
-   "full": {
     "r": 0.79,
     "v": "в рынке"
-   }
+   },
+   "full": null
   },
   {
    "t": "Mutualism",
    "g": "techno",
    "kind": "шаблон",
-   "eur": 12,
-   "wasEur": 24,
-   "usd": 12.6,
+   "eur": 24,
+   "wasEur": null,
+   "usd": 25.2,
    "med": 32,
    "now": {
-    "r": 0.39,
-    "v": "дёшево"
-   },
-   "full": {
     "r": 0.79,
     "v": "в рынке"
-   }
+   },
+   "full": null
   },
   {
    "t": "Intricate",
    "g": "techno",
    "kind": "шаблон",
-   "eur": 12,
-   "wasEur": 24,
-   "usd": 12.6,
+   "eur": 24,
+   "wasEur": null,
+   "usd": 25.2,
    "med": 32,
    "now": {
-    "r": 0.39,
-    "v": "дёшево"
-   },
-   "full": {
     "r": 0.79,
     "v": "в рынке"
-   }
+   },
+   "full": null
   },
   {
    "t": "Infinity",
-   "g": "tech house",
+   "g": "techno",
    "kind": "шаблон",
-   "eur": 12,
-   "wasEur": 24,
-   "usd": 12.6,
-   "med": 15,
+   "eur": 24,
+   "wasEur": null,
+   "usd": 25.2,
+   "med": 32,
    "now": {
-    "r": 0.84,
+    "r": 0.79,
     "v": "в рынке"
    },
-   "full": {
-    "r": 1.68,
-    "v": "дорого"
-   }
+   "full": null
   },
   {
    "t": "Kratos",
    "g": "techno",
    "kind": "шаблон",
-   "eur": 12,
-   "wasEur": 24,
-   "usd": 12.6,
+   "eur": 24,
+   "wasEur": null,
+   "usd": 25.2,
    "med": 32,
    "now": {
-    "r": 0.39,
-    "v": "дёшево"
-   },
-   "full": {
     "r": 0.79,
     "v": "в рынке"
-   }
+   },
+   "full": null
   },
   {
    "t": "Protos",
    "g": "techno",
    "kind": "шаблон",
-   "eur": 12,
-   "wasEur": 24,
-   "usd": 12.6,
+   "eur": 24,
+   "wasEur": null,
+   "usd": 25.2,
    "med": 32,
    "now": {
-    "r": 0.39,
-    "v": "дёшево"
-   },
-   "full": {
     "r": 0.79,
     "v": "в рынке"
-   }
+   },
+   "full": null
   }
  ]
 }
