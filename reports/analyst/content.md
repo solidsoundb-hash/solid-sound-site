@@ -1,4 +1,4 @@
-# Контент конкурентов и авторов ниши — 2026-11-30 05:26 UTC (run)
+# Контент конкурентов и авторов ниши — 2026-12-07 05:28 UTC (run)
 
 Публичные блоги (последние статьи) и YouTube (лента канала: просмотры и лайки — публичные). Тема = боль из pain-watch. Без имён людей.
 
@@ -25,7 +25,7 @@
 
 | Дата | Статья | Формат | Тема (боль) | Слов | Подзаг. | Карт. | Аудио | Видео |
 |---|---|---|---|---|---|---|---|---|
-| 2026-11-28 | [Black Friday & Cyber Monday 2026: Every Production Music Live Deal in One List](https://www.productionmusiclive.com/blogs/news/black-friday-cyber-monday-2026-deals) | новости/релиз/реклама | — | 1431 | 10 | 0 | 0 | 0 |
+| 2026-11-28 | [End of Year Sale 2026: Every Production Music Live Deal in One List](https://www.productionmusiclive.com/blogs/news/end-of-year-sale-2026-deals) | новости/релиз/реклама | — | 1475 | 10 | 0 | 0 | 0 |
 | 2026-11-15 | [How to Sidechain Your Bass Properly (Free Max for Live Volume Ducker)](https://www.productionmusiclive.com/blogs/news/how-to-sidechain-your-bass-volume-ducker) | гайд / how-to | Кик и бас мешают друг другу, сайдчейн | 561 | 9 | 8 | 0 | 0 |
 | 2026-11-14 | [Free Ableton Template Afro House - Pierre Johnson - Vibey](https://www.productionmusiclive.com/blogs/news/free-ableton-template-afro-house-pierre-johnson-vibey) | другое | Ableton и DAW: роутинг, CPU, рабочий процесс | 659 | 8 | 4 | 0 | 0 |
 | 2026-10-26 | [13 Melodic House Sounds That Make Your Track](https://www.productionmusiclive.com/blogs/news/melodic-house-sounds) | «N ошибок / советов» | — | 807 | 17 | 5 | 0 | 0 |
@@ -61,13 +61,13 @@
 
 ## Black Octopus
 
-- Блог: статей много, разобрал 8: медиана 449 слов, картинок 4, с аудио 0, с видео 0.
+- Блог: статей много, разобрал 8: медиана 465 слов, картинок 4, с аудио 0, с видео 0.
 
 | Дата | Статья | Формат | Тема (боль) | Слов | Подзаг. | Карт. | Аудио | Видео |
 |---|---|---|---|---|---|---|---|---|
 | 2026-11-16 | [Black Friday Ambient Week! 10 packs for $15!](https://blackoctopus-sound.com/black-friday-ambient-week-10-packs-for-15/) | новости/релиз/реклама | — | 107 | 0 | 1 | 0 | 0 |
-| 2026-11-02 | [Win a Sequential Fourm this Black Friday at Black Octopus Sound!](https://blackoctopus-sound.com/win-a-sequential-fourm-this-black-friday-at-black-octopus-sound/) | новости/релиз/реклама | — | 449 | 0 | 0 | 0 | 0 |
-| 2026-11-02 | [The Black Friday Megalist 2026 – All sales in one place + win a FREE Sequential Fourm.](https://blackoctopus-sound.com/the-black-friday-megalist-2026-all-sales-in-one-place-win-a-free-sequential-fourm/) | новости/релиз/реклама | — | 187 | 15 | 20 | 0 | 0 |
+| 2026-11-02 | [Win a Sequential Fourm this Black Friday at Black Octopus Sound!](https://blackoctopus-sound.com/win-a-sequential-fourm-this-black-friday-at-black-octopus-sound/) | новости/релиз/реклама | — | 465 | 1 | 0 | 0 | 0 |
+| 2026-11-02 | [The Black Friday Megalist 2026 – All sales in one place + win a FREE Sequential Fourm.](https://blackoctopus-sound.com/the-black-friday-megalist-2026-all-sales-in-one-place-win-a-free-sequential-fourm/) | новости/релиз/реклама | — | 150 | 13 | 16 | 0 | 0 |
 | 2026-06-11 | [Kisnou](https://blackoctopus-sound.com/kisnou/) | интервью / артист | — | 613 | 4 | 3 | 0 | 0 |
 | 2026-05-26 | [Behind the Octopus: Interview with Toby](https://blackoctopus-sound.com/behind-the-octopus-interview-with-toby/) | другое | — | 1065 | 2 | 3 | 0 | 0 |
 | 2026-04-26 | [Behind the Octopus: Interview with Steve](https://blackoctopus-sound.com/behind-the-octopus-interview-with-steve/) | другое | — | 1079 | 2 | 4 | 0 | 0 |
@@ -91,7 +91,7 @@
 | 2025-11-27 | [Unlock Infinite Chord Progressions with Cthulhu VST](https://www.adsrsounds.com/music-theory-tutorials/unlock-infinite-chord-progressions-with-cthulhu-vst/) | другое | Мелодия и гармония: аккорды, тональность | 1372 | 7 | 4 | 0 | 1 |
 | 2025-11-27 | [Stuck in a 4-Bar Loop? Stop Clicking and Start “Performing” Your Arrangement](https://www.adsrsounds.com/ableton-live-tutorials/stuck-in-a-4-bar-loop-stop-clicking-and-start-performing-your-arrangement/) | боль → решение («Stuck in…? Stop…») | Аранжировка: структура, брейк, дроп, переходы | 727 | 5 | 3 | 0 | 1 |
 
-- YouTube: ❌ ссылки на YouTube на главной нет
+- YouTube: ❌ ждёт ключ YOUTUBE_KEY (бесплатный, YouTube Data API; robots.txt YouTube закрывает ленты)
 
 ## Sample Tools by Cr2
 
@@ -112,18 +112,18 @@
 
 ## Attack Magazine (автор ниши)
 
-- Блог: статей много, разобрал 8: медиана 911 слов, картинок 16, с аудио 1, с видео 1.
+- Блог: статей много, разобрал 8: медиана 911 слов, картинок 18, с аудио 1, с видео 1.
 
 | Дата | Статья | Формат | Тема (боль) | Слов | Подзаг. | Карт. | Аудио | Видео |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-03 | [Ten of the Best Drum Machine Firmware Mods](https://www.attackmagazine.com/reviews/the-best/ten-of-the-best-drum-machine-firmware-mods/) | подборка / обзор | Барабаны и грув: хэты, перкуссия, свинг | 1818 | 12 | 24 | 0 | 10 |
+| 2026-12-03 | [fabric Records Launches New Residents Series](https://www.attackmagazine.com/news/fabric-records-launches-new-residents-series/) | новости/релиз/реклама | — | 805 | 5 | 15 | 0 | 0 |
+| 2026-12-02 | [Make Music From Maps With A Stranger Abroad](https://www.attackmagazine.com/news/make-music-from-maps-with-a-stranger-abroad/) | другое | — | 824 | 6 | 18 | 0 | 0 |
+| 2026-11-30 | [Not Afraid To Brick: How Serum Ended Up Running On A Cheap Chinese Synth](https://www.attackmagazine.com/features/long-read/not-afraid-to-brick-how-serum-ended-up-running-on-a-cheap-chinese-synth/) | другое | Саунд-дизайн: как сделать этот звук, синт, пресет | 1727 | 8 | 20 | 0 | 0 |
 | 2026-11-27 | [Black Friday 2026: The Deals Worth Your Time](https://www.attackmagazine.com/news/black-friday-2026-the-deals-worth-your-time/) | новости/релиз/реклама | — | 911 | 2 | 14 | 0 | 0 |
 | 2026-11-27 | [LANDR, Reason Studios & Synchro Arts Launch Black Friday Sales](https://www.attackmagazine.com/news/landr-reason-studios-synchro-arts-launch-black-friday-sales/) | новости/релиз/реклама | — | 486 | 2 | 17 | 0 | 0 |
 | 2026-11-26 | [CRSSD Festival Announces Lineup For Spring 2027 Edition](https://www.attackmagazine.com/news/crssd-festival-announces-lineup-for-spring-2027-edition/) | новости/релиз/реклама | — | 791 | 3 | 16 | 0 | 0 |
 | 2026-11-24 | [Cassiopeia Production Suite 1 Bundle](https://www.attackmagazine.com/reviews/gear-software/cassiopeia-production-suite-1-bundle/) | новости/релиз/реклама | — | 1926 | 7 | 23 | 1 | 0 |
-| 2026-11-23 | [Davyboi: “Your Problems Are Someone Else’s Dreams”](https://www.attackmagazine.com/features/introducing/davyboi-your-problems-are-someone-elses-dreams/) | другое | — | 1371 | 19 | 15 | 0 | 0 |
-| 2026-11-20 | [“You Don’t Belong Here”: How Rane Got Into Turntablism](https://www.attackmagazine.com/features/interview/you-dont-belong-here-how-rane-got-into-turntablism/) | интервью / артист | — | 2159 | 2 | 18 | 0 | 0 |
-| 2026-11-20 | [Mntra Releases Living Sky, A GPU-powered Spatial Mixing Engine And Reverb](https://www.attackmagazine.com/news/mntra-releases-living-sky-a-gpu-powered-spatial-mixing-engine-and-reverb/) | новости/релиз/реклама | Пространство: ревер, ширина, стерео, фаза | 454 | 3 | 0 | 0 | 1 |
-| 2026-11-17 | [Dave Seaman](https://www.attackmagazine.com/features/top-tracks/dave-seaman-a-lifelong-obsession-with-synth-music/) | интервью / артист | — | 733 | 2 | 16 | 0 | 0 |
 
 - YouTube: ❌ ждёт ключ YOUTUBE_KEY (бесплатный, YouTube Data API; robots.txt YouTube закрывает ленты)
 
@@ -156,15 +156,15 @@
 | Формат | Статей | Медиана слов |
 |---|---|---|
 | гайд / how-to | 17 | 2022 |
-| новости/релиз/реклама | 14 | 454 |
-| другое | 11 | 1065 |
+| новости/релиз/реклама | 14 | 486 |
+| другое | 12 | 1065 |
 | «N ошибок / советов» | 10 | 807 |
-| интервью / артист | 5 | 613 |
-| подборка / обзор | 3 | 156 |
+| подборка / обзор | 4 | 1818 |
+| интервью / артист | 3 | 124 |
 | разбор трека / «как у X» | 2 | 1950 |
 | боль → решение («Stuck in…? Stop…») | 2 | 727 |
 
-**Темы (боли), о которых уже пишут и снимают:** Саунд-дизайн: как сделать этот звук, синт, пресет 9 · Ableton и DAW: роутинг, CPU, рабочий процесс 8 · Права на сэмплы, royalty-free, лицензия 2 · Барабаны и грув: хэты, перкуссия, свинг 2 · Аранжировка: структура, брейк, дроп, переходы 2 · Пространство: ревер, ширина, стерео, фаза 2 · Кик и бас мешают друг другу, сайдчейн 1 · Мастеринг сам / цепочка мастеринга 1 · Грязный низ, саб, бас гудит 1 · Мелодия и гармония: аккорды, тональность 1 · Вокал: обработка, сидит в миксе 1
+**Темы (боли), о которых уже пишут и снимают:** Саунд-дизайн: как сделать этот звук, синт, пресет 10 · Ableton и DAW: роутинг, CPU, рабочий процесс 8 · Барабаны и грув: хэты, перкуссия, свинг 3 · Права на сэмплы, royalty-free, лицензия 2 · Аранжировка: структура, брейк, дроп, переходы 2 · Кик и бас мешают друг другу, сайдчейн 1 · Мастеринг сам / цепочка мастеринга 1 · Грязный низ, саб, бас гудит 1 · Мелодия и гармония: аккорды, тональность 1 · Вокал: обработка, сидит в миксе 1 · Пространство: ревер, ширина, стерео, фаза 1
 
 _Сравнить с `reports/analyst/pains.md`: боль есть у клиентов, а контента по ней мало — это наша тема._
 
