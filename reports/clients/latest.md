@@ -1,4 +1,4 @@
-# Поиск клиентов — 2026-12-06 (ступень 3)
+# Поиск клиентов — 2026-12-07 (ступень 3)
 
 _Робот «Поиск клиентов» (Аналитик). Портрет клиента — `docs/customer-avatar.md`. Робот только читает; отвечать вручную, сначала польза, без спама._
 
@@ -18,20 +18,20 @@ _что делать и продавать: шаблоны, пресеты, сэ
 - сегодня нет
 
 ## 🎵 Жанры в свежих постах
-techno 8 · house 2 · minimal 1
+techno 17 · minimal 3 · house 2 · dubstep 1
 
 ## Источники
-- Stack Exchange — Sound Design (audio): ок, новых 1, по делу 0
+- Stack Exchange — Sound Design (audio): ок, новых 0, по делу 0
 - Stack Exchange — Music (production tags): ок, новых 0, по делу 0
-- Mastodon #musicproduction: ок, новых 14, по делу 0
-- Mastodon #techno: ок, новых 10, по делу 0
-- Mastodon #ableton: ок, новых 1, по делу 0
-- Mastodon #mixing: ок, новых 0, по делу 0
+- Mastodon #musicproduction: ок, новых 17, по делу 0
+- Mastodon #techno: ок, новых 24, по делу 0
+- Mastodon #ableton: ок, новых 0, по делу 0
+- Mastodon #mixing: ок, новых 2, по делу 0
 - Mastodon #edmproduction: ок, новых 0, по делу 0
 - Lemmy «mastering engineer»: ок, новых 0, по делу 0
 - Lemmy «mixing feedback»: ок, новых 0, по делу 0
 - Lemmy «ableton template»: ок, новых 0, по делу 0
-- Lemmy «techno track»: ок, новых 1, по делу 0
+- Lemmy «techno track»: ок, новых 0, по делу 0
 - ⏸ ждут ключ: Reddit (секреты REDDIT_ID и REDDIT_SECRET — бесплатно, reddit.com/prefs/apps → «script»); Brave Search (секрет BRAVE_KEY — бесплатно, 2000 запросов в месяц; тот же ключ ждёт робот Intel)
 
-_Всего за все прогоны: ищут услугу 1, боли 23, товары 1; прогонов 13._
+_Всего за все прогоны: ищут услугу 1, боли 23, товары 1; прогонов 14._
