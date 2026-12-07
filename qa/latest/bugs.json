@@ -1,9 +1,9 @@
 {
  "mode": "full",
- "date": "2026-12-06T04:38:56.173Z",
+ "date": "2026-12-07T04:56:56.230Z",
  "stats": {
   "pages": 98,
-  "clicks": 520,
+  "clicks": 508,
   "sounds": 54,
   "links": 1151,
   "blockedRequests": 37,
@@ -11,7 +11,7 @@
   "eyesPages": 0,
   "audioFiles": 35,
   "plusChecks": 106,
-  "robots": 22
+  "robots": 23
  },
  "bugs": [
   {
@@ -44,7 +44,7 @@
     "телефон",
     "Samsung A31"
    ],
-   "shot": "shots/9_009.jpg",
+   "shot": "shots/10_008.jpg",
    "streak": 16,
    "isNew": false
   },
@@ -74,7 +74,7 @@
     "телефон",
     "Samsung A31"
    ],
-   "shot": "shots/9_007.jpg",
+   "shot": "shots/10_006.jpg",
    "streak": 16,
    "isNew": false
   },
@@ -99,7 +99,7 @@
     "телефон",
     "Samsung A31"
    ],
-   "shot": "shots/10_003.jpg",
+   "shot": "shots/11_002.jpg",
    "streak": 16,
    "isNew": false
   },
@@ -123,7 +123,7 @@
     "телефон",
     "Samsung A31"
    ],
-   "shot": "shots/10_004.jpg",
+   "shot": "shots/11_003.jpg",
    "streak": 16,
    "isNew": false
   },
@@ -145,7 +145,7 @@
    "devices": [
     "телефон"
    ],
-   "shot": "shots/12_003.jpg",
+   "shot": "shots/13_002.jpg",
    "streak": 16,
    "isNew": false
   },
@@ -167,76 +167,8 @@
     "компьютер",
     "телефон"
    ],
-   "shot": "shots/11_005.jpg",
+   "shot": "shots/12_004.jpg",
    "streak": 16,
-   "isNew": false
-  },
-  {
-   "sev": "major",
-   "type": "kb-shop-promo-expired",
-   "title": "Акция/таймер уже закончились, а на сайте ещё висят",
-   "steps": [
-    "Открыть https://solid-sound.net/en/ (компьютер)"
-   ],
-   "expected": "Убирать баннеры по дате автоматически.",
-   "actual": "Black Month −50% закончилась 2026-11-30, но текст на странице есть. Почему важно: Обещание скидки, которой нет, — жалобы, возвраты, в ЕС это нарушение закона о защите потребителей.",
-   "sig": "kb|kb-shop-promo-expired|Акция/таймер уже закончились, а на сайте ещё висят",
-   "where": [
-    "/en/",
-    "/en/all-products/",
-    "/en/music/",
-    "/en/data-deletion/",
-    "/en/sitemap/",
-    "/en/wiki/techno-rumble-kick-ableton/",
-    "/en/privacy-policy/",
-    "/en/forum/",
-    "/en/wiki/",
-    "/en/wiki/how-loud-should-techno-master-be/",
-    "/en/refund_returns/",
-    "/en/free-demo-feedback/",
-    "/en/wiki/record-clean-vocals-at-home/",
-    "/en/wiki/how-much-do-djs-get-paid/",
-    "/en/wiki/why-labels-ignore-your-techno-demo/",
-    "/en/license/",
-    "/en/prices/",
-    "/en/terms/",
-    "/en/wiki/how-to-promote-yourself-as-a-dj/",
-    "/en/wiki/mixing-vs-mastering/",
-    "/en/contacts/",
-    "/en/services-prices/",
-    "/en/legal-notice/",
-    "/en/wiki/how-to-get-booked-as-a-dj/",
-    "/en/faq/",
-    "/en/sell/",
-    "/en/wiki/balanced-vs-unbalanced-cables/",
-    "/en/about/",
-    "/en/templates/",
-    "/en/creator-terms/",
-    "/en/wiki/audio-interface-for-vocals/",
-    "/en/cancel-order/",
-    "/en/presets/",
-    "/en/free/",
-    "/en/wiki/closed-back-headphones-for-recording/",
-    "/en/wiki/how-much-does-mixing-and-mastering-cost/",
-    "/product/infinity/",
-    "/forum/",
-    "/ua/",
-    "/de/",
-    "/fr/",
-    "/pt/",
-    "/es/",
-    "/it/",
-    "/en/my-account/",
-    "/en/my-account/orders/",
-    "/en/my-account/edit-account/"
-   ],
-   "devices": [
-    "компьютер",
-    "телефон",
-    "Samsung A31"
-   ],
-   "shot": "shots/9_002.jpg",
-   "streak": 6,
    "isNew": false
   },
   {
@@ -255,55 +187,14 @@
    "devices": [
     "Firefox ПК"
    ],
-   "shot": "shots/20_012_firefox_en_.jpg",
-   "streak": 6,
-   "isNew": false
-  },
-  {
-   "sev": "major",
-   "type": "plus-js",
-   "sig": "plus-js|webkit|ResizeObserver loop completed with undelivered not",
-   "title": "Ошибка скрипта в Safari iPhone: «ResizeObserver loop completed with undelivered notifications.»",
-   "steps": [
-    "Открыть https://solid-sound.net/en/ (Safari iPhone)"
-   ],
-   "expected": "Без ошибок скриптов",
-   "actual": "ResizeObserver loop completed with undelivered notifications.",
-   "where": [
-    "/en/"
-   ],
-   "devices": [
-    "Safari iPhone"
-   ],
-   "shot": "shots/20_001_webkit_en_.jpg",
-   "streak": 5,
+   "shot": "shots/21_012_firefox_en_.jpg",
+   "streak": 7,
    "isNew": false
   },
   {
    "sev": "major",
    "type": "sound-click",
-   "title": "↩ вернулся после исправления: Кнопку ▶ «Play Infinity» невозможно нажать (её что-то закрывает)",
-   "steps": [
-    "Открыть https://solid-sound.net/en/",
-    "Нажать ▶ «Play Infinity»"
-   ],
-   "expected": "Кнопка нажимается",
-   "actual": "elementHandle.click: Timeout 5000ms exceeded.",
-   "sig": "sndclick|/en/|Play Infinity",
-   "where": [
-    "/en/"
-   ],
-   "devices": [
-    "компьютер"
-   ],
-   "shot": "shots/9_003.jpg",
-   "streak": 1,
-   "isNew": true
-  },
-  {
-   "sev": "major",
-   "type": "sound-click",
-   "title": "↩ вернулся после исправления: Кнопку ▶ «Play Kratos» невозможно нажать (её что-то закрывает)",
+   "title": "Кнопку ▶ «Play Kratos» невозможно нажать (её что-то закрывает)",
    "steps": [
     "Открыть https://solid-sound.net/en/",
     "Нажать ▶ «Play Kratos»"
@@ -317,28 +208,48 @@
    "devices": [
     "компьютер"
    ],
-   "shot": "shots/9_004.jpg",
+   "shot": "shots/10_003.jpg",
+   "streak": 2,
+   "isNew": false
+  },
+  {
+   "sev": "major",
+   "type": "sound-nopause",
+   "title": "Играющий трек «Play Infinity» нельзя поставить на паузу той же кнопкой",
+   "steps": [
+    "Нажать ▶ «Play Infinity»",
+    "Нажать её ещё раз"
+   ],
+   "expected": "Пауза",
+   "actual": "Кнопку не нажать (пропала или закрыта)",
+   "sig": "sndnopause|/en/|Play Infinity",
+   "where": [
+    "/en/"
+   ],
+   "devices": [
+    "компьютер"
+   ],
+   "shot": "shots/10_002.jpg",
    "streak": 1,
    "isNew": true
   },
   {
    "sev": "major",
-   "type": "js",
-   "title": "Ошибка в коде страницы (JavaScript)",
+   "type": "plus-visual",
+   "sig": "plus-vis|phone_product_infinity.png",
+   "title": "↩ вернулся после исправления: Страница сильно изменилась со вчера (телефон) — так задумано?",
    "steps": [
-    "Открыть https://solid-sound.net/en/wiki/",
-    "Посмотреть консоль браузера"
+    "Открыть https://solid-sound.net/product/infinity/"
    ],
-   "expected": "Без ошибок",
-   "actual": "console: Permissions policy violation: compute-pressure is not allowed in this document.",
-   "sig": "js|console: Permissions policy violation: compute-pressure is not allowed in this document.",
+   "expected": "Изменения только те, что делали",
+   "actual": "Изменилось 20% картинки, высота 0% (слева вчера, справа сегодня)",
    "where": [
-    "/en/wiki/"
+    "/product/infinity/"
    ],
    "devices": [
-    "компьютер"
+    "телефон"
    ],
-   "shot": "",
+   "shot": "shots/23_001_visual_phone_product_infinity.jpg",
    "streak": 1,
    "isNew": true
   },
@@ -360,7 +271,7 @@
     "звук"
    ],
    "shot": "",
-   "streak": 7,
+   "streak": 8,
    "isNew": false
   },
   {
@@ -380,8 +291,8 @@
    "devices": [
     "Клавиатура"
    ],
-   "shot": "shots/21_001_keys_en_.jpg",
-   "streak": 7,
+   "shot": "shots/22_001_keys_en_.jpg",
+   "streak": 8,
    "isNew": false
   },
   {
@@ -401,8 +312,8 @@
    "devices": [
     "Клавиатура"
    ],
-   "shot": "shots/21_005_keys_en_studio_calculator_.jpg",
-   "streak": 7,
+   "shot": "shots/22_005_keys_en_studio_calculator_.jpg",
+   "streak": 8,
    "isNew": false
   },
   {
@@ -422,8 +333,8 @@
    "devices": [
     "Клавиатура"
    ],
-   "shot": "shots/21_007_keys_en_sell_.jpg",
-   "streak": 7,
+   "shot": "shots/22_007_keys_en_sell_.jpg",
+   "streak": 8,
    "isNew": false
   },
   {
@@ -443,30 +354,102 @@
    "devices": [
     "Клавиатура"
    ],
-   "shot": "shots/21_007_keys_en_sell_.jpg",
-   "streak": 7,
+   "shot": "shots/22_007_keys_en_sell_.jpg",
+   "streak": 8,
    "isNew": false
   },
   {
-   "sev": "minor",
-   "type": "plus-focus-hidden",
-   "sig": "plus-fh|/en/all-products/",
-   "title": "Tab попадает на невидимые элементы",
+   "sev": "check",
+   "type": "style-circle",
+   "title": "Круглая кнопка-значок «+» — нужна ли квадратная со скруглёнными углами?",
    "steps": [
-    "Открыть https://solid-sound.net/en/all-products/",
-    "Нажимать Tab"
+    "Открыть https://solid-sound.net/en/all-products/"
    ],
-   "expected": "Фокус только на видимых кнопках",
-   "actual": "a «Pitch»; a «Mutualism»",
+   "expected": "Квадратная кнопка со скруглёнными углами 8–12px",
+   "actual": "Круг (радиус 50px, размер 30px)",
+   "sig": "circle|+",
+   "where": [
+    "/en/all-products/",
+    "/en/music/",
+    "/en/templates/",
+    "/en/presets/",
+    "/product/infinity/"
+   ],
+   "devices": [
+    "компьютер",
+    "телефон",
+    "Samsung A31"
+   ],
+   "shot": "shots/10_004.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "check",
+   "type": "kb-perf-dom",
+   "title": "Слишком много элементов на странице (>3000)",
+   "steps": [
+    "Открыть https://solid-sound.net/en/all-products/ (компьютер)"
+   ],
+   "expected": "Меньше вложенности, подгружать по частям.",
+   "actual": "Элементов: 3749. Почему важно: Телефон тормозит при прокрутке и нажатиях.",
+   "sig": "kb|kb-perf-dom|Слишком много элементов на странице (>3000)",
+   "where": [
+    "/en/all-products/",
+    "/en/services-prices/"
+   ],
+   "devices": [
+    "компьютер",
+    "телефон",
+    "Samsung A31"
+   ],
+   "shot": "shots/10_007.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "check",
+   "type": "style-circle",
+   "title": "Круглая кнопка-значок «Watch video» — нужна ли квадратная со скруглёнными углами?",
+   "steps": [
+    "Открыть https://solid-sound.net/en/templates/"
+   ],
+   "expected": "Квадратная кнопка со скруглёнными углами 8–12px",
+   "actual": "Круг (радиус 50px, размер 30px)",
+   "sig": "circle|Watch video",
+   "where": [
+    "/en/templates/",
+    "/en/presets/"
+   ],
+   "devices": [
+    "компьютер",
+    "телефон"
+   ],
+   "shot": "shots/16_002.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "check",
+   "type": "style-odd",
+   "title": "Кнопка «Watch video» скруглена не так, как остальные",
+   "steps": [
+    "Открыть https://solid-sound.net/en/all-products/"
+   ],
+   "expected": "Скругление углов 8–12px",
+   "actual": "Радиус 0px",
+   "sig": "odd|Watch video",
    "where": [
     "/en/all-products/"
    ],
    "devices": [
-    "Клавиатура"
+    "компьютер",
+    "телефон",
+    "Samsung A31"
    ],
-   "shot": "shots/21_002_keys_en_all_products_.jpg",
-   "streak": 3,
-   "isNew": false
+   "shot": "shots/10_005.jpg",
+   "streak": 1,
+   "isNew": true
   }
  ],
  "notChecked": [

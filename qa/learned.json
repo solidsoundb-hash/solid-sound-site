@@ -36,28 +36,7 @@
    "date": "2026-11-26"
   }
  ],
- "auto": [
-  {
-   "sig": "circle|+",
-   "until": "2026-12-07",
-   "why": "«проверить глазами» 16 проверок подряд — робот отложил сам"
-  },
-  {
-   "sig": "odd|Watch video",
-   "until": "2026-12-07",
-   "why": "«проверить глазами» 14 проверок подряд — робот отложил сам"
-  },
-  {
-   "sig": "kb|kb-perf-dom|Слишком много элементов на странице (>3000)",
-   "until": "2026-12-07",
-   "why": "«проверить глазами» 14 проверок подряд — робот отложил сам"
-  },
-  {
-   "sig": "circle|Watch video",
-   "until": "2026-12-07",
-   "why": "«проверить глазами» 14 проверок подряд — робот отложил сам"
-  }
- ],
+ "auto": [],
  "sleeps": {
   "circle|+": 1,
   "odd|Watch video": 1,
@@ -101,7 +80,6 @@
   "menutr|phone|it": "2026-12-01",
   "link|/en/community/say-hi/hi-im-jjjz-%f0%9f%91%8b/": "2026-12-02",
   "plus-vis|pc_product_infinity.png": "2026-12-02",
-  "plus-vis|phone_product_infinity.png": "2026-12-02",
   "http|/en/wiki/audio-interface-for-vocals/": "2026-12-04",
   "http|/en/cancel-order/": "2026-12-04",
   "http|/en/free/": "2026-12-04",
@@ -138,7 +116,12 @@
   "kb|kb-seo-desc|Нет описания страницы (meta description)": "2026-12-04",
   "kb|kb-seo-og|Нет картинки/заголовка для превью в соцсетях (og:image, og:title)": "2026-12-04",
   "menutarget|All guides": "2026-12-04",
-  "kb|kb-perf-weight|Страница весит больше 3 МБ": "2026-12-05"
+  "kb|kb-perf-weight|Страница весит больше 3 МБ": "2026-12-05",
+  "kb|kb-shop-promo-expired|Акция/таймер уже закончились, а на сайте ещё висят": "2026-12-07",
+  "plus-js|webkit|ResizeObserver loop completed with undelivered not": "2026-12-07",
+  "sndclick|/en/|Play Infinity": "2026-12-07",
+  "js|console: Permissions policy violation: compute-pressure is not allowed in this document.": "2026-12-07",
+  "plus-fh|/en/all-products/": "2026-12-07"
  },
  "must": [
   {
