@@ -32,6 +32,14 @@
    "ok": 53,
    "minutes": 8.4,
    "changes": 2
+  },
+  {
+   "date": "2026-12-07 02:47 UTC",
+   "mode": "run",
+   "sites": 9,
+   "ok": 52,
+   "minutes": 8.5,
+   "changes": 11
   }
  ],
  "noise": [],
@@ -50,18 +58,18 @@
    "slides": 3,
    "hdrH": 73,
    "popup": null,
-   "oldPrice": true,
+   "oldPrice": false,
    "badges": 0
   },
   "Solid Sound product/pc": {
    "buyColor": "#f59e0b",
-   "buyText": "BUY · €12",
+   "buyText": "BUY · €24",
    "buyH": 54,
    "pricePx": 30,
    "sliders": 0,
    "hdrH": 73,
    "popup": null,
-   "oldPrice": true,
+   "oldPrice": false,
    "badges": 0
   },
   "Solid Sound home/phone": {
@@ -77,18 +85,18 @@
    "slides": 3,
    "hdrH": 57,
    "popup": null,
-   "oldPrice": true,
+   "oldPrice": false,
    "badges": 0
   },
   "Solid Sound product/phone": {
    "buyColor": "#f59e0b",
-   "buyText": "BUY · €12",
+   "buyText": "BUY · €24",
    "buyH": 54,
    "pricePx": 24,
    "sliders": 0,
    "hdrH": 57,
    "popup": null,
-   "oldPrice": true,
+   "oldPrice": false,
    "badges": 0
   },
   "Scraps Audio home/pc": {
@@ -173,19 +181,19 @@
    "badges": 0
   },
   "Cymatics home/pc": {
-   "sliders": 4,
-   "slides": 3,
+   "sliders": 3,
+   "slides": 47,
    "hdrH": 62,
    "popup": false,
    "oldPrice": false,
-   "badges": 0
+   "badges": 1
   },
   "Cymatics catalog/pc": {
    "sliders": 0,
    "hdrH": 62,
    "popup": null,
    "oldPrice": true,
-   "badges": 2
+   "badges": 3
   },
   "Cymatics product/pc": {
    "sliders": 1,
@@ -195,19 +203,19 @@
    "badges": 0
   },
   "Cymatics home/phone": {
-   "sliders": 4,
-   "slides": 3,
+   "sliders": 3,
+   "slides": 47,
    "hdrH": 72,
    "popup": false,
    "oldPrice": false,
-   "badges": 0
+   "badges": 1
   },
   "Cymatics catalog/phone": {
    "sliders": 0,
    "hdrH": 72,
    "popup": null,
    "oldPrice": true,
-   "badges": 2
+   "badges": 3
   },
   "Cymatics product/phone": {
    "sliders": 1,
@@ -312,7 +320,7 @@
   },
   "ADSR Sounds home/pc": {
    "sliders": 1,
-   "slides": 2,
+   "slides": 3,
    "hdrH": 76,
    "popup": false,
    "oldPrice": true,
@@ -320,7 +328,7 @@
   },
   "ADSR Sounds home/phone": {
    "sliders": 1,
-   "slides": 2,
+   "slides": 3,
    "hdrH": 76,
    "popup": false,
    "oldPrice": true,
@@ -371,6 +379,7 @@
    "buyColor": "#007e8a",
    "buyText": "$35.99 ADD TO CART",
    "buyH": 58,
+   "pricePx": 16,
    "sliders": 0,
    "hdrH": 56,
    "popup": null,
@@ -432,7 +441,7 @@
    "sliders": 0,
    "hdrH": 125,
    "popup": null,
-   "oldPrice": true,
+   "oldPrice": false,
    "badges": 0
   },
   "Black Octopus product/phone": {
@@ -447,7 +456,8 @@
    "badges": 0
   },
   "ADSR Sounds catalog/pc": {
-   "sliders": 0,
+   "sliders": 1,
+   "slides": 1,
    "hdrH": 76,
    "popup": null,
    "oldPrice": true,
@@ -460,8 +470,7 @@
    "badges": 0
   },
   "ADSR Sounds catalog/phone": {
-   "sliders": 1,
-   "slides": 1,
+   "sliders": 0,
    "hdrH": 76,
    "popup": null,
    "oldPrice": true,
@@ -469,7 +478,7 @@
   },
   "ADSR Sounds product/phone": {
    "buyColor": "#b072ff",
-   "buyText": "Buy Prism $89",
+   "buyText": "Buy Prism $129",
    "buyH": 52,
    "sliders": 0,
    "hdrH": 76,
@@ -481,12 +490,21 @@
    "sliders": 0,
    "hdrH": 125,
    "popup": null,
-   "oldPrice": true,
+   "oldPrice": false,
    "badges": 0
   }
  },
  "lastChanges": [
-  "We Make Dance Music Каталог pc: oldPrice true → false",
-  "We Make Dance Music Каталог phone: oldPrice true → false"
+  "Solid Sound Каталог pc: oldPrice true → false",
+  "Solid Sound Товар pc: buyText BUY · €12 → BUY · €24",
+  "Solid Sound Товар pc: oldPrice true → false",
+  "Solid Sound Каталог phone: oldPrice true → false",
+  "Solid Sound Товар phone: buyText BUY · €12 → BUY · €24",
+  "Solid Sound Товар phone: oldPrice true → false",
+  "Cymatics Главная pc: slides 3 → 47",
+  "Cymatics Главная phone: slides 3 → 47",
+  "Black Octopus Каталог pc: oldPrice true → false",
+  "Black Octopus Товар pc: oldPrice true → false",
+  "ADSR Sounds Товар phone: buyText Buy Prism $89 → Buy Prism $129"
  ]
 }
