@@ -1,8 +1,8 @@
-# Бандлы конкурентов — 2026-11-30 04:43 UTC (run)
+# Бандлы конкурентов — 2026-12-07 04:43 UTC (run)
 
 Публичные каталоги. «Скидка к частям» = 1 − цена бандла / сумма цен найденных частей (если части нашлись в описании).
 
-## Scraps Audio — бандлов 15 из 673 товаров
+## Scraps Audio — бандлов 15 из 674 товаров
 
 | Бандл | Что | Цена | Было | Частей | Сумма частей | Скидка к частям | Жанры |
 |---|---|---|---|---|---|---|---|
@@ -52,10 +52,12 @@
 | [Serum Presets Collection Vol. 2](https://productionmusiclive.com/products/serum-presets-collection-vol-2) | пресеты | $298 | — | 4 | $150.9 | — | melodic techno, tech house, progressive house |
 | [Serum Presets Bundle](https://productionmusiclive.com/products/serum-preset-bundle) | пресеты | $294 | $274 (−null%) | ? | — | — | house, techno |
 
-## Cymatics — бандлов 80 из 1000 товаров
+## Cymatics — бандлов 66 из 1000 товаров
 
 | Бандл | Что | Цена | Было | Частей | Сумма частей | Скидка к частям | Жанры |
 |---|---|---|---|---|---|---|---|
+| [Cyber Monday Gems Collection](https://cymatics.fm/products/cyber-monday-gems-collection) | сэмплы/паки | $35 | $440 (−92%) | ? | — | — | — |
+| [Cyber Monday Mystery Collection](https://cymatics.fm/products/cyber-monday-mystery-collection) | сэмплы/паки | $35 | — | ? | — | — | — |
 | [OMEGA - Production Suite](https://cymatics.fm/products/omega-production-suite-offer) | сэмплы/паки | $297 | $317 (−6%) | ? | — | — | — |
 | [Analog Mega Bundle](https://cymatics.fm/products/analog-mega-bundle) | сэмплы/паки | $127 | — | ? | — | — | — |
 | [Lofi Mega Collection](https://cymatics.fm/products/lofi-mega-collection-offer) | сэмплы/паки | $5 | $190 (−97%) | ? | — | — | — |
@@ -79,10 +81,8 @@
 | [VAULT: SHRINE - Redux - Drum Loops](https://cymatics.fm/products/vault-shrine-redux-drum-loops) | сэмплы/паки | $20 | — | ? | — | — | — |
 | [VAULT: SHRINE - Breeze - MIDI](https://cymatics.fm/products/vault-shrine-breeze-midi) | сэмплы/паки | $20 | — | ? | — | — | — |
 | [VAULT: SHRINE - Hypnotic - Drum Kit](https://cymatics.fm/products/vault-shrine-hypnotic-drum-kit) | сэмплы/паки | $20 | — | ? | — | — | — |
-| [VAULT: SHRINE - Noir - 808 & Bass](https://cymatics.fm/products/vault-shrine-noir-808-bass) | сэмплы/паки | $20 | — | ? | — | — | — |
-| [VAULT: ETERNAL - Ambient Melodies](https://cymatics.fm/products/vault-eternal-ambient-melodies) | сэмплы/паки | $20 | — | ? | — | — | ambient |
 
-## Zenhiser — бандлов 3 из 716 товаров
+## Zenhiser — бандлов 3 из 717 товаров
 
 | Бандл | Что | Цена | Было | Частей | Сумма частей | Скидка к частям | Жанры |
 |---|---|---|---|---|---|---|---|
@@ -90,17 +90,18 @@
 | [Psy FX Vault](https://zenhiser.com/products/psytrance-psy-fx-vault) | сэмплы/паки | $35 | — | ? | — | — | trance |
 | [80s Mega Kicks](https://zenhiser.com/products/80s-mega-kick-drums) | сэмплы/паки | $19 | — | ? | — | — | — |
 
-## Black Octopus — бандлов 106 из 388 товаров
+## Black Octopus — бандлов 106 из 385 товаров
 
 | Бандл | Что | Цена | Было | Частей | Сумма частей | Скидка к частям | Жанры |
 |---|---|---|---|---|---|---|---|
 | [PSP Audioware 25th Anniversary Bundle](https://blackoctopus-sound.com/product/psp-audioware-25th-anniversary-bundle/) | сэмплы/паки | $2625 | — | ? | — | — | — |
+| [GForce Ultimate Bundle V2](https://blackoctopus-sound.com/product/gforce-everything-bundle/) | пресеты | $1139 | — | 1 | — | — | house, techno |
 | [IK Multimedia Total VI MAX](https://blackoctopus-sound.com/product/ik-multimedia-total-vi-max/) | сэмплы/паки | $699.99 | — | ? | — | — | cinematic |
-| [GForce Ultimate Bundle V2](https://blackoctopus-sound.com/product/gforce-everything-bundle/) | пресеты | $699 | $1139 (−39%) | 1 | — | — | house, techno |
+| [GForce Analog Series Bundle V2](https://blackoctopus-sound.com/product/gforce-heritage-synth-bundle/) | пресеты | $679 | — | ? | — | — | techno |
 | [Eventide Anthology 27](https://blackoctopus-sound.com/product/eventide-anthology-27/) | сэмплы/паки | $649 | $1299 (−50%) | ? | — | — | techno |
+| [Mega Ambient Bundle](https://blackoctopus-sound.com/product/mega-ambient-bundle/) | сэмплы/паки | $568 | — | 20 | — | — | ambient |
 | [Black Octopus Mega Holiday Bundle 2022](https://blackoctopus-sound.com/product/black-octopus-mega-holiday-bundle-2022/) | пресеты | $510.2 | — | 1 | — | — | — |
-| [Polyverse Everything Bundle Deal](https://blackoctopus-sound.com/product/polyverse-everything-bundle/) | сэмплы/паки | $499 | — | ? | — | — | cinematic |
-| [GForce Analog Series Bundle V2](https://blackoctopus-sound.com/product/gforce-heritage-synth-bundle/) | пресеты | $479 | $679 (−29%) | ? | — | — | techno |
+| [GForce Oberheim Bundle](https://blackoctopus-sound.com/product/gforce-oberheim-bundle/) | сэмплы/паки | $449.99 | — | ? | — | — | — |
 | [The Lions Den Ultimate Bass Music Bundle](https://blackoctopus-sound.com/product/the-lions-den-ultimate-bass-music-bundle-2/) | пресеты | $385.5 | — | ? | — | — | dubstep |
 | [Serum Presets Bundle – 10 packs for 25](https://blackoctopus-sound.com/product/serum-presets-bundle-10-packs-for-25/) | пресеты | $379.5 | — | 10 | — | — | — |
 | [Arturia V Collection 11 Pro](https://blackoctopus-sound.com/product/arturia-v-collection-11-pro/) | сэмплы/паки | $349.99 | $699 (−50%) | ? | — | — | — |
@@ -109,46 +110,19 @@
 | [Live Instruments – Special 3rd party site Bundle](https://blackoctopus-sound.com/product/live-instruments-audio-plugin-deals-bundle-10-packs-for-20/) | сэмплы/паки | $338.5 | — | ? | — | — | house |
 | [Techno Monster Holiday Bundle 2025](https://blackoctopus-sound.com/product/techno-monster-holiday-bundle-2025/) | пресеты | $320.5 | — | ? | — | — | techno |
 | [TECHNO HOLIDAY BUNDLE – 10 PACKS FOR $25](https://blackoctopus-sound.com/product/royalty-free-techno-samples-on-sale-holiday-bundle-10-packs-for-25/) | пресеты | $315.5 | — | 10 | — | — | techno |
-| [GForce Oberheim Bundle](https://blackoctopus-sound.com/product/gforce-oberheim-bundle/) | сэмплы/паки | $299.99 | $449.99 (−33%) | ? | — | — | — |
+| [Total Studio 5 MAX](https://blackoctopus-sound.com/product/total-studio-5-max/) | пресеты | $299.99 | — | ? | — | — | cinematic |
+| [Leviathan Anthology Bundle (I-IV)](https://blackoctopus-sound.com/product/leviathan-anthology-bundle-i-iv/) | пресеты | $299 | — | 3 | $297 | — | dubstep, edm |
 | [Eventide Ultra Essentials Bundle](https://blackoctopus-sound.com/product/eventide-ultra-essentials-bundle/) | пресеты | $299 | — | 1 | — | — | — |
-| [Leviathan Anthology Bundle (I-IV) – Bedroom Producers Blog](https://blackoctopus-sound.com/product/leviathan-anthology-bundle-i-iv-bedroom-producers-blog/) | пресеты | $299 | — | 3 | $148.5 | — | dubstep, edm |
+| [Leviathan Anthology Bundle (I-IV) – Bedroom Producers Blog](https://blackoctopus-sound.com/product/leviathan-anthology-bundle-i-iv-bedroom-producers-blog/) | пресеты | $299 | — | 3 | $297 | — | dubstep, edm |
 | [Baby Audio Complete Bundle](https://blackoctopus-sound.com/product/baby-audio-complete-bundle/) | сэмплы/паки | $299 | $399 (−25%) | 1 | — | — | — |
 | [MPC Spectral Compressor & X-Echo bundle](https://blackoctopus-sound.com/product/mpc-spectral-compressor-x-echo-bundle/) | сэмплы/паки | $289.99 | — | ? | — | — | — |
 | [Drum Monster Holiday Bundle 2025](https://blackoctopus-sound.com/product/drum-monster-holiday-bundle-2025/) | пресеты | $271.54 | — | ? | — | — | techno |
 | [Drum Monster Bundle – Bedroom Producers Blog](https://blackoctopus-sound.com/product/drum-monster-bundle-bpb/) | сэмплы/паки | $271.54 | — | ? | — | — | techno |
 | [Arturia FX Collection 6 Pro](https://blackoctopus-sound.com/product/arturia-fx-collection-6-pro/) | сэмплы/паки | $249.99 | $499 (−50%) | ? | — | — | lo-fi, ambient |
-| [Polyverse Filter Bundle](https://blackoctopus-sound.com/product/polyverse-filter-bundle/) | сэмплы/паки | $249 | — | ? | — | — | cinematic |
-| [Mega Guitar Bundle](https://blackoctopus-sound.com/product/mega-guitar-bundle/) | сэмплы/паки | $220.6 | — | ? | — | — | ambient |
 
-## ADSR Sounds — бандлов 196 из 481 товаров
+## ADSR Sounds
 
-| Бандл | Что | Цена | Было | Частей | Сумма частей | Скидка к частям | Жанры |
-|---|---|---|---|---|---|---|---|
-| [TrapOween Bundle Vol 1-3](https://www.adsrsounds.com/product/presets/studiotrapsounds-trapoween-bundle-vol-1-3/) | пресеты | $610 | $1220 (−50%) | 190 | — | — | trap |
-| [United ALL Bundle](https://www.adsrsounds.com/product/software/united-plugins-united-all-bundle/) | сэмплы/паки | $399.5 | $799 (−50%) | ? | — | — | — |
-| [LandR Ultimate Bundle 2](https://www.adsrsounds.com/product/software/landr-ultimate-bundle-2/) | сэмплы/паки | $399.5 | $799 (−50%) | ? | — | — | — |
-| [V Collection 11 Pro](https://www.adsrsounds.com/product/software/arturia-v-collection-11-pro-plugin-suite/) | сэмплы/паки | $349 | $699 (−50%) | ? | — | — | — |
-| [BABY Audio Complete Bundle](https://www.adsrsounds.com/product/software/baby-audio-complete-bundle/) | сэмплы/паки | $299 | $399 (−25%) | ? | — | — | — |
-| [Tape Effects Collection – Tape Saturator, Tape Echo & Tape Double Track Bundle](https://www.adsrsounds.com/product/software/air-music-tech-tape-effects-collection-bundle/) | сэмплы/паки | $299 | — | ? | — | — | — |
-| [FX Collection 6 PRO – Comprehensive Effects Suite for Modern Production](https://www.adsrsounds.com/product/software/arturia-fx-collection-6-pro-comprehensive-effects-suite-for-modern-production/) | сэмплы/паки | $249 | $499 (−50%) | ? | — | — | — |
-| [LandR Super Bundle 2](https://www.adsrsounds.com/product/software/landr-super-bundle-2-plugin-bundle/) | сэмплы/паки | $199.5 | $399 (−50%) | ? | — | — | — |
-| [NoiseWorks Dynamic Bundle](https://www.adsrsounds.com/product/software/noiseworks-dynamic-bundle/) | сэмплы/паки | $199 | — | ? | — | — | — |
-| [V Collection 11 Intro](https://www.adsrsounds.com/product/software/arturia-v-collection-11-intro-plugin-suite/) | сэмплы/паки | $199 | — | ? | — | — | — |
-| [Creative FX Collection 2](https://www.adsrsounds.com/product/software/air-music-tech-creative-fx-collection-2-plugin-suite/) | сэмплы/паки | $199 | — | ? | — | — | — |
-| [Year One Collection](https://www.adsrsounds.com/product/software/cherry-audio-year-one-collection/) | сэмплы/паки | $199 | — | ? | — | — | — |
-| [United PRO Bundle](https://www.adsrsounds.com/product/software/united-plugins-united-pro-bundle/) | сэмплы/паки | $198.99 | $349 (−43%) | ? | — | — | — |
-| [NoiseWorks Vocal Bundle](https://www.adsrsounds.com/product/software/noiseworks-vocal-bundle/) | сэмплы/паки | $159 | — | ? | — | — | — |
-| [Bestseller Bundle – REFERENCE & RESO](https://www.adsrsounds.com/product/comprised-bundle/mastering-the-mix-bestseller-bundle-reference-reso/) | сэмплы/паки | $159 | — | ? | — | — | — |
-| [Moogerfooger Complete Bundle: 8 Legendary Effects](https://www.adsrsounds.com/product/software/moog-moogerfooger-complete-bundle-8-legendary-effects/) | сэмплы/паки | $149 | $279 (−47%) | ? | — | — | — |
-| [Year Three Collection](https://www.adsrsounds.com/product/software/cherry-audio-year-three-collection-modular-synth/) | сэмплы/паки | $129 | — | ? | — | — | — |
-| [Omnium Piano Collection – Cinematic Piano & Hybrid Keyboard Instrument for Kontakt](https://www.adsrsounds.com/product/software/soundiron-omnium-piano-collection-cinematic-piano-hybrid-keyboard-instrument-for-kontakt/) | сэмплы/паки | $124.5 | $249 (−50%) | ? | — | — | cinematic |
-| [BLEASS Vocal Bundle – Creative Vocal Effects Suite for Music Production](https://www.adsrsounds.com/product/software/bleass-vocal-bundle-creative-vocal-effects-suite-for-music-production/) | сэмплы/паки | $111 | $206 (−46%) | ? | — | — | — |
-| [Stan Kolev – Mega Pack – Progressive & Melodic House Production Bundle](https://www.adsrsounds.com/product/presets/stan-kolev-mega-pack-progressive-melodic-house-production-bundle/) | пресеты | $109 | $217.99 (−50%) | ? | — | — | melodic house |
-| [Year Two Collection](https://www.adsrsounds.com/product/software/cherry-audio-year-two-collection/) | сэмплы/паки | $100 | — | ? | — | — | — |
-| [Sonic Atlas: Temple Drums of India Bundle – Authentic South Indian Temple Percussion for Modern Production](https://www.adsrsounds.com/product/software/pitch-innovations-sonic-atlas-temple-drums-of-india-bundle-authentic-south-indian-temple-percussion/) | сэмплы/паки | $99 | $237 (−58%) | ? | — | — | — |
-| [FX Collection 6 INTRO – Streamlined Essential Effects Bundle](https://www.adsrsounds.com/product/software/arturia-fx-collection-6-intro-streamlined-essential-effects-bundle/) | сэмплы/паки | $99 | — | ? | — | — | — |
-| [pure:bundle](https://www.adsrsounds.com/product/software/sonible-pure-bundle-multi-fx-bundle/) | сэмплы/паки | $99 | $179 (−45%) | ? | — | — | — |
-| [ADSR Drum Machine + 10 Expansions Bundle!](https://www.adsrsounds.com/product/comprised-bundle/adsr-drum-machine-10-expansions-bundle/) | сэмплы/паки | $99 | $329 (−70%) | ? | — | — | — |
+❌ сайт ограничил доступ (не обходим)
 
 ## Sample Tools by Cr2 — бандлов 88 из 385 товаров
 
@@ -180,57 +154,57 @@
 | [MOUSSE T. [BONUS BUNDLE]](https://sampletoolsbycr2.com/product/mousse-t-facebook-instragram-bundle/) | курсы | $39.99 | $107.95 (−63%) | ? | — | — | deep house |
 | [Cr2 Artist Series (Compete Bundle)](https://sampletoolsbycr2.com/product/cr2-artist-series/) | сэмплы/паки | $39.99 | — | ? | — | — | pop |
 
-## Бандлы house / techno (177) — от дешёвых к дорогим
+## Бандлы house / techno (131) — от дешёвых к дорогим
 
 | Магазин | Бандл | Что | Цена | Скидка | Частей | Жанры |
 |---|---|---|---|---|---|---|
-| Black Octopus | [Tech House Collection by Stefano Crabuzza](https://blackoctopus-sound.com/product/tech-house-collection-stefano-crabuzza/) | сэмплы/паки | $4.49 | −75% | ? | tech house |
-| Black Octopus | [Moblack Records Presents Afro House Collection 2](https://blackoctopus-sound.com/product/moblack-records-presents-afro-house-collection-2/) | сэмплы/паки | $4.99 | −75% | ? | afro house |
-| Black Octopus | [Stephane Deschezeaux Rare Funk Collection](https://blackoctopus-sound.com/product/stephane-deschezeaux-rare-funk-collection/) | сэмплы/паки | $4.99 | −75% | ? | deep house |
-| Black Octopus | [MoBlack Records Presents Afro House Collection](https://blackoctopus-sound.com/product/moblack-records-presents-afro-house-collection/) | сэмплы/паки | $5.74 | −75% | ? | afro house |
-| ADSR Sounds | [Techno Synth Riffs Vol. 4 – Dark Techno Synth Loop Collection](https://www.adsrsounds.com/product/presets/mycrazything-records-techno-synth-riffs-vol-4-dark-techno-synth-loop-collection/) | пресеты | $6.5 | −50% | ? | techno |
-| ADSR Sounds | [Shocking Melodic Techno 2 For Serum – Melodic Techno Serum Presets & MIDI Collection](https://www.adsrsounds.com/product/presets/vandalism-shocking-melodic-techno-2-for-serum/) | пресеты | $7 | −50% | ? | melodic techno |
-| Black Octopus | [Deep Tech Bundle 2](https://blackoctopus-sound.com/product/deep-tech-bundle-2/) | сэмплы/паки | $7.47 | −75% | ? | tech house |
-| Black Octopus | [Nova – Melodic Techno – Bundle](https://blackoctopus-sound.com/product/nova-melodic-techno-bundle/) | сэмплы/паки | $7.49 | −75% | 3 | melodic techno |
-| ADSR Sounds | [Full Serum Collection](https://www.adsrsounds.com/product/presets/incognet-full-serum-collection-presets/) | пресеты | $7.9 | −50% | ? | tech house, bass house, edm |
 | Scraps Audio | [Melodic Techno Collection](https://scrapsaudio.com/products/melodic-techno-collection) | шаблоны/проекты | $8 | — | 1 | melodic techno |
-| Black Octopus | [SOR – Top Loop Collection Vol. 2](https://blackoctopus-sound.com/product/sor-top-loop-collection-vol-2/) | курсы | $8.47 | −50% | ? | melodic techno, house, minimal |
-| Black Octopus | [SOR – Top Loop Collection Vol.1](https://blackoctopus-sound.com/product/sor-top-loop-collection-vol-1/) | курсы | $8.47 | −50% | ? | melodic techno, house, minimal |
-| ADSR Sounds | [SOR – Top Loop Collection Vol.2](https://www.adsrsounds.com/product/presets/resonance-sound-sor-top-loop-collection-vol-2-samples-loops/) | пресеты | $8.48 | −50% | ? | melodic techno, house, minimal |
-| ADSR Sounds | [SOR Top Loop Collection Vol.1](https://www.adsrsounds.com/product/presets/resonance-sound-sor-top-loop-collection-vol-1-samples-loops/) | пресеты | $8.48 | −50% | ? | melodic techno, house, minimal |
-| Black Octopus | [Neon Nightmares – Dark Synthwave – Bundle](https://blackoctopus-sound.com/product/neon-nightmares-dark-synthwave-bundle/) | сэмплы/паки | $8.74 | −75% | 3 | techno |
-| ADSR Sounds | [Mainstream Techno For Serum 2 – Modern Hard & Peak-Time Techno Preset Collection](https://www.adsrsounds.com/product/presets/immense-sounds-mainstream-techno-for-serum-2-modern-hard-peak-time-techno-preset-collection/) | пресеты | $8.98 | −50% | ? | techno |
-| ADSR Sounds | [Kryptic Latin House Collection Vol 1](https://www.adsrsounds.com/product/presets/aetheric-samples-by-kryptic-kryptic-latin-house-collection-vol-1-construction-kits/) | пресеты | $9.98 | −50% | ? | house |
-| ADSR Sounds | [Sun Goes Down – MIDI Collection](https://www.adsrsounds.com/product/presets/new-nation-sun-goes-down-midi-collection-samples-loops/) | пресеты | $9.98 | −50% | ? | house |
-| ADSR Sounds | [Time Zones – MIDI Collection](https://www.adsrsounds.com/product/presets/new-nation-time-zones-midi-collection-samples-loops/) | пресеты | $9.98 | −50% | ? | house |
-| ADSR Sounds | [Vibez Collection – 321 Afro House Serum Presets](https://www.adsrsounds.com/product/presets/infinity-audio-vibez-collection-321-afro-house-serum-presets/) | пресеты | $9.99 | −50% | ? | afro house |
-| ADSR Sounds | [Techno Rave Bundle Volume 01 – (4 Packs In 1)](https://www.adsrsounds.com/product/presets/immense-sounds-techno-rave-bundle-volume-01-4-packs-in-1/) | шаблоны/проекты | $10 | −50% | 4 | techno |
-| ADSR Sounds | [Modern Electro – Serum Presets – Underground Electro & Rave Sound Design Collection](https://www.adsrsounds.com/product/presets/element-one-modern-electro-serum-presets/) | пресеты | $10.23 | −50% | ? | techno, ambient |
-| ADSR Sounds | [Soulful MIDI Collection](https://www.adsrsounds.com/product/presets/deep-data-loops-soulful-midi-collection-midi-loops/) | пресеты | $11.75 | −50% | ? | house |
-| ADSR Sounds | [What About: Grooving Afro House Vocals – Afro House Vocal Construction Kit Collection](https://www.adsrsounds.com/product/presets/what-about-grooving-afro-house-vocals-afro-house-vocal-construction-kit-collection/) | пресеты | $11.96 | −60% | ? | afro house |
-| ADSR Sounds | [Chill Feel 2 – Chill House Vocal Construction Kit Collection](https://www.adsrsounds.com/product/presets/roundel-sounds-chill-feel-2-chill-construction-kits/) | шаблоны/проекты | $12 | −50% | ? | house |
-| ADSR Sounds | [Cryptic Tales MIDI Collection](https://www.adsrsounds.com/product/presets/new-nation-cryptic-tales-midi-collection-samples-loops/) | пресеты | $12.48 | −50% | ? | house |
-| ADSR Sounds | [Demented Wisdom MIDI Collection](https://www.adsrsounds.com/product/presets/new-nation-demented-wisdom-midi-collection-samples-loops/) | пресеты | $12.48 | −50% | ? | house |
+| Black Octopus | [Black Friday Vocal Bundle – 10 packs for $15](https://blackoctopus-sound.com/product/black-friday-vocal-bundle-10-packs-for-15/) | сэмплы/паки | $15 | −96% | 10 | house, pop |
+| Black Octopus | [Black Friday Techno Bundle – 10 packs for 15](https://blackoctopus-sound.com/product/black-friday-techno-bundle-10-packs-for-15/) | сэмплы/паки | $15 | −95% | 1 | techno |
 | Sample Tools by Cr2 | [Afro House & Vocals BUNDLE](https://sampletoolsbycr2.com/product/afro-house-vocals-bundle/) | сэмплы/паки | $15.99 | — | ? | afro house |
 | Sample Tools by Cr2 | [Tech House Evolution (10-year Anniversary Bundle)](https://sampletoolsbycr2.com/product/techhouse-evolution-10-year-anniversary-bundle/) | курсы | $15.99 | — | ? | tech house |
 | Sample Tools by Cr2 | [Techno Resonance (10-year Anniversary Bundle)](https://sampletoolsbycr2.com/product/techno-resonance-10-year-anniversary-bundle/) | курсы | $15.99 | — | ? | techno |
 | Sample Tools by Cr2 | [House Heroes (10-year Anniversary Bundle)](https://sampletoolsbycr2.com/product/house-heros-10-year-anniversary-bundle/) | курсы | $15.99 | — | ? | house |
-| ADSR Sounds | [La Fleur MIDI Collection](https://www.adsrsounds.com/product/presets/new-nation-la-fleur-midi-collection/) | пресеты | $19.95 | −92% | ? | house, minimal |
-| ADSR Sounds | [Fruit Salad MIDI Collection](https://www.adsrsounds.com/product/presets/new-nation-fruit-salad-midi-collection/) | пресеты | $19.95 | −92% | ? | house, minimal |
-| ADSR Sounds | [ART BATED 10 in 1 Techno Bundle](https://www.adsrsounds.com/product/presets/innovation-sounds-art-bated-10-in-1-techno-bundle/) | шаблоны/проекты | $19.99 | −90% | 10 | techno |
+| Black Octopus | [SOR – Top Loop Collection Vol. 2](https://blackoctopus-sound.com/product/sor-top-loop-collection-vol-2/) | курсы | $16.95 | — | ? | melodic techno, house, minimal |
+| Black Octopus | [SOR – Top Loop Collection Vol.1](https://blackoctopus-sound.com/product/sor-top-loop-collection-vol-1/) | курсы | $16.95 | — | ? | melodic techno, house, minimal |
+| Black Octopus | [Tech House Collection by Stefano Crabuzza](https://blackoctopus-sound.com/product/tech-house-collection-stefano-crabuzza/) | сэмплы/паки | $17.95 | — | ? | tech house |
+| Black Octopus | [Moblack Records Presents Afro House Collection 2](https://blackoctopus-sound.com/product/moblack-records-presents-afro-house-collection-2/) | сэмплы/паки | $19.95 | — | ? | afro house |
+| Black Octopus | [Stephane Deschezeaux Rare Funk Collection](https://blackoctopus-sound.com/product/stephane-deschezeaux-rare-funk-collection/) | сэмплы/паки | $19.95 | — | ? | deep house |
 | Sample Tools by Cr2 | [Tech House & Rave Tools / Full Collection](https://sampletoolsbycr2.com/product/tech-house-rave-tools-full-collection/) | сэмплы/паки | $19.99 | −37% | ? | tech house |
 | Sample Tools by Cr2 | [RUMBA: Afro & Latin House / Full Collection](https://sampletoolsbycr2.com/product/rumba-afro-latin-house-vol-2-full-pack/) | сэмплы/паки | $19.99 | −37% | ? | house |
 | Sample Tools by Cr2 | [The Speed Garage & Tech House Bundle (70% off)](https://sampletoolsbycr2.com/product/the-speed-garage-tech-house-bundle-70-off/) | сэмплы/паки | $19.99 | −75% | ? | tech house, garage |
 | Sample Tools by Cr2 | [The Speed Garage & Tech House Bundle (SAVE 70%)](https://sampletoolsbycr2.com/product/the-speed-garage-tech-house-bundle-save-70/) | сэмплы/паки | $19.99 | −70% | 1 | tech house, garage |
 | Sample Tools by Cr2 | [Afro House & Vocals / Full Bundle](https://sampletoolsbycr2.com/product/afro-house-vocals-full-bundle/) | сэмплы/паки | $19.99 | −37% | ? | afro house |
 | Sample Tools by Cr2 | [TECH HOUSE & VOCALS BUNDLE – Full Bundle](https://sampletoolsbycr2.com/product/tech-house-vocals-bundle-full-bundle-2/) | сэмплы/паки | $19.99 | −79% | ? | tech house |
+| Sample Tools by Cr2 | [FUTURE DISCO & SYNTHWAVE BUNDLE](https://sampletoolsbycr2.com/product/future-disco-synthwave-bundle/) | сэмплы/паки | $19.99 | — | ? | house |
+| Sample Tools by Cr2 | [Purple Disco Machine LIMITED BUNDLE](https://sampletoolsbycr2.com/product/purple-disco-machine-limited-bundle/) | сэмплы/паки | $19.99 | −84% | ? | house, pop |
+| Sample Tools by Cr2 | [F.S.H.R Complete Collection (Tech House)](https://sampletoolsbycr2.com/product/f-s-h-r-complete-bundle/) | сэмплы/паки | $19.99 | — | 3 | tech house |
+| Sample Tools by Cr2 | [WADE Bundle (50% OFF)](https://sampletoolsbycr2.com/product/wade-bundle-50-off/) | сэмплы/паки | $19.99 | −62% | ? | tech house |
+| Sample Tools by Cr2 | [SOLARDO (Cyber Monday Bundle)](https://sampletoolsbycr2.com/product/solardo-cyber-monday-bundle-2/) | курсы | $19.99 | −83% | ? | tech house |
+| Black Octopus | [MoBlack Records Presents Afro House Collection](https://blackoctopus-sound.com/product/moblack-records-presents-afro-house-collection/) | сэмплы/паки | $22.95 | — | ? | afro house |
+| Sample Tools by Cr2 | [FIESTA: Latin Tech House BUNDLE [50% OFF]](https://sampletoolsbycr2.com/product/fiesta-latin-tech-house-bundle-50-off/) | сэмплы/паки | $23.99 | −50% | 1 | tech house |
+| Sample Tools by Cr2 | [Hyper Techno & Vocals – BUNDLE](https://sampletoolsbycr2.com/product/hyper-techno-vocals-bundle/) | сэмплы/паки | $24.99 | −61% | ? | techno |
+| Sample Tools by Cr2 | [Main Stage Bundle (4 packs in 1)](https://sampletoolsbycr2.com/product/main-stage-bundle-4-packs-in-1/) | сэмплы/паки | $24.99 | −63% | 4 | future house, trap, future bass |
+| Sample Tools by Cr2 | [Tech House Bundle (4 packs in 1)](https://sampletoolsbycr2.com/product/techhouse-bundle-4-packs-in-1-copy/) | сэмплы/паки | $24.99 | −63% | 4 | tech house |
+| Sample Tools by Cr2 | [Techno Bundle (4 packs in 1)](https://sampletoolsbycr2.com/product/techno-bundle-4-packs-in-1/) | сэмплы/паки | $24.99 | −63% | 4 | techno |
+| Sample Tools by Cr2 | [Special Bundle](https://sampletoolsbycr2.com/product/special-bundle/) | сэмплы/паки | $24.99 | — | ? | house |
+| Production Music Live | [Tropical House Pack - 6 Templates & 2 Preset Packs + MIDIs (45% off)](https://productionmusiclive.com/products/tropical-house-pack-4-templates-2-preset-packs) | шаблоны/проекты | $29 | −45% | 6 | house |
+| Black Octopus | [Deep Tech Bundle 2](https://blackoctopus-sound.com/product/deep-tech-bundle-2/) | сэмплы/паки | $29.9 | — | ? | tech house |
+| Black Octopus | [Nova – Melodic Techno – Bundle](https://blackoctopus-sound.com/product/nova-melodic-techno-bundle/) | сэмплы/паки | $29.95 | — | 3 | melodic techno |
+| Sample Tools by Cr2 | [The Techno Bundle / Full Bundle](https://sampletoolsbycr2.com/product/the-techno-bundle-full-bundle-2/) | пресеты | $29.99 | −77% | ? | techno |
+| Sample Tools by Cr2 | [The Techno Bundle (75% OFF!)](https://sampletoolsbycr2.com/product/the-techno-bundle-75-off/) | пресеты | $29.99 | −75% | 1 | techno |
+| Sample Tools by Cr2 | [JAY ESKAR BUNDLE / FULL BUNDLE](https://sampletoolsbycr2.com/product/jay-eskar-bundle-full-bundle/) | пресеты | $29.99 | −77% | ? | tech house, bass house, garage |
+| Sample Tools by Cr2 | [The Afro & Latin House Full Bundle](https://sampletoolsbycr2.com/product/the-afro-latin-house-full-bundle/) | сэмплы/паки | $29.99 | −77% | ? | house |
+| Sample Tools by Cr2 | [Tech House Evolution (10-year Anniversary Bundle)](https://sampletoolsbycr2.com/product/tech-house-evolution-10-year-anniversary-bundle/) | сэмплы/паки | $29.99 | −77% | 8 | tech house |
+| Sample Tools by Cr2 | [Techno Resonance (10-year Anniversary Bundle)](https://sampletoolsbycr2.com/product/techno-resonance-10-year-anniversary-bundle-2/) | сэмплы/паки | $29.99 | −77% | 8 | techno |
+| Sample Tools by Cr2 | [House Heroes (10-year Anniversary Bundle)](https://sampletoolsbycr2.com/product/10-year-anniversary-bundle/) | сэмплы/паки | $29.99 | −77% | 8 | house |
 
 ## Итог
 
-- Бандлов всего: 554, из них шаблонов/проектов: 83.
-- Цена бандла шаблонов: медиана $88.38, частей в бандле: медиана 3, цена за 1 шаблон в бандле: медиана $48.5.
-- Скидка к сумме частей (где посчитать удалось): медиана −51% (бандлов с расчётом: 9).
-- Скидка к «было» / заявленная в названии: медиана −60%; в house/techno: −61%, цена бандла house/techno: медиана $39.99.
-- Жанры бандлов: house 56 · trap 54 · techno 49 · pop 37 · melodic techno 29 · tech house 28 · hip hop 21 · cinematic 19 · ambient 18 · afro house 15
+- Бандлов всего: 344, из них шаблонов/проектов: 54.
+- Цена бандла шаблонов: медиана $194, частей в бандле: медиана 3, цена за 1 шаблон в бандле: медиана $65.67.
+- Скидка к сумме частей (где посчитать удалось): медиана −51% (бандлов с расчётом: 8).
+- Скидка к «было» / заявленная в названии: медиана −75%; в house/techno: −66%, цена бандла house/techno: медиана $49.99.
+- Жанры бандлов: techno 39 · house 35 · tech house 25 · melodic techno 24 · trap 18 · ambient 11 · melodic house 10 · deep house 10 · pop 10 · afro house 9
 
-_Запросов: 27._
+_Запросов: 23._

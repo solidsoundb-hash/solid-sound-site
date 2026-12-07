@@ -1,9 +1,9 @@
 {
- "date": "2026-11-30",
+ "date": "2026-12-07",
  "shops": [
   {
    "name": "Scraps Audio",
-   "catalog": 673,
+   "catalog": 674,
    "bundles": [
     {
      "shop": "Scraps Audio",
@@ -1455,6 +1455,36 @@
    "bundles": [
     {
      "shop": "Cymatics",
+     "title": "Cyber Monday Gems Collection",
+     "url": "https://cymatics.fm/products/cyber-monday-gems-collection",
+     "price": 35,
+     "was": 440,
+     "created": "2026-11-30",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": 92,
+     "genres": [],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Cymatics",
+     "title": "Cyber Monday Mystery Collection",
+     "url": "https://cymatics.fm/products/cyber-monday-mystery-collection",
+     "price": 35,
+     "was": null,
+     "created": "2026-11-30",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Cymatics",
      "title": "OMEGA - Production Suite",
      "url": "https://cymatics.fm/products/omega-production-suite-offer",
      "price": 297,
@@ -2426,21 +2456,6 @@
     },
     {
      "shop": "Cymatics",
-     "title": "ARTIST Series Bundle - UB1",
-     "url": "https://cymatics.fm/products/artist-series-bundle-ub1",
-     "price": 35,
-     "was": 377,
-     "created": "2025-01-20",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 91,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Cymatics",
      "title": "2025 Kendrick Bundle",
      "url": "https://cymatics.fm/products/2025-kendrick-bundle",
      "price": 7,
@@ -2453,239 +2468,12 @@
      "offWas": 93,
      "genres": [],
      "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Cymatics",
-     "title": "VAULT: Inferno Drum Collection",
-     "url": "https://cymatics.fm/products/vault-inferno-drum-collection",
-     "price": 20,
-     "was": null,
-     "created": "2025-01-17",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Cymatics",
-     "title": "VAULT: Phantom Melodies",
-     "url": "https://cymatics.fm/products/vault-phantom-melodies",
-     "price": 20,
-     "was": null,
-     "created": "2025-01-17",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Cymatics",
-     "title": "VAULT: Journeys North America Collection",
-     "url": "https://cymatics.fm/products/vault-journeys-north-america-collection",
-     "price": 20,
-     "was": null,
-     "created": "2025-01-17",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Cymatics",
-     "title": "VAULT: Alchemy Melody Enhancers",
-     "url": "https://cymatics.fm/products/vault-alchemy-melody-enhancers",
-     "price": 20,
-     "was": null,
-     "created": "2025-01-17",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Cymatics",
-     "title": "VAULT: Evolution Guitar Melodies",
-     "url": "https://cymatics.fm/products/vault-evolution-guitar-melodies",
-     "price": 20,
-     "was": null,
-     "created": "2025-01-17",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Cymatics",
-     "title": "VAULT: Evolution 808 Collection",
-     "url": "https://cymatics.fm/products/vault-evolution-808-collection",
-     "price": 20,
-     "was": null,
-     "created": "2025-01-17",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Cymatics",
-     "title": "VAULT: ABYSS Ambient Collection",
-     "url": "https://cymatics.fm/products/vault-abyss-ambient-collection",
-     "price": 20,
-     "was": null,
-     "created": "2025-01-17",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "ambient"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Cymatics",
-     "title": "VAULT: ABYSS Moonlight Lofi Collection",
-     "url": "https://cymatics.fm/products/vault-abyss-moonlight-lofi-collection",
-     "price": 20,
-     "was": null,
-     "created": "2025-01-17",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Cymatics",
-     "title": "VAULT: Oblivion Crimson Drum Kit",
-     "url": "https://cymatics.fm/products/vault-oblivion-crimson-drum-kit",
-     "price": 20,
-     "was": null,
-     "created": "2025-01-17",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Cymatics",
-     "title": "VAULT: Oblivion Armageddon Drum Loops",
-     "url": "https://cymatics.fm/products/vault-oblivion-armageddon-drum-loops",
-     "price": 20,
-     "was": null,
-     "created": "2025-01-17",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Cymatics",
-     "title": "VAULT: DYSTOPIA Dark Collection",
-     "url": "https://cymatics.fm/products/vault-dystopia-dark-collection",
-     "price": 20,
-     "was": null,
-     "created": "2025-01-17",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Cymatics",
-     "title": "VAULT: DYSTOPIA Light Collection",
-     "url": "https://cymatics.fm/products/vault-dystopia-light-collection",
-     "price": 20,
-     "was": null,
-     "created": "2025-01-17",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Cymatics",
-     "title": "VAULT: DUALITY Lofi Melodies",
-     "url": "https://cymatics.fm/products/vault-duality-lofi-melodies",
-     "price": 20,
-     "was": null,
-     "created": "2025-01-17",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Cymatics",
-     "title": "VAULT: DUALITY Synth Melodies",
-     "url": "https://cymatics.fm/products/vault-duality-synth-melodies",
-     "price": 20,
-     "was": null,
-     "created": "2025-01-17",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Cymatics",
-     "title": "VAULT: DUALITY Electronic Melodies",
-     "url": "https://cymatics.fm/products/vault-duality-electronic-melodies",
-     "price": 20,
-     "was": null,
-     "created": "2025-01-17",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [],
-     "kind": "сэмплы/паки"
     }
    ]
   },
   {
    "name": "Zenhiser",
-   "catalog": 716,
+   "catalog": 717,
    "bundles": [
     {
      "shop": "Zenhiser",
@@ -2741,7 +2529,7 @@
   },
   {
    "name": "Black Octopus",
-   "catalog": 388,
+   "catalog": 385,
    "bundles": [
     {
      "shop": "Black Octopus",
@@ -2757,6 +2545,26 @@
      "offWas": null,
      "genres": [],
      "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "GForce Ultimate Bundle V2",
+     "url": "https://blackoctopus-sound.com/product/gforce-everything-bundle/",
+     "price": 1139,
+     "was": null,
+     "created": "",
+     "items": 1,
+     "parts": [
+      "GForce MAP $119.99"
+     ],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [
+      "house",
+      "techno"
+     ],
+     "kind": "пресеты"
     },
     {
      "shop": "Black Octopus",
@@ -2777,20 +2585,17 @@
     },
     {
      "shop": "Black Octopus",
-     "title": "GForce Ultimate Bundle V2",
-     "url": "https://blackoctopus-sound.com/product/gforce-everything-bundle/",
-     "price": 699,
-     "was": 1139,
+     "title": "GForce Analog Series Bundle V2",
+     "url": "https://blackoctopus-sound.com/product/gforce-heritage-synth-bundle/",
+     "price": 679,
+     "was": null,
      "created": "",
-     "items": 1,
-     "parts": [
-      "GForce MAP $59.99"
-     ],
+     "items": null,
+     "parts": [],
      "sumParts": null,
      "offParts": null,
-     "offWas": 39,
+     "offWas": null,
      "genres": [
-      "house",
       "techno"
      ],
      "kind": "пресеты"
@@ -2814,6 +2619,23 @@
     },
     {
      "shop": "Black Octopus",
+     "title": "Mega Ambient Bundle",
+     "url": "https://blackoctopus-sound.com/product/mega-ambient-bundle/",
+     "price": 568,
+     "was": null,
+     "created": "",
+     "items": 20,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [
+      "ambient"
+     ],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
      "title": "Black Octopus Mega Holiday Bundle 2022",
      "url": "https://blackoctopus-sound.com/product/black-octopus-mega-holiday-bundle-2022/",
      "price": 510.2,
@@ -2831,9 +2653,9 @@
     },
     {
      "shop": "Black Octopus",
-     "title": "Polyverse Everything Bundle Deal",
-     "url": "https://blackoctopus-sound.com/product/polyverse-everything-bundle/",
-     "price": 499,
+     "title": "GForce Oberheim Bundle",
+     "url": "https://blackoctopus-sound.com/product/gforce-oberheim-bundle/",
+     "price": 449.99,
      "was": null,
      "created": "",
      "items": null,
@@ -2841,27 +2663,8 @@
      "sumParts": null,
      "offParts": null,
      "offWas": null,
-     "genres": [
-      "cinematic"
-     ],
+     "genres": [],
      "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "GForce Analog Series Bundle V2",
-     "url": "https://blackoctopus-sound.com/product/gforce-heritage-synth-bundle/",
-     "price": 479,
-     "was": 679,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 29,
-     "genres": [
-      "techno"
-     ],
-     "kind": "пресеты"
     },
     {
      "shop": "Black Octopus",
@@ -2995,18 +2798,42 @@
     },
     {
      "shop": "Black Octopus",
-     "title": "GForce Oberheim Bundle",
-     "url": "https://blackoctopus-sound.com/product/gforce-oberheim-bundle/",
+     "title": "Total Studio 5 MAX",
+     "url": "https://blackoctopus-sound.com/product/total-studio-5-max/",
      "price": 299.99,
-     "was": 449.99,
+     "was": null,
      "created": "",
      "items": null,
      "parts": [],
      "sumParts": null,
      "offParts": null,
-     "offWas": 33,
-     "genres": [],
-     "kind": "сэмплы/паки"
+     "offWas": null,
+     "genres": [
+      "cinematic"
+     ],
+     "kind": "пресеты"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Leviathan Anthology Bundle (I-IV)",
+     "url": "https://blackoctopus-sound.com/product/leviathan-anthology-bundle-i-iv/",
+     "price": 299,
+     "was": null,
+     "created": "",
+     "items": 3,
+     "parts": [
+      "FL Studio $99",
+      "Leviathan 4 $99",
+      "Leviathan 3 $99"
+     ],
+     "sumParts": 297,
+     "offParts": null,
+     "offWas": null,
+     "genres": [
+      "dubstep",
+      "edm"
+     ],
+     "kind": "пресеты"
     },
     {
      "shop": "Black Octopus",
@@ -3035,10 +2862,10 @@
      "items": 3,
      "parts": [
       "FL Studio $99",
-      "Leviathan 4 $24.75",
-      "Leviathan 3 $24.75"
+      "Leviathan 4 $99",
+      "Leviathan 3 $99"
      ],
-     "sumParts": 148.5,
+     "sumParts": 297,
      "offParts": null,
      "offWas": null,
      "genres": [
@@ -3133,6 +2960,24 @@
     },
     {
      "shop": "Black Octopus",
+     "title": "Black Octopus Mega Vocal Bundle 2",
+     "url": "https://blackoctopus-sound.com/product/black-octopus-mega-vocal-bundle-2/",
+     "price": 249,
+     "was": null,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [
+      "bass house",
+      "pop"
+     ],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
      "title": "Polyverse Filter Bundle",
      "url": "https://blackoctopus-sound.com/product/polyverse-filter-bundle/",
      "price": 249,
@@ -3146,6 +2991,21 @@
      "genres": [
       "cinematic"
      ],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Sonuscore Origins Bundle (Vol 1 – 5)",
+     "url": "https://blackoctopus-sound.com/product/sonuscore-origins-bundle-vol-1-5/",
+     "price": 249,
+     "was": null,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [],
      "kind": "сэмплы/паки"
     },
     {
@@ -3174,10 +3034,10 @@
      "created": "",
      "items": 2,
      "parts": [
-      "Leviathan 4 $24.75",
-      "Leviathan 3 $24.75"
+      "Leviathan 4 $99",
+      "Leviathan 3 $99"
      ],
-     "sumParts": 49.5,
+     "sumParts": 198,
      "offParts": null,
      "offWas": null,
      "genres": [
@@ -3185,6 +3045,21 @@
       "edm"
      ],
      "kind": "пресеты"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Modo Bass + Modo Drum Bundle",
+     "url": "https://blackoctopus-sound.com/product/modo-bass-modo-drum-bundle/",
+     "price": 199.99,
+     "was": null,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [],
+     "kind": "сэмплы/паки"
     },
     {
      "shop": "Black Octopus",
@@ -3255,6 +3130,21 @@
     },
     {
      "shop": "Black Octopus",
+     "title": "Sonuscore World Music Bundle",
+     "url": "https://blackoctopus-sound.com/product/sonuscore-world-music-bundle/",
+     "price": 199,
+     "was": null,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
      "title": "Synthwave & Retro Bundle",
      "url": "https://blackoctopus-sound.com/product/synthwave-retro-bundle-apd/",
      "price": 199,
@@ -3282,23 +3172,6 @@
      "offWas": null,
      "genres": [],
      "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Downtempo & Chillout Bundle",
-     "url": "https://blackoctopus-sound.com/product/downtempo-chillout-bundle/",
-     "price": 199,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "ambient"
-     ],
-     "kind": "пресеты"
     },
     {
      "shop": "Black Octopus",
@@ -3379,6 +3252,24 @@
     },
     {
      "shop": "Black Octopus",
+     "title": "Soniqe Sound Bundle",
+     "url": "https://blackoctopus-sound.com/product/soniqe-sound-bundle/",
+     "price": 136.8,
+     "was": null,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [
+      "tech house",
+      "techno"
+     ],
+     "kind": "шаблоны/проекты"
+    },
+    {
+     "shop": "Black Octopus",
      "title": "Bleass Vocal Bundle",
      "url": "https://blackoctopus-sound.com/product/bleass-vocal-bundle/",
      "price": 111,
@@ -3416,33 +3307,101 @@
     },
     {
      "shop": "Black Octopus",
-     "title": "Total Studio 5 MAX",
-     "url": "https://blackoctopus-sound.com/product/total-studio-5-max/",
-     "price": 99.99,
-     "was": 299.99,
+     "title": "Ambient & Chill Starter Deck",
+     "url": "https://blackoctopus-sound.com/product/chillout-starter-deck/",
+     "price": 99,
+     "was": null,
      "created": "",
      "items": null,
      "parts": [],
      "sumParts": null,
      "offParts": null,
-     "offWas": 67,
+     "offWas": null,
      "genres": [
-      "cinematic"
+      "ambient"
      ],
      "kind": "пресеты"
     },
     {
      "shop": "Black Octopus",
-     "title": "Modo Bass + Modo Drum Bundle",
-     "url": "https://blackoctopus-sound.com/product/modo-bass-modo-drum-bundle/",
-     "price": 99.99,
-     "was": 199.99,
+     "title": "Deep House Starter Deck",
+     "url": "https://blackoctopus-sound.com/product/deep-house-starter-deck/",
+     "price": 99,
+     "was": null,
      "created": "",
      "items": null,
      "parts": [],
      "sumParts": null,
      "offParts": null,
-     "offWas": 50,
+     "offWas": null,
+     "genres": [
+      "deep house"
+     ],
+     "kind": "пресеты"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Dubstep Starter Deck",
+     "url": "https://blackoctopus-sound.com/product/dubstep-starter-deck/",
+     "price": 99,
+     "was": null,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [
+      "dubstep"
+     ],
+     "kind": "пресеты"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Lo-Fi Starter Deck",
+     "url": "https://blackoctopus-sound.com/product/lo-fi-starter-deck/",
+     "price": 99,
+     "was": null,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [
+      "lo-fi"
+     ],
+     "kind": "пресеты"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Psytrance Starter Deck",
+     "url": "https://blackoctopus-sound.com/product/psytrance-starter-deck/",
+     "price": 99,
+     "was": null,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [
+      "trance"
+     ],
+     "kind": "пресеты"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Funk and Soul Starter Deck",
+     "url": "https://blackoctopus-sound.com/product/funk-soul-starter-deck/",
+     "price": 99,
+     "was": null,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
      "genres": [],
      "kind": "сэмплы/паки"
     },
@@ -3578,21 +3537,6 @@
     },
     {
      "shop": "Black Octopus",
-     "title": "Sonuscore World Music Bundle",
-     "url": "https://blackoctopus-sound.com/product/sonuscore-world-music-bundle/",
-     "price": 79,
-     "was": 199,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 60,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
      "title": "Ear Candy FX Bundle",
      "url": "https://blackoctopus-sound.com/product/ear-candy-fx-bundle/",
      "price": 74.85,
@@ -3608,16 +3552,16 @@
     },
     {
      "shop": "Black Octopus",
-     "title": "Ultimate Riddim & Dubstep Bundle",
-     "url": "https://blackoctopus-sound.com/product/ultimate-riddim-dubstep-bundle/",
-     "price": 62.25,
-     "was": 249,
+     "title": "The Lions Den – Ultimate Bass Music Bundle",
+     "url": "https://blackoctopus-sound.com/product/the-lions-den-ultimate-bass-music-bundle/",
+     "price": 69.95,
+     "was": null,
      "created": "",
      "items": null,
      "parts": [],
      "sumParts": null,
      "offParts": null,
-     "offWas": 75,
+     "offWas": null,
      "genres": [
       "dubstep"
      ],
@@ -3658,28 +3602,6 @@
       "cinematic"
      ],
      "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Leviathan Anthology Bundle (I-IV)",
-     "url": "https://blackoctopus-sound.com/product/leviathan-anthology-bundle-i-iv/",
-     "price": 60,
-     "was": 299,
-     "created": "",
-     "items": 3,
-     "parts": [
-      "FL Studio $99",
-      "Leviathan 4 $24.75",
-      "Leviathan 3 $24.75"
-     ],
-     "sumParts": 148.5,
-     "offParts": 60,
-     "offWas": 80,
-     "genres": [
-      "dubstep",
-      "edm"
-     ],
-     "kind": "пресеты"
     },
     {
      "shop": "Black Octopus",
@@ -3731,21 +3653,6 @@
     },
     {
      "shop": "Black Octopus",
-     "title": "Sonuscore Origins Bundle (Vol 1 – 5)",
-     "url": "https://blackoctopus-sound.com/product/sonuscore-origins-bundle-vol-1-5/",
-     "price": 49,
-     "was": 249,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 80,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
      "title": "Autonomy XXXL – Hiphop & Trap – Bundle",
      "url": "https://blackoctopus-sound.com/product/autonomy-xxxl-hiphop-trap-bundle/",
      "price": 44.95,
@@ -3780,6 +3687,174 @@
     },
     {
      "shop": "Black Octopus",
+     "title": "Chroma – Ambient Electronica – Bundle",
+     "url": "https://blackoctopus-sound.com/product/chroma-ambient-electronica-bundle/",
+     "price": 34.95,
+     "was": null,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [
+      "ambient"
+     ],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Fortuna – Lofi Hiphop – Bundle",
+     "url": "https://blackoctopus-sound.com/product/fortuna-lofi-hiphop-bundle/",
+     "price": 34.95,
+     "was": null,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [
+      "lo-fi"
+     ],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Ambient Collection Vol. 1 – Bundle",
+     "url": "https://blackoctopus-sound.com/product/ambient-collection-vol-1-bundle/",
+     "price": 34.95,
+     "was": null,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [
+      "ambient"
+     ],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Summertime Strain – Emotional Lofi – Bundle",
+     "url": "https://blackoctopus-sound.com/product/summertime-strain-emotional-lofi-bundle/",
+     "price": 34.95,
+     "was": null,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [
+      "lo-fi"
+     ],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Afterthoughts – Lofi Hiphop – Bundle",
+     "url": "https://blackoctopus-sound.com/product/afterthoughts-lofi-hiphop-bundle/",
+     "price": 34.95,
+     "was": null,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [
+      "hip hop"
+     ],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Lofi Treasures – Bundle",
+     "url": "https://blackoctopus-sound.com/product/lofi-treasures-bundle/",
+     "price": 34.95,
+     "was": null,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Guitar Trap Collection – Bundle",
+     "url": "https://blackoctopus-sound.com/product/guitar-trap-collection-bundle/",
+     "price": 34.95,
+     "was": null,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [
+      "trap"
+     ],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Titans – Wonk & Trap – Bundle",
+     "url": "https://blackoctopus-sound.com/product/titans-wonk-trap-bundle/",
+     "price": 34.95,
+     "was": null,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [
+      "trap"
+     ],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Sinthetik – Jump-Up vs Neuro – Bundle",
+     "url": "https://blackoctopus-sound.com/product/sinthetik-jump-up-vs-neuro-bundle/",
+     "price": 34.95,
+     "was": null,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [
+      "dnb"
+     ],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Syrup – New Wave Trap – Bundle",
+     "url": "https://blackoctopus-sound.com/product/syrup-new-wave-trap-bundle/",
+     "price": 34.95,
+     "was": null,
+     "created": "",
+     "items": 3,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [
+      "trap"
+     ],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
      "title": "Trap Caviar – Bundle",
      "url": "https://blackoctopus-sound.com/product/trap-caviar-bundle/",
      "price": 34.95,
@@ -3797,54 +3872,18 @@
     },
     {
      "shop": "Black Octopus",
-     "title": "Soniqe Sound Bundle",
-     "url": "https://blackoctopus-sound.com/product/soniqe-sound-bundle/",
-     "price": 32.95,
-     "was": 136.8,
+     "title": "Neon Nightmares – Dark Synthwave – Bundle",
+     "url": "https://blackoctopus-sound.com/product/neon-nightmares-dark-synthwave-bundle/",
+     "price": 34.95,
+     "was": null,
      "created": "",
-     "items": null,
+     "items": 3,
      "parts": [],
      "sumParts": null,
      "offParts": null,
-     "offWas": 76,
+     "offWas": null,
      "genres": [
-      "tech house",
       "techno"
-     ],
-     "kind": "шаблоны/проекты"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Mega Ambient Bundle",
-     "url": "https://blackoctopus-sound.com/product/mega-ambient-bundle/",
-     "price": 30,
-     "was": 568,
-     "created": "",
-     "items": 20,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 95,
-     "genres": [
-      "ambient"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Black Octopus Mega Vocal Bundle 2",
-     "url": "https://blackoctopus-sound.com/product/black-octopus-mega-vocal-bundle-2/",
-     "price": 30,
-     "was": 249,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 88,
-     "genres": [
-      "bass house",
-      "pop"
      ],
      "kind": "сэмплы/паки"
     },
@@ -3857,7 +3896,7 @@
      "created": "",
      "items": 1,
      "parts": [
-      "Woodwinds Of The World $8.74"
+      "Woodwinds Of The World $34.95"
      ],
      "sumParts": null,
      "offParts": null,
@@ -3866,6 +3905,55 @@
       "trance"
      ],
      "kind": "пресеты"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Nova – Melodic Techno – Bundle",
+     "url": "https://blackoctopus-sound.com/product/nova-melodic-techno-bundle/",
+     "price": 29.95,
+     "was": null,
+     "created": "",
+     "items": 3,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [
+      "melodic techno"
+     ],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Modern UK Pop – Bundle",
+     "url": "https://blackoctopus-sound.com/product/modern-uk-pop-bundle/",
+     "price": 29.95,
+     "was": null,
+     "created": "",
+     "items": 3,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [
+      "pop"
+     ],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Dancehall Riddims – Bundle",
+     "url": "https://blackoctopus-sound.com/product/dancehall-riddims-bundle/",
+     "price": 29.95,
+     "was": null,
+     "created": "",
+     "items": 3,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [],
+     "kind": "сэмплы/паки"
     },
     {
      "shop": "Black Octopus",
@@ -3886,102 +3974,134 @@
     },
     {
      "shop": "Black Octopus",
-     "title": "Ambient & Chill Starter Deck",
-     "url": "https://blackoctopus-sound.com/product/chillout-starter-deck/",
-     "price": 24.75,
-     "was": 99,
+     "title": "Hollow Bundle – Trendy Trap Beats",
+     "url": "https://blackoctopus-sound.com/product/hollow-bundle-trendy-trap-beats/",
+     "price": 29.95,
+     "was": null,
      "created": "",
-     "items": null,
+     "items": 2,
      "parts": [],
      "sumParts": null,
      "offParts": null,
-     "offWas": 75,
+     "offWas": null,
      "genres": [
-      "ambient"
+      "trap"
      ],
-     "kind": "пресеты"
+     "kind": "сэмплы/паки"
     },
     {
      "shop": "Black Octopus",
-     "title": "Deep House Starter Deck",
-     "url": "https://blackoctopus-sound.com/product/deep-house-starter-deck/",
-     "price": 24.75,
-     "was": 99,
+     "title": "Faded – Trap Beats – Bundle",
+     "url": "https://blackoctopus-sound.com/product/faded-trap-beats-bundle/",
+     "price": 29.95,
+     "was": null,
+     "created": "",
+     "items": 3,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [
+      "trap"
+     ],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Deep Tech Bundle 2",
+     "url": "https://blackoctopus-sound.com/product/deep-tech-bundle-2/",
+     "price": 29.9,
+     "was": null,
      "created": "",
      "items": null,
      "parts": [],
      "sumParts": null,
      "offParts": null,
-     "offWas": 75,
+     "offWas": null,
+     "genres": [
+      "tech house"
+     ],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "MoBlack Records Presents Afro House Collection",
+     "url": "https://blackoctopus-sound.com/product/moblack-records-presents-afro-house-collection/",
+     "price": 22.95,
+     "was": null,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [
+      "afro house"
+     ],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Ultimate Funk Collection by Stephane Deschezeaux",
+     "url": "https://blackoctopus-sound.com/product/ultimate-funk-collection-stephane-deschezeaux/",
+     "price": 20.95,
+     "was": null,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Moblack Records Presents Afro House Collection 2",
+     "url": "https://blackoctopus-sound.com/product/moblack-records-presents-afro-house-collection-2/",
+     "price": 19.95,
+     "was": null,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [
+      "afro house"
+     ],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Stephane Deschezeaux Rare Funk Collection 2",
+     "url": "https://blackoctopus-sound.com/product/stephane-deschezeaux-rare-funk-collection-2/",
+     "price": 19.95,
+     "was": null,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Stephane Deschezeaux Rare Funk Collection",
+     "url": "https://blackoctopus-sound.com/product/stephane-deschezeaux-rare-funk-collection/",
+     "price": 19.95,
+     "was": null,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
      "genres": [
       "deep house"
      ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Dubstep Starter Deck",
-     "url": "https://blackoctopus-sound.com/product/dubstep-starter-deck/",
-     "price": 24.75,
-     "was": 99,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 75,
-     "genres": [
-      "dubstep"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Lo-Fi Starter Deck",
-     "url": "https://blackoctopus-sound.com/product/lo-fi-starter-deck/",
-     "price": 24.75,
-     "was": 99,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 75,
-     "genres": [
-      "lo-fi"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Psytrance Starter Deck",
-     "url": "https://blackoctopus-sound.com/product/psytrance-starter-deck/",
-     "price": 24.75,
-     "was": 99,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 75,
-     "genres": [
-      "trance"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Funk and Soul Starter Deck",
-     "url": "https://blackoctopus-sound.com/product/funk-soul-starter-deck/",
-     "price": 24.75,
-     "was": 99,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 75,
-     "genres": [],
      "kind": "сэмплы/паки"
     },
     {
@@ -3997,6 +4117,38 @@
      "offParts": null,
      "offWas": null,
      "genres": [],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "ARTFX Kick Drum Collection",
+     "url": "https://blackoctopus-sound.com/product/artfx-kick-drum-collection/",
+     "price": 19.95,
+     "was": null,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Tech House Collection by Stefano Crabuzza",
+     "url": "https://blackoctopus-sound.com/product/tech-house-collection-stefano-crabuzza/",
+     "price": 17.95,
+     "was": null,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [
+      "tech house"
+     ],
      "kind": "сэмплы/паки"
     },
     {
@@ -4018,18 +4170,56 @@
     },
     {
      "shop": "Black Octopus",
-     "title": "The Lions Den – Ultimate Bass Music Bundle",
-     "url": "https://blackoctopus-sound.com/product/the-lions-den-ultimate-bass-music-bundle/",
-     "price": 17.49,
-     "was": 69.95,
+     "title": "SOR – Top Loop Collection Vol. 2",
+     "url": "https://blackoctopus-sound.com/product/sor-top-loop-collection-vol-2/",
+     "price": 16.95,
+     "was": null,
      "created": "",
      "items": null,
      "parts": [],
      "sumParts": null,
      "offParts": null,
-     "offWas": 75,
+     "offWas": null,
      "genres": [
-      "dubstep"
+      "melodic techno",
+      "house",
+      "minimal"
+     ],
+     "kind": "курсы"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "SOR – Top Loop Collection Vol.1",
+     "url": "https://blackoctopus-sound.com/product/sor-top-loop-collection-vol-1/",
+     "price": 16.95,
+     "was": null,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [
+      "melodic techno",
+      "house",
+      "minimal"
+     ],
+     "kind": "курсы"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Ultimate EDM Collection",
+     "url": "https://blackoctopus-sound.com/product/ultimate-edm-collection/",
+     "price": 16.9,
+     "was": null,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [
+      "edm"
      ],
      "kind": "пресеты"
     },
@@ -4040,8 +4230,10 @@
      "price": 15,
      "was": 293.5,
      "created": "",
-     "items": 10,
-     "parts": [],
+     "items": 1,
+     "parts": [
+      "Ambient House $19.95"
+     ],
      "sumParts": null,
      "offParts": null,
      "offWas": 95,
@@ -4049,6 +4241,60 @@
       "ambient"
      ],
      "kind": "пресеты"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Black Friday Vocal Bundle – 10 packs for $15",
+     "url": "https://blackoctopus-sound.com/product/black-friday-vocal-bundle-10-packs-for-15/",
+     "price": 15,
+     "was": 409.5,
+     "created": "",
+     "items": 10,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": 96,
+     "genres": [
+      "house",
+      "pop"
+     ],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Black Friday Drum and Bass Bundle – 10 packs for $15",
+     "url": "https://blackoctopus-sound.com/product/black-friday-drum-and-bass-bundle-10-packs-for-15/",
+     "price": 15,
+     "was": 324.5,
+     "created": "",
+     "items": 10,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": 95,
+     "genres": [
+      "drum and bass"
+     ],
+     "kind": "пресеты"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Black Friday Techno Bundle – 10 packs for 15",
+     "url": "https://blackoctopus-sound.com/product/black-friday-techno-bundle-10-packs-for-15/",
+     "price": 15,
+     "was": 303.54,
+     "created": "",
+     "items": 1,
+     "parts": [
+      "Hyper Techno Essentials by Blamers & Cyborgs $29.95"
+     ],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": 95,
+     "genres": [
+      "techno"
+     ],
+     "kind": "сэмплы/паки"
     },
     {
      "shop": "Black Octopus",
@@ -4069,229 +4315,6 @@
     },
     {
      "shop": "Black Octopus",
-     "title": "Chroma – Ambient Electronica – Bundle",
-     "url": "https://blackoctopus-sound.com/product/chroma-ambient-electronica-bundle/",
-     "price": 8.74,
-     "was": 34.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 75,
-     "genres": [
-      "ambient"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Fortuna – Lofi Hiphop – Bundle",
-     "url": "https://blackoctopus-sound.com/product/fortuna-lofi-hiphop-bundle/",
-     "price": 8.74,
-     "was": 34.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 75,
-     "genres": [
-      "lo-fi"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Ambient Collection Vol. 1 – Bundle",
-     "url": "https://blackoctopus-sound.com/product/ambient-collection-vol-1-bundle/",
-     "price": 8.74,
-     "was": 34.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 75,
-     "genres": [
-      "ambient"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Summertime Strain – Emotional Lofi – Bundle",
-     "url": "https://blackoctopus-sound.com/product/summertime-strain-emotional-lofi-bundle/",
-     "price": 8.74,
-     "was": 34.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 75,
-     "genres": [
-      "lo-fi"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Afterthoughts – Lofi Hiphop – Bundle",
-     "url": "https://blackoctopus-sound.com/product/afterthoughts-lofi-hiphop-bundle/",
-     "price": 8.74,
-     "was": 34.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 75,
-     "genres": [
-      "hip hop"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Lofi Treasures – Bundle",
-     "url": "https://blackoctopus-sound.com/product/lofi-treasures-bundle/",
-     "price": 8.74,
-     "was": 34.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 75,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Guitar Trap Collection – Bundle",
-     "url": "https://blackoctopus-sound.com/product/guitar-trap-collection-bundle/",
-     "price": 8.74,
-     "was": 34.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 75,
-     "genres": [
-      "trap"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Titans – Wonk & Trap – Bundle",
-     "url": "https://blackoctopus-sound.com/product/titans-wonk-trap-bundle/",
-     "price": 8.74,
-     "was": 34.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 75,
-     "genres": [
-      "trap"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Sinthetik – Jump-Up vs Neuro – Bundle",
-     "url": "https://blackoctopus-sound.com/product/sinthetik-jump-up-vs-neuro-bundle/",
-     "price": 8.74,
-     "was": 34.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 75,
-     "genres": [
-      "dnb"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Syrup – New Wave Trap – Bundle",
-     "url": "https://blackoctopus-sound.com/product/syrup-new-wave-trap-bundle/",
-     "price": 8.74,
-     "was": 34.95,
-     "created": "",
-     "items": 3,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 75,
-     "genres": [
-      "trap"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Neon Nightmares – Dark Synthwave – Bundle",
-     "url": "https://blackoctopus-sound.com/product/neon-nightmares-dark-synthwave-bundle/",
-     "price": 8.74,
-     "was": 34.95,
-     "created": "",
-     "items": 3,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 75,
-     "genres": [
-      "techno"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "SOR – Top Loop Collection Vol. 2",
-     "url": "https://blackoctopus-sound.com/product/sor-top-loop-collection-vol-2/",
-     "price": 8.47,
-     "was": 16.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "melodic techno",
-      "house",
-      "minimal"
-     ],
-     "kind": "курсы"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "SOR – Top Loop Collection Vol.1",
-     "url": "https://blackoctopus-sound.com/product/sor-top-loop-collection-vol-1/",
-     "price": 8.47,
-     "was": 16.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "melodic techno",
-      "house",
-      "minimal"
-     ],
-     "kind": "курсы"
-    },
-    {
-     "shop": "Black Octopus",
      "title": "8 Sample Packs For $8 – Instagram bundle",
      "url": "https://blackoctopus-sound.com/product/8-sample-packs-for-8-instagram-offer/",
      "price": 8,
@@ -4304,3529 +4327,12 @@
      "offWas": 97,
      "genres": [],
      "kind": "пресеты"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Nova – Melodic Techno – Bundle",
-     "url": "https://blackoctopus-sound.com/product/nova-melodic-techno-bundle/",
-     "price": 7.49,
-     "was": 29.95,
-     "created": "",
-     "items": 3,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 75,
-     "genres": [
-      "melodic techno"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Modern UK Pop – Bundle",
-     "url": "https://blackoctopus-sound.com/product/modern-uk-pop-bundle/",
-     "price": 7.49,
-     "was": 29.95,
-     "created": "",
-     "items": 3,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 75,
-     "genres": [
-      "pop"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Dancehall Riddims – Bundle",
-     "url": "https://blackoctopus-sound.com/product/dancehall-riddims-bundle/",
-     "price": 7.49,
-     "was": 29.95,
-     "created": "",
-     "items": 3,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 75,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Hollow Bundle – Trendy Trap Beats",
-     "url": "https://blackoctopus-sound.com/product/hollow-bundle-trendy-trap-beats/",
-     "price": 7.49,
-     "was": 29.95,
-     "created": "",
-     "items": 2,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 75,
-     "genres": [
-      "trap"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Faded – Trap Beats – Bundle",
-     "url": "https://blackoctopus-sound.com/product/faded-trap-beats-bundle/",
-     "price": 7.49,
-     "was": 29.95,
-     "created": "",
-     "items": 3,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 75,
-     "genres": [
-      "trap"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Deep Tech Bundle 2",
-     "url": "https://blackoctopus-sound.com/product/deep-tech-bundle-2/",
-     "price": 7.47,
-     "was": 29.9,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 75,
-     "genres": [
-      "tech house"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "MoBlack Records Presents Afro House Collection",
-     "url": "https://blackoctopus-sound.com/product/moblack-records-presents-afro-house-collection/",
-     "price": 5.74,
-     "was": 22.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 75,
-     "genres": [
-      "afro house"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Ultimate Funk Collection by Stephane Deschezeaux",
-     "url": "https://blackoctopus-sound.com/product/ultimate-funk-collection-stephane-deschezeaux/",
-     "price": 5.24,
-     "was": 20.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 75,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Moblack Records Presents Afro House Collection 2",
-     "url": "https://blackoctopus-sound.com/product/moblack-records-presents-afro-house-collection-2/",
-     "price": 4.99,
-     "was": 19.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 75,
-     "genres": [
-      "afro house"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Stephane Deschezeaux Rare Funk Collection 2",
-     "url": "https://blackoctopus-sound.com/product/stephane-deschezeaux-rare-funk-collection-2/",
-     "price": 4.99,
-     "was": 19.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 75,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Stephane Deschezeaux Rare Funk Collection",
-     "url": "https://blackoctopus-sound.com/product/stephane-deschezeaux-rare-funk-collection/",
-     "price": 4.99,
-     "was": 19.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 75,
-     "genres": [
-      "deep house"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "ARTFX Kick Drum Collection",
-     "url": "https://blackoctopus-sound.com/product/artfx-kick-drum-collection/",
-     "price": 4.99,
-     "was": 19.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 75,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Tech House Collection by Stefano Crabuzza",
-     "url": "https://blackoctopus-sound.com/product/tech-house-collection-stefano-crabuzza/",
-     "price": 4.49,
-     "was": 17.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 75,
-     "genres": [
-      "tech house"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Ultimate EDM Collection",
-     "url": "https://blackoctopus-sound.com/product/ultimate-edm-collection/",
-     "price": 4.22,
-     "was": 16.9,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 75,
-     "genres": [
-      "edm"
-     ],
-     "kind": "пресеты"
     }
    ]
   },
   {
    "name": "ADSR Sounds",
-   "catalog": 481,
-   "bundles": [
-    {
-     "shop": "ADSR Sounds",
-     "title": "TrapOween Bundle Vol 1-3",
-     "url": "https://www.adsrsounds.com/product/presets/studiotrapsounds-trapoween-bundle-vol-1-3/",
-     "price": 610,
-     "was": 1220,
-     "created": "",
-     "items": 190,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "trap"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "United ALL Bundle",
-     "url": "https://www.adsrsounds.com/product/software/united-plugins-united-all-bundle/",
-     "price": 399.5,
-     "was": 799,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "LandR Ultimate Bundle 2",
-     "url": "https://www.adsrsounds.com/product/software/landr-ultimate-bundle-2/",
-     "price": 399.5,
-     "was": 799,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "V Collection 11 Pro",
-     "url": "https://www.adsrsounds.com/product/software/arturia-v-collection-11-pro-plugin-suite/",
-     "price": 349,
-     "was": 699,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "BABY Audio Complete Bundle",
-     "url": "https://www.adsrsounds.com/product/software/baby-audio-complete-bundle/",
-     "price": 299,
-     "was": 399,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 25,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Tape Effects Collection – Tape Saturator, Tape Echo & Tape Double Track Bundle",
-     "url": "https://www.adsrsounds.com/product/software/air-music-tech-tape-effects-collection-bundle/",
-     "price": 299,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "FX Collection 6 PRO – Comprehensive Effects Suite for Modern Production",
-     "url": "https://www.adsrsounds.com/product/software/arturia-fx-collection-6-pro-comprehensive-effects-suite-for-modern-production/",
-     "price": 249,
-     "was": 499,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "LandR Super Bundle 2",
-     "url": "https://www.adsrsounds.com/product/software/landr-super-bundle-2-plugin-bundle/",
-     "price": 199.5,
-     "was": 399,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "NoiseWorks Dynamic Bundle",
-     "url": "https://www.adsrsounds.com/product/software/noiseworks-dynamic-bundle/",
-     "price": 199,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "V Collection 11 Intro",
-     "url": "https://www.adsrsounds.com/product/software/arturia-v-collection-11-intro-plugin-suite/",
-     "price": 199,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Creative FX Collection 2",
-     "url": "https://www.adsrsounds.com/product/software/air-music-tech-creative-fx-collection-2-plugin-suite/",
-     "price": 199,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Year One Collection",
-     "url": "https://www.adsrsounds.com/product/software/cherry-audio-year-one-collection/",
-     "price": 199,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "United PRO Bundle",
-     "url": "https://www.adsrsounds.com/product/software/united-plugins-united-pro-bundle/",
-     "price": 198.99,
-     "was": 349,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 43,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "NoiseWorks Vocal Bundle",
-     "url": "https://www.adsrsounds.com/product/software/noiseworks-vocal-bundle/",
-     "price": 159,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Bestseller Bundle – REFERENCE & RESO",
-     "url": "https://www.adsrsounds.com/product/comprised-bundle/mastering-the-mix-bestseller-bundle-reference-reso/",
-     "price": 159,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Moogerfooger Complete Bundle: 8 Legendary Effects",
-     "url": "https://www.adsrsounds.com/product/software/moog-moogerfooger-complete-bundle-8-legendary-effects/",
-     "price": 149,
-     "was": 279,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 47,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Year Three Collection",
-     "url": "https://www.adsrsounds.com/product/software/cherry-audio-year-three-collection-modular-synth/",
-     "price": 129,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Omnium Piano Collection – Cinematic Piano & Hybrid Keyboard Instrument for Kontakt",
-     "url": "https://www.adsrsounds.com/product/software/soundiron-omnium-piano-collection-cinematic-piano-hybrid-keyboard-instrument-for-kontakt/",
-     "price": 124.5,
-     "was": 249,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "cinematic"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "BLEASS Vocal Bundle – Creative Vocal Effects Suite for Music Production",
-     "url": "https://www.adsrsounds.com/product/software/bleass-vocal-bundle-creative-vocal-effects-suite-for-music-production/",
-     "price": 111,
-     "was": 206,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 46,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Stan Kolev – Mega Pack – Progressive & Melodic House Production Bundle",
-     "url": "https://www.adsrsounds.com/product/presets/stan-kolev-mega-pack-progressive-melodic-house-production-bundle/",
-     "price": 109,
-     "was": 217.99,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "melodic house"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Year Two Collection",
-     "url": "https://www.adsrsounds.com/product/software/cherry-audio-year-two-collection/",
-     "price": 100,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Sonic Atlas: Temple Drums of India Bundle – Authentic South Indian Temple Percussion for Modern Production",
-     "url": "https://www.adsrsounds.com/product/software/pitch-innovations-sonic-atlas-temple-drums-of-india-bundle-authentic-south-indian-temple-percussion/",
-     "price": 99,
-     "was": 237,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 58,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "FX Collection 6 INTRO – Streamlined Essential Effects Bundle",
-     "url": "https://www.adsrsounds.com/product/software/arturia-fx-collection-6-intro-streamlined-essential-effects-bundle/",
-     "price": 99,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "pure:bundle",
-     "url": "https://www.adsrsounds.com/product/software/sonible-pure-bundle-multi-fx-bundle/",
-     "price": 99,
-     "was": 179,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 45,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "ADSR Drum Machine + 10 Expansions Bundle!",
-     "url": "https://www.adsrsounds.com/product/comprised-bundle/adsr-drum-machine-10-expansions-bundle/",
-     "price": 99,
-     "was": 329,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 70,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Soft Dreams Pop Vocals Bundle – Emotional & Soulful Pop Vocals",
-     "url": "https://www.adsrsounds.com/product/presets/barbie-mak-soft-dreams-pop-vocals-bundle/",
-     "price": 89.99,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "pop"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "SOR The Collection 1",
-     "url": "https://www.adsrsounds.com/product/presets/resonance-sound-sor-the-collection-1-samples-loops/",
-     "price": 88.38,
-     "was": 294.6,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 70,
-     "genres": [
-      "melodic techno",
-      "minimal"
-     ],
-     "kind": "шаблоны/проекты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Addictive Drums 2: Jazz Collection",
-     "url": "https://www.adsrsounds.com/product/software/xln-audio-addictive-drums-2-jazz-collection/",
-     "price": 84,
-     "was": 168,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Addictive Drums 2: Dead & Dry Collection",
-     "url": "https://www.adsrsounds.com/product/software/xln-audio-addictive-drums-2-dead-dry-collection/",
-     "price": 84,
-     "was": 168,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Complete Collection",
-     "url": "https://www.adsrsounds.com/product/presets/velodic-sounds-complete-collection-samples-loops-serum/",
-     "price": 79.4,
-     "was": 158.8,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "techno",
-      "dnb"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Saecula Organ Collection – Sacred Pipes, Vintage Reeds & Electric Organs for Kontakt Player",
-     "url": "https://www.adsrsounds.com/product/software/soundiron-saecula-organ-collection/",
-     "price": 74.5,
-     "was": 149,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "SOR The Collection 2",
-     "url": "https://www.adsrsounds.com/product/presets/resonance-sound-sor-the-collection-2-samples-loops/",
-     "price": 70.14,
-     "was": 280.55,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 75,
-     "genres": [
-      "techno",
-      "minimal"
-     ],
-     "kind": "шаблоны/проекты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Peak Time Tech House Vocals Bundle – Professional Tech House Vocal Sample Pack",
-     "url": "https://www.adsrsounds.com/product/presets/barbie-mak-peak-time-tech-house-vocals-bundle/",
-     "price": 69.99,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "tech house"
-     ],
-     "kind": "шаблоны/проекты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Infinite Color Total Bundle (RC-20 Presets)",
-     "url": "https://www.adsrsounds.com/product/presets/d-fused-sounds-infinite-color-total-bundle-rc-20-presets/",
-     "price": 69.84,
-     "was": 189.02,
-     "created": "",
-     "items": 10,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 63,
-     "genres": [
-      "lo-fi"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "AIR Stereophonic Bundle – Stereo Processing Suite",
-     "url": "https://www.adsrsounds.com/product/comprised-bundle/air-stereophonic-bundle-stereo-processing-suite/",
-     "price": 69,
-     "was": 149,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 54,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "NoiseWorks Shaper Bundle",
-     "url": "https://www.adsrsounds.com/product/software/noiseworks-shaper-bundle/",
-     "price": 69,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "EDM House Platinum Vocals Bundle – Modern EDM & House Vocal Sample Pack",
-     "url": "https://www.adsrsounds.com/product/presets/barbie-mak-edm-house-platinum-vocals-bundle/",
-     "price": 59.99,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "house",
-      "edm"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "House Anthem Vocals Bundle – Soulful House Vocal Sample Pack",
-     "url": "https://www.adsrsounds.com/product/presets/barbie-mak-house-anthem-vocals-bundle-soulful-house-vocal-sample-pack/",
-     "price": 59.99,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "house"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "3D DAW + Spatializer · Audiocube",
-     "url": "https://www.adsrsounds.com/product/comprised-bundle/3d-daw-spatializer-audiocube/",
-     "price": 59,
-     "was": 278,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 79,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "ADSR MIDIGRiD + 8 Preset Packs Bundle",
-     "url": "https://www.adsrsounds.com/product/comprised-bundle/fresh-start-adsr-midigrid-8-expansions/",
-     "price": 54.99,
-     "was": 221.99,
-     "created": "",
-     "items": 8,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 75,
-     "genres": [],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Maschine 3 Bundle: Beatmaking and Production Software",
-     "url": "https://www.adsrsounds.com/product/software/native-instruments-maschine-3-bundle-beatmaking-and-production-software/",
-     "price": 54.5,
-     "was": 109,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Afro Nights Vocals Bundle – Afro House, R&B & Soul Vocal Sample Pack",
-     "url": "https://www.adsrsounds.com/product/presets/barbie-mak-afro-nights-vocals-bundle/",
-     "price": 49.99,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "afro house"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Soul Therapy Vocals Bundle – Soulful Female Vocal Sample Pack for R&B, Afrobeat & Pop Productions",
-     "url": "https://www.adsrsounds.com/product/presets/barbie-mak-soul-therapy-vocals-bundle/",
-     "price": 49.99,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "pop"
-     ],
-     "kind": "шаблоны/проекты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Dark Hearts Pop Vocals Bundle – Modern Pop Vocal Sample Pack by Barbie Mak",
-     "url": "https://www.adsrsounds.com/product/presets/barbie-mak-dark-hearts-pop-vocals-bundle/",
-     "price": 49.99,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "pop"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Secret R&B Vocal Bundle – Soulful & Emotional R&B Vocal Sample Pack",
-     "url": "https://www.adsrsounds.com/product/presets/barbie-mak-secret-rb-vocal-bundle/",
-     "price": 49.99,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "trap",
-      "pop"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Midnight Deep House Bundle – Deep House Vocal Sample Pack",
-     "url": "https://www.adsrsounds.com/product/presets/barbie-mak-midnight-deep-house-bundle/",
-     "price": 49.99,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "deep house"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Blackout Techno Vocals Bundle – Dark Techno Vocal Sample Pack",
-     "url": "https://www.adsrsounds.com/product/presets/barbie-mak-blackout-techno-vocals-bundle/",
-     "price": 49.99,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "techno"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Ultimate Soul Vocals Bundle – Soul, R&B & House Vocal Sample Pack",
-     "url": "https://www.adsrsounds.com/product/presets/ultimate-soul-vocals-bundle-soul-rb-house-vocal-sample-pack/",
-     "price": 49.99,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "house"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Winter Christmas Vocal Bundle by Barbie Mak",
-     "url": "https://www.adsrsounds.com/product/presets/barbie-mak-winter-christmas-vocal-bundle-by-barbie-mak/",
-     "price": 49.99,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "house",
-      "pop"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Soft Intimate Pop Vocal Pack Bundle by Barbie Mak",
-     "url": "https://www.adsrsounds.com/product/presets/soft-intimate-pop-vocal-pack-bundle-by-barbie-mak/",
-     "price": 49.99,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "pop"
-     ],
-     "kind": "шаблоны/проекты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Falling Hard and Soft Pop R&B Bundle",
-     "url": "https://www.adsrsounds.com/product/presets/barbie-mak-falling-hard-and-soft-pop-rb-bundle-samples-loops/",
-     "price": 49.99,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "pop"
-     ],
-     "kind": "шаблоны/проекты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "WILD Afro House Vocal Sample Pack Bundle",
-     "url": "https://www.adsrsounds.com/product/presets/barbie-mak-wild-afro-house-vocal-sample-pack-bundle-samples-loops/",
-     "price": 49.99,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "afro house"
-     ],
-     "kind": "шаблоны/проекты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Elpiano – Classic Keys Collection",
-     "url": "https://www.adsrsounds.com/product/software/elpiano-classic-keys-collection/",
-     "price": 49.99,
-     "was": 149.99,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 67,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "learn:bundle",
-     "url": "https://www.adsrsounds.com/product/software/sonible-learnbundle-multi-fx-bundle/",
-     "price": 49,
-     "was": 199,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 75,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "The Fabric Collection",
-     "url": "https://www.adsrsounds.com/product/software/air-the-fabric-collection-piano-instruments/",
-     "price": 49,
-     "was": 249,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 80,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Sold Out:Presets Bundle 2024",
-     "url": "https://www.adsrsounds.com/product/presets/d-fused-sounds-sold-outpresets-bundle-2024/",
-     "price": 40.78,
-     "was": 407.8,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 90,
-     "genres": [],
-     "kind": "шаблоны/проекты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Euphoric Trance Sound Set Bundle For Spire Vol 3",
-     "url": "https://www.adsrsounds.com/product/presets/elevated-trance-euphoric-trance-sound-set-bundle-for-spire-vol-3-presets/",
-     "price": 40,
-     "was": 114.75,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 65,
-     "genres": [
-      "trance"
-     ],
-     "kind": "шаблоны/проекты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Serum Trance Bundle 2",
-     "url": "https://www.adsrsounds.com/product/presets/elevated-trance-serum-trance-bundle-2-serum-presets/",
-     "price": 39.95,
-     "was": 68.85,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 42,
-     "genres": [
-      "trance"
-     ],
-     "kind": "шаблоны/проекты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Synthwave & Darksynth Bundle for Pigments",
-     "url": "https://www.adsrsounds.com/product/presets/patchmaker-synthwave-darksynth-bundle-for-pigments-presets/",
-     "price": 39.5,
-     "was": 79,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "melodic techno",
-      "phonk",
-      "pop"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Groove Shaper + Expansions Bundle",
-     "url": "https://www.adsrsounds.com/product/software/pitch-innocations-groove-shaper-expansions-bundle/",
-     "price": 39,
-     "was": 103,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 62,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Vocal FX Collection",
-     "url": "https://www.adsrsounds.com/product/software/air-music-vocal-fx-collection/",
-     "price": 39,
-     "was": 199,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 80,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Infinite Color Bundle Part 2 (RC-20 Presets)",
-     "url": "https://www.adsrsounds.com/product/presets/d-fused-sounds-infinite-color-bundle-part-2-rc-20-presets/",
-     "price": 38.72,
-     "was": 87.54,
-     "created": "",
-     "items": 5,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 56,
-     "genres": [
-      "hip hop"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Synthwave & Chillwave Bundle",
-     "url": "https://www.adsrsounds.com/product/presets/patchmaker-synthwave-chillwave-bundle-serum-presets/",
-     "price": 37.8,
-     "was": 75.59,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Himbrecht Deep Melodic Exotics Mega Bundle",
-     "url": "https://www.adsrsounds.com/product/presets/exotic-refreshment-himbrecht-deep-melodic-exotics-mega-bundle-samples-loops/",
-     "price": 36,
-     "was": 72,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "tech house",
-      "deep house"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Love Music: Urban Bundle",
-     "url": "https://www.adsrsounds.com/product/presets/d-fused-sounds-love-music-urban-bundle/",
-     "price": 33.82,
-     "was": 67.64,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "trap"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Serum Techno Bundle",
-     "url": "https://www.adsrsounds.com/product/presets/immense-sounds-serum-techno-bundle-serum-presets/",
-     "price": 30.98,
-     "was": 68.85,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 55,
-     "genres": [
-      "techno"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Halloween Dream Vocal Bundle – Soulful & Dark Female Vocal Pack",
-     "url": "https://www.adsrsounds.com/product/presets/barbie-mak-halloween-dream-vocal-bundle/",
-     "price": 29.99,
-     "was": null,
-     "created": "",
-     "items": 5,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "house"
-     ],
-     "kind": "шаблоны/проекты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Halloween Collection 2025",
-     "url": "https://www.adsrsounds.com/product/presets/audio-juice-halloween-collection-2025-bundle/",
-     "price": 29.99,
-     "was": 59.98,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "trap",
-      "ambient"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Love Music: Underground Bundle",
-     "url": "https://www.adsrsounds.com/product/presets/d-fused-sounds-love-music-underground-bundle-samples-loops/",
-     "price": 29.67,
-     "was": 59.33,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "house",
-      "hard techno",
-      "peak time techno"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Producer’s Bundle Deal Vol. 2",
-     "url": "https://www.adsrsounds.com/product/presets/catch-the-rhythm-producers-bundle-deal-vol-2-samples-loops/",
-     "price": 29,
-     "was": 49,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 41,
-     "genres": [
-      "house"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Producer’s Bundle Deal Vol. 1",
-     "url": "https://www.adsrsounds.com/product/presets/catch-the-rhythm-producers-bundle-deal-vol-1-samples-loops/",
-     "price": 29,
-     "was": 49,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 41,
-     "genres": [
-      "afro house"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Vocals: 10 Packs",
-     "url": "https://www.adsrsounds.com/product/comprised-bundle/vocals-10-packs/",
-     "price": 25,
-     "was": 218.76,
-     "created": "",
-     "items": 10,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 89,
-     "genres": [],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Serum Presets: 10 Packs",
-     "url": "https://www.adsrsounds.com/product/comprised-bundle/serum-presets-10-packs/",
-     "price": 25,
-     "was": 256.82,
-     "created": "",
-     "items": 10,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 90,
-     "genres": [],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "MIDI: 10 Packs",
-     "url": "https://www.adsrsounds.com/product/comprised-bundle/midi-10-packs/",
-     "price": 25,
-     "was": 208.28,
-     "created": "",
-     "items": 10,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 88,
-     "genres": [],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Pop & Future Pop: 10 Packs",
-     "url": "https://www.adsrsounds.com/product/comprised-bundle/pop-future-pop-10-packs/",
-     "price": 25,
-     "was": 238.62,
-     "created": "",
-     "items": 10,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 90,
-     "genres": [
-      "pop"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Techno: 10 Packs",
-     "url": "https://www.adsrsounds.com/product/comprised-bundle/techno-10-packs/",
-     "price": 25,
-     "was": 217.78,
-     "created": "",
-     "items": 1,
-     "parts": [
-      "Cookin Techy $9"
-     ],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 89,
-     "genres": [
-      "techno"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Dance & Electronic: 10 Packs",
-     "url": "https://www.adsrsounds.com/product/comprised-bundle/dance-electronic-10-packs/",
-     "price": 25,
-     "was": 214.01,
-     "created": "",
-     "items": 10,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 88,
-     "genres": [],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "House & Afro House: 10 Packs",
-     "url": "https://www.adsrsounds.com/product/comprised-bundle/house-afro-house-10-packs/",
-     "price": 25,
-     "was": 242.21,
-     "created": "",
-     "items": 10,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 90,
-     "genres": [
-      "afro house"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Trap, Drill & Hip-Hop: 10 Packs",
-     "url": "https://www.adsrsounds.com/product/comprised-bundle/trap-drill-hip-hop-10-packs/",
-     "price": 25,
-     "was": 219.86,
-     "created": "",
-     "items": 10,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 89,
-     "genres": [
-      "trap"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "DnB & Dubstep: 10 Packs",
-     "url": "https://www.adsrsounds.com/product/comprised-bundle/dnb-dubstep-10-packs/",
-     "price": 25,
-     "was": 224.72,
-     "created": "",
-     "items": 10,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 89,
-     "genres": [
-      "dnb",
-      "dubstep"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Dojo Samples – Digital Chaos Bundle (8 Sound Packs)",
-     "url": "https://www.adsrsounds.com/product/comprised-bundle/dojo-samples-digital-chaos-bundle-8-sound-packs/",
-     "price": 25,
-     "was": 117.46,
-     "created": "",
-     "items": 1,
-     "parts": [
-      "Rose Digicore – Hyperpop & Glitchcore Sample Pack $6.5"
-     ],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 79,
-     "genres": [],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "AV Serum Presets Bundle",
-     "url": "https://www.adsrsounds.com/product/presets/angelic-vibes-av-serum-presets-bundle/",
-     "price": 25,
-     "was": 99,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 75,
-     "genres": [
-      "cinematic",
-      "ambient"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Blackout V1 – Serum Soundbank Collection",
-     "url": "https://www.adsrsounds.com/product/presets/dark-silence-blackout-v1-serum-soundbank-collection-serum-presets/",
-     "price": 25,
-     "was": 49.99,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "techno"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Trapsoul MIDI Collection",
-     "url": "https://www.adsrsounds.com/product/presets/new-nation-trapsoul-midi-collection/",
-     "price": 24.95,
-     "was": 200,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 88,
-     "genres": [
-      "trap"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Broken MIDI Collection",
-     "url": "https://www.adsrsounds.com/product/presets/new-nation-broken-midi-collection-midi-loops/",
-     "price": 24.95,
-     "was": 200,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 88,
-     "genres": [
-      "house",
-      "cinematic"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Life & Death MIDI Collection",
-     "url": "https://www.adsrsounds.com/product/presets/new-nation-life-death-midi-collection/",
-     "price": 24.95,
-     "was": 247,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 90,
-     "genres": [
-      "house",
-      "minimal"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Ultimate MIDI Collection 6",
-     "url": "https://www.adsrsounds.com/product/presets/new-nation-ultimate-midi-collection-6/",
-     "price": 24.95,
-     "was": 247,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 90,
-     "genres": [
-      "trap",
-      "hip hop"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Shunus Organic Journey Bundle 02",
-     "url": "https://www.adsrsounds.com/product/presets/exotic-refreshment-shunus-organic-journey-bundle-02/",
-     "price": 24,
-     "was": 48,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "organic house"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "90’s Drum Loops Remake (Bundle Vols 1 & 2) – Vintage Drum Loop Collection",
-     "url": "https://www.adsrsounds.com/product/presets/master-of-dreams-90s-drum-loops-remake-bundle/",
-     "price": 23.4,
-     "was": 39,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 40,
-     "genres": [
-      "house"
-     ],
-     "kind": "шаблоны/проекты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Autonomy XXXL – HipHop & Trap Bundle – Ultimate Modern Beat Toolkit",
-     "url": "https://www.adsrsounds.com/product/presets/black-octopus-autonomy-xxxl-hiphop-trap-bundle/",
-     "price": 22.48,
-     "was": 44.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "trap"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Viper Recordings – Legacy Sample Pack Bundle",
-     "url": "https://www.adsrsounds.com/product/presets/black-octopus-viper-recordings-legacy-sample-pack-bundle-samples-loops/",
-     "price": 22.48,
-     "was": 44.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "house",
-      "drum and bass",
-      "dnb"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "ToneKnob Ultimate Bundle",
-     "url": "https://www.adsrsounds.com/product/software/audified-toneknob-ultimate-bundle-fx-suite/",
-     "price": 22,
-     "was": 174,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 87,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Staniz Ethnic Minimal Bundle",
-     "url": "https://www.adsrsounds.com/product/presets/exotic-refreshment-staniz-ethnic-minimal-bundle-samples-loops/",
-     "price": 22,
-     "was": 44,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "minimal"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Shaman Arps MIDI – Psytrance Ritual Collection",
-     "url": "https://www.adsrsounds.com/product/presets/shaman-arps-midi-psytrance-ritual-collection/",
-     "price": 22,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "trance"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Beats Collection – Trap, HipHop, RnB",
-     "url": "https://www.adsrsounds.com/product/presets/ost-audio-beats-collection-trap-hiphop-rnb-samples-loops/",
-     "price": 21,
-     "was": 42,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "trap"
-     ],
-     "kind": "шаблоны/проекты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Aubit Sounds – The Serum Bundle",
-     "url": "https://www.adsrsounds.com/product/presets/aubit-the-serum-bundle-presets/",
-     "price": 20,
-     "was": 869,
-     "created": "",
-     "items": 24,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 98,
-     "genres": [
-      "cinematic",
-      "pop"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "EDM Drums Bundle",
-     "url": "https://www.adsrsounds.com/product/presets/phase-sound-samples-edm-drums-bundle-samples-loops/",
-     "price": 20,
-     "was": 100,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 80,
-     "genres": [
-      "edm"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "The Best Of Orchestral Bundle",
-     "url": "https://www.adsrsounds.com/product/presets/godlike-loops-the-best-of-orchestral-bundle-samples-loops/",
-     "price": 19.99,
-     "was": 138.91,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 86,
-     "genres": [
-      "trap"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "ART BATED 10 in 1 Techno Bundle",
-     "url": "https://www.adsrsounds.com/product/presets/innovation-sounds-art-bated-10-in-1-techno-bundle/",
-     "price": 19.99,
-     "was": 200,
-     "created": "",
-     "items": 10,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 90,
-     "genres": [
-      "techno"
-     ],
-     "kind": "шаблоны/проекты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Sonic Explorers Collection for Arturia Pigments",
-     "url": "https://www.adsrsounds.com/product/presets/audiojuice-sonic-explorers-collection-for-arturia-pigments-presets/",
-     "price": 19.99,
-     "was": 59.98,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 67,
-     "genres": [
-      "hip hop",
-      "cinematic"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "La Fleur MIDI Collection",
-     "url": "https://www.adsrsounds.com/product/presets/new-nation-la-fleur-midi-collection/",
-     "price": 19.95,
-     "was": 237,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 92,
-     "genres": [
-      "house",
-      "minimal"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Fruit Salad MIDI Collection",
-     "url": "https://www.adsrsounds.com/product/presets/new-nation-fruit-salad-midi-collection/",
-     "price": 19.95,
-     "was": 237,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 92,
-     "genres": [
-      "house",
-      "minimal"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Producer Sounds – Electro Collection",
-     "url": "https://www.adsrsounds.com/product/presets/image-sounds-producer-sounds-electro-collection-samples-loops/",
-     "price": 19.5,
-     "was": 39,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "edm"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "3 Trap Instruments · Studio Trap",
-     "url": "https://www.adsrsounds.com/product/comprised-bundle/3-trap-instruments-studio-trap/",
-     "price": 19,
-     "was": 99.49,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 81,
-     "genres": [
-      "trap"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Acoustic Pop Collection 2",
-     "url": "https://www.adsrsounds.com/product/presets/roundel-sounds-acoustic-pop-collection-2-samples/",
-     "price": 18.5,
-     "was": 37,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "pop"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Acoustic Pop Collection 1",
-     "url": "https://www.adsrsounds.com/product/presets/roundel-sounds-acoustic-pop-collection-1-construction-kits/",
-     "price": 18.5,
-     "was": 37,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "pop"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Modern Tech Trance Bundle Vols 1 2 & 3",
-     "url": "https://www.adsrsounds.com/product/presets/elevated-trance-modern-tech-trance-bundle-vols-1-2-3-construction-kits/",
-     "price": 18,
-     "was": 36,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "trance"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Syrup – New Wave Trap Bundle – Modern Trap Production",
-     "url": "https://www.adsrsounds.com/product/presets/black-octopus-syrup-new-wave-trap-bundle/",
-     "price": 17.48,
-     "was": 34.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "trap"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Monster Trap 1 – Construction Kits, MIDI & Serum Presets Bundle",
-     "url": "https://www.adsrsounds.com/product/presets/roundel-sounds-monster-trap-1-samples/",
-     "price": 17,
-     "was": 34,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "trap"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "EUPHORIA: Nylon Guitars Collection",
-     "url": "https://www.adsrsounds.com/product/presets/flame-audio-euphoria-nylon-guitars-collection-samples-loops/",
-     "price": 16.5,
-     "was": 32.99,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "pop"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "April Loops Collection",
-     "url": "https://www.adsrsounds.com/product/presets/jungle-loops-april-loops-collection-samples-loops/",
-     "price": 16,
-     "was": 60,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 73,
-     "genres": [],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "IT IS SPRING Bundle (Afrobeats Edition)",
-     "url": "https://www.adsrsounds.com/product/presets/aotbb-it-is-spring-bundle-afrobeats-edition-samples-loops/",
-     "price": 15,
-     "was": 29.99,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "amapiano",
-      "pop"
-     ],
-     "kind": "шаблоны/проекты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "IT IS SPRING Bundle (Amapiano Edition)",
-     "url": "https://www.adsrsounds.com/product/presets/aotbb-it-is-spring-bundle-amapiano-edition-samples-loops/",
-     "price": 15,
-     "was": 29.99,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "amapiano"
-     ],
-     "kind": "шаблоны/проекты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "IT IS SPRING Bundle (Hip Hop Edition)",
-     "url": "https://www.adsrsounds.com/product/presets/aotbb-it-is-spring-bundle-hip-hop-edition-samples-loops/",
-     "price": 15,
-     "was": 29.99,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "hip hop"
-     ],
-     "kind": "шаблоны/проекты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Serum Trance Bundle 3",
-     "url": "https://www.adsrsounds.com/product/presets/elevated-trance-serum-trance-bundle-3/",
-     "price": 15,
-     "was": 30,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "trance"
-     ],
-     "kind": "шаблоны/проекты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "GREEN CHOCOLATE BUNDLE",
-     "url": "https://www.adsrsounds.com/product/presets/flame-audio-green-chocolate-bundle-samples-loops/",
-     "price": 15,
-     "was": 29.99,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "trap",
-      "pop"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "STREET ORCHESTRA: BUNDLE",
-     "url": "https://www.adsrsounds.com/product/presets/flame-audio-street-orchestra-bundle-construction-kits/",
-     "price": 15,
-     "was": 29.99,
-     "created": "",
-     "items": 15,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "pop"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "QUEEN – Amapiano BUNDLE (Vol. 1-4)",
-     "url": "https://www.adsrsounds.com/product/presets/aotbb-queen-amapiano-bundle-vol-1-4-samples-loops/",
-     "price": 15,
-     "was": 29.99,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "amapiano"
-     ],
-     "kind": "шаблоны/проекты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "VYNIL – Records Bundle",
-     "url": "https://www.adsrsounds.com/product/presets/aotbb-vynil-records-bundle-samples-loops/",
-     "price": 15,
-     "was": 29.99,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "trap",
-      "hip hop"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "ALL WAY UP BUNDLE",
-     "url": "https://www.adsrsounds.com/product/presets/flame-audio-all-way-up-bundle-construction-kits/",
-     "price": 15,
-     "was": 29.99,
-     "created": "",
-     "items": 15,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "pop"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Ultimate LoFi & Trap Bundle",
-     "url": "https://www.adsrsounds.com/product/presets/infinity-audio-ultimate-lofi-trap-bundle-samples-loops/",
-     "price": 15,
-     "was": 29.99,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "trap"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "AGENDA: Pop Piano Collection – Modern Pop Piano Sample Pack",
-     "url": "https://www.adsrsounds.com/product/presets/flame-audio-agenda-pop-piano-collection/",
-     "price": 15,
-     "was": 29.99,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "pop"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Psyclone – Psytrance Presets for Pigments – Psytrance Sound Design Collection",
-     "url": "https://www.adsrsounds.com/product/presets/audio-juice-psyclone-psytrance-presets-for-pigments/",
-     "price": 15,
-     "was": 29.99,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "trance"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Apex Trap Drums Vol 01 – Modern Trap Drum Kit & MIDI Collection",
-     "url": "https://www.adsrsounds.com/product/presets/phonogram-apex-trap-drums-vol-01-samples/",
-     "price": 15,
-     "was": 30,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "trap"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "NORTH DATA – Hard Drill Collection",
-     "url": "https://www.adsrsounds.com/product/presets/flame-audio-north-data-hard-drill-collection-construction-kits/",
-     "price": 15,
-     "was": 29.99,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "trap",
-      "pop"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "50 Ambiences Collection Vol 1",
-     "url": "https://www.adsrsounds.com/product/presets/spillaudio-50-ambiences-collection-vol-1-samples-loops/",
-     "price": 15,
-     "was": 30,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "cinematic"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Oldschool Chops Bundle (320 Loops, One Shots)",
-     "url": "https://www.adsrsounds.com/product/presets/godlike-loops-oldschool-chops-bundle-320-loops-one-shots-samples-loops/",
-     "price": 14.99,
-     "was": 59.99,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 75,
-     "genres": [
-      "hip hop"
-     ],
-     "kind": "шаблоны/проекты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "31 Ghosts Omnisphere Bundle",
-     "url": "https://www.adsrsounds.com/product/presets/31-ghosts-omnisphere-bundle/",
-     "price": 14,
-     "was": 27.99,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "trap",
-      "hip hop"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Heavy Light Sample Pack – Vintage Folk Jazz & Hip-Hop Sample Collection",
-     "url": "https://www.adsrsounds.com/product/presets/heavy-light-sample-pack-vintage-folk-jazz-hip-hop-sample-collection/",
-     "price": 12.5,
-     "was": 25,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "cinematic"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Ultimate Guitar Trap Bundle",
-     "url": "https://www.adsrsounds.com/product/presets/beats-24-7-ultimate-guitar-trap-bundle/",
-     "price": 12.48,
-     "was": 24.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "trap"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Golden Hour Bundle Pack",
-     "url": "https://www.adsrsounds.com/product/presets/collab-gem-golden-hour-bundle-pack-construction-kits/",
-     "price": 12.48,
-     "was": 24.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "trap"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Kryptic Trap & Reggae Collection Vol 1",
-     "url": "https://www.adsrsounds.com/product/presets/aetheric-samples-by-kryptic-kryptic-trap-reggae-collection-vol-1-construction-kits/",
-     "price": 12.48,
-     "was": 24.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "trap"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Hip-Hop Collection Vol 2",
-     "url": "https://www.adsrsounds.com/product/presets/aetheric-samples-hip-hop-collection-vol-2-construction-kits/",
-     "price": 12.48,
-     "was": 24.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "trap",
-      "hip hop"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Lo-Fi Collection Vol 1",
-     "url": "https://www.adsrsounds.com/product/presets/kryptic-samples-by-kryptic-lo-fi-collection-vol-1-construction-kits/",
-     "price": 12.48,
-     "was": 24.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "lo-fi"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Kryptic Dancehall Collection Vol 1",
-     "url": "https://www.adsrsounds.com/product/presets/aetheric-samples-kryptic-dancehall-collection-vol-1-construction-kits/",
-     "price": 12.48,
-     "was": 24.95,
-     "created": "",
-     "items": 5,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "pop"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Cryptic Tales MIDI Collection",
-     "url": "https://www.adsrsounds.com/product/presets/new-nation-cryptic-tales-midi-collection-samples-loops/",
-     "price": 12.48,
-     "was": 24.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "house"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Bakers Delight MIDI Collection",
-     "url": "https://www.adsrsounds.com/product/presets/new-nation-bakers-delight-midi-collection-samples-loops/",
-     "price": 12.48,
-     "was": 24.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "lo-fi"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Demented Wisdom MIDI Collection",
-     "url": "https://www.adsrsounds.com/product/presets/new-nation-demented-wisdom-midi-collection-samples-loops/",
-     "price": 12.48,
-     "was": 24.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "house"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Chill Feel 2 – Chill House Vocal Construction Kit Collection",
-     "url": "https://www.adsrsounds.com/product/presets/roundel-sounds-chill-feel-2-chill-construction-kits/",
-     "price": 12,
-     "was": 24,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "house"
-     ],
-     "kind": "шаблоны/проекты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Breezee – Sunset Chill Construction Kits & MIDI Collection",
-     "url": "https://www.adsrsounds.com/product/presets/roundel-sounds-breezee-sunset-chill-construction-kits-midi-collection/",
-     "price": 12,
-     "was": 24,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "trap",
-      "lo-fi",
-      "ambient"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Loop Collection",
-     "url": "https://www.adsrsounds.com/product/presets/roundel-sounds-loop-collection-samples-loop/",
-     "price": 12,
-     "was": 24,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "future bass",
-      "edm"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "What About: Study Time Lofi – Cozy Lofi Sample Pack & Serum Preset Collection",
-     "url": "https://www.adsrsounds.com/product/presets/wa-production-what-about-study-time-lofi/",
-     "price": 11.96,
-     "was": 29.9,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 60,
-     "genres": [
-      "ambient"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "What About: Grooving Afro House Vocals – Afro House Vocal Construction Kit Collection",
-     "url": "https://www.adsrsounds.com/product/presets/what-about-grooving-afro-house-vocals-afro-house-vocal-construction-kit-collection/",
-     "price": 11.96,
-     "was": 29.9,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 60,
-     "genres": [
-      "afro house"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Soulful MIDI Collection",
-     "url": "https://www.adsrsounds.com/product/presets/deep-data-loops-soulful-midi-collection-midi-loops/",
-     "price": 11.75,
-     "was": 23.49,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "house"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Synthpop MIDI Collection",
-     "url": "https://www.adsrsounds.com/product/presets/deep-data-loops-synthpop-midi-collection/",
-     "price": 11.75,
-     "was": 23.49,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "pop"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Xtreme Loop Kit BUNDLE",
-     "url": "https://www.adsrsounds.com/product/presets/godlike-loops-xtreme-loop-kit-bundle-1185-melody-loops/",
-     "price": 10.5,
-     "was": 20.99,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "trap",
-      "hip hop"
-     ],
-     "kind": "шаблоны/проекты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Modern Electro – Serum Presets – Underground Electro & Rave Sound Design Collection",
-     "url": "https://www.adsrsounds.com/product/presets/element-one-modern-electro-serum-presets/",
-     "price": 10.23,
-     "was": 20.45,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "techno",
-      "ambient"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Autumn Hip Hop Bundle",
-     "url": "https://www.adsrsounds.com/product/presets/aotbb-autumn-hip-hop-bundle-samples/",
-     "price": 10,
-     "was": 20,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "hip hop"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Techno Rave Bundle Volume 01 – (4 Packs In 1)",
-     "url": "https://www.adsrsounds.com/product/presets/immense-sounds-techno-rave-bundle-volume-01-4-packs-in-1/",
-     "price": 10,
-     "was": 20,
-     "created": "",
-     "items": 4,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "techno"
-     ],
-     "kind": "шаблоны/проекты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Thenatan Xfer Serum Skins Bundle",
-     "url": "https://www.adsrsounds.com/product/software/thenatan-xfer-serum-skins-bundle/",
-     "price": 9.99,
-     "was": 270,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 96,
-     "genres": [],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Movimiento – Latin Trap & Spanish Trap Construction Kit Collection",
-     "url": "https://www.adsrsounds.com/product/presets/project-blvck-movimiento-latin-construction-kits/",
-     "price": 9.99,
-     "was": 19.99,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "trap"
-     ],
-     "kind": "шаблоны/проекты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "BOOMBAP DRUM COLLECTION (+240 All-in-One )",
-     "url": "https://www.adsrsounds.com/product/presets/loopnation-boombap-drum-collection-240-all-in-one-samples-loops/",
-     "price": 9.99,
-     "was": 19.99,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "hip hop"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Vibez Collection – 321 Afro House Serum Presets",
-     "url": "https://www.adsrsounds.com/product/presets/infinity-audio-vibez-collection-321-afro-house-serum-presets/",
-     "price": 9.99,
-     "was": 19.99,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "afro house"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Crimson Chill Bundle",
-     "url": "https://www.adsrsounds.com/product/presets/collab-gems-crimson-chill-bundle-construction-kits/",
-     "price": 9.98,
-     "was": 19.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "hip hop"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Stereo Terror Season 1 Bundle",
-     "url": "https://www.adsrsounds.com/product/presets/collab-gem-stereo-terror-season-1-bundle-construction-kits/",
-     "price": 9.98,
-     "was": 19.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "trap",
-      "hip hop"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "The Pianist Bundle",
-     "url": "https://www.adsrsounds.com/product/presets/beats-247-the-pianist-bundle-construction-kits/",
-     "price": 9.98,
-     "was": 19.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "hip hop",
-      "pop"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Vinyl Drums: 1970’s Collection",
-     "url": "https://www.adsrsounds.com/product/presets/catalyst-samples-vinyl-drums-1970s-collection/",
-     "price": 9.98,
-     "was": 19.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Cinematic Collection – Midi Full Tracks",
-     "url": "https://www.adsrsounds.com/product/presets/mystic-samples-cinematic-collection-midi-full-tracks/",
-     "price": 9.98,
-     "was": 19.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "cinematic"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Kryptic Amapiano Collection Vol 3",
-     "url": "https://www.adsrsounds.com/product/presets/aetheric-samples-kryptic-amapiano-collection-vol-3-samples-loops/",
-     "price": 9.98,
-     "was": 19.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "amapiano"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Kryptic Amapiano Collection Vol 2",
-     "url": "https://www.adsrsounds.com/product/presets/aetheric-samples-kryptic-amapiano-collection-vol-2-construction-kits/",
-     "price": 9.98,
-     "was": 19.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "amapiano"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Reggaeton Collection Vol 1",
-     "url": "https://www.adsrsounds.com/product/presets/aetheric-samples-reggaeton-collection-vol-1-construction-kits/",
-     "price": 9.98,
-     "was": 19.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Kryptic Hip-Hop Collection Vol 1",
-     "url": "https://www.adsrsounds.com/product/presets/aetheric-samples-by-kryptic-kryptic-hip-hop-collection-vol-1-construction-kits/",
-     "price": 9.98,
-     "was": 19.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "hip hop"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Kryptic Latin House Collection Vol 1",
-     "url": "https://www.adsrsounds.com/product/presets/aetheric-samples-by-kryptic-kryptic-latin-house-collection-vol-1-construction-kits/",
-     "price": 9.98,
-     "was": 19.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "house"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Kryptic Amapiano Collection Vol.1",
-     "url": "https://www.adsrsounds.com/product/presets/aetheric-samples-kryptic-amapiano-collection-vol-1-construction-kits/",
-     "price": 9.98,
-     "was": 19.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "amapiano"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Ooze – MIDI Collection",
-     "url": "https://www.adsrsounds.com/product/presets/new-nation-ooze-midi-collection-samples-loops/",
-     "price": 9.98,
-     "was": 19.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "pop"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Sun Goes Down – MIDI Collection",
-     "url": "https://www.adsrsounds.com/product/presets/new-nation-sun-goes-down-midi-collection-samples-loops/",
-     "price": 9.98,
-     "was": 19.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "house"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Time Zones – MIDI Collection",
-     "url": "https://www.adsrsounds.com/product/presets/new-nation-time-zones-midi-collection-samples-loops/",
-     "price": 9.98,
-     "was": 19.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "house"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Mainstream Techno For Serum 2 – Modern Hard & Peak-Time Techno Preset Collection",
-     "url": "https://www.adsrsounds.com/product/presets/immense-sounds-mainstream-techno-for-serum-2-modern-hard-peak-time-techno-preset-collection/",
-     "price": 8.98,
-     "was": 17.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "techno"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Cassette Drums: 1980’s Collection Vol 2",
-     "url": "https://www.adsrsounds.com/product/presets/catalyst-samples-cassette-drums-1980s-collection-vol-2/",
-     "price": 8.98,
-     "was": 17.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "pop"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Obsidian Melody – Dark Trap Melody Loops & MIDI Collection",
-     "url": "https://www.adsrsounds.com/product/presets/banger-samples-obsidian-melody-dark-trap-melody-loops-midi-collection/",
-     "price": 8.5,
-     "was": 17,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "trap"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Inspiration EDM MIDI Collection",
-     "url": "https://www.adsrsounds.com/product/presets/black-lotus-audio-inspiration-edm-midi-collection-midi-loops/",
-     "price": 8.5,
-     "was": 17,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "edm"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "FAYGO: Guitar Samples Collection",
-     "url": "https://www.adsrsounds.com/product/presets/flame-audio-faygo-guitar-samples-collection-samples-loops/",
-     "price": 8.49,
-     "was": 16.99,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "pop"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "SOR – Top Loop Collection Vol.2",
-     "url": "https://www.adsrsounds.com/product/presets/resonance-sound-sor-top-loop-collection-vol-2-samples-loops/",
-     "price": 8.48,
-     "was": 16.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "melodic techno",
-      "house",
-      "minimal"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "SOR Top Loop Collection Vol.1",
-     "url": "https://www.adsrsounds.com/product/presets/resonance-sound-sor-top-loop-collection-vol-1-samples-loops/",
-     "price": 8.48,
-     "was": 16.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "melodic techno",
-      "house",
-      "minimal"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "One Shots Collection",
-     "url": "https://www.adsrsounds.com/product/presets/d-fused-sounds-one-shots-collection/",
-     "price": 8.42,
-     "was": 16.84,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Wave & Funk For Model 80 – Synth Preset Pack",
-     "url": "https://www.adsrsounds.com/product/presets/hurton-audio-wave-funk-for-model-80/",
-     "price": 8,
-     "was": 16,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "pop"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Organic Jungle Drum Breaks – Jungle & Drum and Bass Drum Breakbeat Collection",
-     "url": "https://www.adsrsounds.com/product/presets/wfz-samples-organic-jungle-drum-breaks/",
-     "price": 8,
-     "was": 16,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "drum and bass"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "EDRUMS Electronic Acoustic Drum Breaks – Dirty Downtempo Drum Loop Collection",
-     "url": "https://www.adsrsounds.com/product/presets/edrums-electronic-acoustic-drum-breaks-dirty-downtempo-drum-loop-collection/",
-     "price": 8,
-     "was": 16,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "lo-fi"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "March Loops Collection",
-     "url": "https://www.adsrsounds.com/product/presets/march-loops-collection-samples-loops/",
-     "price": 8,
-     "was": 16,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "trap",
-      "hip hop",
-      "pop"
-     ],
-     "kind": "шаблоны/проекты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Cinematic Bundle",
-     "url": "https://www.adsrsounds.com/product/presets/cloudy-samples-cinematic-bundle/",
-     "price": 7.98,
-     "was": 15.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "cinematic"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Full Serum Collection",
-     "url": "https://www.adsrsounds.com/product/presets/incognet-full-serum-collection-presets/",
-     "price": 7.9,
-     "was": 15.8,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "tech house",
-      "bass house",
-      "edm"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Palms Trees – Synthwave Sample Pack (Retro-Inspired Synthwave Collection)",
-     "url": "https://www.adsrsounds.com/product/presets/d-fused-sounds-palm-trees-synthwave-samples/",
-     "price": 7.4,
-     "was": 14.8,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "cinematic"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Shocking Melodic Techno 2 For Serum – Melodic Techno Serum Presets & MIDI Collection",
-     "url": "https://www.adsrsounds.com/product/presets/vandalism-shocking-melodic-techno-2-for-serum/",
-     "price": 7,
-     "was": 13.99,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "melodic techno"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "February Loops Collection",
-     "url": "https://www.adsrsounds.com/product/presets/jungle-loops-february-loops-collection-samples-loops/",
-     "price": 7,
-     "was": 14,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "trap"
-     ],
-     "kind": "шаблоны/проекты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "January Loops Collection",
-     "url": "https://www.adsrsounds.com/product/presets/jungle-loops-january-loops-collection-samples-loops/",
-     "price": 7,
-     "was": 14,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "trap",
-      "hip hop"
-     ],
-     "kind": "шаблоны/проекты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Ultimate Drum Machine Collection",
-     "url": "https://www.adsrsounds.com/product/presets/baltic-audio-ultimate-drum-machine-collection-samples-loops/",
-     "price": 6.88,
-     "was": 13.76,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Lo-Fi Melody Collection 3 – Vintage Orchestral, Nostalgic Synth & Cinematic Lo-Fi Loops",
-     "url": "https://www.adsrsounds.com/product/presets/mycrazything-sounds-lo-fi-melody-collection-3/",
-     "price": 6.5,
-     "was": 13,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "lo-fi",
-      "cinematic"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Lo-Fi Melody Collection Vol.2 – Vintage Lo-Fi Melody Loop Sample Pack",
-     "url": "https://www.adsrsounds.com/product/presets/mycrazything-records-lo-fi-melody-collection-vol-2/",
-     "price": 6.5,
-     "was": 13,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "lo-fi"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Hiraeth – Dark Fantasy Sample Pack – Cinematic Trap & Atmospheric Melody Collection",
-     "url": "https://www.adsrsounds.com/product/presets/sorrow-bringer-hiraeth-dark-fantasy-sample-pack/",
-     "price": 6.5,
-     "was": 12.99,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "trap",
-      "cinematic"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Techno Synth Riffs Vol. 4 – Dark Techno Synth Loop Collection",
-     "url": "https://www.adsrsounds.com/product/presets/mycrazything-records-techno-synth-riffs-vol-4-dark-techno-synth-loop-collection/",
-     "price": 6.5,
-     "was": 13,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "techno"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Lo-Fi Melody Collection",
-     "url": "https://www.adsrsounds.com/product/presets/mycrazything-sounds-lo-fi-melody-collection/",
-     "price": 6.5,
-     "was": 13,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "lo-fi"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "The Real Trap – Dark Trap Construction Kit & Drum Kit Collection",
-     "url": "https://www.adsrsounds.com/product/presets/shobeats-the-real-trap-dark-trap-construction-kit-drum-kit-collection/",
-     "price": 6.48,
-     "was": 12.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "trap"
-     ],
-     "kind": "шаблоны/проекты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Billionaire Bounce – Dark Trap Construction Kit Collection",
-     "url": "https://www.adsrsounds.com/product/presets/shobeats-billionaire-bounce-dark-trap-construction-kit-collection/",
-     "price": 6.48,
-     "was": 12.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "trap"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Culture – Presets Bank (Vital, RC20, Analog Lab) – Modern Urban, Reggaeton, Trap & R&B Preset Bundle",
-     "url": "https://www.adsrsounds.com/product/presets/outro-culture-presets-bank/",
-     "price": 6,
-     "was": 12,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "trap"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Instinct – RnB Multi-Pack – Soulful R&B & Trap Production Suite",
-     "url": "https://www.adsrsounds.com/product/presets/outro-instinct-rnb-multi-pack-samples/",
-     "price": 6,
-     "was": 12,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "trap"
-     ],
-     "kind": "шаблоны/проекты"
-    },
-    {
-     "shop": "ADSR Sounds",
-     "title": "Cassette Drums: 1980’s Collection",
-     "url": "https://www.adsrsounds.com/product/presets/catalyst-samples-cassette-drums-1980s-collection-samples-loops/",
-     "price": 6,
-     "was": 12,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "pop"
-     ],
-     "kind": "пресеты"
-    }
-   ]
+   "error": "сайт ограничил доступ (не обходим)"
   },
   {
    "name": "Sample Tools by Cr2",
@@ -9322,11 +5828,11 @@
   }
  ],
  "summary": {
-  "bundles": 554,
-  "templateBundles": 83,
-  "medPrice": 88.38,
+  "bundles": 344,
+  "templateBundles": 54,
+  "medPrice": 194,
   "medItems": 3,
-  "medPerItem": 48.5,
+  "medPerItem": 65.67,
   "medOffParts": 51
  }
 }
