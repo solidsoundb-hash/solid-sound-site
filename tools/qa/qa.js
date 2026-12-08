@@ -313,7 +313,7 @@ async function checkMenu(page, f, url, dev, L) {
       sa.forEach((p, j) => { if (sb[j] !== p) diffs.push(`в выпадающем списке «${b[i].label}» пункт №${j + 1} «${(b[i].sub[j] || {}).label || '—'}» ведёт на ${sb[j] || '—'}, а в EN на ${p}`); });
     }
     if (diffs.length) await bug({ ...here, sev: 'major', type: 'menudiff', sig: 'menudiff|' + dev + '|' + L, title: `Меню на ${LANG_SHORT[L]} (${devName}) отличается от английского: пункты ведут не туда`, steps: [`Открыть ${BASE}/${L}/ и ${BASE}/en/`, 'Сравнить пункты меню'], expected: 'Те же пункты меню, ведут на те же страницы (на своём языке)', actual: diffs.slice(0, 8).join('; ') }, page, await page.$(dev === 'phone' ? '#ssg-bar' : '#ssg .g-nav'));
-    const keep = /^(wiki|faq|ai|free|en|ua|de|fr|pt|es|it)$/i;
+    const keep = /^(wiki|faq|ai|free|en|ua|de|fr|pt|es|it|home|shop|studio|forum|templates?|presets?|ableton live|gratis)$/i; /* 08.12: слова, которые так и пишутся на других языках (DE Shop/Studio, IT Home, «Templates», «Forum») — не непереведённые */
     const same = []; a.forEach((x, i) => { if (b[i] && x.label && x.label === b[i].label && !keep.test(x.label)) same.push(x.label); (x.sub || []).forEach((s, j) => { const t = (b[i] && b[i].sub && b[i].sub[j]) || {}; if (s.label && s.label === t.label && !keep.test(s.label)) same.push(s.label); }); });
     if (same.length) await bug({ ...here, sev: 'minor', type: 'menutr', sig: 'menutr|' + dev + '|' + L, title: `Меню на ${LANG_SHORT[L]} (${devName}) частично не переведено`, steps: [`Открыть ${BASE}/${L}/`], expected: `Все пункты меню на ${LANG_SHORT[L]}`, actual: 'На английском: ' + [...new Set(same)].join(', ') }, page, await page.$(dev === 'phone' ? '#ssg-bar' : '#ssg .g-nav'));
   }
