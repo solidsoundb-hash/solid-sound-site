@@ -27,7 +27,28 @@ function why(a) {
     save: Object.values(a).filter(x => x.details && x.details.type === 'opportunity' && (x.numericValue || 0) > 150).sort((p, q) => q.numericValue - p.numericValue).slice(0, 6).map(x => x.title + ' −' + Math.round(x.numericValue) + 'ms'),
   };
 }
+// (08.12 Тестировщик) 07.12 16:01 every page failed with «unable to reliably load (Status code: 429 / 508)»: the speed job
+// starts right after the 1.5-hour QA run (main-robot.yml) and the hosting limits the robot — 429 = too many requests,
+// 508 = account resource limit, 503 = busy. That is the hosting cooling down, not site speed: wait and measure again.
+const HOST_LIMIT = /Status code: (429|503|508)\b/;
+async function siteReady() { /* before the first page: wait until the home page answers 200 (up to ~6 min) */
+  for (let i = 0; i < 8; i++) {
+    try { const r = await fetch(BASE + '/en/', { headers: { 'user-agent': 'Mozilla/5.0 SolidSoundQA/1.0 speed-bot' }, signal: AbortSignal.timeout(30000) }); if (r.ok) return i; console.log('site answered ' + r.status + ', waiting'); } catch (e) { console.log('site check: ' + e.message); }
+    await sleep(45000);
+  }
+  return -1;
+}
 async function local(url, strategy) {
+  let x;
+  for (let i = 0; i < 3; i++) {
+    x = await local1(url, strategy);
+    if (!x.error || !HOST_LIMIT.test(x.error) || Date.now() - T0 > BUDGET) break;
+    console.log('host limit (' + x.error.match(HOST_LIMIT)[1] + '), retry in ' + (60 * (i + 1)) + 's'); await sleep(60000 * (i + 1));
+  }
+  if (x.error && HOST_LIMIT.test(x.error)) x.error = 'хостинг ограничил робота (ответ ' + x.error.match(HOST_LIMIT)[1] + ' — лимит запросов/ресурсов, обычно сразу после большого прогона QA), это не скорость сайта';
+  return x;
+}
+async function local1(url, strategy) {
   try {
     const lh = (await import('lighthouse')).default; const cl = await import('chrome-launcher');
     const chrome = await cl.launch({ chromePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', chromeFlags: ['--headless=new', '--no-sandbox'] });
@@ -77,6 +98,7 @@ async function psi(url, strategy) {
   const results = {}; const warn = []; const date = new Date().toISOString();
   /* (25.11 Developer robot «after deploy»): SPEED_DEVICES=mobile, SPEED_RUNS=3 → median of 3 runs by score (one run swings ±15) */
   const DEVS = (process.env.SPEED_DEVICES || 'mobile,desktop').split(','); const RUNS = Math.max(1, +(process.env.SPEED_RUNS || 1));
+  const ready = await siteReady(); if (ready > 0) console.log('site ready after ' + ready + ' waits'); if (ready < 0) console.log('site did not answer 200 — measuring anyway');
   for (const p of PAGES) for (const s of DEVS) {
     const k = p + '|' + s; const t = Date.now();
     const runs = []; for (let i = 0; i < RUNS; i++) { const x = await psi(BASE + p, s); if (!x.error) runs.push(x); else if (!runs.length && i === RUNS - 1) runs.push(x); }
@@ -106,7 +128,9 @@ async function psi(url, strategy) {
   L.push('', '## Почему медленно (Lighthouse)');
   for (const [k, v] of Object.entries(results)) if (v && v.why) { L.push('', '### ' + k.replace('|', ' — ')); if (v.why.lcp) L.push('- главный блок: `' + v.why.lcp.replace(/`/g, "'") + '`'); if (v.why.save.length) L.push('- можно выиграть: ' + v.why.save.join(' · ')); L.push('- тяжёлые файлы: ' + v.why.heavy.join(' · ')); L.push('- скрипты грузят процессор: ' + v.why.cpu.join(' · ')); }
   fs.writeFileSync(path.join(OUT, 'latest.md'), L.join('\n') + '\n');
-  fs.writeFileSync(path.join(OUT, 'latest.json'), JSON.stringify({ date, results, warn }, null, 1));
+  /* nothing measured (hosting limits): keep the last good latest.json, so the next run still compares with real numbers */
+  if (measured) fs.writeFileSync(path.join(OUT, 'latest.json'), JSON.stringify({ date, results, warn }, null, 1));
+  else { let pd = ''; try { pd = JSON.parse(fs.readFileSync(path.join(OUT, 'latest.json'), 'utf8')).date || ''; } catch (e) {} if (pd) fs.appendFileSync(path.join(OUT, 'latest.md'), '\n_Прошлый удачный замер: ' + pd.slice(0, 16).replace('T', ' ') + ' UTC — см. speed/history.csv._\n'); }
   const csv = path.join(OUT, 'history.csv');
   if (!fs.existsSync(csv)) fs.writeFileSync(csv, 'date,page,device,score,lcp_ms,fcp_ms,tbt_ms,cls,kb,requests\n');
   fs.appendFileSync(csv, Object.entries(results).filter(([, r]) => !r.error).map(([k, r]) => { const [p, s] = k.split('|'); return [date, p, s, r.score, r.lcp, r.fcp, r.tbt, r.cls, r.kb, r.requests].join(','); }).join('\n') + '\n');
