@@ -9,11 +9,15 @@ on:
   push:
     branches: [main]
     paths: [".github/light-check.txt"]
+  workflow_run:           # (08.12 «Задачи») after every successful deploy: guest only (8 addresses, ~1 min), instead of Speed
+    workflows: ["Deploy plugin"]
+    types: [completed]
 permissions:
   contents: write
 concurrency: light-check
 jobs:
   check:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -25,10 +29,11 @@ jobs:
       - name: Light check
         env:
           PW_CHANNEL: chrome
-          MODE: ${{ github.event.inputs.mode || '' }}
+          MODE: ${{ github.event.inputs.mode || (github.event_name == 'workflow_run' && 'guest') || '' }}
           TEST_ADMIN_USER: ${{ secrets.TEST_ADMIN_USER }}
           TEST_ADMIN_PASS: ${{ secrets.TEST_ADMIN_PASS }}
         run: |
+          [ "${{ github.event_name }}" = workflow_run ] && sleep 90   # rule: check 1–2 min after a deploy
           [ -z "$MODE" ] && MODE=$(tail -1 .github/light-check.txt 2>/dev/null | awk '{print $2}')
           MODE=${MODE:-both} node tools/light-check.js
       - name: Save the result in the repo

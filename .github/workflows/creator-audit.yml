@@ -10,12 +10,18 @@ on:
     paths: [".github/creator-audit.txt"]
 permissions:
   contents: write
+  actions: write   # (08.12) night-only gate cancels late scheduled runs
 concurrency: creator-audit
 jobs:
   audit:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
+      - name: Night only (08.12 — GitHub ran night robots 10–12 h late, in the day; the site got 508)
+        if: github.event_name == 'schedule'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          h=$(date -u +%-H); if [ "$h" -ge 6 ] && [ "$h" -lt 21 ]; then echo "late scheduled run ($h h UTC) — cancelled, the site is busy in the day"; gh run cancel ${{ github.run_id }} -R ${{ github.repository }}; sleep 120; exit 1; fi
       - uses: actions/checkout@v4
         with: { ref: main }
       - uses: actions/setup-node@v4
