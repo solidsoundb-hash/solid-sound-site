@@ -1328,63 +1328,51 @@ function ss_sell_page() {
 		array( 'Do I get a discount on mixing and mastering?', 'Yes. Every approved creator gets 20% off our mixing and mastering services.' ),
 		array( 'Can I use third-party samples?', 'Only royalty-free samples you are allowed to redistribute inside a project. No copyrighted loops or vocals.' ),
 		array( 'What if a buyer doesn\'t have my plugins?', 'You list the plugins used; they appear on the product page and as a filter, so buyers know before they purchase.' ),
+		array( 'Can you upload my products for me?', 'Yes, if you have 5 or more. Send us the files and we create the listings, covers and descriptions for free.' ),
 	);
 	$ic = function ( $d ) { return '<div class="sssell-ic"><svg viewBox="0 0 24 24" aria-hidden="true">' . $d . '</svg></div>'; };
 	ob_start();
 	?>
 <div class="sssell">
-<?php ss_asset('css-l1528'); ?>
+<?php ss_asset('css-l1529'); ?>
 
 <section class="sssell-hero">
-	<div>
-		<span class="sssell-kick">For producers &amp; sound designers</span>
-		<h1>Sell your Ableton templates.<br><em>Free to list.</em></h1>
-		<p>A marketplace made for producers and DJs: waveform previews, BPM &amp; key filters, a player that lets buyers compare tracks. No fees, non-exclusive, you set the price.</p>
-		<div class="sssell-ctas"><a class="btn" href="#apply">Apply now &mdash; takes 2 minutes</a><a class="btn ghost" href="#how">How it works</a></div>
-	</div>
-	<div class="sssell-big"><div class="n">€0</div><div class="l">to list your products</div><div class="s">Non-exclusive &middot; you set the price<br>75% of each sale for your first 12 months, then 50%</div></div>
+	<span class="sssell-kick">For everyone who makes sound</span>
+	<h1>Sell your sounds. <em>Free to list.</em></h1>
+	<p>Producers, sound designers and composers: upload once, keep 75% of each sale for your first 12 months.</p>
+	<a class="btn" href="#apply">Start selling</a>
 </section>
-<div class="sssell-stats">
-	<div class="sssell-stat"><b>€0</b><span>listing fees</span></div>
-	<div class="sssell-stat"><b>Instant</b><span>creator dashboard</span></div>
-	<div class="sssell-stat"><b>You</b><span>set the price</span></div>
-	<div class="sssell-stat"><b>Non-exclusive</b><span>sell anywhere else too</span></div>
-</div>
 
-<h2>Why sell <em>here</em></h2>
-<p class="sssell-lead">Big marketplaces list thousands of products &mdash; new creators get buried. We put your work in front of buyers from day one.</p>
 <div class="sssell-g3">
-	<div class="sssell-card"><?php echo $ic( '<path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>' ); ?><h3>Clear terms first</h3><p>75% of every sale for your first 12 months, then 50%. All terms in one table below &mdash; no small print.</p></div>
-	<div class="sssell-card"><?php echo $ic( '<polygon points="12 2 15 9 22 9 16.5 13.5 18.5 21 12 16.5 5.5 21 7.5 13.5 2 9 9 9"/>' ); ?><h3>Featured, not buried</h3><p>New releases go to the homepage, Best Products and our Instagram, TikTok and YouTube &mdash; with your name.</p></div>
-	<div class="sssell-card"><?php echo $ic( '<path d="M2 12h3l3-8 4 16 3-8h7"/>' ); ?><h3>Waveform previews</h3><p>Buyers hear your track instantly, add it to a queue and compare &mdash; built for DJs and producers.</p></div>
-	<div class="sssell-card"><?php echo $ic( '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>' ); ?><h3>Found by BPM &amp; key</h3><p>Genre, BPM, key, Ableton version and plugins as filters &mdash; the right buyer finds your template in seconds.</p></div>
-	<div class="sssell-card"><?php echo $ic( '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/>' ); ?><h3>We upload for you</h3><p>Have 5+ products? Send the files &mdash; we create the listings, covers and descriptions for free.</p></div>
-	<div class="sssell-card"><?php echo $ic( '<path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l2-5a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 8.4-8.4 8.4 8.4 0 0 1 8.5 7.7z"/>' ); ?><h3>Talk to a human</h3><p>Direct contact with the founder, not a ticket queue. Plus 20% off our mixing &amp; mastering.</p></div>
+	<div class="sssell-card"><?php echo $ic( '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/>' ); ?><h3>What you can sell</h3><ul class="sssell-li"><li>Ableton and other DAW templates</li><li>Synth presets</li><li>Sample packs, MIDI and stems</li><li>Royalty-free music</li></ul></div>
+	<div class="sssell-card"><?php echo $ic( '<polygon points="12 2 15 9 22 9 16.5 13.5 18.5 21 12 16.5 5.5 21 7.5 13.5 2 9 9 9"/>' ); ?><h3>Why here</h3><ul class="sssell-li"><li><b>75%</b> of each sale for 12 months, then 50%</li><li>Buyers come to you: homepage, Best Products and our socials</li><li>Drop your project ZIP: BPM, version and plugins are suggested for you</li><li>Your demo gets our watermark automatically</li><li>20+ approved products: new ones go live without waiting</li></ul></div>
+	<div class="sssell-card"><?php echo $ic( '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>' ); ?><h3>What you need</h3><ul class="sssell-li"><li>Your project or presets in a ZIP</li><li>A demo: MP3 or WAV</li><li>A square cover, 1000&times;1000 or larger</li><li>Only samples you may share</li></ul></div>
 </div>
 
-<h2 id="terms" style="scroll-margin-top:90px">The <em>terms</em>, in one table</h2>
-<p class="sssell-lead">No small print.</p>
+<div class="sssell-acc">
+<details id="terms"><summary>Terms in one table</summary>
 <table class="sssell-table">
 	<tr><th>Revenue share</th><td>75% of the net sale price for your first 12 months, then 50%</td></tr>
 	<tr><th>Listing / membership fee</th><td>None</td></tr>
 	<tr><th>Exclusivity</th><td>Non-exclusive &mdash; keep selling anywhere</td></tr>
 	<tr><th>Who sets the price</th><td>You</td></tr>
 	<tr><th>Payouts</th><td>Start once our payment setup for creators is live &mdash; we will email you</td></tr>
-	<tr><th>Product check</th><td>Every product is checked before it goes live</td></tr>
+	<tr><th>Product check</th><td>Every product is checked before it goes live. After 20 approved products, up to 10 new ones a month go live at once</td></tr>
 	<tr><th>Creator perk</th><td>20% off mixing &amp; mastering</td></tr>
-	<tr><th>What you can sell</th><td>Ableton / DAW templates, synth presets, sample packs, MIDI, stems, royalty-free music</td></tr>
 </table>
+<p class="sssell-note">Full <a href="<?php echo esc_url( home_url( '/creator-terms/' ) ); ?>">Creator Terms</a></p>
+</details>
 
-<h2 id="how">How it <em>works</em></h2>
+<details id="how"><summary>How it works: 4 steps</summary>
 <div class="sssell-steps">
 	<div class="sssell-step"><b>Apply</b><span>2-minute form with links to your work.</span></div>
 	<div class="sssell-step"><b>Open your dashboard</b><span>It opens right away.</span></div>
 	<div class="sssell-step"><b>Upload</b><span>Add products in your dashboard &mdash; or let us do it.</span></div>
 	<div class="sssell-step"><b>Go live</b><span>Every product is checked before it goes live.</span></div>
 </div>
+</details>
 
-<h2 id="apply" style="scroll-margin-top:90px">Apply as a <em>creator</em></h2>
-<p class="sssell-lead">Takes 2 minutes. You can upload products right after approval.</p>
+<details id="apply"><summary>Apply: 2-minute form</summary>
 <div class="sssell-apply">
 	<div class="sssell-card">
 		<h3 style="margin-top:0!important">What we look for</h3>
@@ -1406,11 +1394,15 @@ function ss_sell_page() {
 		?>
 	</div>
 </div>
+</details>
 
-<h2>Questions</h2>
+<details id="faq"><summary>Questions</summary>
 <div class="sssell-faq">
 	<?php foreach ( $faq as $q ) echo '<details><summary>' . esc_html( $q[0] ) . '</summary><p>' . esc_html( $q[1] ) . '</p></details>'; ?>
 </div>
+</details>
+</div>
+<script>(function(){function o(h){var d=h&&document.getElementById(h.slice(1));if(d&&d.tagName==='DETAILS')d.open=true}o(location.hash);addEventListener('hashchange',function(){o(location.hash)});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.sssell a[href^="#"]');if(a)o(a.getAttribute('href'))})})();</script>
 <?php
 	$ld = array( '@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array() );
 	foreach ( $faq as $q ) $ld['mainEntity'][] = array( '@type' => 'Question', 'name' => $q[0], 'acceptedAnswer' => array( '@type' => 'Answer', 'text' => $q[1] ) );
@@ -1752,7 +1744,7 @@ if ( ! function_exists( 'ss_wd_is_page' ) ) {
 /* 15.11.2026 owner review: clearer stat labels for producers; no empty sales chart (its axis went below zero) */
 add_action( 'wp_footer', function () {
 	if ( ! function_exists( 'ss_wd_is_page' ) || ! ss_wd_is_page() ) return; ?>
-<?php ss_asset('js-l2231'); ?>
+<?php ss_asset('js-l2230'); ?>
 <?php }, 40 );
 
 /* ═══ Solid Sound — 14.10.2026: "Add Product" inside the WCFM dashboard (WeMake-style) ═══ */
@@ -1789,7 +1781,7 @@ if ( ! function_exists( 'ss_menu_order_js' ) ) {
 #wcfm_menu .wcfm_menu_items a.wcfm_menu_item:hover{box-shadow:none}
 #wcfm_menu .wcfm_menu_items.ss-soon a.wcfm_menu_item{opacity:.55}
 </style>
-<?php ss_asset('js-l2268'); ?>
+<?php ss_asset('js-l2267'); ?>
 	<?php }
 	add_action( 'wp_footer', 'ss_menu_order_js', 40 );
 }
@@ -3961,7 +3953,7 @@ if ( ! function_exists( 'ss_h3_t' ) ) {
 	</div>
 </div></section>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&display=swap" media="print" onload="this.media='all'">
-<?php ss_asset('js-l4812'); ?>
+<?php ss_asset('js-l4811'); ?>
 <?php ss_asset('ssh-css'); ?>
 <?php ss_asset('ssh-js'); ?>
 <?php
@@ -4643,7 +4635,7 @@ if ( ! function_exists( 'ss_fb_t' ) ) {
 		<div class="ssfb-wide ssfb-msg" role="status" aria-live="polite"></div>
 	</form>
 </div></section>
-<?php ss_asset('css-l5888'); ?>
+<?php ss_asset('css-l5887'); ?>
 <script>
 (function(){var root=document.getElementById('ss-fb');if(!root||root.dataset.on)return;root.dataset.on=1;var f=root.querySelector('form'),msg=f.querySelector('.ssfb-msg'),t0=Date.now();
 var T=<?php echo wp_json_encode( array( 'ok' => $T['ok'], 'err' => $T['err'], 'fail' => $T['fail'] ) ); ?>;
@@ -5223,7 +5215,7 @@ if ( ! function_exists( 'ss_free_follow_html' ) ) {
 <div class="ssfw"><div class="ssfw-t"><b><?php echo esc_html( $t[0] ); ?></b><span><?php echo esc_html( $t[1] ); ?></span></div><div class="ssfw-b">
 <a class="ssfw-ig" href="<?php echo esc_url( $ig ); ?>" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><?php echo esc_html( $t[2] ); ?></a>
 <a class="ssfw-yt" href="<?php echo esc_url( $yt ); ?>" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none"/></svg><?php echo esc_html( $t[3] ); ?></a></div></div>
-<?php ss_asset('css-l6505'); ?>
+<?php ss_asset('css-l6504'); ?>
 		<?php
 		return ob_get_clean();
 	}

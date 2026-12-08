@@ -1521,6 +1521,7 @@ function ss_sell_page() {
 		array( 'Do I get a discount on mixing and mastering?', 'Yes. Every approved creator gets 20% off our mixing and mastering services.' ),
 		array( 'Can I use third-party samples?', 'Only royalty-free samples you are allowed to redistribute inside a project. No copyrighted loops or vocals.' ),
 		array( 'What if a buyer doesn\'t have my plugins?', 'You list the plugins used; they appear on the product page and as a filter, so buyers know before they purchase.' ),
+		array( 'Can you upload my products for me?', 'Yes, if you have 5 or more. Send us the files and we create the listings, covers and descriptions for free.' ),
 	);
 	$ic = function ( $d ) { return '<div class="sssell-ic"><svg viewBox="0 0 24 24" aria-hidden="true">' . $d . '</svg></div>'; };
 	ob_start();
@@ -1533,19 +1534,26 @@ function ss_sell_page() {
 .sssell .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border:0;border-radius:10px;background:var(--or);color:#111!important;font:800 15px/1.2 Roboto,sans-serif;letter-spacing:.03em;text-transform:uppercase;text-decoration:none!important;cursor:pointer;transition:background .15s}
 .sssell .btn:hover{background:var(--or2)}
 .sssell .btn.ghost{background:none;border:1.5px solid var(--or);color:var(--or)!important}
-.sssell-hero{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;padding:40px 34px;border-radius:18px;background:radial-gradient(circle at 85% 20%,rgba(224,153,0,.18),transparent 55%),linear-gradient(135deg,#1f1b17,#121010);border:1px solid var(--line)}
+.sssell-hero{padding:40px 34px;text-align:center;border-radius:18px;background:radial-gradient(circle at 85% 20%,rgba(224,153,0,.18),transparent 55%),linear-gradient(135deg,#1f1b17,#121010);border:1px solid var(--line)}
 .sssell-kick{display:inline-block;padding:5px 12px;border:1px solid rgba(224,153,0,.45);border-radius:999px;color:var(--or);font:700 12px Roboto,sans-serif;letter-spacing:.1em;text-transform:uppercase}
 .sssell h1{margin:14px 0 12px!important;padding:0!important;font:700 clamp(30px,4.6vw,50px)/1.08 Jura,Roboto,sans-serif!important;color:#fff!important;text-transform:none!important;letter-spacing:0!important}
 .sssell h1 em,.sssell h2 em{font-style:normal;color:var(--or)}
-.sssell-hero p{margin:0 0 22px;color:#cfcac4;font-size:17px}
-.sssell-ctas{display:flex;flex-wrap:wrap;gap:10px}
-.sssell-big{padding:24px;border-radius:14px;background:rgba(0,0,0,.35);border:1px solid var(--line);text-align:center}
-.sssell-big .n{font:700 68px/1 Jura,Roboto,sans-serif;color:var(--or)}
-.sssell-big .l{margin-top:6px;color:#cfcac4}
-.sssell-big .s{margin-top:10px;color:var(--mut);font-size:13px}
-.sssell-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 0}
-.sssell-stat{padding:14px;border-radius:12px;background:var(--panel);border:1px solid var(--line);text-align:center}
-.sssell-stat b{display:block;font:700 22px/1.3 Jura,Roboto,sans-serif;color:#fff}.sssell-stat span{color:var(--mut);font-size:12.5px}
+.sssell-hero p{max-width:620px;margin:0 auto 22px;color:#cfcac4;font-size:17px}
+.sssell-g3{margin-top:14px}
+.sssell-li{list-style:none!important;margin:10px 0 0!important;padding:0!important}
+.sssell-li li{position:relative;margin:0 0 7px!important;padding:0 0 0 20px!important;color:#cfcac4;font-size:14.5px;line-height:1.45}
+.sssell-li li:before{content:'\2713';position:absolute;left:0;top:0;color:var(--or);font-weight:800}
+.sssell-li b{color:var(--or)}
+.sssell-acc{max-width:980px;margin:22px auto 0}
+.sssell-acc>details{scroll-margin-top:90px}
+.sssell-acc>details>summary{padding:18px 20px;font:700 18px/1.3 Jura,Roboto,sans-serif}
+.sssell-acc>details[open]>summary{border-bottom:1px solid var(--line);margin-bottom:16px}
+.sssell-acc>details>*:not(summary){margin-left:16px!important;margin-right:16px!important}
+.sssell-acc>details>*:last-child{margin-bottom:16px!important}
+.sssell-acc .sssell-steps{margin-top:0}
+.sssell-acc .sssell-faq{margin-top:0}
+.sssell-acc .sssell-faq details{background:rgba(255,255,255,.03)}
+.sssell-note{margin:10px 0 0;color:var(--mut);font-size:13.5px}
 .sssell h2{margin:52px 0 6px!important;padding:0!important;font:700 clamp(24px,3.2vw,34px)/1.2 Jura,Roboto,sans-serif!important;text-align:center;color:#fff!important;text-transform:none!important;letter-spacing:0!important}
 .sssell-lead{max-width:640px;margin:0 auto 22px!important;text-align:center;color:var(--mut)}
 .sssell-g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -1609,60 +1617,47 @@ function ss_sell_page() {
 .sssell-chips label{display:inline-flex!important;align-items:center;margin:0!important;padding:7px 11px;border-radius:8px;border:1px solid rgba(255,255,255,.14);background:#151311;color:#ececec;font:13px/1.2 Roboto,sans-serif;cursor:pointer;user-select:none}
 .sssell-chips input{position:absolute;opacity:0;width:0!important;height:0!important}
 .sssell-chips label:has(input:checked){background:var(--or);border-color:var(--or);color:#111;font-weight:700}
-@media (max-width:900px){.sssell-hero,.sssell-apply{grid-template-columns:1fr}.sssell-g3,.sssell-steps,.sssell-stats{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.sssell-g3,.sssell-steps{grid-template-columns:1fr}.sssell-hero{padding:26px 18px}.sssell-form{padding:18px 16px}.sssell-ctas .btn{width:100%}.sssell-table th{width:42%}.sssell-table th,.sssell-table td{padding:11px 12px!important;font-size:13.5px}}
+@media (max-width:900px){.sssell-apply{grid-template-columns:1fr}.sssell-g3,.sssell-steps{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.sssell-g3,.sssell-steps{grid-template-columns:1fr}.sssell-hero{padding:24px 16px}.sssell-hero .btn{width:100%}.sssell-card{padding:16px}.sssell-form{padding:16px 12px}.sssell-acc>details>summary{padding:15px 16px;font-size:16.5px}.sssell-acc>details>*:not(summary){margin-left:10px!important;margin-right:10px!important}.sssell-table th{width:42%}.sssell-table th,.sssell-table td{padding:11px 12px!important;font-size:13.5px}}
 </style>
 
 <section class="sssell-hero">
-	<div>
-		<span class="sssell-kick">For producers &amp; sound designers</span>
-		<h1>Sell your Ableton templates.<br><em>Free to list.</em></h1>
-		<p>A marketplace made for producers and DJs: waveform previews, BPM &amp; key filters, a player that lets buyers compare tracks. No fees, non-exclusive, you set the price.</p>
-		<div class="sssell-ctas"><a class="btn" href="#apply">Apply now &mdash; takes 2 minutes</a><a class="btn ghost" href="#how">How it works</a></div>
-	</div>
-	<div class="sssell-big"><div class="n">€0</div><div class="l">to list your products</div><div class="s">Non-exclusive &middot; you set the price<br>75% of each sale for your first 12 months, then 50%</div></div>
+	<span class="sssell-kick">For everyone who makes sound</span>
+	<h1>Sell your sounds. <em>Free to list.</em></h1>
+	<p>Producers, sound designers and composers: upload once, keep 75% of each sale for your first 12 months.</p>
+	<a class="btn" href="#apply">Start selling</a>
 </section>
-<div class="sssell-stats">
-	<div class="sssell-stat"><b>€0</b><span>listing fees</span></div>
-	<div class="sssell-stat"><b>Instant</b><span>creator dashboard</span></div>
-	<div class="sssell-stat"><b>You</b><span>set the price</span></div>
-	<div class="sssell-stat"><b>Non-exclusive</b><span>sell anywhere else too</span></div>
-</div>
 
-<h2>Why sell <em>here</em></h2>
-<p class="sssell-lead">Big marketplaces list thousands of products &mdash; new creators get buried. We put your work in front of buyers from day one.</p>
 <div class="sssell-g3">
-	<div class="sssell-card"><?php echo $ic( '<path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>' ); ?><h3>Clear terms first</h3><p>75% of every sale for your first 12 months, then 50%. All terms in one table below &mdash; no small print.</p></div>
-	<div class="sssell-card"><?php echo $ic( '<polygon points="12 2 15 9 22 9 16.5 13.5 18.5 21 12 16.5 5.5 21 7.5 13.5 2 9 9 9"/>' ); ?><h3>Featured, not buried</h3><p>New releases go to the homepage, Best Products and our Instagram, TikTok and YouTube &mdash; with your name.</p></div>
-	<div class="sssell-card"><?php echo $ic( '<path d="M2 12h3l3-8 4 16 3-8h7"/>' ); ?><h3>Waveform previews</h3><p>Buyers hear your track instantly, add it to a queue and compare &mdash; built for DJs and producers.</p></div>
-	<div class="sssell-card"><?php echo $ic( '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>' ); ?><h3>Found by BPM &amp; key</h3><p>Genre, BPM, key, Ableton version and plugins as filters &mdash; the right buyer finds your template in seconds.</p></div>
-	<div class="sssell-card"><?php echo $ic( '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/>' ); ?><h3>We upload for you</h3><p>Have 5+ products? Send the files &mdash; we create the listings, covers and descriptions for free.</p></div>
-	<div class="sssell-card"><?php echo $ic( '<path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l2-5a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 8.4-8.4 8.4 8.4 0 0 1 8.5 7.7z"/>' ); ?><h3>Talk to a human</h3><p>Direct contact with the founder, not a ticket queue. Plus 20% off our mixing &amp; mastering.</p></div>
+	<div class="sssell-card"><?php echo $ic( '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/>' ); ?><h3>What you can sell</h3><ul class="sssell-li"><li>Ableton and other DAW templates</li><li>Synth presets</li><li>Sample packs, MIDI and stems</li><li>Royalty-free music</li></ul></div>
+	<div class="sssell-card"><?php echo $ic( '<polygon points="12 2 15 9 22 9 16.5 13.5 18.5 21 12 16.5 5.5 21 7.5 13.5 2 9 9 9"/>' ); ?><h3>Why here</h3><ul class="sssell-li"><li><b>75%</b> of each sale for 12 months, then 50%</li><li>Buyers come to you: homepage, Best Products and our socials</li><li>Drop your project ZIP: BPM, version and plugins are suggested for you</li><li>Your demo gets our watermark automatically</li><li>20+ approved products: new ones go live without waiting</li></ul></div>
+	<div class="sssell-card"><?php echo $ic( '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>' ); ?><h3>What you need</h3><ul class="sssell-li"><li>Your project or presets in a ZIP</li><li>A demo: MP3 or WAV</li><li>A square cover, 1000&times;1000 or larger</li><li>Only samples you may share</li></ul></div>
 </div>
 
-<h2 id="terms" style="scroll-margin-top:90px">The <em>terms</em>, in one table</h2>
-<p class="sssell-lead">No small print.</p>
+<div class="sssell-acc">
+<details id="terms"><summary>Terms in one table</summary>
 <table class="sssell-table">
 	<tr><th>Revenue share</th><td>75% of the net sale price for your first 12 months, then 50%</td></tr>
 	<tr><th>Listing / membership fee</th><td>None</td></tr>
 	<tr><th>Exclusivity</th><td>Non-exclusive &mdash; keep selling anywhere</td></tr>
 	<tr><th>Who sets the price</th><td>You</td></tr>
 	<tr><th>Payouts</th><td>Start once our payment setup for creators is live &mdash; we will email you</td></tr>
-	<tr><th>Product check</th><td>Every product is checked before it goes live</td></tr>
+	<tr><th>Product check</th><td>Every product is checked before it goes live. After 20 approved products, up to 10 new ones a month go live at once</td></tr>
 	<tr><th>Creator perk</th><td>20% off mixing &amp; mastering</td></tr>
-	<tr><th>What you can sell</th><td>Ableton / DAW templates, synth presets, sample packs, MIDI, stems, royalty-free music</td></tr>
 </table>
+<p class="sssell-note">Full <a href="<?php echo esc_url( home_url( '/creator-terms/' ) ); ?>">Creator Terms</a></p>
+</details>
 
-<h2 id="how">How it <em>works</em></h2>
+<details id="how"><summary>How it works: 4 steps</summary>
 <div class="sssell-steps">
 	<div class="sssell-step"><b>Apply</b><span>2-minute form with links to your work.</span></div>
 	<div class="sssell-step"><b>Open your dashboard</b><span>It opens right away.</span></div>
 	<div class="sssell-step"><b>Upload</b><span>Add products in your dashboard &mdash; or let us do it.</span></div>
 	<div class="sssell-step"><b>Go live</b><span>Every product is checked before it goes live.</span></div>
 </div>
+</details>
 
-<h2 id="apply" style="scroll-margin-top:90px">Apply as a <em>creator</em></h2>
-<p class="sssell-lead">Takes 2 minutes. You can upload products right after approval.</p>
+<details id="apply"><summary>Apply: 2-minute form</summary>
 <div class="sssell-apply">
 	<div class="sssell-card">
 		<h3 style="margin-top:0!important">What we look for</h3>
@@ -1684,11 +1679,15 @@ function ss_sell_page() {
 		?>
 	</div>
 </div>
+</details>
 
-<h2>Questions</h2>
+<details id="faq"><summary>Questions</summary>
 <div class="sssell-faq">
 	<?php foreach ( $faq as $q ) echo '<details><summary>' . esc_html( $q[0] ) . '</summary><p>' . esc_html( $q[1] ) . '</p></details>'; ?>
 </div>
+</details>
+</div>
+<script>(function(){function o(h){var d=h&&document.getElementById(h.slice(1));if(d&&d.tagName==='DETAILS')d.open=true}o(location.hash);addEventListener('hashchange',function(){o(location.hash)});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.sssell a[href^="#"]');if(a)o(a.getAttribute('href'))})})();</script>
 <?php
 	$ld = array( '@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array() );
 	foreach ( $faq as $q ) $ld['mainEntity'][] = array( '@type' => 'Question', 'name' => $q[0], 'acceptedAnswer' => array( '@type' => 'Answer', 'text' => $q[1] ) );
