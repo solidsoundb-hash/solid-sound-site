@@ -18,6 +18,9 @@ const DEVICES = [
    and then stops instead of pushing the hosting over its limit; 3 s pause between pages. */
 const ONLY = (() => { try { const l = fs.readFileSync('.github/creator-audit.txt', 'utf8').trim().split('\n').pop(); const m = l.match(/only:(\S+)/); return m && process.env.EVENT !== 'schedule' ? m[1].split(',') : null; } catch (e) { return null; } })();
 const QUICK = !!ONLY;
+/* (08.12 «Задачи»: cabinet gets 508) «net» in the last line of .github/creator-audit.txt: on each page (computer only) record the
+   background requests an open tab sends for 2 min, then load the page once with ?ss_prof=1 and copy the server-side timing. */
+const NET = (() => { try { return / net\b/.test(' ' + fs.readFileSync('.github/creator-audit.txt', 'utf8').trim().split('\n').pop()) && process.env.EVENT !== 'schedule'; } catch (e) { return false; } })();
 if (ONLY) PAGES.splice(0, PAGES.length, ...ONLY);
 async function healthy(page) { for (let i = 0; i < 3; i++) { const r = await page.request.get(S + '/robots.txt', { timeout: 30000 }).catch(() => null); const st = r ? r.status() : 0; if (st && st < 500) return true; await page.waitForTimeout(60000); } return false; }
 const slug = (p) => p.replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, '') || 'home';
@@ -61,6 +64,22 @@ async function login(page, user, pass) {
       await page.screenshot({ path: `${OUT}/${f}`, type: 'jpeg', quality: 62, fullPage: true });
       lines.push(`- ${p} → HTTP ${st} · height ${info.h}px${info.ovf > 0 ? ' · ⚠ sideways scroll ' + info.ovf + 'px' : ''} · [${f}](${f})`);
       errs.forEach(e => lines.push('    - ' + e));
+      if (NET && d.name !== 'phone') {
+        const seen = {}, t0 = Date.now();
+        const onReq = (r) => { const u = r.url(); if (!/solid-sound\.net/.test(u) || /\.(js|css|png|jpe?g|webp|gif|svg|woff2?|mp3|ico)(\?|$)/i.test(u)) return;
+          const k = r.method() + ' ' + u.replace(/^https?:\/\/[^/]+/, '').replace(/([?&](nonce|_wpnonce|_|v|ver|nc|t)=)[^&]*/g, '$1…').slice(0, 110) + (r.postData() ? ' ' + ((r.postData().match(/(?:^|&)(action|controller)=[^&]+/g) || []).join('')) : '');
+          (seen[k] = seen[k] || []).push(Math.round((Date.now() - t0) / 1000)); };
+        page.on('request', onReq); await page.waitForTimeout(120000); page.off('request', onReq);
+        lines.push('    - NET (2 min open tab): ' + (Object.keys(seen).length ? '' : 'no background requests'));
+        Object.entries(seen).sort((a, b) => b[1].length - a[1].length).slice(0, 25).forEach(([k, v]) => lines.push(`        - ${v.length}× ${k} @ ${v.slice(0, 8).join(',')} s`));
+        try { await page.goto(S + p + (p.includes('?') ? '&' : '?') + 'ss_prof=1', { waitUntil: 'domcontentloaded', timeout: 120000 }); await page.waitForTimeout(2000);
+          const nm = (p.split('?')[0].replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, '')) || 'root';
+          const r = await page.request.get(S + '/wp-content/uploads/ss-prof/' + nm + '.json?x=' + Date.now(), { timeout: 30000 });
+          if (r.ok()) { fs.writeFileSync(`${OUT}/prof_${nm}.json`, await r.text()); const j = JSON.parse(await r.text());
+            const top = Object.entries(j.plugins || {}).sort((a, b) => b[1] - a[1]).slice(0, 8).map(x => x[0] + ' ' + x[1]).join(', ');
+            lines.push(`    - PROF: total ${j.total_ms} ms, queries ${j.queries}, plugins: ${top}`); lines.push('    - PROF queries_by: ' + JSON.stringify(j.queries_by || {}).slice(0, 300)); }
+          else lines.push('    - PROF: no file (' + r.status() + ')'); } catch (e) { lines.push('    - PROF error ' + e.message.split('\n')[0]); }
+      }
       if (d.name === 'phone') { const who = await page.evaluate(() => { const o = []; for (const y of [330, 345, 360]) { const e = document.elementFromPoint(60, y); if (e) { let n = e, path = []; for (let k = 0; k < 5 && n && n !== document.body; k++, n = n.parentElement) path.push(n.tagName.toLowerCase() + (n.id ? '#' + n.id : '') + (n.className && typeof n.className === 'string' ? '.' + n.className.trim().split(/\s+/).slice(0, 3).join('.') : '')); o.push(y + ': ' + path.join(' < ')); } } return o; }); who.forEach(w => lines.push('    - at ' + w)); }
       if (/add-product/.test(p)) {
         // (19.11) why is a block hidden: every child of the form body with its computed display and the CSS rules that set display:none
