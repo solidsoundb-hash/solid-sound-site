@@ -498,7 +498,8 @@ document.addEventListener('change',function(e){ var r=e.target; if(r.type!=='num
   (window.ssOnDom||function(f){f();})(sync);
   addEventListener('resize',sync,{passive:true});
   /* refresh the count from the real cart once */
-  try{ if(window.fetch){ fetch('https://solid-sound.net/wp-json/wc/store/v1/cart',{credentials:'include'}).then(function(r){return r.json();}).then(function(j){ if(j&&j.items_count!=null){ try{localStorage.setItem('ss_cart_n',String(j.items_count));}catch(e){} sync(); } }).catch(function(){}); } }catch(e){}
+  /* (08.12.2026) only when there is a cart and it changed (ss-global.js does the same) — not on every home view */
+  try{ var ck=document.cookie, hm=ck.match(/(?:^|;\s*)woocommerce_cart_hash=([^;]*)/); if(window.fetch && !window.__ssCartF && /(?:^|;\s*)woocommerce_items_in_cart=1/.test(ck) && localStorage.getItem('ss_cart_h')!==(hm?hm[1]:'')){ fetch('https://solid-sound.net/wp-json/wc/store/v1/cart',{credentials:'include'}).then(function(r){return r.json();}).then(function(j){ if(j&&j.items_count!=null){ try{localStorage.setItem('ss_cart_n',String(j.items_count));}catch(e){} sync(); } }).catch(function(){}); } }catch(e){}
 })();
 
 /* (14.11.2026 owner: "search as a button, main things on the right, like Rozetka") phone header on the home app:

@@ -288,11 +288,17 @@ function cartCount(){
   /* if WooCommerce prints a count somewhere, use it; otherwise ask the cart (Store API) — the theme has no cart badge of its own */
   var q=D.querySelector('.l-header .w-cart-quantity, .cart-contents-count, .widget_shopping_cart_content .count');
   if(q){ var m=(q.textContent||'').match(/\d+/); cartPaint(m?+m[0]:0); return; }
-  try{ var cached=localStorage.getItem('ss_cart_n'); if(cached!=null) cartPaint(+cached||0); }catch(e){}
-  if(cartBusy || !window.fetch) return; cartBusy=true;
+  /* (08.12.2026, 508 / CPU limit) ask the server only when WooCommerce says the cart changed: no cart cookie = empty cart,
+     same cart hash as last time = the saved count is right. Before: one Store API request on EVERY page view of every guest. */
+  var ck=D.cookie, has=/(?:^|;\s*)woocommerce_items_in_cart=1/.test(ck), hm=ck.match(/(?:^|;\s*)woocommerce_cart_hash=([^;]*)/), h=hm?hm[1]:'', cached=null, ch=null;
+  try{ cached=localStorage.getItem('ss_cart_n'); ch=localStorage.getItem('ss_cart_h'); }catch(e){}
+  if(!has){ cartPaint(0); try{ localStorage.setItem('ss_cart_n','0'); localStorage.setItem('ss_cart_h',''); }catch(e){} return; }
+  if(cached!=null) cartPaint(+cached||0);
+  if(cached!=null && ch===h) return;
+  if(cartBusy || !window.fetch) return; cartBusy=true; window.__ssCartF=1;
   fetch(S+'/wp-json/wc/store/v1/cart',{credentials:'include',headers:{'Accept':'application/json'}})
     .then(function(r){ return r.ok ? r.json() : null; })
-    .then(function(j){ cartBusy=false; if(j && typeof j.items_count==='number') cartPaint(j.items_count); })
+    .then(function(j){ cartBusy=false; if(j && typeof j.items_count==='number'){ cartPaint(j.items_count); try{ localStorage.setItem('ss_cart_h',h); }catch(e){} } })
     .catch(function(){ cartBusy=false; });
 }
 if(window.jQuery) window.jQuery(document.body).on('added_to_cart removed_from_cart wc_fragments_refreshed wc_fragments_loaded',function(){ cartBusy=false; cartCount(); });
