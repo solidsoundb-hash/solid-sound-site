@@ -1,52 +1,52 @@
-# 🛒 Ночная покупка — 2026-12-07 12:01 UTC
+# 🛒 Ночная покупка — 2026-12-08 13:44 UTC
 
-✅ Путь покупки работает.
+❌ **ПУТЬ ПОКУПКИ СЛОМАН** — тревога: задача «🛒 Покупка сломалась» на GitHub.
+
+- Покупка ломается (компьютер) на шаге «Каталог»
+- Покупка ломается (Samsung A31) на шаге «Каталог»
 
 Робот проходит покупку как клиент (без оплаты). ❌ — здесь путь ломается, снимок в `reports/tester/shots/`.
 
-**компьютер** — ✅ весь путь пройден
+**компьютер** — ❌ сломано на шаге «Каталог»
 
 | Шаг | Время | Итог |
 |---|---|---|
-| Главная | 4.3 с | ✅  |
-| Каталог | 7.5 с | ✅ первый товар: /product/time-goes-fast-documentary-piano/ |
-| Страница товара | 3.3 с | ✅ Time Goes Fast Documentary Piano – Cinematic Royalty-Free Mu |
-| Добавить в корзину | 3.7 с | ✅ товар добавлен за 3.7 с ⚠️ медленно (покупатель видит паузу) |
-| Корзина | 6.1 с | ✅ товаров: 1, итого €15.00 |
-| Оформление (форма видна) | 2.5 с | ✅ есть блок оплаты, быстрые кнопки оплаты есть. Саму оплату робот не делает — проходит ли она, видно только по реальному заказу |
+| Главная | 3.9 с | ✅  |
+| Каталог | 31.2 с | ❌ locator.waitFor: Timeout 30000ms exceeded. |
+| Страница товара | — | пропущено |
+| Добавить в корзину | — | пропущено |
+| Корзина | — | пропущено |
+| Оформление (форма видна) | — | пропущено |
 
-**Samsung A31** — ✅ весь путь пройден
+Ошибки скриптов: `mod_pagespeed_UU5zw2d9g8 is not defined`, `mod_pagespeed_MDH2wGa1id is not defined`, `mod_pagespeed_soqXUdYZ$R is not defined`, `mod_pagespeed_KtEmnv1bn4 is not defined`, `mod_pagespeed_f6Gqt5sJh9 is not defined`, `mod_pagespeed_KgLFyvB3bu is not defined`
+
+**Samsung A31** — ❌ сломано на шаге «Каталог»
 
 | Шаг | Время | Итог |
 |---|---|---|
-| Главная | 6.2 с | ✅  |
-| Каталог | 4.7 с | ✅ первый товар: /product/time-goes-fast-documentary-piano/ |
-| Страница товара | 3.4 с | ✅ Time Goes Fast Documentary Piano – Cinematic Royalty-Free Mu |
-| Добавить в корзину | 4.3 с | ✅ товар добавлен за 4.2 с ⚠️ медленно (покупатель видит паузу) |
-| Корзина | 6.3 с | ✅ товаров: 1, итого €15.00 |
-| Оформление (форма видна) | 2.5 с | ✅ есть блок оплаты, быстрые кнопки оплаты есть. Саму оплату робот не делает — проходит ли она, видно только по реальному заказу |
+| Главная | 2.2 с | ✅  |
+| Каталог | 31.2 с | ❌ locator.waitFor: Timeout 30000ms exceeded. |
+| Страница товара | — | пропущено |
+| Добавить в корзину | — | пропущено |
+| Корзина | — | пропущено |
+| Оформление (форма видна) | — | пропущено |
 
+Ошибки скриптов: `mod_pagespeed_UU5zw2d9g8 is not defined`, `mod_pagespeed_MDH2wGa1id is not defined`, `mod_pagespeed_soqXUdYZ$R is not defined`, `mod_pagespeed_KtEmnv1bn4 is not defined`, `mod_pagespeed_f6Gqt5sJh9 is not defined`, `mod_pagespeed_KgLFyvB3bu is not defined`
+
+
+- ⚠️ Отмена заказа: неверный заказ обработан не так
+- ⚠️ Отмена заказа: шаг 2 не показался (ПК 1366)
+- ⚠️ Отмена заказа: шаг 2 не показался (A31 412×780)
 
 ## ↩️ Отмена заказа (2 шага)
 
-- ✅ Шаг 1: кнопка есть; чужой номер заказа → ошибка, шаг 2 не открылся, письма нет
-- ✅ Шаг 2 (ПК 1366): «Confirm withdrawal here» видна, радиус 10px — [снимок](cancel-step2-pc.jpg)
-- ✅ Шаг 2 (A31 412×780): «Confirm withdrawal here» видна, радиус 10px — [снимок](cancel-step2-a31.jpg)
+- ❌ Шаг 1: неверный заказ — ошибка НЕТ, шаг 2 нет
+- ❌ Шаг 2 (ПК 1366): нет «Confirm withdrawal here» (вход админа не прошёл?)
+- ❌ Шаг 2 (A31 412×780): нет «Confirm withdrawal here» (вход админа не прошёл?)
 
-## 🎧 Демо ↔ товар (8 товаров, ✅ всё совпадает)
+## 🎧 Демо ↔ товар
 
-Слово из названия товара должно быть в имени аудио и в названии видео; карточки в каталоге и на главной играют тот же файл, что страница товара.
-
-| Товар | Аудио на странице | Видео YouTube | Итог |
-|---|---|---|---|
-| ✅ Time Goes Fast Documentary Piano | Time-Goes-Fast-Documentary-Piano-Watermark.mp3 | — | совпадает |
-| ✅ Melodic Techno Presets | Solid-Sound-Presets-Melodic-Techno-Demo.mp3 | «Solid Sound Presets - Melodic Techno Video» | совпадает |
-| ✅ Pitch | Pitch_128_kbps.mp3 | «Pitch» | совпадает |
-| ✅ Mutualism | Mutualism_Dark_Techno_128kbps.mp3 | «Mutualism   Grenor» | совпадает |
-| ✅ Intricate | Intricate_Dark-Techno_128kbps.mp3 | «Intricate» | совпадает |
-| ✅ Infinity | Infinity_Tech_House_128Kbps.mp3 | «Infinity» | совпадает |
-| ✅ Kratos | Kratos_Dark_Techno_128kbps.mp3 | «Ableton Live Template - Techno - Kratos (www.wemakedancemusic.com)» | совпадает |
-| ✅ Protos | Protos_128kbps.mp3 | «Ableton Live Template - Techno - Protos (www.wemakedancemusic.com)» | совпадает |
+- ⚠️ список товаров не получен (хостинг) — не проверял
 
 ---
 Робот `tools/sitebots/buy-night.js`, каждую ночь 02:37 UTC; вручную — строка в `.github/buy-night.txt`.
