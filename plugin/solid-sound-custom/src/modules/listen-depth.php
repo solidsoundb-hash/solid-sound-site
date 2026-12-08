@@ -13,6 +13,8 @@
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 /* ---------- 1. collect (every page with the player) ---------- */
+/* 08.12 (лимит CPU хостинга): счётчик прослушиваний на паузе — каждое прослушивание = admin-ajax (полный запуск WordPress) + запись опции. Включить: define('SS_LD_ON', true). */
+if ( ! defined( 'SS_LD_ON' ) ) return;
 add_action( 'wp_footer', function () {
 	if ( is_admin() ) return; ?>
 <script id="ss-ld-js">(function(){var A=null,pid=null,max=0,dur=0,sent=true,url=<?php echo wp_json_encode( admin_url( 'admin-ajax.php?action=ss_ld' ) ); ?>;
