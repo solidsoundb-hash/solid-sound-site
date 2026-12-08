@@ -12,6 +12,14 @@ const DEVICES = [
   { name: 'phone', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, ua: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Mobile Safari/537.36 SolidSoundQA/1.0' },
   { name: 'desktop', viewport: { width: 1366, height: 900 }, isMobile: false, hasTouch: false, ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36 SolidSoundQA/1.0' },
 ];
+/* (owner 08.12 after a 508: «оптимизируй… ночью основную проверку, а днём роботы должны перепроверять — снимки»):
+   a line «… only:/en/store-manager/ss-add-product/,/en/my-account/» in .github/creator-audit.txt → QUICK: only those pages, no AI cover,
+   no «Add your own» clicks. Always: before every page the robot checks the site answers (robots.txt 200); on 5xx it waits 60 s (3 tries)
+   and then stops instead of pushing the hosting over its limit; 3 s pause between pages. */
+const ONLY = (() => { try { const l = fs.readFileSync('.github/creator-audit.txt', 'utf8').trim().split('\n').pop(); const m = l.match(/only:(\S+)/); return m && process.env.EVENT !== 'schedule' ? m[1].split(',') : null; } catch (e) { return null; } })();
+const QUICK = !!ONLY;
+if (ONLY) PAGES.splice(0, PAGES.length, ...ONLY);
+async function healthy(page) { for (let i = 0; i < 3; i++) { const r = await page.request.get(S + '/robots.txt', { timeout: 30000 }).catch(() => null); const st = r ? r.status() : 0; if (st && st < 500) return true; await page.waitForTimeout(60000); } return false; }
 const slug = (p) => p.replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, '') || 'home';
 const hideBanners = () => document.querySelectorAll('body *').forEach(z => { const s = getComputedStyle(z); if (s.position === 'fixed' && /privacy|cookie/i.test((z.textContent || '').slice(0, 200)) && (z.textContent || '').length < 900) z.style.display = 'none'; });
 
@@ -38,7 +46,11 @@ async function login(page, user, pass) {
     lines.push('## ' + d.name);
     let ok = false; try { ok = await login(page, process.env.TEST_ADMIN_USER, process.env.TEST_ADMIN_PASS); } catch (e) { lines.push('- login error: ' + e.message.split('\n')[0]); }
     if (!ok) { lines.push('- not logged in'); await ctx.close(); continue; }
+    let stop = false;
     for (const p of PAGES) {
+      if (stop) break;
+      if (!(await healthy(page))) { lines.push('- ⛔ site answers 5xx (hosting limit) — robot stopped to not overload it'); stop = true; break; }
+      await page.waitForTimeout(3000);
       errs = [];
       let st = 0;
       try { const r = await page.goto(S + p, { waitUntil: 'networkidle', timeout: 120000 }); st = r ? r.status() : 0; } catch (e) { lines.push(`- ${p} → ${e.message.split('\n')[0]}`); continue; }
@@ -62,7 +74,7 @@ async function login(page, user, pass) {
         }).catch(e => ['dbg error ' + e.message]);
         dbg.forEach(x => lines.push('    - ' + x));
         // (19.11 owner: «мейк кавер не работает») computer, plain Add product: choose a type, press «Make a cover with AI», wait, record
-        if (d.name === 'desktop' && !/ss_ff3/.test(p)) {
+        if (!QUICK && d.name === 'desktop' && !/ss_ff3/.test(p)) {
           { await page.evaluate(() => { if (window.__ssFFopen) window.__ssFFopen(); else { const b = document.querySelector('.ss-ff-man'); if (b) b.click(); } }).catch(() => {}); await page.waitForTimeout(1200); } // 19.11: only «Your files» shows first
           await page.locator('.ss-ap-format input[type=radio]').first().check({ force: true }).catch(() => {});
           await page.waitForTimeout(800);
@@ -90,7 +102,7 @@ async function login(page, user, pass) {
           }
         }
         const add = page.locator('a.acf-icon[data-name=add]').first();
-        if (await add.count()) {
+        if (!QUICK && await add.count()) {
           await add.scrollIntoViewIfNeeded().catch(() => {}); await add.click().catch(() => {}); await page.waitForTimeout(1500);
           const g = `${d.name}_add_your_own.jpg`;
           await page.screenshot({ path: `${OUT}/${g}`, type: 'jpeg', quality: 62 });
@@ -100,7 +112,10 @@ async function login(page, user, pass) {
       }
     }
     // (19.11 copy protection) desktop: Tools → Fingerprints → «Build missing», wait until it finishes, record the log
-    if (d.name === 'desktop') {
+    /* 08.12: the fingerprint build is heavy (up to 15 min of server work) — never in QUICK mode, otherwise only at night (00–05 UTC) */
+    const night = new Date().getUTCHours() < 5;
+    if (!night || QUICK) lines.push('- Fingerprints: skipped (' + (QUICK ? 'quick look' : 'daytime — only 00–05 UTC') + ')');
+    if (d.name === 'desktop' && night && !QUICK) {
       try {
         await page.goto(S + '/wp-admin/tools.php?page=ss-fp', { waitUntil: 'domcontentloaded', timeout: 120000 });
         const head = await page.locator('.wrap p').first().textContent().catch(() => '');

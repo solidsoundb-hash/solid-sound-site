@@ -10,7 +10,7 @@ name: Main robot
 on:
   workflow_dispatch:
   schedule:
-    - cron: "17 13 * * 1"   # Monday 14:17 Paris — reports ready before the Claude review at 22:05 (right after the weekly Claude limit resets)
+    - cron: "17 0 * * 1"   # Monday 14:17 Paris — reports ready before the Claude review at 22:05 (right after the weekly Claude limit resets)
   push:
     branches: [main]
     paths: [".github/main-robot.txt"]

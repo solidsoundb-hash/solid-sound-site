@@ -3,6 +3,8 @@
 name: Creator audit
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '23 1 * * *'   # 08.12 owner: full check at night (03:23 Kyiv / 02:23 Paris); daytime = quick look via «only:»
   push:
     branches: [main]
     paths: [".github/creator-audit.txt"]
@@ -22,6 +24,7 @@ jobs:
       - name: Audit the creator area
         env:
           PW_CHANNEL: chrome
+          EVENT: ${{ github.event_name }}
           TEST_ADMIN_USER: ${{ secrets.TEST_ADMIN_USER }}
           TEST_ADMIN_PASS: ${{ secrets.TEST_ADMIN_PASS }}
         run: node tools/creator-audit.js

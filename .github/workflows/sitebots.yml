@@ -7,7 +7,7 @@ on:
     inputs:
       bots: { description: "all или имена: code buyer prices catalog seo texts a11y emails websec cookies health forms files", default: all }
   schedule:
-    - cron: "23 19 * * 0"   # Sunday 19:23 UTC — ready before the Monday main robot
+    - cron: "53 5 * * 0"   # Sunday 19:23 UTC — ready before the Monday main robot
   push:
     branches: [main]
     paths: [".github/sitebots.txt"]
