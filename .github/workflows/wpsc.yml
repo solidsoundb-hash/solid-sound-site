@@ -1,0 +1,36 @@
+# п.22 шаг 4 (08.12): включить кэш страниц WP Super Cache (Simple) или откат (Caching Off).
+# Запуск: строка «дата on|off» в .github/wpsc.txt или вручную. Итог и снимки: checks/wpsc/.
+name: WP Super Cache
+on:
+  workflow_dispatch:
+    inputs:
+      mode: { description: "on or off", default: "on" }
+  push:
+    branches: [main]
+    paths: [".github/wpsc.txt"]
+permissions:
+  contents: write
+concurrency: wpsc
+jobs:
+  wpsc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i --no-save playwright@1.49.1
+      - name: WP Super Cache
+        env:
+          PW_CHANNEL: chrome
+          MODE: ${{ github.event.inputs.mode || '' }}
+          TEST_ADMIN_USER: ${{ secrets.TEST_ADMIN_USER }}
+          TEST_ADMIN_PASS: ${{ secrets.TEST_ADMIN_PASS }}
+        run: |
+          [ -z "$MODE" ] && MODE=$(tail -1 .github/wpsc.txt 2>/dev/null | awk '{print $2}')
+          MODE=${MODE:-on} node tools/wpsc-on.js
+      - name: Save the result in the repo
+        if: always()
+        run: |
+          BOT_NAME=wpsc-bot bash .github/save.sh "wpsc $(date -u +%FT%TZ)" checks/wpsc
