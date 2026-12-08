@@ -89,3 +89,43 @@ add_action( 'update_option_ss_light_off', function ( $old, $new ) {
 	$f = ABSPATH . 'robots.txt';
 	if ( $new && file_exists( $f ) && false !== strpos( (string) @file_get_contents( $f ), '# Solid Sound robots' ) ) { @unlink( $f ); delete_option( 'ss_robots_file' ); }
 }, 10, 2 );
+
+/* ---------- 6) bad bots stopped by the web server, before PHP (08.12.2026, «Задачи»/owner after 508) ---------- */
+/* A block at the TOP of .htaccess (WordPress rules come later, so they would never reach ours): scripts with no or a tool
+   user agent (HeadlessChrome, python-requests, Go-http-client, axios, Scrapy…) get 403; crawlers (bot/crawl/spider in the
+   user agent) get 403 on links that only cost server work: ?add-to-cart=, ?orderby=, ?filter_…, ?s=, ?wc-ajax=.
+   People and our robots (normal Chrome user agent) are not touched. The old .htaccess is kept as .htaccess.ss-bak.
+   Rebuilt when SS_BOTS_VER changes; off: option ss_light_off (the block is removed). */
+const SS_BOTS_VER = 1;
+function ss_bots_rules() {
+	return array(
+		'<IfModule mod_rewrite.c>',
+		'RewriteEngine On',
+		'RewriteCond %{REQUEST_URI} !^/(wp-json|wp-admin|wp-cron\\.php|wp-login\\.php|xmlrpc\\.php) [NC]', /* payment / mail webhooks, cron, logins */
+		'RewriteCond %{QUERY_STRING} !(^|&)(wc-api|rest_route)= [NC]',
+		'RewriteCond %{HTTP_USER_AGENT} ^-?$ [OR]',
+		'RewriteCond %{HTTP_USER_AGENT} (HeadlessChrome|python-requests|python-urllib|aiohttp|Go-http-client|axios|Scrapy|libwww-perl|okhttp|Java/) [NC]',
+		'RewriteRule .* - [F,L]',
+		'RewriteCond %{HTTP_USER_AGENT} (bot|crawl|spider|slurp) [NC]',
+		'RewriteCond %{QUERY_STRING} (^|&)(add-to-cart|orderby|filter_[a-z0-9_-]+|s|wc-ajax)= [NC]',
+		'RewriteRule .* - [F,L]',
+		'</IfModule>',
+	);
+}
+function ss_bots_write( $on ) {
+	$f = ABSPATH . '.htaccess';
+	if ( ! is_writable( $f ) ) return false;
+	$old = (string) @file_get_contents( $f );
+	if ( '' === trim( $old ) ) return false; /* never write a .htaccess that was not there */
+	$clean = preg_replace( '/# BEGIN SolidSoundBots.*?# END SolidSoundBots\R*/s', '', $old );
+	$new = $on ? "# BEGIN SolidSoundBots\n" . implode( "\n", ss_bots_rules() ) . "\n# END SolidSoundBots\n\n" . $clean : $clean;
+	if ( $new === $old ) return true;
+	if ( ! file_exists( $f . '.ss-bak' ) ) @file_put_contents( $f . '.ss-bak', $old );
+	return false !== @file_put_contents( $f, $new, LOCK_EX );
+}
+add_action( 'init', function () {
+	if ( ! ss_light_on() || (int) get_option( 'ss_bots_ver' ) >= SS_BOTS_VER || get_transient( 'ss_bots_try' ) ) return;
+	set_transient( 'ss_bots_try', 1, HOUR_IN_SECONDS );
+	if ( ss_bots_write( true ) ) update_option( 'ss_bots_ver', SS_BOTS_VER, false );
+}, 99 );
+add_action( 'update_option_ss_light_off', function ( $old, $new ) { if ( $new ) { ss_bots_write( false ); delete_option( 'ss_bots_ver' ); } }, 10, 2 );
