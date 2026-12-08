@@ -21,25 +21,8 @@ add_action( 'wp_head', function () {
 		/* 23.11 keyboard robot: no visible focus in the header and on buttons — an amber ring, only for keyboard users (:focus-visible) */
 		. 'html body :is(a,button,summary,[role=button],[role=tab],[tabindex]:not([tabindex="-1"])):focus-visible{outline:2px solid #F59E0B!important;outline-offset:2px!important}'
 		. '@media(max-width:767px){select[name=orderby],select[name=order],.w-filter select,.w-filter input{font-size:16px!important}}'
-		/* 08.12 QA report (path to purchase): bigger tap zones without moving anything — padding + the same negative margin.
-		   What's new slider: titles (23 px tall) and dots (8×8, the zone is an invisible ::after); product page: breadcrumbs and «Refund policy · Questions?» */
-		. '.ssn-t a{display:inline-block;padding:6px 0;margin:-6px 0}.ssn-dots button{position:relative}.ssn-dots button::after{content:"";position:absolute;inset:-8px}'
-		. '.woocommerce-breadcrumb a,.single-product .summary li>a{display:inline-block;padding:4px 0;margin:-4px 0}'
-		/* /free-demo-feedback/: the site-wide «body:not(.ss-newhome) a{amber}» painted the cyan button's text amber (1.2:1, unreadable) — back to its own black */
-		. 'body:not(.ss-newhome) a.btn[href="#contact"]{color:#000}'
-		/* /prices/: «POPULAR» badge was 10 px */
-		. '.rounded-bl-lg.text-\[10px\]{font-size:11px!important}'
 		. '</style>';
 }, 90 );
-
-/* 08.12 QA report: catalog pages had two elements with id="templates" — the section (the #templates anchor target, kept)
-   and the toolbar wrapper inside it (nothing points to it: ss-goto-js finds the toolbar by class). Drop the second id. */
-add_filter( 'do_shortcode_tag', function ( $out, $tag ) {
-	if ( is_string( $out ) && false !== strpos( $out, 'id="templates"' ) && 0 === strpos( ltrim( $out ), '<div class="w-hwrapper' ) ) {
-		$out = preg_replace( '/(<div class="w-hwrapper[^"]*")\s+id="templates"/', '$1', $out, 1 );
-	}
-	return $out;
-}, 10, 2 );
 
 add_action( 'wp_footer', function () {
 	if ( is_admin() ) return; ?>
