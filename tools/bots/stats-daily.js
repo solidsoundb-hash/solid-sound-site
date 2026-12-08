@@ -68,7 +68,18 @@ if (require.main !== module) { module.exports = { isProduct, isCart, isCheckout,
   L.push('## По дням (UTC)', '| День | Люди | Роботы | Страниц | Сырые загрузки | В корзину | Товар | Корзина | Оформл. | Заказы (оплач.) | Сумма | Источники | Страны |', '|---|---|---|---|---|---|---|---|---|---|---|---|---|');
   for (const r of rows) L.push(`| ${r.d}${r.dirty ? ' ⚠' : ''} | ${r.people} | ${r.bots} | ${r.v} | ${r.rawV || '—'}${r.rawCtry ? ` (${r.rawCtry}; тел. ${r.rawPhone})` : ''} | ${r.add} | ${r.prod} | ${r.cart} | ${r.co} | ${r.orders} (${r.paid}) | ${r.sum} | ${r.src} | ${r.ctry} |`);
   L.push('', '_С 27.11 05:02 UTC визит засчитывается только после действия человека (касание, клавиша, прокрутка, 8 с на виду); «сырые загрузки» — все открытия страниц до действий; наши роботы не пишутся вообще. ⚠ = «грязный» день. «Роботы» = старая метка часового пояса UTC (до 25.11). Страница «Товар» — просмотры /product/…; корзина/оформление — просмотры этих страниц. Заказы — из WooCommerce._');
+  // 03.12 (Analyst): demo plays (listen) and searches with nothing found (miss) — were in the endpoint, never in the report
+  const listen = data.listen || {}, miss = data.miss || {};
+  L.push('', '## Прослушивания демо (люди)', '| День | Прослушиваний | Товаров | Средне дослушали | В корзину после демо |', '|---|---|---|---|---|');
+  const lrows = Object.keys(listen).sort().reverse().map(d => { const ps = Object.values(listen[d] || {}); const n = ps.reduce((a, x) => a + (x.n || 0), 0), sp = ps.reduce((a, x) => a + (x.s || 0), 0), ad = ps.reduce((a, x) => a + (x.a || 0), 0); return { d, n, prods: ps.length, avg: n ? Math.round(sp / n) : 0, a: ad, by: listen[d] }; });
+  for (const r of lrows) L.push(`| ${r.d} | ${r.n} | ${r.prods} | ${r.n ? r.avg + ' %' : '—'} | ${r.a} |`);
+  if (!lrows.length) L.push('| — | 0 | — | — | — |');
+  L.push('', '## Искали и не нашли', '| День | Запросы (сколько раз) |', '|---|---|');
+  const mrows = Object.keys(miss).sort().reverse().map(d => ({ d, q: miss[d] || {} }));
+  for (const r of mrows) L.push(`| ${r.d} | ${Object.entries(r.q).sort((a, b) => b[1] - a[1]).slice(0, 15).map(([q, n]) => q.replace(/\|/g, '/') + (n > 1 ? ' ×' + n : '')).join('; ')} |`);
+  if (!mrows.length) L.push('| — | нет |');
+  L.push('', '_Прослушивания с 03.12 считаются у всех плееров (главная, слайдер, карточки, A/B, AI-поиск), до этого — только нижний плеер сайта._');
   fs.writeFileSync(OUT + '/stats-daily.md', L.join('\n') + '\n');
-  fs.writeFileSync(OUT + '/stats-daily.json', JSON.stringify({ updated: new Date().toISOString(), currency: data.currency, rows }, null, 1));
+  fs.writeFileSync(OUT + '/stats-daily.json', JSON.stringify({ updated: new Date().toISOString(), currency: data.currency, rows, listen: lrows, miss: mrows }, null, 1));
   console.log(L.slice(0, 8).join('\n'));
 })();
