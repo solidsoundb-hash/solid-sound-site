@@ -145,6 +145,7 @@ html body #solid-sound-upload-form#solid-sound-upload-form .ss-ff-grid .acf-labe
 #solid-sound-upload-form .ss-ff-steps .ss-ff-time{color:#94A3B8}#solid-sound-upload-form .ss-ff-steps .ss-ff-time .n{color:#F59E0B}#solid-sound-upload-form .ss-ff-steps.all{border-color:rgba(52,211,153,.5)}#solid-sound-upload-form .ss-ff-steps.all .ss-ff-time .n{color:#34D399}
 @media(max-width:700px){#solid-sound-upload-form .ss-ff-steps{gap:2px;padding:6px;margin-left:-6px;margin-right:-6px;border-radius:12px}#solid-sound-upload-form .ss-ff-steps button{flex:1 0 auto;flex-direction:column;gap:2px;min-height:44px;padding:2px 6px}#solid-sound-upload-form .ss-ff-steps .t{display:block!important;font-size:10.5px;line-height:1}#solid-sound-upload-form .ss-ff-steps .d{width:22px;height:22px}#solid-sound-upload-form .ss-ff-steps .ss-ff-time{display:flex!important;padding:0 6px;font-size:12px}}
 html.ss-lite #solid-sound-upload-form .ss-ff-steps{box-shadow:none}
+#solid-sound-upload-form .ss-ff-steps.fix{position:fixed!important;z-index:9990;margin:0!important;box-sizing:border-box}
 /* owner 08.12: what is uploaded comes first — one row per file with «Replace» and «Remove»; the drop zone gets smaller once there is something */
 #solid-sound-upload-form .ss-ff-c1 .ss-wm-files:not(:empty){display:grid;gap:8px;margin:0 0 12px!important}
 #solid-sound-upload-form .ss-wm-files .ss-fr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0!important;padding:10px 12px;border-radius:12px;background:#0b1220;border:1px solid rgba(255,255,255,.08);color:#E2E8F0;font-size:14px}
@@ -376,7 +377,12 @@ function init(){form=document.getElementById('solid-sound-upload-form');if(!form
   nav.querySelector('.n').textContent=n;nav.querySelector('.m').textContent=m;nav.classList.toggle('all',n===m)}
  /* stick right under whatever is fixed at the top (site header, WP admin bar) */
  function stick(){var y=0;[].forEach.call(document.querySelectorAll('#wpadminbar,.l-header,header.l-header,#page-header,.ss-gh,header'),function(h){var cs=getComputedStyle(h);if(cs.position==='fixed'||cs.position==='sticky'){var r=h.getBoundingClientRect();if(r.top<=1&&r.bottom>y&&r.bottom<200)y=r.bottom}});nav.style.top=Math.round(y)+'px'}
- var tq=0;function tf(){if(tq)return;tq=1;requestAnimationFrame(function(){tq=0;stick()})}addEventListener('scroll',tf,{passive:true});addEventListener("resize",tf);stick();
+ /* (owner 08.12: «на телефоне липкая панель не прилепливается») a parent of the form clips overflow on phones, so
+    position:sticky does nothing there — when the bar's place scrolls under the header, the bar becomes position:fixed
+    (a placeholder keeps the page from jumping). Browser only, no server requests. */
+ var ph=document.createElement('div');ph.className='ss-ff-ph';nav.parentNode.insertBefore(ph,nav);
+ function fx(){var t=parseFloat(nav.style.top)||0,r=ph.getBoundingClientRect(),on=r.top<t;if(on!==nav.classList.contains('fix')){nav.classList.toggle('fix',on);ph.style.height=on?nav.offsetHeight+'px':'0'}if(on){nav.style.left=r.left+'px';nav.style.width=r.width+'px'}else{nav.style.left='';nav.style.width=''}}
+ var tq=0;function tf(){if(tq)return;tq=1;requestAnimationFrame(function(){tq=0;stick();fx()})}addEventListener('scroll',tf,{passive:true});addEventListener("resize",tf);stick();
  form.addEventListener('input',function(){requestAnimationFrame(steps)});form.addEventListener('change',function(){requestAnimationFrame(steps)});
  var fl0=q('.ss-wm-files');if(fl0)new MutationObserver(function(){requestAnimationFrame(steps)}).observe(fl0,{childList:true,subtree:true,characterData:true});
  steps();
