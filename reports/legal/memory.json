@@ -10,7 +10,8 @@
   "mediator": "warn",
   "cancel": "ok",
   "checkbox": "ok",
-  "footer": "ok"
+  "footer": "ok",
+  "share": "ok"
  },
  "runs": [
   {
@@ -46,6 +47,13 @@
    "bad": 0,
    "warn": 2,
    "ok": 9,
+   "only": ""
+  },
+  {
+   "day": "2026-12-08",
+   "bad": 0,
+   "warn": 2,
+   "ok": 10,
    "only": ""
   }
  ],
