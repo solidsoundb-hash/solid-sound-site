@@ -1620,12 +1620,26 @@ if(window.jQuery)jQuery(form).on('change','.ss-ap-format select',apply);
 /* files: one drop zone routes cover / project / demo */
 function setFiles(input,f){try{var dt=new DataTransfer();dt.items.add(f);input.files=dt.files;input.dispatchEvent(new Event('change',{bubbles:true}))}catch(e){}}
 var st={c:'',z:'',m:''};
-function showFiles(){var h='';if(img&&img.files.length){h+='<div>🖼 Cover: <img src="'+URL.createObjectURL(img.files[0])+'" alt=""> '+img.files[0].name+'</div>'}if(file&&file.files.length)h+='<div>📦 Project: '+file.files[0].name+' ('+(file.files[0].size/1048576).toFixed(1)+' MB)</div>';if(st.m)h+='<div>🎵 Demo: '+st.m+'</div>';files.innerHTML=h;drop.querySelector('.c').classList.toggle('ok',!!(img&&img.files.length));drop.querySelector('.z').classList.toggle('ok',!!(file&&file.files.length));drop.querySelector('.m').classList.toggle('ok',/\.mp3/i.test(mp3Val()));ss()}
+/* owner 08.12: every uploaded file in its own row with «Replace» / «Remove»; what is still missing shows as a dashed row with «Add» */
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function row(k,ic,lab,inner,has){return '<div class="ss-fr'+(has?'':' miss')+'" data-k="'+k+'">'+ic+' <span class="nm"><b>'+lab+':</b>'+(has?inner:'not added yet')+'</span>'+(has?'<button type="button" data-a="rep">Replace</button><button type="button" class="rm" data-a="rm">Remove</button>':'<button type="button" data-a="add">Add</button>')+'</div>'}
+function showFiles(){var h='',hc=!!(img&&img.files.length),hz=!!(file&&file.files.length),hm=!!st.m;
+ h+=row('c',hc?'<img src="'+URL.createObjectURL(img.files[0])+'" alt="">':'🖼','Cover',hc?esc(img.files[0].name):'',hc);
+ h+=row('z','📦','Project',hz?esc(file.files[0].name)+' ('+(file.files[0].size/1048576).toFixed(1)+' MB)':'',hz);
+ h+=row('m','🎵','Demo',hm?st.m:'',hm);
+ files.innerHTML=(hc||hz||hm)?h:'';drop.querySelector('.c').classList.toggle('ok',!!(img&&img.files.length));drop.querySelector('.z').classList.toggle('ok',!!(file&&file.files.length));drop.querySelector('.m').classList.toggle('ok',/\.mp3/i.test(mp3Val()));ss()}
 var nonce=null;function getNonce(){if(nonce)return Promise.resolve(nonce);return fetch('/wp-admin/admin-ajax.php?action=rest-nonce',{credentials:'same-origin'}).then(function(r){return r.text()}).then(function(t){nonce=t.trim();return nonce})}
 function setMp3(url){var w=q('.ss-ap-mp3 textarea');var v='[audio mp3="'+url+'"][/audio]';if(!w)return;if(window.tinymce&&tinymce.get(w.id))tinymce.get(w.id).setContent(v);w.value=v}
 function uploadMp3(f){st.m='uploading '+f.name+'…';showFiles();getNonce().then(function(n){return fetch('/wp-json/wp/v2/media',{method:'POST',credentials:'same-origin',headers:{'X-WP-Nonce':n,'Content-Disposition':'attachment; filename="'+f.name.replace(/[^\w.\-]+/g,'_')+'"','Content-Type':f.type||'audio/mpeg'},body:f})}).then(function(r){return r.json()}).then(function(j){if(j&&j.source_url){setMp3(j.source_url);st.m=f.name+' <audio controls preload="none" src="'+j.source_url+'"></audio>'}else{st.m='upload failed: '+((j&&j.message)||'error')+'. Use the media library link below.'}showFiles()}).catch(function(){st.m='upload failed. Use the media library link below.';showFiles()})}
 function route(list){[].forEach.call(list,function(f){var n=f.name.toLowerCase();if(/^image\//.test(f.type)){setFiles(img,f)}else if(/\.mp3$/.test(n)){uploadMp3(f)}else{setFiles(file,f)}});showFiles()}
-drop.onclick=function(){multi.click()};multi.onchange=function(){route(multi.files);multi.value=''};
+drop.onclick=function(){multi.click()};multi.onchange=function(){route(multi.files);multi.value='';multi.accept=ACC};
+var ACC=multi.accept,AK={c:'image/*',z:'.zip,.rar,.7z',m:'audio/*,.mp3,.wav,.aif,.aiff,.flac'};
+files.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button[data-a]');if(!b)return;e.preventDefault();var r=b.closest('.ss-fr'),k=r.getAttribute('data-k'),a=b.getAttribute('data-a');
+ if(a==='rm'){if(k==='c'&&img){img.value='';var pv=q('.ss-ff-cov .pv');if(pv)pv.innerHTML='<span>No cover yet</span>';var up=q('.ss-ff-up');if(up)up.textContent='Upload your cover'}
+  else if(k==='z'&&file){file.value='';file.dispatchEvent(new Event('change',{bubbles:true}))}
+  else if(k==='m'){st.m='';var w=q('.ss-ap-mp3 textarea');if(w){if(window.tinymce&&tinymce.get(w.id))tinymce.get(w.id).setContent('');w.value=''}}
+  showFiles();return}
+ multi.accept=AK[k]||ACC;multi.click()});
 ['dragenter','dragover'].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.add('over')})});
 ['dragleave','drop'].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.remove('over')})});
 drop.addEventListener('drop',function(e){if(e.dataTransfer&&e.dataTransfer.files)route(e.dataTransfer.files)});
@@ -1738,7 +1752,7 @@ if ( ! function_exists( 'ss_wd_is_page' ) ) {
 /* 15.11.2026 owner review: clearer stat labels for producers; no empty sales chart (its axis went below zero) */
 add_action( 'wp_footer', function () {
 	if ( ! function_exists( 'ss_wd_is_page' ) || ! ss_wd_is_page() ) return; ?>
-<?php ss_asset('js-l2217'); ?>
+<?php ss_asset('js-l2231'); ?>
 <?php }, 40 );
 
 /* ═══ Solid Sound — 14.10.2026: "Add Product" inside the WCFM dashboard (WeMake-style) ═══ */
@@ -1775,7 +1789,7 @@ if ( ! function_exists( 'ss_menu_order_js' ) ) {
 #wcfm_menu .wcfm_menu_items a.wcfm_menu_item:hover{box-shadow:none}
 #wcfm_menu .wcfm_menu_items.ss-soon a.wcfm_menu_item{opacity:.55}
 </style>
-<?php ss_asset('js-l2254'); ?>
+<?php ss_asset('js-l2268'); ?>
 	<?php }
 	add_action( 'wp_footer', 'ss_menu_order_js', 40 );
 }
@@ -3947,7 +3961,7 @@ if ( ! function_exists( 'ss_h3_t' ) ) {
 	</div>
 </div></section>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&display=swap" media="print" onload="this.media='all'">
-<?php ss_asset('js-l4798'); ?>
+<?php ss_asset('js-l4812'); ?>
 <?php ss_asset('ssh-css'); ?>
 <?php ss_asset('ssh-js'); ?>
 <?php
@@ -4629,7 +4643,7 @@ if ( ! function_exists( 'ss_fb_t' ) ) {
 		<div class="ssfb-wide ssfb-msg" role="status" aria-live="polite"></div>
 	</form>
 </div></section>
-<?php ss_asset('css-l5874'); ?>
+<?php ss_asset('css-l5888'); ?>
 <script>
 (function(){var root=document.getElementById('ss-fb');if(!root||root.dataset.on)return;root.dataset.on=1;var f=root.querySelector('form'),msg=f.querySelector('.ssfb-msg'),t0=Date.now();
 var T=<?php echo wp_json_encode( array( 'ok' => $T['ok'], 'err' => $T['err'], 'fail' => $T['fail'] ) ); ?>;
@@ -5209,7 +5223,7 @@ if ( ! function_exists( 'ss_free_follow_html' ) ) {
 <div class="ssfw"><div class="ssfw-t"><b><?php echo esc_html( $t[0] ); ?></b><span><?php echo esc_html( $t[1] ); ?></span></div><div class="ssfw-b">
 <a class="ssfw-ig" href="<?php echo esc_url( $ig ); ?>" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><?php echo esc_html( $t[2] ); ?></a>
 <a class="ssfw-yt" href="<?php echo esc_url( $yt ); ?>" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none"/></svg><?php echo esc_html( $t[3] ); ?></a></div></div>
-<?php ss_asset('css-l6491'); ?>
+<?php ss_asset('css-l6505'); ?>
 		<?php
 		return ob_get_clean();
 	}
