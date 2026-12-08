@@ -39,18 +39,24 @@ jobs:
             last=$(python3 -c "import json,datetime;d=json.load(open('speed/deploy/latest.json'))['date'];print(int(datetime.datetime.fromisoformat(d.replace('Z','+00:00')).timestamp()))" 2>/dev/null || echo 0)
             if [ $(( $(date +%s) - last )) -lt 3600 ]; then echo "skip=1" >> $GITHUB_OUTPUT; echo "measured recently, skipping"; fi
           fi
+      - name: After a deploy — let the hosting settle (owner 08.12 «лёгкий сайт», 508 right after deploy + measure)
+        if: steps.gate.outputs.skip != '1' && github.event_name == 'workflow_run'
+        run: |
+          sleep 300
+          for i in 1 2 3; do c=$(curl -s -o /dev/null -w '%{http_code}' https://solid-sound.net/robots.txt); [ "$c" = 200 ] && exit 0; echo "site answers $c, waiting"; sleep 120; done
+          echo "site still busy — skipping the measurement"; echo "SKIP_BUSY=1" >> $GITHUB_ENV
       - uses: actions/setup-node@v4
-        if: steps.gate.outputs.skip != '1'
+        if: steps.gate.outputs.skip != '1' && env.SKIP_BUSY != '1'
         with: { node-version: 22 }
       - name: Lighthouse (local, when there is no PSI_KEY)
-        if: steps.gate.outputs.skip != '1'
+        if: steps.gate.outputs.skip != '1' && env.SKIP_BUSY != '1'
         run: npm i --no-save lighthouse@12.2.1 chrome-launcher@1.1.2
       - name: Measure
-        if: steps.gate.outputs.skip != '1'
+        if: steps.gate.outputs.skip != '1' && env.SKIP_BUSY != '1'
         env:
           PSI_KEY: ${{ secrets.PSI_KEY }}
         run: node tools/speed/speed.js
       - name: Save
-        if: steps.gate.outputs.skip != '1'
+        if: steps.gate.outputs.skip != '1' && env.SKIP_BUSY != '1'
         run: |
           BOT_NAME=speed-bot bash .github/save.sh "speed: $(date -u +%FT%TZ)" speed
