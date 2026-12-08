@@ -13,6 +13,8 @@
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 /* ---------- 1. collect (every page with the player) ---------- */
+/* 08.12 (508, «Задачи»): listen counting paused — every play sent an admin-ajax request (full WordPress start) and wrote an option. Back on: delete this line. */
+if ( ! defined( 'SS_LD_ON' ) ) return;
 add_action( 'wp_footer', function () {
 	if ( is_admin() ) return; ?>
 <script id="ss-ld-js">(function(){var url=<?php echo wp_json_encode( admin_url( 'admin-ajax.php?action=ss_ld' ) ); ?>,W=[];

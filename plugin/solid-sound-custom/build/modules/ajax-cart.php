@@ -23,7 +23,7 @@ function getNonce(){return fetch(API,{credentials:'include',headers:{Accept:'app
    Now the key is fetched ahead (first touch / scroll / pointer over the button) and kept 20 min for this tab; a stale key is retried below.) */
 try{var sn=JSON.parse(sessionStorage.getItem('ss_sn')||'null');if(sn&&Date.now()-sn[1]<12e5)nonce=sn[0]}catch(e){}
 var P=null,pre=0,PE=['pointerdown','touchstart','scroll','keydown','wheel'];function prefetch(){if(pre)return;pre=1;PE.forEach(function(n){removeEventListener(n,prefetch,true)});if(!nonce)P=getNonce().catch(function(){pre=0;P=null})}
-PE.forEach(function(n){addEventListener(n,prefetch,{capture:true,passive:true})});document.addEventListener('pointerover',function(e){if(e.target.closest&&e.target.closest('.single_add_to_cart_button'))prefetch()},{passive:true});
+/* 08.12 (508): no Store API request on any scroll/touch of every visitor (bots too) — only when a finger/mouse is on the cart button */document.addEventListener('pointerover',function(e){if(e.target.closest&&e.target.closest('.single_add_to_cart_button'))prefetch()},{passive:true});
 function add(id,q){return fetch(API+'/add-item',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json',Accept:'application/json',Nonce:nonce||''},body:JSON.stringify({id:+id,quantity:q})}).then(function(r){return r.json()})}
 function paint(n){try{localStorage.setItem('ss_cart_n',String(n))}catch(e){}if(window.ssCartPaint)ssCartPaint(n);
   document.querySelectorAll('.ss-cart-n,.ss-mh-n,.w-cart-quantity,[class*=cart] [class*=badge]').forEach(function(b){b.classList.remove('ss-acart-pop');void b.offsetWidth;b.classList.add('ss-acart-pop')})}
