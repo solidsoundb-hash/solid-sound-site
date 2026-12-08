@@ -1,15 +1,15 @@
 {
- "date": "2026-12-08T11:37:57.417Z",
+ "date": "2026-12-08T18:27:07.152Z",
  "results": {
   "/product/infinity/|mobile": {
-   "score": 47,
-   "lcp": 3618,
-   "fcp": 3618,
-   "tbt": 4062,
-   "cls": 0.005,
-   "kb": 481,
+   "score": 87,
+   "lcp": 3115,
+   "fcp": 2675,
+   "tbt": 11,
+   "cls": 0,
+   "kb": 484,
    "requests": 75,
-   "ttfb": 1192,
+   "ttfb": 1273,
    "field": "lighthouse на роботе",
    "why": {
     "heavy": [
@@ -23,27 +23,26 @@
      "/wp-content/themes/Impreza/common/css/plugins/woocommerce.min.css,qver=8.7.pagespeed.ce.e6 9KB"
     ],
     "cpu": [
-     "/product/infinity/ 7499ms",
-     "Unattributable 1581ms",
-     "https://www.googletagmanager.com/gtag/js?id=G-4J1F7EGCCW 344ms",
-     "https://cdn.jsdelivr.net/npm/meta-capi-param-builder-clientjs@1.3.2/dist/clientParamBuilde 114ms",
-     "/wp-content/themes/Impreza/css/A.style.min.css,qver=8.7.pagespeed.cf.BEABbXGU5z.css 114ms"
+     "/product/infinity/ 781ms",
+     "Unattributable 364ms",
+     "https://www.googletagmanager.com/gtag/js?id=G-4J1F7EGCCW 176ms"
     ],
     "lcp": "",
     "save": [
-     "Reduce initial server response time −1192ms"
+     "Reduce initial server response time −1273ms",
+     "Reduce unused CSS −230ms"
     ]
    }
   },
   "/en/all-products/|mobile": {
-   "score": 82,
-   "lcp": 3391,
-   "fcp": 2838,
-   "tbt": 79,
+   "score": 83,
+   "lcp": 3543,
+   "fcp": 2962,
+   "tbt": 57,
    "cls": 0,
-   "kb": 575,
-   "requests": 80,
-   "ttfb": 2683,
+   "kb": 633,
+   "requests": 82,
+   "ttfb": 1364,
    "field": "lighthouse на роботе",
    "why": {
     "heavy": [
@@ -51,25 +50,24 @@
      "/wp-content/themes/Impreza/css/A.style.min.css,qver=8.7.pagespeed.cf.BEABbXGU5z.css 73KB",
      "/en/all-products/ 56KB",
      "/wp-content/plugins/js_composer/assets/css/A.js_composer.min.css,qver=6.8.0.pagespeed.cf.C 46KB",
+     "https://fonts.gstatic.com/s/exo2/v26/7cHmv4okm5zmbtYoK-4W4nIp.woff2 40KB",
      "https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBHMdazQ.woff2 37KB",
      "https://fonts.gstatic.com/s/sora/v17/xMQ9uFFYT72X5wkB_18qmnndmSdSnh2BAfO5mnuyOo1lfiQwV6-xo 25KB",
-     "https://fonts.gstatic.com/s/jura/v34/z7NbdRfiaC4VXcRJUQZA3Jw.woff2 24KB",
-     "https://cdn.jsdelivr.net/npm/meta-capi-param-builder-clientjs@1.3.2/dist/clientParamBuilde 18KB"
+     "https://fonts.gstatic.com/s/jura/v34/z7NbdRfiaC4VXcRJUQZA3Jw.woff2 24KB"
     ],
     "cpu": [
-     "/en/all-products/ 1923ms",
-     "Unattributable 472ms",
-     "https://www.googletagmanager.com/gtag/js?id=G-4J1F7EGCCW 258ms"
+     "/en/all-products/ 1194ms",
+     "/wp-content/plugins/solid-sound-custom/build/assets/ss-global.def2319092.js.pagespeed.ce.k 366ms",
+     "Unattributable 255ms",
+     "https://www.googletagmanager.com/gtag/js?id=G-4J1F7EGCCW 179ms"
     ],
     "lcp": "",
     "save": [
-     "Reduce initial server response time −2683ms",
-     "Reduce unused CSS −780ms"
+     "Reduce initial server response time −1364ms",
+     "Reduce unused CSS −850ms"
     ]
    }
   }
  },
- "warn": [
-  "/product/infinity/ (телефон): оценка упала 62 → 47"
- ]
+ "warn": []
 }
