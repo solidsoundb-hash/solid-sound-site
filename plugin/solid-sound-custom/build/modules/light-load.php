@@ -171,3 +171,28 @@ add_action( 'init', function () {
 		'plugin_active' => function_exists( 'wp_cache_is_enabled' ) || function_exists( 'wp_super_cache_init' ) || defined( 'WPCACHEHOME' ),
 	), false );
 }, 100 );
+
+/* ---------- 9) WP-cron is not started by visitors' page views (08.12.2026, «Задачи» after the evening 508) ---------- */
+/* WordPress starts its background jobs from a visitor's request (an extra PHP request each time jobs are due).
+   Now a GitHub robot calls /wp-cron.php every 15 min (.github/workflows/wp-cron.yml) and visitors never start it.
+   Safety: if no cron run was seen for 30 min (the robot stopped), visitors start it again as before. */
+add_action( 'wp_loaded', function () {
+	if ( defined( 'DOING_CRON' ) && DOING_CRON ) { if ( time() - (int) get_option( 'ss_cron_last' ) > 60 ) update_option( 'ss_cron_last', time(), false ); return; }
+	if ( ! ss_light_on() || is_admin() ) return;
+	if ( time() - (int) get_option( 'ss_cron_last' ) < 30 * MINUTE_IN_SECONDS ) remove_action( 'wp_loaded', '_wp_cron', 20 );
+}, 1 );
+
+/* ---------- 10) /favicon.ico as a real file ---------- */
+/* Every browser asks for /favicon.ico; it went through WordPress (a redirect to the site icon, ~1 s of PHP). Once, the site
+   icon (or our logo) is copied to /favicon.ico so the web server answers it without PHP. Never overwrites someone's file. */
+add_action( 'init', function () {
+	if ( ! ss_light_on() || get_option( 'ss_favicon_file' ) || get_transient( 'ss_favicon_try' ) ) return;
+	set_transient( 'ss_favicon_try', 1, DAY_IN_SECONDS );
+	$dst = ABSPATH . 'favicon.ico';
+	if ( file_exists( $dst ) ) { update_option( 'ss_favicon_file', 'exists', false ); return; }
+	$id = (int) get_option( 'site_icon' );
+	$src = $id ? get_attached_file( $id ) : '';
+	if ( $id && function_exists( 'image_get_intermediate_size' ) ) { $m = image_get_intermediate_size( $id, array( 64, 64 ) ); if ( ! empty( $m['path'] ) ) $src = path_join( wp_get_upload_dir()['basedir'], $m['path'] ); }
+	if ( ! $src || ! is_readable( $src ) || filesize( $src ) > 200 * 1024 ) return;
+	if ( @copy( $src, $dst ) ) update_option( 'ss_favicon_file', gmdate( 'c' ), false );
+}, 99 );
