@@ -203,3 +203,12 @@ add_action( 'init', function () {
 	if ( ! $src || ! is_readable( $src ) || filesize( $src ) > 200 * 1024 ) return;
 	if ( @copy( $src, $dst ) ) ss_ll( 'fav', gmdate( 'c' ) );
 }, 99 );
+
+/* ---------- WooCommerce «cart fragments» off on ordinary pages (08.12.2026 night, CPU limit) ---------- */
+/* wc-cart-fragments sent POST ?wc-ajax=get_refreshed_fragments (uncached PHP) on every page view of every guest. Our header
+   shows the cart count itself (ss-global.js: from the WooCommerce cart cookie, Store API only when the cart changed), so the
+   script is kept only on the cart and checkout pages. */
+add_action( 'wp_enqueue_scripts', function () {
+	if ( ! ss_light_on() || ( function_exists( 'is_cart' ) && ( is_cart() || is_checkout() ) ) ) return;
+	wp_dequeue_script( 'wc-cart-fragments' );
+}, 99 );
