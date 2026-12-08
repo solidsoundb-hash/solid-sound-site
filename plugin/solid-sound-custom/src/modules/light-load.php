@@ -129,3 +129,45 @@ add_action( 'init', function () {
 	if ( ss_bots_write( true ) ) update_option( 'ss_bots_ver', SS_BOTS_VER, false );
 }, 99 );
 add_action( 'update_option_ss_light_off', function ( $old, $new ) { if ( $new ) { ss_bots_write( false ); delete_option( 'ss_bots_ver' ); } }, 10, 2 );
+
+/* ---------- 7) every-minute background jobs → every 15 min (08.12.2026, «Задачи»: cron each minute = PHP on a visitor's request) ---------- */
+/* AI Engine's internal task runner ran every minute; Jetpack Sync (used by WooPayments' Jetpack connection — not switched off)
+   every few minutes. Both now every 15 min. Action Scheduler (WooCommerce) stays as it is. */
+add_filter( 'cron_schedules', function ( $s ) { $s['ss_15min'] = array( 'interval' => 15 * MINUTE_IN_SECONDS, 'display' => 'Every 15 minutes (Solid Sound)' ); return $s; } );
+add_filter( 'jetpack_sync_incremental_sync_interval', function ( $i ) { return ss_light_on() ? 'ss_15min' : $i; } );
+add_filter( 'jetpack_sync_full_sync_interval', function ( $i ) { return ss_light_on() ? 'ss_15min' : $i; } );
+add_action( 'init', function () {
+	if ( ! ss_light_on() || get_transient( 'ss_light_15' ) ) return;
+	set_transient( 'ss_light_15', 1, 6 * HOUR_IN_SECONDS );
+	foreach ( array( 'mwai_tasks_internal_run', 'jetpack_sync_cron', 'jetpack_sync_full_cron' ) as $hook ) {
+		$ev = wp_get_scheduled_event( $hook );
+		if ( ! $ev || 'ss_15min' === $ev->schedule || ! $ev->schedule ) continue;
+		wp_unschedule_event( $ev->timestamp, $hook, $ev->args );
+		wp_schedule_event( time() + 15 * MINUTE_IN_SECONDS, 'ss_15min', $hook, $ev->args );
+	}
+}, 99 );
+
+/* ---------- 8) why guests do not get the page cache: a one-off look inside WP Super Cache ---------- */
+/* Writes the facts to the option ss_wpsc_diag (read it with wp_get_option); no secrets (the cache secret is never stored). */
+add_action( 'init', function () {
+	if ( get_transient( 'ss_wpsc_diag_t' ) ) return;
+	set_transient( 'ss_wpsc_diag_t', 1, 6 * HOUR_IN_SECONDS );
+	$g = function ( $k ) { return isset( $GLOBALS[ $k ] ) ? $GLOBALS[ $k ] : null; };
+	$dir = WP_CONTENT_DIR . '/cache/supercache/';
+	$n = 0; $sample = array();
+	if ( is_dir( $dir ) ) {
+		$it = new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $dir, FilesystemIterator::SKIP_DOTS ) );
+		foreach ( $it as $f ) { if ( ++$n <= 8 ) $sample[] = substr( str_replace( $dir, '', $f->getPathname() ), 0, 90 ) . ' ' . gmdate( 'm-d H:i', $f->getMTime() ); if ( $n > 3000 ) break; }
+	}
+	$ht = (string) @file_get_contents( ABSPATH . '.htaccess' );
+	update_option( 'ss_wpsc_diag', array(
+		'time' => gmdate( 'c' ), 'WP_CACHE' => defined( 'WP_CACHE' ) ? WP_CACHE : 'undefined',
+		'advanced_cache' => file_exists( WP_CONTENT_DIR . '/advanced-cache.php' ) ? substr( (string) @file_get_contents( WP_CONTENT_DIR . '/advanced-cache.php', false, null, 0, 300 ), 0, 300 ) : 'missing',
+		'cache_enabled' => $g( 'cache_enabled' ), 'super_cache_enabled' => $g( 'super_cache_enabled' ), 'wp_cache_mod_rewrite' => $g( 'wp_cache_mod_rewrite' ),
+		'wp_cache_mobile_enabled' => $g( 'wp_cache_mobile_enabled' ), 'wp_cache_not_logged_in' => $g( 'wp_cache_not_logged_in' ), 'wp_cache_no_cache_for_get' => $g( 'wp_cache_no_cache_for_get' ),
+		'cache_rejected_uri' => $g( 'cache_rejected_uri' ), 'cache_rejected_user_agent' => $g( 'cache_rejected_user_agent' ), 'wpsc_rejected_cookies' => $g( 'wpsc_rejected_cookies' ),
+		'cache_max_time' => $g( 'cache_max_time' ), 'wp_cache_preload_on' => $g( 'wp_cache_preload_on' ),
+		'supercache_files' => $n, 'sample' => $sample, 'htaccess_has_wpsc' => false !== strpos( $ht, 'WPSuperCache' ),
+		'plugin_active' => function_exists( 'wp_cache_is_enabled' ) || function_exists( 'wp_super_cache_init' ) || defined( 'WPCACHEHOME' ),
+	), false );
+}, 100 );
