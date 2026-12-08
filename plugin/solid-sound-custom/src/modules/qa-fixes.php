@@ -75,3 +75,12 @@ if(window.jQuery)jQuery(document.body).on('updated_checkout',upd);upd();})();</s
 
 /* 6) Paid files out of the web root (01.12) — one-time move, see the file */
 require_once __DIR__ . '/dl-private.php';
+
+/* 3) (08.12.2026, Tester via «Задачи») /my-account/ had two sign-in forms: the page and the header «Sign in» window (Impreza popup
+   with the same [woocommerce_my_account]) → id="username"/"password" twice. On the account page the header window shows a short
+   note instead of a second form (not rendered at all). Off: option ss_qf_one_form_off. */
+add_filter( 'pre_do_shortcode_tag', function ( $out, $tag ) {
+	if ( 'woocommerce_my_account' !== $tag || false !== $out || is_admin() || get_option( 'ss_qf_one_form_off' ) || is_user_logged_in() ) return $out;
+	if ( ! function_exists( 'is_account_page' ) || ! is_account_page() || doing_filter( 'the_content' ) || in_the_loop() ) return $out; /* the page's own form is in the loop / the_content — kept */
+	return '<p class="ss-qf-here" style="margin:0;padding:8px 4px;color:#CBD5E1">You are on the sign-in page — the form is right below.</p>';
+}, 10, 2 );
