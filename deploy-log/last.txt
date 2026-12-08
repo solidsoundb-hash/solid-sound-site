@@ -1,6 +1,6 @@
-run 475 2026-12-08T11:37:19Z commit c17c8d784bab2a4a310fb7e22db841d7c00c1e5d
+run 476 2026-12-08T11:55:49Z commit 5078a564fe7b1366f0baa9a209e5c240df76c2eb
 https://solid-sound.net/en/?ss_v2=0 -> HTTP 200 
-https://solid-sound.net/en/?ss_v2=1 -> HTTP 200 
-https://solid-sound.net/product/infinity/?ss_v2=1 -> HTTP 200 
-https://solid-sound.net/en/my-account/?ss_v2=1 -> HTTP 200 
-OK
+https://solid-sound.net/en/?ss_v2=1 -> HTTP 508 
+https://solid-sound.net/product/infinity/?ss_v2=1 -> HTTP 508 
+https://solid-sound.net/en/my-account/?ss_v2=1 -> HTTP 508 
+ROLLED BACK
