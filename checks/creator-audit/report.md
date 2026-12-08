@@ -1,8 +1,45 @@
-# Creator area audit 2026-12-08T11:28:45.851Z
+# Creator area audit 2026-12-08T23:16:41.805Z
 
 ## phone
-- login error: locator.fill: Timeout 30000ms exceeded.
-- not logged in
+- /en/store-manager/ss-add-product/ → HTTP 200 · height 2194px · [phone_en_store_manager_ss_add_product.jpg](phone_en_store_manager_ss_add_product.jpg)
+    - JS: g is not defined
+    - at 330: div.ss-wm-top < form#solid-sound-upload-form.ss-ds-nofmt.ss-ready < div.wcfm-collapse-content < div#wcfm_ss_add_product.collapse.wcfm-collapse < div#wcfm-content
+    - at 345: button.ss-pv-b < div < div.ss-wm-top < form#solid-sound-upload-form.ss-ds-nofmt.ss-ready < div.wcfm-collapse-content
+    - at 360: button.ss-pv-b < div < div.ss-wm-top < form#solid-sound-upload-form.ss-ds-nofmt.ss-ready < div.wcfm-collapse-content
+    - form.class=ss-ds-nofmt ss-ready data={"ssap":"1","aic":"1","kd":"1","zf":"1","pv":"1","ff":"1","ssds":"1"}
+    - div.ss-ff-card.ss-ff-c1 display=block
+    - div.ss-ff-card.ss-ff-c2 display=none ← #solid-sound-upload-form:not(.ss-ff-has):not(.ss-ff-x1):not(.ss-ff-x2) .ss-wm-body > .ss-ff-card.ss-ff-c2, #solid-sound-upload-form:not(.ss-ff-has) .ss-wm-body 
+    - div.ss-ff-card.ss-ff-c3 display=none ← #solid-sound-upload-form:not(:has(.ss-ap-format input:checked)) .ss-wm-body > :not(.ss-ap-format):not(.ss-ap-daw):not(.ss-ap-version):not(.ss-wm-drop):not(.ss-w | #solid-sound-upload-form:not(.ss-ff-has):not(.ss-ff-x1):not(.ss-ff-x2) .ss-wm-body > .ss-ff-card.ss-ff-c2, #solid-sound-upload-form:not(.ss-ff-has) .ss-wm-body  | #solid-sound-upload-form.ss-ds-nofmt .ss-wm-body > :not(.ss-ap-format):not(.ss-wm-drop):not(.ss-wm-files):not(#ss-ff-st):not(#ss-zf):not(.ss-ff-c1):not(.ss-ff-c
+    - div.ss-ff-card.ss-ff-c4 display=none ← #solid-sound-upload-form:not(:has(.ss-ap-format input:checked)) .ss-wm-body > :not(.ss-ap-format):not(.ss-ap-daw):not(.ss-ap-version):not(.ss-wm-drop):not(.ss-w | #solid-sound-upload-form:not(.ss-ff-has):not(.ss-ff-x1):not(.ss-ff-x2) .ss-wm-body > .ss-ff-card.ss-ff-c2, #solid-sound-upload-form:not(.ss-ff-has) .ss-wm-body  | #solid-sound-upload-form.ss-ds-nofmt .ss-wm-body > :not(.ss-ap-format):not(.ss-wm-drop):not(.ss-wm-files):not(#ss-ff-st):not(#ss-zf):not(.ss-ff-c1):not(.ss-ff-c
+    - div.ss-ff-card.ss-ff-c5 display=none ← #solid-sound-upload-form:not(:has(.ss-ap-format input:checked)) .ss-wm-body > :not(.ss-ap-format):not(.ss-ap-daw):not(.ss-ap-version):not(.ss-wm-drop):not(.ss-w | #solid-sound-upload-form:not(.ss-ff-has):not(.ss-ff-x1):not(.ss-ff-x2) .ss-wm-body > .ss-ff-card.ss-ff-c2, #solid-sound-upload-form:not(.ss-ff-has) .ss-wm-body  | #solid-sound-upload-form.ss-ds-nofmt .ss-wm-body > :not(.ss-ap-format):not(.ss-wm-drop):not(.ss-wm-files):not(#ss-ff-st):not(#ss-zf):not(.ss-ff-c1):not(.ss-ff-c
+    - div.ss-ff-card.ss-ff-c6 display=none ← #solid-sound-upload-form:not(:has(.ss-ap-format input:checked)) .ss-wm-body > :not(.ss-ap-format):not(.ss-ap-daw):not(.ss-ap-version):not(.ss-wm-drop):not(.ss-w | #solid-sound-upload-form:not(.ss-ff-has):not(.ss-ff-x1):not(.ss-ff-x2) .ss-wm-body > .ss-ff-card.ss-ff-c2, #solid-sound-upload-form:not(.ss-ff-has) .ss-wm-body  | #solid-sound-upload-form.ss-ds-nofmt .ss-wm-body > :not(.ss-ap-format):not(.ss-wm-drop):not(.ss-wm-files):not(#ss-ff-st):not(#ss-zf):not(.ss-ff-c1):not(.ss-ff-c
+    - div#ss-pg. display=none inline="display: none;" ← #solid-sound-upload-form:not(:has(.ss-ap-format input:checked)) .ss-wm-body > :not(.ss-ap-format):not(.ss-ap-daw):not(.ss-ap-version):not(.ss-wm-drop):not(.ss-w | #solid-sound-upload-form.ss-ds-nofmt .ss-wm-body > :not(.ss-ap-format):not(.ss-wm-drop):not(.ss-wm-files):not(#ss-ff-st):not(#ss-zf):not(.ss-ff-c1):not(.ss-ff-c
+    - input.ss-wm-hidden display=none ← #solid-sound-upload-form:not(:has(.ss-ap-format input:checked)) .ss-wm-body > :not(.ss-ap-format):not(.ss-ap-daw):not(.ss-ap-version):not(.ss-wm-drop):not(.ss-w | #solid-sound-upload-form.ss-ds-nofmt .ss-wm-body > :not(.ss-ap-format):not(.ss-wm-drop):not(.ss-wm-files):not(#ss-ff-st):not(#ss-zf):not(.ss-ff-c1):not(.ss-ff-c
+    - span.ss-wm-alt display=none ← #solid-sound-upload-form:not(:has(.ss-ap-format input:checked)) .ss-wm-body > :not(.ss-ap-format):not(.ss-ap-daw):not(.ss-ap-version):not(.ss-wm-drop):not(.ss-w | #solid-sound-upload-form.ss-ds-nofmt .ss-wm-body > :not(.ss-ap-format):not(.ss-wm-drop):not(.ss-wm-files):not(#ss-ff-st):not(#ss-zf):not(.ss-ff-c1):not(.ss-ff-c
+- /en/store-manager/ → HTTP 200 · height 4581px · [phone_en_store_manager.jpg](phone_en_store_manager.jpg)
+    - at 330: p.sub < div < div.top < div#ssd.ss-cs-d < div#ss-cs-wrap
+    - at 345: div.top < div#ssd.ss-cs-d < div#ss-cs-wrap < div#wcfm-content < div#wcfm-main-contentainer
+    - at 360: a.btn.g < div.top-b < div.top < div#ssd.ss-cs-d < div#ss-cs-wrap
+- Fingerprints: skipped (quick look)
 ## desktop
-- login error: locator.fill: Timeout 30000ms exceeded.
-- not logged in
+- /en/store-manager/ss-add-product/ → HTTP 200 · height 1434px · [desktop_en_store_manager_ss_add_product.jpg](desktop_en_store_manager_ss_add_product.jpg)
+    - JS: g is not defined
+    - NET (2 min open tab): no background requests
+    - PROF: total 889.4 ms, queries 185, plugins: woocommerce 70.6, mailin 34.7, woocustomizer 20.5, woocommerce-payments 17.3, advanced-custom-fields 11.3, fluent-smtp 5.5, js_composer 5.2, wp-super-cache 4.3
+    - PROF queries_by: {"us-core":41,"woocommerce":27,"polylang":25,"advanced-custom-fields":22,"solid-sound-custom":15,"mailin":14,"woocommerce-payments":8,"core":7,"wc-frontend-manager":6,"facebook-for-woocommerce":5,"wc-multivendor-marketplace":5,"Impreza":3,"woocommerce-paypal-payments":2,"woocustomizer":2}
+    - form.class=ss-ds-nofmt ss-ready data={"ssap":"1","aic":"1","kd":"1","zf":"1","pv":"1","ff":"1","ssds":"1"}
+    - div.ss-ff-card.ss-ff-c1 display=block
+    - div.ss-ff-card.ss-ff-c2 display=none ← #solid-sound-upload-form:not(.ss-ff-has):not(.ss-ff-x1):not(.ss-ff-x2) .ss-wm-body > .ss-ff-card.ss-ff-c2, #solid-sound-upload-form:not(.ss-ff-has) .ss-wm-body 
+    - div.ss-ff-card.ss-ff-c3 display=none ← #solid-sound-upload-form:not(:has(.ss-ap-format input:checked)) .ss-wm-body > :not(.ss-ap-format):not(.ss-ap-daw):not(.ss-ap-version):not(.ss-wm-drop):not(.ss-w | #solid-sound-upload-form:not(.ss-ff-has):not(.ss-ff-x1):not(.ss-ff-x2) .ss-wm-body > .ss-ff-card.ss-ff-c2, #solid-sound-upload-form:not(.ss-ff-has) .ss-wm-body  | #solid-sound-upload-form.ss-ds-nofmt .ss-wm-body > :not(.ss-ap-format):not(.ss-wm-drop):not(.ss-wm-files):not(#ss-ff-st):not(#ss-zf):not(.ss-ff-c1):not(.ss-ff-c
+    - div.ss-ff-card.ss-ff-c4 display=none ← #solid-sound-upload-form:not(:has(.ss-ap-format input:checked)) .ss-wm-body > :not(.ss-ap-format):not(.ss-ap-daw):not(.ss-ap-version):not(.ss-wm-drop):not(.ss-w | #solid-sound-upload-form:not(.ss-ff-has):not(.ss-ff-x1):not(.ss-ff-x2) .ss-wm-body > .ss-ff-card.ss-ff-c2, #solid-sound-upload-form:not(.ss-ff-has) .ss-wm-body  | #solid-sound-upload-form.ss-ds-nofmt .ss-wm-body > :not(.ss-ap-format):not(.ss-wm-drop):not(.ss-wm-files):not(#ss-ff-st):not(#ss-zf):not(.ss-ff-c1):not(.ss-ff-c
+    - div.ss-ff-card.ss-ff-c5 display=none ← #solid-sound-upload-form:not(:has(.ss-ap-format input:checked)) .ss-wm-body > :not(.ss-ap-format):not(.ss-ap-daw):not(.ss-ap-version):not(.ss-wm-drop):not(.ss-w | #solid-sound-upload-form:not(.ss-ff-has):not(.ss-ff-x1):not(.ss-ff-x2) .ss-wm-body > .ss-ff-card.ss-ff-c2, #solid-sound-upload-form:not(.ss-ff-has) .ss-wm-body  | #solid-sound-upload-form.ss-ds-nofmt .ss-wm-body > :not(.ss-ap-format):not(.ss-wm-drop):not(.ss-wm-files):not(#ss-ff-st):not(#ss-zf):not(.ss-ff-c1):not(.ss-ff-c
+    - div.ss-ff-card.ss-ff-c6 display=none ← #solid-sound-upload-form:not(:has(.ss-ap-format input:checked)) .ss-wm-body > :not(.ss-ap-format):not(.ss-ap-daw):not(.ss-ap-version):not(.ss-wm-drop):not(.ss-w | #solid-sound-upload-form:not(.ss-ff-has):not(.ss-ff-x1):not(.ss-ff-x2) .ss-wm-body > .ss-ff-card.ss-ff-c2, #solid-sound-upload-form:not(.ss-ff-has) .ss-wm-body  | #solid-sound-upload-form.ss-ds-nofmt .ss-wm-body > :not(.ss-ap-format):not(.ss-wm-drop):not(.ss-wm-files):not(#ss-ff-st):not(#ss-zf):not(.ss-ff-c1):not(.ss-ff-c
+    - div#ss-pg. display=none inline="display: none;" ← #solid-sound-upload-form:not(:has(.ss-ap-format input:checked)) .ss-wm-body > :not(.ss-ap-format):not(.ss-ap-daw):not(.ss-ap-version):not(.ss-wm-drop):not(.ss-w | #solid-sound-upload-form.ss-ds-nofmt .ss-wm-body > :not(.ss-ap-format):not(.ss-wm-drop):not(.ss-wm-files):not(#ss-ff-st):not(#ss-zf):not(.ss-ff-c1):not(.ss-ff-c
+    - input.ss-wm-hidden display=none ← #solid-sound-upload-form:not(:has(.ss-ap-format input:checked)) .ss-wm-body > :not(.ss-ap-format):not(.ss-ap-daw):not(.ss-ap-version):not(.ss-wm-drop):not(.ss-w | #solid-sound-upload-form.ss-ds-nofmt .ss-wm-body > :not(.ss-ap-format):not(.ss-wm-drop):not(.ss-wm-files):not(#ss-ff-st):not(#ss-zf):not(.ss-ff-c1):not(.ss-ff-c
+    - span.ss-wm-alt display=none ← #solid-sound-upload-form:not(:has(.ss-ap-format input:checked)) .ss-wm-body > :not(.ss-ap-format):not(.ss-ap-daw):not(.ss-ap-version):not(.ss-wm-drop):not(.ss-w | #solid-sound-upload-form.ss-ds-nofmt .ss-wm-body > :not(.ss-ap-format):not(.ss-wm-drop):not(.ss-wm-files):not(#ss-ff-st):not(#ss-zf):not(.ss-ff-c1):not(.ss-ff-c
+- /en/store-manager/ → HTTP 200 · height 2903px · [desktop_en_store_manager.jpg](desktop_en_store_manager.jpg)
+    - NET (2 min open tab): 
+        - 1× POST /g/collect?v=…&tid=G-4J1F7EGCCW&gtm=45je6c71v9267546655za200zd9267546655xf1&_p=1796771996067&gcs=G100&gcd=13p3 @ 0 s
+    - PROF: total 1727.8 ms, queries 169, plugins: woocommerce 298.1, mailin 74.8, woocustomizer 74.7, woocommerce-payments 17.5, advanced-custom-fields 11.5, wp-super-cache 6.5, js_composer 5.2, fluent-smtp 5.1
+    - PROF queries_by: {"us-core":38,"woocommerce":27,"polylang":25,"solid-sound-custom":18,"mailin":14,"woocommerce-payments":8,"core":7,"advanced-custom-fields":6,"wc-frontend-manager":6,"facebook-for-woocommerce":5,"wc-multivendor-marketplace":5,"Impreza":3,"woocommerce-paypal-payments":2,"woocustomizer":2}
+- Fingerprints: skipped (quick look)
