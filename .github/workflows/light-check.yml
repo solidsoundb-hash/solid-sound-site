@@ -1,0 +1,37 @@
+# Лёгкая проверка «после выкладки» (08.12, после 508): 8 адресов гостем по одному + кабинет (Add Product, My Account).
+# Без тяжёлого обхода; при двух 508 подряд останавливается сама. Итог: checks/light/report.md.
+# Запуск: правка .github/light-check.txt (строка «дата mode», mode = both | guest | account) или вручную.
+name: Light check
+on:
+  workflow_dispatch:
+    inputs:
+      mode: { description: "both, guest or account", default: "both" }
+  push:
+    branches: [main]
+    paths: [".github/light-check.txt"]
+permissions:
+  contents: write
+concurrency: light-check
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i --no-save playwright@1.49.1
+      - name: Light check
+        env:
+          PW_CHANNEL: chrome
+          MODE: ${{ github.event.inputs.mode || '' }}
+          TEST_ADMIN_USER: ${{ secrets.TEST_ADMIN_USER }}
+          TEST_ADMIN_PASS: ${{ secrets.TEST_ADMIN_PASS }}
+        run: |
+          [ -z "$MODE" ] && MODE=$(tail -1 .github/light-check.txt 2>/dev/null | awk '{print $2}')
+          MODE=${MODE:-both} node tools/light-check.js
+      - name: Save the result in the repo
+        if: always()
+        run: |
+          BOT_NAME=light-bot bash .github/save.sh "light check $(date -u +%FT%TZ)" checks/light
