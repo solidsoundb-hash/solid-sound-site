@@ -15,12 +15,20 @@
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-function ss_light_on() { return ! get_option( 'ss_light_off' ); }
+/* (08.12 evening) checks on every request must cost nothing: «is it off?» is read from the options WordPress has already loaded,
+   and all one-off «done / tried at» marks live in ONE autoloaded option (separate options/transients were 10+ DB queries per request). */
+function ss_light_on() { $a = wp_load_alloptions(); return empty( $a['ss_light_off'] ); }
+function ss_ll( $k, $v = null ) {
+	static $s = null;
+	if ( null === $s ) { $s = get_option( 'ss_light_st' ); if ( ! is_array( $s ) ) $s = array(); }
+	if ( null !== $v ) { $s[ $k ] = $v; update_option( 'ss_light_st', $s, true ); }
+	return isset( $s[ $k ] ) ? $s[ $k ] : 0;
+}
 
 /* ---------- 1) our jobs → night ---------- */
 add_action( 'init', function () {
-	if ( ! ss_light_on() || get_transient( 'ss_light_night' ) ) return;
-	set_transient( 'ss_light_night', 1, DAY_IN_SECONDS );
+	if ( ! ss_light_on() || (int) ss_ll( 'night' ) > time() ) return;
+	ss_ll( 'night', time() + DAY_IN_SECONDS );
 	$jobs = array( 'ss_media_janitor', 'ss_rk_daily', 'ss_leads_gc', 'ss_ssx_daily', 'ss_health_daily', 'ss_kd_weekly', 'ss_pe_week' );
 	$slot = 0;
 	foreach ( $jobs as $hook ) {
@@ -73,9 +81,8 @@ add_filter( 'robots_txt', function ( $txt, $public ) {
    to go back to the WordPress one. A robots.txt that someone else put there is never overwritten. */
 const SS_ROBOTS_VER = 1;
 add_action( 'init', function () {
-	if ( ! ss_light_on() || (int) get_option( 'ss_robots_file' ) >= SS_ROBOTS_VER || ! get_option( 'blog_public' ) ) return;
-	if ( get_transient( 'ss_robots_try' ) ) return;
-	set_transient( 'ss_robots_try', 1, HOUR_IN_SECONDS );
+	if ( ! ss_light_on() || (int) ss_ll( 'robots' ) >= SS_ROBOTS_VER || (int) ss_ll( 'robots_try' ) > time() || ! get_option( 'blog_public' ) ) return;
+	ss_ll( 'robots_try', time() + DAY_IN_SECONDS );
 	$f = ABSPATH . 'robots.txt';
 	if ( file_exists( $f ) && false === strpos( (string) @file_get_contents( $f ), '# Solid Sound robots' ) ) return;
 	$site = wp_parse_url( site_url() );
@@ -83,11 +90,11 @@ add_action( 'init', function () {
 	$txt  = "User-agent: *\nDisallow: $path/wp-admin/\nAllow: $path/wp-admin/admin-ajax.php\n";
 	$txt  = apply_filters( 'robots_txt', $txt, '1' );
 	if ( false === strpos( $txt, 'Disallow' ) ) return;
-	if ( false !== @file_put_contents( $f, "# Solid Sound robots (written by solid-sound-custom/light-load.php, v" . SS_ROBOTS_VER . ")\n" . $txt ) ) update_option( 'ss_robots_file', SS_ROBOTS_VER, false );
+	if ( false !== @file_put_contents( $f, "# Solid Sound robots (written by solid-sound-custom/light-load.php, v" . SS_ROBOTS_VER . ")\n" . $txt ) ) ss_ll( 'robots', SS_ROBOTS_VER );
 }, 99 );
 add_action( 'update_option_ss_light_off', function ( $old, $new ) {
 	$f = ABSPATH . 'robots.txt';
-	if ( $new && file_exists( $f ) && false !== strpos( (string) @file_get_contents( $f ), '# Solid Sound robots' ) ) { @unlink( $f ); delete_option( 'ss_robots_file' ); }
+	if ( $new && file_exists( $f ) && false !== strpos( (string) @file_get_contents( $f ), '# Solid Sound robots' ) ) { @unlink( $f ); ss_ll( 'robots', 0 ); }
 }, 10, 2 );
 
 /* ---------- 6) bad bots stopped by the web server, before PHP (08.12.2026, «Задачи»/owner after 508) ---------- */
@@ -124,11 +131,11 @@ function ss_bots_write( $on ) {
 	return false !== @file_put_contents( $f, $new, LOCK_EX );
 }
 add_action( 'init', function () {
-	if ( ! ss_light_on() || (int) get_option( 'ss_bots_ver' ) >= SS_BOTS_VER || get_transient( 'ss_bots_try' ) ) return;
-	set_transient( 'ss_bots_try', 1, HOUR_IN_SECONDS );
-	if ( ss_bots_write( true ) ) update_option( 'ss_bots_ver', SS_BOTS_VER, false );
+	if ( ! ss_light_on() || (int) ss_ll( 'bots' ) >= SS_BOTS_VER || (int) ss_ll( 'bots_try' ) > time() ) return;
+	ss_ll( 'bots_try', time() + DAY_IN_SECONDS );
+	if ( ss_bots_write( true ) ) ss_ll( 'bots', SS_BOTS_VER );
 }, 99 );
-add_action( 'update_option_ss_light_off', function ( $old, $new ) { if ( $new ) { ss_bots_write( false ); delete_option( 'ss_bots_ver' ); } }, 10, 2 );
+add_action( 'update_option_ss_light_off', function ( $old, $new ) { if ( $new ) { ss_bots_write( false ); ss_ll( 'bots', 0 ); } }, 10, 2 );
 
 /* ---------- 7) every-minute background jobs → every 15 min (08.12.2026, «Задачи»: cron each minute = PHP on a visitor's request) ---------- */
 /* AI Engine's internal task runner ran every minute; Jetpack Sync (used by WooPayments' Jetpack connection — not switched off)
@@ -137,8 +144,8 @@ add_filter( 'cron_schedules', function ( $s ) { $s['ss_15min'] = array( 'interva
 add_filter( 'jetpack_sync_incremental_sync_interval', function ( $i ) { return ss_light_on() ? 'ss_15min' : $i; } );
 add_filter( 'jetpack_sync_full_sync_interval', function ( $i ) { return ss_light_on() ? 'ss_15min' : $i; } );
 add_action( 'init', function () {
-	if ( ! ss_light_on() || get_transient( 'ss_light_15' ) ) return;
-	set_transient( 'ss_light_15', 1, 6 * HOUR_IN_SECONDS );
+	if ( ! ss_light_on() || (int) ss_ll( 'j15' ) > time() ) return;
+	ss_ll( 'j15', time() + 6 * HOUR_IN_SECONDS );
 	foreach ( array( 'mwai_tasks_internal_run', 'jetpack_sync_cron', 'jetpack_sync_full_cron' ) as $hook ) {
 		$ev = wp_get_scheduled_event( $hook );
 		if ( ! $ev || 'ss_15min' === $ev->schedule || ! $ev->schedule ) continue;
@@ -150,8 +157,8 @@ add_action( 'init', function () {
 /* ---------- 8) why guests do not get the page cache: a one-off look inside WP Super Cache ---------- */
 /* Writes the facts to the option ss_wpsc_diag (read it with wp_get_option); no secrets (the cache secret is never stored). */
 add_action( 'init', function () {
-	if ( get_transient( 'ss_wpsc_diag_t' ) ) return;
-	set_transient( 'ss_wpsc_diag_t', 1, 6 * HOUR_IN_SECONDS );
+	if ( (int) ss_ll( 'diag' ) > time() ) return;
+	ss_ll( 'diag', time() + DAY_IN_SECONDS );
 	$g = function ( $k ) { return isset( $GLOBALS[ $k ] ) ? $GLOBALS[ $k ] : null; };
 	$dir = WP_CONTENT_DIR . '/cache/supercache/';
 	$n = 0; $sample = array();
@@ -177,22 +184,22 @@ add_action( 'init', function () {
    Now a GitHub robot calls /wp-cron.php every 15 min (.github/workflows/wp-cron.yml) and visitors never start it.
    Safety: if no cron run was seen for 30 min (the robot stopped), visitors start it again as before. */
 add_action( 'wp_loaded', function () {
-	if ( defined( 'DOING_CRON' ) && DOING_CRON ) { if ( time() - (int) get_option( 'ss_cron_last' ) > 60 ) update_option( 'ss_cron_last', time(), false ); return; }
+	if ( defined( 'DOING_CRON' ) && DOING_CRON ) { if ( time() - (int) ss_ll( 'cron' ) > 60 ) ss_ll( 'cron', time() ); return; }
 	if ( ! ss_light_on() || is_admin() ) return;
-	if ( time() - (int) get_option( 'ss_cron_last' ) < 30 * MINUTE_IN_SECONDS ) remove_action( 'wp_loaded', '_wp_cron', 20 );
+	if ( time() - (int) ss_ll( 'cron' ) < 30 * MINUTE_IN_SECONDS ) remove_action( 'wp_loaded', '_wp_cron', 20 );
 }, 1 );
 
 /* ---------- 10) /favicon.ico as a real file ---------- */
 /* Every browser asks for /favicon.ico; it went through WordPress (a redirect to the site icon, ~1 s of PHP). Once, the site
    icon (or our logo) is copied to /favicon.ico so the web server answers it without PHP. Never overwrites someone's file. */
 add_action( 'init', function () {
-	if ( ! ss_light_on() || get_option( 'ss_favicon_file' ) || get_transient( 'ss_favicon_try' ) ) return;
-	set_transient( 'ss_favicon_try', 1, DAY_IN_SECONDS );
+	if ( ! ss_light_on() || ss_ll( 'fav' ) || (int) ss_ll( 'fav_try' ) > time() ) return;
+	ss_ll( 'fav_try', time() + DAY_IN_SECONDS );
 	$dst = ABSPATH . 'favicon.ico';
-	if ( file_exists( $dst ) ) { update_option( 'ss_favicon_file', 'exists', false ); return; }
+	if ( file_exists( $dst ) ) { ss_ll( 'fav', 'exists' ); return; }
 	$id = (int) get_option( 'site_icon' );
 	$src = $id ? get_attached_file( $id ) : '';
 	if ( $id && function_exists( 'image_get_intermediate_size' ) ) { $m = image_get_intermediate_size( $id, array( 64, 64 ) ); if ( ! empty( $m['path'] ) ) $src = path_join( wp_get_upload_dir()['basedir'], $m['path'] ); }
 	if ( ! $src || ! is_readable( $src ) || filesize( $src ) > 200 * 1024 ) return;
-	if ( @copy( $src, $dst ) ) update_option( 'ss_favicon_file', gmdate( 'c' ), false );
+	if ( @copy( $src, $dst ) ) ss_ll( 'fav', gmdate( 'c' ) );
 }, 99 );
