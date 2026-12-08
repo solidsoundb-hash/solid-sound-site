@@ -15,26 +15,49 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 /* ---------- 1. collect (every page with the player) ---------- */
 add_action( 'wp_footer', function () {
 	if ( is_admin() ) return; ?>
-<script id="ss-ld-js">(function(){var A=null,pid=null,max=0,dur=0,sent=true,url=<?php echo wp_json_encode( admin_url( 'admin-ajax.php?action=ss_ld' ) ); ?>;
+<script id="ss-ld-js">(function(){var url=<?php echo wp_json_encode( admin_url( 'admin-ajax.php?action=ss_ld' ) ); ?>,W=[];
+/* 03.12: every <audio> on the site, not only the bottom player — the home page (slider, cards, A/B), AI search and the
+   slider use their own audio elements, so most demo plays were never counted. Any element whose play() is called (or
+   that starts playing in the page) is watched; its product = data-pid, the site player's current track, the SS_RT map
+   by file, or (server) the file name of the public demo. */
 function hu(){try{return !!sessionStorage.getItem('ssH')}catch(e){return false}}
-function send(){if(sent||!pid||!dur||max<2)return;sent=true;if(!hu())return;var p=Math.max(0,Math.min(100,Math.round(max/dur*100)));var d=new FormData();d.append('pid',pid);d.append('p',p);d.append('d',Math.round(dur));d.append('h','1');try{navigator.sendBeacon(url,d)}catch(e){}}
 function dp(){try{return JSON.parse(sessionStorage.getItem('ssDP')||'{}')}catch(e){return {}}}
+function fn(s){return decodeURIComponent(((s||'').split('?')[0].split('/').pop())||'').toLowerCase()}
+function idOf(a,s){var S=window.ssPlayer;if(S&&S.audio===a&&S.pid())return String(S.pid());var e=a.closest&&a.closest('[data-pid]'),v=a.getAttribute('data-pid')||(e?e.getAttribute('data-pid'):'');if(v)return v;
+ var R=window.SS_RT&&window.SS_RT.p,f=fn(s);if(R&&f)for(var k in R)if(R[k]&&R[k].s&&fn(R[k].s)===f)return k;return ''}
+function send(t){if(t.sent||!t.dur||t.max<2)return;t.sent=1;if(!hu())return;var d=new FormData();if(t.pid)d.append('pid',t.pid);else d.append('src',fn(t.src));d.append('p',Math.max(0,Math.min(100,Math.round(t.max/t.dur*100))));d.append('d',Math.round(t.dur));d.append('h','1');try{navigator.sendBeacon(url,d)}catch(e){}}
+function watch(a){if(!a||a.__ssld||!(a instanceof HTMLMediaElement))return;var t=a.__ssld={sent:1,max:0,dur:0,src:'',pid:''};W.push(a);
+ a.addEventListener('play',function(){var s=a.currentSrc||a.src||'',id=idOf(a,s);if(s!==t.src||id!==t.pid){send(t);t.src=s;t.pid=id;t.max=a.currentTime||0;t.dur=0;t.sent=0}
+  var m=dp();if(id&&!(m[id]<0)){m[id]=Date.now();try{sessionStorage.setItem('ssDP',JSON.stringify(m))}catch(x){}}});
+ a.addEventListener('timeupdate',function(){if(a.duration&&isFinite(a.duration))t.dur=a.duration;if(a.currentTime>t.max)t.max=a.currentTime});
+ a.addEventListener('ended',function(){t.max=t.dur||t.max;send(t)})}
+var MP=HTMLMediaElement.prototype,op=MP.play;MP.play=function(){try{watch(this)}catch(e){}return op.apply(this,arguments)};
+document.addEventListener('play',function(e){watch(e.target)},true);
+function flush(){W.forEach(function(a){send(a.__ssld)})}
+addEventListener('pagehide',flush);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')flush()});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.single_add_to_cart_button,button[name="add-to-cart"],.add_to_cart_button');if(!b||!hu())return;
  var f=b.closest('form'),id=b.getAttribute('data-product_id')||(b.name==='add-to-cart'?b.value:'')||(f&&f.querySelector('[name="add-to-cart"]')?f.querySelector('[name="add-to-cart"]').value:'')||((document.body.className.match(/postid-(\d+)/)||[])[1]||'');
  var m=dp();if(!id||!m[id]||Date.now()-m[id]>18e5||m[id]<0)return;m[id]=-1;try{sessionStorage.setItem('ssDP',JSON.stringify(m))}catch(x){}
  var d=new FormData();d.append('pid',id);d.append('a','1');d.append('h','1');try{navigator.sendBeacon(url,d)}catch(x){}},true);
-function hook(){var S=window.ssPlayer;if(!S||!S.audio)return false;A=S.audio;
- A.addEventListener('play',function(){var id=S.pid();if(id!==pid){send();pid=id;max=A.currentTime||0;sent=false}var m=dp();if(id&&!(m[id]<0)){m[id]=Date.now();try{sessionStorage.setItem('ssDP',JSON.stringify(m))}catch(x){}}});
- A.addEventListener('timeupdate',function(){if(A.duration&&isFinite(A.duration))dur=A.duration;if(A.currentTime>max)max=A.currentTime});
- A.addEventListener('ended',function(){max=dur||max;send()});
- window.addEventListener('pagehide',send);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')send()});return true}
-if(!hook()){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hook);else window.addEventListener('load',hook)} /* the player script is deferred: it is ready by DOMContentLoaded */
 })();</script>
 	<?php
 }, 99 );
 
+/* 03.12: a play reported by the demo's file name (an <audio> outside the site player) → product id via the search index */
+function ss_ld_pid_by_file( $f ) {
+	$f = strtolower( rawurldecode( basename( (string) strtok( (string) $f, '?' ) ) ) );
+	if ( '' === $f ) return 0;
+	$map = get_transient( 'ss_ld_fmap' );
+	if ( ! is_array( $map ) ) {
+		$map = array(); $idx = get_option( 'ss_ssx_idx' );
+		if ( is_array( $idx ) && ! empty( $idx['docs'] ) ) foreach ( $idx['docs'] as $id => $d ) if ( ! empty( $d['mp3'] ) ) $map[ strtolower( rawurldecode( basename( (string) strtok( (string) $d['mp3'], '?' ) ) ) ) ] = (int) $id;
+		set_transient( 'ss_ld_fmap', $map, HOUR_IN_SECONDS );
+	}
+	return isset( $map[ $f ] ) ? (int) $map[ $f ] : 0;
+}
 function ss_ld_record() {
 	$pid = isset( $_POST['pid'] ) ? absint( $_POST['pid'] ) : 0;
+	if ( ! $pid && ! empty( $_POST['src'] ) ) $pid = ss_ld_pid_by_file( sanitize_text_field( wp_unslash( $_POST['src'] ) ) );
 	$p   = isset( $_POST['p'] ) ? max( 0, min( 100, (int) $_POST['p'] ) ) : -1;
 	$add = ! empty( $_POST['a'] );
 	if ( empty( $_POST['h'] ) || current_user_can( 'manage_options' ) || ( function_exists( 'ss_stats_is_bot' ) && ss_stats_is_bot() ) ) wp_die( '', '', array( 'response' => 204 ) ); /* people only */
