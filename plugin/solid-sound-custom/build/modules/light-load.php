@@ -10,7 +10,7 @@
  *     wp-admin every 120 s.
  *  4) robots.txt: SEO-tool crawlers that only load the server (Ahrefs, Semrush, Majestic, DotBot, Petal, Bytespider…)
  *     are told not to crawl. Google, Bing, Yandex, DuckDuckGo and AI assistants (GPTBot, ClaudeBot, PerplexityBot) are
- *     not touched — they bring visitors.
+ *     not blocked — they bring visitors; AI assistants get Crawl-delay 10.
  * Off: option ss_light_off = 1 (each part has its own check below).
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
@@ -60,5 +60,32 @@ add_filter( 'robots_txt', function ( $txt, $public ) {
 	$bad = array( 'AhrefsBot', 'SemrushBot', 'MJ12bot', 'DotBot', 'PetalBot', 'Bytespider', 'BLEXBot', 'DataForSeoBot', 'serpstatbot', 'SeekportBot', 'Barkrowler', 'MegaIndex', 'AwarioBot', 'ImagesiftBot' );
 	$out = "\n# Solid Sound: SEO-tool crawlers load the server and bring no visitors\n";
 	foreach ( $bad as $b ) $out .= "User-agent: {$b}\nDisallow: /\n\n";
+	/* AI assistants: welcome (visibility in AI search), only slower; their own group must repeat the «*» rules */
+	$star = preg_match( '/User-agent:\s*\*\s*\n((?:(?:Allow|Disallow):[^\n]*\n?)+)/i', (string) $txt, $m ) ? trim( $m[1] ) . "\n" : "Disallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\n";
+	$out .= "# AI search assistants: welcome, just slower\nUser-agent: GPTBot\nUser-agent: OAI-SearchBot\nUser-agent: ClaudeBot\nUser-agent: PerplexityBot\n" . $star . "Crawl-delay: 10\n";
 	return rtrim( (string) $txt ) . "\n" . $out;
 }, 99, 2 );
+
+/* ---------- 5) robots.txt as a real file ---------- */
+/* (08.12.2026) robots.txt was answered by WordPress (whole PHP start-up for every crawler hit) and got 508 while cached pages
+   were fine. Once, robots.txt is written as a plain file in the site root from the same rules (WordPress + the filter above),
+   so the web server sends it without PHP. Rebuilt when SS_ROBOTS_VER changes; delete the file (or option ss_light_off)
+   to go back to the WordPress one. A robots.txt that someone else put there is never overwritten. */
+const SS_ROBOTS_VER = 1;
+add_action( 'init', function () {
+	if ( ! ss_light_on() || (int) get_option( 'ss_robots_file' ) >= SS_ROBOTS_VER || ! get_option( 'blog_public' ) ) return;
+	if ( get_transient( 'ss_robots_try' ) ) return;
+	set_transient( 'ss_robots_try', 1, HOUR_IN_SECONDS );
+	$f = ABSPATH . 'robots.txt';
+	if ( file_exists( $f ) && false === strpos( (string) @file_get_contents( $f ), '# Solid Sound robots' ) ) return;
+	$site = wp_parse_url( site_url() );
+	$path = ! empty( $site['path'] ) ? $site['path'] : '';
+	$txt  = "User-agent: *\nDisallow: $path/wp-admin/\nAllow: $path/wp-admin/admin-ajax.php\n";
+	$txt  = apply_filters( 'robots_txt', $txt, '1' );
+	if ( false === strpos( $txt, 'Disallow' ) ) return;
+	if ( false !== @file_put_contents( $f, "# Solid Sound robots (written by solid-sound-custom/light-load.php, v" . SS_ROBOTS_VER . ")\n" . $txt ) ) update_option( 'ss_robots_file', SS_ROBOTS_VER, false );
+}, 99 );
+add_action( 'update_option_ss_light_off', function ( $old, $new ) {
+	$f = ABSPATH . 'robots.txt';
+	if ( $new && file_exists( $f ) && false !== strpos( (string) @file_get_contents( $f ), '# Solid Sound robots' ) ) { @unlink( $f ); delete_option( 'ss_robots_file' ); }
+}, 10, 2 );
