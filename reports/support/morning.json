@@ -1,16 +1,9 @@
 {
- "updated": "2026-12-07T15:45:15.305Z",
+ "updated": "2026-12-08T15:41:57.499Z",
  "hours": 24,
  "orders": [],
- "funnel": {
-  "day": "2026-12-07",
-  "product": 0,
-  "cart": 0,
-  "checkout": 0,
-  "thanks": 0,
-  "orders": 0
- },
- "leads": [],
+ "funnel": null,
+ "leads": null,
  "forum": [
   {
    "title": "Ideas & Suggestions",
@@ -21,5 +14,7 @@
    "fresh": false
   }
  ],
- "errors": []
+ "errors": [
+  "вход не удался (нет ключа REST)"
+ ]
 }
