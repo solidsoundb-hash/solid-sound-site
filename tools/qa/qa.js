@@ -140,7 +140,7 @@ async function newPage(ctx) {
   page.qaErrs = []; page.qaBad = [];
   page.on('pageerror', e => page.qaErrs.push((e.message || String(e)).split('\n')[0].slice(0, 200)));
   page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|net::ERR|ERR_FAILED|blocked|CanMakePayment|GSI_LOGGER|favicon|preload|Third-party cookie|Content Security Policy/i.test(m.text())) page.qaErrs.push('console: ' + m.text().split('\n')[0].slice(0, 200)); });
-  page.on('response', r => { const u = r.url(); if (u.startsWith(BASE) && r.status() >= 400 && r.status() !== 429 && !/admin-ajax|wc-ajax|wp-json/.test(u)) page.qaBad.push(r.status() + ' ' + rel(u)); });
+  page.on('response', r => { const u = r.url(); if (u.startsWith(BASE) && r.status() >= 400 && ![429, 503, 508].includes(r.status()) && !/admin-ajax|wc-ajax|wp-json/.test(u)) page.qaBad.push(r.status() + ' ' + rel(u)); });
   page.on('dialog', d => d.dismiss().catch(() => {}));
   page.on('popup', p => p.close().catch(() => {}));
   return page;
@@ -576,6 +576,8 @@ async function login(page, user, pass) {
 }
 
 /* ---------------------------------------------------------------- links */
+const HOST_LIMIT = new Set([429, 503, 508]);
+let hostLimited = 0; const limitedLinks = [];
 async function checkLinks(ctx, limit) {
   const skip = /\/wp-admin|wp-login|logout|customer-logout|add-to-cart|remove_item|[?&]action=|wc-ajax|\/feed|\.(jpe?g|png|webp|gif|svg|mp3|wav|zip|rar|pdf|als)(\?|$)|\?s=|post_type=product&s=|\/page\/\d+|orderby=|filter_|replytocom/i;
   const seen = new Set([...visited.keys()].map(k => k.split('|')[0]));
@@ -586,17 +588,19 @@ async function checkLinks(ctx, limit) {
     let r, body = '', st = 0;
     for (let i = 0; i < 4; i++) {
       try { r = await ctx.request.get(u, { timeout: 60000, maxRedirects: 6, headers: { 'User-Agent': UA_DESK } }); st = r.status(); body = await r.text().catch(() => ''); } catch (e) { st = -1; }
-      if (st === 429 || isBlockPage(body)) { await sleep(8000 * (i + 1)); continue; }
+      if (HOST_LIMIT.has(st) || isBlockPage(body)) { hostLimited++; await sleep((st === 508 || st === 503 ? 30000 : 8000) * (i + 1)); continue; }
       break;
     }
     stats.links++;
-    if (st === 429 || st === -1 || isBlockPage(body)) { notChecked.push(`Ссылка ${rel(u)} — сервер не ответил (защита от частых запросов)`); continue; }
+    /* 429/503/508 = хостинг ограничил робота (лимит запросов/ресурсов), а не битая ссылка */
+    if (HOST_LIMIT.has(st) || st === -1 || isBlockPage(body)) { limitedLinks.push(rel(u) + (st > 0 ? ` (${st})` : '')); if (limitedLinks.length >= 15) { notChecked.push(`Ссылки: хостинг ограничил робота (ответы 429/503/508) — проверка ссылок остановлена, проверено ${stats.links} из ${todo.length}`); break; } continue; }
     await sleep(700);
     const src = [...(linkSources.get(u) || [])];
     if (st >= 400) await bug({ page: src[0], sev: 'major', type: 'link404', sig: 'link|' + rel(u), title: `Битая ссылка: ${rel(u)} (код ${st})`, steps: [`Открыть ${BASE}${src[0]}`, `Нажать ссылку на ${rel(u)}`], expected: 'Страница открывается', actual: `Ошибка ${st}. Ссылка есть на страницах: ${src.slice(0, 5).join(', ')}${src.length > 5 ? ` и ещё ${src.length - 5}` : ''}` });
     else if (st > 0 && r && normPath(r.url()) === '/' && normPath(u) !== '/' && !/[?&](s|post_type)=/.test(r.url()))  /* /?s=… is the search page (genre/tag links on purpose), not the home */ await bug({ page: src[0], sev: 'minor', type: 'link2home', sig: 'link2home|' + rel(u), title: `Ссылка ${rel(u)} выкидывает на главную`, steps: [`Нажать ссылку на ${rel(u)}`], expected: 'Нужная страница', actual: `Перенаправляет на ${rel(r.url())}` });
     if (st > 0 && st < 400) titles.set(rel(u), ((body.match(/<title[^>]*>([^<]*)/i) || [])[1] || '') + ' ' + ((body.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || '').replace(/<[^>]+>/g, ' '));
   }
+  if (limitedLinks.length) notChecked.push(`Ссылки, на которые хостинг не дал ответа (лимит, не битые): ${limitedLinks.slice(0, 15).join(', ')}`);
   return titles;
 }
 

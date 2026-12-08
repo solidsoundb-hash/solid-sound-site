@@ -114,7 +114,7 @@ const IGNORE = {
   'mob-tap': [{ re: /ssp-|ssw-|wp-admin|#wpadminbar/, why: 'плеер проверяется отдельно, админ-панель не для клиентов' }],
   'sec-blank': [],
   'link-empty': [{ re: /w-filter-item|w-filter-opener|w-tabs|w-toplink/, why: 'фильтры и вкладки темы работают через скрипт, а не по ссылке' }],
-  'perf-blocking-js': [{ re: /gtag|googletagmanager|jquery(\.min)?\.js/, why: 'аналитика и jQuery (нужен темой) — известно' }],
+  'perf-blocking-js': [{ re: /gtag|googletagmanager|jquery(\.min)?\.js/, why: 'аналитика и jQuery (нужен темой) — известно' }, { re: /\/wpforo\//, why: 'скрипт плагина форума wpForo (чужой плагин, не правим; его скрипты ждут этот файл)' }],
 };
 const ignored = (id, s) => (IGNORE[id] || []).some(x => x.re.test(String(s)));
 
@@ -176,13 +176,19 @@ function collect() {
   f.iframes = [...document.querySelectorAll('iframe')].filter(vis).filter(i => !i.getAttribute('title')).map(i => i.src.slice(0, 80));
   // tap targets (phone)
   f.small = [];
-  if (vw < 600) document.querySelectorAll('a[href], button, [role=button], input[type=checkbox], input[type=radio], select').forEach(e => {
+  // WCAG 2.5.8 (08.12): a target under 24 px is fine when a 24 px circle around its centre touches no other target
+  // (lists of links with air between them: sitemap, wiki contents) or when it is a link inside a sentence
+  const tapAll = vw < 600 ? [...document.querySelectorAll('a[href], button, [role=button], input[type=checkbox], input[type=radio], select')].filter(vis) : [];
+  const tapR = new Map(tapAll.map(t => [t, t.getBoundingClientRect()]));
+  const spaced = (e, r) => { const cx = r.left + r.width / 2, cy = r.top + r.height / 2; for (const [t, q] of tapR) { if (t === e || t.contains(e) || e.contains(t) || q.width < 4 || q.height < 4) continue; const dx = Math.max(q.left - cx, 0, cx - q.right), dy = Math.max(q.top - cy, 0, cy - q.bottom); if (Math.hypot(dx, dy) < 12) return false; if ((q.width < 24 || q.height < 24) && Math.hypot(q.left + q.width / 2 - cx, q.top + q.height / 2 - cy) < 24) return false; } return true; };
+  const inSentence = (e) => { if (getComputedStyle(e).display !== 'inline') return false; const b = e.parentElement && e.parentElement.closest('p,li,td,dd,div,span'); return !!b && (b.textContent || '').replace(/\s+/g, ' ').trim().length > (e.textContent || '').trim().length + 15; };
+  if (vw < 600) tapAll.forEach(e => {
     if (!vis(e) || e.closest('p, li p, .woocommerce-product-details__short-description, article p')) return; // links inside text are fine
     const r = e.getBoundingClientRect(); if (r.width >= 24 && r.height >= 24) return;
     { const a = getComputedStyle(e, '::after'); if (a.content !== 'none' && a.position === 'absolute') { const w = r.width - (parseFloat(a.left) || 0) - (parseFloat(a.right) || 0), h = r.height - (parseFloat(a.top) || 0) - (parseFloat(a.bottom) || 0); if (w >= 24 && h >= 24) return; } } // invisible ::after hit area (slider dots) counts (25.11)
     { const lb = e.matches('input') && e.closest('label'); if (lb) { const q = lb.getBoundingClientRect(); if (q.width >= 24 && q.height >= 24) return; } } // the whole label is the tap target (25.11)
     if (r.width >= 120) return; /* long text links: wide enough to hit */ if (r.width < 4 || r.height < 4) return; if (e.closest('footer, .ssf, .l-footer')) return; // were inside the comment above until 28.11 — robot flagged product titles and footer links
-    if (r.top > vh * 6) return; f.small.push(desc(e) + ` ${Math.round(r.width)}×${Math.round(r.height)}`);
+    if (r.top > vh * 6) return; if (inSentence(e) || spaced(e, r)) return; f.small.push(desc(e) + ` ${Math.round(r.width)}×${Math.round(r.height)}`);
   });
   // tiny text + contrast (sample)
   f.tiny = []; f.lowContrast = [];
@@ -218,7 +224,7 @@ function collect() {
   // links
   const abs = [...document.querySelectorAll('a[href]')].filter(vis);
   f.blank = abs.filter(a => a.target === '_blank' && a.host !== location.host && !/noopener|noreferrer/.test(a.rel)).slice(0, 5).map(a => a.href.slice(0, 80));
-  f.empty = abs.filter(a => { const h = a.getAttribute('href').trim(); return (h === '#' || h === '' || /^javascript:\s*(void|;|$)/.test(h)) && !a.getAttribute('role') && !a.onclick && !a.getAttribute('data-toggle') && !a.closest('nav, [role=tablist], .w-tabs'); }).slice(0, 5).map(desc);
+  f.empty = abs.filter(a => { const h = a.getAttribute('href').trim(); return (h === '#' || h === '' || /^javascript:\s*(void|;|$)/.test(h)) && !a.getAttribute('role') && !a.onclick && !a.getAttribute('data-toggle') && !a.getAttribute('data-go') && !a.closest('nav, [role=tablist], .w-tabs, #wpforo, .wpforo'); }) /* 08.12: wpForo (чужой плагин) — «Forums» в его меню открывает список скриптом; data-go — наши ссылки-переключатели входа */.slice(0, 5).map(desc);
   f.httpOwn = abs.filter(a => /^http:\/\/(www\.)?solid-sound\.net/.test(a.href)).slice(0, 5).map(a => a.href);
   f.mixed = [...document.querySelectorAll('img[src^="http:"], script[src^="http:"], link[rel=stylesheet][href^="http:"], iframe[src^="http:"], audio[src^="http:"], source[src^="http:"], video[src^="http:"]')].slice(0, 5).map(e => e.src || e.href);
   f.blocking = [...document.head.querySelectorAll('script[src]')].filter(s => !s.defer && !s.async && s.type !== 'module').map(s => s.src.replace(/\?.*/, '')).slice(0, 8);

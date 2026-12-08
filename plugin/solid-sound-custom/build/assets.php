@@ -17,7 +17,7 @@ return array(
   'id' => 'ss-2610'
  ),
  'ss-foot-js' => array(
-  'f' => 'ss-foot-js.2499a8d0d3.js',
+  'f' => 'ss-foot-js.11af5634c3.js',
   't' => 'js',
   'id' => 'ss-foot-js'
  ),

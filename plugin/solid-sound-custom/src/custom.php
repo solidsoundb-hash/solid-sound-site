@@ -1308,9 +1308,9 @@ function initWcfm(){
   var ph={'link-to-your-work':'SoundCloud, YouTube, Spotify, Beatport, your site…','second-link-optional':'Another link (optional)','anything-we-should-know':'What you produce, who it’s for, what you want to sell first.'};
   /* (15.11.2026, like WeMake) one "Links to your work" block, optional, up to two links */
   (function(){var l1=f.querySelector('[name="wcfmvm_custom_infos[link-to-your-work]"]'),l2=f.querySelector('[name="wcfmvm_custom_infos[second-link-optional]"]');
-    if(l1){var t1=title(l1);if(t1)t1.innerHTML='<strong>Links to your work</strong> <small style="font-weight:400;color:#94A3B8">optional · SoundCloud, YouTube, Spotify, your site — up to two</small>';}
+    if(l1){var t1=title(l1);if(t1)t1.innerHTML='<strong>Links to your work</strong> <small style="font-weight:400;color:#94A3B8;font-size:12px">optional · SoundCloud, YouTube, Spotify, your site — up to two</small>';}
     if(l2){var t2=title(l2);if(t2)t2.style.setProperty('display','none','important');l2.style.marginTop='8px';}
-    var nt=f.querySelector('[name="wcfmvm_custom_infos[anything-we-should-know]"]');if(nt){nt.rows=3;var t3=title(nt);if(t3)t3.innerHTML='<strong>Anything we should know?</strong> <small style="font-weight:400;color:#94A3B8">optional</small>';}
+    var nt=f.querySelector('[name="wcfmvm_custom_infos[anything-we-should-know]"]');if(nt){nt.rows=3;var t3=title(nt);if(t3)t3.innerHTML='<strong>Anything we should know?</strong> <small style="font-weight:400;color:#94A3B8;font-size:12px">optional</small>';}
   })();
   Object.keys(ph).forEach(function(k){var i=f.querySelector('[name="wcfmvm_custom_infos['+k+']"]');if(i)i.setAttribute('placeholder',window.ssVPT?window.ssVPT(ph[k]):ph[k])});
   f.querySelectorAll('.wcfm_title .img_tip').forEach(function(tip){var t=tip.closest('.wcfm_title'),txt=tip.getAttribute('data-tip')||'';tip.parentNode.removeChild(tip);if(t&&txt&&t.classList.contains('checkbox-title'))t.setAttribute('data-sub',txt)});
