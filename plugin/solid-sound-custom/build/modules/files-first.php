@@ -35,6 +35,8 @@ html body #solid-sound-upload-form#solid-sound-upload-form .ss-wm-sw .ss-wm-box{
 html body #solid-sound-upload-form#solid-sound-upload-form .ss-wm-sw input#ss-wm-on:checked+.ss-wm-box{background:#F59E0B}
 html body #solid-sound-upload-form#solid-sound-upload-form .ss-wm-sw input#ss-wm-on:checked+.ss-wm-box::after{content:"";width:5px;height:9px;border:solid #111;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
 html body #solid-sound-upload-form#solid-sound-upload-form .ss-wm-sw input#ss-wm-on:focus-visible+.ss-wm-box{outline:2px solid #F59E0B;outline-offset:2px}
+html body #solid-sound-upload-form#solid-sound-upload-form .ss-wm-sw.in-row{flex:1 1 100%;grid-column:1/-1;margin:4px 0 0!important;font-size:12.5px;color:#94A3B8}
+#solid-sound-upload-form .ss-wm-tag{color:#34D399;font-weight:600}
 #ss-ff-pv{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 0}#ss-ff-pv audio{height:34px;max-width:100%}#ss-ff-pv button{height:32px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:#1A2540;color:#fff;font:600 13px "Exo 2",sans-serif;cursor:pointer}
 #ss-ff-st .no:before{content:"– ";color:#64748B}@keyframes ssff{to{transform:rotate(360deg)}}
 #solid-sound-upload-form .ss-ff-auto>.acf-label label:after,#solid-sound-upload-form p.ss-ff-auto .ss-wm-l:after{content:"auto";margin-left:8px;padding:1px 7px;border-radius:6px;background:rgba(52,211,153,.14);color:#34D399;font:700 11px "Exo 2",sans-serif;vertical-align:2px}
@@ -407,6 +409,13 @@ function init(){form=document.getElementById('solid-sound-upload-form');if(!form
  var multi=q('input[type=file][multiple]');
  /* watermark switch under the drop zone: on by default, the creator can turn it off */
  if(WMURL&&drop&&!document.getElementById('ss-wm-on')){var wl=document.createElement('label');wl.className='ss-wm-sw';wl.innerHTML='<input type="checkbox" id="ss-wm-on" checked><span class="ss-wm-box" aria-hidden="true"></span><span>Add the «Solid Sound» voice watermark to the demo (recommended — protects your track from being copied)</span>';drop.insertAdjacentElement('afterend',wl);wl.querySelector('input').checked=true}
+ /* (owner 08.12 «все 3 делаем»): the watermark switch lives in the Demo row (with a note when it is on); with no file list yet it stays under the drop zone */
+ (function(){var wl=document.querySelector('.ss-wm-sw'),fl=q('.ss-wm-files');if(!wl||!fl)return;var busy=0;
+  function place(){if(busy)return;busy=1;var row=fl.querySelector('.ss-fr[data-k=m]'),on=wl.querySelector('input').checked;
+   if(row){if(wl.parentNode!==row)row.appendChild(wl);wl.classList.add('in-row');var t=row.querySelector('.nm');if(t&&!row.classList.contains('miss')){var tag=row.querySelector('.ss-wm-tag');if(!tag){tag=document.createElement('span');tag.className='ss-wm-tag';t.appendChild(tag)}tag.textContent=on?' · 🔊 with Solid Sound watermark':' · no watermark'}}
+   else if(wl.parentNode!==drop.parentNode){drop.insertAdjacentElement('afterend',wl);wl.classList.remove('in-row')}
+   requestAnimationFrame(function(){busy=0})}
+  new MutationObserver(place).observe(fl,{childList:true});wl.querySelector('input').addEventListener('change',place);place()})();
  function isFull(f){return /\.(wav|aiff?|flac)$/i.test(f.name)}
  function isMp3(f){return !f._ssGen&&/\.mp3$/i.test(f.name)&&wmOn()}
  function reroute(list,e){var full=[].filter.call(list,isFull),mp=[].filter.call(list,isMp3);if(!(full.length||mp.length)||!multi)return false;e.stopPropagation();e.preventDefault();var rest=[].filter.call(list,function(f){return !isFull(f)&&!isMp3(f)});
