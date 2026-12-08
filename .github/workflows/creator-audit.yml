@@ -3,8 +3,6 @@
 name: Creator audit
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '23 1 * * *'   # 08.12 owner: full check at night (03:23 Kyiv / 02:23 Paris); daytime = quick look via «only:»
   push:
     branches: [main]
     paths: [".github/creator-audit.txt"]

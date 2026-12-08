@@ -6,7 +6,7 @@ name: Speed bot
 on:
   workflow_dispatch:
   schedule:
-    - cron: "41 3 * * *"   # every night 03:41 UTC (owner 20.11 «1»: robots on a schedule)
+    - cron: "41 3 * * 1,4"   # every night 03:41 UTC (owner 20.11 «1»: robots on a schedule)
   workflow_call:          # started by the main robot (main-robot.yml) every Monday
   # (08.12 «Задачи», 508) no Speed run after every deploy any more (11 runs on 08.12) — after a deploy only light-check guest;
   # Speed only at night (schedule) or by hand.

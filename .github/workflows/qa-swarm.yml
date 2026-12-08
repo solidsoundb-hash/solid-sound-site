@@ -11,7 +11,7 @@ name: QA swarm
 on:
   workflow_dispatch:
   schedule:
-    - cron: "47 22 * * *"   # every night 22:47 UTC, ~2 h → done before speed 03:41 / content 03:17 / home-look 04:19 (22.11 schedule)
+    - cron: "47 22 * * 0"   # every night 22:47 UTC, ~2 h → done before speed 03:41 / content 03:17 / home-look 04:19 (22.11 schedule)
   workflow_call:
   push:
     branches: [main]

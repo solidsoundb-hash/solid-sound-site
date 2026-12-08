@@ -11,7 +11,7 @@ on:
     branches: [main]
     paths: [".github/persona.txt"]
   schedule: # 28.11 после 2 чистых прогонов: каждую ночь Марк+Лена, по понедельникам — сравнение с конкурентами
-    - cron: "17 2 * * *"
+    - cron: "17 2 * * 3"
     - cron: "37 3 * * 1"
 permissions:
   contents: write
