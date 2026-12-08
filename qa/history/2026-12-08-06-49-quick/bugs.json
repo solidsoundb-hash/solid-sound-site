@@ -1,0 +1,476 @@
+{
+ "mode": "quick",
+ "date": "2026-12-08T06:49:15.022Z",
+ "stats": {
+  "pages": 42,
+  "clicks": 138,
+  "sounds": 15,
+  "links": 150,
+  "blockedRequests": 19,
+  "audioFiles": 20
+ },
+ "bugs": [
+  {
+   "sev": "major",
+   "type": "nomenu",
+   "title": "На странице нет общего меню сайта",
+   "steps": [
+    "Открыть https://solid-sound.net/en/all-products/"
+   ],
+   "expected": "Сверху меню как на остальных страницах",
+   "actual": "Меню нет",
+   "sig": "nomenu|/en/all-products/",
+   "where": [
+    "/en/all-products/"
+   ],
+   "devices": [
+    "компьютер"
+   ],
+   "shot": "shots/002.jpg",
+   "streak": 1,
+   "isNew": false
+  },
+  {
+   "sev": "major",
+   "type": "kb-seo-title",
+   "title": "↩ вернулся после исправления: Нет заголовка страницы (title) или он слишком длинный/короткий",
+   "steps": [
+    "Открыть https://solid-sound.net/en/all-products/ (компьютер)"
+   ],
+   "expected": "title 15–65 символов, свой у каждой страницы.",
+   "actual": "Сейчас: «» (0 симв.). Почему важно: Заголовок — первая строка в выдаче Google. Пустой/обрезанный = меньше кликов.",
+   "sig": "kb|kb-seo-title|Нет заголовка страницы (title) или он слишком длинный/короткий",
+   "where": [
+    "/en/all-products/"
+   ],
+   "devices": [
+    "компьютер"
+   ],
+   "shot": "shots/003.jpg",
+   "streak": 1,
+   "isNew": false
+  },
+  {
+   "sev": "major",
+   "type": "kb-seo-desc",
+   "title": "↩ вернулся после исправления: Нет описания страницы (meta description)",
+   "steps": [
+    "Открыть https://solid-sound.net/en/all-products/ (компьютер)"
+   ],
+   "expected": "Описание 70–160 символов.",
+   "actual": "Описания нет. Почему важно: Google сам вырезает кусок текста — часто неудачный.",
+   "sig": "kb|kb-seo-desc|Нет описания страницы (meta description)",
+   "where": [
+    "/en/all-products/"
+   ],
+   "devices": [
+    "компьютер"
+   ],
+   "shot": "shots/004.jpg",
+   "streak": 1,
+   "isNew": false
+  },
+  {
+   "sev": "major",
+   "type": "kb-seo-h1",
+   "title": "Нет главного заголовка H1 или их несколько — 📏 правило: на каждой странице ровно один видимый H1 (скрытый в HTML не считается)",
+   "steps": [
+    "Открыть https://solid-sound.net/en/all-products/ (компьютер)"
+   ],
+   "expected": "Ровно один видимый H1.",
+   "actual": "Видимых H1: 0. Почему важно: Google и экранные дикторы по H1 понимают, о чём страница.",
+   "sig": "kb|kb-seo-h1|Нет главного заголовка H1 или их несколько",
+   "where": [
+    "/en/all-products/"
+   ],
+   "devices": [
+    "компьютер"
+   ],
+   "shot": "shots/005.jpg",
+   "streak": 1,
+   "isNew": false
+  },
+  {
+   "sev": "major",
+   "type": "kb-seo-og",
+   "title": "↩ вернулся после исправления: Нет картинки/заголовка для превью в соцсетях (og:image, og:title)",
+   "steps": [
+    "Открыть https://solid-sound.net/en/all-products/ (компьютер)"
+   ],
+   "expected": "og:title + og:image 1200×630.",
+   "actual": "og:title: нет, og:image: нет. Почему важно: Ссылка в Telegram/Facebook/Instagram без картинки — по ней почти не кликают.",
+   "sig": "kb|kb-seo-og|Нет картинки/заголовка для превью в соцсетях (og:image, og:title)",
+   "where": [
+    "/en/all-products/"
+   ],
+   "devices": [
+    "компьютер"
+   ],
+   "shot": "shots/006.jpg",
+   "streak": 1,
+   "isNew": false
+  },
+  {
+   "sev": "major",
+   "type": "kb-perf-weight",
+   "title": "↩ вернулся после исправления: Страница весит больше 3 МБ",
+   "steps": [
+    "Открыть https://solid-sound.net/en/my-account/edit-account/ (компьютер)"
+   ],
+   "expected": "Смотреть, что самое тяжёлое.",
+   "actual": "Скачано 3.1 МБ. Почему важно: На 3G/4G в дороге — долго и дорого.",
+   "sig": "kb|kb-perf-weight|Страница весит больше 3 МБ",
+   "where": [
+    "/en/my-account/edit-account/"
+   ],
+   "devices": [
+    "компьютер"
+   ],
+   "shot": "shots/032.jpg",
+   "streak": 1,
+   "isNew": false
+  },
+  {
+   "sev": "minor",
+   "type": "menutr",
+   "title": "Меню на UA (компьютер) частично не переведено",
+   "steps": [
+    "Открыть https://solid-sound.net/ua/"
+   ],
+   "expected": "Все пункты меню на UA",
+   "actual": "На английском: Ableton Live",
+   "sig": "menutr|desktop|ua",
+   "where": [
+    "/ua/"
+   ],
+   "devices": [
+    "компьютер"
+   ],
+   "shot": "shots/017.jpg",
+   "streak": 3,
+   "isNew": false
+  },
+  {
+   "sev": "minor",
+   "type": "menutr",
+   "title": "Меню на DE (компьютер) частично не переведено",
+   "steps": [
+    "Открыть https://solid-sound.net/de/"
+   ],
+   "expected": "Все пункты меню на DE",
+   "actual": "На английском: Templates, Presets, Ableton Live, Forum",
+   "sig": "menutr|desktop|de",
+   "where": [
+    "/de/"
+   ],
+   "devices": [
+    "компьютер"
+   ],
+   "shot": "shots/019.jpg",
+   "streak": 3,
+   "isNew": false
+  },
+  {
+   "sev": "minor",
+   "type": "menutr",
+   "title": "Меню на DE (телефон) частично не переведено",
+   "steps": [
+    "Открыть https://solid-sound.net/de/"
+   ],
+   "expected": "Все пункты меню на DE",
+   "actual": "На английском: Shop, Studio",
+   "sig": "menutr|phone|de",
+   "where": [
+    "/de/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/020.jpg",
+   "streak": 3,
+   "isNew": false
+  },
+  {
+   "sev": "minor",
+   "type": "menutr",
+   "title": "Меню на FR (компьютер) частично не переведено",
+   "steps": [
+    "Открыть https://solid-sound.net/fr/"
+   ],
+   "expected": "Все пункты меню на FR",
+   "actual": "На английском: Templates, Presets, Services, Ableton Live, Forum",
+   "sig": "menutr|desktop|fr",
+   "where": [
+    "/fr/"
+   ],
+   "devices": [
+    "компьютер"
+   ],
+   "shot": "shots/022.jpg",
+   "streak": 3,
+   "isNew": false
+  },
+  {
+   "sev": "minor",
+   "type": "menutr",
+   "title": "Меню на FR (телефон) частично не переведено",
+   "steps": [
+    "Открыть https://solid-sound.net/fr/"
+   ],
+   "expected": "Все пункты меню на FR",
+   "actual": "На английском: Studio",
+   "sig": "menutr|phone|fr",
+   "where": [
+    "/fr/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/023.jpg",
+   "streak": 3,
+   "isNew": false
+  },
+  {
+   "sev": "minor",
+   "type": "menutr",
+   "title": "Меню на PT (компьютер) частично не переведено",
+   "steps": [
+    "Открыть https://solid-sound.net/pt/"
+   ],
+   "expected": "Все пункты меню на PT",
+   "actual": "На английском: Templates, Presets, Ableton Live",
+   "sig": "menutr|desktop|pt",
+   "where": [
+    "/pt/"
+   ],
+   "devices": [
+    "компьютер"
+   ],
+   "shot": "shots/025.jpg",
+   "streak": 3,
+   "isNew": false
+  },
+  {
+   "sev": "minor",
+   "type": "menutr",
+   "title": "Меню на ES (компьютер) частично не переведено",
+   "steps": [
+    "Открыть https://solid-sound.net/es/"
+   ],
+   "expected": "Все пункты меню на ES",
+   "actual": "На английском: Presets, Ableton Live, Contact Us",
+   "sig": "menutr|desktop|es",
+   "where": [
+    "/es/"
+   ],
+   "devices": [
+    "компьютер"
+   ],
+   "shot": "shots/027.jpg",
+   "streak": 3,
+   "isNew": false
+  },
+  {
+   "sev": "minor",
+   "type": "menutr",
+   "title": "Меню на IT (компьютер) частично не переведено",
+   "steps": [
+    "Открыть https://solid-sound.net/it/"
+   ],
+   "expected": "Все пункты меню на IT",
+   "actual": "На английском: Home, Ableton Live, Forum, Contact Us",
+   "sig": "menutr|desktop|it",
+   "where": [
+    "/it/"
+   ],
+   "devices": [
+    "компьютер"
+   ],
+   "shot": "shots/029.jpg",
+   "streak": 3,
+   "isNew": false
+  },
+  {
+   "sev": "minor",
+   "type": "menutr",
+   "title": "Меню на IT (телефон) частично не переведено",
+   "steps": [
+    "Открыть https://solid-sound.net/it/"
+   ],
+   "expected": "Все пункты меню на IT",
+   "actual": "На английском: Home, Studio",
+   "sig": "menutr|phone|it",
+   "where": [
+    "/it/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/030.jpg",
+   "streak": 3,
+   "isNew": false
+  },
+  {
+   "sev": "minor",
+   "type": "kb-a11y-dup-id",
+   "title": "Одинаковые id у разных элементов",
+   "steps": [
+    "Открыть https://solid-sound.net/en/sell/ (компьютер)",
+    "Где: terms"
+   ],
+   "expected": "Уникальные id.",
+   "actual": "Почему важно: Кнопки, якоря и подписи полей начинают работать не с тем элементом.",
+   "sig": "kb|kb-a11y-dup-id|Одинаковые id у разных элементов",
+   "where": [
+    "/en/sell/",
+    "/en/my-account/",
+    "/en/my-account/edit-account/"
+   ],
+   "devices": [
+    "компьютер",
+    "телефон"
+   ],
+   "shot": "shots/014.jpg",
+   "streak": 1,
+   "isNew": false
+  },
+  {
+   "sev": "minor",
+   "type": "kb-mob-tap",
+   "title": "Кнопки/ссылки слишком маленькие для пальца",
+   "steps": [
+    "Открыть https://solid-sound.net/forum/ (Samsung A31)",
+    "Где: a «Forums» 18×13; a «Unread Posts» 90×14; a «Forums RSS Feed» 59×14; a «Topics RSS Feed» 50×14"
+   ],
+   "expected": "Увеличить зону нажатия (padding).",
+   "actual": "Почему важно: Промахиваются и жмут соседнюю кнопку. Норма — 44×44 px (Apple), 48 px (Google).",
+   "sig": "kb|kb-mob-tap|Кнопки/ссылки слишком маленькие для пальца",
+   "where": [
+    "/forum/",
+    "/en/my-account/"
+   ],
+   "devices": [
+    "Samsung A31",
+    "телефон"
+   ],
+   "shot": "shots/015.jpg",
+   "streak": 1,
+   "isNew": false
+  },
+  {
+   "sev": "minor",
+   "type": "kb-perf-img-dims",
+   "title": "Картинки без размеров — страница «прыгает» при загрузке",
+   "steps": [
+    "Открыть https://solid-sound.net/product/infinity/ (компьютер)",
+    "Где: hqdefault.jpg"
+   ],
+   "expected": "width/height или aspect-ratio.",
+   "actual": "Почему важно: Пока грузится картинка, текст и кнопки съезжают — промахи, плохая оценка Google (CLS).",
+   "sig": "kb|kb-perf-img-dims|Картинки без размеров — страница «прыгает» при загрузке",
+   "where": [
+    "/product/infinity/"
+   ],
+   "devices": [
+    "компьютер"
+   ],
+   "shot": "shots/010.jpg",
+   "streak": 1,
+   "isNew": false
+  },
+  {
+   "sev": "minor",
+   "type": "kb-perf-blocking-js",
+   "title": "Скрипты в <head> без defer/async — тормозят показ страницы",
+   "steps": [
+    "Открыть https://solid-sound.net/en/my-account/edit-account/ (компьютер)",
+    "Где: https://solid-sound.net/wp-includes/js/zxcvbn-async.min.js; https://solid-sound.net/wp-includes/js/dist/hooks.min.js; https://solid-sound.net/wp-includes/js/dist/i18n.min.js; https://solid-sound.net/wp-admin/js/password-strength-meter.min.js"
+   ],
+   "expected": "defer (правило проекта в CLAUDE.md).",
+   "actual": "Почему важно: Браузер ждёт скачивания скрипта, страница белая.",
+   "sig": "kb|kb-perf-blocking-js|Скрипты в <head> без defer/async — тормозят показ страницы",
+   "where": [
+    "/en/my-account/edit-account/"
+   ],
+   "devices": [
+    "компьютер",
+    "телефон"
+   ],
+   "shot": "shots/031.jpg",
+   "streak": 1,
+   "isNew": false
+  },
+  {
+   "sev": "check",
+   "type": "style-circle",
+   "title": "Круглая кнопка-значок «+» — нужна ли квадратная со скруглёнными углами?",
+   "steps": [
+    "Открыть https://solid-sound.net/en/all-products/"
+   ],
+   "expected": "Квадратная кнопка со скруглёнными углами 8–12px",
+   "actual": "Круг (радиус 50px, размер 30px)",
+   "sig": "circle|+",
+   "where": [
+    "/en/all-products/",
+    "/product/infinity/"
+   ],
+   "devices": [
+    "телефон",
+    "компьютер",
+    "Samsung A31"
+   ],
+   "shot": "shots/007.jpg",
+   "streak": 3,
+   "isNew": false
+  },
+  {
+   "sev": "check",
+   "type": "kb-perf-dom",
+   "title": "Слишком много элементов на странице (>3000)",
+   "steps": [
+    "Открыть https://solid-sound.net/en/all-products/ (телефон)"
+   ],
+   "expected": "Меньше вложенности, подгружать по частям.",
+   "actual": "Элементов: 3751. Почему важно: Телефон тормозит при прокрутке и нажатиях. · Элементов: 3267. Почему важно: Телефон тормозит при прокрутке и нажатиях. · Элементов: 3223. Почему важно: Телефон тормозит при прокрутке и нажатиях. · Элементов: 3745. Почему важно: Телефон тормозит при прокрутке и нажатиях.",
+   "sig": "kb|kb-perf-dom|Слишком много элементов на странице (>3000)",
+   "where": [
+    "/en/all-products/",
+    "/en/services-prices/"
+   ],
+   "devices": [
+    "телефон",
+    "компьютер",
+    "Samsung A31"
+   ],
+   "shot": "shots/009.jpg",
+   "streak": 1,
+   "isNew": false,
+   "more": 3
+  },
+  {
+   "sev": "check",
+   "type": "style-odd",
+   "title": "Кнопка «Watch video» скруглена не так, как остальные",
+   "steps": [
+    "Открыть https://solid-sound.net/en/all-products/"
+   ],
+   "expected": "Скругление углов 8–12px",
+   "actual": "Радиус 0px",
+   "sig": "odd|Watch video",
+   "where": [
+    "/en/all-products/"
+   ],
+   "devices": [
+    "телефон",
+    "Samsung A31"
+   ],
+   "shot": "shots/008.jpg",
+   "streak": 1,
+   "isNew": false
+  }
+ ],
+ "notChecked": [
+  "Сценарий «Корзина» прервался: page.$: Execution context was destroyed, most likely because of a navigation"
+ ],
+ "l10nSkipped": 29
+}
