@@ -154,6 +154,8 @@ html.ss-lite #solid-sound-upload-form .ss-ff-steps{box-shadow:none}
 #solid-sound-upload-form .ss-wm-files .ss-fr button{height:32px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:#1A2540;color:#fff;font:600 13px "Exo 2",sans-serif;cursor:pointer}
 #solid-sound-upload-form .ss-wm-files .ss-fr button.rm{border-color:rgba(248,113,113,.35);color:#FCA5A5;background:transparent}
 #solid-sound-upload-form .ss-wm-files .ss-fr audio{flex:1 1 100%;max-width:100%;margin:0!important}
+#solid-sound-upload-form .ss-ff-c1 .ss-wm-files{min-width:0;max-width:100%}#solid-sound-upload-form .ss-wm-files .ss-fr{box-sizing:border-box;max-width:100%;min-width:0}
+@media(max-width:700px){#solid-sound-upload-form .ss-wm-files .ss-fr{display:grid;grid-template-columns:auto 1fr auto auto;gap:8px}#solid-sound-upload-form .ss-wm-files .ss-fr .nm{white-space:nowrap}#solid-sound-upload-form .ss-wm-files .ss-fr button{padding:0 10px;height:34px}#solid-sound-upload-form .ss-wm-files .ss-fr audio{grid-column:1/-1}#solid-sound-upload-form .ss-wm-files .ss-fr .nm b{display:block;margin:0 0 1px}}
 #solid-sound-upload-form .ss-wm-files .ss-fr.miss{color:#94A3B8;border-style:dashed}#solid-sound-upload-form .ss-wm-files .ss-fr.miss button{border-color:rgba(245,158,11,.5);color:#FCD34D}
 #solid-sound-upload-form .ss-ff-c1:has(.ss-wm-files .ss-fr:not(.miss)) .ss-wm-drop.ss-ff{padding:14px 14px!important}#solid-sound-upload-form .ss-ff-c1:has(.ss-wm-files .ss-fr:not(.miss)) .ss-wm-drop.ss-ff>small{display:none}
 
@@ -376,7 +378,9 @@ function init(){form=document.getElementById('solid-sound-upload-form');if(!form
   [].forEach.call(nav.querySelectorAll('button'),function(b,i){var k=b.getAttribute('data-k'),skip=k==='zip'&&music;b.hidden=skip;if(skip)return;m++;if(ok[k])n++;b.classList.toggle('ok',ok[k]);b.querySelector('.d').textContent=ok[k]?'✓':IT[i][1]});
   nav.querySelector('.n').textContent=n;nav.querySelector('.m').textContent=m;nav.classList.toggle('all',n===m)}
  /* stick right under whatever is fixed at the top (site header, WP admin bar) */
- function stick(){var y=0;[].forEach.call(document.querySelectorAll('#wpadminbar,.l-header,header.l-header,#page-header,.ss-gh,header'),function(h){var cs=getComputedStyle(h);if(cs.position==='fixed'||cs.position==='sticky'){var r=h.getBoundingClientRect();if(r.top<=1&&r.bottom>y&&r.bottom<200)y=r.bottom}});nav.style.top=Math.round(y)+'px'}
+ function stick(){/* 08.12 iPhone: the site header was not found by class — take whatever fixed/sticky box covers the top of the screen */
+  var y=0,seen=[];[3,Math.round(innerWidth/2),innerWidth-3].forEach(function(x){(document.elementsFromPoint?document.elementsFromPoint(x,2):[document.elementFromPoint(x,2)]).forEach(function(e){if(!e||nav.contains(e))return;while(e&&e!==document.body&&e!==document.documentElement){var cs=getComputedStyle(e);if((cs.position==='fixed'||cs.position==='sticky')&&seen.indexOf(e)<0&&!e.contains(nav)){seen.push(e);var r=e.getBoundingClientRect();if(r.top<=2&&r.bottom>y&&r.bottom<220)y=r.bottom}e=e.parentElement}})});
+  var ab=document.getElementById('wpadminbar');if(ab){var ar=ab.getBoundingClientRect();if(getComputedStyle(ab).position==='fixed'&&ar.bottom>y)y=ar.bottom}nav.style.top=Math.round(y)+'px'}
  /* (owner 08.12: «на телефоне липкая панель не прилепливается») a parent of the form clips overflow on phones, so
     position:sticky does nothing there — when the bar's place scrolls under the header, the bar becomes position:fixed
     (a placeholder keeps the page from jumping). Browser only, no server requests. */
