@@ -18,7 +18,12 @@ add_action( 'wp_footer', function () {
 @keyframes ss-acart-pop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}.ss-acart-pop{animation:ss-acart-pop .5s ease}</style>
 <script id="ss-acart">(function(){
 var API=<?php echo wp_json_encode( home_url( '/wp-json/wc/store/v1/cart' ) ); ?>,nonce=null;
-function getNonce(){return fetch(API,{credentials:'include',headers:{Accept:'application/json'}}).then(function(r){nonce=r.headers.get('Nonce')||r.headers.get('X-WC-Store-API-Nonce')||nonce;return r.json()})}
+function getNonce(){return fetch(API,{credentials:'include',headers:{Accept:'application/json'}}).then(function(r){nonce=r.headers.get('Nonce')||r.headers.get('X-WC-Store-API-Nonce')||nonce;try{if(nonce)sessionStorage.setItem('ss_sn',JSON.stringify([nonce,Date.now()]))}catch(e){}return r.json()})}
+/* (08.12.2026 «Задачи»/owner: «В корзину» 3.7–4.3 s — the click first fetched the Store API key, then added: two slow server trips.
+   Now the key is fetched ahead (first touch / scroll / pointer over the button) and kept 20 min for this tab; a stale key is retried below.) */
+try{var sn=JSON.parse(sessionStorage.getItem('ss_sn')||'null');if(sn&&Date.now()-sn[1]<12e5)nonce=sn[0]}catch(e){}
+var P=null,pre=0,PE=['pointerdown','touchstart','scroll','keydown','wheel'];function prefetch(){if(pre)return;pre=1;PE.forEach(function(n){removeEventListener(n,prefetch,true)});if(!nonce)P=getNonce().catch(function(){pre=0;P=null})}
+PE.forEach(function(n){addEventListener(n,prefetch,{capture:true,passive:true})});document.addEventListener('pointerover',function(e){if(e.target.closest&&e.target.closest('.single_add_to_cart_button'))prefetch()},{passive:true});
 function add(id,q){return fetch(API+'/add-item',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json',Accept:'application/json',Nonce:nonce||''},body:JSON.stringify({id:+id,quantity:q})}).then(function(r){return r.json()})}
 function paint(n){try{localStorage.setItem('ss_cart_n',String(n))}catch(e){}if(window.ssCartPaint)ssCartPaint(n);
   document.querySelectorAll('.ss-cart-n,.ss-mh-n,.w-cart-quantity,[class*=cart] [class*=badge]').forEach(function(b){b.classList.remove('ss-acart-pop');void b.offsetWidth;b.classList.add('ss-acart-pop')})}
@@ -31,7 +36,7 @@ document.addEventListener('submit',function(e){
   e.preventDefault();if(btn.classList.contains('ss-acart-busy'))return;
   var q=Math.max(1,+((f.querySelector('input.qty')||{}).value||1)),old=btn.innerHTML;btn.classList.add('ss-acart-busy');
   var back=function(){btn.classList.remove('ss-acart-busy','ss-acart-ok');btn.innerHTML=old};
-  (nonce?Promise.resolve():getNonce()).then(function(){return add(id,q)}).then(function(j){
+  (nonce?Promise.resolve():(P||getNonce())).then(function(){return add(id,q)}).then(function(j){
     if(j&&j.code&&!/already/i.test((j.code||'')+(j.message||'')))return getNonce().then(function(){return add(id,q)});return j}).then(function(j){
     if(j&&j.code&&!/already/i.test((j.code||'')+(j.message||''))){back();plain(f,id);return} /* real error: the normal way shows WooCommerce's message */
     var n=j&&typeof j.items_count==='number'?j.items_count:null;
