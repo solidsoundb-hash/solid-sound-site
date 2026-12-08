@@ -66,7 +66,7 @@ add_action( 'wp_footer', function () {
 #solid-sound-upload-form .ss-ff-c6 .ss-wm-ai{margin:6px 0 14px!important}
 #solid-sound-upload-form .ss-ff-c6 p.ss-wm-submit{margin:6px 0 0!important}
 /* step bar */
-#solid-sound-upload-form .ss-ff-steps{display:flex;gap:6px;margin:0 0 14px;padding:8px;border-radius:14px;background:#0b1220;border:1px solid rgba(255,255,255,.06);overflow-x:auto;scrollbar-width:none}
+#solid-sound-upload-form .ss-ff-steps{position:sticky;top:0;z-index:50;box-shadow:0 8px 20px rgba(0,0,0,.35);display:flex;gap:6px;margin:0 0 14px;padding:8px;border-radius:14px;background:#0b1220;border:1px solid rgba(255,255,255,.06);overflow-x:auto;scrollbar-width:none}
 #solid-sound-upload-form .ss-ff-steps::-webkit-scrollbar{display:none}
 #solid-sound-upload-form .ss-wm-ai .chips span{cursor:pointer;transition:background .15s,color .15s}#solid-sound-upload-form .ss-wm-ai .chips span:not(.ok):hover{background:rgba(245,158,11,.18)!important;color:#FCD34D!important}
 #solid-sound-upload-form .ss-ff-hl{outline:2px solid #F59E0B!important;outline-offset:6px;border-radius:10px;transition:outline-color .4s}
@@ -134,6 +134,22 @@ html body #solid-sound-upload-form#solid-sound-upload-form .ss-ff-grid .acf-labe
 #solid-sound-upload-form .ss-ff-steps .d{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;border:1.5px solid #334155;font-size:12.5px;font-weight:800}
 #solid-sound-upload-form .ss-ff-steps button.ok{color:#E2E8F0}#solid-sound-upload-form .ss-ff-steps button.ok .d{background:#34D399;border-color:#34D399;color:#062}
 @media(max-width:700px){#solid-sound-upload-form .ss-ff-steps .t{display:none}#solid-sound-upload-form .ss-ff-steps button{flex:1 1 0;padding:0}}
+/* owner 08.12: sticky «what is done» bar — 7 chips + counter; the whole bar turns green when all is done */
+#solid-sound-upload-form .ss-ff-steps button{gap:6px;padding:0 10px;font-size:13.5px}#solid-sound-upload-form .ss-ff-steps button:not(.ok) .d{border-color:#F59E0B;color:#FCD34D;font-size:13px}
+#solid-sound-upload-form .ss-ff-steps .ss-ff-time{color:#94A3B8}#solid-sound-upload-form .ss-ff-steps .ss-ff-time .n{color:#F59E0B}#solid-sound-upload-form .ss-ff-steps.all{border-color:rgba(52,211,153,.5)}#solid-sound-upload-form .ss-ff-steps.all .ss-ff-time .n{color:#34D399}
+@media(max-width:700px){#solid-sound-upload-form .ss-ff-steps{gap:2px;padding:6px;margin-left:-6px;margin-right:-6px;border-radius:12px}#solid-sound-upload-form .ss-ff-steps button{flex:1 0 auto;flex-direction:column;gap:2px;min-height:44px;padding:2px 6px}#solid-sound-upload-form .ss-ff-steps .t{display:block!important;font-size:10.5px;line-height:1}#solid-sound-upload-form .ss-ff-steps .d{width:22px;height:22px}#solid-sound-upload-form .ss-ff-steps .ss-ff-time{display:flex!important;padding:0 6px;font-size:12px}}
+html.ss-lite #solid-sound-upload-form .ss-ff-steps{box-shadow:none}
+/* owner 08.12: what is uploaded comes first — one row per file with «Replace» and «Remove»; the drop zone gets smaller once there is something */
+#solid-sound-upload-form .ss-ff-c1 .ss-wm-files:not(:empty){display:grid;gap:8px;margin:0 0 12px!important}
+#solid-sound-upload-form .ss-wm-files .ss-fr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0!important;padding:10px 12px;border-radius:12px;background:#0b1220;border:1px solid rgba(255,255,255,.08);color:#E2E8F0;font-size:14px}
+#solid-sound-upload-form .ss-wm-files .ss-fr .nm{flex:1 1 180px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#solid-sound-upload-form .ss-wm-files .ss-fr .nm b{color:#fff;margin-right:6px}
+#solid-sound-upload-form .ss-wm-files .ss-fr img{width:48px!important;height:48px!important;margin:0!important}
+#solid-sound-upload-form .ss-wm-files .ss-fr button{height:32px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:#1A2540;color:#fff;font:600 13px "Exo 2",sans-serif;cursor:pointer}
+#solid-sound-upload-form .ss-wm-files .ss-fr button.rm{border-color:rgba(248,113,113,.35);color:#FCA5A5;background:transparent}
+#solid-sound-upload-form .ss-wm-files .ss-fr audio{flex:1 1 100%;max-width:100%;margin:0!important}
+#solid-sound-upload-form .ss-wm-files .ss-fr.miss{color:#94A3B8;border-style:dashed}#solid-sound-upload-form .ss-wm-files .ss-fr.miss button{border-color:rgba(245,158,11,.5);color:#FCD34D}
+#solid-sound-upload-form .ss-ff-c1:has(.ss-wm-files .ss-fr:not(.miss)) .ss-wm-drop.ss-ff{padding:14px 14px!important}#solid-sound-upload-form .ss-ff-c1:has(.ss-wm-files .ss-fr:not(.miss)) .ss-wm-drop.ss-ff>small{display:none}
+
 #solid-sound-upload-form.ss-ds-nofmt .ss-ff-card.ss-ff-c2>*:not(.ss-ap-format):not(.ss-ff-h){display:none!important}
 #solid-sound-upload-form .ss-ds-first,#solid-sound-upload-form .ss-wm-drop.ss-ff .ss-ff-step{display:none!important}
 #solid-sound-upload-form .ss-wm-drop.ss-ff{margin:0}
@@ -289,10 +305,12 @@ function init(){form=document.getElementById('solid-sound-upload-form');if(!form
      c5=card('ss-ff-c5','3','Name, price & publish','AI wrote the name and text from your files — tweak if you like, set a price, send.'),
      c6=card('ss-ff-c6','','Price','You set the price. You get 75% of each sale for your first 12 months, then 50%.');
  var CS=[c1,c2,c3,c4,c5,c6];CS.forEach(function(c,i){body.insertBefore(c,i?CS[i-1].nextSibling:body.firstChild)});
- [drop,files,st,zf,document.getElementById('ss-az')].forEach(function(x){if(x)c1.appendChild(x)});
+ [files,drop,st,zf,document.getElementById('ss-az')].forEach(function(x){if(x)c1.appendChild(x)}); /* owner 08.12: what is uploaded — first */
  var man=document.createElement('button');man.type='button';man.className='ss-ff-man';man.textContent='No files yet? Fill it in by hand →';c1.appendChild(man);
- function open2(){if(form.classList.contains('ss-ff-has'))return;form.classList.add('ss-ff-has');CS.slice(1).forEach(function(c){c.classList.add('ss-ff-in')});setTimeout(function(){c2.scrollIntoView({behavior:'smooth',block:'start'})},250);steps()}
- window.__ssFFopen=open2;man.onclick=open2;
+ /* owner 08.12: «после загрузки картинки страница уезжает вниз, а я ещё не все файлы подгрузил» — files never scroll the page;
+    only «Fill it in by hand» scrolls to step 2 (stay=1 → open the cards, keep the place) */
+ function open2(stay){if(form.classList.contains('ss-ff-has'))return;form.classList.add('ss-ff-has');CS.slice(1).forEach(function(c){c.classList.add('ss-ff-in')});if(stay!==1)setTimeout(function(){c2.scrollIntoView({behavior:'smooth',block:'start'})},250);steps()}
+ window.__ssFFopen=open2;man.onclick=function(){open2()};
  /* back from a failed send or editing: the form already has data — show everything */
  if((q('[name=product_name]')||{}).value||q('.ss-ap-format input:checked'))form.classList.add('ss-ff-has');
  function P(sel){var e=q(sel);return e?e.closest('p')||e:null}
@@ -316,16 +334,25 @@ function init(){form=document.getElementById('solid-sound-upload-form');if(!form
  var tries=0;(function cov(){var b=qa('.ss-aic-b').filter(function(x){return /cover/i.test(x.textContent)})[0],bx=q('.ss-aic-cv');if(b&&bx){cv.querySelector('.bt').appendChild(b);cv.parentNode.insertBefore(bx,cv.nextSibling);return}if(++tries<25)setTimeout(cov,300)})();
  /* an AI cover that gets chosen lands in the product image: show it too */
  new MutationObserver(function(){var im=q('.ss-aic-cv .on img,.ss-aic-cv img.sel');if(im){var pv=cv.querySelector('.pv');if(!pv.querySelector('img')||pv.querySelector('img').src!==im.src){pv.innerHTML='';var c=im.cloneNode();pv.appendChild(c);steps()}}}).observe(c4,{subtree:true,attributes:true,attributeFilter:['class']});
- /* the step bar: what is done gets a tick, a tap jumps to the step */
- var NM=['Files','Check','Publish'],GO=[0,1,4],nav=document.createElement('nav');nav.className='ss-ff-steps';nav.setAttribute('aria-label','Steps');
- nav.innerHTML=NM.map(function(n,i){return '<button type="button" data-i="'+GO[i]+'"><span class="d">'+(i+1)+'</span><span class="t">'+n+'</span></button>'}).join('')+'<span class="ss-ff-time">⏱ About 3 minutes</span>';
+ /* the step bar (owner 08.12 «полоса прогресса всегда перед собой, липкая; что сделано, что нет; клацнул — перекинуло куда нужно»):
+    one chip per thing to do, sticks under the site header, a tap jumps to the field and lights it up */
+ var IT=[['cover','🖼','Cover'],['zip','📦','Project'],['mp3','🎵','Demo'],['type','🏷','Type'],['genre','🎚','Genre'],['name','✍','Name & text'],['price','€','Price']],
+     nav=document.createElement('nav');nav.className='ss-ff-steps';nav.setAttribute('aria-label','What is done');
+ nav.innerHTML=IT.map(function(x){return '<button type="button" data-k="'+x[0]+'"><span class="d">'+x[1]+'</span><span class="t">'+x[2]+'</span></button>'}).join('')+'<span class="ss-ff-time"><b class="n">0</b>/<i class="m">7</i></span>';
  body.parentNode.insertBefore(nav,body);
- nav.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button[data-i]');if(!b)return;var i=+b.getAttribute('data-i');if(i>0)open2();var c=CS[i];if(c&&c.offsetParent)c.scrollIntoView({behavior:'smooth',block:'start'});else if(i>1){var f2=F('format');if(f2)f2.scrollIntoView({behavior:'smooth',block:'center'})}});
+ function fmtV(){var r=q('.ss-ap-format input:checked');if(r)return r.value;var sl=q('.ss-ap-format select');return sl?sl.value:''}
+ function target(k){return k==='cover'?c4:k==='zip'||k==='mp3'?c1:k==='type'?F('format'):k==='genre'?F('genre'):k==='name'?P('[name=product_name]'):P('[name=product_price]')}
+ nav.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button[data-k]');if(!b)return;var k=b.getAttribute('data-k');if(k!=='zip'&&k!=='mp3'&&k!=='cover')open2(1);else if(k==='cover')open2(1);
+  var t=target(k);if(!t||!t.offsetParent){t=F('format')||c1}var y=t.getBoundingClientRect().top+scrollY-(parseFloat(nav.style.top)||0)-nav.offsetHeight-12;scrollTo({top:y,behavior:'smooth'});
+  t.classList.add('ss-ff-hl');setTimeout(function(){t.classList.remove('ss-ff-hl')},1800)});
  function has(w){if(!w)return false;if(w.querySelector('input[type=checkbox]:checked,input[type=radio]:checked'))return true;var sl=w.querySelector('select');if(sl&&[].some.call(sl.options,function(o){return o.selected&&o.value}))return true;var t=w.querySelector('input[type=text],input[type=number]');return !!(t&&t.value.trim())}
- function steps(){var nm=q('[name=product_name]'),ds=q('[name=product_description]'),pr=q('[name=product_price]'),fl=q('.ss-wm-files');
-  var ok=[!!(fl&&fl.textContent.trim()),!!q('.ss-ap-format input:checked'),has(F('genre')),!!cv.querySelector('.pv img'),!!(nm&&nm.value.trim()&&ds&&ds.value.trim().length>20),!!(pr&&+pr.value>0)];
-  var k3=[ok[0],ok[1]&&ok[2]&&ok[3],ok[4]&&ok[5]];
-  [].forEach.call(nav.querySelectorAll('button'),function(b,i){b.classList.toggle('ok',k3[i]);b.querySelector('.d').textContent=k3[i]?'✓':String(i+1)})}
+ function steps(){var nm=q('[name=product_name]'),ds=q('[name=product_description]'),pr=q('[name=product_price]'),pf=q('[name=product_file]'),mp=q('.ss-ap-mp3 textarea'),fl=q('.ss-wm-files'),fv=fmtV();
+  var music=fv==='145',ok={cover:!!cv.querySelector('.pv img'),zip:!!(pf&&pf.files&&pf.files.length)||!!(fl&&fl.querySelector('.ss-fr[data-k=z]:not(.miss)')),mp3:/\.mp3/i.test(mp?mp.value:''),type:!!fv,genre:has(F('genre')),name:!!(nm&&nm.value.trim()&&ds&&ds.value.trim().length>20),price:!!(pr&&+pr.value>0)},n=0,m=0;
+  [].forEach.call(nav.querySelectorAll('button'),function(b,i){var k=b.getAttribute('data-k'),skip=k==='zip'&&music;b.hidden=skip;if(skip)return;m++;if(ok[k])n++;b.classList.toggle('ok',ok[k]);b.querySelector('.d').textContent=ok[k]?'✓':IT[i][1]});
+  nav.querySelector('.n').textContent=n;nav.querySelector('.m').textContent=m;nav.classList.toggle('all',n===m)}
+ /* stick right under whatever is fixed at the top (site header, WP admin bar) */
+ function stick(){var y=0;[].forEach.call(document.querySelectorAll('#wpadminbar,.l-header,header.l-header,#page-header,.ss-gh,header'),function(h){var cs=getComputedStyle(h);if(cs.position==='fixed'||cs.position==='sticky'){var r=h.getBoundingClientRect();if(r.top<=1&&r.bottom>y&&r.bottom<200)y=r.bottom}});nav.style.top=Math.round(y)+'px'}
+ var tq=0;function tf(){if(tq)return;tq=1;requestAnimationFrame(function(){tq=0;stick()})}addEventListener('scroll',tf,{passive:true});addEventListener("resize",tf);stick();
  form.addEventListener('input',function(){requestAnimationFrame(steps)});form.addEventListener('change',function(){requestAnimationFrame(steps)});
  var fl0=q('.ss-wm-files');if(fl0)new MutationObserver(function(){requestAnimationFrame(steps)}).observe(fl0,{childList:true,subtree:true,characterData:true});
  steps();
@@ -334,7 +361,7 @@ function init(){form=document.getElementById('solid-sound-upload-form');if(!form
     every chip of «Content Completeness» takes the creator to its field and lights it up for a moment */
  (function(){var GO={name:'[name=product_name]',format:'.ss-ap-format',genre:'.ss-ap-genre',bpm:'.ss-ap-bpm',key:'.ss-ap-key',description:'[name=product_description]',price:'[name=product_price]',cover:'.ss-ff-c4',zip:'.ss-ff-c1',mp3:'.ss-ff-c1'};
   form.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('.ss-wm-ai .chips span');if(!c)return;var k=c.textContent.replace(/[^a-z0-9]/ig,'').toLowerCase(),sel=GO[k];if(!sel)return;
-   if(window.__ssFFopen)window.__ssFFopen();var t=q(sel);if(!t)return;var box=t.closest('.acf-field')||t.closest('p')||t;
+   if(window.__ssFFopen)window.__ssFFopen(1);var t=q(sel);if(!t)return;var box=t.closest('.acf-field')||t.closest('p')||t;
    setTimeout(function(){box.scrollIntoView({behavior:'smooth',block:'center'});box.classList.add('ss-ff-hl');setTimeout(function(){box.classList.remove('ss-ff-hl')},1800);
     var i=/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)?t:box.querySelector('input:not([type=hidden]),textarea,select');if(i&&!/radio|checkbox|file/.test(i.type))try{i.focus({preventScroll:true})}catch(x){}},80)});
   [].forEach.call(qa('.ss-wm-ai .chips'),function(ch){ch.setAttribute('title','Tap to go to this field')})})();
@@ -342,7 +369,7 @@ function init(){form=document.getElementById('solid-sound-upload-form');if(!form
  form.addEventListener('click',function(e){var li=e.target.closest&&e.target.closest('.acf-taxonomy-field .acf-checkbox-list>li');if(!li||e.target.tagName==='INPUT')return;var i=li.querySelector('input[type=checkbox],input[type=radio]');if(i){e.preventDefault();i.click()}});
  var hint=q('.ss-ds-first');if(hint)hint.textContent='Step 2: check what you are selling (we pick it from your files).';
  /* grab files before the drop zone routes them (capture phase) */
- function seen(list){if(list&&list.length&&window.__ssFFopen)setTimeout(window.__ssFFopen,600);[].forEach.call(list||[],function(f){var n=f.name.toLowerCase();if(f._ssGen||/-preview\.mp3$/i.test(f.name)&&full)return;if(/\.mp3$/.test(n)||/^audio\//.test(f.type)&&!/\.zip$/.test(n)){window.__ssFFmp3=1;done.mp3=false;aiRan=false;readMp3(f)}else if(/\.(zip|rar|7z)$/.test(n)){lastZipName=f.name;done.zip=false;aiRan=false;line('zip','wt','Reading '+f.name+'…');if(!/\.zip$/.test(n)){line('zip','no','RAR/7z cannot be read here — fill DAW and version yourself.');done.zip=true;ai()}else{setTimeout(function(){if(!done.zip){done.zip=true;line('zip','no','Could not read the ZIP here — fill DAW and version yourself.');ai()}},20000)}}else if(/^image\//.test(f.type)){line('cover','ok','Cover: '+f.name);var im=new Image();im.onload=function(){var w=im.naturalWidth,h=im.naturalHeight;chk('cov',w>=1000&&Math.abs(w-h)<=w*0.02,w>=1000&&Math.abs(w-h)<=w*0.02?'Cover '+w+'×'+h+' — good.':'Cover is '+w+'×'+h+' — use a square image, at least 1000×1000, so it looks sharp in the shop.')};im.src=URL.createObjectURL(f)}})}
+ function seen(list){if(list&&list.length&&window.__ssFFopen)setTimeout(function(){window.__ssFFopen(1)},600);[].forEach.call(list||[],function(f){var n=f.name.toLowerCase();if(f._ssGen||/-preview\.mp3$/i.test(f.name)&&full)return;if(/\.mp3$/.test(n)||/^audio\//.test(f.type)&&!/\.zip$/.test(n)){window.__ssFFmp3=1;done.mp3=false;aiRan=false;readMp3(f)}else if(/\.(zip|rar|7z)$/.test(n)){lastZipName=f.name;done.zip=false;aiRan=false;line('zip','wt','Reading '+f.name+'…');if(!/\.zip$/.test(n)){line('zip','no','RAR/7z cannot be read here — fill DAW and version yourself.');done.zip=true;ai()}else{setTimeout(function(){if(!done.zip){done.zip=true;line('zip','no','Could not read the ZIP here — fill DAW and version yourself.');ai()}},20000)}}else if(/^image\//.test(f.type)){line('cover','ok','Cover: '+f.name);var im=new Image();im.onload=function(){var w=im.naturalWidth,h=im.naturalHeight;chk('cov',w>=1000&&Math.abs(w-h)<=w*0.02,w>=1000&&Math.abs(w-h)<=w*0.02?'Cover '+w+'×'+h+' — good.':'Cover is '+w+'×'+h+' — use a square image, at least 1000×1000, so it looks sharp in the shop.')};im.src=URL.createObjectURL(f)}})}
  var multi=q('input[type=file][multiple]');
  function isFull(f){return /\.(wav|aiff?|flac)$/i.test(f.name)}
  function reroute(list,e){var full=[].filter.call(list,isFull);if(!full.length||!multi)return false;e.stopPropagation();e.preventDefault();var rest=[].filter.call(list,function(f){return !isFull(f)});

@@ -2017,12 +2017,26 @@ if(window.jQuery)jQuery(form).on('change','.ss-ap-format select',apply);
 /* files: one drop zone routes cover / project / demo */
 function setFiles(input,f){try{var dt=new DataTransfer();dt.items.add(f);input.files=dt.files;input.dispatchEvent(new Event('change',{bubbles:true}))}catch(e){}}
 var st={c:'',z:'',m:''};
-function showFiles(){var h='';if(img&&img.files.length){h+='<div>🖼 Cover: <img src="'+URL.createObjectURL(img.files[0])+'" alt=""> '+img.files[0].name+'</div>'}if(file&&file.files.length)h+='<div>📦 Project: '+file.files[0].name+' ('+(file.files[0].size/1048576).toFixed(1)+' MB)</div>';if(st.m)h+='<div>🎵 Demo: '+st.m+'</div>';files.innerHTML=h;drop.querySelector('.c').classList.toggle('ok',!!(img&&img.files.length));drop.querySelector('.z').classList.toggle('ok',!!(file&&file.files.length));drop.querySelector('.m').classList.toggle('ok',/\.mp3/i.test(mp3Val()));ss()}
+/* owner 08.12: every uploaded file in its own row with «Replace» / «Remove»; what is still missing shows as a dashed row with «Add» */
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function row(k,ic,lab,inner,has){return '<div class="ss-fr'+(has?'':' miss')+'" data-k="'+k+'">'+ic+' <span class="nm"><b>'+lab+':</b>'+(has?inner:'not added yet')+'</span>'+(has?'<button type="button" data-a="rep">Replace</button><button type="button" class="rm" data-a="rm">Remove</button>':'<button type="button" data-a="add">Add</button>')+'</div>'}
+function showFiles(){var h='',hc=!!(img&&img.files.length),hz=!!(file&&file.files.length),hm=!!st.m;
+ h+=row('c',hc?'<img src="'+URL.createObjectURL(img.files[0])+'" alt="">':'🖼','Cover',hc?esc(img.files[0].name):'',hc);
+ h+=row('z','📦','Project',hz?esc(file.files[0].name)+' ('+(file.files[0].size/1048576).toFixed(1)+' MB)':'',hz);
+ h+=row('m','🎵','Demo',hm?st.m:'',hm);
+ files.innerHTML=(hc||hz||hm)?h:'';drop.querySelector('.c').classList.toggle('ok',!!(img&&img.files.length));drop.querySelector('.z').classList.toggle('ok',!!(file&&file.files.length));drop.querySelector('.m').classList.toggle('ok',/\.mp3/i.test(mp3Val()));ss()}
 var nonce=null;function getNonce(){if(nonce)return Promise.resolve(nonce);return fetch('/wp-admin/admin-ajax.php?action=rest-nonce',{credentials:'same-origin'}).then(function(r){return r.text()}).then(function(t){nonce=t.trim();return nonce})}
 function setMp3(url){var w=q('.ss-ap-mp3 textarea');var v='[audio mp3="'+url+'"][/audio]';if(!w)return;if(window.tinymce&&tinymce.get(w.id))tinymce.get(w.id).setContent(v);w.value=v}
 function uploadMp3(f){st.m='uploading '+f.name+'…';showFiles();getNonce().then(function(n){return fetch('/wp-json/wp/v2/media',{method:'POST',credentials:'same-origin',headers:{'X-WP-Nonce':n,'Content-Disposition':'attachment; filename="'+f.name.replace(/[^\w.\-]+/g,'_')+'"','Content-Type':f.type||'audio/mpeg'},body:f})}).then(function(r){return r.json()}).then(function(j){if(j&&j.source_url){setMp3(j.source_url);st.m=f.name+' <audio controls preload="none" src="'+j.source_url+'"></audio>'}else{st.m='upload failed: '+((j&&j.message)||'error')+'. Use the media library link below.'}showFiles()}).catch(function(){st.m='upload failed. Use the media library link below.';showFiles()})}
 function route(list){[].forEach.call(list,function(f){var n=f.name.toLowerCase();if(/^image\//.test(f.type)){setFiles(img,f)}else if(/\.mp3$/.test(n)){uploadMp3(f)}else{setFiles(file,f)}});showFiles()}
-drop.onclick=function(){multi.click()};multi.onchange=function(){route(multi.files);multi.value=''};
+drop.onclick=function(){multi.click()};multi.onchange=function(){route(multi.files);multi.value='';multi.accept=ACC};
+var ACC=multi.accept,AK={c:'image/*',z:'.zip,.rar,.7z',m:'audio/*,.mp3,.wav,.aif,.aiff,.flac'};
+files.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button[data-a]');if(!b)return;e.preventDefault();var r=b.closest('.ss-fr'),k=r.getAttribute('data-k'),a=b.getAttribute('data-a');
+ if(a==='rm'){if(k==='c'&&img){img.value='';var pv=q('.ss-ff-cov .pv');if(pv)pv.innerHTML='<span>No cover yet</span>';var up=q('.ss-ff-up');if(up)up.textContent='Upload your cover'}
+  else if(k==='z'&&file){file.value='';file.dispatchEvent(new Event('change',{bubbles:true}))}
+  else if(k==='m'){st.m='';var w=q('.ss-ap-mp3 textarea');if(w){if(window.tinymce&&tinymce.get(w.id))tinymce.get(w.id).setContent('');w.value=''}}
+  showFiles();return}
+ multi.accept=AK[k]||ACC;multi.click()});
 ['dragenter','dragover'].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.add('over')})});
 ['dragleave','drop'].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.remove('over')})});
 drop.addEventListener('drop',function(e){if(e.dataTransfer&&e.dataTransfer.files)route(e.dataTransfer.files)});
