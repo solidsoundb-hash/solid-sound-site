@@ -347,6 +347,7 @@ function ss_cr_author_mail( $post, $subject, $body ) {
 add_action( 'transition_post_status', function ( $new, $old, $post ) {
 	if ( 'pending' !== $new || 'pending' === $old || 'product' !== $post->post_type ) return;
 	if ( ! function_exists( 'ss_tg_api' ) || ! function_exists( 'ss_tg_target' ) ) return;
+	if ( ! empty( $GLOBALS['ss_tr_pub'][ $post->ID ] ) ) return; /* trusted creator: published at once, no review card (trusted.php) */
 	$t = ss_tg_target(); if ( empty( $t['chat'] ) ) return;
 	$id = $post->ID; $u = get_userdata( (int) $post->post_author );
 	$p = function_exists( 'wc_get_product' ) ? wc_get_product( $id ) : null;
