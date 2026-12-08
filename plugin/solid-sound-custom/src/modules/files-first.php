@@ -29,6 +29,7 @@ add_action( 'wp_footer', function () {
 #ss-ff-st .ok:before{content:"✓ ";color:#34D399;font-weight:800}#ss-ff-st .wt:before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;border:2px solid #334155;border-top-color:#F59E0B;border-radius:50%;animation:ssff 1s linear infinite;vertical-align:-2px}
 #solid-sound-upload-form .ss-ff-go{animation:ssffgo 1.6s ease-in-out 3}@keyframes ssffgo{50%{box-shadow:0 0 0 6px rgba(245,158,11,.35)}}
 #ss-ff-st .warn{color:#FDE68A}#ss-ff-st .warn:before{content:"⚠ ";color:#F59E0B}
+.ss-wm-sw{display:flex;align-items:flex-start;gap:8px;margin:2px 0 10px;color:#CBD5E1;font-size:13.5px;line-height:1.4;cursor:pointer}.ss-wm-sw input{margin-top:2px;accent-color:#F59E0B;width:16px;height:16px;flex:none}
 #ss-ff-pv{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 0}#ss-ff-pv audio{height:34px;max-width:100%}#ss-ff-pv button{height:32px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:#1A2540;color:#fff;font:600 13px "Exo 2",sans-serif;cursor:pointer}
 #ss-ff-st .no:before{content:"– ";color:#64748B}@keyframes ssff{to{transform:rotate(360deg)}}
 #solid-sound-upload-form .ss-ff-auto>.acf-label label:after,#solid-sound-upload-form p.ss-ff-auto .ss-wm-l:after{content:"auto";margin-left:8px;padding:1px 7px;border-radius:6px;background:rgba(52,211,153,.14);color:#34D399;font:700 11px "Exo 2",sans-serif;vertical-align:2px}
@@ -157,6 +158,8 @@ html.ss-lite #solid-sound-upload-form .ss-ff-steps{box-shadow:none}
 </style>
 <script id="ss-ff-js">(function(){
 var FF3=<?php echo get_option( 'ss_ff3_on' ) ? 'true' : 'false'; ?>,AJAX=<?php echo wp_json_encode( admin_url( 'admin-ajax.php' ) ); ?>,N=<?php echo wp_json_encode( wp_create_nonce( 'ss_aic' ) ); ?>;
+/* (08.12.2026 owner: «водяной знак Solid Sound на треки автоматически») one file on the server — replace it to change the voice; or option ss_wm_url. Off for everyone: option ss_wm_off */
+var WMURL=<?php echo wp_json_encode( get_option( 'ss_wm_off' ) ? '' : ( get_option( 'ss_wm_url' ) ?: content_url( '/plugins/solid-sound-custom/build/media/watermark/ss-watermark.mp3' ) ) ); ?>;
 var form,st,facts={},done={zip:false,mp3:false},aiRan=false,lastZipName='';
 function q(s,r){return (r||form).querySelector(s)}function qa(s,r){return [].slice.call((r||form).querySelectorAll(s))}
 function F(n){return q('.ss-ap-'+n)}
@@ -217,6 +220,21 @@ function readMp3(f){line('mp3','wt','Listening to '+f.name+'…');
 var LAME='https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js',lameP=null;
 function lame(){return lameP||(lameP=new Promise(function(ok,no){var sc=document.createElement('script');sc.src=LAME;sc.onload=function(){ok(window.lamejs)};sc.onerror=no;document.head.appendChild(sc)}))}
 var full=null;
+/* ---------- watermark: the «Solid Sound» voice at 0:05, then every 20 s (voice 0.9, track 0.85 under it) ---------- */
+var wmP={};function wmOn(){var c=document.getElementById('ss-wm-on');return !!WMURL&&(!c||c.checked)}
+function wmVoice(sr){return wmP[sr]||(wmP[sr]=fetch(WMURL).then(function(r){return r.arrayBuffer()}).then(function(ab){var C=window.AudioContext||window.webkitAudioContext,ctx;try{ctx=new C({sampleRate:sr})}catch(e){ctx=new C()}return ctx.decodeAudioData(ab).then(function(b){ctx.close&&ctx.close();
+ var v=b.getChannelData(0),k=b.sampleRate/sr;if(k===1)return v;var o=new Float32Array(Math.floor(v.length/k));for(var i=0;i<o.length;i++)o[i]=v[Math.floor(i*k)];return o})}).catch(function(){wmP[sr]=null;return null}))}
+function wmAt(v,t,sr){if(!v)return null;var k=t-5*sr;if(k<0)return null;var i=k%(20*sr);return i<v.length?v[i]:null}
+function encMp3(lj,v,sr,n,get){var enc=new lj.Mp3Encoder(2,sr,192),out=[],B=1152,l=new Int16Array(B),r=new Int16Array(B),lr=[0,0];
+ for(var p=0;p<n;p+=B){var m=Math.min(B,n-p);if(m<B){l=new Int16Array(m);r=new Int16Array(m)}for(var j=0;j<m;j++){var t=p+j;get(t,lr);var w=wmAt(v,t,sr);if(w!==null){lr[0]=lr[0]*0.85+w*0.9;lr[1]=lr[1]*0.85+w*0.9}l[j]=Math.max(-32768,Math.min(32767,lr[0]*32767));r[j]=Math.max(-32768,Math.min(32767,lr[1]*32767))}var mp=enc.encodeBuffer(l,r);if(mp.length)out.push(new Uint8Array(mp))}
+ var end=enc.flush();if(end.length)out.push(new Uint8Array(end));return out}
+/* an MP3 demo the creator made: the whole file gets the watermark (same length), then goes to the upload list */
+function wmMp3(f){line('wm','wt','Adding the Solid Sound watermark to '+f.name+'…');
+ return f.arrayBuffer().then(function(ab){var C=window.AudioContext||window.webkitAudioContext;var ctx=new C();return ctx.decodeAudioData(ab).then(function(b){ctx.close&&ctx.close();return b})}).then(function(buf){
+  var sr=buf.sampleRate,c0=buf.getChannelData(0),c1=buf.numberOfChannels>1?buf.getChannelData(1):c0;readMp3Buf(buf,f);
+  return Promise.all([lame(),wmVoice(sr)]).then(function(a){if(!a[1])throw 0;var out=encMp3(a[0],a[1],sr,c0.length,function(t,lr){lr[0]=c0[t];lr[1]=c1[t]});
+   var nm=f.name.replace(/\.mp3$/i,'')+'-wm.mp3',file=new File(out,nm,{type:'audio/mpeg'});file._ssGen=1;return file})}).then(function(file){line('wm','ok','Watermark added: «Solid Sound» at 0:05 and every 20 s.');return file})
+ .catch(function(){line('wm','no','Could not add the watermark here — the demo is uploaded as it is.');return f})}
 function makePreview(f,shift){line('mp3','wt','Making a 75-second preview from '+f.name+'…');
  (full&&full.f===f?Promise.resolve(full.buf):f.arrayBuffer().then(function(ab){var C=window.AudioContext||window.webkitAudioContext;var ctx=new C();return ctx.decodeAudioData(ab).then(function(b){ctx.close&&ctx.close();return b})})).then(function(buf){
   if(!full||full.f!==f){full={f:f,buf:buf,start:null};offerName(f.name,'mp3');readMp3Buf(buf,f)}
@@ -226,13 +244,12 @@ function makePreview(f,shift){line('mp3','wt','Making a 75-second preview from '
   full.start=Math.max(0,Math.min(Math.max(0,dur-L),full.start+(shift||0)));
   var a0=Math.floor(full.start*sr),n=Math.min(Math.floor(L*sr),c0.length-a0),pk=0;for(var i=0;i<n;i++)pk=Math.max(pk,Math.abs(c0[a0+i]),Math.abs(c1[a0+i]));
   var g=Math.min(2,0.89/(pk||1)),fi=1.5*sr,fo=3*sr;
-  return lame().then(function(lj){var enc=new lj.Mp3Encoder(2,sr,192),out=[],B=1152,l=new Int16Array(B),r=new Int16Array(B);
-   for(var p=0;p<n;p+=B){var m=Math.min(B,n-p);if(m<B){l=new Int16Array(m);r=new Int16Array(m)}for(var j=0;j<m;j++){var t=p+j,fade=Math.min(1,t/fi,(n-t)/fo),vl=c0[a0+t]*g*fade,vr=c1[a0+t]*g*fade;l[j]=Math.max(-32768,Math.min(32767,vl*32767));r[j]=Math.max(-32768,Math.min(32767,vr*32767))}var mp=enc.encodeBuffer(l,r);if(mp.length)out.push(new Uint8Array(mp))}
-   var end=enc.flush();if(end.length)out.push(new Uint8Array(end));
+  return Promise.all([lame(),wmOn()?wmVoice(sr):null]).then(function(a){var lj=a[0],v=a[1];
+   var out=encMp3(lj,v,sr,n,function(t,lr){var fade=Math.min(1,t/fi,(n-t)/fo);lr[0]=c0[a0+t]*g*fade;lr[1]=c1[a0+t]*g*fade});
    var nm=(cleanName(f.name)||'preview').replace(/[^\w\-]+/g,'-')+'-preview.mp3',file=new File(out,nm,{type:'audio/mpeg'});file._ssGen=1;
    if(multi){var dt=new DataTransfer();dt.items.add(file);multi._ssff=1;multi.files=dt.files;multi.dispatchEvent(new Event('change',{bubbles:true}));multi._ssff=0}
    var mm=function(x){return Math.floor(x/60)+':'+('0'+Math.floor(x%60)).slice(-2)};
-   line('mp3','ok','Preview made from your track: '+mm(full.start)+'–'+mm(full.start+n/sr)+', clean level, soft start and end.');
+   line('mp3','ok','Preview made from your track: '+mm(full.start)+'–'+mm(full.start+n/sr)+', clean level, soft start and end'+(v?', Solid Sound watermark.':'.'));
    var li=st.querySelector('[data-k=mp3]'),box=document.getElementById('ss-ff-pv');if(!box){box=document.createElement('div');box.id='ss-ff-pv';li.appendChild(box)}
    box.innerHTML='';var au=document.createElement('audio');au.controls=true;au.src=URL.createObjectURL(file);box.appendChild(au);
    [['◀ 15 s earlier',-15],['15 s later ▶',15]].forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x[0];b.onclick=function(){makePreview(f,x[1])};box.appendChild(b)})})
@@ -265,6 +282,8 @@ document.addEventListener('ss:zip',function(e){var x=e.detail,es=x.entries||[],n
 /* ---------- AI: genres, moods, tags, then the description ---------- */
 function labels(n){var w=F(n);if(!w)return [];var a=qa('input[type=checkbox],input[type=radio]',w).map(function(i){var l=i.closest('label');return (l?l.textContent:'').trim()});var s=q('select',w);if(s)a=a.concat([].map.call(s.options,function(o){return o.value?o.textContent.trim():''}));return a.filter(Boolean)}
 function ai(){if(aiRan||!(done.zip||done.mp3))return;if(!done.zip&&lastZipName)return;if(!done.mp3&&window.__ssFFmp3)return;aiRan=true;
+ /* (08.12 owner) only a track, no ZIP → it is Music */
+ if(!lastZipName&&done.mp3&&!qa('input:checked',F('format')||form).length&&pick('format',function(t){return /music/.test(t)}))line('fmt','ok','Type: Music (a track without a project ZIP).');
  line('ai','wt','AI is choosing genre, mood and tags…');
  var f=window.ssAicFacts?window.ssAicFacts(form):{};for(var k in facts)if(!f[k])f[k]=facts[k];if(lastZipName)f.zip_name=lastZipName;
  var o={genre:labels('genre'),mood:labels('mood'),tag:labels('tag')};var fd=new FormData();fd.append('action','ss_aic_tags');fd.append('n',N);fd.append('f',JSON.stringify(f));fd.append('o',JSON.stringify(o));
@@ -371,8 +390,13 @@ function init(){form=document.getElementById('solid-sound-upload-form');if(!form
  /* grab files before the drop zone routes them (capture phase) */
  function seen(list){if(list&&list.length&&window.__ssFFopen)setTimeout(function(){window.__ssFFopen(1)},600);[].forEach.call(list||[],function(f){var n=f.name.toLowerCase();if(f._ssGen||/-preview\.mp3$/i.test(f.name)&&full)return;if(/\.mp3$/.test(n)||/^audio\//.test(f.type)&&!/\.zip$/.test(n)){window.__ssFFmp3=1;done.mp3=false;aiRan=false;readMp3(f)}else if(/\.(zip|rar|7z)$/.test(n)){lastZipName=f.name;done.zip=false;aiRan=false;line('zip','wt','Reading '+f.name+'…');if(!/\.zip$/.test(n)){line('zip','no','RAR/7z cannot be read here — fill DAW and version yourself.');done.zip=true;ai()}else{setTimeout(function(){if(!done.zip){done.zip=true;line('zip','no','Could not read the ZIP here — fill DAW and version yourself.');ai()}},20000)}}else if(/^image\//.test(f.type)){line('cover','ok','Cover: '+f.name);var im=new Image();im.onload=function(){var w=im.naturalWidth,h=im.naturalHeight;chk('cov',w>=1000&&Math.abs(w-h)<=w*0.02,w>=1000&&Math.abs(w-h)<=w*0.02?'Cover '+w+'×'+h+' — good.':'Cover is '+w+'×'+h+' — use a square image, at least 1000×1000, so it looks sharp in the shop.')};im.src=URL.createObjectURL(f)}})}
  var multi=q('input[type=file][multiple]');
+ /* watermark switch under the drop zone: on by default, the creator can turn it off */
+ if(WMURL&&drop&&!document.getElementById('ss-wm-on')){var wl=document.createElement('label');wl.className='ss-wm-sw';wl.innerHTML='<input type="checkbox" id="ss-wm-on" checked> Add the «Solid Sound» voice watermark to the demo (recommended — protects your track from being copied)';drop.insertAdjacentElement('afterend',wl)}
  function isFull(f){return /\.(wav|aiff?|flac)$/i.test(f.name)}
- function reroute(list,e){var full=[].filter.call(list,isFull);if(!full.length||!multi)return false;e.stopPropagation();e.preventDefault();var rest=[].filter.call(list,function(f){return !isFull(f)});
+ function isMp3(f){return !f._ssGen&&/\.mp3$/i.test(f.name)&&wmOn()}
+ function reroute(list,e){var full=[].filter.call(list,isFull),mp=[].filter.call(list,isMp3);if(!(full.length||mp.length)||!multi)return false;e.stopPropagation();e.preventDefault();var rest=[].filter.call(list,function(f){return !isFull(f)&&!isMp3(f)});
+  if(!full.length&&mp.length){if(window.__ssFFopen)setTimeout(function(){window.__ssFFopen(1)},600);window.__ssFFmp3=1;done.mp3=false;aiRan=false;offerName(mp[0].name,'mp3');
+   Promise.all(mp.map(wmMp3)).then(function(fs){var dt=new DataTransfer();rest.concat(fs).forEach(function(f){dt.items.add(f)});multi._ssff=1;multi.files=dt.files;multi.dispatchEvent(new Event('change',{bubbles:true}));multi._ssff=0});return true}
   if(rest.length){var dt=new DataTransfer();rest.forEach(function(f){dt.items.add(f)});multi._ssff=1;multi.files=dt.files;multi.dispatchEvent(new Event('change',{bubbles:true}));multi._ssff=0}
   makePreview(full[0],0);return true}
  document.addEventListener('change',function(e){var t=e.target;if(!t||t.type!=='file'||!form.contains(t)||t.name==='product_file'||t.name==='product_image')return;if(t._ssff){seen(t.files);return}if(!reroute(t.files,e))seen(t.files)},true);
