@@ -480,3 +480,4 @@
 2026-12-08T11:57:37Z Лёгкий сервер (повтор после автоотката от чужой 508) + robots.txt файлом: фоновые задачи на ночь, Action Scheduler 1 пакет, Heartbeat выкл на витрине, запрет SEO-краулеров. Выкл. ss_light_off. Откат: revert
 2026-12-08T12:01:37Z Блок ботов на сервере (.htaccess сверху: пустой UA/HeadlessChrome/скрипты → 403; ботам закрыты ?add-to-cart, ?orderby, ?filter_, ?s, ?wc-ajax; вебхуки и вход не тронуты; копия .htaccess.ss-bak, выкл. ss_light_off). Откат: revert
 2026-12-08T12:06:18Z Фоновые задачи AI Engine и Jetpack раз в 15 мин вместо каждой минуты; диагностика WP Super Cache (опция ss_wpsc_diag). Выкл. ss_light_off. Откат: revert
+2026-12-08T18:20:05Z WP-cron больше не запускается с запросов посетителей (робот wp-cron.yml раз в 15 мин, страховка 30 мин), favicon.ico файлом. Выкл. ss_light_off. Откат: revert
