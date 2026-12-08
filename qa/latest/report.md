@@ -1,185 +1,124 @@
-# Автотестировщик — отчёт 2026-12-08 06:49 UTC (ежедневная проверка)
+# Автотестировщик — отчёт 2026-12-08 08:56 UTC (полная проверка)
 
-Проверено: страниц 42, кнопок 138, кнопок звука 15, файлов звука 20, ссылок 150. Время: 29 мин.
-Переводы не проверялись (владелец 17.11: сначала сайт на английском) — пропущено замечаний: 29.
-Найдено: 🔴 Критично 0 · 🟠 Важно 6 · 🟡 Мелочь 13 · ⚪ Проверить глазами 3
+Проверено: страниц 98, кнопок 564, кнопок звука 54, файлов звука 35, ссылок 1152, роботов 23, плюс-проверок (Safari/Firefox, клавиатура, хаос, вчера↔сегодня, экраны) 106. Время: 63 мин.
+Переводы не проверялись (владелец 17.11: сначала сайт на английском) — пропущено замечаний: 50.
+Найдено: 🔴 Критично 0 · 🟠 Важно 12 · 🟡 Мелочь 0 · ⚪ Проверить глазами 4
 
 Для Claude: каждый пункт — задача. Исправить → выложить → бот перепроверит сам. Пункты «Проверить глазами» — возможные ложные срабатывания, решать по скриншоту.
 
-## 🟠 Важно (6)
+## 🟠 Важно (12)
 
-### 1. На странице нет общего меню сайта
-- **Где:** https://solid-sound.net/en/all-products/ (компьютер)
-- **Шаги:** 1) Открыть https://solid-sound.net/en/all-products/
-- **Ожидалось:** Сверху меню как на остальных страницах
-- **На деле:** Меню нет
-- **Скриншот:** [shots/002.jpg](shots/002.jpg)
-
-### 2. ↩ вернулся после исправления: Нет заголовка страницы (title) или он слишком длинный/короткий
-- **Где:** https://solid-sound.net/en/all-products/ (компьютер)
-- **Шаги:** 1) Открыть https://solid-sound.net/en/all-products/ (компьютер)
-- **Ожидалось:** title 15–65 символов, свой у каждой страницы.
-- **На деле:** Сейчас: «» (0 симв.). Почему важно: Заголовок — первая строка в выдаче Google. Пустой/обрезанный = меньше кликов.
-- **Скриншот:** [shots/003.jpg](shots/003.jpg)
-
-### 3. ↩ вернулся после исправления: Нет описания страницы (meta description)
-- **Где:** https://solid-sound.net/en/all-products/ (компьютер)
-- **Шаги:** 1) Открыть https://solid-sound.net/en/all-products/ (компьютер)
-- **Ожидалось:** Описание 70–160 символов.
-- **На деле:** Описания нет. Почему важно: Google сам вырезает кусок текста — часто неудачный.
-- **Скриншот:** [shots/004.jpg](shots/004.jpg)
-
-### 4. Нет главного заголовка H1 или их несколько — 📏 правило: на каждой странице ровно один видимый H1 (скрытый в HTML не считается)
-- **Где:** https://solid-sound.net/en/all-products/ (компьютер)
-- **Шаги:** 1) Открыть https://solid-sound.net/en/all-products/ (компьютер)
-- **Ожидалось:** Ровно один видимый H1.
-- **На деле:** Видимых H1: 0. Почему важно: Google и экранные дикторы по H1 понимают, о чём страница.
-- **Скриншот:** [shots/005.jpg](shots/005.jpg)
-
-### 5. ↩ вернулся после исправления: Нет картинки/заголовка для превью в соцсетях (og:image, og:title)
-- **Где:** https://solid-sound.net/en/all-products/ (компьютер)
-- **Шаги:** 1) Открыть https://solid-sound.net/en/all-products/ (компьютер)
-- **Ожидалось:** og:title + og:image 1200×630.
-- **На деле:** og:title: нет, og:image: нет. Почему важно: Ссылка в Telegram/Facebook/Instagram без картинки — по ней почти не кликают.
-- **Скриншот:** [shots/006.jpg](shots/006.jpg)
-
-### 6. ↩ вернулся после исправления: Страница весит больше 3 МБ
-- **Где:** https://solid-sound.net/en/my-account/edit-account/ (компьютер)
-- **Шаги:** 1) Открыть https://solid-sound.net/en/my-account/edit-account/ (компьютер)
-- **Ожидалось:** Смотреть, что самое тяжёлое.
-- **На деле:** Скачано 3.1 МБ. Почему важно: На 3G/4G в дороге — долго и дорого.
-- **Скриншот:** [shots/032.jpg](shots/032.jpg)
-
-## 🟡 Мелочь (13)
-
-### 7. Меню на UA (компьютер) частично не переведено
-- **Где:** https://solid-sound.net/ua/ (компьютер)
-- **Шаги:** 1) Открыть https://solid-sound.net/ua/
-- **Ожидалось:** Все пункты меню на UA
-- **На деле:** На английском: Ableton Live
-- **Скриншот:** [shots/017.jpg](shots/017.jpg)
-
-### 8. Меню на DE (компьютер) частично не переведено
-- **Где:** https://solid-sound.net/de/ (компьютер)
-- **Шаги:** 1) Открыть https://solid-sound.net/de/
-- **Ожидалось:** Все пункты меню на DE
-- **На деле:** На английском: Templates, Presets, Ableton Live, Forum
-- **Скриншот:** [shots/019.jpg](shots/019.jpg)
-
-### 9. Меню на DE (телефон) частично не переведено
-- **Где:** https://solid-sound.net/de/ (телефон)
-- **Шаги:** 1) Открыть https://solid-sound.net/de/
-- **Ожидалось:** Все пункты меню на DE
-- **На деле:** На английском: Shop, Studio
-- **Скриншот:** [shots/020.jpg](shots/020.jpg)
-
-### 10. Меню на FR (компьютер) частично не переведено
-- **Где:** https://solid-sound.net/fr/ (компьютер)
-- **Шаги:** 1) Открыть https://solid-sound.net/fr/
-- **Ожидалось:** Все пункты меню на FR
-- **На деле:** На английском: Templates, Presets, Services, Ableton Live, Forum
-- **Скриншот:** [shots/022.jpg](shots/022.jpg)
-
-### 11. Меню на FR (телефон) частично не переведено
-- **Где:** https://solid-sound.net/fr/ (телефон)
-- **Шаги:** 1) Открыть https://solid-sound.net/fr/
-- **Ожидалось:** Все пункты меню на FR
-- **На деле:** На английском: Studio
-- **Скриншот:** [shots/023.jpg](shots/023.jpg)
-
-### 12. Меню на PT (компьютер) частично не переведено
-- **Где:** https://solid-sound.net/pt/ (компьютер)
-- **Шаги:** 1) Открыть https://solid-sound.net/pt/
-- **Ожидалось:** Все пункты меню на PT
-- **На деле:** На английском: Templates, Presets, Ableton Live
-- **Скриншот:** [shots/025.jpg](shots/025.jpg)
-
-### 13. Меню на ES (компьютер) частично не переведено
-- **Где:** https://solid-sound.net/es/ (компьютер)
-- **Шаги:** 1) Открыть https://solid-sound.net/es/
-- **Ожидалось:** Все пункты меню на ES
-- **На деле:** На английском: Presets, Ableton Live, Contact Us
-- **Скриншот:** [shots/027.jpg](shots/027.jpg)
-
-### 14. Меню на IT (компьютер) частично не переведено
-- **Где:** https://solid-sound.net/it/ (компьютер)
-- **Шаги:** 1) Открыть https://solid-sound.net/it/
-- **Ожидалось:** Все пункты меню на IT
-- **На деле:** На английском: Home, Ableton Live, Forum, Contact Us
-- **Скриншот:** [shots/029.jpg](shots/029.jpg)
-
-### 15. Меню на IT (телефон) частично не переведено
-- **Где:** https://solid-sound.net/it/ (телефон)
-- **Шаги:** 1) Открыть https://solid-sound.net/it/
-- **Ожидалось:** Все пункты меню на IT
-- **На деле:** На английском: Home, Studio
-- **Скриншот:** [shots/030.jpg](shots/030.jpg)
-
-### 16. Одинаковые id у разных элементов
-- **Где:** https://solid-sound.net/en/sell/, https://solid-sound.net/en/my-account/, https://solid-sound.net/en/my-account/edit-account/ (компьютер, телефон)
-- **Шаги:** 1) Открыть https://solid-sound.net/en/sell/ (компьютер) 2) Где: terms
-- **Ожидалось:** Уникальные id.
-- **На деле:** Почему важно: Кнопки, якоря и подписи полей начинают работать не с тем элементом.
-- **Скриншот:** [shots/014.jpg](shots/014.jpg)
-
-### 17. Кнопки/ссылки слишком маленькие для пальца
-- **Где:** https://solid-sound.net/forum/, https://solid-sound.net/en/my-account/ (Samsung A31, телефон)
-- **Шаги:** 1) Открыть https://solid-sound.net/forum/ (Samsung A31) 2) Где: a «Forums» 18×13; a «Unread Posts» 90×14; a «Forums RSS Feed» 59×14; a «Topics RSS Feed» 50×14
+### 1. Кнопки/ссылки слишком маленькие для пальца (висит 16 проверок подряд)
+- **Где:** https://solid-sound.net/en/forum/, https://solid-sound.net/en/wiki/record-clean-vocals-at-home/, https://solid-sound.net/forum/, https://solid-sound.net/en/my-account/ (телефон, Samsung A31)
+- **Шаги:** 1) Открыть https://solid-sound.net/en/forum/ (телефон) 2) Где: a «Forums» 18×13
 - **Ожидалось:** Увеличить зону нажатия (padding).
 - **На деле:** Почему важно: Промахиваются и жмут соседнюю кнопку. Норма — 44×44 px (Apple), 48 px (Google).
-- **Скриншот:** [shots/015.jpg](shots/015.jpg)
+- **Скриншот:** [shots/11_002.jpg](shots/11_002.jpg)
 
-### 18. Картинки без размеров — страница «прыгает» при загрузке
-- **Где:** https://solid-sound.net/product/infinity/ (компьютер)
-- **Шаги:** 1) Открыть https://solid-sound.net/product/infinity/ (компьютер) 2) Где: hqdefault.jpg
-- **Ожидалось:** width/height или aspect-ratio.
-- **На деле:** Почему важно: Пока грузится картинка, текст и кнопки съезжают — промахи, плохая оценка Google (CLS).
-- **Скриншот:** [shots/010.jpg](shots/010.jpg)
+### 2. Одинаковые id у разных элементов (висит 16 проверок подряд)
+- **Где:** https://solid-sound.net/en/free-demo-feedback/, https://solid-sound.net/en/sell/, https://solid-sound.net/en/my-account/, https://solid-sound.net/en/my-account/edit-account/ (компьютер, телефон)
+- **Шаги:** 1) Открыть https://solid-sound.net/en/free-demo-feedback/ (компьютер) 2) Где: contact
+- **Ожидалось:** Уникальные id.
+- **На деле:** Почему важно: Кнопки, якоря и подписи полей начинают работать не с тем элементом.
+- **Скриншот:** [shots/12_004.jpg](shots/12_004.jpg)
 
-### 19. Скрипты в <head> без defer/async — тормозят показ страницы
+### 3. Скрипты в <head> без defer/async — тормозят показ страницы (висит 16 проверок подряд)
 - **Где:** https://solid-sound.net/en/my-account/edit-account/ (компьютер, телефон)
 - **Шаги:** 1) Открыть https://solid-sound.net/en/my-account/edit-account/ (компьютер) 2) Где: https://solid-sound.net/wp-includes/js/zxcvbn-async.min.js; https://solid-sound.net/wp-includes/js/dist/hooks.min.js; https://solid-sound.net/wp-includes/js/dist/i18n.min.js; https://solid-sound.net/wp-admin/js/password-strength-meter.min.js
 - **Ожидалось:** defer (правило проекта в CLAUDE.md).
 - **На деле:** Почему важно: Браузер ждёт скачивания скрипта, страница белая.
-- **Скриншот:** [shots/031.jpg](shots/031.jpg)
+- **Скриншот:** [shots/19_003.jpg](shots/19_003.jpg)
 
-## ⚪ Проверить глазами (3)
+### 4. ↩ вернулся после исправления: Круглая кнопка-значок «Watch video» — нужна ли квадратная со скруглёнными углами?
+- **Где:** https://solid-sound.net/en/templates/, https://solid-sound.net/en/presets/ (компьютер, телефон)
+- **Шаги:** 1) Открыть https://solid-sound.net/en/templates/
+- **Ожидалось:** Квадратная кнопка со скруглёнными углами 8–12px
+- **На деле:** Круг (радиус 50px, размер 30px)
+- **Скриншот:** [shots/16_002.jpg](shots/16_002.jpg)
 
-### 20. Круглая кнопка-значок «+» — нужна ли квадратная со скруглёнными углами?
-- **Где:** https://solid-sound.net/en/all-products/, https://solid-sound.net/product/infinity/ (телефон, компьютер, Samsung A31)
+### 5. ↩ вернулся после исправления: Ошибка в коде страницы (JavaScript)
+- **Где:** https://solid-sound.net/en/wiki/mixing-vs-mastering/ (компьютер)
+- **Шаги:** 1) Открыть https://solid-sound.net/en/wiki/mixing-vs-mastering/ 2) Посмотреть консоль браузера
+- **Ожидалось:** Без ошибок
+- **На деле:** console: Permissions policy violation: compute-pressure is not allowed in this document.
+
+### 6. ↩ вернулся после исправления: Превью «01-Before.mp3» начинается с тишины (4.4 с)
+- **Где:** https://solid-sound.net/en/all-products/ (звук)
+- **Шаги:** 1) Открыть https://solid-sound.net/en/all-products/ 2) Нажать ▶ у трека «01-Before.mp3»
+- **Ожидалось:** Музыка с первой секунды — покупатель слушает 2–3 секунды
+- **На деле:** Первые 4.4 с тишина
+
+### 7. ↩ вернулся после исправления: Ошибка скрипта в Safari iPhone: «ResizeObserver loop completed with undelivered notifications.»
+- **Где:** https://solid-sound.net/en/ (Safari iPhone)
+- **Шаги:** 1) Открыть https://solid-sound.net/en/ (Safari iPhone)
+- **Ожидалось:** Без ошибок скриптов
+- **На деле:** ResizeObserver loop completed with undelivered notifications.
+- **Скриншот:** [shots/21_001_webkit_en_.jpg](shots/21_001_webkit_en_.jpg)
+
+### 8. ↩ вернулся после исправления: Ошибка скрипта в Firefox ПК: «[JavaScript Error: "Cookie “_fbp” has been rejected for invalid domain»
+- **Где:** https://solid-sound.net/en/ (Firefox ПК)
+- **Шаги:** 1) Открыть https://solid-sound.net/en/ (Firefox ПК)
+- **Ожидалось:** Без ошибок скриптов
+- **На деле:** [JavaScript Error: "Cookie “_fbp” has been rejected for invalid domain." {file: "https://solid-sound.net/en/" line: 0}]
+- **Скриншот:** [shots/21_012_firefox_en_.jpg](shots/21_012_firefox_en_.jpg)
+
+### 9. ↩ вернулся после исправления: Не видно, где фокус клавиатуры (нет рамки)
+- **Где:** https://solid-sound.net/en/ (Клавиатура)
+- **Шаги:** 1) Открыть https://solid-sound.net/en/ 2) Нажимать Tab
+- **Ожидалось:** У кнопки в фокусе видна рамка
+- **На деле:** input «»; input «BPM»; input «on»
+- **Скриншот:** [shots/22_001_keys_en_.jpg](shots/22_001_keys_en_.jpg)
+
+### 10. ↩ вернулся после исправления: Не видно, где фокус клавиатуры (нет рамки)
+- **Где:** https://solid-sound.net/en/studio-calculator/ (Клавиатура)
+- **Шаги:** 1) Открыть https://solid-sound.net/en/studio-calculator/ 2) Нажимать Tab
+- **Ожидалось:** У кнопки в фокусе видна рамка
+- **На деле:** input «»; input «12»; input «on»
+- **Скриншот:** [shots/22_005_keys_en_studio_calculator_.jpg](shots/22_005_keys_en_studio_calculator_.jpg)
+
+### 11. ↩ вернулся после исправления: Tab попадает на невидимые элементы
+- **Где:** https://solid-sound.net/en/sell/ (Клавиатура)
+- **Шаги:** 1) Открыть https://solid-sound.net/en/sell/ 2) Нажимать Tab
+- **Ожидалось:** Фокус только на видимых кнопках
+- **На деле:** input «wcfmvm_custom_infos[what-do-yo»
+- **Скриншот:** [shots/22_007_keys_en_sell_.jpg](shots/22_007_keys_en_sell_.jpg)
+
+### 12. ↩ вернулся после исправления: Не видно, где фокус клавиатуры (нет рамки)
+- **Где:** https://solid-sound.net/en/sell/ (Клавиатура)
+- **Шаги:** 1) Открыть https://solid-sound.net/en/sell/ 2) Нажимать Tab
+- **Ожидалось:** У кнопки в фокусе видна рамка
+- **На деле:** input «»; input «first_name»; input «last_name»; input «user_email»; input «store_name»
+- **Скриншот:** [shots/22_007_keys_en_sell_.jpg](shots/22_007_keys_en_sell_.jpg)
+
+## ⚪ Проверить глазами (4)
+
+### 13. Круглая кнопка-значок «+» — нужна ли квадратная со скруглёнными углами?
+- **Где:** https://solid-sound.net/en/all-products/, https://solid-sound.net/en/music/, https://solid-sound.net/en/templates/, https://solid-sound.net/en/presets/, https://solid-sound.net/product/infinity/ (компьютер, телефон, Samsung A31)
 - **Шаги:** 1) Открыть https://solid-sound.net/en/all-products/
 - **Ожидалось:** Квадратная кнопка со скруглёнными углами 8–12px
 - **На деле:** Круг (радиус 50px, размер 30px)
-- **Скриншот:** [shots/007.jpg](shots/007.jpg)
+- **Скриншот:** [shots/10_002.jpg](shots/10_002.jpg)
 
-### 21. Слишком много элементов на странице (>3000)
-- **Где:** https://solid-sound.net/en/all-products/, https://solid-sound.net/en/services-prices/ (телефон, компьютер, Samsung A31)
-- **Шаги:** 1) Открыть https://solid-sound.net/en/all-products/ (телефон)
+### 14. Слишком много элементов на странице (>3000)
+- **Где:** https://solid-sound.net/en/all-products/, https://solid-sound.net/en/services-prices/ (компьютер, телефон, Samsung A31)
+- **Шаги:** 1) Открыть https://solid-sound.net/en/all-products/ (компьютер)
 - **Ожидалось:** Меньше вложенности, подгружать по частям.
-- **На деле:** Элементов: 3751. Почему важно: Телефон тормозит при прокрутке и нажатиях. · Элементов: 3267. Почему важно: Телефон тормозит при прокрутке и нажатиях. · Элементов: 3223. Почему важно: Телефон тормозит при прокрутке и нажатиях. · Элементов: 3745. Почему важно: Телефон тормозит при прокрутке и нажатиях.
-- **Скриншот:** [shots/009.jpg](shots/009.jpg)
+- **На деле:** Элементов: 3749. Почему важно: Телефон тормозит при прокрутке и нажатиях. · Элементов: 3751. Почему важно: Телефон тормозит при прокрутке и нажатиях.
+- **Скриншот:** [shots/10_004.jpg](shots/10_004.jpg)
 
-### 22. Кнопка «Watch video» скруглена не так, как остальные
-- **Где:** https://solid-sound.net/en/all-products/ (телефон, Samsung A31)
+### 15. Кнопка «Watch video» скруглена не так, как остальные
+- **Где:** https://solid-sound.net/en/all-products/ (компьютер, телефон, Samsung A31)
 - **Шаги:** 1) Открыть https://solid-sound.net/en/all-products/
 - **Ожидалось:** Скругление углов 8–12px
 - **На деле:** Радиус 0px
-- **Скриншот:** [shots/008.jpg](shots/008.jpg)
+- **Скриншот:** [shots/10_003.jpg](shots/10_003.jpg)
 
-## 🔇 Не показано — робот помнит, что это не баг или отложено (10)
-
-Память: `qa/learned.json` (как пополнять — `docs/bots.md`).
-
-- Круглая кнопка-значок «Questions? Ask here» — нужна ли квадратная со скруглёнными углами? — не баг: кнопка чата круглая по дизайну (как у всех чатов)
-- Кнопка «Marco L.» скруглена не так, как остальные — не баг: это аватарки авторов отзывов, а не кнопки
-- Кнопка «Hector M.» скруглена не так, как остальные — не баг: это аватарки авторов отзывов, а не кнопки
-- Товар за $0 / €0 виден покупателям (не бесплатный пакет) — не баг: /sell/: «€0 to list your products» — условие для авторов (бесплатно выставить товар), а не товар за €0
-- Круглая кнопка-значок «Є питання? Пишіть» — нужна ли квадратная со скруглёнными углами? — не баг: кнопка чата круглая по дизайну (как у всех чатов)
-- Круглая кнопка-значок «Fragen? Hier fragen» — нужна ли квадратная со скруглёнными углами? — не баг: кнопка чата круглая по дизайну (как у всех чатов)
-- Круглая кнопка-значок «Une question ? Demande ici» — нужна ли квадратная со скруглёнными углами? — не баг: кнопка чата круглая по дизайну (как у всех чатов)
-- Круглая кнопка-значок «Dúvidas? Pergunte aqui» — нужна ли квадратная со скруглёнными углами? — не баг: кнопка чата круглая по дизайну (как у всех чатов)
-- Круглая кнопка-значок «¿Dudas? Pregunta aquí» — нужна ли квадратная со скруглёнными углами? — не баг: кнопка чата круглая по дизайну (как у всех чатов)
-- Круглая кнопка-значок «Domande? Chiedi qui» — нужна ли квадратная со скруглёнными углами? — не баг: кнопка чата круглая по дизайну (как у всех чатов)
+### 16. Страница весит больше 3 МБ
+- **Где:** https://solid-sound.net/en/my-account/edit-account/ (компьютер)
+- **Шаги:** 1) Открыть https://solid-sound.net/en/my-account/edit-account/ (компьютер)
+- **Ожидалось:** Смотреть, что самое тяжёлое.
+- **На деле:** Скачано 3.1 МБ. Почему важно: На 3G/4G в дороге — долго и дорого.
+- **Скриншот:** [shots/19_004.jpg](shots/19_004.jpg)
 
 ## Не удалось проверить (1)
 
