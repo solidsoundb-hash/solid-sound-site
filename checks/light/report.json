@@ -1,0 +1,102 @@
+{
+ "at": "2026-12-08T17:18:47.459Z",
+ "stop": "",
+ "rows": [
+  {
+   "who": "гость",
+   "name": "главная",
+   "path": "/en/",
+   "st": 200,
+   "ms": 1878,
+   "url": "/en/",
+   "title": "Solid Sound — Ableton Templates, Serum Presets & Mixing Studio",
+   "block": false,
+   "ok": true
+  },
+  {
+   "who": "гость",
+   "name": "каталог",
+   "path": "/en/all-products/",
+   "st": 200,
+   "ms": 1838,
+   "url": "/en/all-products/",
+   "title": "Ableton Templates, Serum Presets & Music | Solid Sound",
+   "block": false,
+   "ok": true
+  },
+  {
+   "who": "гость",
+   "name": "товар",
+   "path": "/product/infinity/",
+   "st": 200,
+   "ms": 1765,
+   "url": "/product/infinity/",
+   "title": "Infinity – Dark Techno Ableton Live Template | Solid Sound",
+   "block": false,
+   "ok": true
+  },
+  {
+   "who": "гость",
+   "name": "корзина",
+   "path": "/cart/",
+   "st": 200,
+   "ms": 2506,
+   "url": "/en/cart/",
+   "title": "Cart – Solid Sound",
+   "block": false,
+   "ok": true
+  },
+  {
+   "who": "гость",
+   "name": "вход / аккаунт",
+   "path": "/en/my-account/",
+   "st": 200,
+   "ms": 1407,
+   "url": "/en/my-account/",
+   "title": "My Account – Solid Sound",
+   "block": false,
+   "ok": true
+  },
+  {
+   "who": "гость",
+   "name": "стать автором",
+   "path": "/en/sell/",
+   "st": 200,
+   "ms": 1407,
+   "url": "/en/sell/",
+   "title": "Sell Your Music – Solid Sound",
+   "block": false,
+   "ok": true
+  },
+  {
+   "who": "гость",
+   "name": "цены на услуги",
+   "path": "/en/prices/",
+   "st": 200,
+   "ms": 1465,
+   "url": "/en/prices/",
+   "title": "Prices – Solid Sound",
+   "block": false,
+   "ok": true
+  },
+  {
+   "who": "гость",
+   "name": "robots.txt",
+   "path": "/robots.txt",
+   "st": 200,
+   "ms": 344,
+   "url": "/robots.txt",
+   "title": "",
+   "block": false,
+   "ok": true
+  },
+  {
+   "who": "кабинет",
+   "name": "вход",
+   "path": "/en/my-account/",
+   "st": 0,
+   "ok": false,
+   "err": "не вошёл"
+  }
+ ]
+}
