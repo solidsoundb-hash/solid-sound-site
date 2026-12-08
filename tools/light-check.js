@@ -54,13 +54,25 @@ async function account() {
   await ctx.addCookies([{ name: 'ss_cc', value: '1', domain: 'solid-sound.net', path: '/' }]);
   const page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push(e.message.slice(0, 150)));
   try {
-    await page.goto(S + '/en/my-account/?ss_tab=login', { waitUntil: 'domcontentloaded', timeout: 90000 });
-    const form = page.locator('form.login').filter({ has: page.locator('#username:visible') }).first();
-    await form.locator('#username').fill(U); await form.locator('#password').fill(P);
-    await Promise.all([page.waitForNavigation({ timeout: 90000 }).catch(() => {}), form.locator('button[name=login]').click()]);
-    const inn = await page.evaluate(() => document.body.classList.contains('logged-in'));
-    rows.push({ who: 'кабинет', name: 'вход', path: '/en/my-account/', st: inn ? 200 : 0, ok: inn, err: inn ? '' : 'не вошёл' });
-    if (!inn) return;
+    /* (08.12) при перегрузке хостинг отвечает 508 на GET и 405 на любой POST — до 5 попыток с паузой 30 с;
+       если форма вернулась с 200 без входа (логин/пароль) — сразу стоп, без перебора */
+    let inn = false, last = 0; const tries = [];
+    for (let i = 0; i < 5 && !inn; i++) {
+      if (i) await sleep(30000);
+      const g = await page.goto(S + '/en/my-account/?ss_tab=login', { waitUntil: 'domcontentloaded', timeout: 90000 }).catch(() => null);
+      last = g ? g.status() : 0;
+      if (last !== 200) { tries.push('страница ' + last); continue; }
+      const form = page.locator('form.login').filter({ has: page.locator('#username:visible') }).first();
+      if (!await form.count()) { tries.push('нет формы'); continue; }
+      await form.locator('#username').fill(U); await form.locator('#password').fill(P);
+      const [r] = await Promise.all([page.waitForNavigation({ timeout: 90000 }).catch(() => null), form.locator('button[name=login]').click()]);
+      last = r ? r.status() : 0; await sleep(1500);
+      inn = await page.evaluate(() => document.body.classList.contains('logged-in')).catch(() => false);
+      if (!inn && last === 200) { tries.push('вход не принят (логин/пароль?)'); break; }
+      if (!inn) tries.push('отправка ' + last);
+    }
+    rows.push({ who: 'кабинет', name: 'вход', path: '/en/my-account/', st: inn ? 200 : last, ok: inn, err: inn ? (tries.length ? 'вошёл после: ' + tries.join(', ') : '') : 'не вошёл: ' + tries.join(', ') });
+    if (!inn) { if ([405, 508, 503].includes(last)) stop = 'СТОП: хостинг перегружен (вход отвечает ' + last + ' 5 раз) — это не поломка сайта'; return; }
     const pages = [['/en/store-manager/ss-add-product/', 'Add Product', () => !!document.querySelector('form, #solid-sound-upload-form, .ss-wm-drop')], ['/en/my-account/', 'My Account', () => document.body.classList.contains('logged-in')]];
     for (const [p, name, test] of pages) {
       for (const [dev, vp] of [['pc', { width: 1366, height: 800 }], ['a31', { width: 412, height: 780 }]]) {

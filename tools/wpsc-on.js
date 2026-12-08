@@ -27,6 +27,27 @@ async function submitFormOf(page, sel) {
   await page.waitForTimeout(3000);
   return ok;
 }
+/* (08.12) при перегрузке хостинг отвечает 508 на GET и 405 на любой POST (вход) — это не наша поломка:
+   до 5 попыток с паузой 30 с; неверный пароль (форма вернулась с 200) — сразу стоп, без перебора */
+async function login(page, U, P) {
+  const tries = [];
+  for (let i = 0; i < 5; i++) {
+    if (i) await page.waitForTimeout(30000);
+    const g = await page.goto(S + '/en/my-account/?ss_tab=login', { waitUntil: 'domcontentloaded', timeout: 90000 }).catch(() => null);
+    const gs = g ? g.status() : 0;
+    if (gs !== 200) { tries.push('страница ' + gs); continue; }
+    const form = page.locator('form.login').filter({ has: page.locator('#username:visible') }).first();
+    if (!await form.count()) { tries.push('нет формы'); continue; }
+    await form.locator('#username').fill(U); await form.locator('#password').fill(P);
+    const [r] = await Promise.all([page.waitForNavigation({ timeout: 90000 }).catch(() => null), form.locator('button[name=login]').click()]);
+    const ps = r ? r.status() : 0;
+    await page.waitForTimeout(1500);
+    if (await page.evaluate(() => document.body.classList.contains('logged-in')).catch(() => false)) return { ok: true, note: 'ок' + (tries.length ? ` (после: ${tries.join(', ')})` : '') };
+    if (ps === 200) return { ok: false, note: 'НЕ вошёл: сайт ответил 200, но вход не принят (логин/пароль?) ' + tries.join(', ') };
+    tries.push('отправка ' + ps);
+  }
+  return { ok: false, note: 'НЕ вошёл за 5 попыток — хостинг перегружен: ' + tries.join(', ') };
+}
 async function shot(page, n) { await page.screenshot({ path: `${OUT}/${n}.jpg`, quality: 60, fullPage: true }).catch(() => {}); }
 async function go(page, p) { const r = await page.goto(S + p, { waitUntil: 'domcontentloaded', timeout: 90000 }); await page.waitForTimeout(2000); return r ? r.status() : 0; }
 
@@ -40,11 +61,9 @@ async function go(page, p) { const r = await page.goto(S + p, { waitUntil: 'domc
   await ctx.addCookies([{ name: 'ss_cc', value: '1', domain: 'solid-sound.net', path: '/' }]);
   const page = await ctx.newPage();
   try {
-    await go(page, '/en/my-account/?ss_tab=login');
-    const form = page.locator('form.login').filter({ has: page.locator('#username:visible') }).first();
-    await form.locator('#username').fill(U); await form.locator('#password').fill(P);
-    await Promise.all([page.waitForNavigation({ timeout: 90000 }).catch(() => {}), form.locator('button[name=login]').click()]);
-    if (!await page.evaluate(() => document.body.classList.contains('logged-in'))) { say('вход: НЕ вошёл'); return; }
+    const lg = await login(page, U, P);
+    say('вход: ' + lg.note);
+    if (!lg.ok) return;
     say('вход: ок');
 
     /* 1) плагин */
