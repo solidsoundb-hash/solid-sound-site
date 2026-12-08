@@ -12,3 +12,4 @@ b75-after /sell/,/en/creator-terms/,/de/sell/,/de/creator-terms/
 b75-final /sell/,/es/sell/
 b50-final /sell/,/en/creator-terms/,/fr/sell/
 ct-trust-before /en/creator-terms/,/de/creator-terms/
+ct-trust-after /en/creator-terms/,/de/creator-terms/
