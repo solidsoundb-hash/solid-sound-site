@@ -1,0 +1,15 @@
+# WordPress background jobs (WP-cron), started by this robot every 15 min instead of by visitors' page views
+# (08.12.2026, «Задачи» after 508 «resource limit»; modules/light-load.php part 9). A light GET, nothing else.
+# If GitHub skips runs for 30+ min, the site starts the jobs from visitors again by itself.
+name: WP cron
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+concurrency: wp-cron
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: curl -s -o /dev/null -m 90 -w "wp-cron %{http_code} %{time_total}s\n" -A "Mozilla/5.0 (compatible; SolidSound-cron)" "https://solid-sound.net/wp-cron.php?doing_wp_cron=$(date +%s)" || true
