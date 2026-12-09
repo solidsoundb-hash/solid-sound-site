@@ -194,11 +194,11 @@ function ss_wiki_index( $html ) {
 		. '.ssw div.grid .card.wc{flex:0 0 280px;scroll-snap-align:start;min-height:0;background:#131B2E;border-color:#1A2540}'
 		. '.ssw div.grid .card .ws{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}'
 		. '@media(max-width:767px){.ssw>nav.toc{padding:8px 16px}.ssw>nav.toc a{padding:6px 12px!important;font-size:13px!important}.ssw .wp-s{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.ssw .wp-s .st{flex:0 0 64%;scroll-snap-align:start}.ssw div.grid .card.wc{flex-basis:78%}.ssw .sh h2{font-size:22px}.ssw section{margin-top:22px!important}}</style>';
-	/* highlight the current topic: IntersectionObserver + rAF, no timers; no ampersands (wptexturize) */
+	/* highlight the current topic: IntersectionObserver + rAF, no timers; no ampersands (wptexturize). 09.12: the menu sticks under the header's BOTTOM edge (admin bar for logged-in people was ignored) */
 	$js = '<script>(function(){function go(){var w=document.querySelector(".ssw"),n=w?w.querySelector(".ssw>nav.toc"):null;if(!n||!window.IntersectionObserver)return;'
-		. 'var H=document.getElementById("ssg"),hb=H?H.offsetHeight:0;w.style.setProperty("--ssw-top",hb+"px");'
+		. 'var H=document.getElementById("ssg"),hb=H?Math.max(0,Math.round(H.getBoundingClientRect().bottom)):0;w.style.setProperty("--ssw-top",hb+"px");'
 		. 'var L=[].slice.call(n.querySelectorAll("a")),m={},cur,raf=0;L.forEach(function(a){m[a.hash.slice(1)]=a});'
-		. 'var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)cur=e.target.id});cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){var G=document.getElementById("ssg"),a=m[cur];if(G)w.style.setProperty("--ssw-top",G.offsetHeight+"px");L.forEach(function(x){x.classList.toggle("on",x===a)});if(a)n.scrollTo({left:a.offsetLeft-16})})},{rootMargin:"-"+(hb+70)+"px 0px -60% 0px"});'
+		. 'var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)cur=e.target.id});cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){var G=document.getElementById("ssg"),a=m[cur];if(G)w.style.setProperty("--ssw-top",Math.max(0,Math.round(G.getBoundingClientRect().bottom))+"px");L.forEach(function(x){x.classList.toggle("on",x===a)});if(a)n.scrollTo({left:a.offsetLeft-16})})},{rootMargin:"-"+(hb+70)+"px 0px -60% 0px"});'
 		. '[].forEach.call(w.querySelectorAll("section[id]"),function(s){io.observe(s)})}'
 		. 'if(document.readyState==="complete")go();else addEventListener("load",go)})()</script>';
 	return $css . $html . $js;
