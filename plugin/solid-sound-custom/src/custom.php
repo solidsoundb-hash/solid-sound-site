@@ -4832,7 +4832,7 @@ unlb();window.addEventListener('load',function(){unlb();setTimeout(unlb,1500)});
 document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList&&(e.target.classList.contains('ssh-play')||e.target.classList.contains('ssh-add')||e.target.classList.contains('ssh-yt')))go(e)},true);
 function playing(){var s=window.SSP&&SSP.state&&SSP.state.cur;var b=document.querySelector('.ssp.is-playing');return s&&b?String(s.src):''}
 function upd(){var p=playing();var cs=document.querySelectorAll('.ssh-card[data-src]');for(var i=0;i<cs.length;i++){cs[i].classList.toggle('is-pl',!!p&&cs[i].getAttribute('data-src')===p)}}
-window.ssOnDom?ssOnDom(upd):setInterval(upd,600);document.addEventListener('ssp:state',upd);
+if(window.ssOnDom)ssOnDom(upd);document.addEventListener('ssp:state',upd);/* 09.12: ss-core (wp_head) is always first — no interval fallback; play/pause/ended come through ssOnDom */
 })();</script>
 <style id="ssh-css">
 .l-main .l-section:has(.type_carousel):has(a[href="#templates"]):not(.ssh){display:none!important}
@@ -6282,7 +6282,7 @@ window.ssTrack=ev;
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.ss-cc button')){setTimeout(function(){var y=/(?:^|;\s*)ss_consent=yes/.test(document.cookie);gtag('consent','update',{analytics_storage:y?'granted':'denied',ad_storage:y?'granted':'denied',ad_user_data:y?'granted':'denied',ad_personalization:y?'granted':'denied'})},150)}},true);
 /* demo plays (SSP player) — once per track per page */
 var played={};function wrapSSP(){var S=window.SSP;if(!S||!S.play||S.__ssga)return!!(S&&S.__ssga);var o=S.play;S.play=function(t){try{var k=t&&(t.pid||t.src);if(k&&!played[k]){played[k]=1;ev('play_demo',{item_id:t.pid?String(t.pid):'',item_name:t.t||'',content_type:'audio_preview'});px('PlayDemo',{content_ids:t.pid?[String(t.pid)]:[],content_name:t.t||''},1)}}catch(e){}return o.apply(this,arguments)};S.__ssga=1;return true}
-if(!wrapSSP()){if(window.ssOnDom){ssOnDom(wrapSSP)}else{var tries=0,iv=setInterval(function(){if(wrapSSP()||++tries>40)clearInterval(iv)},500)}}
+if(!wrapSSP()){var mo=null,chk=function(){if(wrapSSP()){if(mo)mo.disconnect();mo=null}};if(window.MutationObserver){mo=new MutationObserver(chk);mo.observe(document.documentElement,{childList:true,subtree:true})}document.addEventListener('DOMContentLoaded',chk);addEventListener('load',chk)}/* 09.12: MutationObserver until the player is wrapped, then disconnect — no interval timer */
 /* add to cart: AJAX buttons + single product form */
 document.addEventListener('DOMContentLoaded',function(){if(window.jQuery)jQuery(document.body).on('added_to_cart',function(e,f,h,b){var id=b&&b.data?String(b.data('product_id')||''):'';ev('add_to_cart',{currency:CUR,items:[{item_id:id}]})});
 document.querySelectorAll('form.cart').forEach(function(f){f.addEventListener('submit',function(){ev('add_to_cart',{currency:CUR,value:VI?VI.price:undefined,items:VI?[VI]:[]})})});

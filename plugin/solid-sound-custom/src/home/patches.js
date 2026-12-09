@@ -68,7 +68,7 @@ module.exports = function (a, window) {
     a[0]=a[0].split("try { window.addEventListener('resize', function () { self.setState({ vw: window.innerWidth }); }); } catch (e) {}").join("try { var lw = window.innerWidth; window.addEventListener('resize', function () { var w = window.innerWidth; if ((w < 760) !== (lw < 760)) { lw = w; self.setState({ vw: w }); } lw = w; }, { passive: true }); } catch (e) {}")
       .split("this._cd = setInterval(function () { self.setState({ tick: Date.now() }); }, 60000);").join("this._cd = setInterval(function () { self.setState({ tick: Date.now() }); }, 1000);")
       .split("this._cd = setInterval(function () { self.setState({ tick: Date.now() }); }, 1000);").join("this._cd = setInterval(function () { var L = self.cd(), S = self.cd(true), n = document.querySelectorAll('#ss-app b, #ss-app strong'); for (var i = 0; i < n.length; i++) { var t = n[i].textContent; if (/^[0-9]+d [0-9]+h [0-9]+m [0-9]+s$/.test(t)) n[i].textContent = L; else if (/^[0-9]+d [0-9]+h [0-9]+m$/.test(t)) n[i].textContent = S; } }, 1000);");
-    /* 09.12.2026 (owner: «реши вопрос с этими 17 таймерами»): no setInterval on the home app.
+    /* 09.12.2026 (owner: «реши вопрос с этими 17 таймерами»): no interval timers on the home app.
        Countdown: none at all after the sale end (_end); before it — once a minute, only while the tab is visible.
        Hero autoplay: a 250 ms step only while the hero is shown (desktop ≥760 px, tab visible), instead of ticking forever. */
     var CD_RE = /this\._cd = setInterval\(function \(\) \{ (var L = self\.cd\(\)[\s\S]*?) \}, 1000\);/;
