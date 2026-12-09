@@ -60,3 +60,30 @@ add_action( 'woocommerce_single_product_summary', function () {
 	if ( ! ss_mono_block_on() || ss_mono_is_ours( get_the_ID() ) ) return;
 	echo '<p class="ss-mono-soon" style="margin:8px 0;color:#94A3B8;font-size:14px">' . esc_html( ss_uah_is_ua() ? 'Оплата карткою — незабаром' : 'Card payment coming soon' ) . '</p>';
 }, 31 );
+
+/* ---------- 3) Ukrainian offer in the checkout «I agree» link (Lawyer, 09.12) ---------- */
+/* On /ua/ the terms checkbox linked to /en/terms/. Now it links to the Ukrainian offer (page 2763, option ss_ua_terms_page) —
+   only while that page is PUBLISHED; a draft is never linked. */
+add_filter( 'woocommerce_get_terms_page_id', function ( $id ) {
+	if ( ! ss_uah_is_ua() ) return $id;
+	$ua = (int) get_option( 'ss_ua_terms_page', 2763 );
+	return ( $ua && 'publish' === get_post_status( $ua ) ) ? $ua : $id;
+} );
+
+/* ---------- 4) FOP phone on the contacts page (Lawyer, 09.12) ---------- */
+/* The owner types the number in the option ss_fop_phone (wp-admin or MCP; never in chat / the repository). Empty = nothing shown.
+   Shown at the end of the contacts page (slug «contacts», any language) and anywhere with the shortcode [ss_fop_phone]. */
+function ss_fop_phone_html() {
+	$p = trim( (string) get_option( 'ss_fop_phone', '' ) );
+	if ( '' === $p ) return '';
+	$tel = preg_replace( '/[^\d+]/', '', $p );
+	$lab = ss_uah_is_ua() ? 'Телефон' : 'Phone';
+	return '<p class="ss-fop-phone" style="margin:12px 0"><b>' . esc_html( $lab ) . ':</b> <a href="tel:' . esc_attr( $tel ) . '" style="color:#F59E0B">' . esc_html( $p ) . '</a></p>';
+}
+add_shortcode( 'ss_fop_phone', 'ss_fop_phone_html' );
+add_filter( 'the_content', function ( $c ) {
+	if ( is_admin() || ! is_page() || false !== strpos( $c, 'ss-fop-phone' ) ) return $c;
+	$slug = (string) get_post_field( 'post_name', get_queried_object_id() );
+	if ( 0 !== strpos( $slug, 'contact' ) && 0 !== strpos( $slug, 'kontakt' ) ) return $c;
+	return $c . ss_fop_phone_html();
+}, 30 );
