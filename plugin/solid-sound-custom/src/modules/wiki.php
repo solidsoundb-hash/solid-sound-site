@@ -288,3 +288,90 @@ add_filter( 'the_content', function ( $html ) {
 	if ( isset( $_GET['ss_wiki'] ) && '0' === $_GET['ss_wiki'] ) return $html;
 	return ss_wiki_index( $html );
 }, 50 );
+
+/* ---------- 09.12.2026 wiki article: author line, product with cover + demo play, Related articles ----------
+   No new requests per visitor: hub data and product data come from 12 h transients; the demo loads only on a click
+   (site player SSP, fallback new Audio). Off: ?ss_wiki_art=0 */
+function ss_wiki_product( $slug ) {
+	$key = 'ss_wiki_p_' . md5( $slug );
+	$c = get_transient( $key );
+	if ( is_array( $c ) ) return $c;
+	$c = array();
+	$p = get_page_by_path( $slug, OBJECT, 'product' );
+	if ( $p && 'publish' === $p->post_status && function_exists( 'wc_get_product' ) && ( $w = wc_get_product( $p->ID ) ) ) {
+		$mp3 = ''; if ( preg_match( '#https?://[^\s"\'\]]+?\.mp3#i', $p->post_excerpt . ' ' . $p->post_content, $m ) ) $mp3 = $m[0];
+		$fmt = wp_get_post_terms( $p->ID, 'product-format', array( 'fields' => 'names' ) );
+		$c = array( 'id' => $p->ID, 't' => get_the_title( $p ), 'u' => get_permalink( $p ), 'img' => (string) get_the_post_thumbnail_url( $p->ID, 'woocommerce_thumbnail' ),
+			'th' => (string) get_the_post_thumbnail_url( $p->ID, 'thumbnail' ), 'mp3' => $mp3, 'pr' => trim( html_entity_decode( wp_strip_all_tags( $w->get_price_html() ), ENT_QUOTES, 'UTF-8' ) ),
+			'f' => is_wp_error( $fmt ) || ! $fmt ? '' : (string) $fmt[0] );
+	}
+	set_transient( $key, $c, 12 * HOUR_IN_SECONDS );
+	return $c;
+}
+function ss_wiki_article_extra( $html ) {
+	if ( isset( $_GET['ss_wiki_art'] ) && '0' === $_GET['ss_wiki_art'] ) return $html;
+	if ( function_exists( 'pll_current_language' ) && 'en' !== pll_current_language() ) return $html;
+	$id = (int) get_queried_object_id(); $post = $id ? get_post( $id ) : null;
+	if ( ! $post || ! $post->post_parent || false === strpos( $html, '<article class="ssa"' ) ) return $html;
+	$me = get_permalink( $post ); $by = ss_wiki_auto( $post->post_parent ); $T = ss_wiki_topics();
+	$mine = ''; $min = 0;
+	foreach ( $by as $k => $items ) foreach ( $items as $it ) if ( $it['u'] === $me ) { $mine = $k; $min = (int) $it['m']; }
+	if ( ! $min ) $min = max( 2, (int) round( str_word_count( wp_strip_all_tags( $post->post_content ) ) / 220 ) );
+	/* 1. author line under the lead */
+	$line = '<p class="wa"><span class="wav">S</span><span><b>Solid Sound studio</b> · updated ' . esc_html( get_the_modified_date( 'M j, Y', $post ) ) . ' · ' . $min . ' min read</span></p>';
+	$c = 0; $html = preg_replace( '#(<p class="lead">.*?</p>)#s', '$1' . $line, $html, 1, $c );
+	if ( ! $c ) $html = preg_replace( '#(</h1>)#', '$1' . $line, $html, 1 );
+	/* 2. product block after the first call to action (product named in the article, else Kratos) */
+	$slug = preg_match( '#href="[^"]*/product/([a-z0-9-]+)/#', $html, $m ) ? $m[1] : 'kratos';
+	$P = ss_wiki_product( $slug );
+	if ( $P ) {
+		$tr = ' data-src="' . esc_url( $P['mp3'] ) . '" data-t="' . esc_attr( $P['t'] ) . '" data-i="' . esc_url( $P['th'] ) . '" data-u="' . esc_url( $P['u'] ) . '" data-pid="' . (int) $P['id'] . '"';
+		$card = '<div class="wpc">' . ( $P['img'] ? '<a class="wpi" href="' . esc_url( $P['u'] ) . '"><img src="' . esc_url( $P['img'] ) . '" alt="' . esc_attr( $P['t'] ) . '" width="300" height="300" loading="lazy" decoding="async"></a>' : '' )
+			. '<div class="wpt"><span class="wpk">' . esc_html( $P['f'] ? $P['f'] : 'From our studio' ) . '</span><a class="wpn" href="' . esc_url( $P['u'] ) . '">' . esc_html( $P['t'] ) . '</a>'
+			. ( $P['pr'] ? '<span class="wpr">' . esc_html( $P['pr'] ) . '</span>' : '' ) . '<span class="wpb">'
+			. ( $P['mp3'] ? '<button type="button" class="wpp"' . $tr . ' aria-label="Play demo: ' . esc_attr( $P['t'] ) . '"><i></i>Play demo</button>' : '' )
+			. '<a class="wpg" href="' . esc_url( add_query_arg( array( 'utm_source' => 'wiki', 'utm_medium' => 'article', 'utm_content' => 'product-card' ), $P['u'] ) ) . '">See it →</a></span></div></div>';
+		$c = 0; $html = preg_replace( '#(<div class="cta">.*?</div>)#s', '$1' . $card, $html, 1, $c );
+		if ( ! $c ) $html = preg_replace( '#(<h2[^>]*id="faq")#', $card . '$1', $html, 1, $c );
+		if ( ! $c ) $html = str_replace( '</article>', $card . '</article>', $html );
+	}
+	/* 3. Related articles: same topic first, then the rest */
+	$pool = $mine ? $by[ $mine ] : array();
+	foreach ( $T as $k => $t ) if ( $k !== $mine ) $pool = array_merge( $pool, $by[ $k ] );
+	$rel = ''; $n = 0;
+	foreach ( $pool as $it ) {
+		if ( $it['u'] === $me || $n >= 3 ) continue; $n++;
+		$rel .= '<a class="wrc" href="' . esc_url( $it['u'] ) . '"><span class="wi">' . ss_wiki_icon( $it['i'] ) . '</span><b>' . esc_html( $it['t'] ) . '</b><span class="wm">' . (int) $it['m'] . ' min read</span></a>';
+	}
+	if ( $rel ) $html = preg_replace( '#</article>#', '<section class="wrel"><h2>Related articles</h2><div class="wrg">' . $rel . '</div><p class="wall"><a href="' . esc_url( get_permalink( $post->post_parent ) ) . '">All wiki articles →</a></p></section></article>', $html, 1 );
+	$css = '<style id="ss-wiki-art">'
+		. '.ssa .wa{display:flex;align-items:center;gap:10px;margin:6px 0 18px;font-size:14px;color:#a9a39b}.ssa .wa b{color:#e6e2dc;font-weight:600}'
+		. '.ssa .wav{flex:none;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#e09900;color:#111;font-weight:800;font-size:14px}'
+		. '.ssa .wpc{display:flex;gap:16px;align-items:center;margin:16px 0 26px;padding:14px;border-radius:16px;background:#1c1a18;border:1px solid rgba(224,153,0,.3)}'
+		. '.ssa .wpi{flex:none;width:120px;height:120px;border-radius:12px;overflow:hidden;background:#111}.ssa .wpi img{width:100%;height:100%;object-fit:cover;display:block;margin:0}'
+		. '.ssa .wpt{display:flex;flex-direction:column;gap:4px;min-width:0}.ssa .wpk{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#e09900;font-weight:700}'
+		. '.ssa a.wpn{color:#fff;font-size:19px;font-weight:700;text-decoration:none}.ssa .wpr{color:#d6d1ca;font-size:15px}'
+		. '.ssa .wpb{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;align-items:center}'
+		. '.ssa .wpp{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:0;background:#e09900;color:#111;font:inherit;font-size:15px;font-weight:700;cursor:pointer}'
+		. '.ssa .wpp i{width:0;height:0;border-left:10px solid #111;border-top:6px solid transparent;border-bottom:6px solid transparent}'
+		. '.ssa .wpp.on i{width:10px;height:12px;border:0;border-left:3px solid #111;border-right:3px solid #111;box-sizing:border-box}'
+		. '.ssa a.wpg{color:#e09900;font-weight:600;text-decoration:none}'
+		. '.ssa .wrel{margin-top:34px;padding-top:22px;border-top:1px solid rgba(255,255,255,.08)}.ssa .wrel h2{margin:0 0 14px}'
+		. '.ssa .wrg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}'
+		. '.ssa .wrc{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:14px;background:#1c1a18;border:1px solid rgba(255,255,255,.08);text-decoration:none;color:#e6e2dc}'
+		. '.ssa .wrc:hover{border-color:#e09900}.ssa .wrc b{color:#fff;font-size:16px;line-height:1.3}.ssa .wrc .wm{font-size:13px;color:#e09900}.ssa .wall{margin:14px 0 0}.ssa .wall a{color:#e09900}'
+		. '@media(max-width:700px){.ssa .wrg{grid-template-columns:1fr}.ssa .wrc{flex-direction:row;align-items:center;gap:12px}.ssa .wrc .wm{display:none}.ssa .wpi{width:92px;height:92px}.ssa .wpc{gap:12px;padding:12px}.ssa a.wpn{font-size:17px}}'
+		. '</style>';
+	$js = $P && $P['mp3'] ? '<script>(function(){var au;function tr(b){return{pid:b.getAttribute("data-pid"),src:b.getAttribute("data-src"),t:b.getAttribute("data-t"),a:"Solid Sound",i:b.getAttribute("data-i"),u:b.getAttribute("data-u")}}'
+		. 'function cur(){var s=window.SSP?SSP.state:null;return s?(s.cur?String(s.cur.src):""):""}'
+		. 'function paint(){var pl=document.querySelector(".ssp.is-playing"),c=cur();[].forEach.call(document.querySelectorAll(".ssa .wpp"),function(b){var on=au?!au.paused:(pl?b.getAttribute("data-src")===c:false);b.classList.toggle("on",on);b.lastChild.nodeValue=on?"Pause demo":"Play demo"})}'
+		. 'document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest(".ssa .wpp"):null;if(!b)return;e.preventDefault();'
+		. 'if(window.SSP){try{if(b.classList.contains("on")){if(SSP.toggle)SSP.toggle()}else SSP.play(tr(b),[tr(b)],null)}catch(x){}return}'
+		. 'if(!au){au=new Audio();au.preload="none";au.addEventListener("play",paint);au.addEventListener("pause",paint)}if(!au.paused){au.pause();return}au.src=b.getAttribute("data-src");au.play()});'
+		. 'document.addEventListener("ssp:state",paint)})()</script>' : '';
+	return $css . $html . $js;
+}
+add_filter( 'the_content', function ( $html ) {
+	if ( is_admin() || ! is_page() || false === strpos( $html, '<article class="ssa"' ) ) return $html;
+	return ss_wiki_article_extra( $html );
+}, 60 );
