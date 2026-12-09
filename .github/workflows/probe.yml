@@ -23,6 +23,9 @@ jobs:
           N=$(tail -1 .github/probe.txt | awk '{print $NF}' | tr -cd 'a-z0-9-')
           echo "N=$N" >> $GITHUB_ENV
           PW_CHANNEL=chrome PROBE_OUT="probe-$N" node "tools/probe/$N.js"
+        env:   # (09.12) probes of the creator area log in as the test admin (read-only; never submit forms)
+          TEST_ADMIN_USER: ${{ secrets.TEST_ADMIN_USER }}
+          TEST_ADMIN_PASS: ${{ secrets.TEST_ADMIN_PASS }}
       - name: Save to branch shots-ab
         if: always()
         run: |
