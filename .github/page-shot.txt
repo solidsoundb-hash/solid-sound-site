@@ -77,3 +77,9 @@
 2026-12-01 06:22:31 sale-ext-before /en/ /product/infinity/ /en/all-products/
 2026-12-01 06:29:05 sale-ext-after /en/ /product/infinity/ /en/all-products/
 2026-12-01 10:59:43 fbp-after /en/ /product/infinity/
+2026-12-09 12:19:54 uah-after /ua/product/pitch/ /ua/all-products/
+2026-12-09 12:23:18 uah-after2 /ua/product/pitch/ /ua/all-products/
+2026-12-09 20:49:27 wiki-look /en/wiki/ /en/wiki/ableton-cpu-latency-routing/ /en/wiki/techno-rumble-kick-ableton/
+2026-12-09 21:00:04 wiki-hub-after /en/wiki/
+2026-12-09 21:04:22 wiki-art-after /en/wiki/ableton-cpu-latency-routing/
+2026-12-09 21:08:00 wiki-head-after /en/wiki/

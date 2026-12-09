@@ -13,3 +13,5 @@ b75-final /sell/,/es/sell/
 b50-final /sell/,/en/creator-terms/,/fr/sell/
 ct-trust-before /en/creator-terms/,/de/creator-terms/
 ct-trust-after /en/creator-terms/,/de/creator-terms/
+mono-before /ua/,/en/terms/,/en/legal-notice/,/en/refund_returns/
+mono-drafts /ua/?page_id=2763&preview=true&mwai_preview=2CcOapc8MEH1KCEAdR6TfOY4&x=,/ua/?page_id=2762&preview=true&mwai_preview=KwEJumzEAWLHqwMNlbljWYU3&x=,/ua/?page_id=2764&preview=true&mwai_preview=KOssVgUUIiBHFvDNGOUFrlQH&x=

@@ -1,0 +1,25 @@
+# IndexNow only (SEO, 09.12.2026): send the sitemap to Bing/Yandex after new pages are published — light (~10 requests to the site:
+# the key file + sitemaps), no page crawl. Run: a line in .github/indexnow.txt. The weekly full run stays in seo-weekly.yml.
+name: IndexNow
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/indexnow.txt"]
+permissions:
+  contents: write
+concurrency: { group: seo-weekly, cancel-in-progress: false }
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tools/seo/indexnow.js
+      - name: Save
+        if: always()
+        run: |
+          BOT_NAME=seo-robot bash .github/save.sh "seo: indexnow $(date -u +%FT%TZ)" reports/seo

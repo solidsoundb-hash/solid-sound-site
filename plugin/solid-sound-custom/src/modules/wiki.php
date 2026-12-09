@@ -152,7 +152,80 @@ function ss_wiki_cards() {
 		'how-much-does-mixing-and-mastering-cost' => array( 'sliders', 'Real 2026 prices per song, what each tier gets you, and the hidden extras.', 7, 0 ),
 	);
 }
+
+/* ---------- 09.12.2026 (owner: «выглядит сыро»): the wiki home is built AUTOMATICALLY ----------
+   Every published child page of the wiki home (this language) becomes a card; the topic comes from the page meta ss_wiki_topic
+   (producers | mixing | recording | promotion) or, without it, from words in the title / address. New articles appear by
+   themselves. Kept 12 h in a transient, cleared when any wiki page is saved. Hero text of the page stays as written. Off: ?ss_wiki_auto=0 */
+function ss_wiki_topics() {
+	return array(
+		'producers' => array( 'For Producers: Ableton Live', 'sliders', 'Sound design, arrangement and workflow in Ableton Live.', '/ableton|rumble|kick|bass|synth|cpu|latency|routing|arrang|sound design|serum|groove|sidechain|template|drum|sampl|warp/' ),
+		'mixing'    => array( 'Mixing & Mastering', 'wave', 'Balance, EQ, compression, loudness — and when to ask an engineer.', '/mix|master|lufs|loud|eq\b|equaliz|compress|limit|stem|reference/' ),
+		'recording' => array( 'Recording & Gear', 'mic', 'Record clean vocals at home: interface, cables, headphones, mic technique.', '/record|vocal|mic\b|micro|interface|cable|xlr|trs|headphone|monitor|acoustic|gear/' ),
+		'promotion' => array( 'Promotion & DJ Gigs', 'flag', 'Get heard: labels, demos, gigs and what DJs get paid.', '/\bdjs?\b|promot|booked|\bgigs?\b|\blabels?\b|\bdemos?\b|release|spotify|playlist|press kit/' ),
+	);
+}
+function ss_wiki_topic_of( $id, $title, $slug ) {
+	$t = (string) get_post_meta( $id, 'ss_wiki_topic', true );
+	$T = ss_wiki_topics();
+	if ( isset( $T[ $t ] ) ) return $t;
+	$h = strtolower( $title . ' ' . str_replace( '-', ' ', $slug ) );
+	foreach ( array( 'mixing', 'recording', 'promotion', 'producers' ) as $k ) if ( preg_match( $T[ $k ][3], $h ) ) return $k;
+	return 'producers';
+}
+function ss_wiki_auto( $hub ) {
+	$key = 'ss_wiki_hub_' . (int) $hub;
+	$c = get_transient( $key );
+	if ( is_array( $c ) ) return $c;
+	$C = ss_wiki_cards();
+	$by = array_fill_keys( array_keys( ss_wiki_topics() ), array() );
+	foreach ( get_pages( array( 'parent' => (int) $hub, 'post_status' => 'publish', 'sort_column' => 'menu_order,post_date', 'sort_order' => 'ASC' ) ) as $p ) {
+		$slug = $p->post_name; $title = get_the_title( $p );
+		$k = isset( $C[ $slug ] ) ? $C[ $slug ] : null;
+		$txt = trim( preg_replace( '/\s+/u', ' ', wp_strip_all_tags( strip_shortcodes( $p->post_excerpt ? $p->post_excerpt : $p->post_content ) ) ) );
+		$sum = $k && $k[1] ? $k[1] : ( $p->post_excerpt ? wp_trim_words( $txt, 18, '…' ) : '' );
+		$min = $k && $k[2] ? (int) $k[2] : max( 2, (int) round( str_word_count( wp_strip_all_tags( $p->post_content ) ) / 220 ) );
+		$by[ ss_wiki_topic_of( $p->ID, $title, $slug ) ][] = array( 'u' => get_permalink( $p ), 't' => $title, 's' => $sum, 'm' => $min, 'i' => $k ? $k[0] : ss_wiki_pick( '', $title ),
+			'st' => $k ? (int) $k[3] : 0, 'new' => ( time() - strtotime( $p->post_date_gmt . ' UTC' ) ) < 14 * DAY_IN_SECONDS );
+	}
+	set_transient( $key, $by, 12 * HOUR_IN_SECONDS );
+	return $by;
+}
+add_action( 'save_post_page', function ( $id, $post ) {
+	foreach ( array( $id, (int) $post->post_parent ) as $h ) if ( $h ) delete_transient( 'ss_wiki_hub_' . $h );
+}, 10, 2 );
+function ss_wiki_auto_html( $html ) {
+	if ( isset( $_GET['ss_wiki_auto'] ) && '0' === $_GET['ss_wiki_auto'] ) return $html;
+	$hub = (int) get_queried_object_id(); if ( ! $hub ) return $html;
+	$by = ss_wiki_auto( $hub ); $T = ss_wiki_topics();
+	if ( ! array_filter( $by ) ) return $html;
+	$en = ! function_exists( 'pll_current_language' ) || 'en' === pll_current_language();
+	$cta = $en ? array(
+		'producers' => '<p class="soon">Learn from finished projects: <a href="' . esc_url( home_url( '/templates' ) ) . '">Ableton templates →</a></p>',
+		'mixing'    => '<p class="soon">Need it done now? <a href="' . esc_url( home_url( '/en/services-prices/' ) ) . '">See mixing & mastering →</a></p>',
+		'promotion' => '<p class="soon">Want an introduction? <a href="' . esc_url( home_url( '/en/get-heard/' ) ) . '">Send us your set →</a></p>',
+	) : array();
+	$nav = ''; $sec = '';
+	foreach ( $T as $k => $t ) {
+		$items = $by[ $k ];
+		if ( ! $items ) continue;
+		usort( $items, function ( $a, $b ) { return ( $a['st'] && $b['st'] ) ? $a['st'] - $b['st'] : 0; } );
+		$cards = '';
+		foreach ( $items as $it ) {
+			$cards .= '<a class="card wc t-' . $k . '" href="' . esc_url( $it['u'] ) . '" data-step="' . (int) $it['st'] . '"><span class="wcv"><span class="wi">' . ss_wiki_icon( $it['i'] ) . '</span></span><b>' . esc_html( $it['t'] ) . ( $it['new'] ? ' <em class="wn">New</em>' : '' ) . '</b>'
+				. ( $it['s'] ? '<span class="ws">' . esc_html( $it['s'] ) . '</span>' : '' ) . '<span class="wm">' . (int) $it['m'] . ' min read · Read →</span></a>';
+		}
+		$nav .= '<a href="#' . $k . '">' . esc_html( $t[0] ) . '</a>';
+		$sec .= '<section id="' . $k . '"><div class="sh"><span class="ic">' . ss_wiki_icon( $t[1] ) . '</span><h2>' . esc_html( $t[0] ) . '</h2></div><p class="cd">' . esc_html( $t[2] ) . '</p>'
+			. ( isset( $cta[ $k ] ) ? $cta[ $k ] : '' ) . '<div class="grid' . ( count( $items ) < 3 ? ' few' : '' ) . '">' . $cards . '</div></section>';
+	}
+	$html = preg_replace_callback( '#(<nav class="toc"[^>]*>).*?(</nav>)#s', function ( $m ) use ( $nav ) { return $m[1] . $nav . $m[2]; }, $html, 1 );
+	$a = strpos( $html, '<section' ); $b = strrpos( $html, '</section>' );
+	if ( false !== $a && false !== $b ) $html = substr( $html, 0, $a ) . $sec . substr( $html, $b + 10 );
+	return $html;
+}
 function ss_wiki_index( $html ) {
+	$html = ss_wiki_auto_html( $html ); /* 09.12: cards come from the wiki pages themselves */
 	$C = ss_wiki_cards();
 	$html = preg_replace_callback( '#<a class="card" href="([^"]*/wiki/([^/"]+)/?)"><b>(.*?)</b><span>Read →</span></a>#s', function ( $m ) use ( $C ) {
 		$c = isset( $C[ $m[2] ] ) ? $C[ $m[2] ] : array( ss_wiki_pick( '', $m[3] ), '', 0, 0 );
@@ -166,13 +239,30 @@ function ss_wiki_index( $html ) {
 		usort( $all, function ( $a, $b ) { return (int) $a[1] - (int) $b[1]; } );
 		return '<div class="grid">' . implode( '', array_map( function ( $x ) { return $x[0]; }, $all ) ) . '</div>';
 	}, $html );
-	/* start here: the 4 steps to record at home */
-	$steps = '';
-	foreach ( $C as $slug => $c ) {
-		if ( (int) $c[3] < 1 ) continue; /* not a recording step */
-		$steps .= '<a class="st" href="' . esc_url( home_url( '/en/wiki/' . $slug . '/' ) ) . '"><span class="sn">' . (int) $c[3] . '</span><span class="wi">' . ss_wiki_icon( $c[0] ) . '</span><span class="sx">' . esc_html( array( 1 => 'Audio interface', 2 => 'Cables', 3 => 'Headphones', 4 => 'Mic technique' )[ $c[3] ] ) . '</span></a>';
+	/* 09.12.2026: start here FOR PRODUCERS (4 guides) + search box + «New» row. Search filters the cards already on the page — no server requests */
+	$steps = ''; $i = 0;
+	foreach ( array( 'ableton-cpu-latency-routing' => array( 'bolt', 'Set up Ableton' ), 'techno-rumble-kick-ableton' => array( 'wave', 'Kick & bass' ),
+		'compression-sidechain-explained' => array( 'sliders', 'Compression' ), 'how-loud-should-techno-master-be' => array( 'ear', 'Master loudness' ) ) as $slug => $c ) {
+		$steps .= '<a class="st" href="' . esc_url( home_url( '/en/wiki/' . $slug . '/' ) ) . '"><span class="sn">' . ( ++$i ) . '</span><span class="wi">' . ss_wiki_icon( $c[0] ) . '</span><span class="sx">' . esc_html( $c[1] ) . '</span></a>';
 	}
-	$path = '<div class="wpath"><b class="wp-t">Start here: record at home in 4 steps</b><div class="wp-s">' . $steps . '</div></div>';
+	$new = '';
+	if ( ! ( isset( $_GET['ss_wiki_auto'] ) && '0' === $_GET['ss_wiki_auto'] ) ) {
+		$n = 0;
+		foreach ( ss_wiki_auto( (int) get_queried_object_id() ) as $k => $items ) foreach ( $items as $it ) {
+			if ( empty( $it['new'] ) || $n >= 4 ) continue; $n++;
+			$new .= '<a class="wnw t-' . $k . '" href="' . esc_url( $it['u'] ) . '"><span class="wi">' . ss_wiki_icon( $it['i'] ) . '</span><span><b>' . esc_html( $it['t'] ) . '</b><em>' . (int) $it['m'] . ' min read</em></span></a>';
+		}
+	}
+	$path = '<div class="wsrch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'
+		. '<input type="search" id="ssw-q" placeholder="Search the wiki: latency, LUFS, vocals…" aria-label="Search the wiki" autocomplete="off"><span class="wsn" hidden>No article yet — <a href="' . esc_url( home_url( '/en/forum/' ) ) . '">ask in the forum →</a></span></div>'
+		. '<div class="wpath"><b class="wp-t">Start here for producers</b><div class="wp-s">' . $steps . '</div></div>'
+		. ( $new ? '<div class="wnew"><b class="wp-t">New in the wiki</b><div class="wnr">' . $new . '</div></div>' : '' );
+	$sjs = '<script>(function(){var q=document.getElementById("ssw-q");if(!q)return;var raf=0;function run(){raf=0;var w=q.closest(".ssw"),v=q.value.toLowerCase().trim(),ws=v?v.split(/\\s+/):[],any=false;'
+		. '[].forEach.call(w.querySelectorAll(".wc"),function(c){var t=c.textContent.toLowerCase(),ok=ws.every(function(x){return t.indexOf(x)>-1});c.classList.toggle("hid",!ok);if(ok)any=true});'
+		. '[].forEach.call(w.querySelectorAll("section"),function(s){s.classList.toggle("hid",!s.querySelector(".wc:not(.hid)"))});'
+		. '[].forEach.call(w.querySelectorAll(".wpath,.wnew"),function(x){x.classList.toggle("hid",!!v)});w.querySelector(".wsn").hidden=any;dispatchEvent(new Event("scroll"))}'
+		. 'q.addEventListener("input",function(){if(!raf)raf=requestAnimationFrame(run)})})()</script>';
+	$html = str_replace( 'Pick a topic below: recording at home, studio gear, mixing and mastering, or music production for producers.', 'Ableton production, mixing and mastering, recording at home, promotion and DJ gigs — short, practical guides.', $html );
 	/* 02.12.2026, owner chose mock B (docs/design/wiki-nav/): sticky topic menu + one-row card sliders.
 	   The menu leaves .hero so it can stick for the whole page; links stay plain <a> in HTML (SEO). Off: ?ss_wiki_nav=0 */
 	$nav_b = ! ( isset( $_GET['ss_wiki_nav'] ) && '0' === $_GET['ss_wiki_nav'] );
@@ -185,7 +275,7 @@ function ss_wiki_index( $html ) {
 		. '.ssw .st:hover{border-color:#e09900}.ssw .sn{flex:none;width:24px;height:24px;border-radius:50%;background:#e09900;color:#111;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}.ssw .sx{font-weight:700;font-size:14.5px;line-height:1.25}'
 		. '.ssw .sh{display:flex;align-items:center;gap:12px}.ssw .sh .ic{flex:none;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;background:rgba(224,153,0,.12);border:1px solid rgba(224,153,0,.3);color:#e09900}.ssw .sh .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}'
 		. '@media(max-width:767px){.ssw .wp-s{grid-template-columns:1fr 1fr}}@media(max-width:420px){.ssw .wp-s{grid-template-columns:1fr}}</style>';
-	if ( ! $nav_b ) return $css . $html;
+	if ( ! $nav_b ) return $css . $html . $sjs;
 	$css .= '<style id="ss-wiki-nav">.ssw .wpath{background:#131B2E!important;border-color:#1A2540!important}.ssw .st{background:#090E17!important;border-color:#1A2540!important}'
 		. '.ssw>nav.toc{position:sticky;top:var(--ssw-top,0px);z-index:40;flex-wrap:nowrap;scroll-snap-type:x proximity;padding:10px 16px;background:#090E17;border-bottom:1px solid #1A2540}'
 		. '.ssw>nav.toc a{flex:none;scroll-snap-align:start}.ssw>nav.toc a.on{background:#F59E0B!important;color:#090E17!important;border-color:#F59E0B!important}'
@@ -193,18 +283,124 @@ function ss_wiki_index( $html ) {
 		. '.ssw div.grid{display:flex!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding-bottom:8px;grid-template-columns:none!important}'
 		. '.ssw div.grid .card.wc{flex:0 0 280px;scroll-snap-align:start;min-height:0;background:#131B2E;border-color:#1A2540}'
 		. '.ssw div.grid .card .ws{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}'
-		. '@media(max-width:767px){.ssw>nav.toc{padding:8px 16px}.ssw>nav.toc a{padding:6px 12px!important;font-size:13px!important}.ssw .wp-s{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.ssw .wp-s .st{flex:0 0 64%;scroll-snap-align:start}.ssw div.grid .card.wc{flex-basis:78%}.ssw .sh h2{font-size:22px}.ssw section{margin-top:22px!important}}</style>';
-	/* highlight the current topic: IntersectionObserver + rAF, no timers; no ampersands (wptexturize) */
+		/* 09.12: 1–2 cards = a plain list (a lonely card in a slider looked empty); «New» badge (14 days) */
+		. '.ssw div.grid.few{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))!important;overflow:visible}.ssw div.grid.few .card.wc{flex:none}'
+		. '.ssw .wn{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:6px;background:#F59E0B;color:#090E17;font:800 11px/1.5 Roboto,sans-serif;font-style:normal;vertical-align:2px;letter-spacing:.03em}'
+		/* 09.12: search, «New» row, CSS covers (gradient + wave lines by topic, no images) */
+		. '.ssw .wsrch{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 0}.ssw .wsrch svg{position:absolute;left:14px;top:14px;color:#8b95a8}'
+		. '.ssw .wsrch input{flex:1 1 100%;box-sizing:border-box;height:46px;padding:0 14px 0 42px;border-radius:12px;border:1px solid #1A2540;background:#090E17;color:#e6e2dc;font:inherit;font-size:16px}.ssw .wsrch input:focus{outline:0;border-color:#F59E0B}'
+		. '.ssw .wsn{color:#bdb8b1;font-size:14px}.ssw .wsn a{color:#F59E0B}.ssw .wc.hid,.ssw section.hid,.ssw .wpath.hid,.ssw .wnew.hid{display:none!important}'
+		. '.ssw .wnew{margin:12px 0 0;padding:16px;border-radius:14px;background:#131B2E;border:1px solid #1A2540}.ssw .wnr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px}'
+		. '.ssw .wnw{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:#090E17;border:1px solid #1A2540;color:#e6e2dc;text-decoration:none}.ssw .wnw:hover{border-color:#F59E0B}'
+		. '.ssw .wnw b{display:block;font-size:14.5px;line-height:1.3;color:#fff}.ssw .wnw em{font-style:normal;font-size:12.5px;color:#F59E0B}.ssw .wnw .wi{flex:none;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:rgba(224,153,0,.12);border:1px solid rgba(224,153,0,.3);color:#e09900}'
+		. '.ssw .wc .wcv{display:flex;align-items:flex-end;height:64px;margin:-4px -4px 4px;padding:10px;border-radius:10px;background:var(--cv) ,linear-gradient(135deg,var(--c1),var(--c2))}'
+		. '.ssw .wc .wcv .wi{background:rgba(9,14,23,.55);border-color:rgba(255,255,255,.18);color:#fff}'
+		. '.ssw .t-producers{--c1:#3b2a0a;--c2:#7a4b06}.ssw .t-mixing{--c1:#10284a;--c2:#1f5f8b}.ssw .t-recording{--c1:#2a1440;--c2:#5b2a7a}.ssw .t-promotion{--c1:#3a1220;--c2:#8a2b3e}'
+		. '.ssw .wc{--cv:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27240%27 height=%2764%27%3E%3Cpath d=%27M0 40 Q30 10 60 40 T120 40 T180 40 T240 40%27 fill=%27none%27 stroke=%27%23ffffff%27 stroke-opacity=%27.16%27 stroke-width=%272%27/%3E%3Cpath d=%27M0 50 Q30 26 60 50 T120 50 T180 50 T240 50%27 fill=%27none%27 stroke=%27%23ffffff%27 stroke-opacity=%27.09%27 stroke-width=%272%27/%3E%3C/svg%3E") right center/240px 64px no-repeat}'
+		. 'html.ss-lite .ssw .wc .wcv{height:48px}'
+		. '@media(max-width:767px){.ssw>nav.toc{padding:8px 16px}.ssw>nav.toc a{padding:6px 12px!important;font-size:13px!important}.ssw .wp-s{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.ssw .wp-s .st{flex:0 0 64%;scroll-snap-align:start}.ssw .wnr{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.ssw .wnr .wnw{flex:0 0 78%;scroll-snap-align:start}.ssw div.grid .card.wc{flex-basis:78%}.ssw .sh h2{font-size:22px}.ssw section{margin-top:22px!important}}</style>';
+	/* highlight the current topic: IntersectionObserver + rAF, no timers; no ampersands (wptexturize). 09.12: the menu sticks under the header's BOTTOM edge (admin bar for logged-in people was ignored) */
 	$js = '<script>(function(){function go(){var w=document.querySelector(".ssw"),n=w?w.querySelector(".ssw>nav.toc"):null;if(!n||!window.IntersectionObserver)return;'
-		. 'var H=document.getElementById("ssg"),hb=H?H.offsetHeight:0;w.style.setProperty("--ssw-top",hb+"px");'
+		. 'var H=document.getElementById("ssg"),hb=H?Math.max(0,Math.round(H.getBoundingClientRect().bottom)):0;w.style.setProperty("--ssw-top",hb+"px");'
 		. 'var L=[].slice.call(n.querySelectorAll("a")),m={},cur,raf=0;L.forEach(function(a){m[a.hash.slice(1)]=a});'
-		. 'var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)cur=e.target.id});cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){var G=document.getElementById("ssg"),a=m[cur];if(G)w.style.setProperty("--ssw-top",G.offsetHeight+"px");L.forEach(function(x){x.classList.toggle("on",x===a)});if(a)n.scrollTo({left:a.offsetLeft-16})})},{rootMargin:"-"+(hb+70)+"px 0px -60% 0px"});'
-		. '[].forEach.call(w.querySelectorAll("section[id]"),function(s){io.observe(s)})}'
+		/* 09.12: the active topic = the last section whose top has passed under the menu; none while the hero is on screen
+		   (on load the LAST item was lit and the phone menu scrolled to its end) */
+		. 'var S=[].slice.call(w.querySelectorAll("section[id]")),last=null;n.scrollLeft=0;function pick(){raf=0;var G=document.getElementById("ssg"),band=Math.max((G?Math.max(0,G.getBoundingClientRect().bottom):0)+n.offsetHeight+24,innerHeight*.35),a=null;'
+		. 'if(G)w.style.setProperty("--ssw-top",Math.max(0,Math.round(G.getBoundingClientRect().bottom))+"px");S.forEach(function(s){if(s.offsetHeight>0?s.getBoundingClientRect().top<=band:false)a=m[s.id]});'
+		. 'if(a===last)return;last=a;L.forEach(function(x){x.classList.toggle("on",x===a)});n.scrollTo({left:a?Math.max(0,a.offsetLeft-16):0})}'
+		. 'var io=new IntersectionObserver(function(){if(!raf)raf=requestAnimationFrame(pick)},{threshold:[0,1]});S.forEach(function(s){io.observe(s)});addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(pick)},{passive:true})}'
 		. 'if(document.readyState==="complete")go();else addEventListener("load",go)})()</script>';
-	return $css . $html . $js;
+	return $css . $html . $js . $sjs;
 }
 add_filter( 'the_content', function ( $html ) {
 	if ( is_admin() || false === strpos( $html, '<div class="ssw">' ) || false === strpos( $html, 'class="card"' ) ) return $html;
 	if ( isset( $_GET['ss_wiki'] ) && '0' === $_GET['ss_wiki'] ) return $html;
 	return ss_wiki_index( $html );
 }, 50 );
+
+/* ---------- 09.12.2026 wiki article: author line, product with cover + demo play, Related articles ----------
+   No new requests per visitor: hub data and product data come from 12 h transients; the demo loads only on a click
+   (site player SSP, fallback new Audio). Off: ?ss_wiki_art=0 */
+function ss_wiki_product( $slug ) {
+	$key = 'ss_wiki_p_' . md5( $slug );
+	$c = get_transient( $key );
+	if ( is_array( $c ) ) return $c;
+	$c = array();
+	$p = get_page_by_path( $slug, OBJECT, 'product' );
+	if ( $p && 'publish' === $p->post_status && function_exists( 'wc_get_product' ) && ( $w = wc_get_product( $p->ID ) ) ) {
+		$mp3 = ''; if ( preg_match( '#https?://[^\s"\'\]]+?\.mp3#i', $p->post_excerpt . ' ' . $p->post_content, $m ) ) $mp3 = $m[0];
+		$fmt = wp_get_post_terms( $p->ID, 'product-format', array( 'fields' => 'names' ) );
+		$c = array( 'id' => $p->ID, 't' => get_the_title( $p ), 'u' => get_permalink( $p ), 'img' => (string) get_the_post_thumbnail_url( $p->ID, 'woocommerce_thumbnail' ),
+			'th' => (string) get_the_post_thumbnail_url( $p->ID, 'thumbnail' ), 'mp3' => $mp3, 'pr' => trim( html_entity_decode( wp_strip_all_tags( $w->get_price_html() ), ENT_QUOTES, 'UTF-8' ) ),
+			'f' => is_wp_error( $fmt ) || ! $fmt ? '' : (string) $fmt[0] );
+	}
+	set_transient( $key, $c, 12 * HOUR_IN_SECONDS );
+	return $c;
+}
+function ss_wiki_article_extra( $html ) {
+	if ( isset( $_GET['ss_wiki_art'] ) && '0' === $_GET['ss_wiki_art'] ) return $html;
+	if ( function_exists( 'pll_current_language' ) && 'en' !== pll_current_language() ) return $html;
+	$id = (int) get_queried_object_id(); $post = $id ? get_post( $id ) : null;
+	if ( ! $post || ! $post->post_parent || false === strpos( $html, '<article class="ssa"' ) ) return $html;
+	$me = get_permalink( $post ); $by = ss_wiki_auto( $post->post_parent ); $T = ss_wiki_topics();
+	$mine = ''; $min = 0;
+	foreach ( $by as $k => $items ) foreach ( $items as $it ) if ( $it['u'] === $me ) { $mine = $k; $min = (int) $it['m']; }
+	if ( ! $min ) $min = max( 2, (int) round( str_word_count( wp_strip_all_tags( $post->post_content ) ) / 220 ) );
+	/* 1. author line under the lead */
+	$line = '<p class="wa"><span class="wav">S</span><span><b>Solid Sound studio</b> · updated ' . esc_html( get_the_modified_date( 'M j, Y', $post ) ) . ' · ' . $min . ' min read</span></p>';
+	$c = 0; $html = preg_replace( '#(<p class="lead">.*?</p>)#s', '$1' . $line, $html, 1, $c );
+	if ( ! $c ) $html = preg_replace( '#(</h1>)#', '$1' . $line, $html, 1 );
+	/* 2. product block after the first call to action (product named in the article, else Kratos) */
+	$slug = preg_match( '#href="[^"]*/product/([a-z0-9-]+)/#', $html, $m ) ? $m[1] : 'kratos';
+	$P = ss_wiki_product( $slug );
+	if ( $P ) {
+		$tr = ' data-src="' . esc_url( $P['mp3'] ) . '" data-t="' . esc_attr( $P['t'] ) . '" data-i="' . esc_url( $P['th'] ) . '" data-u="' . esc_url( $P['u'] ) . '" data-pid="' . (int) $P['id'] . '"';
+		$card = '<div class="wpc">' . ( $P['img'] ? '<a class="wpi" href="' . esc_url( $P['u'] ) . '"><img src="' . esc_url( $P['img'] ) . '" alt="' . esc_attr( $P['t'] ) . '" width="300" height="300" loading="lazy" decoding="async"></a>' : '' )
+			. '<div class="wpt"><span class="wpk">' . esc_html( $P['f'] ? $P['f'] : 'From our studio' ) . '</span><a class="wpn" href="' . esc_url( $P['u'] ) . '">' . esc_html( $P['t'] ) . '</a>'
+			. ( $P['pr'] ? '<span class="wpr">' . esc_html( $P['pr'] ) . '</span>' : '' ) . '<span class="wpb">'
+			. ( $P['mp3'] ? '<button type="button" class="wpp"' . $tr . ' aria-label="Play demo: ' . esc_attr( $P['t'] ) . '"><i></i>Play demo</button>' : '' )
+			. '<a class="wpg" href="' . esc_url( add_query_arg( array( 'utm_source' => 'wiki', 'utm_medium' => 'article', 'utm_content' => 'product-card' ), $P['u'] ) ) . '">See it →</a></span></div></div>';
+		$c = 0; $html = preg_replace( '#(<div class="cta">.*?</div>)#s', '$1' . $card, $html, 1, $c );
+		if ( ! $c ) $html = preg_replace( '#(<h2[^>]*id="faq")#', $card . '$1', $html, 1, $c );
+		if ( ! $c ) $html = str_replace( '</article>', $card . '</article>', $html );
+	}
+	/* 3. Related articles: same topic first, then the rest */
+	$pool = $mine ? $by[ $mine ] : array();
+	foreach ( $T as $k => $t ) if ( $k !== $mine ) $pool = array_merge( $pool, $by[ $k ] );
+	$rel = ''; $n = 0;
+	foreach ( $pool as $it ) {
+		if ( $it['u'] === $me || $n >= 3 ) continue; $n++;
+		$rel .= '<a class="wrc" href="' . esc_url( $it['u'] ) . '"><span class="wi">' . ss_wiki_icon( $it['i'] ) . '</span><b>' . esc_html( $it['t'] ) . '</b><span class="wm">' . (int) $it['m'] . ' min read</span></a>';
+	}
+	if ( $rel ) $html = preg_replace( '#</article>#', '<section class="wrel"><h2>Related articles</h2><div class="wrg">' . $rel . '</div><p class="wall"><a href="' . esc_url( get_permalink( $post->post_parent ) ) . '">All wiki articles →</a></p></section></article>', $html, 1 );
+	$css = '<style id="ss-wiki-art">'
+		. '.ssa .wa{display:flex;align-items:center;gap:10px;margin:6px 0 18px;font-size:14px;color:#a9a39b}.ssa .wa b{color:#e6e2dc;font-weight:600}'
+		. '.ssa .wav{flex:none;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#e09900;color:#111;font-weight:800;font-size:14px}'
+		. '.ssa .wpc{display:flex;gap:16px;align-items:center;margin:16px 0 26px;padding:14px;border-radius:16px;background:#1c1a18;border:1px solid rgba(224,153,0,.3)}'
+		. '.ssa .wpi{flex:none;width:120px;height:120px;border-radius:12px;overflow:hidden;background:#111}.ssa .wpi img{width:100%;height:100%;object-fit:cover;display:block;margin:0}'
+		. '.ssa .wpt{display:flex;flex-direction:column;gap:4px;min-width:0}.ssa .wpk{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#e09900;font-weight:700}'
+		. '.ssa a.wpn{color:#fff;font-size:19px;font-weight:700;text-decoration:none}.ssa .wpr{color:#d6d1ca;font-size:15px}'
+		. '.ssa .wpb{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;align-items:center}'
+		. '.ssa .wpp{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:0;background:#e09900;color:#111;font:inherit;font-size:15px;font-weight:700;cursor:pointer}'
+		. '.ssa .wpp i{width:0;height:0;border-left:10px solid #111;border-top:6px solid transparent;border-bottom:6px solid transparent}'
+		. '.ssa .wpp.on i{width:10px;height:12px;border:0;border-left:3px solid #111;border-right:3px solid #111;box-sizing:border-box}'
+		. '.ssa a.wpg{color:#e09900;font-weight:600;text-decoration:none}'
+		. '.ssa .wrel{margin-top:34px;padding-top:22px;border-top:1px solid rgba(255,255,255,.08)}.ssa .wrel h2{margin:0 0 14px}'
+		. '.ssa .wrg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}'
+		. '.ssa .wrc{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:14px;background:#1c1a18;border:1px solid rgba(255,255,255,.08);text-decoration:none;color:#e6e2dc}'
+		. '.ssa .wrc:hover{border-color:#e09900}.ssa .wrc b{color:#fff;font-size:16px;line-height:1.3}.ssa .wrc .wm{font-size:13px;color:#e09900}.ssa .wall{margin:14px 0 0}.ssa .wall a{color:#e09900}'
+		. '@media(max-width:700px){.ssa .wrg{grid-template-columns:1fr}.ssa .wrc{flex-direction:row;align-items:center;gap:12px}.ssa .wrc .wm{display:none}.ssa .wpi{width:92px;height:92px}.ssa .wpc{gap:12px;padding:12px}.ssa a.wpn{font-size:17px}}'
+		. '</style>';
+	$js = $P && $P['mp3'] ? '<script>(function(){var au;function tr(b){return{pid:b.getAttribute("data-pid"),src:b.getAttribute("data-src"),t:b.getAttribute("data-t"),a:"Solid Sound",i:b.getAttribute("data-i"),u:b.getAttribute("data-u")}}'
+		. 'function cur(){var s=window.SSP?SSP.state:null;return s?(s.cur?String(s.cur.src):""):""}'
+		. 'function paint(){var pl=document.querySelector(".ssp.is-playing"),c=cur();[].forEach.call(document.querySelectorAll(".ssa .wpp"),function(b){var on=au?!au.paused:(pl?b.getAttribute("data-src")===c:false);b.classList.toggle("on",on);b.lastChild.nodeValue=on?"Pause demo":"Play demo"})}'
+		. 'document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest(".ssa .wpp"):null;if(!b)return;e.preventDefault();'
+		. 'if(window.SSP){try{if(b.classList.contains("on")){if(SSP.toggle)SSP.toggle()}else SSP.play(tr(b),[tr(b)],null)}catch(x){}return}'
+		. 'if(!au){au=new Audio();au.preload="none";au.addEventListener("play",paint);au.addEventListener("pause",paint)}if(!au.paused){au.pause();return}au.src=b.getAttribute("data-src");au.play()});'
+		. 'document.addEventListener("ssp:state",paint)})()</script>' : '';
+	return $css . $html . $js;
+}
+add_filter( 'the_content', function ( $html ) {
+	if ( is_admin() || ! is_page() || false === strpos( $html, '<article class="ssa"' ) ) return $html;
+	return ss_wiki_article_extra( $html );
+}, 60 );
