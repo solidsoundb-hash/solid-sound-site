@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-09T07:09:31.891Z",
+ "updated": "2026-12-09T18:04:25.720Z",
  "hours": 24,
  "orders": [],
  "funnel": {
   "day": "2026-12-09",
   "product": 0,
-  "cart": 0,
+  "cart": 1,
   "checkout": 0,
   "thanks": 0,
   "orders": 0
