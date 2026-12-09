@@ -80,3 +80,4 @@
 2026-12-09 12:19:54 uah-after /ua/product/pitch/ /ua/all-products/
 2026-12-09 12:23:18 uah-after2 /ua/product/pitch/ /ua/all-products/
 2026-12-09 20:49:27 wiki-look /en/wiki/ /en/wiki/ableton-cpu-latency-routing/ /en/wiki/techno-rumble-kick-ableton/
+2026-12-09 21:00:04 wiki-hub-after /en/wiki/
