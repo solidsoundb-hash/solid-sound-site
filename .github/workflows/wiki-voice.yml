@@ -1,0 +1,78 @@
+# «Listen to article» for Solid Wiki (09.12.2026). Voices wiki articles with Kokoro (am_michael), mp3 64 kbps mono -16 LUFS,
+# uploads them by FTP to wp-content/uploads/ss-wiki-audio/ — static files only, no PHP on the server.
+# Which articles: .github/wiki-voice.txt. Runs at night (02:20 UTC = 03:20 Paris) or by hand (Actions → Wiki voice → Run workflow).
+# Load on the site: one GET per article (its public page) + FTP upload.
+name: Wiki voice
+on:
+  workflow_dispatch:
+    inputs:
+      slugs:
+        description: "slugs (space separated); empty = from .github/wiki-voice.txt"
+        required: false
+  schedule:
+    - cron: "20 2 * * *"
+permissions:
+  contents: read
+concurrency: ftp-pull
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      FTP_HOST: ${{ secrets.FTP_HOST }}
+      FTP_USER: ${{ secrets.FTP_USER }}
+      FTP_PASS: ${{ secrets.FTP_PASS }}
+      REMOTE: solid-sound.net/www/wp-content/uploads/ss-wiki-audio
+    steps:
+      - uses: actions/checkout@v4
+      - name: What to voice
+        id: plan
+        run: |
+          mkdir -p out
+          python3 tools/ftp_sync.py get "$REMOTE/index.json" out/index.json >/dev/null 2>&1 || echo '{}' > out/index.json
+          [ -s out/index.json ] || echo '{}' > out/index.json
+          if [ -n "${{ github.event.inputs.slugs }}" ]; then LIST="${{ github.event.inputs.slugs }}"; else LIST=$(grep -v '^\s*#' .github/wiki-voice.txt | tr '\n' ' '); fi
+          if echo " $LIST " | grep -q ' all '; then
+            ALL=$(curl -s -A 'SolidSound-wiki-voice/1.0' https://solid-sound.net/en/wiki/ | grep -oE 'href="https://solid-sound.net/en/wiki/[a-z0-9-]+/"' | sed -E 's#.*/wiki/([a-z0-9-]+)/"#\1#' | sort -u | tr '\n' ' ')
+            LIST="$(echo " $LIST " | sed 's/ all / /') $ALL"
+          fi
+          TODO=$(python3 - "$LIST" <<'PY'
+          import json, sys
+          idx = json.load(open('out/index.json'))
+          out = []
+          for s in sys.argv[1].split():
+              force = s.startswith('!'); s = s.lstrip('!')
+              if s and (force or s not in idx) and s not in out: out.append(s)
+          print(' '.join(out))
+          PY
+          )
+          echo "todo: $TODO"
+          echo "todo=$TODO" >> "$GITHUB_OUTPUT"
+      - name: Tools (ffmpeg, Kokoro)
+        if: steps.plan.outputs.todo != ''
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q kokoro-onnx soundfile beautifulsoup4
+          cd tools/wiki-voice
+          curl -fsSL -o kokoro.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.int8.onnx
+          curl -fsSL -o voices.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+      - name: Voice
+        if: steps.plan.outputs.todo != ''
+        run: python3 -u tools/wiki-voice/voice.py out ${{ steps.plan.outputs.todo }}
+      - name: Keep the text and mp3 for the log
+        if: steps.plan.outputs.todo != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: wiki-voice
+          path: out/
+      - name: Upload to the site (static files only)
+        if: steps.plan.outputs.todo != ''
+        run: |
+          mkdir -p up && cp out/*.mp3 out/index.json up/
+          python3 tools/ftp_sync.py upload up "$REMOTE"
+      - name: Check the site after
+        if: steps.plan.outputs.todo != ''
+        run: |
+          sleep 20
+          for s in ${{ steps.plan.outputs.todo }}; do curl -s -o /dev/null -w "%{http_code} %{size_download}B $s.mp3\n" "https://solid-sound.net/wp-content/uploads/ss-wiki-audio/$s.mp3"; done
+          for u in / /en/all-products/ /product/kratos/ /en/my-account/ /robots.txt /en/wiki/; do curl -s -o /dev/null -w "%{http_code} %{time_total}s $u\n" "https://solid-sound.net$u"; done

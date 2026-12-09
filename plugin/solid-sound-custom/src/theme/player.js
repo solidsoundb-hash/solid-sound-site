@@ -209,7 +209,9 @@ function media(){
   if(!('mediaSession' in navigator)||!P.cur||!window.MediaMetadata)return;
   try{
     navigator.mediaSession.metadata=new MediaMetadata({title:P.cur.t,artist:P.cur.a,album:'Solid Sound',artwork:P.cur.i?[{src:P.cur.i,sizes:'150x150',type:'image/jpeg'}]:[]});
-    var h={play:play,pause:pause,previoustrack:prev,nexttrack:next,seekto:function(d){if(d&&d.seekTime!=null)audio.currentTime=d.seekTime}};
+    var h={play:play,pause:pause,previoustrack:prev,nexttrack:next,seekto:function(d){if(d&&d.seekTime!=null)audio.currentTime=d.seekTime},
+      /* 09.12.2026 wiki «Listen»: ±15 s from the lock screen / headphones */
+      seekbackward:function(d){audio.currentTime=Math.max(0,audio.currentTime-((d&&d.seekOffset)||15))},seekforward:function(d){audio.currentTime=Math.min(audio.duration||1e9,audio.currentTime+((d&&d.seekOffset)||15))}};
     for(var k in h){try{navigator.mediaSession.setActionHandler(k,h[k])}catch(e){}}
   }catch(e){}
 }

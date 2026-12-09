@@ -337,6 +337,13 @@ function ss_wiki_product( $slug ) {
 	set_transient( $key, $c, 12 * HOUR_IN_SECONDS );
 	return $c;
 }
+function ss_wiki_audio() {
+	static $a = null;
+	if ( null !== $a ) return $a;
+	$f = WP_CONTENT_DIR . '/uploads/ss-wiki-audio/index.json';
+	$a = is_readable( $f ) ? (array) json_decode( (string) file_get_contents( $f ), true ) : array();
+	return $a;
+}
 function ss_wiki_article_extra( $html ) {
 	if ( isset( $_GET['ss_wiki_art'] ) && '0' === $_GET['ss_wiki_art'] ) return $html;
 	if ( function_exists( 'pll_current_language' ) && 'en' !== pll_current_language() ) return $html;
@@ -348,6 +355,15 @@ function ss_wiki_article_extra( $html ) {
 	if ( ! $min ) $min = max( 2, (int) round( str_word_count( wp_strip_all_tags( $post->post_content ) ) / 220 ) );
 	/* 1. author line under the lead */
 	$line = '<p class="wa"><span class="wav">S</span><span><b>Solid Sound studio</b> · updated ' . esc_html( get_the_modified_date( 'M j, Y', $post ) ) . ' · ' . $min . ' min read</span></p>';
+	/* «Listen to article»: mp3 made at night by the robot .github/workflows/wiki-voice.yml (static file, read only on a click) */
+	$A = ss_wiki_audio(); $slug_me = $post->post_name; $listen = '';
+	if ( isset( $A[ $slug_me ]['s'] ) ) {
+		$lm = max( 1, (int) ceil( $A[ $slug_me ]['s'] / 60 ) ); $ico = (string) get_site_icon_url( 192 );
+		$src = content_url( 'uploads/ss-wiki-audio/' . $slug_me . '.mp3' ) . '?v=' . (int) $A[ $slug_me ]['v'];
+		$listen = '<p class="wlp"><button type="button" class="wls" data-src="' . esc_url( $src ) . '" data-t="' . esc_attr( get_the_title( $post ) ) . '" data-i="' . esc_url( $ico ) . '" data-u="' . esc_url( $me ) . '"'
+			. ' data-l="Listen · ' . $lm . ' min" data-p="Pause"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>Listen · ' . $lm . ' min</button></p>';
+		$line .= $listen;
+	}
 	$c = 0; $html = preg_replace( '#(<p class="lead">.*?</p>)#s', '$1' . $line, $html, 1, $c );
 	if ( ! $c ) $html = preg_replace( '#(</h1>)#', '$1' . $line, $html, 1 );
 	/* 2. product block after the first call to action (product named in the article, else Kratos) */
@@ -358,7 +374,7 @@ function ss_wiki_article_extra( $html ) {
 		$card = '<div class="wpc">' . ( $P['img'] ? '<a class="wpi" href="' . esc_url( $P['u'] ) . '"><img src="' . esc_url( $P['img'] ) . '" alt="' . esc_attr( $P['t'] ) . '" width="300" height="300" loading="lazy" decoding="async"></a>' : '' )
 			. '<div class="wpt"><span class="wpk">' . esc_html( $P['f'] ? $P['f'] : 'From our studio' ) . '</span><a class="wpn" href="' . esc_url( $P['u'] ) . '">' . esc_html( $P['t'] ) . '</a>'
 			. ( $P['pr'] ? '<span class="wpr">' . esc_html( $P['pr'] ) . '</span>' : '' ) . '<span class="wpb">'
-			. ( $P['mp3'] ? '<button type="button" class="wpp"' . $tr . ' aria-label="Play demo: ' . esc_attr( $P['t'] ) . '"><i></i>Play demo</button>' : '' )
+			. ( $P['mp3'] ? '<button type="button" class="wpp"' . $tr . ' data-l="Play demo" data-p="Pause demo" aria-label="Play demo: ' . esc_attr( $P['t'] ) . '"><i></i>Play demo</button>' : '' )
 			. '<a class="wpg" href="' . esc_url( add_query_arg( array( 'utm_source' => 'wiki', 'utm_medium' => 'article', 'utm_content' => 'product-card' ), $P['u'] ) ) . '">See it →</a></span></div></div>';
 		$c = 0; $html = preg_replace( '#(<div class="cta">.*?</div>)#s', '$1' . $card, $html, 1, $c );
 		if ( ! $c ) $html = preg_replace( '#(<h2[^>]*id="faq")#', $card . '$1', $html, 1, $c );
@@ -385,18 +401,21 @@ function ss_wiki_article_extra( $html ) {
 		. '.ssa .wpp i{width:0;height:0;border-left:10px solid #111;border-top:6px solid transparent;border-bottom:6px solid transparent}'
 		. '.ssa .wpp.on i{width:10px;height:12px;border:0;border-left:3px solid #111;border-right:3px solid #111;box-sizing:border-box}'
 		. '.ssa a.wpg{color:#e09900;font-weight:600;text-decoration:none}'
+		. '.ssa .wlp{margin:-6px 0 18px}.ssa .wls{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:1px solid rgba(224,153,0,.55);background:rgba(224,153,0,.1);color:#f3b33d;font:inherit;font-size:15px;font-weight:700;cursor:pointer}'
+		. '.ssa .wls:hover,.ssa .wls.on{background:#e09900;color:#111;border-color:#e09900}'
 		. '.ssa .wrel{margin-top:34px;padding-top:22px;border-top:1px solid rgba(255,255,255,.08)}.ssa .wrel h2{margin:0 0 14px}'
 		. '.ssa .wrg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}'
 		. '.ssa .wrc{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:14px;background:#1c1a18;border:1px solid rgba(255,255,255,.08);text-decoration:none;color:#e6e2dc}'
 		. '.ssa .wrc:hover{border-color:#e09900}.ssa .wrc b{color:#fff;font-size:16px;line-height:1.3}.ssa .wrc .wm{font-size:13px;color:#e09900}.ssa .wall{margin:14px 0 0}.ssa .wall a{color:#e09900}'
 		. '@media(max-width:700px){.ssa .wrg{grid-template-columns:1fr}.ssa .wrc{flex-direction:row;align-items:center;gap:12px}.ssa .wrc .wm{display:none}.ssa .wpi{width:92px;height:92px}.ssa .wpc{gap:12px;padding:12px}.ssa a.wpn{font-size:17px}}'
 		. '</style>';
-	$js = $P && $P['mp3'] ? '<script>(function(){var au;function tr(b){return{pid:b.getAttribute("data-pid"),src:b.getAttribute("data-src"),t:b.getAttribute("data-t"),a:"Solid Sound",i:b.getAttribute("data-i"),u:b.getAttribute("data-u")}}'
+	/* one small script for «Play demo» and «Listen»: site player SSP (Media Session comes from it), fallback new Audio; label from data-l / data-p */
+	$js = ( $P && $P['mp3'] ) || $listen ? '<script>(function(){var au,ab;function tr(b){return{pid:b.getAttribute("data-pid"),src:b.getAttribute("data-src"),t:b.getAttribute("data-t"),a:"Solid Sound",i:b.getAttribute("data-i"),u:b.getAttribute("data-u")}}'
 		. 'function cur(){var s=window.SSP?SSP.state:null;return s?(s.cur?String(s.cur.src):""):""}'
-		. 'function paint(){var pl=document.querySelector(".ssp.is-playing"),c=cur();[].forEach.call(document.querySelectorAll(".ssa .wpp"),function(b){var on=au?!au.paused:(pl?b.getAttribute("data-src")===c:false);b.classList.toggle("on",on);b.lastChild.nodeValue=on?"Pause demo":"Play demo"})}'
-		. 'document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest(".ssa .wpp"):null;if(!b)return;e.preventDefault();'
-		. 'if(window.SSP){try{if(b.classList.contains("on")){if(SSP.toggle)SSP.toggle()}else SSP.play(tr(b),[tr(b)],null)}catch(x){}return}'
-		. 'if(!au){au=new Audio();au.preload="none";au.addEventListener("play",paint);au.addEventListener("pause",paint)}if(!au.paused){au.pause();return}au.src=b.getAttribute("data-src");au.play()});'
+		. 'function paint(){var pl=document.querySelector(".ssp.is-playing"),c=cur();[].forEach.call(document.querySelectorAll(".ssa .wpp,.ssa .wls"),function(b){var on=au?(ab===b?!au.paused:false):(pl?b.getAttribute("data-src")===c:false);b.classList.toggle("on",on);b.lastChild.nodeValue=b.getAttribute(on?"data-p":"data-l")})}'
+		. 'document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest(".ssa .wpp,.ssa .wls"):null;if(!b)return;e.preventDefault();'
+		. 'if(window.SSP){try{if(cur()===b.getAttribute("data-src")){if(SSP.toggle)SSP.toggle()}else SSP.play(tr(b),[tr(b)],null)}catch(x){}return}'
+		. 'if(!au){au=new Audio();au.preload="none";au.addEventListener("play",paint);au.addEventListener("pause",paint)}if(ab===b){if(au.paused)au.play();else au.pause();return}ab=b;au.src=b.getAttribute("data-src");au.play()});'
 		. 'document.addEventListener("ssp:state",paint)})()</script>' : '';
 	return $css . $html . $js;
 }
