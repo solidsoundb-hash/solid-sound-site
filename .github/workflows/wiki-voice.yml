@@ -9,8 +9,9 @@ on:
       slugs:
         description: "slugs (space separated); empty = from .github/wiki-voice.txt"
         required: false
-  schedule:
-    - cron: "20 2 * * *"
+  # schedule OFF until the owner picks the voice (09.12: «живо, с интонацией, не монотонно»; voices are being compared)
+  # schedule:
+  #   - cron: "20 2 * * *"
 permissions:
   contents: read
 concurrency: ftp-pull
