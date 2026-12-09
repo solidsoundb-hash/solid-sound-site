@@ -498,3 +498,4 @@
 2026-12-08T23:27:39Z Юрист: словари de/fr/es — Creator Terms §2 (доверенные авторы: 20+ товаров, до 10/мес). Откат: revert
 2026-12-09 fix: ap-draft script id clash (script shown as text on Add Product)
 2026-12-09 Add Product: полоса загрузки файлов (%, МБ, сколько осталось; выкл. ss_ap_upload_off). Откат: revert
+2026-12-09 Поиск по настроению (serene, dreamy, hopeful…) + «ближайшее» вместо пустой страницы. Откат: revert
