@@ -26,3 +26,16 @@ E-mail уже вписан (адрес сайта).
 2. Английские Terms / Privacy / Legal Notice / License: продавец = ФОП (те же данные), право Украины вместо Франции, срок хранения документов по ПКУ, monobank в списке платёжных провайдеров. Иначе версии противоречат друг другу.
 3. Галочка согласия на /ua/ checkout: ссылка на украинскую оферту (сейчас WooCommerce ведёт на /en/terms/).
 4. Снимки после: ПК + A31.
+
+## Добавлено 09.12 (по просьбе «Задач»)
+| Черновик | ID | Куда при публикации |
+|---|---|---|
+| Оплата і доставка (ua) | 2768 | новая /ua/oplata-i-dostavka/ |
+| Payment & Delivery (en) | 2769 | новая /en/payment-delivery/ |
+| [ЧЕРНОВИК ФОП] Legal Notice | 2770 | текст → в 2170, черновик удалить |
+| [ЧЕРНОВИК ФОП] Terms of Sale | 2771 | текст → в 2169, черновик удалить |
+| [ЧЕРНОВИК ФОП] Privacy Policy | 2772 | текст → в 3, черновик удалить |
+
+Заглушки EN (латиницей): `[FOP NAME (Latin)]`, `[RNOKPP]`, `[REGISTERED ADDRESS]`, `[PHONE]`, `[DATE]`; в 2771 ещё `[VAT: …]` — после решения владельца по НДС ЕС.
+License 385 — отдельный черновик не нужен, при публикации две замены: «protected by copyright law in France, the European Union» → «in Ukraine, the European Union»; под заголовком добавить «Licensor: [FOP NAME (Latin)] (Solid Sound) or the creator named on the product page.»
+Если схема сменится на micro-entrepreneur во Франции (0.3 в инструкции) — черновики ФОП не публикуем, переделываю.
