@@ -7013,7 +7013,11 @@ require_once __DIR__ . '/modules/creator-space.php';
 require_once __DIR__ . '/modules/ai-creator.php';
 require_once __DIR__ . '/modules/creator-autofill.php';
 require_once __DIR__ . '/modules/creator-preview.php';
-require_once __DIR__ . '/modules/home-wow.php';
+/* (08.12.2026, CPU limit: OPcache is off, so every request compiles every included file) big page-only modules load only
+   where they work: home-wow (105 KB) on the home page, in wp-admin / AJAX / cron / REST (its save_post_product cache reset). */
+$ss_uri = strtolower( (string) strtok( (string) ( $_SERVER['REQUEST_URI'] ?? '/' ), '?' ) );
+$ss_bg  = is_admin() || wp_doing_cron() || false !== strpos( $ss_uri, '/wp-json' ) || isset( $_GET['rest_route'] ) || ! empty( wp_load_alloptions()['ss_cond_off'] ); /* off: option ss_cond_off = 1 */
+if ( $ss_bg || preg_match( '#^/((en|de|fr|es|it|pt|ua|uk)/?)?$#', $ss_uri ) ) require_once __DIR__ . '/modules/home-wow.php';
 require_once __DIR__ . '/modules/forum.php';
 require_once __DIR__ . '/modules/kudos.php'; /* 18.11 owner: positive mood — welcome, thank the author, small wins */
 require_once __DIR__ . '/modules/css-files.php';
@@ -7051,7 +7055,7 @@ require_once __DIR__ . '/modules/smart-search.php'; /* 19.11 owner: smart search
 require_once __DIR__ . '/modules/creator-profile.php'; /* 19.11 owner: public creator page /store/<slug>/ */
 require_once __DIR__ . '/modules/creator-tabs.php'; /* 19.11 owner: creator sub-tabs look + payouts status + profile preview */
 require_once __DIR__ . '/modules/site-polish.php'; /* 19.11 owner: «прошерсти сайт, улучши» — small QA fixes */
-require_once __DIR__ . '/modules/files-first.php'; /* 19.11 owner: Add Product starts with the files, AI fills the rest */
+if ( $ss_bg || false !== strpos( $ss_uri, '/store-manager' ) ) require_once __DIR__ . '/modules/files-first.php'; /* 08.12: only in the creator space (68 KB) */ /* 19.11 owner: Add Product starts with the files, AI fills the rest */
 require_once __DIR__ . '/modules/ap-draft.php'; /* 08.12 owner: Add Product draft kept in the browser (no server requests) */
 require_once __DIR__ . '/modules/ap-upload.php'; /* 08.12 owner: upload progress (%, MB, time left) for big ZIPs */
 require_once __DIR__ . '/modules/key-detect.php'; /* 19.11 owner: key from the audio, own analyser */
