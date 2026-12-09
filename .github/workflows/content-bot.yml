@@ -6,7 +6,7 @@ name: Content bot
 on:
   workflow_dispatch:
   schedule:
-    - cron: "17 3 * * 1,3,5"   # owner 17.11: mon, wed, fri
+    - cron: "17 6 * * 1,3,5"   # 09.12 owner: robots spread over the day/week, one at a time (lane.sh); was 17 3 * * 1,3,5
   push:
     branches: [main]
     paths: [".github/content.txt"]
@@ -23,11 +23,11 @@ jobs:
       matrix:
         task: [reels, captions, youtube, email, community, hooks]
     steps:
-      - name: Night only (08.12 — GitHub ran night robots 10–12 h late, in the day; the site got 508)
+      - name: Site lane (09.12 owner — any hour, one robot at a time, only while the site is healthy; .github/scripts/lane.sh)
         if: github.event_name == 'schedule'
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          h=$(date -u +%-H); if [ "$h" -ge 6 ] && [ "$h" -lt 21 ]; then echo "late scheduled run ($h h UTC) — cancelled, the site is busy in the day"; gh run cancel ${{ github.run_id }} -R ${{ github.repository }}; sleep 120; exit 1; fi
+          gh api repos/${{ github.repository }}/contents/.github/scripts/lane.sh -H 'Accept: application/vnd.github.raw' > "$RUNNER_TEMP/lane.sh" && bash "$RUNNER_TEMP/lane.sh"
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
@@ -48,11 +48,11 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - name: Night only (08.12 — GitHub ran night robots 10–12 h late, in the day; the site got 508)
+      - name: Site lane (09.12 owner — any hour, one robot at a time, only while the site is healthy; .github/scripts/lane.sh)
         if: github.event_name == 'schedule'
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          h=$(date -u +%-H); if [ "$h" -ge 6 ] && [ "$h" -lt 21 ]; then echo "late scheduled run ($h h UTC) — cancelled, the site is busy in the day"; gh run cancel ${{ github.run_id }} -R ${{ github.repository }}; sleep 120; exit 1; fi
+          gh api repos/${{ github.repository }}/contents/.github/scripts/lane.sh -H 'Accept: application/vnd.github.raw' > "$RUNNER_TEMP/lane.sh" && bash "$RUNNER_TEMP/lane.sh"
       - uses: actions/checkout@v4
         with: { ref: main }
       - uses: actions/download-artifact@v4

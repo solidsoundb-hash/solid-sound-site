@@ -18,11 +18,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Night only (08.12 — GitHub ran night robots 10–12 h late, in the day; the site got 508)
+      - name: Site lane (09.12 owner — any hour, one robot at a time, only while the site is healthy; .github/scripts/lane.sh)
         if: github.event_name == 'schedule'
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          h=$(date -u +%-H); if [ "$h" -ge 6 ] && [ "$h" -lt 21 ]; then echo "late scheduled run ($h h UTC) — cancelled, the site is busy in the day"; gh run cancel ${{ github.run_id }} -R ${{ github.repository }}; sleep 120; exit 1; fi
+          gh api repos/${{ github.repository }}/contents/.github/scripts/lane.sh -H 'Accept: application/vnd.github.raw' > "$RUNNER_TEMP/lane.sh" && bash "$RUNNER_TEMP/lane.sh"
       - uses: actions/checkout@v4
         with: { ref: main }
       - uses: actions/setup-node@v4

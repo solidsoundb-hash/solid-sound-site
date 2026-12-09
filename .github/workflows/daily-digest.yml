@@ -1,0 +1,51 @@
+# DAILY DIGEST (owner 09.12.2026: «отчёты будем собирать в какое-то одно время»): robots now run spread over the day
+# (one at a time, .github/scripts/lane.sh); once a day this collects what every robot did in the last 24 h into ONE file:
+# reports/daily-digest.md (robot · start UTC · result · link). Touches only GitHub, not the site (0 hosting CPU).
+# Manual run: Actions → Daily digest → Run workflow.
+name: Daily digest
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "47 5 * * *"   # ~06:47 Paris (GitHub may run it later — fine, it only reads GitHub)
+permissions:
+  contents: write
+  actions: read
+concurrency: { group: daily-digest, cancel-in-progress: false }
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - name: Collect last 24 h
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          set -e
+          R=${{ github.repository }}
+          P=$(grep -oP "^P='\K[^']+" .github/scripts/lane.sh)
+          since=$(date -u -d '24 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+          mkdir -p reports
+          {
+            echo "# Сводка роботов за сутки — $(date -u +'%d.%m.%Y %H:%M') UTC"
+            echo
+            echo "Роботы работают в течение дня по одному (очередь .github/scripts/lane.sh). ✅ готово · ❌ ошибка · ⏹ отменён (сайт не отвечал / ждал больше 90 мин) · ⏳ идёт."
+            echo
+            echo "| Робот | Старт (UTC) | Итог | Ссылка |"
+            echo "|---|---|---|---|"
+            for page in 1 2 3; do
+              gh api "repos/$R/actions/runs?per_page=100&page=$page&created=>$since" \
+                --jq ".workflow_runs[]|select(.path|test(\"/($P)\\\\.yml$\"))|[.name,.run_started_at,(.conclusion//.status),.html_url]|@tsv"
+            done | sort -t$'\t' -k2 | while IFS=$'\t' read -r n t c u; do
+              case "$c" in success) i='✅';; failure) i='❌';; cancelled) i='⏹';; *) i="⏳ $c";; esac
+              echo "| $n | ${t:5:11} | $i | [запуск]($u) |"
+            done
+          } > reports/daily-digest.md
+          cat reports/daily-digest.md
+      - name: Save
+        run: |
+          git config user.name "daily-digest"; git config user.email "actions@users.noreply.github.com"
+          git add reports/daily-digest.md
+          git diff --cached --quiet && exit 0
+          git commit -qm "Daily digest $(date -u +%F)"
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i*5)); done; exit 1
