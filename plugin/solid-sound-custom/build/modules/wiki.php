@@ -152,7 +152,80 @@ function ss_wiki_cards() {
 		'how-much-does-mixing-and-mastering-cost' => array( 'sliders', 'Real 2026 prices per song, what each tier gets you, and the hidden extras.', 7, 0 ),
 	);
 }
+
+/* ---------- 09.12.2026 (owner: «выглядит сыро»): the wiki home is built AUTOMATICALLY ----------
+   Every published child page of the wiki home (this language) becomes a card; the topic comes from the page meta ss_wiki_topic
+   (producers | mixing | recording | promotion) or, without it, from words in the title / address. New articles appear by
+   themselves. Kept 12 h in a transient, cleared when any wiki page is saved. Hero text of the page stays as written. Off: ?ss_wiki_auto=0 */
+function ss_wiki_topics() {
+	return array(
+		'producers' => array( 'For Producers: Ableton Live', 'sliders', 'Sound design, arrangement and workflow in Ableton Live.', '/ableton|rumble|kick|bass|synth|cpu|latency|routing|arrang|sound design|serum|groove|sidechain|template|drum|sampl|warp/' ),
+		'mixing'    => array( 'Mixing & Mastering', 'wave', 'Balance, EQ, compression, loudness — and when to ask an engineer.', '/mix|master|lufs|loud|eq\b|equaliz|compress|limit|stem|reference/' ),
+		'recording' => array( 'Recording & Gear', 'mic', 'Record clean vocals at home: interface, cables, headphones, mic technique.', '/record|vocal|mic\b|micro|interface|cable|xlr|trs|headphone|monitor|acoustic|gear/' ),
+		'promotion' => array( 'Promotion & DJ Gigs', 'flag', 'Get heard: labels, demos, gigs and what DJs get paid.', '/\bdjs?\b|promot|booked|\bgigs?\b|\blabels?\b|\bdemos?\b|release|spotify|playlist|press kit/' ),
+	);
+}
+function ss_wiki_topic_of( $id, $title, $slug ) {
+	$t = (string) get_post_meta( $id, 'ss_wiki_topic', true );
+	$T = ss_wiki_topics();
+	if ( isset( $T[ $t ] ) ) return $t;
+	$h = strtolower( $title . ' ' . str_replace( '-', ' ', $slug ) );
+	foreach ( array( 'mixing', 'recording', 'promotion', 'producers' ) as $k ) if ( preg_match( $T[ $k ][3], $h ) ) return $k;
+	return 'producers';
+}
+function ss_wiki_auto( $hub ) {
+	$key = 'ss_wiki_hub_' . (int) $hub;
+	$c = get_transient( $key );
+	if ( is_array( $c ) ) return $c;
+	$C = ss_wiki_cards();
+	$by = array_fill_keys( array_keys( ss_wiki_topics() ), array() );
+	foreach ( get_pages( array( 'parent' => (int) $hub, 'post_status' => 'publish', 'sort_column' => 'menu_order,post_date', 'sort_order' => 'ASC' ) ) as $p ) {
+		$slug = $p->post_name; $title = get_the_title( $p );
+		$k = isset( $C[ $slug ] ) ? $C[ $slug ] : null;
+		$txt = trim( preg_replace( '/\s+/u', ' ', wp_strip_all_tags( strip_shortcodes( $p->post_excerpt ? $p->post_excerpt : $p->post_content ) ) ) );
+		$sum = $k && $k[1] ? $k[1] : ( $p->post_excerpt ? wp_trim_words( $txt, 18, '…' ) : '' );
+		$min = $k && $k[2] ? (int) $k[2] : max( 2, (int) round( str_word_count( wp_strip_all_tags( $p->post_content ) ) / 220 ) );
+		$by[ ss_wiki_topic_of( $p->ID, $title, $slug ) ][] = array( 'u' => get_permalink( $p ), 't' => $title, 's' => $sum, 'm' => $min, 'i' => $k ? $k[0] : ss_wiki_pick( '', $title ),
+			'st' => $k ? (int) $k[3] : 0, 'new' => ( time() - strtotime( $p->post_date_gmt . ' UTC' ) ) < 14 * DAY_IN_SECONDS );
+	}
+	set_transient( $key, $by, 12 * HOUR_IN_SECONDS );
+	return $by;
+}
+add_action( 'save_post_page', function ( $id, $post ) {
+	foreach ( array( $id, (int) $post->post_parent ) as $h ) if ( $h ) delete_transient( 'ss_wiki_hub_' . $h );
+}, 10, 2 );
+function ss_wiki_auto_html( $html ) {
+	if ( isset( $_GET['ss_wiki_auto'] ) && '0' === $_GET['ss_wiki_auto'] ) return $html;
+	$hub = (int) get_queried_object_id(); if ( ! $hub ) return $html;
+	$by = ss_wiki_auto( $hub ); $T = ss_wiki_topics();
+	if ( ! array_filter( $by ) ) return $html;
+	$en = ! function_exists( 'pll_current_language' ) || 'en' === pll_current_language();
+	$cta = $en ? array(
+		'producers' => '<p class="soon">Learn from finished projects: <a href="' . esc_url( home_url( '/templates' ) ) . '">Ableton templates →</a></p>',
+		'mixing'    => '<p class="soon">Need it done now? <a href="' . esc_url( home_url( '/en/services-prices/' ) ) . '">See mixing & mastering →</a></p>',
+		'promotion' => '<p class="soon">Want an introduction? <a href="' . esc_url( home_url( '/en/get-heard/' ) ) . '">Send us your set →</a></p>',
+	) : array();
+	$nav = ''; $sec = '';
+	foreach ( $T as $k => $t ) {
+		$items = $by[ $k ];
+		if ( ! $items ) continue;
+		usort( $items, function ( $a, $b ) { return ( $a['st'] && $b['st'] ) ? $a['st'] - $b['st'] : 0; } );
+		$cards = '';
+		foreach ( $items as $it ) {
+			$cards .= '<a class="card wc" href="' . esc_url( $it['u'] ) . '" data-step="' . (int) $it['st'] . '"><span class="wi">' . ss_wiki_icon( $it['i'] ) . '</span><b>' . esc_html( $it['t'] ) . ( $it['new'] ? ' <em class="wn">New</em>' : '' ) . '</b>'
+				. ( $it['s'] ? '<span class="ws">' . esc_html( $it['s'] ) . '</span>' : '' ) . '<span class="wm">' . (int) $it['m'] . ' min read · Read →</span></a>';
+		}
+		$nav .= '<a href="#' . $k . '">' . esc_html( $t[0] ) . '</a>';
+		$sec .= '<section id="' . $k . '"><div class="sh"><span class="ic">' . ss_wiki_icon( $t[1] ) . '</span><h2>' . esc_html( $t[0] ) . '</h2></div><p class="cd">' . esc_html( $t[2] ) . '</p>'
+			. ( isset( $cta[ $k ] ) ? $cta[ $k ] : '' ) . '<div class="grid' . ( count( $items ) < 3 ? ' few' : '' ) . '">' . $cards . '</div></section>';
+	}
+	$html = preg_replace_callback( '#(<nav class="toc"[^>]*>).*?(</nav>)#s', function ( $m ) use ( $nav ) { return $m[1] . $nav . $m[2]; }, $html, 1 );
+	$a = strpos( $html, '<section' ); $b = strrpos( $html, '</section>' );
+	if ( false !== $a && false !== $b ) $html = substr( $html, 0, $a ) . $sec . substr( $html, $b + 10 );
+	return $html;
+}
 function ss_wiki_index( $html ) {
+	$html = ss_wiki_auto_html( $html ); /* 09.12: cards come from the wiki pages themselves */
 	$C = ss_wiki_cards();
 	$html = preg_replace_callback( '#<a class="card" href="([^"]*/wiki/([^/"]+)/?)"><b>(.*?)</b><span>Read →</span></a>#s', function ( $m ) use ( $C ) {
 		$c = isset( $C[ $m[2] ] ) ? $C[ $m[2] ] : array( ss_wiki_pick( '', $m[3] ), '', 0, 0 );
@@ -193,13 +266,20 @@ function ss_wiki_index( $html ) {
 		. '.ssw div.grid{display:flex!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding-bottom:8px;grid-template-columns:none!important}'
 		. '.ssw div.grid .card.wc{flex:0 0 280px;scroll-snap-align:start;min-height:0;background:#131B2E;border-color:#1A2540}'
 		. '.ssw div.grid .card .ws{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}'
+		/* 09.12: 1–2 cards = a plain list (a lonely card in a slider looked empty); «New» badge (14 days) */
+		. '.ssw div.grid.few{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))!important;overflow:visible}.ssw div.grid.few .card.wc{flex:none}'
+		. '.ssw .wn{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:6px;background:#F59E0B;color:#090E17;font:800 11px/1.5 Roboto,sans-serif;font-style:normal;vertical-align:2px;letter-spacing:.03em}'
 		. '@media(max-width:767px){.ssw>nav.toc{padding:8px 16px}.ssw>nav.toc a{padding:6px 12px!important;font-size:13px!important}.ssw .wp-s{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.ssw .wp-s .st{flex:0 0 64%;scroll-snap-align:start}.ssw div.grid .card.wc{flex-basis:78%}.ssw .sh h2{font-size:22px}.ssw section{margin-top:22px!important}}</style>';
 	/* highlight the current topic: IntersectionObserver + rAF, no timers; no ampersands (wptexturize). 09.12: the menu sticks under the header's BOTTOM edge (admin bar for logged-in people was ignored) */
 	$js = '<script>(function(){function go(){var w=document.querySelector(".ssw"),n=w?w.querySelector(".ssw>nav.toc"):null;if(!n||!window.IntersectionObserver)return;'
 		. 'var H=document.getElementById("ssg"),hb=H?Math.max(0,Math.round(H.getBoundingClientRect().bottom)):0;w.style.setProperty("--ssw-top",hb+"px");'
 		. 'var L=[].slice.call(n.querySelectorAll("a")),m={},cur,raf=0;L.forEach(function(a){m[a.hash.slice(1)]=a});'
-		. 'var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)cur=e.target.id});cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){var G=document.getElementById("ssg"),a=m[cur];if(G)w.style.setProperty("--ssw-top",Math.max(0,Math.round(G.getBoundingClientRect().bottom))+"px");L.forEach(function(x){x.classList.toggle("on",x===a)});if(a)n.scrollTo({left:a.offsetLeft-16})})},{rootMargin:"-"+(hb+70)+"px 0px -60% 0px"});'
-		. '[].forEach.call(w.querySelectorAll("section[id]"),function(s){io.observe(s)})}'
+		/* 09.12: the active topic = the last section whose top has passed under the menu; none while the hero is on screen
+		   (on load the LAST item was lit and the phone menu scrolled to its end) */
+		. 'var S=[].slice.call(w.querySelectorAll("section[id]")),last=null;n.scrollLeft=0;function pick(){raf=0;var G=document.getElementById("ssg"),band=Math.max((G?Math.max(0,G.getBoundingClientRect().bottom):0)+n.offsetHeight+24,innerHeight*.35),a=null;'
+		. 'if(G)w.style.setProperty("--ssw-top",Math.max(0,Math.round(G.getBoundingClientRect().bottom))+"px");S.forEach(function(s){if(s.getBoundingClientRect().top<=band)a=m[s.id]});'
+		. 'if(a===last)return;last=a;L.forEach(function(x){x.classList.toggle("on",x===a)});n.scrollTo({left:a?Math.max(0,a.offsetLeft-16):0})}'
+		. 'var io=new IntersectionObserver(function(){if(!raf)raf=requestAnimationFrame(pick)},{threshold:[0,1]});S.forEach(function(s){io.observe(s)});addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(pick)},{passive:true})}'
 		. 'if(document.readyState==="complete")go();else addEventListener("load",go)})()</script>';
 	return $css . $html . $js;
 }
