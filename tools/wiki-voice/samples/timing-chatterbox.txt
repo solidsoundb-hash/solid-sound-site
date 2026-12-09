@@ -1,0 +1,2 @@
+en-chatterbox-calm audio 18.2s work 182s → 5 min of audio ≈ 50 min of CPU
+en-chatterbox-lively audio 19.1s work 182s → 5 min of audio ≈ 48 min of CPU

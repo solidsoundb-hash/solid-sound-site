@@ -1,0 +1,1 @@
+en-f5 audio 22.4s work 559s → 5 min of audio ≈ 124 min of CPU

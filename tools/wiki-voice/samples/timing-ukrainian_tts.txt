@@ -1,0 +1,2 @@
+uk-ukrtts-dmytro audio 18.3s work 9s → 5 min of audio ≈ 2 min of CPU
+uk-ukrtts-mykyta audio 22.2s work 10s → 5 min of audio ≈ 2 min of CPU
