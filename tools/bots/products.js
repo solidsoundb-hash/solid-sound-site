@@ -16,10 +16,13 @@ module.exports = async function products() {
   // the Store API on this site can return empty descriptions/categories (page builder + languages) — so the
   // product PAGE is the source of truth for description, sound preview and Google markup
   const allNoCat = all.length && all.every(p => !(p.categories || []).length);
-  const issues = []; const noSchema = [];
+  const issues = []; const noSchema = []; const busy = [];
   for (const p of all.slice(0, 40)) {
     const pr = p.prices || {}; const price = +(pr.price || 0) / Math.pow(10, pr.currency_minor_unit || 2);
-    const pg = await get(p.permalink); const html = pg.status === 200 ? pg.text : '';
+    /* (09.12) one page every 3 s — on 07.12 5 of 8 pages «did not open»: the hosting answered 508 to a burst in the day */
+    await new Promise(r => setTimeout(r, 3000));
+    const pg = await get(p.permalink, { tries: 2 }); const html = pg.status === 200 ? pg.text : '';
+    if (!html && (pg.status === 0 || pg.status >= 500)) { busy.push(p.name + ' (' + (pg.error || 'HTTP ' + pg.status) + ')'); continue; }
     const tab = (html.match(/id="tab-description"[\s\S]*?<\/div>\s*<\/div>/) || [])[0] || '';
     const desc = strip(tab) || strip(p.description);
     const prob = [];
@@ -31,11 +34,12 @@ module.exports = async function products() {
     if (html && !/\.mp3|\.wav|<audio|ssw|wp-audio|waveform/i.test(html)) prob.push('на странице нет звукового превью');
     if (html && !/"@type"\s*:\s*"Product"/.test(html)) noSchema.push(p.name);
     if (!p.is_purchasable || !p.is_in_stock) prob.push('нельзя купить (не в наличии / не покупаемый)');
-    if (!html) prob.push('страница товара не открылась для проверки');
+    if (!html) prob.push(`страница товара отвечает HTTP ${pg.status} (проверить ссылку)`);
     if (prob.length) issues.push({ name: p.name, url: p.permalink, prob });
   }
   Object.assign(metrics, { products: all.length, products_with_issues: issues.length });
   L.push(`Товаров в магазине: **${all.length}**. С замечаниями: **${issues.length}**.`, '');
+  if (busy.length) L.push(`⏸ Не проверены — хостинг был перегружен (это не ошибка товара, проверка будет через неделю): ${busy.join(', ')}`, '');
   if (noSchema.length) L.push(`⚠️ На страницах товаров нет разметки Product для Google (цена/наличие в поиске): ${noSchema.join(', ')}`, '');
   if (issues.length) { L.push('| Товар | Что поправить |', '|---|---|'); issues.slice(0, 40).forEach(i => L.push(`| [${esc(i.name)}](${i.url}) | ${esc(i.prob.join('; '))} |`)); L.push(''); }
   const st = loadState('products'); const was = new Set((st && st.ids) || []);

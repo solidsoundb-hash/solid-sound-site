@@ -3,7 +3,7 @@
 name: Hosting stats
 on:
   workflow_dispatch:
-  schedule: [{ cron: "37 5 * * 1" }]
+  # 09.12 «Задачи»: no schedule — FTP access logs are not found; run by hand only
   push:
     branches: [main]
     paths: [".github/hosting-stats.txt"]

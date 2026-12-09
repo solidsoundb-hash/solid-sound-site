@@ -18,6 +18,8 @@ async function get(url, opts = {}) {
       const r = await fetch(url, { headers: { 'User-Agent': UA, ...(opts.headers || {}) }, signal: AbortSignal.timeout(opts.timeout || 60000) });
       const t = await r.text();
       if (r.status === 429 || isBlock(t)) { last = 'HTTP ' + r.status + ' (защита от частых запросов)'; await sleep(10000 * (i + 1)); continue; }
+      /* (09.12) 503/508 = hosting resource limit (CloudLinux LVE), not a broken page: wait longer and retry */
+      if (r.status === 503 || r.status === 508) { last = 'HTTP ' + r.status + ' (хостинг перегружен)'; await sleep(30000 * (i + 1)); continue; }
       return { status: r.status, text: t, url: r.url, json: () => JSON.parse(t) };
     } catch (e) { last = e.message; await sleep(5000 * (i + 1)); }
   }

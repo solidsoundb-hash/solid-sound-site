@@ -32,10 +32,13 @@ module.exports = async function forms() {
       /* the page's own form: not the header search (#ssg) / any search form — the one with the most fields */
       const pick = async () => { const all = p.locator(sel).locator('xpath=self::form|ancestor-or-self::form').filter({ hasNot: p.locator('input[type=search], input[name=s]') });
         let best = null, bn = -1; for (const f of await all.all()) { if (await f.evaluate(e => !!e.closest('#ssg, #ssg-sheet, header, [role=search]'))) continue; const n = await f.locator('input:not([type=hidden]), textarea, select').count(); if (n > bn) { bn = n; best = f; } } return best || p.locator(sel).first(); };
-      let form = await pick();
+      /* (09.12) a form inside a closed <details> (exclusive license on the product page) or an opener button: open it like a person */
+      const reveal = async (f) => { if (!await f.count()) return; const s = await f.evaluate(e => { const d = e.closest('details'); return d && !d.open; }).catch(() => false);
+        if (s) { await f.locator('xpath=ancestor::details[1]/summary').first().click({ timeout: 5000 }).catch(() => {}); await p.waitForTimeout(600); } };
+      let form = await pick(); await reveal(form);
       if (!await form.count()) { rows.push([name, path, '🔴', 'формы на странице нет']); broken++; await p.close(); continue; }
       const fields = await form.locator('input:not([type=hidden]):not([name=website]), textarea, select').count();
-      const vis = await form.locator('input:visible, textarea:visible, select:visible').count();
+      const vis = await form.locator('input:visible:not([name=website]), textarea:visible, select:visible').count();
       const btn = form.locator('button[type=submit], input[type=submit], button:not([type])').first(); const hasBtn = await btn.count();
       const action = await form.getAttribute('action').catch(() => null);
       const hp = await form.locator('input[name="website"], input[name*="honeypot" i], .w-form-row.for_agreement, input[name="us_form_cform_hp"]').count();
@@ -51,7 +54,7 @@ module.exports = async function forms() {
       }
       if (SEND && vis && hasBtn) {
         await p.goto(BASE + path, { waitUntil: 'networkidle', timeout: 60000 }).catch(() => {}); await p.waitForTimeout(2000);
-        form = await pick();
+        form = await pick(); await reveal(form);
         for (const el of await form.locator('input:visible, textarea:visible, select:visible').all()) {
           const t = (await el.getAttribute('type') || '').toLowerCase(), n = ((await el.getAttribute('name')) || '') + ' ' + ((await el.getAttribute('placeholder')) || '');
           if (await el.evaluate(e => e.tagName) === 'SELECT') { await el.selectOption({ index: 1 }).catch(() => {}); continue; }

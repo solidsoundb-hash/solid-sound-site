@@ -4,7 +4,7 @@
 name: question-watch robot
 on:
   schedule:
-    - cron: "31 15 * * *"   # 09.12 owner: robots spread over the day/week, one at a time (lane.sh); was 31 4 * * *
+    - cron: "31 15 * * 0"   # 09.12 «Задачи»: once a week (Sun) — little use daily; was daily 31 15
   workflow_dispatch:
     inputs:
       mode: { description: "probe / run", default: run }

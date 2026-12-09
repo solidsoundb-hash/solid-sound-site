@@ -7,7 +7,7 @@ name: Client scout
 on:
   workflow_dispatch:
   schedule:
-    - cron: "53 11 * * *"   # 09.12 owner: robots spread over the day/week, one at a time (lane.sh); was 53 3 * * *
+    - cron: "53 11 * * 4"   # 09.12 «Задачи»: once a week (Thu) — 1 service request in 15 daily runs; was daily 53 11
   push:
     branches: [main]
     paths: [".github/client-scout.txt"]
