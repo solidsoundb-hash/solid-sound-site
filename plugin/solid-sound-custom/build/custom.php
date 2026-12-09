@@ -5739,6 +5739,7 @@ require_once __DIR__ . '/modules/free-hub.php';
 require_once __DIR__ . '/modules/get-heard.php'; /* 19.11 owner: «Get heard» + «Why Solid Sound» */
 require_once __DIR__ . '/modules/wpsc-secret.php'; /* 22.11 owner: new WP Super Cache secret (old one leaked to the public repo), once */
 require_once __DIR__ . '/modules/currency.php'; /* 21.11 owner: store in EUR, each country its currency + switcher in the header */
+require_once __DIR__ . '/modules/mono-prep.php'; /* 09.12 owner: mono prep — UAH hint on /ua/, card only for our products (switch OFF) */
 require_once __DIR__ . '/modules/site-stats.php'; /* 21.11 owner: own private site counter (Tools → Site stats) */
 require_once __DIR__ . '/modules/prof.php'; /* 19.11 owner: speed — probe only with ?ss_prof=1 */
 require_once __DIR__ . '/modules/adaptive.php'; /* 19.11 owner: strong devices load the next page ahead, weak ones nothing extra */
