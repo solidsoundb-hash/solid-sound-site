@@ -7,7 +7,7 @@ on:
     branches: [dev/tts-samples]
     paths: ["tools/wiki-voice/**", ".github/workflows/tts-samples.yml"]
 permissions:
-  contents: read
+  contents: write
 jobs:
   kokoro:
     runs-on: ubuntu-latest
@@ -31,7 +31,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [f5]   # 09.12 rerun: chatterbox / styletts2 done in run 48408518809; chatterbox has no Ukrainian
+        engine: [chatterbox, f5, styletts2]   # chatterbox has no Ukrainian (checked 09.12)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -41,10 +41,10 @@ jobs:
       - run: rm -f out/*.mp3 out/timing-*.txt && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng > /dev/null
       - name: Install ${{ matrix.engine }}
         run: |
-          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           case "${{ matrix.engine }}" in
             chatterbox|chatterbox_uk) pip install -q chatterbox-tts soundfile ;;
-            f5) pip install -q f5-tts soundfile ;;
+            f5) pip install -q f5-tts soundfile && pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu && pip uninstall -y -q torchcodec || true ;;
             styletts2) pip install -q styletts2 soundfile ;;
           esac
       - run: python3 tools/wiki-voice/samples.py ${{ matrix.engine }} out
@@ -58,7 +58,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [ukrainian_tts]
+        engine: [piper_uk, ukrainian_tts]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -88,3 +88,11 @@ jobs:
       - run: rm -f all/ref-*.wav; cat all/timing-*.txt 2>/dev/null; ls -la all
       - uses: actions/upload-artifact@v4
         with: { name: tts-samples, path: all/ }
+      - name: Put the samples into the branch (artifacts cannot be downloaded from the cloud session)
+        uses: actions/checkout@v4
+        with: { path: repo, ref: dev/tts-samples }
+      - run: |
+          mkdir -p repo/tools/wiki-voice/samples && cp all/*.mp3 all/timing-*.txt repo/tools/wiki-voice/samples/ 2>/dev/null; cd repo
+          git config user.name "tts-samples robot"; git config user.email "actions@users.noreply.github.com"
+          git add tools/wiki-voice/samples && git commit -qm "tts samples $(date -u +%F_%H%M)" && git push -q || echo "nothing new"
+
