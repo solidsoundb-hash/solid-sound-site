@@ -38,7 +38,7 @@ function ss_uah_fmt( $eur ) { $r = ss_uah_rate(); if ( ! $r || $eur <= 0 ) retur
 add_filter( 'woocommerce_get_price_html', function ( $html, $product ) {
 	if ( is_admin() || ! ss_uah_is_ua() || ! $product ) return $html;
 	$t = ss_uah_fmt( (float) $product->get_price() );
-	return $t ? $html . ' <span class="ss-uah" style="white-space:nowrap;color:#94A3B8;font-size:.85em;font-weight:500">' . esc_html( $t ) . '</span>' : $html;
+	return $t ? $html . ' <span class="ss-uah" style="display:block;white-space:nowrap;color:#94A3B8;font-size:12.5px;line-height:1.3;font-weight:500;letter-spacing:0">' . esc_html( $t ) . '</span>' : $html;
 }, 20, 2 );
 /* the same hint for prices drawn by our scripts (home app, cards): window.ssUAH = rate, only on /ua/ */
 add_action( 'wp_head', function () { if ( ss_uah_is_ua() && ( $r = ss_uah_rate() ) ) echo '<script>window.ssUAH=' . wp_json_encode( round( $r, 4 ) ) . ';</script>' . "\n"; }, 2 );
