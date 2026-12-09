@@ -58,11 +58,15 @@ if (require.main !== module) { module.exports = { scrub, action, orderAction, ur
       await page.waitForTimeout(60000);
     }
     if (!(await page.locator('#username:visible').count())) throw new Error(`нет формы входа (HTTP ${resp && resp.status()})`);
-    const form = page.locator('form.login').filter({ has: page.locator('#username:visible') }).first();
-    await form.locator('#username').fill(process.env.TEST_ADMIN_USER || '');
-    await form.locator('#password').fill(process.env.TEST_ADMIN_PASS || '');
-    await Promise.all([page.waitForNavigation({ timeout: 120000 }).catch(() => {}), form.locator('button[name=login]').click()]);
-    const nonce = (await (await ctx.request.get(S + '/wp-admin/admin-ajax.php?action=rest-nonce')).text()).trim();
+    let nonce = '';
+    for (let t = 0; t < 2 && !/^[a-f0-9]{6,}$/.test(nonce); t++) { // 09.12: one more try a minute later — a short login hiccup (08.12) must not fail the whole report
+      if (t) { await page.waitForTimeout(60000); await page.goto(S + '/en/my-account/?ss_tab=login', { waitUntil: 'domcontentloaded', timeout: 120000 }).catch(() => {}); if (!(await page.locator('#username:visible').count())) break; }
+      const form = page.locator('form.login').filter({ has: page.locator('#username:visible') }).first();
+      await form.locator('#username').fill(process.env.TEST_ADMIN_USER || '');
+      await form.locator('#password').fill(process.env.TEST_ADMIN_PASS || '');
+      await Promise.all([page.waitForNavigation({ timeout: 120000 }).catch(() => {}), form.locator('button[name=login]').click()]);
+      nonce = (await (await ctx.request.get(S + '/wp-admin/admin-ajax.php?action=rest-nonce')).text()).trim();
+    }
     if (!/^[a-f0-9]{6,}$/.test(nonce)) throw new Error('вход не удался (нет ключа REST)');
     const H = { headers: { 'X-WP-Nonce': nonce } };
 
