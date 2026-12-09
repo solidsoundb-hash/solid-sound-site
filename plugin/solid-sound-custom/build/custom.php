@@ -1640,7 +1640,7 @@ if(img)img.required=false;if(file)file.required=false;
 function mp3Val(){var w=q('.ss-ap-mp3 textarea');if(!w)return '';if(window.tinymce&&tinymce.get(w.id))return tinymce.get(w.id).getContent();return w.value}
 function has(n){var w=F(n);if(!w)return true;if(n==='mp3')return /\.mp3/i.test(mp3Val());var s=w.querySelector('select');if(s)return [].some.call(s.options,function(o){return o.selected&&o.value});return qa('input:not([type=hidden])',w).some(function(i){return i.checked||(i.type!='checkbox'&&i.type!='radio'&&i.value)})}
 function ss(){var items=[['Name',!!(name&&name.value.trim())],['Format',!!fmtKey()],['Genre',has('genre')],['BPM',has('bpm')],['Key',has('key')],['Description',!!(desc&&desc.value.trim().length>20)],['Price',!!(price&&price.value)],['Cover',!!(img&&img.files.length)],['ZIP',!!(file&&file.files.length)],['MP3',has('mp3')]];var ok=items.filter(function(x){return x[1]}).length,p=Math.round(ok/items.length*100);var hh=items.map(function(x){return '<span'+(x[1]?' class="ok"':'')+'>'+x[0]+'</span>'}).join('');if(ai._h===hh)return;ai._h=hh;/* 16.11: only on change (was an endless re-render via ssOnDom) */ai.querySelector('.pc').textContent=p+'%';ai.querySelector('.bar i').style.width=p+'%';ai.querySelector('.chips').innerHTML=hh}
-form.addEventListener('click',function(e){var li=e.target.closest&&e.target.closest('.acf-checkbox-list>li,.acf-radio-list>li');if(!li||e.target.tagName==='INPUT'||e.target.closest('label'))return;var i=li.querySelector('input');if(i&&!i.disabled)i.click()});form.addEventListener('input',ss);form.addEventListener('change',ss);window.ssOnDom?ssOnDom(ss):setInterval(ss,1500);apply();
+form.addEventListener('click',function(e){var li=e.target.closest&&e.target.closest('.acf-checkbox-list>li,.acf-radio-list>li');if(!li||e.target.tagName==='INPUT'||e.target.closest('label'))return;var i=li.querySelector('input');if(i&&!i.disabled)i.click()});form.addEventListener('input',ss);form.addEventListener('change',ss);if(window.ssOnDom)ssOnDom(ss);apply();
 /* checks before sending */
 form.addEventListener('submit',function(e){
   qa('.ss-ap-err').forEach(function(x){x.remove()});qa('.ss-ap-bad').forEach(function(x){x.classList.remove('ss-ap-bad')});
@@ -2130,7 +2130,7 @@ if ( ! function_exists( 'ss_mobile_player_first' ) ) {
 /* Solid Sound 15.10.2026: bottom stack - player at the bottom, chat above it, back-to-top arrow on top */
 if ( ! function_exists( 'ss_bottom_stack' ) ) {
 	function ss_bottom_stack() { ?>
-<script>(function(){function fix(){var p=document.querySelector('.ssp');var ph=(document.body.classList.contains('ssp-open')&&p&&p.offsetHeight)?p.offsetHeight:0;var h=document.getElementById('tidio-chat');if(h){h.style.setProperty('top','auto','important');h.style.setProperty('bottom',ph+'px','important');h.style.setProperty('height','calc(100% - '+ph+'px)','important')}var t=document.querySelector('.w-toplink');if(!t)return;var b=h&&h.shadowRoot&&h.shadowRoot.getElementById('button');var br=b?b.getBoundingClientRect():null;var off=(br&&br.height)?(window.innerHeight-br.top+10):(ph+10);t.style.setProperty('bottom',Math.round(off)+'px','important')}window.ssOnDom?ssOnDom(fix):setInterval(fix,600);})();</script>
+<script>(function(){function fix(){var p=document.querySelector('.ssp');var ph=(document.body.classList.contains('ssp-open')&&p&&p.offsetHeight)?p.offsetHeight:0;var h=document.getElementById('tidio-chat');if(h){h.style.setProperty('top','auto','important');h.style.setProperty('bottom',ph+'px','important');h.style.setProperty('height','calc(100% - '+ph+'px)','important')}var t=document.querySelector('.w-toplink');if(!t)return;var b=h&&h.shadowRoot&&h.shadowRoot.getElementById('button');var br=b?b.getBoundingClientRect():null;var off=(br&&br.height)?(window.innerHeight-br.top+10):(ph+10);t.style.setProperty('bottom',Math.round(off)+'px','important')}if(window.ssOnDom)ssOnDom(fix);})();</script>
 	<?php }
 	add_action( 'wp_footer', 'ss_bottom_stack', 99 );
 }
@@ -4635,7 +4635,7 @@ if ( ! function_exists( 'ss_fb_t' ) ) {
 		<div class="ssfb-wide ssfb-msg" role="status" aria-live="polite"></div>
 	</form>
 </div></section>
-<?php ss_asset('css-l5887'); ?>
+<?php ss_asset('css-l5889'); ?>
 <script>
 (function(){var root=document.getElementById('ss-fb');if(!root||root.dataset.on)return;root.dataset.on=1;var f=root.querySelector('form'),msg=f.querySelector('.ssfb-msg'),t0=Date.now();
 var T=<?php echo wp_json_encode( array( 'ok' => $T['ok'], 'err' => $T['err'], 'fail' => $T['fail'] ) ); ?>;
@@ -4995,7 +4995,7 @@ window.ssTrack=ev;
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.ss-cc button')){setTimeout(function(){var y=/(?:^|;\s*)ss_consent=yes/.test(document.cookie);gtag('consent','update',{analytics_storage:y?'granted':'denied',ad_storage:y?'granted':'denied',ad_user_data:y?'granted':'denied',ad_personalization:y?'granted':'denied'})},150)}},true);
 /* demo plays (SSP player) — once per track per page */
 var played={};function wrapSSP(){var S=window.SSP;if(!S||!S.play||S.__ssga)return!!(S&&S.__ssga);var o=S.play;S.play=function(t){try{var k=t&&(t.pid||t.src);if(k&&!played[k]){played[k]=1;ev('play_demo',{item_id:t.pid?String(t.pid):'',item_name:t.t||'',content_type:'audio_preview'});px('PlayDemo',{content_ids:t.pid?[String(t.pid)]:[],content_name:t.t||''},1)}}catch(e){}return o.apply(this,arguments)};S.__ssga=1;return true}
-if(!wrapSSP()){if(window.ssOnDom){ssOnDom(wrapSSP)}else{var tries=0,iv=setInterval(function(){if(wrapSSP()||++tries>40)clearInterval(iv)},500)}}
+if(!wrapSSP()){var mo=null,chk=function(){if(wrapSSP()){if(mo)mo.disconnect();mo=null}};if(window.MutationObserver){mo=new MutationObserver(chk);mo.observe(document.documentElement,{childList:true,subtree:true})}document.addEventListener('DOMContentLoaded',chk);addEventListener('load',chk)}/* 09.12: MutationObserver until the player is wrapped, then disconnect — no interval timer */
 /* add to cart: AJAX buttons + single product form */
 document.addEventListener('DOMContentLoaded',function(){if(window.jQuery)jQuery(document.body).on('added_to_cart',function(e,f,h,b){var id=b&&b.data?String(b.data('product_id')||''):'';ev('add_to_cart',{currency:CUR,items:[{item_id:id}]})});
 document.querySelectorAll('form.cart').forEach(function(f){f.addEventListener('submit',function(){ev('add_to_cart',{currency:CUR,value:VI?VI.price:undefined,items:VI?[VI]:[]})})});
@@ -5215,7 +5215,7 @@ if ( ! function_exists( 'ss_free_follow_html' ) ) {
 <div class="ssfw"><div class="ssfw-t"><b><?php echo esc_html( $t[0] ); ?></b><span><?php echo esc_html( $t[1] ); ?></span></div><div class="ssfw-b">
 <a class="ssfw-ig" href="<?php echo esc_url( $ig ); ?>" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><?php echo esc_html( $t[2] ); ?></a>
 <a class="ssfw-yt" href="<?php echo esc_url( $yt ); ?>" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none"/></svg><?php echo esc_html( $t[3] ); ?></a></div></div>
-<?php ss_asset('css-l6504'); ?>
+<?php ss_asset('css-l6506'); ?>
 		<?php
 		return ob_get_clean();
 	}
@@ -5640,7 +5640,7 @@ if ( ! function_exists( 'ss_wikisound_redirect' ) ) {
 	add_action( 'parse_request', 'ss_wikisound_redirect', 0 );
 }
 
-/* ss-core: one shared DOM watcher instead of many setInterval loops.
+/* ss-core: one shared DOM watcher instead of many interval loops.
    ssOnDom(fn) runs fn now and again (max once per animation frame) when the page changes:
    nodes added/removed, <body> class change (player open, menus), media play/pause/ended, resize, load. */
 add_action( 'wp_head', function () {

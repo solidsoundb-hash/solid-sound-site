@@ -580,7 +580,7 @@ document.addEventListener('change',function(e){ var r=e.target; if(r.type!=='num
   (window.ssOnDom||function(f){f();})(function(){ [].forEach.call(document.querySelectorAll('#top .ssx .chips:not(.fixed):not(.dw-fold)'),fold); });
 })();
 /* 01.12.2026 (2) #top PC: covers of the «templates match» box sit in ONE row; when they overflow (3+ matches) arrows ‹ › appear.
-   Also tells CSS the exact covers-box height (--dw-mh) so the buttons sit right under it. No setInterval: MutationObserver + rAF.
+   Also tells CSS the exact covers-box height (--dw-mh) so the buttons sit right under it. No interval timers: MutationObserver + rAF.
    Arrows stop the click so the box itself (role=button) and the slider swipe do not react. Rollback: delete this block + CSS «01.12.2026 (2)». */
 (function () {
   if (!matchMedia('(min-width: 1001px)').matches) return;

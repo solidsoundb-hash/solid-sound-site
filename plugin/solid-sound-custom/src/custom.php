@@ -2044,7 +2044,7 @@ if(img)img.required=false;if(file)file.required=false;
 function mp3Val(){var w=q('.ss-ap-mp3 textarea');if(!w)return '';if(window.tinymce&&tinymce.get(w.id))return tinymce.get(w.id).getContent();return w.value}
 function has(n){var w=F(n);if(!w)return true;if(n==='mp3')return /\.mp3/i.test(mp3Val());var s=w.querySelector('select');if(s)return [].some.call(s.options,function(o){return o.selected&&o.value});return qa('input:not([type=hidden])',w).some(function(i){return i.checked||(i.type!='checkbox'&&i.type!='radio'&&i.value)})}
 function ss(){var items=[['Name',!!(name&&name.value.trim())],['Format',!!fmtKey()],['Genre',has('genre')],['BPM',has('bpm')],['Key',has('key')],['Description',!!(desc&&desc.value.trim().length>20)],['Price',!!(price&&price.value)],['Cover',!!(img&&img.files.length)],['ZIP',!!(file&&file.files.length)],['MP3',has('mp3')]];var ok=items.filter(function(x){return x[1]}).length,p=Math.round(ok/items.length*100);var hh=items.map(function(x){return '<span'+(x[1]?' class="ok"':'')+'>'+x[0]+'</span>'}).join('');if(ai._h===hh)return;ai._h=hh;/* 16.11: only on change (was an endless re-render via ssOnDom) */ai.querySelector('.pc').textContent=p+'%';ai.querySelector('.bar i').style.width=p+'%';ai.querySelector('.chips').innerHTML=hh}
-form.addEventListener('click',function(e){var li=e.target.closest&&e.target.closest('.acf-checkbox-list>li,.acf-radio-list>li');if(!li||e.target.tagName==='INPUT'||e.target.closest('label'))return;var i=li.querySelector('input');if(i&&!i.disabled)i.click()});form.addEventListener('input',ss);form.addEventListener('change',ss);window.ssOnDom?ssOnDom(ss):setInterval(ss,1500);apply();
+form.addEventListener('click',function(e){var li=e.target.closest&&e.target.closest('.acf-checkbox-list>li,.acf-radio-list>li');if(!li||e.target.tagName==='INPUT'||e.target.closest('label'))return;var i=li.querySelector('input');if(i&&!i.disabled)i.click()});form.addEventListener('input',ss);form.addEventListener('change',ss);if(window.ssOnDom)ssOnDom(ss);apply();
 /* checks before sending */
 form.addEventListener('submit',function(e){
   qa('.ss-ap-err').forEach(function(x){x.remove()});qa('.ss-ap-bad').forEach(function(x){x.classList.remove('ss-ap-bad')});
@@ -2671,7 +2671,7 @@ if ( ! function_exists( 'ss_mobile_player_first' ) ) {
 /* Solid Sound 15.10.2026: bottom stack - player at the bottom, chat above it, back-to-top arrow on top */
 if ( ! function_exists( 'ss_bottom_stack' ) ) {
 	function ss_bottom_stack() { ?>
-<script>(function(){function fix(){var p=document.querySelector('.ssp');var ph=(document.body.classList.contains('ssp-open')&&p&&p.offsetHeight)?p.offsetHeight:0;var h=document.getElementById('tidio-chat');if(h){h.style.setProperty('top','auto','important');h.style.setProperty('bottom',ph+'px','important');h.style.setProperty('height','calc(100% - '+ph+'px)','important')}var t=document.querySelector('.w-toplink');if(!t)return;var b=h&&h.shadowRoot&&h.shadowRoot.getElementById('button');var br=b?b.getBoundingClientRect():null;var off=(br&&br.height)?(window.innerHeight-br.top+10):(ph+10);t.style.setProperty('bottom',Math.round(off)+'px','important')}window.ssOnDom?ssOnDom(fix):setInterval(fix,600);})();</script>
+<script>(function(){function fix(){var p=document.querySelector('.ssp');var ph=(document.body.classList.contains('ssp-open')&&p&&p.offsetHeight)?p.offsetHeight:0;var h=document.getElementById('tidio-chat');if(h){h.style.setProperty('top','auto','important');h.style.setProperty('bottom',ph+'px','important');h.style.setProperty('height','calc(100% - '+ph+'px)','important')}var t=document.querySelector('.w-toplink');if(!t)return;var b=h&&h.shadowRoot&&h.shadowRoot.getElementById('button');var br=b?b.getBoundingClientRect():null;var off=(br&&br.height)?(window.innerHeight-br.top+10):(ph+10);t.style.setProperty('bottom',Math.round(off)+'px','important')}if(window.ssOnDom)ssOnDom(fix);})();</script>
 	<?php }
 	add_action( 'wp_footer', 'ss_bottom_stack', 99 );
 }
@@ -4832,7 +4832,7 @@ unlb();window.addEventListener('load',function(){unlb();setTimeout(unlb,1500)});
 document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList&&(e.target.classList.contains('ssh-play')||e.target.classList.contains('ssh-add')||e.target.classList.contains('ssh-yt')))go(e)},true);
 function playing(){var s=window.SSP&&SSP.state&&SSP.state.cur;var b=document.querySelector('.ssp.is-playing');return s&&b?String(s.src):''}
 function upd(){var p=playing();var cs=document.querySelectorAll('.ssh-card[data-src]');for(var i=0;i<cs.length;i++){cs[i].classList.toggle('is-pl',!!p&&cs[i].getAttribute('data-src')===p)}}
-window.ssOnDom?ssOnDom(upd):setInterval(upd,600);document.addEventListener('ssp:state',upd);
+if(window.ssOnDom)ssOnDom(upd);document.addEventListener('ssp:state',upd);/* 09.12: ss-core (wp_head) is always first — no interval fallback; play/pause/ended come through ssOnDom */
 })();</script>
 <style id="ssh-css">
 .l-main .l-section:has(.type_carousel):has(a[href="#templates"]):not(.ssh){display:none!important}
@@ -5057,7 +5057,9 @@ function step(){var k=tr.querySelectorAll('.ssh-card');if(k.length>1)return k[1]
 function go(d){var s=step(),max=tr.scrollWidth-tr.clientWidth,i=Math.round(tr.scrollLeft/s)+d,x=i*s;if(d>0&&tr.scrollLeft>=max-2)x=0;else if(d<0&&tr.scrollLeft<=2)x=max;tr.scrollTo({left:Math.max(0,Math.min(max,x)),behavior:'smooth'})}
 [].forEach.call(root.querySelectorAll('.ssh-a'),function(b){b.addEventListener('click',function(e){e.preventDefault();go(+b.getAttribute('data-d'));hold=Date.now()})});
 var hold=0,over=false,car=root.querySelector('.ssh-car');car.addEventListener('mouseenter',function(){over=true});car.addEventListener('mouseleave',function(){over=false});tr.addEventListener('touchstart',function(){hold=Date.now()},{passive:true});
-if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){setInterval(function(){if(!document.body.contains(root)||over||document.hidden||Date.now()-hold<6000)return;var r=root.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;go(1)},4000)}
+/* 09.12.2026: autoplay step only while the carousel is on screen (IntersectionObserver) and the tab is visible; stops for good when the block is gone — no interval timer */
+if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){var tm=0,vis=!window.IntersectionObserver;function arm(){clearTimeout(tm);tm=0;if(document.hidden||!vis||!document.body.contains(root))return;tm=setTimeout(function(){tm=0;if(!(over||Date.now()-hold<6000))go(1);arm()},4000)}
+if(window.IntersectionObserver)new IntersectionObserver(function(e){vis=e[0].isIntersecting;arm()}).observe(root);document.addEventListener('visibilitychange',arm);arm()}
 })();
 </script>
 <?php
@@ -5528,7 +5530,7 @@ function tidio(){var a=window.tidioChatApi;if(!a||a.__ssb)return;a.__ssb=1;try{a
 document.addEventListener('tidioChat-ready',tidio);tidio();
 /* keep above the bottom audio player */
 function lift(){var p=document.querySelector('.ssp.is-open,.ssp-open .ssp');var h=0;if(p){var r=p.getBoundingClientRect();if(r.height&&r.top<innerHeight)h=innerHeight-r.top}root.style.setProperty('--b',(h?h+14:20)+'px')}
-lift();window.ssOnDom?ssOnDom(lift):setInterval(lift,800);addEventListener('resize',lift);
+lift();if(window.ssOnDom)ssOnDom(lift);addEventListener('resize',lift,{passive:true});
 document.querySelectorAll('a[href*="#ss-ask"],[data-ss-ask]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();open();human()})});
 })();
 </script>
@@ -6282,7 +6284,7 @@ window.ssTrack=ev;
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.ss-cc button')){setTimeout(function(){var y=/(?:^|;\s*)ss_consent=yes/.test(document.cookie);gtag('consent','update',{analytics_storage:y?'granted':'denied',ad_storage:y?'granted':'denied',ad_user_data:y?'granted':'denied',ad_personalization:y?'granted':'denied'})},150)}},true);
 /* demo plays (SSP player) — once per track per page */
 var played={};function wrapSSP(){var S=window.SSP;if(!S||!S.play||S.__ssga)return!!(S&&S.__ssga);var o=S.play;S.play=function(t){try{var k=t&&(t.pid||t.src);if(k&&!played[k]){played[k]=1;ev('play_demo',{item_id:t.pid?String(t.pid):'',item_name:t.t||'',content_type:'audio_preview'});px('PlayDemo',{content_ids:t.pid?[String(t.pid)]:[],content_name:t.t||''},1)}}catch(e){}return o.apply(this,arguments)};S.__ssga=1;return true}
-if(!wrapSSP()){if(window.ssOnDom){ssOnDom(wrapSSP)}else{var tries=0,iv=setInterval(function(){if(wrapSSP()||++tries>40)clearInterval(iv)},500)}}
+if(!wrapSSP()){var mo=null,chk=function(){if(wrapSSP()){if(mo)mo.disconnect();mo=null}};if(window.MutationObserver){mo=new MutationObserver(chk);mo.observe(document.documentElement,{childList:true,subtree:true})}document.addEventListener('DOMContentLoaded',chk);addEventListener('load',chk)}/* 09.12: MutationObserver until the player is wrapped, then disconnect — no interval timer */
 /* add to cart: AJAX buttons + single product form */
 document.addEventListener('DOMContentLoaded',function(){if(window.jQuery)jQuery(document.body).on('added_to_cart',function(e,f,h,b){var id=b&&b.data?String(b.data('product_id')||''):'';ev('add_to_cart',{currency:CUR,items:[{item_id:id}]})});
 document.querySelectorAll('form.cart').forEach(function(f){f.addEventListener('submit',function(){ev('add_to_cart',{currency:CUR,value:VI?VI.price:undefined,items:VI?[VI]:[]})})});
@@ -6927,7 +6929,7 @@ if ( ! function_exists( 'ss_wikisound_redirect' ) ) {
 	add_action( 'parse_request', 'ss_wikisound_redirect', 0 );
 }
 
-/* ss-core: one shared DOM watcher instead of many setInterval loops.
+/* ss-core: one shared DOM watcher instead of many interval loops.
    ssOnDom(fn) runs fn now and again (max once per animation frame) when the page changes:
    nodes added/removed, <body> class change (player open, menus), media play/pause/ended, resize, load. */
 add_action( 'wp_head', function () {

@@ -143,7 +143,10 @@ var au;function play(s){var on=s.classList.contains('is-pl');S.forEach(function(
 document.addEventListener('ssp:state',function(){var st=window.SSP?SSP.state:null,src=st?(st.cur?String(st.cur.src):''):'',pl=document.querySelector('.ssp.is-playing');S.forEach(function(x){x.classList.toggle('is-pl',pl?x.getAttribute('data-src')===src:false)})});
 ['mouseenter','focusin','touchstart'].forEach(function(ev){R.addEventListener(ev,function(){hold=Date.now()+(ev==='touchstart'?20000:8000)},{passive:true})});
 R.addEventListener('mousemove',function(){hold=Date.now()+8000},{passive:true});
-if(!(window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)').matches:0))tm=setInterval(function(){if(document.hidden)return;if(Date.now()<hold)return;if(R.querySelector('.ssn-s.is-pl'))return;var r=R.getBoundingClientRect();if(r.bottom<0)return;if(r.top>innerHeight)return;if(S[cur].querySelector('.ssn-cov.has-yt')){tk++;if(tk<2)return}tk=0;go(cur+1)},6000);var tk=0;
+if(!(window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)').matches:0)){var tk=0,vis=false;/* 09.12.2026: autoplay step only while the slider is on screen (IntersectionObserver) and the tab is visible — no interval timer */
+function arm(){clearTimeout(tm);tm=0;if(document.hidden)return;if(!vis)return;tm=setTimeout(step,6000)}
+function step(){tm=0;var ok=true;if(Date.now()<hold)ok=false;else if(R.querySelector('.ssn-s.is-pl'))ok=false;else if(S[cur].querySelector('.ssn-cov.has-yt')){tk++;if(tk<2)ok=false}if(ok){tk=0;go(cur+1)}arm()}
+if(window.IntersectionObserver)new IntersectionObserver(function(e){vis=e[0].isIntersecting;arm()}).observe(R);else{vis=true;arm()}document.addEventListener('visibilitychange',arm)}
 try{var LK=JSON.parse(localStorage.getItem('ss_liked')||'[]').map(String);R.querySelectorAll('.ssn-lk').forEach(function(b){if(LK.indexOf(b.getAttribute('data-pid'))>-1)b.classList.add('is-liked')})}catch(e){}vid();})();</script>
 	<?php return preg_replace( '/>\s+</', '><', preg_replace( '/\n\s*/', ' ', ob_get_clean() ) ); /* one line: wpautop must not add <p>/<br> */
 }

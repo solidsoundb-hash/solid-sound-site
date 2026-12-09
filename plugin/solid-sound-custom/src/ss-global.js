@@ -357,7 +357,10 @@ function promo(canvas,hd){
   var p=D.createElement('a'); p.id='ssg-promo'; p.href=L+'/all-products/';
   p.innerHTML=tag('span',{'class':'p-b'},'BLACK MONTH')+tag('span',{},tag('b',{},'\u221250%')+tag('span',{'class':'p-long'},' on all Ableton templates &amp; Serum presets \u00b7 ends in ')+tag('span',{'class':'p-sh'},' \u00b7 ')+tag('b',{'class':'p-t'},promoLeft()))+tag('span',{'class':'p-c'},'Shop'+tag('span',{'class':'p-long'},' the sale')+' \u2192');
   canvas.insertBefore(p,hd);
-  setInterval(function(){ var t=p.querySelector('.p-t'); if(t) t.textContent=promoLeft(); },60000);
+  /* 09.12.2026: no interval timer — once a minute, only while the strip is on screen and the tab is visible; nothing after the end */
+  var vis=true, to=0, tick=function(){ clearTimeout(to); if(D.hidden||!vis||Date.now()>PROMO_END) return; var t=p.querySelector('.p-t'); if(t) t.textContent=promoLeft(); to=setTimeout(tick,60000-Date.now()%60000); };
+  if(window.IntersectionObserver) new IntersectionObserver(function(e){ vis=e[0].isIntersecting; tick(); }).observe(p);
+  D.addEventListener('visibilitychange',tick); tick();
 }
 /* (owner 21.11) on the home page Products / Services (and the phone bar's Shop / Studio) scroll to the home's own
    templates (#shop) and services (#services) sections instead of leaving the page */
@@ -405,7 +408,9 @@ function playIcons(){
   D.querySelectorAll('path[d="M8 5v14l11-7z"]').forEach(function(p){ p.setAttribute('d',TRI); p.setAttribute('fill-rule','evenodd'); });
   D.querySelectorAll('#ss-ai-panel [data-ai=play]').forEach(function(b){ if(b.textContent==='▶'){ b.innerHTML=triIcon(18); } });
 }
-window.ssOnDom ? ssOnDom(playIcons) : setInterval(playIcons,800);
+/* 09.12.2026: no interval fallback — own MutationObserver + rAF when the shared ssOnDom helper is not on the page */
+function onDom(fn){ if(window.ssOnDom) return ssOnDom(fn); if(!window.MutationObserver) return; var r=0; new MutationObserver(function(){ if(!r) r=requestAnimationFrame(function(){ r=0; fn(); }); }).observe(D.documentElement,{childList:true,subtree:true}); }
+onDom(playIcons);
 
 function ssgAI(){
   var SVC=/(mix|master|vocal|tuning|ghost|feedback|loud|сведен|мастер|свест|вокал)/;
@@ -454,7 +459,7 @@ function ssgAI(){
   function sA(el,k,v){ if(el.getAttribute(k)!==v) el.setAttribute(k,v); }
   function sTx(el,v){ if(el.textContent!==v) el.textContent=v; }
   window.ssMic=function(on,msg){ micOn=!!on; micMsg=on ? '' : (msg||micMsg); paint(true); if(micMsg){ setTimeout(function(){ if(!micOn){ micMsg=''; paint(true); } },4000); } };
-  window.ssOnDom ? ssOnDom(paint) : setInterval(paint,700); window.addEventListener('resize',function(){ paint(true); },{passive:true});
+  onDom(paint); window.addEventListener('resize',function(){ paint(true); },{passive:true});
 
   function load(){
     if(cache) return Promise.resolve(cache);
