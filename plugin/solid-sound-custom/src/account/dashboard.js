@@ -131,7 +131,10 @@
   }
   function sendChat(msg){
     var fab=D.querySelector('#ssb .ssb-fab, .ssb-fab, #ssb button');
-    if(fab){ fab.click(); var n=0, iv=setInterval(function(){ var ta=D.querySelector('#ssb textarea, .ssb-in textarea'); n++; if(ta){ clearInterval(iv); ta.value=msg; ta.dispatchEvent(new Event('input',{bubbles:true})); ta.focus(); } if(n>30) clearInterval(iv); },150); }
+    if(fab){ fab.click();
+      /* 09.12.2026: wait for the chat box with a MutationObserver (disconnect when found, or after 5 s) — no interval timer */
+      var put=function(){ var ta=D.querySelector('#ssb textarea, .ssb-in textarea'); if(!ta) return false; ta.value=msg; ta.dispatchEvent(new Event('input',{bubbles:true})); ta.focus(); return true; };
+      if(!put() && window.MutationObserver){ var mo=new MutationObserver(function(){ if(put()) mo.disconnect(); }); mo.observe(D.body,{childList:true,subtree:true}); setTimeout(function(){ mo.disconnect(); },5000); } }
     else { try{ navigator.clipboard.writeText(msg); }catch(e){} alertBox('Notes copied. Paste them in the chat or email to info@solid-sound.net'); }
   }
   function alertBox(t){ var d=D.createElement('div'); d.textContent=t; d.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:99999;background:#F59E0B;color:#111;font-weight:700;padding:10px 14px;border-radius:10px;max-width:90vw'; D.body.appendChild(d); setTimeout(function(){ d.remove(); },4000); }

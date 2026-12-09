@@ -5057,7 +5057,9 @@ function step(){var k=tr.querySelectorAll('.ssh-card');if(k.length>1)return k[1]
 function go(d){var s=step(),max=tr.scrollWidth-tr.clientWidth,i=Math.round(tr.scrollLeft/s)+d,x=i*s;if(d>0&&tr.scrollLeft>=max-2)x=0;else if(d<0&&tr.scrollLeft<=2)x=max;tr.scrollTo({left:Math.max(0,Math.min(max,x)),behavior:'smooth'})}
 [].forEach.call(root.querySelectorAll('.ssh-a'),function(b){b.addEventListener('click',function(e){e.preventDefault();go(+b.getAttribute('data-d'));hold=Date.now()})});
 var hold=0,over=false,car=root.querySelector('.ssh-car');car.addEventListener('mouseenter',function(){over=true});car.addEventListener('mouseleave',function(){over=false});tr.addEventListener('touchstart',function(){hold=Date.now()},{passive:true});
-if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){setInterval(function(){if(!document.body.contains(root)||over||document.hidden||Date.now()-hold<6000)return;var r=root.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;go(1)},4000)}
+/* 09.12.2026: autoplay step only while the carousel is on screen (IntersectionObserver) and the tab is visible; stops for good when the block is gone — no interval timer */
+if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){var tm=0,vis=!window.IntersectionObserver;function arm(){clearTimeout(tm);tm=0;if(document.hidden||!vis||!document.body.contains(root))return;tm=setTimeout(function(){tm=0;if(!(over||Date.now()-hold<6000))go(1);arm()},4000)}
+if(window.IntersectionObserver)new IntersectionObserver(function(e){vis=e[0].isIntersecting;arm()}).observe(root);document.addEventListener('visibilitychange',arm);arm()}
 })();
 </script>
 <?php
@@ -6927,7 +6929,7 @@ if ( ! function_exists( 'ss_wikisound_redirect' ) ) {
 	add_action( 'parse_request', 'ss_wikisound_redirect', 0 );
 }
 
-/* ss-core: one shared DOM watcher instead of many setInterval loops.
+/* ss-core: one shared DOM watcher instead of many interval loops.
    ssOnDom(fn) runs fn now and again (max once per animation frame) when the page changes:
    nodes added/removed, <body> class change (player open, menus), media play/pause/ended, resize, load. */
 add_action( 'wp_head', function () {
