@@ -459,7 +459,7 @@ function ssgAI(){
   function sA(el,k,v){ if(el.getAttribute(k)!==v) el.setAttribute(k,v); }
   function sTx(el,v){ if(el.textContent!==v) el.textContent=v; }
   window.ssMic=function(on,msg){ micOn=!!on; micMsg=on ? '' : (msg||micMsg); paint(true); if(micMsg){ setTimeout(function(){ if(!micOn){ micMsg=''; paint(true); } },4000); } };
-  window.ssOnDom ? ssOnDom(paint) : setInterval(paint,700); window.addEventListener('resize',function(){ paint(true); },{passive:true});
+  onDom(paint); window.addEventListener('resize',function(){ paint(true); },{passive:true});
 
   function load(){
     if(cache) return Promise.resolve(cache);
