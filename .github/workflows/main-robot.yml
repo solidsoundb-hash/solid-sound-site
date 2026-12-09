@@ -20,12 +20,13 @@ permissions:
 concurrency: main-robot
 jobs:
   qa:
+    if: github.event_name != 'schedule'   # 09.12 «Задачи»: on schedule the Sunday QA swarm already wrote qa/latest (1 h earlier) — no double check of the site
     uses: ./.github/workflows/qa-bot.yml
     with: { mode: full }
     secrets: inherit
   speed:
     needs: qa
-    if: always()
+    if: always() && github.event_name != 'schedule'   # 09.12: speed.yml runs by itself on Mon/Thu
     uses: ./.github/workflows/speed.yml
     secrets: inherit
   screenshots:
