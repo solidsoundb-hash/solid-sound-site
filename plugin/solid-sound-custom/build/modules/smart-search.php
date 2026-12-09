@@ -98,15 +98,28 @@ function ss_ssx_dict() {
 			7 => 'video|видео|відео|podcast|подкаст|post production|постпрод|озвуч|foley|sound design|саунд дизайн',
 		),
 		'mood' => array(
-			'emotional reflective' => 'sad|груст|сумн|печал|emotional|эмоц|емоц|melanch|меланх|nostalg|ностал',
-			'uplifting joyful positive' => 'happy|весел|радіс|радост|uplift|positive|позитив|joy|bright|светл|світл',
-			'calm relaxing peaceful' => 'calm|спокой|спокій|relax|расслаб|розслаб|peace|мирн|soft|нежн|ніжн',
+			/* 09.12.2026: + words visitors searched and found nothing (stats-daily «Искали и не нашли»): serene, tranquil, success,
+			   fresh, hopeful, dreamy, warm, harp lullaby — and their neighbours */
+			'emotional reflective' => 'sad|груст|сумн|печал|emotional|эмоц|емоц|melanch|меланх|nostalg|ностал|reflect|tender|romant|heartfelt|touching|cinematic|кинемат|кінемат|sentiment',
+			'uplifting joyful positive' => 'happy|весел|радіс|радост|uplift|positive|позитив|joy|bright|светл|світл|succes|успех|успіх|hope|надежд|надія|fresh|свеж|свіж|inspir|вдохнов|натхн|motivat|мотивац|triumph|victor|optimis|sunny|summer|corporate',
+			'calm relaxing peaceful' => 'calm|спокой|спокій|relax|расслаб|розслаб|peace|мирн|soft|нежн|ніжн|seren|tranquil|dream|мечт|мрі|lullab|колыбел|колисков|sleep|сон\\b|warm|тепл|gentle|ambient|chill|soothing|meditat|ethereal|atmospher|lofi|lo-fi|harp|арф',
 			'energetic driving' => 'energ|энерг|енерг|power|мощн|потужн|aggress|агресс|агрес|hard|жестк|жорстк',
 			'dark hypnotic' => 'dark|темн|mystic|мистик|містик|hypno|гипно|гіпно',
 		),
 	);
 }
 
+/* mood → words in our catalogue (genres, tags, descriptions) that fit it */
+function ss_ssx_mood_like( $m ) {
+	$a = array(
+		'emotional reflective'      => 'emotional|cinematic|piano|melodic|reflect|documentar|ambient',
+		'uplifting joyful positive' => 'uplift|melodic|progressive|house|trance|bright|positive|tech house',
+		'calm relaxing peaceful'    => 'piano|ambient|cinematic|chill|downtempo|melodic|gentle|calm|documentar',
+		'energetic driving'         => 'driving|techno|peak|hard|tech house|dance floor|energ',
+		'dark hypnotic'             => 'dark|hypnotic|minimal|techno',
+	);
+	return isset( $a[ $m ] ) ? $a[ $m ] : '';
+}
 function ss_ssx_parse( $q ) {
 	$l = ' ' . ss_ssx_low( $q ) . ' ';
 	$f = array( 'type' => '', 'genres' => array(), 'bpm' => 0, 'bmin' => 0, 'bmax' => 0, 'key' => '', 'abl' => 0, 'pmax' => 0, 'free' => false, 'native' => false, 'plugins' => array(), 'moods' => array(), 'svcs' => array() );
@@ -254,7 +267,7 @@ function ss_ssx_doc( $id ) {
 	$fmt = function_exists( 'ss_pd_format' ) ? ss_pd_format( $id ) : '';
 	$mp3 = preg_match( '/https?:[^\s"\'<>]+?\.mp3/i', $content, $m ) ? $m[0] : '';
 	$genres = $tn( 'product-genre' );
-	$tags = array_merge( $tn( 'product_tag' ), $tn( 'product_cat' ), $tn( 'pa_genre' ), $tn( 'external-plugin' ) );
+	$tags = array_merge( $tn( 'product_tag' ), $tn( 'product_cat' ), $tn( 'pa_genre' ), $tn( 'external-plugin' ), $tn( 'pa_mood' ) ); /* 09.12: + mood */
 	$img = get_the_post_thumbnail_url( $id, 'woocommerce_thumbnail' );
 	return array(
 		'id' => $id, 'n' => $p->get_name(), 'u' => get_permalink( $id ), 'i' => $img ? $img : '', 'pr' => (float) $p->get_price(), 'ph' => html_entity_decode( wp_strip_all_tags( wc_price( $p->get_price(), array( 'decimals' => 0 ) ) ), ENT_QUOTES, 'UTF-8' ),
@@ -350,6 +363,8 @@ function ss_ssx_search( $q, $limit = 12 ) {
 		if ( $f['type'] ) { if ( $d['f'] === $f['type'] ) $bon += 6; else $bon -= 4; }
 		foreach ( $f['genres'] as $g ) { if ( in_array( $g, $dg, true ) || false !== strpos( $dall, $g ) ) { $bon += 5; $why[] = ucwords( $g ); } elseif ( 'techno' !== $g && false !== strpos( $g, 'techno' ) && false !== strpos( $dall, 'techno' ) ) $bon += 1.5; }
 		foreach ( $f['moods'] as $m ) { foreach ( explode( ' ', $m ) as $mw ) { if ( false !== strpos( $dall, ss_ssx_stem( $mw ) ) ) { $bon += 1.5; break; } } }
+		/* 09.12.2026: a mood also leans to the genres / words our products carry, so «serene» finds the closest (piano, cinematic…), not an empty page */
+		foreach ( $f['moods'] as $m ) { $aff = ss_ssx_mood_like( $m ); if ( $aff && preg_match( '/' . $aff . '/u', $dall ) ) { $bon += 3; $why[] = ucfirst( strtok( $m, ' ' ) ); } }
 		if ( $f['bpm'] && $d['b'] ) {
 			$dd = ( $f['bmin'] && $d['b'] >= $f['bmin'] && $d['b'] <= $f['bmax'] ) ? 0 : abs( $d['b'] - $f['bpm'] );
 			$bon += $dd <= 1 ? 6 : ( $dd <= 3 ? 4 : ( $dd <= 8 ? 1 : -2 ) );
