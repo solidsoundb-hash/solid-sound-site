@@ -79,3 +79,4 @@
 2026-12-01 10:59:43 fbp-after /en/ /product/infinity/
 2026-12-09 12:19:54 uah-after /ua/product/pitch/ /ua/all-products/
 2026-12-09 12:23:18 uah-after2 /ua/product/pitch/ /ua/all-products/
+2026-12-09 20:49:27 wiki-look /en/wiki/ /en/wiki/ableton-cpu-latency-routing/ /en/wiki/techno-rumble-kick-ableton/
