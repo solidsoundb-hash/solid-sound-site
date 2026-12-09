@@ -1,0 +1,4 @@
+# «Listen to article» (Solid Wiki). One slug per line; the robot voices the ones that have no mp3 yet, at night (02:20 UTC),
+# or right away on «Run workflow». Add «!» before a slug to voice it again (text changed). «all» = every article of the wiki.
+# Voice: Kokoro am_michael (owner's choice 01.11.2026). Files: /wp-content/uploads/ss-wiki-audio/<slug>.mp3 + index.json.
+ableton-cpu-latency-routing
