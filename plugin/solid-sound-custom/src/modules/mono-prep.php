@@ -32,7 +32,7 @@ add_action( 'ss_uah_rate', 'ss_uah_fetch' );
 add_action( 'ss_uah_rate_now', 'ss_uah_fetch' );
 
 function ss_uah_rate() { $a = wp_load_alloptions(); if ( ! empty( $a['ss_uah_off'] ) || empty( $a['ss_uah_eur'] ) ) return 0; $o = maybe_unserialize( $a['ss_uah_eur'] ); return is_array( $o ) && ! empty( $o['rate'] ) ? (float) $o['rate'] : 0; }
-function ss_uah_is_ua() { return function_exists( 'pll_current_language' ) && 'uk' === pll_current_language(); }
+function ss_uah_is_ua() { return function_exists( 'pll_current_language' ) && in_array( pll_current_language(), array( 'ua', 'uk' ), true ); } /* our Polylang slug is «ua» (/ua/) */
 function ss_uah_fmt( $eur ) { $r = ss_uah_rate(); if ( ! $r || $eur <= 0 ) return ''; $u = (int) ( round( $eur * $r / 10 ) * 10 ); return '≈ ' . number_format( $u, 0, '', "\u{202F}" ) . ' грн'; }
 
 add_filter( 'woocommerce_get_price_html', function ( $html, $product ) {
