@@ -147,42 +147,42 @@ return array(
   'id' => null
  ),
  'home-app' => array(
-  'f' => 'home-app.0df1893f10.js',
+  'f' => 'home-app.f88b8a58c9.js',
   't' => 'js',
   'id' => null
  ),
  'home-app-de' => array(
-  'f' => 'home-app-de.3a55b51b62.js',
+  'f' => 'home-app-de.81e7cdc777.js',
   't' => 'js',
   'id' => null
  ),
  'home-app-es' => array(
-  'f' => 'home-app-es.5c695ac22d.js',
+  'f' => 'home-app-es.1a15652bf7.js',
   't' => 'js',
   'id' => null
  ),
  'home-app-fr' => array(
-  'f' => 'home-app-fr.a048cb6b38.js',
+  'f' => 'home-app-fr.7b9489e8d0.js',
   't' => 'js',
   'id' => null
  ),
  'home-app-it' => array(
-  'f' => 'home-app-it.3fd25e6aef.js',
+  'f' => 'home-app-it.356eba61ec.js',
   't' => 'js',
   'id' => null
  ),
  'home-app-pt' => array(
-  'f' => 'home-app-pt.5598190d92.js',
+  'f' => 'home-app-pt.18376b29ab.js',
   't' => 'js',
   'id' => null
  ),
  'home-app-ua' => array(
-  'f' => 'home-app-ua.23471e3b6c.js',
+  'f' => 'home-app-ua.dabc872485.js',
   't' => 'js',
   'id' => null
  ),
  'ss-global' => array(
-  'f' => 'ss-global.0eaef994d8.js',
+  'f' => 'ss-global.b45284f69c.js',
   't' => 'js',
   'id' => null
  ),
