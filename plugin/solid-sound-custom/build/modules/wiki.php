@@ -212,7 +212,7 @@ function ss_wiki_auto_html( $html ) {
 		usort( $items, function ( $a, $b ) { return ( $a['st'] && $b['st'] ) ? $a['st'] - $b['st'] : 0; } );
 		$cards = '';
 		foreach ( $items as $it ) {
-			$cards .= '<a class="card wc" href="' . esc_url( $it['u'] ) . '" data-step="' . (int) $it['st'] . '"><span class="wi">' . ss_wiki_icon( $it['i'] ) . '</span><b>' . esc_html( $it['t'] ) . ( $it['new'] ? ' <em class="wn">New</em>' : '' ) . '</b>'
+			$cards .= '<a class="card wc t-' . $k . '" href="' . esc_url( $it['u'] ) . '" data-step="' . (int) $it['st'] . '"><span class="wcv"><span class="wi">' . ss_wiki_icon( $it['i'] ) . '</span></span><b>' . esc_html( $it['t'] ) . ( $it['new'] ? ' <em class="wn">New</em>' : '' ) . '</b>'
 				. ( $it['s'] ? '<span class="ws">' . esc_html( $it['s'] ) . '</span>' : '' ) . '<span class="wm">' . (int) $it['m'] . ' min read · Read →</span></a>';
 		}
 		$nav .= '<a href="#' . $k . '">' . esc_html( $t[0] ) . '</a>';
@@ -239,13 +239,30 @@ function ss_wiki_index( $html ) {
 		usort( $all, function ( $a, $b ) { return (int) $a[1] - (int) $b[1]; } );
 		return '<div class="grid">' . implode( '', array_map( function ( $x ) { return $x[0]; }, $all ) ) . '</div>';
 	}, $html );
-	/* start here: the 4 steps to record at home */
-	$steps = '';
-	foreach ( $C as $slug => $c ) {
-		if ( (int) $c[3] < 1 ) continue; /* not a recording step */
-		$steps .= '<a class="st" href="' . esc_url( home_url( '/en/wiki/' . $slug . '/' ) ) . '"><span class="sn">' . (int) $c[3] . '</span><span class="wi">' . ss_wiki_icon( $c[0] ) . '</span><span class="sx">' . esc_html( array( 1 => 'Audio interface', 2 => 'Cables', 3 => 'Headphones', 4 => 'Mic technique' )[ $c[3] ] ) . '</span></a>';
+	/* 09.12.2026: start here FOR PRODUCERS (4 guides) + search box + «New» row. Search filters the cards already on the page — no server requests */
+	$steps = ''; $i = 0;
+	foreach ( array( 'ableton-cpu-latency-routing' => array( 'bolt', 'Set up Ableton' ), 'techno-rumble-kick-ableton' => array( 'wave', 'Kick & bass' ),
+		'compression-sidechain-explained' => array( 'sliders', 'Compression' ), 'how-loud-should-techno-master-be' => array( 'ear', 'Master loudness' ) ) as $slug => $c ) {
+		$steps .= '<a class="st" href="' . esc_url( home_url( '/en/wiki/' . $slug . '/' ) ) . '"><span class="sn">' . ( ++$i ) . '</span><span class="wi">' . ss_wiki_icon( $c[0] ) . '</span><span class="sx">' . esc_html( $c[1] ) . '</span></a>';
 	}
-	$path = '<div class="wpath"><b class="wp-t">Start here: record at home in 4 steps</b><div class="wp-s">' . $steps . '</div></div>';
+	$new = '';
+	if ( ! ( isset( $_GET['ss_wiki_auto'] ) && '0' === $_GET['ss_wiki_auto'] ) ) {
+		$n = 0;
+		foreach ( ss_wiki_auto( (int) get_queried_object_id() ) as $k => $items ) foreach ( $items as $it ) {
+			if ( empty( $it['new'] ) || $n >= 4 ) continue; $n++;
+			$new .= '<a class="wnw t-' . $k . '" href="' . esc_url( $it['u'] ) . '"><span class="wi">' . ss_wiki_icon( $it['i'] ) . '</span><span><b>' . esc_html( $it['t'] ) . '</b><em>' . (int) $it['m'] . ' min read</em></span></a>';
+		}
+	}
+	$path = '<div class="wsrch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'
+		. '<input type="search" id="ssw-q" placeholder="Search the wiki: latency, LUFS, vocals…" aria-label="Search the wiki" autocomplete="off"><span class="wsn" hidden>No article yet — <a href="' . esc_url( home_url( '/en/forum/' ) ) . '">ask in the forum →</a></span></div>'
+		. '<div class="wpath"><b class="wp-t">Start here for producers</b><div class="wp-s">' . $steps . '</div></div>'
+		. ( $new ? '<div class="wnew"><b class="wp-t">New in the wiki</b><div class="wnr">' . $new . '</div></div>' : '' );
+	$sjs = '<script>(function(){var q=document.getElementById("ssw-q");if(!q)return;var raf=0;function run(){raf=0;var w=q.closest(".ssw"),v=q.value.toLowerCase().trim(),ws=v?v.split(/\\s+/):[],any=false;'
+		. '[].forEach.call(w.querySelectorAll(".wc"),function(c){var t=c.textContent.toLowerCase(),ok=ws.every(function(x){return t.indexOf(x)>-1});c.classList.toggle("hid",!ok);if(ok)any=true});'
+		. '[].forEach.call(w.querySelectorAll("section"),function(s){s.classList.toggle("hid",!s.querySelector(".wc:not(.hid)"))});'
+		. '[].forEach.call(w.querySelectorAll(".wpath,.wnew"),function(x){x.classList.toggle("hid",!!v)});w.querySelector(".wsn").hidden=any;dispatchEvent(new Event("scroll"))}'
+		. 'q.addEventListener("input",function(){if(!raf)raf=requestAnimationFrame(run)})})()</script>';
+	$html = str_replace( 'Pick a topic below: recording at home, studio gear, mixing and mastering, or music production for producers.', 'Ableton production, mixing and mastering, recording at home, promotion and DJ gigs — short, practical guides.', $html );
 	/* 02.12.2026, owner chose mock B (docs/design/wiki-nav/): sticky topic menu + one-row card sliders.
 	   The menu leaves .hero so it can stick for the whole page; links stay plain <a> in HTML (SEO). Off: ?ss_wiki_nav=0 */
 	$nav_b = ! ( isset( $_GET['ss_wiki_nav'] ) && '0' === $_GET['ss_wiki_nav'] );
@@ -258,7 +275,7 @@ function ss_wiki_index( $html ) {
 		. '.ssw .st:hover{border-color:#e09900}.ssw .sn{flex:none;width:24px;height:24px;border-radius:50%;background:#e09900;color:#111;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}.ssw .sx{font-weight:700;font-size:14.5px;line-height:1.25}'
 		. '.ssw .sh{display:flex;align-items:center;gap:12px}.ssw .sh .ic{flex:none;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;background:rgba(224,153,0,.12);border:1px solid rgba(224,153,0,.3);color:#e09900}.ssw .sh .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}'
 		. '@media(max-width:767px){.ssw .wp-s{grid-template-columns:1fr 1fr}}@media(max-width:420px){.ssw .wp-s{grid-template-columns:1fr}}</style>';
-	if ( ! $nav_b ) return $css . $html;
+	if ( ! $nav_b ) return $css . $html . $sjs;
 	$css .= '<style id="ss-wiki-nav">.ssw .wpath{background:#131B2E!important;border-color:#1A2540!important}.ssw .st{background:#090E17!important;border-color:#1A2540!important}'
 		. '.ssw>nav.toc{position:sticky;top:var(--ssw-top,0px);z-index:40;flex-wrap:nowrap;scroll-snap-type:x proximity;padding:10px 16px;background:#090E17;border-bottom:1px solid #1A2540}'
 		. '.ssw>nav.toc a{flex:none;scroll-snap-align:start}.ssw>nav.toc a.on{background:#F59E0B!important;color:#090E17!important;border-color:#F59E0B!important}'
@@ -269,7 +286,19 @@ function ss_wiki_index( $html ) {
 		/* 09.12: 1–2 cards = a plain list (a lonely card in a slider looked empty); «New» badge (14 days) */
 		. '.ssw div.grid.few{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))!important;overflow:visible}.ssw div.grid.few .card.wc{flex:none}'
 		. '.ssw .wn{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:6px;background:#F59E0B;color:#090E17;font:800 11px/1.5 Roboto,sans-serif;font-style:normal;vertical-align:2px;letter-spacing:.03em}'
-		. '@media(max-width:767px){.ssw>nav.toc{padding:8px 16px}.ssw>nav.toc a{padding:6px 12px!important;font-size:13px!important}.ssw .wp-s{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.ssw .wp-s .st{flex:0 0 64%;scroll-snap-align:start}.ssw div.grid .card.wc{flex-basis:78%}.ssw .sh h2{font-size:22px}.ssw section{margin-top:22px!important}}</style>';
+		/* 09.12: search, «New» row, CSS covers (gradient + wave lines by topic, no images) */
+		. '.ssw .wsrch{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 0}.ssw .wsrch svg{position:absolute;left:14px;top:14px;color:#8b95a8}'
+		. '.ssw .wsrch input{flex:1 1 100%;box-sizing:border-box;height:46px;padding:0 14px 0 42px;border-radius:12px;border:1px solid #1A2540;background:#090E17;color:#e6e2dc;font:inherit;font-size:16px}.ssw .wsrch input:focus{outline:0;border-color:#F59E0B}'
+		. '.ssw .wsn{color:#bdb8b1;font-size:14px}.ssw .wsn a{color:#F59E0B}.ssw .wc.hid,.ssw section.hid,.ssw .wpath.hid,.ssw .wnew.hid{display:none!important}'
+		. '.ssw .wnew{margin:12px 0 0;padding:16px;border-radius:14px;background:#131B2E;border:1px solid #1A2540}.ssw .wnr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px}'
+		. '.ssw .wnw{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:#090E17;border:1px solid #1A2540;color:#e6e2dc;text-decoration:none}.ssw .wnw:hover{border-color:#F59E0B}'
+		. '.ssw .wnw b{display:block;font-size:14.5px;line-height:1.3;color:#fff}.ssw .wnw em{font-style:normal;font-size:12.5px;color:#F59E0B}.ssw .wnw .wi{flex:none;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:rgba(224,153,0,.12);border:1px solid rgba(224,153,0,.3);color:#e09900}'
+		. '.ssw .wc .wcv{display:flex;align-items:flex-end;height:64px;margin:-4px -4px 4px;padding:10px;border-radius:10px;background:var(--cv) ,linear-gradient(135deg,var(--c1),var(--c2))}'
+		. '.ssw .wc .wcv .wi{background:rgba(9,14,23,.55);border-color:rgba(255,255,255,.18);color:#fff}'
+		. '.ssw .t-producers{--c1:#3b2a0a;--c2:#7a4b06}.ssw .t-mixing{--c1:#10284a;--c2:#1f5f8b}.ssw .t-recording{--c1:#2a1440;--c2:#5b2a7a}.ssw .t-promotion{--c1:#3a1220;--c2:#8a2b3e}'
+		. '.ssw .wc{--cv:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27240%27 height=%2764%27%3E%3Cpath d=%27M0 40 Q30 10 60 40 T120 40 T180 40 T240 40%27 fill=%27none%27 stroke=%27%23ffffff%27 stroke-opacity=%27.16%27 stroke-width=%272%27/%3E%3Cpath d=%27M0 50 Q30 26 60 50 T120 50 T180 50 T240 50%27 fill=%27none%27 stroke=%27%23ffffff%27 stroke-opacity=%27.09%27 stroke-width=%272%27/%3E%3C/svg%3E") right center/240px 64px no-repeat}'
+		. 'html.ss-lite .ssw .wc .wcv{height:48px}'
+		. '@media(max-width:767px){.ssw>nav.toc{padding:8px 16px}.ssw>nav.toc a{padding:6px 12px!important;font-size:13px!important}.ssw .wp-s{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.ssw .wp-s .st{flex:0 0 64%;scroll-snap-align:start}.ssw .wnr{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.ssw .wnr .wnw{flex:0 0 78%;scroll-snap-align:start}.ssw div.grid .card.wc{flex-basis:78%}.ssw .sh h2{font-size:22px}.ssw section{margin-top:22px!important}}</style>';
 	/* highlight the current topic: IntersectionObserver + rAF, no timers; no ampersands (wptexturize). 09.12: the menu sticks under the header's BOTTOM edge (admin bar for logged-in people was ignored) */
 	$js = '<script>(function(){function go(){var w=document.querySelector(".ssw"),n=w?w.querySelector(".ssw>nav.toc"):null;if(!n||!window.IntersectionObserver)return;'
 		. 'var H=document.getElementById("ssg"),hb=H?Math.max(0,Math.round(H.getBoundingClientRect().bottom)):0;w.style.setProperty("--ssw-top",hb+"px");'
@@ -277,11 +306,11 @@ function ss_wiki_index( $html ) {
 		/* 09.12: the active topic = the last section whose top has passed under the menu; none while the hero is on screen
 		   (on load the LAST item was lit and the phone menu scrolled to its end) */
 		. 'var S=[].slice.call(w.querySelectorAll("section[id]")),last=null;n.scrollLeft=0;function pick(){raf=0;var G=document.getElementById("ssg"),band=Math.max((G?Math.max(0,G.getBoundingClientRect().bottom):0)+n.offsetHeight+24,innerHeight*.35),a=null;'
-		. 'if(G)w.style.setProperty("--ssw-top",Math.max(0,Math.round(G.getBoundingClientRect().bottom))+"px");S.forEach(function(s){if(s.getBoundingClientRect().top<=band)a=m[s.id]});'
+		. 'if(G)w.style.setProperty("--ssw-top",Math.max(0,Math.round(G.getBoundingClientRect().bottom))+"px");S.forEach(function(s){if(s.offsetHeight>0?s.getBoundingClientRect().top<=band:false)a=m[s.id]});'
 		. 'if(a===last)return;last=a;L.forEach(function(x){x.classList.toggle("on",x===a)});n.scrollTo({left:a?Math.max(0,a.offsetLeft-16):0})}'
 		. 'var io=new IntersectionObserver(function(){if(!raf)raf=requestAnimationFrame(pick)},{threshold:[0,1]});S.forEach(function(s){io.observe(s)});addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(pick)},{passive:true})}'
 		. 'if(document.readyState==="complete")go();else addEventListener("load",go)})()</script>';
-	return $css . $html . $js;
+	return $css . $html . $js . $sjs;
 }
 add_filter( 'the_content', function ( $html ) {
 	if ( is_admin() || false === strpos( $html, '<div class="ssw">' ) || false === strpos( $html, 'class="card"' ) ) return $html;
