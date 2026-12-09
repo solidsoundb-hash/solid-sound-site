@@ -60,7 +60,6 @@ add_action( 'woocommerce_single_product_summary', function () {
 	if ( ! ss_mono_block_on() || ss_mono_is_ours( get_the_ID() ) ) return;
 	echo '<p class="ss-mono-soon" style="margin:8px 0;color:#94A3B8;font-size:14px">' . esc_html( ss_uah_is_ua() ? 'Оплата карткою — незабаром' : 'Card payment coming soon' ) . '</p>';
 }, 31 );
-<<<<<<< HEAD
 
 /* ---------- 3) Ukrainian offer in the checkout «I agree» link (Lawyer, 09.12) ---------- */
 /* On /ua/ the terms checkbox linked to /en/terms/. Now it links to the Ukrainian offer (page 2763, option ss_ua_terms_page) —
@@ -88,5 +87,3 @@ add_filter( 'the_content', function ( $c ) {
 	if ( 0 !== strpos( $slug, 'contact' ) && 0 !== strpos( $slug, 'kontakt' ) ) return $c;
 	return $c . ss_fop_phone_html();
 }, 30 );
-=======
->>>>>>> ddf4cf8665742ca51f497347d2d3fd0d83181599
