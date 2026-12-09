@@ -19,7 +19,7 @@ add_action( 'wp_footer', function () {
 <style id="ss-apd-css">#ss-apd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 10px;padding:10px 12px;border-radius:12px;border:1px solid rgba(245,158,11,.4);background:rgba(245,158,11,.08);color:#E2E8F0;font:500 14px/1.4 Roboto,sans-serif}
 #ss-apd b{color:#fff}#ss-apd small{flex-basis:100%;color:#CBD5E1}#ss-apd button{height:32px;padding:0 12px;border-radius:8px;border:1px solid #F59E0B;background:#F59E0B;color:#111;font-weight:700;cursor:pointer}#ss-apd button.x{background:transparent;color:#E2E8F0;border-color:rgba(148,163,184,.5)}
 #ss-apd-st{margin:4px 0 0;color:#64748B;font:12.5px Roboto,sans-serif;min-height:16px}</style>
-<script id="ss-apd">(function(){var K=<?php echo wp_json_encode( $key ); ?>,KP=K+'_sent';
+<script id="ss-apd-js">(function(){var K=<?php echo wp_json_encode( $key ); ?>,KP=K+'_sent';
 function get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}function put(k,v){try{v?localStorage.setItem(k,JSON.stringify(v)):localStorage.removeItem(k)}catch(e){}}
 function fields(f){return [].filter.call(f.elements,function(e){return e.name&&!/^(solid_sound_nonce|_wp_http_referer|action)$/.test(e.name)&&e.type!=='hidden'&&e.type!=='file'&&e.type!=='submit'&&e.type!=='button'})}
 function snap(f){var d={t:Date.now(),v:{},c:{},files:[]};fields(f).forEach(function(e){if(e.type==='checkbox'||e.type==='radio'){if(e.checked)(d.c[e.name]=d.c[e.name]||[]).push(e.value)}else if(e.multiple){d.v[e.name]=[].filter.call(e.options,function(o){return o.selected}).map(function(o){return o.value})}else if(e.value!=='')d.v[e.name]=e.value});
