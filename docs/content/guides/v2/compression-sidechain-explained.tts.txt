@@ -1,0 +1,35 @@
+Your kick and your bass are fighting… and you probably can't even hear who's winning.
+
+Hey, this is Solid Sound. Today: compression and sidechain. The effect everybody uses… and almost nobody really gets. Give me five minutes, and you'll know exactly what every knob does.
+
+So, first things first. What is a compressor? It's not a volume knob. A fader moves the whole sound up or down, all of it, by the same amount. A compressor only touches the loud parts. It pulls them down… you bring everything back up… and suddenly the loud bits and the quiet bits sit closer together. Can a fader make a bass line even? No. A compressor can.
+
+Now the knobs. There are five, but it's really one idea.
+
+Threshold is the line. Anything above it gets squeezed. Ratio is how hard it squeezes. Two to one is gentle. Four to one, you can clearly hear it. Ten to one and up… that's almost a limiter.
+
+And now the interesting part. Attack. This is where the punch lives. Set a slow attack, something like ten to thirty milliseconds, and the hit gets through before the compressor grabs it. Punchy. Set it really fast, under a millisecond… and you shave the punch right off. That's the number one mistake on drums.
+
+Release is how quickly it lets go. Too short, and it sounds nervous, jumpy. Too long, and everything stays squashed. You want it breathing… in time with the track.
+
+Last one, makeup gain. Here's the trap. Louder always sounds better to our ears. Always. So before you decide the compressor helped… match the levels. On and off, same loudness. Then judge.
+
+How much is enough? On most sounds, two to six decibels of gain reduction on the peaks. On the master, one or two. That's it. More than that is an effect… not a fix.
+
+Quick cheat sheet, where our engineers usually start. Kick: ratio three or four to one, attack ten to thirty milliseconds, release fifty to a hundred. Bass: same ratio, a bit faster attack, five to twenty, release eighty to a hundred and fifty. Drum group: two to four to one, for glue. And the master bus… gentle. One and a half to two to one, just a touch.
+
+Alright. Sidechain. Here's the problem it solves. Your kick and your bass both live down around forty to a hundred hertz. When they hit at the same moment, they stack up… eat your headroom… and the low end turns to mush. We hear this in client mixes all the time.
+
+The fix? Let the bass step aside for a split second, every time the kick hits.
+
+In Ableton it's four steps. One: put Compressor on your bass. Two: open the little triangle in the device's title bar, switch Sidechain on, and pick your kick track as the source. Three: ratio four to one or higher, a fast attack, under a millisecond, release fifty to a hundred and fifty milliseconds. And four… pull the threshold down until the bass dips four to ten decibels on each kick.
+
+Now solo just the kick and the bass. Is the kick clear? Does the bass come back before the next hit? Then you're done. Want that obvious house pump? Go deeper, go longer. Making techno? Keep it tight.
+
+And here's a little secret… sometimes you don't need sidechain at all. You just write the bass notes between the kicks.
+
+Want to hear all of this in a real track? Open our Infinity template. A hundred and thirty BPM, A minor, Ableton's own devices only. Look at how the bass locks to the kick. Is it ducked by a compressor… or written around the kick? Solo the two, mute one, then the other. You'll get it in a minute.
+
+So, remember three things. Slow attack keeps the punch. Match your levels before you judge. And the kick tells the bass when to move.
+
+If you want to dig into a finished track yourself, the Infinity template is linked in the description. Have fun with it.
