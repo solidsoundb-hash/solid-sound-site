@@ -48,6 +48,11 @@ add_action( 'template_redirect', function () {
 	$wp_query->is_404 = false;
 	status_header( 200 );
 	$ids = '' === $q ? array() : ( function_exists( 'ss_ssx_ids' ) && ss_ssx_on() ? ss_ssx_ids( $q ) : ss_srch_products( $q ) );
+	/* 09.12.2026 (searches like «serene», «hopeful» found nothing): no exact match → the closest products by mood / genre, not an empty page */
+	$closest = false;
+	if ( '' !== $q && ! $ids && function_exists( 'ss_ssx_search' ) && ss_ssx_on() ) {
+		$r = ss_ssx_search( $q, 6 ); $ids = array_map( function ( $x ) { return $x['id']; }, $r['res'] ); $closest = (bool) $ids;
+	}
 	$lq = mb_strtolower( $q );
 	$svc = ( function_exists( 'ss_ssx_search' ) && ss_ssx_on() && '' !== $q ) ? ss_ssx_search( $q, 1 )['svcs'] : array_filter( ss_srch_services(), function ( $s ) use ( $lq ) {
 		foreach ( preg_split( '/\s+/u', $lq ) as $w ) { if ( mb_strlen( $w ) > 1 && false !== mb_strpos( mb_strtolower( $s[0] . ' ' . $s[1] ), $w ) ) return true; }
@@ -68,10 +73,10 @@ add_action( 'template_redirect', function () {
 	get_header();
 	echo '<main id="page-content" class="l-main"><section class="l-section"><div class="l-section-h"><div class="ss-srch">';
 	echo '<h1>' . ( '' === $q ? 'Search' : 'Results for “' . esc_html( $q ) . '”' ) . '</h1>';
-	echo '<p class="sub">' . esc_html( count( $ids ) . ' product' . ( 1 === count( $ids ) ? '' : 's' ) . ( $svc ? ' · ' . count( $svc ) . ' studio service' . ( 1 === count( $svc ) ? '' : 's' ) : '' ) ) . '</p>';
+	echo '<p class="sub">' . esc_html( ( $closest ? '0 exact · ' : '' ) . count( $ids ) . ' product' . ( 1 === count( $ids ) ? '' : 's' ) . ( $svc ? ' · ' . count( $svc ) . ' studio service' . ( 1 === count( $svc ) ? '' : 's' ) : '' ) ) . '</p>';
 	echo '<form role="search" action="' . esc_url( home_url( '/' ) ) . '" method="get"><label for="ss-srch-q" class="screen-reader-text">Search</label><input id="ss-srch-q" type="search" name="s" value="' . esc_attr( $q ) . '" placeholder="Genre, BPM, plugin, service…" enterkeyhint="search"><button type="submit">Search</button></form>';
 	if ( $ids ) {
-		echo '<h2>Products</h2><div class="gr">';
+		echo $closest ? '<h2>No exact match — closest to what you asked</h2><div class="gr">' : '<h2>Products</h2><div class="gr">';
 		foreach ( $ids as $id ) {
 			$p = wc_get_product( $id ); if ( ! $p ) continue;
 			$img = get_the_post_thumbnail_url( $id, 'woocommerce_thumbnail' );
