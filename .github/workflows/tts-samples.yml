@@ -31,9 +31,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [chatterbox, chatterbox_uk, f5, styletts2]
+        engine: [f5]   # 09.12 rerun: chatterbox / styletts2 done in run 48408518809; chatterbox has no Ukrainian
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
       - uses: actions/download-artifact@v4
         with: { name: s-kokoro, path: out/ }
       - run: rm -f out/*.mp3 out/timing-*.txt && sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg espeak-ng > /dev/null
@@ -56,9 +58,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [piper_uk, ukrainian_tts]
+        engine: [ukrainian_tts]
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.10" }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null && pip install -q soundfile numpy
       - name: Piper uk_UA
         if: matrix.engine == 'piper_uk'
