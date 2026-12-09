@@ -1,0 +1,111 @@
+<style>
+.ssa{max-width:820px;margin:0 auto;padding:24px 16px 56px;font-size:17.5px;line-height:1.75;color:#e6e2dc}
+.ssa h1{font-size:clamp(30px,4.4vw,44px);line-height:1.15;margin:8px 0 14px;color:#fff}
+.ssa h2{font-size:clamp(24px,3vw,31px);line-height:1.25;margin:52px 0 14px;color:#fff;scroll-margin-top:90px}
+.ssa h3{font-size:20px;margin:30px 0 8px;color:#fff}
+.ssa p,.ssa ul,.ssa ol{margin:0 0 18px}
+.ssa a{color:#e09900;text-decoration:underline;text-underline-offset:3px}
+.ssa a:hover{color:#f5ad12}
+.ssa strong{color:#fff}
+.ssa .kick{display:inline-block;padding:4px 12px;border:1px solid rgba(224,153,0,.5);border-radius:999px;color:#e09900;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.ssa .lead{font-size:19.5px;color:#cfcac4}
+.ssa .box{padding:18px 22px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);margin:26px 0}
+.ssa .box.or{background:rgba(224,153,0,.08);border-color:rgba(224,153,0,.4)}
+.ssa .box h3{margin-top:0}
+.ssa .box ul,.ssa .box ol{margin-bottom:0}
+.ssa .toc ol{margin:0;padding-left:22px}
+.ssa .toc li{margin:3px 0}
+.ssa .fix{width:100%;border-collapse:collapse;margin:8px 0 22px;font-size:15.5px;line-height:1.5}
+.ssa .fix th,.ssa .fix td{color:#e6e2dc;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.09);text-align:left;vertical-align:top}
+.ssa .fix th{color:#fff !important;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.ssa .fix td:first-child{color:#fff !important;font-weight:700}
+.ssa .cta{padding:18px 22px;border-radius:14px;background:#1c1a18;border:1px solid rgba(224,153,0,.4);margin:26px 0}
+.ssa .cta b{display:block;color:#fff;margin-bottom:6px}
+.ssa .cta a{display:inline-block;margin-top:10px;padding:10px 18px;border-radius:10px;background:#e09900;color:#111;font-weight:700;text-decoration:none}
+.ssa details{border:1px solid rgba(255,255,255,.09);border-radius:12px;background:#1c1a18;margin:10px 0}
+.ssa summary{cursor:pointer;padding:14px 18px;font-weight:700;color:#fff}
+.ssa details p{padding:0 18px 4px;color:#cfcac4}
+.ssa .q{font-size:14.5px;color:#9b9690}
+@media(max-width:700px){.ssa{font-size:16.5px}.ssa .fix{font-size:14.5px}.ssa .fix th,.ssa .fix td{padding:8px 6px}}
+</style>
+<article class="ssa">
+<span class="kick">Solid Wiki · Sound design</span>
+<h1>How to Recreate Any Sound on a Synth: A 5-Step Method</h1>
+<p class="lead">You hear a lead, a bass or a stab in a track and want it in yours. Here is the order our engineers use to rebuild a sound from scratch, so you stop turning random knobs.</p>
+<div class="box or"><b>Short answer:</b> describe the sound first (pitched or noisy, bright or dark, short or long), then rebuild it in this order: <strong>oscillator → filter → amp envelope → filter envelope → modulation → effects</strong>. Compare with the reference at the same loudness after every step.</div>
+<p class="q">Producers ask it like this: “Is it possible to recreate any sound you hear on a synth?”, “Why does software-synthesized MIDI music sound so bad?”, “How to synthesize grand piano sound”.</p>
+<div class="box toc"><b>In this guide</b><ol>
+<li><a href="#can">Can you recreate any sound?</a></li>
+<li><a href="#step1">The 5-step method</a></li>
+<li><a href="#example">Example: an FM techno kick and hat</a></li>
+<li><a href="#bad">Why synth MIDI sounds fake</a></li>
+<li><a href="#faq">FAQ</a></li></ol></div>
+
+<h2 id="can">Can you recreate any sound?</h2>
+<p>Most electronic sounds, yes: basses, leads, pads, plucks, stabs and synth drums are built from a few oscillators, a filter and envelopes. Acoustic instruments like a grand piano are much harder, because every key and velocity sounds different. For those, a sampled instrument is faster and more convincing than a synth patch.</p>
+<p>A good test: if the sound is simple and repeats, synthesise it. If it is alive and different every hit, sample it.</p>
+
+<h2 id="step1">Step 1 — Listen and describe the sound</h2>
+<p>Loop the reference and answer five questions. Write the answers down.</p>
+<table class="fix"><thead><tr><th>Question</th><th>What it tells you</th></tr></thead><tbody>
+<tr><td>Does it have a clear pitch?</td><td>Yes: oscillator. No: noise or FM.</td></tr>
+<tr><td>Bright or dark?</td><td>How far the filter is open</td></tr>
+<tr><td>Does the tone change over time?</td><td>Filter envelope or LFO</td></tr>
+<tr><td>How does it start and end?</td><td>Amp envelope: attack and release</td></tr>
+<tr><td>Wide or narrow, dry or in a room?</td><td>Unison, chorus, reverb, delay</td></tr>
+</tbody></table>
+<p>Put a spectrum analyser (Ableton's <strong>Spectrum</strong>) on the reference. The lowest strong peak is the note. A full row of harmonics, even and odd, points to a saw; mostly odd harmonics to a square; almost none to a sine.</p>
+
+<h2 id="step2">Step 2 — Pick the oscillator</h2>
+<p>Start with one oscillator and get the basic tone right before adding anything.</p>
+<ul>
+<li><strong>Saw</strong>: bright, buzzy. Leads, supersaw pads, acid and many basses.</li>
+<li><strong>Square / pulse</strong>: hollow, woody. Reese basses, retro leads.</li>
+<li><strong>Sine / triangle</strong>: clean, round. Sub bass, soft plucks.</li>
+<li><strong>Noise</strong>: hats, snares, risers, breath.</li>
+<li><strong>FM</strong>: metallic, bell-like, sharp clicks. Bells, percussion, aggressive basses.</li>
+</ul>
+<p>In Serum or Ableton's Wavetable you can scan wavetables for in-between tones. Thick sound? Add a second oscillator an octave down, or unison with a little detune.</p>
+
+<h2 id="step3">Step 3 — Shape it with the filter</h2>
+<p>Use a low-pass filter for most sounds. Lower the cutoff until the brightness matches the reference. Resonance adds a peak at the cutoff: a little gives character, a lot gives the classic acid squelch.</p>
+<p><b>Settings:</b> Low-pass 12 or 24 dB/oct · cutoff to match brightness · resonance 0–30% for most sounds · keytracking on, so high notes stay bright</p>
+
+<div class="cta"><b>Start from a finished sound</b>Our melodic techno Serum presets are mix-ready and fully editable: open them and see how each one is built.<br><a href="/product/melodic-techno-presets/?utm_source=wiki&amp;utm_medium=article&amp;utm_campaign=how-to-recreate-a-sound-synth&amp;utm_content=cta1">See the Melodic Techno Presets</a></div>
+
+<h2 id="step4">Step 4 — Set the envelopes</h2>
+<p>The <strong>amp envelope</strong> sets how the sound starts and ends. The <strong>filter envelope</strong> sets how the tone moves inside each note. Together they decide whether it is a pluck, a pad or a stab.</p>
+<table class="fix"><thead><tr><th>Sound</th><th>Amp envelope</th><th>Filter envelope</th></tr></thead><tbody>
+<tr><td>Pluck</td><td>Attack 0, decay 150–400 ms, sustain 0</td><td>Fast decay, medium amount</td></tr>
+<tr><td>Pad</td><td>Attack 300 ms–2 s, long release</td><td>Slow, small amount</td></tr>
+<tr><td>Stab</td><td>Attack 0, short decay, short release</td><td>Fast, large amount</td></tr>
+<tr><td>Bass</td><td>Attack 0, sustain high, release short</td><td>Short decay for the “bite”</td></tr>
+</tbody></table>
+
+<h2 id="step5">Step 5 — Add movement and effects</h2>
+<p>An LFO on cutoff, pitch or wavetable position makes a sound breathe. Then add effects in this order: distortion or saturation, chorus or unison for width, delay, reverb. Effects change the sound a lot: many “impossible” sounds are a simple saw with heavy distortion and a long reverb.</p>
+<p>Check against the reference at the <strong>same loudness</strong>. A louder sound always seems “better”, so match levels with Utility before you judge.</p>
+
+<h2 id="example">Example: an FM techno kick and hat</h2>
+<p>In our <a href="/product/intricate/?utm_source=wiki&amp;utm_medium=article&amp;utm_campaign=how-to-recreate-a-sound-synth&amp;utm_content=example">Intricate dark techno template</a> the kick and the hi-hats are made with FM synthesis in Ableton's stock devices, with no samples. It is a good way to see the method above in a real track. When you open the drum devices, look for the same three parts:</p>
+<ul>
+<li><strong>Oscillator:</strong> in FM, one oscillator bends the pitch of another. Low amounts give a round body, high amounts a metallic, noisy tone for hats.</li>
+<li><strong>Envelopes:</strong> a very short amp decay turns a tone into a hit; a fast pitch drop at the start is what gives a synth kick its punch.</li>
+<li><strong>Effects:</strong> see what comes after the synth on each drum and how much it changes the sound.</li>
+</ul>
+<p>Open the devices, change one parameter at a time and listen. Ten minutes of this teaches more than an hour of tutorials.</p>
+
+<h2 id="bad">Why synth MIDI sounds fake</h2>
+<p>Usually it isn't the synth, it's the playing. Every note at the same velocity, exactly on the grid, with the same length, sounds like a machine. Fix it with velocity changes (especially on hats and plucks), a little swing or groove, varied note lengths, and modulation that moves over the bar. For acoustic instruments use a good sampled instrument instead.</p>
+
+<h2 id="done">Get the sounds</h2>
+<div class="cta"><b>Melodic Techno Serum presets</b>4 mix-ready Serum presets for leads and hooks, royalty-free and fully editable.<br><a href="/product/melodic-techno-presets/?utm_source=wiki&amp;utm_medium=article&amp;utm_campaign=how-to-recreate-a-sound-synth&amp;utm_content=cta2">Get the Melodic Techno Presets</a></div>
+<p><b>Also:</b> <a href="/en/free-demo-feedback/?utm_source=wiki&amp;utm_medium=article&amp;utm_campaign=how-to-recreate-a-sound-synth&amp;utm_content=service">free feedback on your demo</a> · <a href="/product/intricate/?utm_source=wiki&amp;utm_medium=article&amp;utm_campaign=how-to-recreate-a-sound-synth&amp;utm_content=cta2">Intricate template with FM drums</a> · <a href="/en/wiki/techno-rumble-kick-ableton/">techno rumble kick in Ableton</a> · <a href="/en/wiki/compression-sidechain-explained/">compression and sidechain explained</a>.</p>
+
+<h2 id="faq">FAQ</h2>
+<details><summary>Can you recreate any sound on a synth?</summary><p>Most electronic sounds, yes. Acoustic instruments such as a grand piano change with every key and velocity, so a sampled instrument is usually faster and more convincing.</p></details>
+<details><summary>Which synth is best for recreating sounds?</summary><p>Any synth with a few oscillators, a filter and envelopes works. Serum and Ableton’s Wavetable show the waveform clearly, which helps when you learn. Operator is good for FM sounds.</p></details>
+<details><summary>How do I find which waveform a sound uses?</summary><p>Look at it on a spectrum analyser. Many even and odd harmonics suggest a saw, mostly odd harmonics a square, almost none a sine. Noisy, unpitched sounds use noise or FM.</p></details>
+<details><summary>Why does my copy sound weaker than the original?</summary><p>Check loudness first: match levels before you compare. Then check effects: distortion, unison and reverb often make most of the sound.</p></details>
+</article><script type="application/ld+json" class="ss-howto">{"@context": "https://schema.org", "@type": "HowTo", "name": "How to Recreate Any Sound on a Synth: A 5-Step Method", "description": "Recreate a sound you hear in 5 steps: source, oscillator, filter, envelope and effects. Worked examples in Serum and Ableton stock synths.", "step": [{"@type": "HowToStep", "name": "Listen and describe the sound", "url": "https://solid-sound.net/en/wiki/how-to-recreate-a-sound-synth/#step1"}, {"@type": "HowToStep", "name": "Pick the oscillator", "url": "https://solid-sound.net/en/wiki/how-to-recreate-a-sound-synth/#step2"}, {"@type": "HowToStep", "name": "Shape it with the filter", "url": "https://solid-sound.net/en/wiki/how-to-recreate-a-sound-synth/#step3"}, {"@type": "HowToStep", "name": "Set the envelopes", "url": "https://solid-sound.net/en/wiki/how-to-recreate-a-sound-synth/#step4"}, {"@type": "HowToStep", "name": "Add movement and effects", "url": "https://solid-sound.net/en/wiki/how-to-recreate-a-sound-synth/#step5"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "How to Recreate Any Sound on a Synth: A 5-Step Method", "author": {"@type": "Organization", "name": "Solid Sound", "url": "https://solid-sound.net/"}, "publisher": {"@type": "Organization", "name": "Solid Sound"}, "inLanguage": "en", "description": "Recreate a sound you hear in 5 steps: source, oscillator, filter, envelope and effects. Worked examples in Serum and Ableton stock synths.", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "mainEntityOfPage": "https://solid-sound.net/en/wiki/how-to-recreate-a-sound-synth/"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can you recreate any sound on a synth?", "acceptedAnswer": {"@type": "Answer", "text": "Most electronic sounds, yes. Acoustic instruments such as a grand piano change with every key and velocity, so a sampled instrument is usually faster and more convincing."}}, {"@type": "Question", "name": "Which synth is best for recreating sounds?", "acceptedAnswer": {"@type": "Answer", "text": "Any synth with a few oscillators, a filter and envelopes works. Serum and Ableton’s Wavetable show the waveform clearly, which helps when you learn. Operator is good for FM sounds."}}, {"@type": "Question", "name": "How do I find which waveform a sound uses?", "acceptedAnswer": {"@type": "Answer", "text": "Look at it on a spectrum analyser. Many even and odd harmonics suggest a saw, mostly odd harmonics a square, almost none a sine. Noisy, unpitched sounds use noise or FM."}}, {"@type": "Question", "name": "Why does my copy sound weaker than the original?", "acceptedAnswer": {"@type": "Answer", "text": "Check loudness first: match levels before you compare. Then check effects: distortion, unison and reverb often make most of the sound."}}]}]}</script>
