@@ -28,6 +28,7 @@ jobs:
       VOICE_UA: ukrainian_tts:mykyta
       SS_EXAGGERATION: "0.6"
       SS_CFG: "0.4"
+      MAX_PER_RUN: "5"     # articles per night (Chatterbox ≈ 27 min CPU per 5 min of audio on GitHub)
     steps:
       - name: Site lane (one robot at a time, only while the site is healthy; .github/scripts/lane.sh)
         if: github.event_name == 'schedule'
