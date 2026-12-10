@@ -377,6 +377,9 @@ add_action( 'save_post_page', function ( $id, $post ) {
 	if ( 'publish' !== $post->post_status || '' === $sc ) { delete_post_meta( $id, 'ss_tts_need' ); return; }
 	update_post_meta( $id, 'ss_tts_need', substr( md5( $sc ), 0, 10 ) );
 }, 20, 2 );
+add_action( 'save_post_page', function ( $id, $post ) { /* any wiki page saved (or unpublished) → the robot's list is rebuilt */
+	if ( in_array( (int) $post->post_parent, ss_wiki_hubs(), true ) ) delete_transient( 'ss_tts_queue' );
+}, 30, 2 );
 add_action( 'updated_post_meta', function ( $mid, $id, $key ) { /* script edited on its own (MCP / REST meta update) */
 	if ( 'ss_tts_script' !== $key ) return;
 	$p = get_post( $id );
@@ -388,13 +391,19 @@ add_action( 'added_post_meta', function ( $mid, $id, $key ) {
 	if ( $p ) do_action( 'save_post_page', $id, $p );
 }, 10, 3 );
 add_action( 'rest_api_init', function () {
+	/* open endpoint (bots may call it): answer from a 12 h transient, cleared when any wiki page is saved; only PUBLISHED
+	   children of the wiki hubs (EN 2133 + its translations) that have a spoken script */
 	register_rest_route( 'ss/v1', '/tts-queue', array( 'methods' => 'GET', 'permission_callback' => '__return_true', 'callback' => function () {
-		$out = array();
-		foreach ( get_posts( array( 'post_type' => 'page', 'post_status' => 'publish', 'posts_per_page' => 200, 'meta_key' => 'ss_tts_need', 'no_found_rows' => true ) ) as $p ) {
-			$out[] = array( 'id' => $p->ID, 'slug' => $p->post_name, 'lang' => function_exists( 'pll_get_post_language' ) ? (string) pll_get_post_language( $p->ID ) : 'en',
-				'title' => get_the_title( $p ), 'hash' => (string) get_post_meta( $p->ID, 'ss_tts_need', true ), 'script' => (string) get_post_meta( $p->ID, 'ss_tts_script', true ) );
+		$out = get_transient( 'ss_tts_queue' );
+		if ( ! is_array( $out ) ) {
+			$out = array();
+			foreach ( get_posts( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_parent__in' => ss_wiki_hubs(), 'posts_per_page' => 300, 'meta_key' => 'ss_tts_need', 'no_found_rows' => true ) ) as $p ) {
+				$out[] = array( 'id' => $p->ID, 'slug' => $p->post_name, 'lang' => function_exists( 'pll_get_post_language' ) ? (string) pll_get_post_language( $p->ID ) : 'en',
+					'title' => get_the_title( $p ), 'hash' => (string) get_post_meta( $p->ID, 'ss_tts_need', true ), 'script' => (string) get_post_meta( $p->ID, 'ss_tts_script', true ) );
+			}
+			set_transient( 'ss_tts_queue', $out, 12 * HOUR_IN_SECONDS );
 		}
-		$r = new WP_REST_Response( $out ); $r->header( 'Cache-Control', 'no-store' ); return $r;
+		$r = new WP_REST_Response( $out ); $r->header( 'Cache-Control', 'public, max-age=600' ); return $r;
 	} ) );
 } );
 function ss_wiki_audio() {
