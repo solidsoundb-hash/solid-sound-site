@@ -60,7 +60,8 @@ jobs:
           pip install -q kokoro-onnx soundfile numpy
           case "$VOICE_EN $VOICE_UA" in *chatterbox*|*ukrainian_tts*) pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu;; esac
           case "$VOICE_EN" in chatterbox*) pip install -q chatterbox-tts;; esac
-          case "$VOICE_UA" in ukrainian_tts*) pip install -q git+https://github.com/robinhad/ukrainian-tts.git;; esac
+          # ukrainian-tts pins protobuf 3.20, Chatterbox (onnx) needs protobuf ≥ 6 → Ukrainian in its own venv (10.12 fix)
+          case "$VOICE_UA" in ukrainian_tts*) python3 -m venv uavenv && uavenv/bin/pip install -q soundfile numpy && uavenv/bin/pip install -q torch --index-url https://download.pytorch.org/whl/cpu && uavenv/bin/pip install -q git+https://github.com/robinhad/ukrainian-tts.git;; esac
           curl -fsSL -o tools/wiki-voice/kokoro.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
           curl -fsSL -o tools/wiki-voice/voices.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
           curl -fsSL -o piper.tgz https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_linux_x86_64.tar.gz && tar xzf piper.tgz
@@ -73,7 +74,10 @@ jobs:
           # chatterbox clones a reference: Kokoro am_michael — the same reference as sample EN-2 the owner chose
           python3 tools/wiki-voice/samples.py kokoro refgen > /dev/null
           cp refgen/ref-am_michael.wav tools/wiki-voice/ref.wav
-          python3 -u tools/wiki-voice/tts_queue.py queue.json index.json out
+          ONLY_LANG=en python3 -u tools/wiki-voice/tts_queue.py queue.json index.json out
+          cp out/index.json index.json
+          PY=python3; [ -x uavenv/bin/python ] && PY=uavenv/bin/python
+          ONLY_LANG=uk $PY -u tools/wiki-voice/tts_queue.py queue.json index.json out
       - name: Keep the mp3 for the log
         if: steps.plan.outputs.n != '0'
         uses: actions/upload-artifact@v4
