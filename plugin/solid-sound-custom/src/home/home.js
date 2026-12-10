@@ -309,7 +309,7 @@ document.addEventListener('click',function(e){
   /* (17.11.2026 owner: «слайдер туго листается») the card follows the finger / mouse while dragging; a short quick
      flick or a drag of 15% of the width turns the page; the edges spring back. Vertical scrolling stays free. */
   var x0=null, y0=0, t0=0, dir='', dxNow=0, raf=0, drag=null, mouse=false;
-  function start(x,y,target){ var r=el(); x0=null; if(!r || !target.closest || !target.closest('#ss-app .ssx .track') || target.closest('input,select,textarea')) return false;
+  function start(x,y,target){ var r=el(); x0=null; dir=''; dxNow=0; /* 10.12 fix (owner, Samsung: «после того, как пролистнулся и назад вернулся, ползунок плохо работает»): dir stayed 'x' after a swipe, so hold() kept blocking touchmove on the BPM range */ if(!r || !target.closest || !target.closest('#ss-app .ssx .track') || target.closest('input,select,textarea')) return false;
     var ch=target.closest('.chips'); if(ch && ch.scrollWidth>ch.clientWidth+2) return false; /* a chip row that scrolls sideways keeps its own swipe */
     x0=x; y0=y; t0=Date.now(); dir=''; dxNow=0; drag=r; return true; }
   function paint(){ raf=0; if(!drag) return; var tr=drag.querySelector('.track'), n=drag.querySelectorAll('.card').length, cur=+(drag.getAttribute('data-cur')||0);
@@ -318,7 +318,7 @@ document.addEventListener('click',function(e){
   function move(x,y){ if(x0===null) return false; var dx=x-x0, dy=y-y0;
     if(!dir){ if(Math.abs(dx)<7 && Math.abs(dy)<7) return false; dir = Math.abs(dx)>Math.abs(dy)*0.9 ? 'x' : 'y'; } /* (20.11 owner, A31: «очень тяжело листается») a thumb swipe is an arc — up to ~48° still counts as sideways */
     if(dir!=='x') return false; if(!dxNow) document.documentElement.classList.add('ss-xdrag'); try{ var sel=getSelection(); if(sel && sel.rangeCount) sel.removeAllRanges(); }catch(e){} dxNow=dx; if(!raf) raf=requestAnimationFrame(paint); return true; }
-  function end(x){ if(x0===null) return; var r=drag, dx=x-x0, dt=Math.max(1,Date.now()-t0), was=dir; x0=null; drag=null; if(!r) return;
+  function end(x){ if(x0===null) return; var r=drag, dx=x-x0, dt=Math.max(1,Date.now()-t0), was=dir; x0=null; drag=null; dir=''; if(!r) return;
     var tr=r.querySelector('.track'); tr.style.transition=''; if(raf){ cancelAnimationFrame(raf); raf=0; }
     var cur=+(r.getAttribute('data-cur')||0), w=r.querySelector('.vp').offsetWidth||360, n=r.querySelectorAll('.card').length;
     document.documentElement.classList.remove('ss-xdrag');
@@ -331,7 +331,7 @@ document.addEventListener('click',function(e){
   document.addEventListener('touchmove',function(e){ if(x0!==null) move(e.touches[0].clientX,e.touches[0].clientY); },{passive:true});
   /* (20.11 A31) once the swipe is sideways the page must not crawl up/down under the finger — only the slider's own box
      listens non-passively, the rest of the page keeps fast passive scrolling */
-  function hold(e){ if(dir==='x' && e.cancelable) e.preventDefault(); }
+  function hold(e){ if(x0===null || dir!=='x' || !e.cancelable) return; if(e.target.closest && e.target.closest('input,select,textarea')) return; e.preventDefault(); } /* only during our own sideways swipe, never on a form control */
   document.addEventListener('touchend',function(e){ end(e.changedTouches[0].clientX); },{passive:true});
   document.addEventListener('touchcancel',function(){ if(x0!==null) end(x0); },{passive:true});
   /* (owner 20.11 «туго листается») links and covers fill the cards; dragging them with the mouse started the browser's own
