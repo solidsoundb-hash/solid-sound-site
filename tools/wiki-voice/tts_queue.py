@@ -78,6 +78,8 @@ def main():
     os.makedirs(out, exist_ok=True)
     idx = json.load(open(idx_path)) if os.path.exists(idx_path) and os.path.getsize(idx_path) > 1 else {}
     force = set(os.environ.get('FORCE', '').split())  # «force=slugs»: voice again even with the same text (new voice settings)
+    only = os.environ.get('ONLY_LANG', '')  # en | uk: each language runs in its own Python env (protobuf conflict, 10.12)
+    queue = [q for q in queue if not only or ('uk' if q.get('lang') == 'uk' else 'en') == only]
     todo = [q for q in queue if q.get('script') and q.get('hash') and (q['slug'] in force or idx.get(str(q['id']), {}).get('h') != q['hash'])]
     mx = int(os.environ.get('MAX_PER_RUN', '5'))  # Chatterbox ≈ 27 min CPU per 5 min of audio: a few a night, the rest next night
     if len(todo) > mx:
