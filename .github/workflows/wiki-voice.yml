@@ -6,6 +6,10 @@
 name: Wiki voice
 on:
   workflow_dispatch:
+    inputs:
+      force:
+        description: "slugs to voice again even if the text did not change (space separated)"
+        required: false
   schedule:   # 10.12 owner: «делай уже всё, если не понравится — заменим»
     - cron: "40 1 * * *"
 permissions:
@@ -26,7 +30,7 @@ jobs:
       #   UA: ukrainian_tts:mykyta · ukrainian_tts:dmytro · piper_uk
       VOICE_EN: chatterbox
       VOICE_UA: ukrainian_tts:mykyta
-      SS_EXAGGERATION: "0.6"
+      SS_EXAGGERATION: "0.5"   # 10.12 owner chose sample EN-2 «calm» (voice-samples/)
       SS_CFG: "0.4"
       MAX_PER_RUN: "5"     # articles per night (Chatterbox ≈ 27 min CPU per 5 min of audio on GitHub)
     steps:
@@ -64,11 +68,11 @@ jobs:
           curl -fsSL -o uk.onnx.json "https://huggingface.co/rhasspy/piper-voices/resolve/main/uk/uk_UA/ukrainian_tts/medium/uk_UA-ukrainian_tts-medium.onnx.json"
       - name: Voice
         if: steps.plan.outputs.n != '0'
-        env: { PIPER: piper/piper, PIPER_UK: uk.onnx }
+        env: { PIPER: piper/piper, PIPER_UK: uk.onnx, FORCE: "${{ github.event.inputs.force }}" }
         run: |
-          # chatterbox clones a reference: Kokoro am_michael, 5 % lower — a low, calm male timbre
+          # chatterbox clones a reference: Kokoro am_michael — the same reference as sample EN-2 the owner chose
           python3 tools/wiki-voice/samples.py kokoro refgen > /dev/null
-          ffmpeg -loglevel error -y -i refgen/ref-am_michael.wav -af "asetrate=22800,aresample=24000,atempo=1.0526" tools/wiki-voice/ref.wav
+          cp refgen/ref-am_michael.wav tools/wiki-voice/ref.wav
           python3 -u tools/wiki-voice/tts_queue.py queue.json index.json out
       - name: Keep the mp3 for the log
         if: steps.plan.outputs.n != '0'
