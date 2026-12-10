@@ -69,7 +69,9 @@ jobs:
           # only the tone colour converter is used: no whisper/faster-whisper (their old PyAV does not build) → --no-deps + what the converter imports
           pip install -q --no-deps git+https://github.com/myshell-ai/OpenVoice.git
           pip install -q librosa soundfile numpy unidecode eng_to_ipa inflect jieba pypinyin cn2an langid pydub wavmark
-          curl -fsSL -o ck.zip https://myshell-public-repo-host.s3.amazonaws.com/openvoice/checkpoints_v2_0417.zip && unzip -q ck.zip
+          mkdir -p checkpoints_v2/converter   # the S3 zip is gone (404, 10.12) — the same converter from the model hub
+          curl -fsSL -o checkpoints_v2/converter/config.json https://huggingface.co/myshell-ai/OpenVoiceV2/resolve/main/converter/config.json
+          curl -fsSL -o checkpoints_v2/converter/checkpoint.pth https://huggingface.co/myshell-ai/OpenVoiceV2/resolve/main/converter/checkpoint.pth
           mkdir -p res && python3 tools/wiki-voice/samples_ua.py ov out/src-sent.wav out/ref14.wav res/ua9.wav checkpoints_v2
       - uses: actions/upload-artifact@v4
         with: { name: ua-ov, path: res/ }
