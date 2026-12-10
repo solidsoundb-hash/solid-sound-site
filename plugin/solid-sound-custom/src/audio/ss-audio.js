@@ -454,6 +454,74 @@
     return { key: key(mono(buf), buf.sampleRate), loudness: loudness(chs, buf.sampleRate), duration: buf.duration };
   }
 
-  var API = { key: key, keyModel: keyModel, keyH: keyH, hpcp: hpcp, vote: vote, tempo: tempo, fingerprint: fingerprint, fpMatch: fpMatch, fingerprint2: fingerprint2, fpMatch2: fpMatch2, chroma: chroma, bassline: bassline, loudness: loudness, analyze: analyze, mono: mono, version: '1.0' };
+  /* ---------- track check (09.12.2026, owner: «анализатор, хорошо ли сведён и сделан трек … АЧХ, клиппинг и т.д.») ----------
+   * SSAudio.quality(chs, sr, opts) → raw measurements; the page turns them into 🟢🟡🔴 tips.
+   * chs: [L] or [L, R] Float32Array; opts.lite: fewer spectrum frames, no true-peak oversampling (weak phones). */
+  var BANDS = [[20, 60, 'sub'], [60, 250, 'low'], [250, 800, 'lowmid'], [800, 3000, 'mid'], [3000, 6000, 'presence'], [6000, 16000, 'air']];
+  function db(v) { return 10 * Math.log10(v + 1e-20); }
+  function truePeak(x, sp) { /* ×4 oversampling (windowed sinc, 32 taps) only around samples within 1 dB of the sample peak */
+    var thr = sp * 0.89, n = x.length, best = sp, H = 16, cnt = 0, i, k, p, s, t, w;
+    for (i = H; i < n - H; i++) {
+      if (Math.abs(x[i]) < thr) continue; if (++cnt > 200000) break;
+      for (p = 1; p < 4; p++) { /* points i-1+p/4 and i+p/4 */
+        t = p / 4; s = 0;
+        for (k = -H + 1; k <= H; k++) { var d = k - t; w = d === 0 ? 1 : Math.sin(Math.PI * d) / (Math.PI * d); w *= 0.5 + 0.5 * Math.cos(Math.PI * d / H); s += x[i + k] * w; }
+        if (Math.abs(s) > best) best = Math.abs(s);
+      }
+    }
+    return best;
+  }
+  function quality(chs, sr, opts) {
+    opts = opts || {}; var n = chs[0].length, C = chs.length, i, c, x, r = { sr: sr, duration: n / sr, channels: C };
+    /* peaks, clipping runs, DC, RMS */
+    var sp = 0, clips = 0, overs = 0, dc = 0, sum2 = 0;
+    for (c = 0; c < C; c++) { x = chs[c]; var run = 0, m = 0, s2 = 0;
+      for (i = 0; i < n; i++) { var a = Math.abs(x[i]); m += x[i]; s2 += x[i] * x[i]; if (a > sp) sp = a; if (a > 1) overs++;
+        if (a >= 0.98 && i ? x[i] === x[i - 1] : false) { run++; if (run === 3) clips++; } else run = 0; } /* flat top = real clipping (4+ equal samples near full scale) */
+      dc = Math.max(dc, Math.abs(m / n)); sum2 += s2 / n; }
+    r.peak_db = +(20 * Math.log10(sp + 1e-20)).toFixed(2); r.clips = clips; r.overs = overs; r.dc = +dc.toFixed(4);
+    var rms = Math.sqrt(sum2 / C); r.crest_db = +(20 * Math.log10((sp + 1e-20) / (rms + 1e-20))).toFixed(1);
+    r.tp_db = r.peak_db;
+    if (!opts.lite && sp > 0.5) { var tp = sp; for (c = 0; c < C; c++) tp = Math.max(tp, truePeak(chs[c], sp)); r.tp_db = +(20 * Math.log10(tp)).toFixed(2); }
+    /* loudness: integrated (BS.1770 gating) + short-term (3 s) max, from 100 ms K-weighted blocks */
+    var kw = chs.map(function (ch) { return kweight(ch, sr); }), h = Math.round(0.1 * sr), nb = Math.floor(n / h), blk = new Float64Array(nb), j;
+    for (j = 0; j < nb; j++) { var s = 0; for (c = 0; c < C; c++) { x = kw[c]; for (i = j * h; i < (j + 1) * h; i++) s += x[i] * x[i]; } blk[j] = s / h; }
+    var L = function (v) { return -0.691 + db(v); }, mom = [], st = -70;
+    for (j = 0; j + 4 <= nb; j++) mom.push((blk[j] + blk[j + 1] + blk[j + 2] + blk[j + 3]) / 4);
+    for (j = 0; j + 30 <= nb; j += 5) { var q = 0; for (i = j; i < j + 30; i++) q += blk[i]; st = Math.max(st, L(q / 30)); }
+    var ab = mom.filter(function (v) { return L(v) > -70; });
+    if (ab.length) { var mean = ab.reduce(function (a2, b2) { return a2 + b2; }, 0) / ab.length, rel = ab.filter(function (v) { return L(v) > L(mean) - 10; });
+      r.lufs = +L(rel.reduce(function (a2, b2) { return a2 + b2; }, 0) / rel.length).toFixed(1); } else r.lufs = -70;
+    r.st_max = +st.toFixed(1); r.plr = +(r.tp_db - r.lufs).toFixed(1);
+    /* silence at the start / end (−60 dBFS), abrupt end (last 50 ms still loud) */
+    var thr = 0.001, a0 = 0, a1 = n - 1, mx;
+    for (a0 = 0; a0 < n; a0++) { mx = 0; for (c = 0; c < C; c++) mx = Math.max(mx, Math.abs(chs[c][a0])); if (mx > thr) break; }
+    for (a1 = n - 1; a1 > a0; a1--) { mx = 0; for (c = 0; c < C; c++) mx = Math.max(mx, Math.abs(chs[c][a1])); if (mx > thr) break; }
+    r.sil_start = +(a0 / sr).toFixed(1); r.sil_end = +((n - 1 - a1) / sr).toFixed(1);
+    var e = Math.round(0.05 * sr), te = 0; for (c = 0; c < C; c++) for (i = n - e; i < n; i++) te += chs[c][i] * chs[c][i];
+    r.end_db = +db(te / (e * C)).toFixed(1);
+    /* spectrum: average power of up to 48 (lite 16) Hann frames of 8192 samples, mid channel → band levels relative to the loudest band */
+    var N = 8192, F = opts.lite ? 16 : 48, start = a0, span = Math.max(0, a1 - a0 - N), pw = new Float64Array(N / 2), win = new Float32Array(N), re = new Float64Array(N), im = new Float64Array(N), f;
+    for (i = 0; i < N; i++) win[i] = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / (N - 1));
+    var used = 0;
+    for (f = 0; f < F; f++) { var o = start + Math.floor(span * (f + 0.5) / F); if (o + N > n) break;
+      for (i = 0; i < N; i++) { var v = 0; for (c = 0; c < C; c++) v += chs[c][o + i]; re[i] = v / C * win[i]; im[i] = 0; }
+      fft(re, im); for (i = 0; i < N / 2; i++) pw[i] += re[i] * re[i] + im[i] * im[i]; used++; }
+    var bands = {}, avg = 0; /* band level relative to the mean of the six bands */
+    BANDS.forEach(function (b) { var lo = Math.max(1, Math.round(b[0] * N / sr)), hi = Math.min(N / 2 - 1, Math.round(b[1] * N / sr)), s3 = 0; for (i = lo; i <= hi; i++) s3 += pw[i];
+      bands[b[2]] = db(s3 / Math.max(1, used)); avg += bands[b[2]] / BANDS.length; });
+    Object.keys(bands).forEach(function (k) { bands[k] = +(bands[k] - avg).toFixed(1); }); r.bands = bands;
+    /* stereo: correlation, side/mid, correlation below 120 Hz (mono-safe low end) */
+    if (C > 1) { var l = chs[0], rr = chs[1], sl = 0, srr = 0, slr = 0, sm = 0, ss = 0;
+      for (i = 0; i < n; i += 2) { sl += l[i] * l[i]; srr += rr[i] * rr[i]; slr += l[i] * rr[i]; var M = l[i] + rr[i], S2 = l[i] - rr[i]; sm += M * M; ss += S2 * S2; }
+      r.corr = +(sl && srr ? slr / Math.sqrt(sl * srr) : 1).toFixed(2); r.side_db = +(db(ss) - db(sm)).toFixed(1);
+      var K = Math.tan(Math.PI * 120 / sr), a0b = 1 + Math.SQRT2 * K + K * K, b0 = K * K / a0b, lpl = biquad(l, b0, 2 * b0, b0, 2 * (K * K - 1) / a0b, (1 - Math.SQRT2 * K + K * K) / a0b), lpr = biquad(rr, b0, 2 * b0, b0, 2 * (K * K - 1) / a0b, (1 - Math.SQRT2 * K + K * K) / a0b);
+      var ql = 0, qr = 0, qlr = 0; for (i = 0; i < n; i += 4) { ql += lpl[i] * lpl[i]; qr += lpr[i] * lpr[i]; qlr += lpl[i] * lpr[i]; }
+      r.low_corr = +(ql && qr ? qlr / Math.sqrt(ql * qr) : 1).toFixed(2);
+    }
+    return r;
+  }
+
+  var API = { key: key, keyModel: keyModel, keyH: keyH, hpcp: hpcp, vote: vote, tempo: tempo, fingerprint: fingerprint, fpMatch: fpMatch, fingerprint2: fingerprint2, fpMatch2: fpMatch2, chroma: chroma, bassline: bassline, loudness: loudness, quality: quality, analyze: analyze, mono: mono, version: '1.0' };
   if (typeof module === 'object' && module.exports) module.exports = API; else root.SSAudio = API;
 })(typeof window !== 'undefined' ? window : this);
