@@ -6,9 +6,8 @@
 name: Wiki voice
 on:
   workflow_dispatch:
-  # schedule OFF until the owner picks the voice (09.12: «живо, с интонацией, не монотонно») — «Задачи» turns it on
-  # schedule:
-  #   - cron: "40 1 * * *"
+  schedule:   # 10.12 owner: «делай уже всё, если не понравится — заменим»
+    - cron: "40 1 * * *"
 permissions:
   contents: read
   actions: write
@@ -22,8 +21,13 @@ jobs:
       FTP_USER: ${{ secrets.FTP_USER }}
       FTP_PASS: ${{ secrets.FTP_PASS }}
       REMOTE: solid-sound.net/www/wp-content/uploads/wiki-audio
-      SS_ENGINE_EN: kokoro       # set to the voice the owner picks (tts-samples)
-      SS_ENGINE_UK: piper_uk
+      # THE VOICE (10.12, chosen by the team — owner: «если не понравится — заменим»). Change here, no code:
+      #   EN: chatterbox (expressive clone of a low male reference) · kokoro:am_fenrir · kokoro:am_michael
+      #   UA: ukrainian_tts:mykyta · ukrainian_tts:dmytro · piper_uk
+      VOICE_EN: chatterbox
+      VOICE_UA: ukrainian_tts:mykyta
+      SS_EXAGGERATION: "0.6"
+      SS_CFG: "0.4"
     steps:
       - name: Site lane (one robot at a time, only while the site is healthy; .github/scripts/lane.sh)
         if: github.event_name == 'schedule'
@@ -41,11 +45,17 @@ jobs:
           N=$(python3 -c "import json;q=json.load(open('queue.json'));i=json.load(open('index.json'));print(sum(1 for x in q if x.get('script') and i.get(str(x['id']),{}).get('h')!=x.get('hash')))")
           echo "articles: $(python3 -c "import json;print(len(json.load(open('queue.json'))))"), to voice: $N"
           echo "n=$N" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        if: steps.plan.outputs.n != '0'
+        with: { python-version: "3.11" }
       - name: Tools
         if: steps.plan.outputs.n != '0'
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
           pip install -q kokoro-onnx soundfile numpy
+          case "$VOICE_EN $VOICE_UA" in *chatterbox*|*ukrainian_tts*) pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu;; esac
+          case "$VOICE_EN" in chatterbox*) pip install -q chatterbox-tts;; esac
+          case "$VOICE_UA" in ukrainian_tts*) pip install -q git+https://github.com/robinhad/ukrainian-tts.git;; esac
           curl -fsSL -o tools/wiki-voice/kokoro.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
           curl -fsSL -o tools/wiki-voice/voices.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
           curl -fsSL -o piper.tgz https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_linux_x86_64.tar.gz && tar xzf piper.tgz
@@ -54,7 +64,11 @@ jobs:
       - name: Voice
         if: steps.plan.outputs.n != '0'
         env: { PIPER: piper/piper, PIPER_UK: uk.onnx }
-        run: python3 -u tools/wiki-voice/tts_queue.py queue.json index.json out
+        run: |
+          # chatterbox clones a reference: Kokoro am_michael, 5 % lower — a low, calm male timbre
+          python3 tools/wiki-voice/samples.py kokoro refgen > /dev/null
+          ffmpeg -loglevel error -y -i refgen/ref-am_michael.wav -af "asetrate=22800,aresample=24000,atempo=1.0526" tools/wiki-voice/ref.wav
+          python3 -u tools/wiki-voice/tts_queue.py queue.json index.json out
       - name: Keep the mp3 for the log
         if: steps.plan.outputs.n != '0'
         uses: actions/upload-artifact@v4
