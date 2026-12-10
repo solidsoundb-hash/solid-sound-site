@@ -52,7 +52,9 @@ function f1(v){return (v>0?'+':'')+(+v).toFixed(1)}
 function rate(r,file){var g=genre(),it=[],lossy=/\.(mp3|m4a|ogg|aac)$/i.test(file.name||''),kb=r.duration?Math.round(file.size*8/r.duration/1000):0;
  function add(l,t,s){it.push({l:l,t:t,s:s})}
  /* 1. clipping / true peak */
- if(r.clips>0)add('red','Clipping','The audio is cut flat at full scale in '+r.clips+' place'+(r.clips>1?'s':'')+'. Lower the master (or the limiter input) until it stops.');
+ /* browsers clamp decoded MP3 to ±1, so flat tops in a lossy file only mean «hot», not proven clipping */
+ if(r.clips>0&&lossy)add('yel','Hot master','Peaks hit full scale in '+r.clips+' place'+(r.clips>1?'s':'')+' — it may be clipping. Set the limiter ceiling to −1 dBTP (and check the WAV).');
+ else if(r.clips>0)add('red','Clipping','The audio is cut flat at full scale in '+r.clips+' place'+(r.clips>1?'s':'')+'. Lower the master (or the limiter input) until it stops.');
  else if(r.tp_db>0)add('yel','Hot master',f1(r.tp_db)+' dBTP'+(lossy?' after MP3 decoding':'')+' — it can distort on phones and streaming. Set the limiter ceiling to −1 dBTP.');
  else if(r.tp_db>-1)add('yel','True peak '+f1(r.tp_db)+' dBTP','Keep it at −1 dBTP or lower for streaming.');
  else add('ok','No clipping','True peak '+f1(r.tp_db)+' dBTP.');
@@ -66,11 +68,11 @@ function rate(r,file){var g=genre(),it=[],lossy=/\.(mp3|m4a|ogg|aac)$/i.test(fil
  else if(g!=='ambient'&&r.plr>16)add('yel','Very dynamic (PLR '+r.plr+' dB)','Sounds unmastered for '+g+'. A gentle master will make it hold up.');
  else add('ok','Dynamics fine','PLR '+r.plr+' dB, crest '+r.crest_db+' dB.');
  /* 4. tonal balance */
- var ref=REF[g==='ambient'?'melodic':g],lim=g==='ambient'?9:4,bad=[];Object.keys(BN).forEach(function(k){var d=r.bands[k]-ref[k];if(Math.abs(d)>lim)bad.push([Math.abs(d),BN[k][d>0?0:1]+' ('+f1(d)+' dB)'])});
+ var ref=REF[g],bad=[];if(ref)Object.keys(BN).forEach(function(k){var d=r.bands[k]-ref[k];if(Math.abs(d)>4)bad.push([Math.abs(d),BN[k][d>0?0:1]+' ('+f1(d)+' dB)'])});
  bad.sort(function(a,b){return b[0]-a[0]});
- if(bad.length)add('yel','Tonal balance',bad.slice(0,2).map(function(x){return x[1]}).join('; ')+' — compared with well-mixed '+g+' tracks.');else add('ok','Tonal balance','Close to well-mixed '+g+' tracks.');
+ if(!ref)add('ok','Tonal balance','Not compared — ambient and cinematic music varies too much.');else if(bad.length)add('yel','Tonal balance',bad.slice(0,2).map(function(x){return x[1]}).join('; ')+' — compared with well-mixed '+g+' tracks.');else add('ok','Tonal balance','Close to well-mixed '+g+' tracks.');
  /* 5. stereo */
- if(r.channels<2)add('yel','Mono file','Fine for a demo, but a stereo master sounds wider.');
+ if(r.channels<2||r.side_db<-60)add('yel','Mono','Both channels are the same — fine for a demo, but a stereo master sounds wider.');
  else if(r.corr<0)add('red','Phase problem (correlation '+r.corr+')','Parts cancel in mono (club systems, phones). Check stereo wideners and flipped polarity.');
  else if(r.low_corr<0.8)add('yel','Stereo low end','Below 120 Hz the left and right differ — make the bass and kick mono there.');
  else if(r.corr<0.3)add('yel','Very wide','Correlation '+r.corr+' — check how it sounds in mono.');
@@ -82,7 +84,7 @@ function rate(r,file){var g=genre(),it=[],lossy=/\.(mp3|m4a|ogg|aac)$/i.test(fil
  if(lossy&&kb&&kb<192)o.push('MP3 at ~'+kb+' kbps — export 320 kbps or WAV');
  if(o.length)add('yel','File',o.join('; ')+'.');else add('ok','File fine',Math.round(r.duration/60*10)/10+' min, '+(r.sr/1000)+' kHz'+(lossy&&kb?', ~'+kb+' kbps':'')+'.');
  var red=it.filter(function(x){return x.l==='red'}).length,yel=it.filter(function(x){return x.l==='yel'}).length,score=Math.max(0,100-25*red-8*yel);
- return {g:g,items:it,score:score,red:red,clip:r.clips>0}}
+ return {g:g,items:it,score:score,red:red,clip:r.clips>0&&!lossy}}
 function show(q,r){var b=box();if(!b)return;b.className='';var col=q.score>=85?'#22c55e':q.score>=60?'#F59E0B':'#ef4444',ic={ok:'🟢',yel:'🟡',red:'🔴'};
  var top=q.items.filter(function(x){return x.l!=='ok'}).sort(function(a,b){return (a.l==='red'?0:1)-(b.l==='red'?0:1)}).slice(0,3);
  b.innerHTML='<div class="tc-h"><span class="tc-s" style="background:'+col+'">'+q.score+'</span><span><b>Track check: '+(q.score>=85?'sounds ready':q.score>=60?'good, a few things to polish':'needs work before release')+'</b><small>Measured in your browser · compared with '+q.g+' masters · a hint, not a rule</small></span></div>'
