@@ -1,4 +1,7 @@
-# Ukrainian voice like EN-2 (10.12.2026). GitHub CPU only, no requests to the site. Result → branch voice-samples (UA-4, UA-7).
+# Ukrainian voice like EN-2 (10.12.2026). GitHub CPU only, no requests to the site. Result → branch voice-samples.
+# v2: owner chose UA-7 (Dmytro → EN-2 timbre) but «убрать английский акцент», «он окончания глотает»:
+#   source = ukrainian-tts Dmytro one sentence at a time, 300 ms silence after each BEFORE conversion, crossfade join, no trimming;
+#   UA-8 Chatterbox VC (short 7 s reference) · UA-9 OpenVoice V2 tone colour only (accent from the source) · UA-10 Chatterbox VC per sentence.
 name: TTS UA
 on:
   workflow_dispatch:
@@ -13,38 +16,75 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
       - uses: actions/setup-python@v5
         with: { python-version: "3.10" }
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
           pip install -q soundfile numpy && pip install -q torch --index-url https://download.pytorch.org/whl/cpu
           pip install -q git+https://github.com/robinhad/ukrainian-tts.git
-          mkdir -p out && python3 tools/wiki-voice/samples_ua.py ukrtts_raw out
-          python3 tools/wiki-voice/samples_ua.py clean out/raw-dmytro.wav "out/UA-4-ukrtts-dmytro-clean.mp3"
+          mkdir -p out && python3 tools/wiki-voice/samples_ua.py ukrtts_sent out
+          git show origin/voice-samples:voice-samples/EN-2-en-chatterbox-calm.mp3 > en2.mp3
+          ffmpeg -loglevel error -y -i en2.mp3 -t 7 -ac 1 -ar 24000 out/ref7.wav
+          ffmpeg -loglevel error -y -i en2.mp3 -t 14 -ac 1 -ar 24000 out/ref14.wav
       - uses: actions/upload-artifact@v4
-        with: { name: ua-ukrtts, path: out/ }
+        with: { name: ua-src, path: out/ }
   vc:
     needs: ukrtts
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-        with: { fetch-depth: 0 }
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - uses: actions/download-artifact@v4
-        with: { name: ua-ukrtts, path: out/ }
+        with: { name: ua-src, path: out/ }
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
           pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu && pip install -q chatterbox-tts soundfile
-          git show origin/voice-samples:voice-samples/EN-2-en-chatterbox-calm.mp3 > en2.mp3
-          ffmpeg -loglevel error -y -i en2.mp3 -t 12 -ac 1 -ar 24000 ref.wav
-          python3 tools/wiki-voice/samples_ua.py vc out/raw-dmytro.wav ref.wav out/vc.wav
-          python3 tools/wiki-voice/samples_ua.py clean out/vc.wav "out/UA-7-ukrtts-dmytro-to-EN2-timbre.mp3"
-      - name: Put UA-4 and UA-7 into branch voice-samples
+          mkdir -p res
+          python3 tools/wiki-voice/samples_ua.py vc out/src-sent.wav out/ref7.wav res/ua8.wav
+          python3 tools/wiki-voice/samples_ua.py vc_each out/sent out/ref7.wav res/ua10.wav
+      - uses: actions/upload-artifact@v4
+        with: { name: ua-vc, path: res/ }
+  openvoice:
+    needs: ukrtts
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.10" }
+      - uses: actions/download-artifact@v4
+        with: { name: ua-src, path: out/ }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg unzip > /dev/null
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q git+https://github.com/myshell-ai/OpenVoice.git
+          curl -fsSL -o ck.zip https://myshell-public-repo-host.s3.amazonaws.com/openvoice/checkpoints_v2_0417.zip && unzip -q ck.zip
+          mkdir -p res && python3 tools/wiki-voice/samples_ua.py ov out/src-sent.wav out/ref14.wav res/ua9.wav checkpoints_v2
+      - uses: actions/upload-artifact@v4
+        with: { name: ua-ov, path: res/ }
+  publish:
+    needs: [vc, openvoice]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "ua-*", path: all, merge-multiple: true }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null && pip install -q soundfile numpy
+          mkdir -p mp3
+          [ -f all/ua8.wav ] && python3 tools/wiki-voice/samples_ua.py clean all/ua8.wav "mp3/UA-8-dmytro-sentences-chatterbox-vc-ref7s.mp3"
+          [ -f all/ua9.wav ] && python3 tools/wiki-voice/samples_ua.py clean all/ua9.wav "mp3/UA-9-dmytro-sentences-openvoice-timbre-only.mp3"
+          [ -f all/ua10.wav ] && python3 tools/wiki-voice/samples_ua.py clean all/ua10.wav "mp3/UA-10-dmytro-chatterbox-vc-per-sentence.mp3"
+          ls -la mp3
+      - name: Put them into branch voice-samples
         uses: actions/checkout@v4
         with: { path: repo, ref: voice-samples }
       - run: |
-          cp out/UA-*.mp3 repo/voice-samples/ && cd repo
+          cp mp3/*.mp3 repo/voice-samples/ && cd repo
           git config user.name "tts-samples robot"; git config user.email "actions@users.noreply.github.com"
-          git add voice-samples && git commit -qm "voice samples UA-4, UA-7 $(date -u +%F_%H%M)" && git push -q
+          git add voice-samples && git commit -qm "voice samples UA-8…UA-10 $(date -u +%F_%H%M)" && git push -q
