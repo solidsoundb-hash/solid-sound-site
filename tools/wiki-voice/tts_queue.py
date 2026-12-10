@@ -92,20 +92,40 @@ def main():
         if lang not in eng:
             eng[lang] = engine(lang)
         gen, sr, pitch = eng[lang]
-        text = INTRO[lang].format(t=q['title'].strip().rstrip('.')) + ' ' + clean(q['script'])
+        script = q['script']
+        # read-along (10.12): «[#anchor]» marks in the script = where the section with that h2/h3 id starts; not read aloud, only timed.
+        # No marks → spread the article's anchors over the script paragraphs in order (rough, but it works).
+        if '[#' not in script and q.get('anchors'):
+            paras = [p for p in re.split(r'\n\s*\n', script) if p.strip()]
+            A, out_p, last = q['anchors'], [], -1
+            for i, p in enumerate(paras):
+                k = i * len(A) // max(1, len(paras))
+                out_p.append((f'[#{A[k]}] ' if k != last else '') + p); last = k
+            script = '\n\n'.join(out_p)
+        text = INTRO[lang].format(t=q['title'].strip().rstrip('.')) + ' ' + clean(script)
         t0 = time.time()
-        parts = []
-        for seg in S.segs(text):
-            for chunk in (re.split(r'(?<=[.!?])\s+', seg) if len(seg) > 350 else [seg]):  # long passages in sentence chunks
-                if chunk.strip():
-                    parts.append(np.asarray(gen(chunk), np.float32).reshape(-1))
-                    parts.append(np.zeros(int(sr * 0.12), np.float32))
-        audio = S.join(parts, sr)
+        parts, marks, n = [], [], 0
+        segs = S.segs(text)
+        for si, seg in enumerate(segs):
+            for pc in re.split(r'(\[#[\w-]+\])', seg):
+                m = re.fullmatch(r'\[#([\w-]+)\]', pc)
+                if m:
+                    marks.append({'a': m.group(1), 't': round(n / sr, 2)})
+                    continue
+                for chunk in (re.split(r'(?<=[.!?])\s+', pc) if len(pc) > 350 else [pc]):  # long passages in sentence chunks
+                    if chunk.strip(' ,.;:'):
+                        a = np.asarray(gen(chunk.strip()), np.float32).reshape(-1)
+                        parts += [a, np.zeros(int(sr * 0.12), np.float32)]; n += len(a) + int(sr * 0.12)
+            if si < len(segs) - 1:
+                parts.append(np.zeros(int(sr * S.PAUSE), np.float32)); n += int(sr * S.PAUSE)
+        audio = np.concatenate(parts) if parts else np.zeros(sr, np.float32)
         name = f"{re.sub(r'[^a-z0-9-]', '', q['slug'].lower())[:80] or q['id']}-{q['hash']}" + (time.strftime('-%m%d%H%M') if q['slug'] in force else '') + '.mp3'  # new name → no stale browser cache
         S.finish(audio, sr, os.path.join(out, name), pitch)
         sec = int(round(len(audio) / sr))
-        idx[str(q['id'])] = {'f': name, 's': sec, 'h': q['hash'], 'l': lang}
-        print(f"{lang}:{q['slug']} → {name} {sec // 60}:{sec % 60:02d}, work {time.time() - t0:.0f}s", flush=True)
+        mp = name[:-4] + '.json'
+        json.dump({'v': 1, 'm': marks}, open(os.path.join(out, mp), 'w'))
+        idx[str(q['id'])] = {'f': name, 's': sec, 'h': q['hash'], 'l': lang, 'm': mp if marks else ''}
+        print(f"{lang}:{q['slug']} → {name} {sec // 60}:{sec % 60:02d}, {len(marks)} marks, work {time.time() - t0:.0f}s", flush=True)
     json.dump(idx, open(os.path.join(out, 'index.json'), 'w'), sort_keys=True)
     open(os.path.join(out, 'count.txt'), 'w').write(str(len(todo)))
 

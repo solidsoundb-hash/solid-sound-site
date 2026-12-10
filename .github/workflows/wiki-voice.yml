@@ -85,7 +85,7 @@ jobs:
       - name: Upload to the site (static files only; index.json last, so the button appears only when the file is there)
         if: steps.plan.outputs.n != '0'
         run: |
-          for f in out/*.mp3; do python3 tools/ftp_sync.py upload "$f" "$REMOTE/$(basename "$f")"; done
+          for f in out/*.mp3 out/*-*.json; do [ -f "$f" ] && python3 tools/ftp_sync.py upload "$f" "$REMOTE/$(basename "$f")"; done   # mp3 + read-along time map
           python3 tools/ftp_sync.py upload out/index.json "$REMOTE/index.json"
       - name: Check the site after
         if: steps.plan.outputs.n != '0'

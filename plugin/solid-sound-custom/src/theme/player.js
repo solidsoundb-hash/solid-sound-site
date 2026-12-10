@@ -605,6 +605,8 @@ function start(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 window.SSP={play:playTrack,toggle:toggle,next:next,prev:prev,close:close,state:P,navigate:navigate,
+  /* (10.12.2026) wiki read-along: jump to a second of the current track (before it loads → applied on loadedmetadata), current time, the audio element for timeupdate */
+  seek:function(t){t=Math.max(0,+t||0);try{if(audio.readyState>=1)audio.currentTime=t;else P.pendingSeek=t}catch(e){P.pendingSeek=t}tick(true)},time:function(){return audio.currentTime||P.pendingSeek||0},el:audio,
   /* (12.11.2026) waveform for an <audio> placed by another script (home product carousel); rebuilt if its widget was removed */
   wave:function(a){if(!a)return;var pv=a.previousElementSibling;if(a.dataset.ssw&&!(pv&&pv.classList.contains('ssw')))delete a.dataset.ssw;try{build(a);syncAll()}catch(e){}}};
 }catch(err){document.documentElement.classList.add('ssw-fail');if(window.console)console.error('SSP',err)}

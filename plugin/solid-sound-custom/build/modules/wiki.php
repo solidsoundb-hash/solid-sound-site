@@ -172,6 +172,7 @@ function ss_wiki_t( $s ) {
 		'ask in the forum →' => 'запитайте на форумі →', 'New in the wiki' => 'Нове у вікі', 'Related articles' => 'Схожі статті', 'All wiki articles →' => 'Усі статті вікі →',
 		'Solid Sound studio' => 'Студія Solid Sound', 'updated' => 'оновлено', 'From our studio' => 'З нашої студії', 'Play demo' => 'Слухати демо', 'Pause demo' => 'Пауза',
 		'See it →' => 'Детальніше →', 'Listen' => 'Слухати', 'Pause' => 'Пауза', 'min' => 'хв',
+		'Listen from here' => 'Слухати звідси', 'Back to text' => 'Назад до тексту', 'Continue from' => 'Продовжити з',
 	);
 	return isset( $T[ $s ] ) ? $T[ $s ] : $s;
 }
@@ -371,39 +372,31 @@ function ss_wiki_hubs() {
 	if ( function_exists( 'pll_get_post_translations' ) ) $h = array_values( array_unique( array_map( 'intval', array_merge( $h, (array) pll_get_post_translations( 2133 ) ) ) ) );
 	return $h;
 }
-add_action( 'save_post_page', function ( $id, $post ) {
-	if ( wp_is_post_revision( $id ) || ! in_array( (int) $post->post_parent, ss_wiki_hubs(), true ) ) return;
-	$sc = trim( (string) get_post_meta( $id, 'ss_tts_script', true ) );
-	if ( 'publish' !== $post->post_status || '' === $sc ) { delete_post_meta( $id, 'ss_tts_need' ); return; }
-	update_post_meta( $id, 'ss_tts_need', substr( md5( $sc ), 0, 10 ) );
-}, 20, 2 );
-add_action( 'save_post_page', function ( $id, $post ) { /* any wiki page saved (or unpublished) → the robot's list is rebuilt */
-	if ( in_array( (int) $post->post_parent, ss_wiki_hubs(), true ) ) delete_transient( 'ss_tts_queue2' );
-}, 30, 2 );
-add_action( 'updated_post_meta', function ( $mid, $id, $key ) { /* script edited on its own (MCP / REST meta update) */
-	if ( 'ss_tts_script' !== $key ) return;
-	$p = get_post( $id );
-	if ( $p ) do_action( 'save_post_page', $id, $p );
-}, 10, 3 );
-add_action( 'added_post_meta', function ( $mid, $id, $key ) {
-	if ( 'ss_tts_script' !== $key ) return;
-	$p = get_post( $id );
-	if ( $p ) do_action( 'save_post_page', $id, $p );
-}, 10, 3 );
+/* 10.12 fix: the queue computes the hash itself, so a save / meta change only clears the cached queue. Called directly — the earlier
+   do_action( 'save_post_page', 2 args ) broke WooCommerce's own 3-argument save_post_page hook (fatal on an MCP meta update). */
+function ss_tts_touch( $id ) {
+	$p = get_post( (int) $id );
+	if ( $p && in_array( (int) $p->post_parent, ss_wiki_hubs(), true ) ) delete_transient( 'ss_tts_queue3' );
+}
+add_action( 'save_post_page', function ( $id ) { ss_tts_touch( $id ); }, 30, 1 );
+foreach ( array( 'updated_post_meta', 'added_post_meta', 'deleted_post_meta' ) as $ss_h ) {
+	add_action( $ss_h, function ( $mid, $id, $key ) { if ( 'ss_tts_script' === $key ) ss_tts_touch( $id ); }, 10, 3 );
+}
 add_action( 'rest_api_init', function () {
 	/* open endpoint (bots may call it): answer from a 12 h transient, cleared when any wiki page is saved; only PUBLISHED
 	   children of the wiki hubs (EN 2133 + its translations) that have a spoken script */
 	register_rest_route( 'ss/v1', '/tts-queue', array( 'methods' => 'GET', 'permission_callback' => '__return_true', 'callback' => function () {
-		$out = get_transient( 'ss_tts_queue2' );
+		$out = get_transient( 'ss_tts_queue3' );
 		if ( ! is_array( $out ) ) {
 			$out = array();
 			foreach ( get_posts( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_parent__in' => ss_wiki_hubs(), 'posts_per_page' => 300, 'meta_key' => 'ss_tts_script', 'no_found_rows' => true ) ) as $p ) {
 				/* 10.12: hash computed here from the script itself — no dependence on when the page was saved */
 				$sc = trim( (string) get_post_meta( $p->ID, 'ss_tts_script', true ) ); if ( '' === $sc ) continue;
 				$out[] = array( 'id' => $p->ID, 'slug' => $p->post_name, 'lang' => function_exists( 'pll_get_post_language' ) ? (string) pll_get_post_language( $p->ID ) : 'en',
-					'title' => get_the_title( $p ), 'hash' => substr( md5( $sc ), 0, 10 ), 'script' => $sc );
+					'title' => get_the_title( $p ), 'hash' => substr( md5( $sc ), 0, 10 ), 'script' => $sc,
+					'anchors' => preg_match_all( '#<h[23][^>]*\sid="([A-Za-z0-9_-]+)"#', (string) $p->post_content, $hm ) ? array_values( array_unique( $hm[1] ) ) : array() ); /* read-along: section ids in order */
 			}
-			set_transient( 'ss_tts_queue2', $out, 12 * HOUR_IN_SECONDS );
+			set_transient( 'ss_tts_queue3', $out, 12 * HOUR_IN_SECONDS );
 		}
 		$r = new WP_REST_Response( $out ); $r->header( 'Cache-Control', 'public, max-age=600' ); return $r;
 	} ) );
@@ -432,7 +425,9 @@ function ss_wiki_article_extra( $html ) {
 		$lm = max( 1, (int) ceil( $A[ $k ]['s'] / 60 ) ); $ico = (string) get_site_icon_url( 192 );
 		$src = content_url( 'uploads/wiki-audio/' . basename( (string) $A[ $k ]['f'] ) );
 		$listen = '<p class="wlp"><button type="button" class="wls" data-src="' . esc_url( $src ) . '" data-t="' . esc_attr( get_the_title( $post ) ) . '" data-i="' . esc_url( $ico ) . '" data-u="' . esc_url( $me ) . '"'
-			. ' data-l="' . esc_attr( ss_wiki_t( 'Listen' ) . ' · ' . $lm . ' ' . ss_wiki_t( 'min' ) ) . '" data-p="' . esc_attr( ss_wiki_t( 'Pause' ) ) . '"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>' . esc_html( ss_wiki_t( 'Listen' ) . ' · ' . $lm . ' ' . ss_wiki_t( 'min' ) ) . '</button></p>';
+			. ' data-l="' . esc_attr( ss_wiki_t( 'Listen' ) . ' · ' . $lm . ' ' . ss_wiki_t( 'min' ) ) . '" data-p="' . esc_attr( ss_wiki_t( 'Pause' ) ) . '"'
+			. ' data-id="' . (int) $post->ID . '" data-map="' . ( empty( $A[ $k ]['m'] ) ? '' : esc_url( content_url( 'uploads/wiki-audio/' . basename( (string) $A[ $k ]['m'] ) ) ) ) . '"'
+			. ' data-lf="' . esc_attr( ss_wiki_t( 'Listen from here' ) ) . '" data-bt="' . esc_attr( ss_wiki_t( 'Back to text' ) ) . '" data-cf="' . esc_attr( ss_wiki_t( 'Continue from' ) ) . '"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>' . esc_html( ss_wiki_t( 'Listen' ) . ' · ' . $lm . ' ' . ss_wiki_t( 'min' ) ) . '</button></p>';
 		$line .= $listen;
 	}
 	$c = 0; $html = preg_replace( '#(<p class="lead">.*?</p>)#s', '$1' . $line, $html, 1, $c );
@@ -474,6 +469,11 @@ function ss_wiki_article_extra( $html ) {
 		. '.ssa a.wpg{color:#e09900;font-weight:600;text-decoration:none}'
 		. '.ssa .wlp{margin:-6px 0 18px}.ssa .wls{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:1px solid rgba(224,153,0,.55);background:rgba(224,153,0,.1);color:#f3b33d;font:inherit;font-size:15px;font-weight:700;cursor:pointer}'
 		. '.ssa .wls:hover,.ssa .wls.on{background:#e09900;color:#111;border-color:#e09900}'
+		/* 10.12 read-along: sticky bar above the bottom menu / player, highlighted section */
+		. '.wlb{position:fixed;left:50%;transform:translateX(-50%);bottom:var(--wlb-b,16px);z-index:60;display:flex;gap:6px;padding:5px;border-radius:999px;background:rgba(17,24,39,.94);border:1px solid rgba(224,153,0,.5);box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:calc(100vw - 24px)}'
+		. '.wlb[hidden]{display:none}.wlb button{border:0;border-radius:999px;padding:9px 14px;font:700 14px/1 inherit;font-family:inherit;cursor:pointer;white-space:nowrap}.wlb .wlb-p{background:#e09900;color:#111;min-width:44px}.wlb .wlb-b{background:transparent;color:#f3b33d}.wlb button[hidden]{display:none}'
+		. '.ssa .wl-now{background:rgba(224,153,0,.10);box-shadow:-10px 0 0 rgba(224,153,0,.10),inset 3px 0 0 #e09900;border-radius:8px;transition:background .3s}'
+		. '@media(max-width:700px){.wlb button{padding:8px 12px;font-size:13px}}html.ss-lite .wlb{box-shadow:none;background:#111827}html.ss-lite .ssa .wl-now{transition:none}'
 		. '.ssa .wrel{margin-top:34px;padding-top:22px;border-top:1px solid rgba(255,255,255,.08)}.ssa .wrel h2{margin:0 0 14px}'
 		. '.ssa .wrg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}'
 		. '.ssa .wrc{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:14px;background:#1c1a18;border:1px solid rgba(255,255,255,.08);text-decoration:none;color:#e6e2dc}'
@@ -488,7 +488,37 @@ function ss_wiki_article_extra( $html ) {
 		. 'if(window.SSP){try{if(cur()===b.getAttribute("data-src")){if(SSP.toggle)SSP.toggle()}else SSP.play(tr(b),[tr(b)],null)}catch(x){}return}'
 		. 'if(!au){au=new Audio();au.preload="none";au.addEventListener("play",paint);au.addEventListener("pause",paint)}if(ab===b){if(au.paused)au.play();else au.pause();return}ab=b;au.src=b.getAttribute("data-src");au.play()});'
 		. 'document.addEventListener("ssp:state",paint)})()</script>' : '';
+	if ( $listen ) $js .= ss_wiki_readalong_js();
 	return $css . $html . $js;
+}
+/* 10.12.2026 read-along (owner: like ElevenReader / Speechify): «▶ Listen from here» plays from the section on screen, «📖 Back to text» scrolls
+   to the section being read and lights it. All in the browser: the time map (<mp3>.json, written by the voice robot) is fetched only on the
+   first press; highlight follows the player's timeupdate (no timers); the position is kept in localStorage («Continue from 2:15»). */
+function ss_wiki_readalong_js() {
+	return '<script>(function(){var B=document.querySelector(".ssa .wls");if(!B)return;var A=B.closest(".ssa"),src=B.getAttribute("data-src"),mapU=B.getAttribute("data-map"),key="ss_wl_"+B.getAttribute("data-id"),map=null,now=null,lastS=0,vis=false,'
+		. 'H=[].slice.call(A.querySelectorAll("h2[id],h3[id]")),bar=document.createElement("div");bar.className="wlb";bar.hidden=true;'
+		. 'bar.innerHTML="<button type=\"button\" class=\"wlb-p\"></button><button type=\"button\" class=\"wlb-b\"></button>";document.body.appendChild(bar);var P=bar.firstChild,Bk=bar.lastChild;'
+		. 'function mine(){var s=window.SSP?SSP.state:null;return s?(s.cur?String(s.cur.src)===src:false):false}'
+		. 'function playing(){return document.querySelector(".ssp.is-playing")?mine():false}'
+		. 'function T(){return window.SSP?(SSP.time?SSP.time():0):0}'
+		. 'function fmt(t){t=Math.floor(t);return Math.floor(t/60)+":"+("0"+t%60).slice(-2)}'
+		. 'function saved(){try{return +localStorage.getItem(key)||0}catch(e){return 0}}function save(t){try{localStorage.setItem(key,String(Math.floor(t)))}catch(e){}}'
+		. 'function loadMap(){if(map)return Promise.resolve(map);if(!mapU){map=[];return Promise.resolve(map)}return fetch(mapU).then(function(r){return r.json()}).then(function(j){map=j?(j.m||[]):[];return map}).catch(function(){map=[];return map})}'
+		. 'function onScreen(){var y=innerHeight*0.4,c=null;H.forEach(function(h){if(h.getBoundingClientRect().top<y)c=h});return c}'
+		. 'function tOf(h){if(!h)return 0;for(var i=H.indexOf(h);i>=0;i--){for(var j=0;j<map.length;j++)if(map[j].a===H[i].id)return map[j].t}return 0}'
+		. 'function aAt(t){var a=null;map.forEach(function(m){if(m.t<=t+0.3)a=m.a});return a}'
+		. 'function mark(id){if(now===id)return;var o=now?document.getElementById(now):null;if(o)o.classList.remove("wl-now");now=id;var n=id?document.getElementById(id):null;if(n)n.classList.add("wl-now")}'
+		. 'function trk(){return{pid:"",src:src,t:B.getAttribute("data-t"),a:"Solid Sound",i:B.getAttribute("data-i"),u:B.getAttribute("data-u")}}'
+		. 'function start(t){if(!window.SSP)return;if(!mine())SSP.play(trk(),[trk()],null);else if(!playing())SSP.toggle();if(SSP.seek)SSP.seek(t)}'
+		. 'function place(){var b=innerHeight;[document.getElementById("ssg-bar"),document.querySelector(".ssp")].forEach(function(x){if(!x)return;var r=x.getBoundingClientRect();if(r.height){if(r.top<b)b=r.top}});bar.style.setProperty("--wlb-b",Math.max(12,innerHeight-b+10)+"px")}'
+		. 'function paint(){var pl=playing(),sv=saved();P.textContent=pl?"⏸":"▶ "+B.getAttribute("data-lf");Bk.textContent=pl?"📖 "+B.getAttribute("data-bt"):B.getAttribute("data-cf")+" "+fmt(sv);Bk.hidden=pl?false:sv<10;bar.hidden=pl?false:!vis;if(!bar.hidden)place()}'
+		. 'P.addEventListener("click",function(){if(playing()){SSP.toggle();return}loadMap().then(function(){start(tOf(onScreen()))})});'
+		. 'Bk.addEventListener("click",function(){if(!playing()){var sv=saved();loadMap().then(function(){start(sv)});return}loadMap().then(function(){var a=aAt(T()),el=a?document.getElementById(a):A,G=document.getElementById("ssg"),off=(G?G.getBoundingClientRect().bottom:0)+16;'
+		. 'window.scrollTo({top:el.getBoundingClientRect().top+scrollY-off,behavior:document.documentElement.classList.contains("ss-lite")?"auto":"smooth"});mark(a)})});'
+		. 'if(window.IntersectionObserver)new IntersectionObserver(function(e){vis=!e[0].isIntersecting;if(vis)vis=e[0].boundingClientRect.top<0;paint()}).observe(B);'
+		. 'document.addEventListener("ssp:state",function(){paint();if(!mine())mark(null)});'
+		. 'function hook(){if(!window.SSP)return false;if(!SSP.el)return true;SSP.el.addEventListener("timeupdate",function(){if(!mine())return;var t=T();if(Math.abs(t-lastS)>=5){lastS=t;save(t)}if(map)mark(aAt(t))});SSP.el.addEventListener("pause",function(){if(mine())save(T())});SSP.el.addEventListener("ended",function(){if(mine()){save(0);mark(null)}});return true}'
+		. 'if(!hook())addEventListener("load",hook);addEventListener("resize",function(){if(!bar.hidden)place()},{passive:true});paint()})()</script>';
 }
 add_filter( 'the_content', function ( $html ) {
 	if ( is_admin() || ! is_page() || false === strpos( $html, '<article class="ssa"' ) ) return $html;
