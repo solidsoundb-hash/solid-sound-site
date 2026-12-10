@@ -29,7 +29,8 @@ add_action( 'wp_footer', function () {
 	if ( ! is_user_logged_in() || ! function_exists( 'is_wcfm_page' ) || ! is_wcfm_page() ) return;
 	global $wp; if ( ! array_key_exists( 'wcfm-ss-add-product', (array) $wp->query_vars ) ) return;
 	if ( ! function_exists( 'ss_asset_has' ) || ! ss_asset_has( 'ss-audio' ) ) return;
-	$fix = home_url( '/en/services-prices/?utm_source=track-check&utm_medium=add-product' );
+	$fix = home_url( '/studio-calculator/?s=mixing&utm_source=track-check&utm_medium=add-product' );
+	$mix = function_exists( 'ss_mix_addon_price' ) ? (int) ss_mix_addon_price() : 0; /* «Add mixing» = Mixing Start (currency.php) */
 	?>
 <style id="ss-tc-css">#ss-tc{margin:12px 0 0;padding:14px;border-radius:12px;border:1px solid #1A2540;background:#0d1424;color:#E2E8F0;font:400 14px/1.45 "Exo 2",sans-serif}
 #ss-tc.wt:before{content:"";display:inline-block;width:11px;height:11px;margin-right:8px;border:2px solid #334155;border-top-color:#F59E0B;border-radius:50%;animation:sstc 1s linear infinite;vertical-align:-1px}@keyframes sstc{to{transform:rotate(360deg)}}
@@ -40,7 +41,8 @@ add_action( 'wp_footer', function () {
 #ss-tc .tc-top ol{margin:4px 0 0 18px;padding:0}#ss-tc a.tc-fix{display:inline-block;margin-top:10px;padding:8px 14px;border-radius:10px;background:#F59E0B;color:#111;font-weight:700;text-decoration:none}
 #ss-tc details{margin-top:8px;color:#94A3B8;font-size:12.5px}html.ss-lite #ss-tc.wt:before{animation:none}</style>
 <script id="ss-tc-js">(function(){
-var FIX=<?php echo wp_json_encode( $fix ); ?>,form,res=null;
+var FIX=<?php echo wp_json_encode( $fix ); ?>,MIX=window.SSMIX||<?php echo (int) $mix; ?>,form,res=null;
+function money(v){return window.ssMoney?window.ssMoney(v):'€'+v} /* visitor's currency (SSCUR) like mix-upsell.php */
 /* reference tonal balance (band level vs the mean of six bands, dB) — measured on Solid Sound's own demos, 09.12.2026 */
 var REF={techno:{sub:9,low:7.8,lowmid:-1.2,mid:-3.7,presence:-6.7,air:-5.2},melodic:{sub:9.9,low:8.7,lowmid:0,mid:-4.1,presence:-7.8,air:-6.6}};
 var LU={techno:[-9,-7],melodic:[-11,-8],ambient:[-16,-12]};
@@ -90,7 +92,7 @@ function show(q,r){var b=box();if(!b)return;b.className='';var col=q.score>=85?'
  b.innerHTML='<div class="tc-h"><span class="tc-s" style="background:'+col+'">'+q.score+'</span><span><b>Track check: '+(q.score>=85?'sounds ready':q.score>=60?'good, a few things to polish':'needs work before release')+'</b><small>Measured in your browser · compared with '+q.g+' masters · a hint, not a rule</small></span></div>'
   +'<ul>'+q.items.map(function(x){return '<li><i>'+ic[x.l]+'</i><span><b>'+x.t+'</b> — '+x.s+'</span></li>'}).join('')+'</ul>'
   +(top.length?'<div class="tc-top"><b>Top tips</b><ol>'+top.map(function(x){return '<li>'+x.s+'</li>'}).join('')+'</ol></div>':'')
-  +(q.red?'<a class="tc-fix" href="'+FIX+'" target="_blank" rel="noopener">Fix it with our mixing &amp; mastering →</a>':'')
+  +(q.red?'<a class="tc-fix" href="'+FIX+'" target="_blank" rel="noopener">Fix it with our mixing &amp; mastering'+(MIX?' (+'+money(MIX)+')':'')+' →</a>':'')
   +'<details><summary>Numbers</summary>LUFS '+r.lufs+' · short-term max '+r.st_max+' · true peak '+r.tp_db+' dBTP · PLR '+r.plr+' · crest '+r.crest_db+(r.channels>1?' · correlation '+r.corr+' · low-end correlation '+r.low_corr:'')+' · bands '+Object.keys(r.bands).map(function(k){return k+' '+r.bands[k]}).join(', ')+'</details>';
  var h=form.querySelector('input[name=ss_qa]');if(!h){h=document.createElement('input');h.type='hidden';h.name='ss_qa';form.appendChild(h)}
  h.value=JSON.stringify({score:q.score,lufs:r.lufs,tp:r.tp_db,plr:r.plr,corr:r.corr,items:q.items.map(function(x){return {l:x.l,t:x.t}})});res=q}
