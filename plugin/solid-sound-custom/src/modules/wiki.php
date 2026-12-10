@@ -378,7 +378,7 @@ add_action( 'save_post_page', function ( $id, $post ) {
 	update_post_meta( $id, 'ss_tts_need', substr( md5( $sc ), 0, 10 ) );
 }, 20, 2 );
 add_action( 'save_post_page', function ( $id, $post ) { /* any wiki page saved (or unpublished) → the robot's list is rebuilt */
-	if ( in_array( (int) $post->post_parent, ss_wiki_hubs(), true ) ) delete_transient( 'ss_tts_queue' );
+	if ( in_array( (int) $post->post_parent, ss_wiki_hubs(), true ) ) delete_transient( 'ss_tts_queue2' );
 }, 30, 2 );
 add_action( 'updated_post_meta', function ( $mid, $id, $key ) { /* script edited on its own (MCP / REST meta update) */
 	if ( 'ss_tts_script' !== $key ) return;
@@ -394,14 +394,16 @@ add_action( 'rest_api_init', function () {
 	/* open endpoint (bots may call it): answer from a 12 h transient, cleared when any wiki page is saved; only PUBLISHED
 	   children of the wiki hubs (EN 2133 + its translations) that have a spoken script */
 	register_rest_route( 'ss/v1', '/tts-queue', array( 'methods' => 'GET', 'permission_callback' => '__return_true', 'callback' => function () {
-		$out = get_transient( 'ss_tts_queue' );
+		$out = get_transient( 'ss_tts_queue2' );
 		if ( ! is_array( $out ) ) {
 			$out = array();
-			foreach ( get_posts( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_parent__in' => ss_wiki_hubs(), 'posts_per_page' => 300, 'meta_key' => 'ss_tts_need', 'no_found_rows' => true ) ) as $p ) {
+			foreach ( get_posts( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_parent__in' => ss_wiki_hubs(), 'posts_per_page' => 300, 'meta_key' => 'ss_tts_script', 'no_found_rows' => true ) ) as $p ) {
+				/* 10.12: hash computed here from the script itself — no dependence on when the page was saved */
+				$sc = trim( (string) get_post_meta( $p->ID, 'ss_tts_script', true ) ); if ( '' === $sc ) continue;
 				$out[] = array( 'id' => $p->ID, 'slug' => $p->post_name, 'lang' => function_exists( 'pll_get_post_language' ) ? (string) pll_get_post_language( $p->ID ) : 'en',
-					'title' => get_the_title( $p ), 'hash' => (string) get_post_meta( $p->ID, 'ss_tts_need', true ), 'script' => (string) get_post_meta( $p->ID, 'ss_tts_script', true ) );
+					'title' => get_the_title( $p ), 'hash' => substr( md5( $sc ), 0, 10 ), 'script' => $sc );
 			}
-			set_transient( 'ss_tts_queue', $out, 12 * HOUR_IN_SECONDS );
+			set_transient( 'ss_tts_queue2', $out, 12 * HOUR_IN_SECONDS );
 		}
 		$r = new WP_REST_Response( $out ); $r->header( 'Cache-Control', 'public, max-age=600' ); return $r;
 	} ) );

@@ -28,18 +28,38 @@ def clean(text):
 
 
 def engine(lang):
-    name = os.environ.get('SS_ENGINE_UK' if lang == 'uk' else 'SS_ENGINE_EN', 'piper_uk' if lang == 'uk' else 'kokoro')
+    """VOICE_EN / VOICE_UA = «engine[:voice]» — change the voice in wiki-voice.yml, no code:
+    chatterbox (clone of SS_REF, SS_EXAGGERATION, SS_CFG) · kokoro:am_fenrir · piper_uk · ukrainian_tts:mykyta"""
+    spec = os.environ.get('VOICE_UA' if lang == 'uk' else 'VOICE_EN') or os.environ.get('SS_ENGINE_UK' if lang == 'uk' else 'SS_ENGINE_EN') or ('piper_uk' if lang == 'uk' else 'kokoro')
+    name, _, voice = spec.partition(':')
+    print(f'{lang}: voice {spec}', flush=True)
     if name == 'kokoro':
         from kokoro_onnx import Kokoro
         k = Kokoro(os.path.join(S.HERE, 'kokoro.onnx'), os.path.join(S.HERE, 'voices.bin'))
-        v = os.environ.get('SS_VOICE', 'am_michael')
-        return lambda s: k.create(s, voice=v, speed=0.93, lang='en-us')[0], 24000, 0.97
+        v = voice or 'am_michael'
+        return lambda s: k.create(s, voice=v, speed=float(os.environ.get('SS_SPEED', '0.93')), lang='en-gb' if v.startswith('b') else 'en-us')[0], 24000, 0.97
     if name == 'chatterbox':
         from chatterbox.tts import ChatterboxTTS
         m = ChatterboxTTS.from_pretrained(device='cpu')
         ref = os.environ.get('SS_REF', os.path.join(S.HERE, 'ref.wav'))
-        ex = float(os.environ.get('SS_EXAGGERATION', '0.6'))
-        return lambda s: m.generate(s, audio_prompt_path=ref, exaggeration=ex, cfg_weight=0.4).squeeze(0).numpy(), m.sr, 1.0
+        ex, cfg = float(os.environ.get('SS_EXAGGERATION', '0.6')), float(os.environ.get('SS_CFG', '0.4'))
+        return lambda s: m.generate(s, audio_prompt_path=ref, exaggeration=ex, cfg_weight=cfg).squeeze(0).numpy(), m.sr, 1.0
+    if name == 'ukrainian_tts':
+        import tempfile, soundfile as sf
+        from ukrainian_tts.tts import TTS, Voices, Stress
+        m = TTS(device='cpu')
+        vv = getattr(Voices, (voice or 'mykyta').capitalize()).value
+
+        def say_uk(s):
+            with tempfile.TemporaryDirectory() as t:
+                w = os.path.join(t, 'a.wav')
+                with open(w, 'wb') as f:
+                    m.tts(s, vv, Stress.Dictionary.value, f)
+                a, sr0 = sf.read(w, dtype='float32')
+                say_uk.sr = sr0
+                return a
+        say_uk('Тест.')  # learn the sample rate
+        return say_uk, say_uk.sr, 0.98
     if name == 'piper_uk':
         import subprocess, tempfile, soundfile as sf
 
@@ -58,6 +78,10 @@ def main():
     os.makedirs(out, exist_ok=True)
     idx = json.load(open(idx_path)) if os.path.exists(idx_path) and os.path.getsize(idx_path) > 1 else {}
     todo = [q for q in queue if q.get('script') and q.get('hash') and idx.get(str(q['id']), {}).get('h') != q['hash']]
+    mx = int(os.environ.get('MAX_PER_RUN', '5'))  # Chatterbox ≈ 27 min CPU per 5 min of audio: a few a night, the rest next night
+    if len(todo) > mx:
+        print(f'{len(todo)} waiting, {mx} this run', flush=True)
+        todo = todo[:mx]
     print(f'queue {len(queue)}, to voice {len(todo)}: ' + ', '.join(f"{q['lang']}:{q['slug']}" for q in todo), flush=True)
     eng = {}
     for q in todo:
