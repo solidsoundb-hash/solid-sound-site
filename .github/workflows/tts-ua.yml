@@ -66,7 +66,9 @@ jobs:
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg unzip pkg-config libavformat-dev libavcodec-dev libavdevice-dev libavutil-dev libavfilter-dev libswscale-dev libswresample-dev > /dev/null
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install -q git+https://github.com/myshell-ai/OpenVoice.git
+          # only the tone colour converter is used: no whisper/faster-whisper (their old PyAV does not build) → --no-deps + what the converter imports
+          pip install -q --no-deps git+https://github.com/myshell-ai/OpenVoice.git
+          pip install -q librosa soundfile numpy unidecode eng_to_ipa inflect jieba pypinyin cn2an langid pydub wavmark
           curl -fsSL -o ck.zip https://myshell-public-repo-host.s3.amazonaws.com/openvoice/checkpoints_v2_0417.zip && unzip -q ck.zip
           mkdir -p res && python3 tools/wiki-voice/samples_ua.py ov out/src-sent.wav out/ref14.wav res/ua9.wav checkpoints_v2
       - uses: actions/upload-artifact@v4
@@ -90,6 +92,7 @@ jobs:
         uses: actions/checkout@v4
         with: { path: repo, ref: voice-samples }
       - run: |
+          ls mp3/*.mp3 >/dev/null 2>&1 || { echo "no new samples"; exit 0; }
           cp mp3/*.mp3 repo/voice-samples/ && cd repo
           git config user.name "tts-samples robot"; git config user.email "actions@users.noreply.github.com"
           git add voice-samples && git commit -qm "voice samples UA-8…UA-10 $(date -u +%F_%H%M)" && git push -q
