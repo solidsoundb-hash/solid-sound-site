@@ -1,27 +1,21 @@
-# Сводка роботов за сутки — 09.12.2026 07:05 UTC
+# Сводка роботов за сутки — 10.12.2026 21:23 UTC
 
 Роботы работают в течение дня по одному (очередь .github/scripts/lane.sh). ✅ готово · ❌ ошибка · ⏹ отменён (сайт не отвечал / ждал больше 90 мин) · ⏳ идёт.
 
 | Робот | Старт (UTC) | Итог | Ссылка |
 |---|---|---|---|
-| QA swarm | 12-08T07:53 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/48014586975) |
-| Creator audit | 12-08T11:28 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/48050081219) |
-| Speed bot | 12-08T11:37 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/48051584764) |
-| Speed bot | 12-08T11:56 | ⏳ skipped | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/48054566308) |
-| Speed bot | 12-08T11:59 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/48055089289) |
-| Speed bot | 12-08T12:03 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/48055728099) |
-| Speed bot | 12-08T12:08 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/48056534607) |
-| Untranslated | 12-08T12:22 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/48059047749) |
-| Persona walk | 12-08T13:11 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/48067454236) |
-| Night buyer | 12-08T13:38 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/48072340385) |
-| Legal weekly | 12-08T14:37 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/48083607869) |
-| Speed bot | 12-08T14:55 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/48087196035) |
-| Client scout | 12-08T14:57 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/48087591074) |
-| Stats daily | 12-08T15:27 | ❌ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/48093875534) |
-| Home slider look | 12-08T15:34 | ⏹ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/48095143763) |
-| Support morning | 12-08T15:41 | ❌ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/48096649162) |
-| question-watch robot | 12-08T15:47 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/48097923309) |
-| ig-watch robot | 12-08T15:59 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/48100381951) |
-| Speed bot | 12-08T18:21 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/48129275425) |
-| Speed bot | 12-08T18:37 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/48132440314) |
-| Creator audit | 12-08T23:16 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/48185052798) |
+| Home slider look | 12-09T21:27 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/48409389291) |
+| Reels bot | 12-09T22:43 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/48423232045) |
+| Night buyer | 12-10T00:19 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/48438627702) |
+| Persona walk | 12-10T00:53 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/48443744515) |
+| Untranslated | 12-10T04:37 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/48473375544) |
+| Authors check | 12-10T05:07 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/48477143434) |
+| Creator audit | 12-10T05:20 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/48478823859) |
+| Wiki voice | 12-10T05:20 | ⏹ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/48478827942) |
+| Wiki voice | 12-10T05:24 | ❌ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/48479317619) |
+| Wiki voice | 12-10T05:52 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/48482884208) |
+| ig-watch robot | 12-10T07:08 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/48493055980) |
+| design-watch robot | 12-10T07:56 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/48500066441) |
+| Wiki voice | 12-10T11:55 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/48540234839) |
+| Stats daily | 12-10T19:38 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/48630549569) |
+| Support morning | 12-10T19:54 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/48633607777) |
