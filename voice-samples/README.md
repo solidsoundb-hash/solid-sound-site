@@ -10,3 +10,13 @@ All: «…» = 400 ms pause, warm EQ like the Solid Sound watermark, −16 LUFS,
 | EN-4-en-f5.mp3 | F5-TTS | clone of am_michael | 0.95 | 204 min |
 | UA-1-uk-piper-mykyta.mp3 | Piper uk_UA ukrainian_tts | Mykyta, pitch −3 % | 1/1.05 | 1 min |
 | UA-2-uk-ukrtts-dmytro.mp3 | robinhad/ukrainian-tts | Dmytro, pitch −2 % | 1.0 | 4 min |
+
+## UA «как EN-2» (10.12)
+Без нашей обработки (раньше: понижение тона asetrate+atempo — фазовый вокодер, металлический призвук; EQ; компрессор). Теперь: родная частота модели, только −16 LUFS, 96 kbps моно.
+
+| file | model | voice | sounds like EN-2? | CPU for 5 min of audio |
+|---|---|---|---|---|
+| UA-4-ukrtts-dmytro-clean.mp3 | robinhad/ukrainian-tts | Dmytro, без обработки | тембр свой (Дмитро), без наших искажений | ≈4 min |
+| UA-7-ukrtts-dmytro-to-EN2-timbre.mp3 | ukrainian-tts → Chatterbox VC | речь Дмитро в тембре EN-2 (референс 12 с из EN-2) | задумано тембром как EN-2; интонация — от Дмитро | ≈25 min (4 + 21 перенос) |
+
+Не сделано: StyleTTS2 Ukrainian (код и модели на huggingface.co — закрыт для облачной сессии), F5-TTS украинский (готовой модели нет), XTTS / Chatterbox ML (нет украинского).
