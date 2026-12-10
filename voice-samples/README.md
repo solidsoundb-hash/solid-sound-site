@@ -20,3 +20,14 @@ All: «…» = 400 ms pause, warm EQ like the Solid Sound watermark, −16 LUFS,
 | UA-7-ukrtts-dmytro-to-EN2-timbre.mp3 | ukrainian-tts → Chatterbox VC | речь Дмитро в тембре EN-2 (референс 12 с из EN-2) | задумано тембром как EN-2; интонация — от Дмитро | ≈25 min (4 + 21 перенос) |
 
 Не сделано: StyleTTS2 Ukrainian (код и модели на huggingface.co — закрыт для облачной сессии), F5-TTS украинский (готовой модели нет), XTTS / Chatterbox ML (нет украинского).
+
+## UA v2: без английского акцента и без «проглоченных» окончаний (10.12)
+Источник для всех трёх: ukrainian-tts Дмитро, по одному предложению, 300 мс тишины в конце каждого ДО переноса голоса (450 мс после «…»), склейка с кроссфейдом 20 мс, без обрезки тишины; словарные ударения. Только −16 LUFS, 96 kbps.
+
+| file | перенос голоса | идея | CPU for 5 min of audio |
+|---|---|---|---|
+| UA-8-dmytro-sentences-chatterbox-vc-ref7s.mp3 | Chatterbox VC всего файла, референс 7 с из EN-2 | короче референс — меньше английской артикуляции | ≈4 + 11 min |
+| UA-9-dmytro-sentences-openvoice-timbre-only.mp3 | OpenVoice V2 (MIT), референс 14 с из EN-2 | переносит ТОЛЬКО тембр: произношение и акцент — от украинского источника | ≈4 + 7 min |
+| UA-10-dmytro-chatterbox-vc-per-sentence.mp3 | Chatterbox VC по каждому предложению | хвосты каждой фразы целы | ≈4 + 18 min |
+
+Скорость медленнее (×1.08) не сделана: у ukrainian-tts нет такого параметра.
