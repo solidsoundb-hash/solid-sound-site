@@ -77,7 +77,8 @@ def main():
     queue, idx_path, out = json.load(open(sys.argv[1])), sys.argv[2], sys.argv[3]
     os.makedirs(out, exist_ok=True)
     idx = json.load(open(idx_path)) if os.path.exists(idx_path) and os.path.getsize(idx_path) > 1 else {}
-    todo = [q for q in queue if q.get('script') and q.get('hash') and idx.get(str(q['id']), {}).get('h') != q['hash']]
+    force = set(os.environ.get('FORCE', '').split())  # «force=slugs»: voice again even with the same text (new voice settings)
+    todo = [q for q in queue if q.get('script') and q.get('hash') and (q['slug'] in force or idx.get(str(q['id']), {}).get('h') != q['hash'])]
     mx = int(os.environ.get('MAX_PER_RUN', '5'))  # Chatterbox ≈ 27 min CPU per 5 min of audio: a few a night, the rest next night
     if len(todo) > mx:
         print(f'{len(todo)} waiting, {mx} this run', flush=True)
@@ -98,7 +99,7 @@ def main():
                     parts.append(np.asarray(gen(chunk), np.float32).reshape(-1))
                     parts.append(np.zeros(int(sr * 0.12), np.float32))
         audio = S.join(parts, sr)
-        name = f"{re.sub(r'[^a-z0-9-]', '', q['slug'].lower())[:80] or q['id']}-{q['hash']}.mp3"
+        name = f"{re.sub(r'[^a-z0-9-]', '', q['slug'].lower())[:80] or q['id']}-{q['hash']}" + (time.strftime('-%m%d%H%M') if q['slug'] in force else '') + '.mp3'  # new name → no stale browser cache
         S.finish(audio, sr, os.path.join(out, name), pitch)
         sec = int(round(len(audio) / sr))
         idx[str(q['id'])] = {'f': name, 's': sec, 'h': q['hash'], 'l': lang}
