@@ -5,6 +5,10 @@
 name: TTS UA
 on:
   workflow_dispatch:
+    inputs:
+      only:
+        description: "openvoice = only the OpenVoice sample"
+        required: false
   push:
     branches: [dev/tts-samples]
     paths: ["tools/wiki-voice/samples_ua.py", ".github/workflows/tts-ua.yml"]
@@ -31,6 +35,7 @@ jobs:
         with: { name: ua-src, path: out/ }
   vc:
     needs: ukrtts
+    if: github.event.inputs.only != 'openvoice'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -59,7 +64,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: ua-src, path: out/ }
       - run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg unzip > /dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg unzip pkg-config libavformat-dev libavcodec-dev libavdevice-dev libavutil-dev libavfilter-dev libswscale-dev libswresample-dev > /dev/null
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           pip install -q git+https://github.com/myshell-ai/OpenVoice.git
           curl -fsSL -o ck.zip https://myshell-public-repo-host.s3.amazonaws.com/openvoice/checkpoints_v2_0417.zip && unzip -q ck.zip
@@ -68,7 +73,7 @@ jobs:
         with: { name: ua-ov, path: res/ }
   publish:
     needs: [vc, openvoice]
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
