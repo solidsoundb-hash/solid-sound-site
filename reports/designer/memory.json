@@ -40,6 +40,14 @@
    "ok": 52,
    "minutes": 8.5,
    "changes": 11
+  },
+  {
+   "date": "2026-12-10 07:57 UTC",
+   "mode": "run",
+   "sites": 9,
+   "ok": 50,
+   "minutes": 8.5,
+   "changes": 7
   }
  ],
  "noise": [],
@@ -181,19 +189,19 @@
    "badges": 0
   },
   "Cymatics home/pc": {
-   "sliders": 3,
-   "slides": 47,
+   "sliders": 5,
+   "slides": 3,
    "hdrH": 62,
    "popup": false,
    "oldPrice": false,
-   "badges": 1
+   "badges": 0
   },
   "Cymatics catalog/pc": {
    "sliders": 0,
    "hdrH": 62,
    "popup": null,
    "oldPrice": true,
-   "badges": 3
+   "badges": 2
   },
   "Cymatics product/pc": {
    "sliders": 1,
@@ -203,19 +211,19 @@
    "badges": 0
   },
   "Cymatics home/phone": {
-   "sliders": 3,
-   "slides": 47,
+   "sliders": 5,
+   "slides": 3,
    "hdrH": 72,
    "popup": false,
    "oldPrice": false,
-   "badges": 1
+   "badges": 0
   },
   "Cymatics catalog/phone": {
    "sliders": 0,
    "hdrH": 72,
    "popup": null,
    "oldPrice": true,
-   "badges": 3
+   "badges": 2
   },
   "Cymatics product/phone": {
    "sliders": 1,
@@ -441,7 +449,7 @@
    "sliders": 0,
    "hdrH": 125,
    "popup": null,
-   "oldPrice": false,
+   "oldPrice": true,
    "badges": 0
   },
   "Black Octopus product/phone": {
@@ -456,6 +464,25 @@
    "badges": 0
   },
   "ADSR Sounds catalog/pc": {
+   "sliders": 0,
+   "hdrH": 76,
+   "popup": null,
+   "oldPrice": true,
+   "badges": 0
+  },
+  "ADSR Sounds product/pc": {
+   "buyColor": "#e0479e",
+   "buyText": "Buy now $39 $59",
+   "buyH": 54,
+   "pricePx": 16,
+   "sliders": 1,
+   "slides": 5,
+   "hdrH": 76,
+   "popup": null,
+   "oldPrice": true,
+   "badges": 0
+  },
+  "ADSR Sounds catalog/phone": {
    "sliders": 1,
    "slides": 1,
    "hdrH": 76,
@@ -463,28 +490,17 @@
    "oldPrice": true,
    "badges": 0
   },
-  "ADSR Sounds product/pc": {
-   "sliders": 0,
-   "popup": null,
-   "oldPrice": false,
-   "badges": 0
-  },
-  "ADSR Sounds catalog/phone": {
-   "sliders": 0,
+  "ADSR Sounds product/phone": {
+   "buyColor": "#e0479e",
+   "buyText": "Buy now $39 $59",
+   "buyH": 54,
+   "pricePx": 16,
+   "sliders": 1,
+   "slides": 5,
    "hdrH": 76,
    "popup": null,
    "oldPrice": true,
    "badges": 0
-  },
-  "ADSR Sounds product/phone": {
-   "buyColor": "#b072ff",
-   "buyText": "Buy Prism $129",
-   "buyH": 52,
-   "sliders": 0,
-   "hdrH": 76,
-   "popup": null,
-   "oldPrice": false,
-   "badges": 2
   },
   "Black Octopus catalog/pc": {
    "sliders": 0,
@@ -495,16 +511,12 @@
   }
  },
  "lastChanges": [
-  "Solid Sound Каталог pc: oldPrice true → false",
-  "Solid Sound Товар pc: buyText BUY · €12 → BUY · €24",
-  "Solid Sound Товар pc: oldPrice true → false",
-  "Solid Sound Каталог phone: oldPrice true → false",
-  "Solid Sound Товар phone: buyText BUY · €12 → BUY · €24",
-  "Solid Sound Товар phone: oldPrice true → false",
-  "Cymatics Главная pc: slides 3 → 47",
-  "Cymatics Главная phone: slides 3 → 47",
-  "Black Octopus Каталог pc: oldPrice true → false",
-  "Black Octopus Товар pc: oldPrice true → false",
-  "ADSR Sounds Товар phone: buyText Buy Prism $89 → Buy Prism $129"
+  "Cymatics Главная pc: slides 47 → 3",
+  "Cymatics Главная phone: slides 47 → 3",
+  "Black Octopus Товар pc: oldPrice false → true",
+  "ADSR Sounds Товар pc: oldPrice false → true",
+  "ADSR Sounds Товар phone: buyColor #b072ff → #e0479e",
+  "ADSR Sounds Товар phone: buyText Buy Prism $129 → Buy now $39 $59",
+  "ADSR Sounds Товар phone: oldPrice false → true"
  ]
 }
