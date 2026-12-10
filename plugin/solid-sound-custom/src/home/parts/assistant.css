@@ -24,6 +24,7 @@
 .ssx .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .ssx .rng{display:flex;align-items:center;gap:10px;color:#CBD5E1;font-weight:700}
 .ssx .rng input{width:180px;accent-color:var(--or)}
+.ssx .rng input[type=range]{touch-action:pan-y} /* 10.12: horizontal finger moves drag the BPM thumb, never the slider */
 .ssx .chk{display:inline-flex;align-items:center;gap:8px;color:#CBD5E1;font-weight:600}
 .ssx .chk input{width:18px;height:18px;accent-color:var(--or)}
 .ssx .cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:12px;border:0;background:var(--or);color:#111;font:800 15px "Exo 2",sans-serif;cursor:pointer;text-decoration:none}
