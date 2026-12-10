@@ -157,19 +157,37 @@ function ss_wiki_cards() {
    Every published child page of the wiki home (this language) becomes a card; the topic comes from the page meta ss_wiki_topic
    (producers | mixing | recording | promotion) or, without it, from words in the title / address. New articles appear by
    themselves. Kept 12 h in a transient, cleared when any wiki page is saved. Hero text of the page stays as written. Off: ?ss_wiki_auto=0 */
+/* 09.12.2026 (owner: «пока что пишем только на англ и укр»): wiki UI strings in Ukrainian on /ua/ */
+function ss_wiki_uk() { return function_exists( 'pll_current_language' ) && 'uk' === pll_current_language(); }
+function ss_wiki_t( $s ) {
+	if ( ! ss_wiki_uk() ) return $s;
+	static $T = array(
+		'For Producers: Ableton Live' => 'Продюсерам: Ableton Live', 'Sound design, arrangement and workflow in Ableton Live.' => 'Саунд-дизайн, аранжування і робота в Ableton Live.',
+		'Mixing & Mastering' => 'Зведення і мастеринг', 'Balance, EQ, compression, loudness — and when to ask an engineer.' => 'Баланс, еквалайзер, компресія, гучність — і коли звернутися до інженера.',
+		'Recording & Gear' => 'Запис і обладнання', 'Record clean vocals at home: interface, cables, headphones, mic technique.' => 'Чистий вокал удома: інтерфейс, кабелі, навушники, робота з мікрофоном.',
+		'Promotion & DJ Gigs' => 'Просування і DJ-виступи', 'Get heard: labels, demos, gigs and what DJs get paid.' => 'Як вас почують: лейбли, демо, виступи і гонорари діджеїв.',
+		'min read' => 'хв читання', 'Read →' => 'Читати →', 'New' => 'Нове', 'Start here for producers' => 'Почніть звідси, продюсерам',
+		'Set up Ableton' => 'Налаштувати Ableton', 'Kick & bass' => 'Бочка і бас', 'Compression' => 'Компресія', 'Master loudness' => 'Гучність мастера',
+		'Search the wiki: latency, LUFS, vocals…' => 'Пошук у вікі: затримка, LUFS, вокал…', 'Search the wiki' => 'Пошук у вікі', 'No article yet — ' => 'Статті ще немає — ',
+		'ask in the forum →' => 'запитайте на форумі →', 'New in the wiki' => 'Нове у вікі', 'Related articles' => 'Схожі статті', 'All wiki articles →' => 'Усі статті вікі →',
+		'Solid Sound studio' => 'Студія Solid Sound', 'updated' => 'оновлено', 'From our studio' => 'З нашої студії', 'Play demo' => 'Слухати демо', 'Pause demo' => 'Пауза',
+		'See it →' => 'Детальніше →', 'Listen' => 'Слухати', 'Pause' => 'Пауза', 'min' => 'хв',
+	);
+	return isset( $T[ $s ] ) ? $T[ $s ] : $s;
+}
 function ss_wiki_topics() {
 	return array(
-		'producers' => array( 'For Producers: Ableton Live', 'sliders', 'Sound design, arrangement and workflow in Ableton Live.', '/ableton|rumble|kick|bass|synth|cpu|latency|routing|arrang|sound design|serum|groove|sidechain|template|drum|sampl|warp/' ),
-		'mixing'    => array( 'Mixing & Mastering', 'wave', 'Balance, EQ, compression, loudness — and when to ask an engineer.', '/mix|master|lufs|loud|eq\b|equaliz|compress|limit|stem|reference/' ),
-		'recording' => array( 'Recording & Gear', 'mic', 'Record clean vocals at home: interface, cables, headphones, mic technique.', '/record|vocal|mic\b|micro|interface|cable|xlr|trs|headphone|monitor|acoustic|gear/' ),
-		'promotion' => array( 'Promotion & DJ Gigs', 'flag', 'Get heard: labels, demos, gigs and what DJs get paid.', '/\bdjs?\b|promot|booked|\bgigs?\b|\blabels?\b|\bdemos?\b|release|spotify|playlist|press kit/' ),
+		'producers' => array( ss_wiki_t( 'For Producers: Ableton Live' ), 'sliders', ss_wiki_t( 'Sound design, arrangement and workflow in Ableton Live.' ), '/ableton|rumble|kick|bass|synth|cpu|latency|routing|arrang|sound design|serum|groove|sidechain|template|drum|sampl|warp|синт|бочк|бас|затрим|процесор|аранж|семпл/u' ),
+		'mixing'    => array( ss_wiki_t( 'Mixing & Mastering' ), 'wave', ss_wiki_t( 'Balance, EQ, compression, loudness — and when to ask an engineer.' ), '/mix|master|lufs|loud|eq\b|equaliz|compress|limit|stem|reference|зведен|мікс|мастер|гучн|компрес|еквал|ревер/u' ),
+		'recording' => array( ss_wiki_t( 'Recording & Gear' ), 'mic', ss_wiki_t( 'Record clean vocals at home: interface, cables, headphones, mic technique.' ), '/record|vocal|mic\b|micro|interface|cable|xlr|trs|headphone|monitor|acoustic|gear|запис|вокал|мікрофон|інтерфейс|кабел|навушник|монітор/u' ),
+		'promotion' => array( ss_wiki_t( 'Promotion & DJ Gigs' ), 'flag', ss_wiki_t( 'Get heard: labels, demos, gigs and what DJs get paid.' ), '/\bdjs?\b|promot|booked|\bgigs?\b|\blabels?\b|\bdemos?\b|release|spotify|playlist|press kit|діджей|просуван|лейбл|демо|реліз|виступ|гонорар/u' ),
 	);
 }
 function ss_wiki_topic_of( $id, $title, $slug ) {
 	$t = (string) get_post_meta( $id, 'ss_wiki_topic', true );
 	$T = ss_wiki_topics();
 	if ( isset( $T[ $t ] ) ) return $t;
-	$h = strtolower( $title . ' ' . str_replace( '-', ' ', $slug ) );
+	$h = function_exists( 'mb_strtolower' ) ? mb_strtolower( $title . ' ' . str_replace( '-', ' ', $slug ), 'UTF-8' ) : strtolower( $title . ' ' . str_replace( '-', ' ', $slug ) );
 	foreach ( array( 'mixing', 'recording', 'promotion', 'producers' ) as $k ) if ( preg_match( $T[ $k ][3], $h ) ) return $k;
 	return 'producers';
 }
@@ -212,8 +230,8 @@ function ss_wiki_auto_html( $html ) {
 		usort( $items, function ( $a, $b ) { return ( $a['st'] && $b['st'] ) ? $a['st'] - $b['st'] : 0; } );
 		$cards = '';
 		foreach ( $items as $it ) {
-			$cards .= '<a class="card wc t-' . $k . '" href="' . esc_url( $it['u'] ) . '" data-step="' . (int) $it['st'] . '"><span class="wcv"><span class="wi">' . ss_wiki_icon( $it['i'] ) . '</span></span><b>' . esc_html( $it['t'] ) . ( $it['new'] ? ' <em class="wn">New</em>' : '' ) . '</b>'
-				. ( $it['s'] ? '<span class="ws">' . esc_html( $it['s'] ) . '</span>' : '' ) . '<span class="wm">' . (int) $it['m'] . ' min read · Read →</span></a>';
+			$cards .= '<a class="card wc t-' . $k . '" href="' . esc_url( $it['u'] ) . '" data-step="' . (int) $it['st'] . '"><span class="wcv"><span class="wi">' . ss_wiki_icon( $it['i'] ) . '</span></span><b>' . esc_html( $it['t'] ) . ( $it['new'] ? ' <em class="wn">' . ss_wiki_t( 'New' ) . '</em>' : '' ) . '</b>'
+				. ( $it['s'] ? '<span class="ws">' . esc_html( $it['s'] ) . '</span>' : '' ) . '<span class="wm">' . (int) $it['m'] . ' ' . ss_wiki_t( 'min read' ) . ' · ' . ss_wiki_t( 'Read →' ) . '</span></a>';
 		}
 		$nav .= '<a href="#' . $k . '">' . esc_html( $t[0] ) . '</a>';
 		$sec .= '<section id="' . $k . '"><div class="sh"><span class="ic">' . ss_wiki_icon( $t[1] ) . '</span><h2>' . esc_html( $t[0] ) . '</h2></div><p class="cd">' . esc_html( $t[2] ) . '</p>'
@@ -243,20 +261,26 @@ function ss_wiki_index( $html ) {
 	$steps = ''; $i = 0;
 	foreach ( array( 'ableton-cpu-latency-routing' => array( 'bolt', 'Set up Ableton' ), 'techno-rumble-kick-ableton' => array( 'wave', 'Kick & bass' ),
 		'compression-sidechain-explained' => array( 'sliders', 'Compression' ), 'how-loud-should-techno-master-be' => array( 'ear', 'Master loudness' ) ) as $slug => $c ) {
-		$steps .= '<a class="st" href="' . esc_url( home_url( '/en/wiki/' . $slug . '/' ) ) . '"><span class="sn">' . ( ++$i ) . '</span><span class="wi">' . ss_wiki_icon( $c[0] ) . '</span><span class="sx">' . esc_html( $c[1] ) . '</span></a>';
+		$u = home_url( '/en/wiki/' . $slug . '/' );
+		if ( ss_wiki_uk() ) { /* the Ukrainian translation of the same guide, if there is one */
+			$en = get_page_by_path( 'wiki/' . $slug ); $tr = $en ? pll_get_post( $en->ID, 'uk' ) : 0;
+			if ( ! $tr || 'publish' !== get_post_status( $tr ) ) continue;
+			$u = get_permalink( $tr );
+		}
+		$steps .= '<a class="st" href="' . esc_url( $u ) . '"><span class="sn">' . ( ++$i ) . '</span><span class="wi">' . ss_wiki_icon( $c[0] ) . '</span><span class="sx">' . esc_html( ss_wiki_t( $c[1] ) ) . '</span></a>';
 	}
 	$new = '';
 	if ( ! ( isset( $_GET['ss_wiki_auto'] ) && '0' === $_GET['ss_wiki_auto'] ) ) {
 		$n = 0;
 		foreach ( ss_wiki_auto( (int) get_queried_object_id() ) as $k => $items ) foreach ( $items as $it ) {
 			if ( empty( $it['new'] ) || $n >= 4 ) continue; $n++;
-			$new .= '<a class="wnw t-' . $k . '" href="' . esc_url( $it['u'] ) . '"><span class="wi">' . ss_wiki_icon( $it['i'] ) . '</span><span><b>' . esc_html( $it['t'] ) . '</b><em>' . (int) $it['m'] . ' min read</em></span></a>';
+			$new .= '<a class="wnw t-' . $k . '" href="' . esc_url( $it['u'] ) . '"><span class="wi">' . ss_wiki_icon( $it['i'] ) . '</span><span><b>' . esc_html( $it['t'] ) . '</b><em>' . (int) $it['m'] . ' ' . ss_wiki_t( 'min read' ) . '</em></span></a>';
 		}
 	}
 	$path = '<div class="wsrch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'
-		. '<input type="search" id="ssw-q" placeholder="Search the wiki: latency, LUFS, vocals…" aria-label="Search the wiki" autocomplete="off"><span class="wsn" hidden>No article yet — <a href="' . esc_url( home_url( '/en/forum/' ) ) . '">ask in the forum →</a></span></div>'
-		. '<div class="wpath"><b class="wp-t">Start here for producers</b><div class="wp-s">' . $steps . '</div></div>'
-		. ( $new ? '<div class="wnew"><b class="wp-t">New in the wiki</b><div class="wnr">' . $new . '</div></div>' : '' );
+		. '<input type="search" id="ssw-q" placeholder="' . esc_attr( ss_wiki_t( 'Search the wiki: latency, LUFS, vocals…' ) ) . '" aria-label="' . esc_attr( ss_wiki_t( 'Search the wiki' ) ) . '" autocomplete="off"><span class="wsn" hidden>' . esc_html( ss_wiki_t( 'No article yet — ' ) ) . '<a href="' . esc_url( home_url( '/en/forum/' ) ) . '">' . esc_html( ss_wiki_t( 'ask in the forum →' ) ) . '</a></span></div>'
+		. ( $steps ? '<div class="wpath"><b class="wp-t">' . esc_html( ss_wiki_t( 'Start here for producers' ) ) . '</b><div class="wp-s">' . $steps . '</div></div>' : '' )
+		. ( $new ? '<div class="wnew"><b class="wp-t">' . esc_html( ss_wiki_t( 'New in the wiki' ) ) . '</b><div class="wnr">' . $new . '</div></div>' : '' );
 	$sjs = '<script>(function(){var q=document.getElementById("ssw-q");if(!q)return;var raf=0;function run(){raf=0;var w=q.closest(".ssw"),v=q.value.toLowerCase().trim(),ws=v?v.split(/\\s+/):[],any=false;'
 		. '[].forEach.call(w.querySelectorAll(".wc"),function(c){var t=c.textContent.toLowerCase(),ok=ws.every(function(x){return t.indexOf(x)>-1});c.classList.toggle("hid",!ok);if(ok)any=true});'
 		. '[].forEach.call(w.querySelectorAll("section"),function(s){s.classList.toggle("hid",!s.querySelector(".wc:not(.hid)"))});'
@@ -337,16 +361,52 @@ function ss_wiki_product( $slug ) {
 	set_transient( $key, $c, 12 * HOUR_IN_SECONDS );
 	return $c;
 }
+/* ---------- 09.12.2026 automatic voicing (owner: «озвучка автоматическая … при добавлении новой статьи») ----------
+   The Copywriter puts a spoken «podcast» text in the page meta ss_tts_script. On save of a published wiki article the site only
+   stores ss_tts_need = short hash of that text (no outside requests, no heavy work). The robot .github/workflows/wiki-voice.yml
+   reads /wp-json/ss/v1/tts-queue once a night (one light request), voices what changed and uploads the mp3 + index.json by FTP.
+   No ss_tts_script → the article is not voiced. */
+function ss_wiki_hubs() {
+	$h = array( 2133 );
+	if ( function_exists( 'pll_get_post_translations' ) ) $h = array_values( array_unique( array_map( 'intval', array_merge( $h, (array) pll_get_post_translations( 2133 ) ) ) ) );
+	return $h;
+}
+add_action( 'save_post_page', function ( $id, $post ) {
+	if ( wp_is_post_revision( $id ) || ! in_array( (int) $post->post_parent, ss_wiki_hubs(), true ) ) return;
+	$sc = trim( (string) get_post_meta( $id, 'ss_tts_script', true ) );
+	if ( 'publish' !== $post->post_status || '' === $sc ) { delete_post_meta( $id, 'ss_tts_need' ); return; }
+	update_post_meta( $id, 'ss_tts_need', substr( md5( $sc ), 0, 10 ) );
+}, 20, 2 );
+add_action( 'updated_post_meta', function ( $mid, $id, $key ) { /* script edited on its own (MCP / REST meta update) */
+	if ( 'ss_tts_script' !== $key ) return;
+	$p = get_post( $id );
+	if ( $p ) do_action( 'save_post_page', $id, $p );
+}, 10, 3 );
+add_action( 'added_post_meta', function ( $mid, $id, $key ) {
+	if ( 'ss_tts_script' !== $key ) return;
+	$p = get_post( $id );
+	if ( $p ) do_action( 'save_post_page', $id, $p );
+}, 10, 3 );
+add_action( 'rest_api_init', function () {
+	register_rest_route( 'ss/v1', '/tts-queue', array( 'methods' => 'GET', 'permission_callback' => '__return_true', 'callback' => function () {
+		$out = array();
+		foreach ( get_posts( array( 'post_type' => 'page', 'post_status' => 'publish', 'posts_per_page' => 200, 'meta_key' => 'ss_tts_need', 'no_found_rows' => true ) ) as $p ) {
+			$out[] = array( 'id' => $p->ID, 'slug' => $p->post_name, 'lang' => function_exists( 'pll_get_post_language' ) ? (string) pll_get_post_language( $p->ID ) : 'en',
+				'title' => get_the_title( $p ), 'hash' => (string) get_post_meta( $p->ID, 'ss_tts_need', true ), 'script' => (string) get_post_meta( $p->ID, 'ss_tts_script', true ) );
+		}
+		$r = new WP_REST_Response( $out ); $r->header( 'Cache-Control', 'no-store' ); return $r;
+	} ) );
+} );
 function ss_wiki_audio() {
 	static $a = null;
 	if ( null !== $a ) return $a;
-	$f = WP_CONTENT_DIR . '/uploads/ss-wiki-audio/index.json';
+	$f = WP_CONTENT_DIR . '/uploads/wiki-audio/index.json'; /* {"<post id>": {"f": "<slug>-<hash>.mp3", "s": seconds, "h": hash}} — written by the robot over FTP */
 	$a = is_readable( $f ) ? (array) json_decode( (string) file_get_contents( $f ), true ) : array();
 	return $a;
 }
 function ss_wiki_article_extra( $html ) {
 	if ( isset( $_GET['ss_wiki_art'] ) && '0' === $_GET['ss_wiki_art'] ) return $html;
-	if ( function_exists( 'pll_current_language' ) && 'en' !== pll_current_language() ) return $html;
+	if ( function_exists( 'pll_current_language' ) && ! in_array( pll_current_language(), array( 'en', 'uk' ), true ) ) return $html;
 	$id = (int) get_queried_object_id(); $post = $id ? get_post( $id ) : null;
 	if ( ! $post || ! $post->post_parent || false === strpos( $html, '<article class="ssa"' ) ) return $html;
 	$me = get_permalink( $post ); $by = ss_wiki_auto( $post->post_parent ); $T = ss_wiki_topics();
@@ -354,14 +414,14 @@ function ss_wiki_article_extra( $html ) {
 	foreach ( $by as $k => $items ) foreach ( $items as $it ) if ( $it['u'] === $me ) { $mine = $k; $min = (int) $it['m']; }
 	if ( ! $min ) $min = max( 2, (int) round( str_word_count( wp_strip_all_tags( $post->post_content ) ) / 220 ) );
 	/* 1. author line under the lead */
-	$line = '<p class="wa"><span class="wav">S</span><span><b>Solid Sound studio</b> · updated ' . esc_html( get_the_modified_date( 'M j, Y', $post ) ) . ' · ' . $min . ' min read</span></p>';
+	$line = '<p class="wa"><span class="wav">S</span><span><b>' . esc_html( ss_wiki_t( 'Solid Sound studio' ) ) . '</b> · ' . esc_html( ss_wiki_t( 'updated' ) ) . ' ' . esc_html( get_the_modified_date( ss_wiki_uk() ? 'd.m.Y' : 'M j, Y', $post ) ) . ' · ' . $min . ' ' . esc_html( ss_wiki_t( 'min read' ) ) . '</span></p>';
 	/* «Listen to article»: mp3 made at night by the robot .github/workflows/wiki-voice.yml (static file, read only on a click) */
-	$A = ss_wiki_audio(); $slug_me = $post->post_name; $listen = '';
-	if ( isset( $A[ $slug_me ]['s'] ) ) {
-		$lm = max( 1, (int) ceil( $A[ $slug_me ]['s'] / 60 ) ); $ico = (string) get_site_icon_url( 192 );
-		$src = content_url( 'uploads/ss-wiki-audio/' . $slug_me . '.mp3' ) . '?v=' . (int) $A[ $slug_me ]['v'];
+	$A = ss_wiki_audio(); $k = (string) $post->ID; $listen = '';
+	if ( isset( $A[ $k ]['f'], $A[ $k ]['s'] ) ) {
+		$lm = max( 1, (int) ceil( $A[ $k ]['s'] / 60 ) ); $ico = (string) get_site_icon_url( 192 );
+		$src = content_url( 'uploads/wiki-audio/' . basename( (string) $A[ $k ]['f'] ) );
 		$listen = '<p class="wlp"><button type="button" class="wls" data-src="' . esc_url( $src ) . '" data-t="' . esc_attr( get_the_title( $post ) ) . '" data-i="' . esc_url( $ico ) . '" data-u="' . esc_url( $me ) . '"'
-			. ' data-l="Listen · ' . $lm . ' min" data-p="Pause"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>Listen · ' . $lm . ' min</button></p>';
+			. ' data-l="' . esc_attr( ss_wiki_t( 'Listen' ) . ' · ' . $lm . ' ' . ss_wiki_t( 'min' ) ) . '" data-p="' . esc_attr( ss_wiki_t( 'Pause' ) ) . '"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>' . esc_html( ss_wiki_t( 'Listen' ) . ' · ' . $lm . ' ' . ss_wiki_t( 'min' ) ) . '</button></p>';
 		$line .= $listen;
 	}
 	$c = 0; $html = preg_replace( '#(<p class="lead">.*?</p>)#s', '$1' . $line, $html, 1, $c );
@@ -372,10 +432,10 @@ function ss_wiki_article_extra( $html ) {
 	if ( $P ) {
 		$tr = ' data-src="' . esc_url( $P['mp3'] ) . '" data-t="' . esc_attr( $P['t'] ) . '" data-i="' . esc_url( $P['th'] ) . '" data-u="' . esc_url( $P['u'] ) . '" data-pid="' . (int) $P['id'] . '"';
 		$card = '<div class="wpc">' . ( $P['img'] ? '<a class="wpi" href="' . esc_url( $P['u'] ) . '"><img src="' . esc_url( $P['img'] ) . '" alt="' . esc_attr( $P['t'] ) . '" width="300" height="300" loading="lazy" decoding="async"></a>' : '' )
-			. '<div class="wpt"><span class="wpk">' . esc_html( $P['f'] ? $P['f'] : 'From our studio' ) . '</span><a class="wpn" href="' . esc_url( $P['u'] ) . '">' . esc_html( $P['t'] ) . '</a>'
+			. '<div class="wpt"><span class="wpk">' . esc_html( $P['f'] ? $P['f'] : ss_wiki_t( 'From our studio' ) ) . '</span><a class="wpn" href="' . esc_url( $P['u'] ) . '">' . esc_html( $P['t'] ) . '</a>'
 			. ( $P['pr'] ? '<span class="wpr">' . esc_html( $P['pr'] ) . '</span>' : '' ) . '<span class="wpb">'
-			. ( $P['mp3'] ? '<button type="button" class="wpp"' . $tr . ' data-l="Play demo" data-p="Pause demo" aria-label="Play demo: ' . esc_attr( $P['t'] ) . '"><i></i>Play demo</button>' : '' )
-			. '<a class="wpg" href="' . esc_url( add_query_arg( array( 'utm_source' => 'wiki', 'utm_medium' => 'article', 'utm_content' => 'product-card' ), $P['u'] ) ) . '">See it →</a></span></div></div>';
+			. ( $P['mp3'] ? '<button type="button" class="wpp"' . $tr . ' data-l="' . esc_attr( ss_wiki_t( 'Play demo' ) ) . '" data-p="' . esc_attr( ss_wiki_t( 'Pause demo' ) ) . '" aria-label="' . esc_attr( ss_wiki_t( 'Play demo' ) . ': ' . $P['t'] ) . '"><i></i>' . esc_html( ss_wiki_t( 'Play demo' ) ) . '</button>' : '' )
+			. '<a class="wpg" href="' . esc_url( add_query_arg( array( 'utm_source' => 'wiki', 'utm_medium' => 'article', 'utm_content' => 'product-card' ), $P['u'] ) ) . '">' . esc_html( ss_wiki_t( 'See it →' ) ) . '</a></span></div></div>';
 		$c = 0; $html = preg_replace( '#(<div class="cta">.*?</div>)#s', '$1' . $card, $html, 1, $c );
 		if ( ! $c ) $html = preg_replace( '#(<h2[^>]*id="faq")#', $card . '$1', $html, 1, $c );
 		if ( ! $c ) $html = str_replace( '</article>', $card . '</article>', $html );
@@ -386,9 +446,9 @@ function ss_wiki_article_extra( $html ) {
 	$rel = ''; $n = 0;
 	foreach ( $pool as $it ) {
 		if ( $it['u'] === $me || $n >= 3 ) continue; $n++;
-		$rel .= '<a class="wrc" href="' . esc_url( $it['u'] ) . '"><span class="wi">' . ss_wiki_icon( $it['i'] ) . '</span><b>' . esc_html( $it['t'] ) . '</b><span class="wm">' . (int) $it['m'] . ' min read</span></a>';
+		$rel .= '<a class="wrc" href="' . esc_url( $it['u'] ) . '"><span class="wi">' . ss_wiki_icon( $it['i'] ) . '</span><b>' . esc_html( $it['t'] ) . '</b><span class="wm">' . (int) $it['m'] . ' ' . esc_html( ss_wiki_t( 'min read' ) ) . '</span></a>';
 	}
-	if ( $rel ) $html = preg_replace( '#</article>#', '<section class="wrel"><h2>Related articles</h2><div class="wrg">' . $rel . '</div><p class="wall"><a href="' . esc_url( get_permalink( $post->post_parent ) ) . '">All wiki articles →</a></p></section></article>', $html, 1 );
+	if ( $rel ) $html = preg_replace( '#</article>#', '<section class="wrel"><h2>' . esc_html( ss_wiki_t( 'Related articles' ) ) . '</h2><div class="wrg">' . $rel . '</div><p class="wall"><a href="' . esc_url( get_permalink( $post->post_parent ) ) . '">' . esc_html( ss_wiki_t( 'All wiki articles →' ) ) . '</a></p></section></article>', $html, 1 );
 	$css = '<style id="ss-wiki-art">'
 		. '.ssa .wa{display:flex;align-items:center;gap:10px;margin:6px 0 18px;font-size:14px;color:#a9a39b}.ssa .wa b{color:#e6e2dc;font-weight:600}'
 		. '.ssa .wav{flex:none;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#e09900;color:#111;font-weight:800;font-size:14px}'

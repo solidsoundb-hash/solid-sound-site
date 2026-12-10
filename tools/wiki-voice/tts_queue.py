@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Automatic «Listen to article» (09.12.2026): voice the wiki articles whose spoken script changed.
+
+  python3 tts_queue.py <queue.json> <index.json> <out_dir>
+queue.json  — /wp-json/ss/v1/tts-queue: [{id, slug, lang, title, hash, script}] (script = podcast text by the Copywriter, meta ss_tts_script)
+index.json  — what is on the server: {"<id>": {"f": "<slug>-<hash>.mp3", "s": seconds, "h": hash}}
+Writes <out_dir>/<slug>-<hash>.mp3 for every article whose hash differs, and <out_dir>/index.json (old + new).
+Engine per language: SS_ENGINE_EN (default kokoro), SS_ENGINE_UK (default piper_uk) — the winners of the voice comparison go here.
+«…» in the script = a real 400 ms pause; the text starts with «Solid Sound Wiki. <title>.».
+"""
+import json, os, re, sys, time
+
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import samples as S  # noqa: E402  (segs, join, finish, warm EQ, −16 LUFS)
+
+INTRO = {'en': 'Solid Sound Wiki. {t}…', 'uk': 'Вікі Solid Sound. {t}…'}
+
+
+def clean(text):
+    t = re.sub(r'<[^>]+>', ' ', text)                     # no markup
+    t = re.sub(r'```.*?```', ' ', t, flags=re.S)           # no code
+    t = re.sub(r'(Read|Читати)\s*→', ' ', t)
+    t = t.replace('...', '…').replace('→', ', ')
+    t = re.sub(r'^\s*\|.*\|\s*$', ' ', t, flags=re.M)      # tables are written out in words by the Copywriter, raw ones skipped
+    return re.sub(r'\s+', ' ', t).strip()
+
+
+def engine(lang):
+    name = os.environ.get('SS_ENGINE_UK' if lang == 'uk' else 'SS_ENGINE_EN', 'piper_uk' if lang == 'uk' else 'kokoro')
+    if name == 'kokoro':
+        from kokoro_onnx import Kokoro
+        k = Kokoro(os.path.join(S.HERE, 'kokoro.onnx'), os.path.join(S.HERE, 'voices.bin'))
+        v = os.environ.get('SS_VOICE', 'am_michael')
+        return lambda s: k.create(s, voice=v, speed=0.93, lang='en-us')[0], 24000, 0.97
+    if name == 'chatterbox':
+        from chatterbox.tts import ChatterboxTTS
+        m = ChatterboxTTS.from_pretrained(device='cpu')
+        ref = os.environ.get('SS_REF', os.path.join(S.HERE, 'ref.wav'))
+        ex = float(os.environ.get('SS_EXAGGERATION', '0.6'))
+        return lambda s: m.generate(s, audio_prompt_path=ref, exaggeration=ex, cfg_weight=0.4).squeeze(0).numpy(), m.sr, 1.0
+    if name == 'piper_uk':
+        import subprocess, tempfile, soundfile as sf
+
+        def say(s):
+            with tempfile.TemporaryDirectory() as t:
+                w = os.path.join(t, 'a.wav')
+                subprocess.run([os.environ.get('PIPER', 'piper/piper'), '--model', os.environ.get('PIPER_UK', 'uk.onnx'), '--speaker', '1', '--length_scale', '1.05', '--output_file', w],
+                               input=s.encode(), check=True, capture_output=True)
+                return sf.read(w, dtype='float32')[0]
+        return say, 22050, 0.97
+    sys.exit('unknown engine ' + name)
+
+
+def main():
+    queue, idx_path, out = json.load(open(sys.argv[1])), sys.argv[2], sys.argv[3]
+    os.makedirs(out, exist_ok=True)
+    idx = json.load(open(idx_path)) if os.path.exists(idx_path) and os.path.getsize(idx_path) > 1 else {}
+    todo = [q for q in queue if q.get('script') and q.get('hash') and idx.get(str(q['id']), {}).get('h') != q['hash']]
+    print(f'queue {len(queue)}, to voice {len(todo)}: ' + ', '.join(f"{q['lang']}:{q['slug']}" for q in todo), flush=True)
+    eng = {}
+    for q in todo:
+        lang = 'uk' if q.get('lang') == 'uk' else 'en'
+        if lang not in eng:
+            eng[lang] = engine(lang)
+        gen, sr, pitch = eng[lang]
+        text = INTRO[lang].format(t=q['title'].strip().rstrip('.')) + ' ' + clean(q['script'])
+        t0 = time.time()
+        parts = []
+        for seg in S.segs(text):
+            for chunk in (re.split(r'(?<=[.!?])\s+', seg) if len(seg) > 350 else [seg]):  # long passages in sentence chunks
+                if chunk.strip():
+                    parts.append(np.asarray(gen(chunk), np.float32).reshape(-1))
+                    parts.append(np.zeros(int(sr * 0.12), np.float32))
+        audio = S.join(parts, sr)
+        name = f"{re.sub(r'[^a-z0-9-]', '', q['slug'].lower())[:80] or q['id']}-{q['hash']}.mp3"
+        S.finish(audio, sr, os.path.join(out, name), pitch)
+        sec = int(round(len(audio) / sr))
+        idx[str(q['id'])] = {'f': name, 's': sec, 'h': q['hash'], 'l': lang}
+        print(f"{lang}:{q['slug']} → {name} {sec // 60}:{sec % 60:02d}, work {time.time() - t0:.0f}s", flush=True)
+    json.dump(idx, open(os.path.join(out, 'index.json'), 'w'), sort_keys=True)
+    open(os.path.join(out, 'count.txt'), 'w').write(str(len(todo)))
+
+
+if __name__ == '__main__':
+    main()

@@ -5,7 +5,7 @@
 #  - only when the site is healthy: robots.txt must answer 2xx/3xx; 5xx/508 → the robot cancels itself.
 # Costs no site CPU while waiting (one robots.txt hit per minute). Used by every robot with the «Site lane» step.
 R="$GITHUB_REPOSITORY"; ME="$GITHUB_RUN_ID"
-P='authors-check|bundle-watch|buy-night|click-all|client-scout|content-bot|content-watch|creator-audit|design-watch|genre-watch|home-look|ig-watch|intel|legal-weekly|main-robot|pain-watch|persona|qa-swarm|question-watch|reels-bot|reviews|seo-weekly|sitebots|speed|stats-daily|support-morning|untranslated'
+P='authors-check|bundle-watch|buy-night|click-all|client-scout|content-bot|content-watch|creator-audit|design-watch|genre-watch|home-look|ig-watch|intel|legal-weekly|main-robot|pain-watch|persona|qa-swarm|question-watch|reels-bot|reviews|seo-weekly|sitebots|speed|stats-daily|support-morning|untranslated|wiki-voice'
 mine=$(gh api "repos/$R/actions/runs/$ME" --jq .run_started_at)
 for i in $(seq 1 90); do
   code=$(curl -s -o /dev/null -w '%{http_code}' -m 25 https://solid-sound.net/robots.txt)
