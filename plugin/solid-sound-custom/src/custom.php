@@ -7061,6 +7061,7 @@ if ( $ss_bg || false !== strpos( $ss_uri, '/store-manager' ) ) require_once __DI
 require_once __DIR__ . '/modules/ap-draft.php'; /* 08.12 owner: Add Product draft kept in the browser (no server requests) */
 require_once __DIR__ . '/modules/ap-upload.php'; /* 08.12 owner: upload progress (%, MB, time left) for big ZIPs */
 require_once __DIR__ . '/modules/key-detect.php'; /* 19.11 owner: key from the audio, own analyser */
+require_once __DIR__ . '/modules/track-check.php'; /* 09.12 owner: «анализатор, хорошо ли сведён трек» — in the browser, 0 requests */
 require_once __DIR__ . '/modules/listen-depth.php'; /* 19.11 creator tools: where listeners stop in the previews */
 require_once __DIR__ . '/modules/copy-guard.php'; /* 19.11 owner «защиту от копий делай»: audio fingerprints vs every product */
 require_once __DIR__ . '/modules/project-rec.php'; /* 19.11 owner «надо проект снимать»: record the project as a 9:16 promo video */

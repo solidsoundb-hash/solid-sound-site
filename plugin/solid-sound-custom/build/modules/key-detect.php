@@ -38,6 +38,8 @@ function show(r){var b=box();if(!b)return;b.className='';var have=cur();
  b.innerHTML='<b>Key '+r.key+'</b> — from your audio. <button type="button" data-k="'+r.key+'">Use '+r.key+'</button>'}
 function run(f){if(!window.SSAudio||!window.AudioContext&&!window.webkitAudioContext)return;if(f===last)return;last=f;var b=box();if(!b)return;b.className='wt';b.textContent='Listening for the key…';busy++;
  f.arrayBuffer().then(function(ab){var C=window.AudioContext||window.webkitAudioContext,ctx=new C();return ctx.decodeAudioData(ab).then(function(buf){try{ctx.close()}catch(e){}return buf})}).then(function(buf){
+  /* 09.12.2026: share the decoded audio (track-check.php) — the file is decoded only once */
+  try{document.dispatchEvent(new CustomEvent('ss:audio',{detail:{buf:buf,file:f}}))}catch(e){}
   /* the middle 3 minutes are enough and keep the phone responsive */
   var full=SSAudio.mono(buf),x=full,sr=buf.sampleRate,max=180*sr;if(x.length>max){var s=Math.floor((x.length-max)/2);x=x.subarray(s,s+max)}
   setTimeout(function(){var r=null;try{r=SSAudio.key(x,sr)}catch(e){}busy--;show(r);setTimeout(function(){guard(full,sr)},30)},30)}).catch(function(){busy--;var b2=box();if(b2){b2.className='';b2.textContent=''}})}
