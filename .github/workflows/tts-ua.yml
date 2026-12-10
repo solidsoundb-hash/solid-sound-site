@@ -1,0 +1,50 @@
+# Ukrainian voice like EN-2 (10.12.2026). GitHub CPU only, no requests to the site. Result → branch voice-samples (UA-4, UA-7).
+name: TTS UA
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev/tts-samples]
+    paths: ["tools/wiki-voice/samples_ua.py", ".github/workflows/tts-ua.yml"]
+permissions:
+  contents: write
+jobs:
+  ukrtts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.10" }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q soundfile numpy && pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q git+https://github.com/robinhad/ukrainian-tts.git
+          mkdir -p out && python3 tools/wiki-voice/samples_ua.py ukrtts_raw out
+          python3 tools/wiki-voice/samples_ua.py clean out/raw-dmytro.wav "out/UA-4-ukrtts-dmytro-clean.mp3"
+      - uses: actions/upload-artifact@v4
+        with: { name: ua-ukrtts, path: out/ }
+  vc:
+    needs: ukrtts
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/download-artifact@v4
+        with: { name: ua-ukrtts, path: out/ }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu && pip install -q chatterbox-tts soundfile
+          git show origin/voice-samples:voice-samples/EN-2-en-chatterbox-calm.mp3 > en2.mp3
+          ffmpeg -loglevel error -y -i en2.mp3 -t 12 -ac 1 -ar 24000 ref.wav
+          python3 tools/wiki-voice/samples_ua.py vc out/raw-dmytro.wav ref.wav out/vc.wav
+          python3 tools/wiki-voice/samples_ua.py clean out/vc.wav "out/UA-7-ukrtts-dmytro-to-EN2-timbre.mp3"
+      - name: Put UA-4 and UA-7 into branch voice-samples
+        uses: actions/checkout@v4
+        with: { path: repo, ref: voice-samples }
+      - run: |
+          cp out/UA-*.mp3 repo/voice-samples/ && cd repo
+          git config user.name "tts-samples robot"; git config user.email "actions@users.noreply.github.com"
+          git add voice-samples && git commit -qm "voice samples UA-4, UA-7 $(date -u +%F_%H%M)" && git push -q
