@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [dev/tts-samples]
-    paths: ["tools/wiki-voice/**", ".github/workflows/tts-samples.yml"]
+    paths: ["tools/wiki-voice/samples.py", ".github/workflows/tts-samples.yml"]   # not samples_ua.py: this run rewrites voice-samples/
 permissions:
   contents: write
 jobs:
