@@ -31,7 +31,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        engine: [chatterbox, f5, styletts2]   # chatterbox has no Ukrainian (checked 09.12)
+        engine: [chatterbox, f5]   # chatterbox has no Ukrainian; styletts2 does not install on the runner (09.12, 2 tries)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -88,11 +88,33 @@ jobs:
       - run: rm -f all/ref-*.wav; cat all/timing-*.txt 2>/dev/null; ls -la all
       - uses: actions/upload-artifact@v4
         with: { name: tts-samples, path: all/ }
-      - name: Put the samples into the branch (artifacts cannot be downloaded from the cloud session)
+      - name: Put the samples into branch voice-samples (for the owner; artifacts cannot be downloaded from the cloud session)
         uses: actions/checkout@v4
-        with: { path: repo, ref: dev/tts-samples }
+        with: { path: repo, ref: voice-samples }
       - run: |
-          mkdir -p repo/tools/wiki-voice/samples && cp all/*.mp3 all/timing-*.txt repo/tools/wiki-voice/samples/ 2>/dev/null; cd repo
-          git config user.name "tts-samples robot"; git config user.email "actions@users.noreply.github.com"
-          git add tools/wiki-voice/samples && git commit -qm "tts samples $(date -u +%F_%H%M)" && git push -q || echo "nothing new"
-
+          D=repo/voice-samples; mkdir -p $D; rm -f $D/*.mp3
+          pick() { [ -f "all/$2.mp3" ] && cp "all/$2.mp3" "$D/$1-$2.mp3"; }
+          pick EN-1 en-kokoro-am_michael; pick EN-2 en-chatterbox-calm; pick EN-3 en-chatterbox-lively; pick EN-4 en-f5
+          pick UA-1 uk-piper-mykyta; pick UA-2 uk-ukrtts-dmytro
+          {
+            echo "# Voice samples for «Listen to article» ($(date -u +%F))"
+            echo "EN text: start of the Copywriter's script (page 2756, compression-sidechain-explained). UA text: temporary, by the Developer."
+            echo "All: «…» = 400 ms pause, warm EQ like the Solid Sound watermark, −16 LUFS, mp3 96 kbps. Generated on GitHub CPU (no load on the site)."
+            echo
+            echo "| file | model | voice | speed | CPU for 5 min of audio |"
+            echo "|---|---|---|---|---|"
+            for f in $D/*.mp3; do n=$(basename $f .mp3); k=${n#*-}; k=${k#*-}; src=${n#EN-?-}; src=${src#UA-?-}
+              t=$(grep -h "^$src " all/timing-*.txt | sed -E 's/.*≈ ([0-9]+) min of CPU/\1 min/' | head -1)
+              case $src in
+                en-kokoro-am_michael) m="Kokoro 82M"; v="am_michael, pitch −3 %"; s=0.93;;
+                en-chatterbox-calm) m="Chatterbox (Resemble AI)"; v="clone of am_michael, exaggeration 0.5"; s=1.0;;
+                en-chatterbox-lively) m="Chatterbox (Resemble AI)"; v="clone of am_michael, exaggeration 0.75"; s=1.0;;
+                en-f5) m="F5-TTS"; v="clone of am_michael"; s=0.95;;
+                uk-piper-mykyta) m="Piper uk_UA ukrainian_tts"; v="Mykyta, pitch −3 %"; s="1/1.05";;
+                uk-ukrtts-dmytro) m="robinhad/ukrainian-tts"; v="Dmytro, pitch −2 %"; s=1.0;;
+              esac
+              echo "| $n.mp3 | $m | $v | $s | ${t:-?} |"
+            done
+          } > $D/README.md
+          cd repo && git config user.name "tts-samples robot" && git config user.email "actions@users.noreply.github.com"
+          git add voice-samples && git commit -qm "voice samples $(date -u +%F_%H%M)" && git push -q || echo "nothing new"

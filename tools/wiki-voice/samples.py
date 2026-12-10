@@ -13,9 +13,9 @@ import numpy as np
 import soundfile as sf
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-EN = ("Ever hit play in Ableton… and all you hear is crackles? Or your keyboard lands a beat late? "
-      "You're not alone. It's the number one thing producers ask us about. And here's the good news… "
-      "most of it takes about five minutes to fix. So let's walk through it, from the quick wins… to the deep stuff.")
+EN = ("Your kick and your bass are fighting… and you probably can't even hear who's winning. "
+      "Hey, this is Solid Sound. Today: compression and sidechain. The effect everybody uses… and almost nobody really gets. "
+      "Give me five minutes, and you'll know exactly what every knob does.")  # ss_tts_script of page 2756 (Copywriter), first 25 s
 UA = ("Натискаєте плей в Аблтоні… а там тріск? Чи клавіатура запізнюється на долю? "
       "Ви не самі. Про це продюсери питають нас найчастіше. І гарна новина… "
       "більшість проблем вирішується хвилин за п'ять. Тож пройдімо все по черзі: від простого… до глибокого.")
