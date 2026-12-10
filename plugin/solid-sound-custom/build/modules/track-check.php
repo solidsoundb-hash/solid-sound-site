@@ -16,13 +16,88 @@ add_action( 'save_post_product', function ( $pid ) {
 	$q = json_decode( wp_unslash( (string) $_POST['ss_qa'] ), true );
 	if ( ! is_array( $q ) || ! isset( $q['score'] ) ) return;
 	$keep = array( 'score' => max( 0, min( 100, (int) $q['score'] ) ), 'at' => time() );
-	foreach ( array( 'lufs', 'tp', 'plr', 'corr' ) as $k ) if ( isset( $q[ $k ] ) && is_numeric( $q[ $k ] ) ) $keep[ $k ] = round( (float) $q[ $k ], 1 );
+	foreach ( array( 'lufs', 'tp', 'plr', 'corr', 'dur', 'kbps', 'clips' ) as $k ) if ( isset( $q[ $k ] ) && is_numeric( $q[ $k ] ) ) $keep[ $k ] = round( (float) $q[ $k ], 1 );
 	if ( isset( $q['items'] ) && is_array( $q['items'] ) ) foreach ( array_slice( $q['items'], 0, 12 ) as $it ) {
 		if ( is_array( $it ) && isset( $it['l'], $it['t'] ) ) $keep['items'][] = array( 'l' => substr( sanitize_key( $it['l'] ), 0, 6 ), 't' => sanitize_text_field( substr( (string) $it['t'], 0, 160 ) ) );
 	}
 	update_post_meta( $pid, 'ss_qa_score', $keep['score'] );
 	update_post_meta( $pid, 'ss_qa', $keep );
 }, 20 );
+
+/* ---------- 10.12.2026 QA gate — the FIRST FILTER (owner: «отсеять полный шлак … если алгоритм сомневается — сразу присылает мне») ----------
+   Three outcomes from the browser measurements sent with the form (ss_qa), thresholds in ONE option ss_qa_thresholds:
+   🟥 reject — obvious junk: the product is not created, the creator sees why and «fix and send again» (no «send anyway»);
+   🟩 ok     — score ≥ ok and no 🔴: the usual way (review, or trusted creator);
+   🟨 doubt  — everything between, or the analyser could not measure: goes to review even for a trusted creator, and the owner
+               gets the Telegram card at once marked «🤖 алгоритм сомневается» with the score and 3 main points.
+   Every decision: product meta _ss_qa_verdict + one line in uploads/ss-logs/qa-gate.log (to improve the algorithm on real cases). */
+function ss_qa_thr() {
+	$d = array( 'reject_score' => 35, 'ok_score' => 70, 'min_len' => 20, 'min_kbps' => 96, 'silent_lufs' => -45, 'clip_per_min' => 60 );
+	$o = get_option( 'ss_qa_thresholds' );
+	return is_array( $o ) ? array_merge( $d, array_intersect_key( array_map( 'floatval', $o ), $d ) ) : $d;
+}
+function ss_qa_in() {
+	if ( empty( $_POST['ss_qa'] ) ) return null;
+	$q = json_decode( wp_unslash( (string) $_POST['ss_qa'] ), true );
+	return is_array( $q ) ? $q : null;
+}
+/* → array( verdict, reasons[] ) */
+function ss_qa_verdict( $q ) {
+	$t = ss_qa_thr();
+	if ( ! $q || ! empty( $q['err'] ) || ! isset( $q['score'] ) ) return array( 'doubt', array( 'The analyser could not measure the demo' ) );
+	$r = array(); $n = function ( $k ) use ( $q ) { return isset( $q[ $k ] ) && is_numeric( $q[ $k ] ) ? (float) $q[ $k ] : null; };
+	$lufs = $n( 'lufs' ); $dur = $n( 'dur' ); $kbps = $n( 'kbps' ); $clips = $n( 'clips' ); $lossy = ! empty( $q['lossy'] );
+	if ( null !== $lufs && $lufs <= $t['silent_lufs'] ) $r[] = 'The demo is silent or almost silent (' . $lufs . ' LUFS).';
+	if ( null !== $dur && $dur < $t['min_len'] ) $r[] = 'The demo is too short (' . round( $dur ) . ' s) — at least ' . (int) $t['min_len'] . ' s.';
+	if ( $lossy && $kbps && $kbps < $t['min_kbps'] ) $r[] = 'The MP3 quality is too low (~' . (int) $kbps . ' kbps) — export 320 kbps MP3 or WAV.';
+	if ( ! $lossy && $clips && $dur && $clips / max( 1, $dur / 60 ) >= $t['clip_per_min'] ) $r[] = 'The audio is clipped all the way through (' . (int) $clips . ' clipped places) — lower the master until it stops.';
+	if ( (float) $q['score'] < $t['reject_score'] ) $r[] = 'The mix check score is ' . (int) $q['score'] . '/100 — see the tips under your audio.';
+	if ( $r ) return array( 'reject', $r );
+	$red = false; foreach ( (array) ( $q['items'] ?? array() ) as $it ) if ( is_array( $it ) && 'red' === ( $it['l'] ?? '' ) ) $red = true;
+	if ( (float) $q['score'] >= $t['ok_score'] && ! $red ) return array( 'ok', array() );
+	return array( 'doubt', array( 'Score ' . (int) $q['score'] . '/100' . ( $red ? ', has 🔴' : '' ) ) );
+}
+function ss_qa_log( $line ) {
+	$u = wp_upload_dir(); $d = trailingslashit( $u['basedir'] ) . 'ss-logs';
+	if ( ! is_dir( $d ) ) { wp_mkdir_p( $d ); @file_put_contents( $d . '/.htaccess', "Require all denied\nDeny from all\n" ); }
+	@file_put_contents( $d . '/qa-gate.log', gmdate( 'Y-m-d H:i:s' ) . "\t" . $line . "\n", FILE_APPEND | LOCK_EX );
+}
+/* before the product is created (custom.php creates it at priority 10; creators.php checks at 0) */
+add_action( 'admin_post_solid_sound_add_product', function () {
+	if ( get_option( 'ss_qa_gate_off' ) || ! is_user_logged_in() || current_user_can( 'manage_woocommerce' ) ) return;
+	$q = ss_qa_in(); list( $v, $why ) = ss_qa_verdict( $q );
+	$GLOBALS['ss_qa_gate'] = array( 'v' => $v, 'why' => $why, 'q' => $q );
+	$uid = get_current_user_id(); $title = isset( $_POST['product_name'] ) ? sanitize_text_field( wp_unslash( $_POST['product_name'] ) ) : '';
+	if ( 'reject' !== $v ) { set_transient( 'ss_qa_gate_' . $uid, $GLOBALS['ss_qa_gate'], HOUR_IN_SECONDS ); return; }
+	ss_qa_log( "reject\tuser {$uid}\t" . ( $q['score'] ?? '-' ) . "\t{$title}\t" . implode( ' | ', $why ) );
+	$h = '<style>body{background:#070A12!important;color:#E5E7EB;font-family:system-ui,sans-serif}#error-page{background:#131B2E!important;border:1px solid rgba(255,255,255,.1);border-radius:16px;max-width:720px;box-shadow:none}h1{color:#fff;font-size:22px}li{margin:6px 0}a{color:#F59E0B}</style>'
+		. '<h1>Your demo did not pass the quality check</h1><p>Fix this and send the product again — your files were not saved:</p><ol>';
+	foreach ( $why as $w ) $h .= '<li>' . esc_html( $w ) . '</li>';
+	$h .= '</ol><p><a href="javascript:history.back()">&larr; Back to the form</a> · <a href="' . esc_url( home_url( '/studio-calculator/?s=mixing' ) ) . '">Get it mixed and mastered by our studio</a></p>';
+	wp_die( $h, 'Please fix your demo', array( 'response' => 200 ) ); // phpcs:ignore -- built from escaped strings
+}, 1 );
+/* the product exists (pending): keep the decision; doubt → no auto-publish for trusted creators (trusted.php sets it at priority 5) */
+add_action( 'transition_post_status', function ( $new, $old, $post ) {
+	if ( 'pending' !== $new || 'pending' === $old || 'product' !== $post->post_type ) return;
+	$g = isset( $GLOBALS['ss_qa_gate'] ) ? $GLOBALS['ss_qa_gate'] : get_transient( 'ss_qa_gate_' . (int) $post->post_author );
+	if ( ! $g ) return;
+	delete_transient( 'ss_qa_gate_' . (int) $post->post_author );
+	update_post_meta( $post->ID, '_ss_qa_verdict', $g['v'] );
+	if ( $g['why'] ) update_post_meta( $post->ID, '_ss_qa_why', implode( ' | ', $g['why'] ) );
+	if ( 'doubt' === $g['v'] ) unset( $GLOBALS['ss_tr_pub'][ $post->ID ] );
+	ss_qa_log( $g['v'] . "\tproduct {$post->ID}\t" . ( $g['q']['score'] ?? '-' ) . "\t" . $post->post_title . "\t" . implode( ' | ', $g['why'] ) );
+}, 6, 3 );
+/* for the Telegram card (creators.php) */
+function ss_qa_tg_lines( $pid ) {
+	$g = isset( $GLOBALS['ss_qa_gate'] ) ? $GLOBALS['ss_qa_gate'] : null; /* the card is sent before save_post stores the meta */
+	$v = $g ? $g['v'] : get_post_meta( $pid, '_ss_qa_verdict', true ); $q = $g && is_array( $g['q'] ) ? $g['q'] : get_post_meta( $pid, 'ss_qa', true );
+	if ( 'doubt' !== $v ) return '';
+	$s = "🤖 Алгоритм сомневается" . ( is_array( $q ) && isset( $q['score'] ) ? ' · оценка ' . (int) $q['score'] . '/100' : '' );
+	$n = 0;
+	if ( is_array( $q ) && ! empty( $q['items'] ) ) foreach ( $q['items'] as $it ) { if ( ( $it['l'] ?? '' ) === 'ok' || $n >= 3 ) continue; $n++; $s .= "\n• " . ( 'red' === $it['l'] ? '🔴 ' : '🟡 ' ) . $it['t']; }
+	elseif ( $w = get_post_meta( $pid, '_ss_qa_why', true ) ) $s .= "\n• " . $w;
+	return $s;
+}
 
 add_action( 'wp_footer', function () {
 	if ( get_option( 'ss_track_check_off' ) ) return;
@@ -39,9 +114,10 @@ add_action( 'wp_footer', function () {
 #ss-tc ul{list-style:none;margin:0;padding:0}#ss-tc li{display:flex;gap:10px;padding:7px 0;border-top:1px solid rgba(255,255,255,.06)}#ss-tc li i{flex:none;font-style:normal;width:18px}
 #ss-tc li b{color:#fff;font-weight:600}#ss-tc li span{color:#CBD5E1}#ss-tc .tc-top{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.3)}
 #ss-tc .tc-top ol{margin:4px 0 0 18px;padding:0}#ss-tc a.tc-fix{display:inline-block;margin-top:10px;padding:8px 14px;border-radius:10px;background:#F59E0B;color:#111;font-weight:700;text-decoration:none}
+#ss-tc .tc-rej{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.5);color:#fecaca}#ss-tc .tc-rej ul{margin:4px 0 0 18px;padding:0}
 #ss-tc details{margin-top:8px;color:#94A3B8;font-size:12.5px}html.ss-lite #ss-tc.wt:before{animation:none}</style>
 <script id="ss-tc-js">(function(){
-var FIX=<?php echo wp_json_encode( $fix ); ?>,MIX=window.SSMIX||<?php echo (int) $mix; ?>,form,res=null;
+var THR=<?php echo wp_json_encode( ss_qa_thr() ); ?>,FIX=<?php echo wp_json_encode( $fix ); ?>,MIX=window.SSMIX||<?php echo (int) $mix; ?>,form,res=null;
 function money(v){return window.ssMoney?window.ssMoney(v):'€'+v} /* visitor's currency (SSCUR) like mix-upsell.php */
 /* reference tonal balance (band level vs the mean of six bands, dB) — measured on Solid Sound's own demos, 09.12.2026 */
 var REF={techno:{sub:9,low:7.8,lowmid:-1.2,mid:-3.7,presence:-6.7,air:-5.2},melodic:{sub:9.9,low:8.7,lowmid:0,mid:-4.1,presence:-7.8,air:-6.6}};
@@ -86,24 +162,32 @@ function rate(r,file){var g=genre(),it=[],lossy=/\.(mp3|m4a|ogg|aac)$/i.test(fil
  if(lossy&&kb&&kb<192)o.push('MP3 at ~'+kb+' kbps — export 320 kbps or WAV');
  if(o.length)add('yel','File',o.join('; ')+'.');else add('ok','File fine',Math.round(r.duration/60*10)/10+' min, '+(r.sr/1000)+' kHz'+(lossy&&kb?', ~'+kb+' kbps':'')+'.');
  var red=it.filter(function(x){return x.l==='red'}).length,yel=it.filter(function(x){return x.l==='yel'}).length,score=Math.max(0,100-25*red-8*yel);
- return {g:g,items:it,score:score,red:red,clip:r.clips>0&&!lossy}}
+ /* 10.12 gate: the same rules as the server (ss_qa_verdict) — show the creator at once */
+ var rej=[];if(r.lufs<=THR.silent_lufs)rej.push('The demo is silent or almost silent.');if(r.duration<THR.min_len)rej.push('The demo is too short — at least '+THR.min_len+' s.');
+ if(lossy&&kb&&kb<THR.min_kbps)rej.push('The MP3 quality is too low (~'+kb+' kbps) — export 320 kbps MP3 or WAV.');if(!lossy&&r.clips/Math.max(1,r.duration/60)>=THR.clip_per_min)rej.push('The audio is clipped all the way through.');
+ if(score<THR.reject_score)rej.push('The mix check score is '+score+'/100.');
+ return {g:g,items:it,score:score,red:red,clip:r.clips>0&&!lossy,lossy:lossy,kb:kb,rej:rej}}
 function show(q,r){var b=box();if(!b)return;b.className='';var col=q.score>=85?'#22c55e':q.score>=60?'#F59E0B':'#ef4444',ic={ok:'🟢',yel:'🟡',red:'🔴'};
  var top=q.items.filter(function(x){return x.l!=='ok'}).sort(function(a,b){return (a.l==='red'?0:1)-(b.l==='red'?0:1)}).slice(0,3);
  b.innerHTML='<div class="tc-h"><span class="tc-s" style="background:'+col+'">'+q.score+'</span><span><b>Track check: '+(q.score>=85?'sounds ready':q.score>=60?'good, a few things to polish':'needs work before release')+'</b><small>Measured in your browser · compared with '+q.g+' masters · a hint, not a rule</small></span></div>'
   +'<ul>'+q.items.map(function(x){return '<li><i>'+ic[x.l]+'</i><span><b>'+x.t+'</b> — '+x.s+'</span></li>'}).join('')+'</ul>'
   +(top.length?'<div class="tc-top"><b>Top tips</b><ol>'+top.map(function(x){return '<li>'+x.s+'</li>'}).join('')+'</ol></div>':'')
   +(q.red?'<a class="tc-fix" href="'+FIX+'" target="_blank" rel="noopener">Fix it with our mixing &amp; mastering'+(MIX?' (+'+money(MIX)+')':'')+' →</a>':'')
+  +(q.rej.length?'<div class="tc-rej"><b>This demo will not be accepted — fix it and send again:</b><ul>'+q.rej.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>':'')
   +'<details><summary>Numbers</summary>LUFS '+r.lufs+' · short-term max '+r.st_max+' · true peak '+r.tp_db+' dBTP · PLR '+r.plr+' · crest '+r.crest_db+(r.channels>1?' · correlation '+r.corr+' · low-end correlation '+r.low_corr:'')+' · bands '+Object.keys(r.bands).map(function(k){return k+' '+r.bands[k]}).join(', ')+'</details>';
  var h=form.querySelector('input[name=ss_qa]');if(!h){h=document.createElement('input');h.type='hidden';h.name='ss_qa';form.appendChild(h)}
- h.value=JSON.stringify({score:q.score,lufs:r.lufs,tp:r.tp_db,plr:r.plr,corr:r.corr,items:q.items.map(function(x){return {l:x.l,t:x.t}})});res=q}
+ h.value=JSON.stringify({score:q.score,lufs:r.lufs,tp:r.tp_db,plr:r.plr,corr:r.corr,dur:Math.round(r.duration),kbps:q.kb,lossy:q.lossy?1:0,clips:r.clips,items:q.items.map(function(x){return {l:x.l,t:x.t}})});res=q}
+function fail(){var h=form.querySelector('input[name=ss_qa]');if(!h){h=document.createElement('input');h.type='hidden';h.name='ss_qa';form.appendChild(h)}h.value='{"err":1}';res=null} /* → «doubt»: the owner checks it */
 function run(buf,file){var b=box();if(!b||!window.SSAudio||!SSAudio.quality)return;b.className='wt';b.textContent='Checking your mix…';
  setTimeout(function(){var chs=[];for(var c=0;c<Math.min(2,buf.numberOfChannels);c++)chs.push(buf.getChannelData(c));var r;
-  try{r=SSAudio.quality(chs,buf.sampleRate,{lite:document.documentElement.classList.contains('ss-lite')})}catch(e){b.className='';b.textContent='';return}
+  try{r=SSAudio.quality(chs,buf.sampleRate,{lite:document.documentElement.classList.contains('ss-lite')})}catch(e){b.className='';b.textContent='';fail();return}
   show(rate(r,file),r)},80)}
 function init(){form=document.getElementById('solid-sound-upload-form');if(!form||form.dataset.tc)return !!form;form.dataset.tc=1;
  document.addEventListener('ss:audio',function(e){if(e.detail)run(e.detail.buf,e.detail.file)});
  /* real clipping: ask once before sending (a hint, not a ban) */
- form.addEventListener('submit',function(e){if(!res||!res.clip||form.dataset.tcok)return;if(window.confirm('Your demo clips (the audio is cut flat at full scale). Customers will hear the distortion.\n\nSend it anyway?')){form.dataset.tcok=1}else{e.preventDefault();e.stopImmediatePropagation();var b=box();if(b)b.scrollIntoView({block:'center'})}},true);
+ form.addEventListener('submit',function(e){
+  if(res&&res.rej.length){e.preventDefault();e.stopImmediatePropagation();var bx=box();if(bx)bx.scrollIntoView({block:'center'});return} /* obvious junk: no «send anyway» */
+  if(!res||!res.clip||form.dataset.tcok)return;if(window.confirm('Your demo clips (the audio is cut flat at full scale). Customers will hear the distortion.\n\nSend it anyway?')){form.dataset.tcok=1}else{e.preventDefault();e.stopImmediatePropagation();var b=box();if(b)b.scrollIntoView({block:'center'})}},true);
  return true}
 if(!init()){var mo=new MutationObserver(function(){requestAnimationFrame(function(){if(init())mo.disconnect()})});mo.observe(document.body,{childList:true,subtree:true});setTimeout(function(){mo.disconnect()},20000)}
 })();</script>

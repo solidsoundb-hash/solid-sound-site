@@ -351,7 +351,8 @@ add_action( 'transition_post_status', function ( $new, $old, $post ) {
 	$t = ss_tg_target(); if ( empty( $t['chat'] ) ) return;
 	$id = $post->ID; $u = get_userdata( (int) $post->post_author );
 	$p = function_exists( 'wc_get_product' ) ? wc_get_product( $id ) : null;
-	$cap = "🆕 New product for review\n\n" . $post->post_title . "\nby " . ( $u ? $u->display_name : '—' ) . ( $p && $p->get_price() !== '' ? ' · $' . $p->get_price() : '' )
+	$qa = function_exists( 'ss_qa_tg_lines' ) ? ss_qa_tg_lines( $id ) : ''; /* 10.12 QA gate (track-check.php): «🤖 алгоритм сомневается» */
+	$cap = ( $qa ? $qa . "\n\n" : '' ) . "🆕 New product for review\n\n" . $post->post_title . "\nby " . ( $u ? $u->display_name : '—' ) . ( $p && $p->get_price() !== '' ? ' · $' . $p->get_price() : '' )
 		. "\n\n🤖 Robot: passed\n" . trim( (string) get_post_meta( $id, '_ss_robot', true ) ) . "\n\nPreview: " . get_preview_post_link( $id );
 	$kb = array( 'inline_keyboard' => array( array( array( 'text' => '✅ Publish', 'callback_data' => 'ssok:' . $id ), array( 'text' => '🌱 Decline…', 'callback_data' => 'ssno:' . $id ) ) ) );
 	$base = array( 'chat_id' => $t['chat'] ); if ( ! empty( $t['thread'] ) ) $base['message_thread_id'] = (int) $t['thread'];
