@@ -1,19 +1,55 @@
 {
- "updated": "2026-12-10T19:39:09.652Z",
+ "updated": "2026-12-11T20:49:03.957Z",
  "currency": "EUR",
  "rows": [
   {
-   "d": "2026-12-10",
+   "d": "2026-12-11",
    "dirty": false,
-   "rawS": 395,
-   "rawV": 398,
-   "rawCtry": "Other: Asia 69, United States 54, Singapore 42",
-   "rawPhone": 6,
+   "rawS": 123,
+   "rawV": 128,
+   "rawCtry": "Other: Asia 29, Singapore 19, United States 17",
+   "rawPhone": 1,
    "add": 0,
-   "s": 10,
-   "people": 10,
+   "s": 9,
+   "people": 9,
    "bots": 0,
    "v": 13,
+   "prod": 1,
+   "cart": 1,
+   "co": 0,
+   "thx": 0,
+   "orders": 0,
+   "paid": 0,
+   "sum": 0,
+   "phone": 1,
+   "src": "(direct) 6, chatgpt.com 3",
+   "ctry": "Italy 2, Other: Asia 2, Mexico 1",
+   "funnelPaths": {
+    "/en/cart/": 1
+   },
+   "lang": "en 7, uk 1, es 1",
+   "sessCountry": {
+    "Mexico": 1,
+    "France": 1,
+    "Italy": 2,
+    "Other: Asia": 2,
+    "Thailand": 1,
+    "South Africa": 1,
+    "Argentina": 1
+   }
+  },
+  {
+   "d": "2026-12-10",
+   "dirty": false,
+   "rawS": 443,
+   "rawV": 446,
+   "rawCtry": "Other: Asia 78, United States 59, Singapore 50",
+   "rawPhone": 6,
+   "add": 0,
+   "s": 11,
+   "people": 11,
+   "bots": 0,
+   "v": 14,
    "prod": 1,
    "cart": 4,
    "co": 0,
@@ -22,20 +58,21 @@
    "paid": 0,
    "sum": 0,
    "phone": 5,
-   "src": "(direct) 10",
+   "src": "(direct) 10, chatgpt.com 1",
    "ctry": "France 5, Indonesia 1, Other: Asia 1",
    "funnelPaths": {
     "/fr/cart": 2,
     "/en/cart/": 2
    },
-   "lang": "en 5, uk 5",
+   "lang": "en 6, uk 5",
    "sessCountry": {
     "Indonesia": 1,
     "Other: Asia": 1,
     "France": 5,
     "Japan": 1,
     "Germany": 1,
-    "Brazil": 1
+    "Brazil": 1,
+    "Italy": 1
    }
   },
   {
@@ -939,6 +976,17 @@
   }
  ],
  "miss": [
+  {
+   "d": "2026-12-11",
+   "q": {
+    "relaxing": 1,
+    "joyful": 1,
+    "happiness": 1,
+    "morning": 1,
+    "soothing": 1,
+    "dreamy": 1
+   }
+  },
   {
    "d": "2026-12-04",
    "q": {
