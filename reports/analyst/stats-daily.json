@@ -1,13 +1,39 @@
 {
- "updated": "2026-12-11T20:49:03.957Z",
+ "updated": "2026-12-12T19:37:13.489Z",
  "currency": "EUR",
  "rows": [
   {
+   "d": "2026-12-12",
+   "dirty": false,
+   "rawS": 68,
+   "rawV": 68,
+   "rawCtry": "Other: Asia 30, Singapore 8, United States 7",
+   "rawPhone": 0,
+   "add": 0,
+   "s": 0,
+   "people": 0,
+   "bots": 0,
+   "v": 0,
+   "prod": 0,
+   "cart": 0,
+   "co": 0,
+   "thx": 0,
+   "orders": 0,
+   "paid": 0,
+   "sum": 0,
+   "phone": 0,
+   "src": "",
+   "ctry": "",
+   "funnelPaths": {},
+   "lang": "",
+   "sessCountry": []
+  },
+  {
    "d": "2026-12-11",
    "dirty": false,
-   "rawS": 123,
-   "rawV": 128,
-   "rawCtry": "Other: Asia 29, Singapore 19, United States 17",
+   "rawS": 137,
+   "rawV": 142,
+   "rawCtry": "Other: Asia 30, Singapore 21, United States 17",
    "rawPhone": 1,
    "add": 0,
    "s": 9,
@@ -976,6 +1002,14 @@
   }
  ],
  "miss": [
+  {
+   "d": "2026-12-12",
+   "q": {
+    "optimism": 1,
+    "inspirational": 1,
+    "peaceful": 1
+   }
+  },
   {
    "d": "2026-12-11",
    "q": {
