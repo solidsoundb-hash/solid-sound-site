@@ -1,25 +1,16 @@
 {
- "updated": "2026-12-11T21:05:21.063Z",
+ "updated": "2026-12-12T19:51:25.583Z",
  "hours": 24,
  "orders": [],
  "funnel": {
-  "day": "2026-12-11",
-  "product": 1,
-  "cart": 1,
+  "day": "2026-12-12",
+  "product": 0,
+  "cart": 0,
   "checkout": 0,
   "thanks": 0,
   "orders": 0
  },
- "leads": [
-  {
-   "id": 2782,
-   "date": "2026-12-11T14:06:23+00:00",
-   "form": "Get your set heard",
-   "test": false,
-   "spam": false,
-   "reply": true
-  }
- ],
+ "leads": [],
  "forum": [
   {
    "title": "Ideas & Suggestions",
