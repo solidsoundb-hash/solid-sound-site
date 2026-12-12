@@ -1,5 +1,5 @@
 {
- "date": "2026-12-07",
+ "date": "2026-12-12",
  "shops": [
   {
    "name": "Scraps Audio",
@@ -1455,6 +1455,68 @@
    "bundles": [
     {
      "shop": "Cymatics",
+     "title": "Ultimate Serum Collection",
+     "url": "https://cymatics.fm/products/ultimate-serum-collection",
+     "price": 400,
+     "was": null,
+     "created": "2026-12-08",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [],
+     "kind": "пресеты"
+    },
+    {
+     "shop": "Cymatics",
+     "title": "BLACK - Serum Collection Bundle",
+     "url": "https://cymatics.fm/products/black-serum-collection-bundle",
+     "price": 67,
+     "was": 180,
+     "created": "2026-12-08",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": 63,
+     "genres": [],
+     "kind": "пресеты"
+    },
+    {
+     "shop": "Cymatics",
+     "title": "BLACK - Hip Hop Serum Collection",
+     "url": "https://cymatics.fm/products/black-hip-hop-collection",
+     "price": 30,
+     "was": null,
+     "created": "2026-12-08",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [
+      "hip hop"
+     ],
+     "kind": "пресеты"
+    },
+    {
+     "shop": "Cymatics",
+     "title": "Elements for Xfer Serum Bundle",
+     "url": "https://cymatics.fm/products/elements-xfer-serum-bundle-7-packs-15",
+     "price": 27,
+     "was": null,
+     "created": "2026-12-08",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [],
+     "kind": "пресеты"
+    },
+    {
+     "shop": "Cymatics",
      "title": "Cyber Monday Gems Collection",
      "url": "https://cymatics.fm/products/cyber-monday-gems-collection",
      "price": 35,
@@ -2327,153 +2389,12 @@
       "trap"
      ],
      "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Cymatics",
-     "title": "CARNAGE - UK & Sexy Drill Collection",
-     "url": "https://cymatics.fm/products/carnage-uk-sexy-drill-collection",
-     "price": 97,
-     "was": 492,
-     "created": "2025-03-11",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 80,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Cymatics",
-     "title": "ICONS - Hip Hop Sample Pack Collection - Ultimate Edition",
-     "url": "https://cymatics.fm/products/icons-hip-hop-sample-pack-collection",
-     "price": 147,
-     "was": 275,
-     "created": "2025-03-05",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 47,
-     "genres": [
-      "hip hop"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Cymatics",
-     "title": "ICONS - Hip Hop Sample Pack Collection - Deluxe Edition",
-     "url": "https://cymatics.fm/products/icons-hip-hop-sample-pack-collection-deluxe-edition",
-     "price": 97,
-     "was": 275,
-     "created": "2025-03-05",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 65,
-     "genres": [
-      "hip hop"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Cymatics",
-     "title": "ICONS - Hip Hop Sample Pack Collection - Standard Edition",
-     "url": "https://cymatics.fm/products/icons-hip-hop-sample-pack-collection-standard-edition",
-     "price": 47,
-     "was": 275,
-     "created": "2025-03-05",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 83,
-     "genres": [
-      "hip hop"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Cymatics",
-     "title": "DOPE Collection - UB1",
-     "url": "https://cymatics.fm/products/dope-collection-ub1",
-     "price": 25,
-     "was": 110,
-     "created": "2025-02-02",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 77,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Cymatics",
-     "title": "WICKED Collection",
-     "url": "https://cymatics.fm/products/wicked-collection",
-     "price": 17,
-     "was": 115,
-     "created": "2025-02-02",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 85,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Cymatics",
-     "title": "DOPE Collection",
-     "url": "https://cymatics.fm/products/dope-collection",
-     "price": 10,
-     "was": 110,
-     "created": "2025-01-24",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 91,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Cymatics",
-     "title": "LOTUS - FredAgain Inspired Sample Collection",
-     "url": "https://cymatics.fm/products/lotus-fredagain-inspired-sample-collection",
-     "price": 35,
-     "was": 295,
-     "created": "2025-01-22",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 88,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Cymatics",
-     "title": "2025 Kendrick Bundle",
-     "url": "https://cymatics.fm/products/2025-kendrick-bundle",
-     "price": 7,
-     "was": 100,
-     "created": "2025-01-20",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 93,
-     "genres": [],
-     "kind": "сэмплы/паки"
     }
    ]
   },
   {
    "name": "Zenhiser",
-   "catalog": 717,
+   "catalog": 718,
    "bundles": [
     {
      "shop": "Zenhiser",
@@ -2529,7 +2450,7 @@
   },
   {
    "name": "Black Octopus",
-   "catalog": 385,
+   "catalog": 389,
    "bundles": [
     {
      "shop": "Black Octopus",
@@ -2581,6 +2502,21 @@
      "genres": [
       "cinematic"
      ],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Arturia V Collection 11 Pro",
+     "url": "https://blackoctopus-sound.com/product/arturia-v-collection-11-pro/",
+     "price": 699,
+     "was": null,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [],
      "kind": "сэмплы/паки"
     },
     {
@@ -2653,6 +2589,41 @@
     },
     {
      "shop": "Black Octopus",
+     "title": "Arturia FX Collection 6 Pro",
+     "url": "https://blackoctopus-sound.com/product/arturia-fx-collection-6-pro/",
+     "price": 499,
+     "was": null,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [
+      "lo-fi",
+      "ambient"
+     ],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Polyverse Everything Bundle Deal",
+     "url": "https://blackoctopus-sound.com/product/polyverse-everything-bundle/",
+     "price": 499,
+     "was": null,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [
+      "cinematic"
+     ],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
      "title": "GForce Oberheim Bundle",
      "url": "https://blackoctopus-sound.com/product/gforce-oberheim-bundle/",
      "price": 449.99,
@@ -2660,6 +2631,23 @@
      "created": "",
      "items": null,
      "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Baby Audio Complete Bundle",
+     "url": "https://blackoctopus-sound.com/product/baby-audio-complete-bundle/",
+     "price": 399,
+     "was": null,
+     "created": "",
+     "items": 1,
+     "parts": [
+      "FL Studio $99"
+     ],
      "sumParts": null,
      "offParts": null,
      "offWas": null,
@@ -2697,21 +2685,6 @@
      "offWas": null,
      "genres": [],
      "kind": "пресеты"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Arturia V Collection 11 Pro",
-     "url": "https://blackoctopus-sound.com/product/arturia-v-collection-11-pro/",
-     "price": 349.99,
-     "was": 699,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [],
-     "kind": "сэмплы/паки"
     },
     {
      "shop": "Black Octopus",
@@ -2876,23 +2849,6 @@
     },
     {
      "shop": "Black Octopus",
-     "title": "Baby Audio Complete Bundle",
-     "url": "https://blackoctopus-sound.com/product/baby-audio-complete-bundle/",
-     "price": 299,
-     "was": 399,
-     "created": "",
-     "items": 1,
-     "parts": [
-      "FL Studio $99"
-     ],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 25,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
      "title": "MPC Spectral Compressor & X-Echo bundle",
      "url": "https://blackoctopus-sound.com/product/mpc-spectral-compressor-x-echo-bundle/",
      "price": 289.99,
@@ -2905,6 +2861,21 @@
      "offWas": null,
      "genres": [],
      "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Moogerfooger Complete Bundle",
+     "url": "https://blackoctopus-sound.com/product/moogerfooger-complete-bundle/",
+     "price": 279,
+     "was": null,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [],
+     "kind": "пресеты"
     },
     {
      "shop": "Black Octopus",
@@ -2937,24 +2908,6 @@
      "offWas": null,
      "genres": [
       "techno"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Arturia FX Collection 6 Pro",
-     "url": "https://blackoctopus-sound.com/product/arturia-fx-collection-6-pro/",
-     "price": 249.99,
-     "was": 499,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "lo-fi",
-      "ambient"
      ],
      "kind": "сэмплы/паки"
     },
@@ -3010,6 +2963,23 @@
     },
     {
      "shop": "Black Octopus",
+     "title": "Ultimate Riddim & Dubstep Bundle",
+     "url": "https://blackoctopus-sound.com/product/ultimate-riddim-dubstep-bundle/",
+     "price": 249,
+     "was": null,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [
+      "dubstep"
+     ],
+     "kind": "пресеты"
+    },
+    {
+     "shop": "Black Octopus",
      "title": "Mega Guitar Bundle",
      "url": "https://blackoctopus-sound.com/product/mega-guitar-bundle/",
      "price": 220.6,
@@ -3044,6 +3014,21 @@
       "dubstep",
       "edm"
      ],
+     "kind": "пресеты"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Arturia Analog Lab Pro",
+     "url": "https://blackoctopus-sound.com/product/arturia-analog-lab-pro/",
+     "price": 199.99,
+     "was": null,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [],
      "kind": "пресеты"
     },
     {
@@ -3175,6 +3160,23 @@
     },
     {
      "shop": "Black Octopus",
+     "title": "Downtempo & Chillout Bundle",
+     "url": "https://blackoctopus-sound.com/product/downtempo-chillout-bundle/",
+     "price": 199,
+     "was": null,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [
+      "ambient"
+     ],
+     "kind": "пресеты"
+    },
+    {
+     "shop": "Black Octopus",
      "title": "Tape Machine Collection",
      "url": "https://blackoctopus-sound.com/product/tape-machine-collection/",
      "price": 199,
@@ -3222,16 +3224,16 @@
     },
     {
      "shop": "Black Octopus",
-     "title": "Moogerfooger Complete Bundle",
-     "url": "https://blackoctopus-sound.com/product/moogerfooger-complete-bundle/",
+     "title": "KV331 Synthmaster 3 Producer Bundle",
+     "url": "https://blackoctopus-sound.com/product/kv331-synthmaster-3-producer-bundle/",
      "price": 149,
-     "was": 279,
+     "was": null,
      "created": "",
      "items": null,
      "parts": [],
      "sumParts": null,
      "offParts": null,
-     "offWas": 47,
+     "offWas": null,
      "genres": [],
      "kind": "пресеты"
     },
@@ -3249,24 +3251,6 @@
      "offWas": 77,
      "genres": [],
      "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Soniqe Sound Bundle",
-     "url": "https://blackoctopus-sound.com/product/soniqe-sound-bundle/",
-     "price": 136.8,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "tech house",
-      "techno"
-     ],
-     "kind": "шаблоны/проекты"
     },
     {
      "shop": "Black Octopus",
@@ -3289,21 +3273,6 @@
      "offWas": 46,
      "genres": [],
      "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Arturia Analog Lab Pro",
-     "url": "https://blackoctopus-sound.com/product/arturia-analog-lab-pro/",
-     "price": 99.99,
-     "was": 199.99,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [],
-     "kind": "пресеты"
     },
     {
      "shop": "Black Octopus",
@@ -3485,23 +3454,6 @@
     },
     {
      "shop": "Black Octopus",
-     "title": "Shook Synth Funk Bundle",
-     "url": "https://blackoctopus-sound.com/product/shook-synth-funk-bundle/",
-     "price": 89,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "house"
-     ],
-     "kind": "шаблоны/проекты"
-    },
-    {
-     "shop": "Black Octopus",
      "title": "Vocal Atmospheres Bundle 2",
      "url": "https://blackoctopus-sound.com/product/vocal-atmospheres-bundle-2/",
      "price": 79,
@@ -3638,18 +3590,37 @@
     },
     {
      "shop": "Black Octopus",
-     "title": "KV331 Synthmaster 3 Producer Bundle",
-     "url": "https://blackoctopus-sound.com/product/kv331-synthmaster-3-producer-bundle/",
-     "price": 49,
-     "was": 149,
+     "title": "SOR – Melodic Techno Bundle",
+     "url": "https://blackoctopus-sound.com/product/sor-melodic-techno-bundle/",
+     "price": 47.95,
+     "was": null,
      "created": "",
      "items": null,
      "parts": [],
      "sumParts": null,
      "offParts": null,
-     "offWas": 67,
-     "genres": [],
-     "kind": "пресеты"
+     "offWas": null,
+     "genres": [
+      "melodic techno"
+     ],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Viper Recordings – Legacy Sample Pack Bundle",
+     "url": "https://blackoctopus-sound.com/product/viper-recordings-legacy-sample-pack-bundle/",
+     "price": 44.95,
+     "was": null,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [
+      "dnb"
+     ],
+     "kind": "сэмплы/паки"
     },
     {
      "shop": "Black Octopus",
@@ -3670,20 +3641,20 @@
     },
     {
      "shop": "Black Octopus",
-     "title": "Resonance Sound – Techno Producer Bundle",
-     "url": "https://blackoctopus-sound.com/product/resonance-sound-techno-producer-bundle/",
-     "price": 38.95,
-     "was": 197.7,
+     "title": "Shook Synth Funk Bundle",
+     "url": "https://blackoctopus-sound.com/product/shook-synth-funk-bundle/",
+     "price": 44.5,
+     "was": 89,
      "created": "",
      "items": null,
      "parts": [],
      "sumParts": null,
      "offParts": null,
-     "offWas": 80,
+     "offWas": 50,
      "genres": [
-      "techno"
+      "house"
      ],
-     "kind": "сэмплы/паки"
+     "kind": "шаблоны/проекты"
     },
     {
      "shop": "Black Octopus",
@@ -3699,23 +3670,6 @@
      "offWas": null,
      "genres": [
       "ambient"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Fortuna – Lofi Hiphop – Bundle",
-     "url": "https://blackoctopus-sound.com/product/fortuna-lofi-hiphop-bundle/",
-     "price": 34.95,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "lo-fi"
      ],
      "kind": "сэмплы/паки"
     },
@@ -3738,23 +3692,6 @@
     },
     {
      "shop": "Black Octopus",
-     "title": "Summertime Strain – Emotional Lofi – Bundle",
-     "url": "https://blackoctopus-sound.com/product/summertime-strain-emotional-lofi-bundle/",
-     "price": 34.95,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "lo-fi"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
      "title": "Afterthoughts – Lofi Hiphop – Bundle",
      "url": "https://blackoctopus-sound.com/product/afterthoughts-lofi-hiphop-bundle/",
      "price": 34.95,
@@ -3767,38 +3704,6 @@
      "offWas": null,
      "genres": [
       "hip hop"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Lofi Treasures – Bundle",
-     "url": "https://blackoctopus-sound.com/product/lofi-treasures-bundle/",
-     "price": 34.95,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Guitar Trap Collection – Bundle",
-     "url": "https://blackoctopus-sound.com/product/guitar-trap-collection-bundle/",
-     "price": 34.95,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "trap"
      ],
      "kind": "сэмплы/паки"
     },
@@ -3889,25 +3794,6 @@
     },
     {
      "shop": "Black Octopus",
-     "title": "World Psy Trance Master Bundle – 15 Sample Packs",
-     "url": "https://blackoctopus-sound.com/product/world-psy-trance-master-bundle-15-sample-packs/",
-     "price": 30,
-     "was": 540.25,
-     "created": "",
-     "items": 1,
-     "parts": [
-      "Woodwinds Of The World $34.95"
-     ],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 94,
-     "genres": [
-      "trance"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "Black Octopus",
      "title": "Nova – Melodic Techno – Bundle",
      "url": "https://blackoctopus-sound.com/product/nova-melodic-techno-bundle/",
      "price": 29.95,
@@ -3957,57 +3843,6 @@
     },
     {
      "shop": "Black Octopus",
-     "title": "Hackerz – Jump Up DnB – Bundle",
-     "url": "https://blackoctopus-sound.com/product/hackerz-jump-up-dnb-bundle/",
-     "price": 29.95,
-     "was": null,
-     "created": "",
-     "items": 3,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "dnb"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Hollow Bundle – Trendy Trap Beats",
-     "url": "https://blackoctopus-sound.com/product/hollow-bundle-trendy-trap-beats/",
-     "price": 29.95,
-     "was": null,
-     "created": "",
-     "items": 2,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "trap"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Faded – Trap Beats – Bundle",
-     "url": "https://blackoctopus-sound.com/product/faded-trap-beats-bundle/",
-     "price": 29.95,
-     "was": null,
-     "created": "",
-     "items": 3,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "trap"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
      "title": "Deep Tech Bundle 2",
      "url": "https://blackoctopus-sound.com/product/deep-tech-bundle-2/",
      "price": 29.9,
@@ -4025,16 +3860,148 @@
     },
     {
      "shop": "Black Octopus",
-     "title": "MoBlack Records Presents Afro House Collection",
-     "url": "https://blackoctopus-sound.com/product/moblack-records-presents-afro-house-collection/",
-     "price": 22.95,
-     "was": null,
+     "title": "Fortuna – Lofi Hiphop – Bundle",
+     "url": "https://blackoctopus-sound.com/product/fortuna-lofi-hiphop-bundle/",
+     "price": 17.48,
+     "was": 34.95,
      "created": "",
      "items": null,
      "parts": [],
      "sumParts": null,
      "offParts": null,
-     "offWas": null,
+     "offWas": 50,
+     "genres": [
+      "lo-fi"
+     ],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Summertime Strain – Emotional Lofi – Bundle",
+     "url": "https://blackoctopus-sound.com/product/summertime-strain-emotional-lofi-bundle/",
+     "price": 17.48,
+     "was": 34.95,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": 50,
+     "genres": [
+      "lo-fi"
+     ],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Lofi Treasures – Bundle",
+     "url": "https://blackoctopus-sound.com/product/lofi-treasures-bundle/",
+     "price": 17.48,
+     "was": 34.95,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": 50,
+     "genres": [],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Guitar Trap Collection – Bundle",
+     "url": "https://blackoctopus-sound.com/product/guitar-trap-collection-bundle/",
+     "price": 17.48,
+     "was": 34.95,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": 50,
+     "genres": [
+      "trap"
+     ],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "CFA – Overload Massive Bundle",
+     "url": "https://blackoctopus-sound.com/product/cfa-overload-massive-bundle/",
+     "price": 17.45,
+     "was": 174.5,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": 90,
+     "genres": [],
+     "kind": "пресеты"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Hackerz – Jump Up DnB – Bundle",
+     "url": "https://blackoctopus-sound.com/product/hackerz-jump-up-dnb-bundle/",
+     "price": 14.97,
+     "was": 29.95,
+     "created": "",
+     "items": 3,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": 50,
+     "genres": [
+      "dnb"
+     ],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Hollow Bundle – Trendy Trap Beats",
+     "url": "https://blackoctopus-sound.com/product/hollow-bundle-trendy-trap-beats/",
+     "price": 14.97,
+     "was": 29.95,
+     "created": "",
+     "items": 2,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": 50,
+     "genres": [
+      "trap"
+     ],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Faded – Trap Beats – Bundle",
+     "url": "https://blackoctopus-sound.com/product/faded-trap-beats-bundle/",
+     "price": 14.97,
+     "was": 29.95,
+     "created": "",
+     "items": 3,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": 50,
+     "genres": [
+      "trap"
+     ],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "MoBlack Records Presents Afro House Collection",
+     "url": "https://blackoctopus-sound.com/product/moblack-records-presents-afro-house-collection/",
+     "price": 11.47,
+     "was": 22.95,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": 50,
      "genres": [
       "afro house"
      ],
@@ -4044,14 +4011,14 @@
      "shop": "Black Octopus",
      "title": "Ultimate Funk Collection by Stephane Deschezeaux",
      "url": "https://blackoctopus-sound.com/product/ultimate-funk-collection-stephane-deschezeaux/",
-     "price": 20.95,
-     "was": null,
+     "price": 10.47,
+     "was": 20.95,
      "created": "",
      "items": null,
      "parts": [],
      "sumParts": null,
      "offParts": null,
-     "offWas": null,
+     "offWas": 50,
      "genres": [],
      "kind": "сэмплы/паки"
     },
@@ -4059,14 +4026,14 @@
      "shop": "Black Octopus",
      "title": "Moblack Records Presents Afro House Collection 2",
      "url": "https://blackoctopus-sound.com/product/moblack-records-presents-afro-house-collection-2/",
-     "price": 19.95,
-     "was": null,
+     "price": 9.97,
+     "was": 19.95,
      "created": "",
      "items": null,
      "parts": [],
      "sumParts": null,
      "offParts": null,
-     "offWas": null,
+     "offWas": 50,
      "genres": [
       "afro house"
      ],
@@ -4076,14 +4043,14 @@
      "shop": "Black Octopus",
      "title": "Stephane Deschezeaux Rare Funk Collection 2",
      "url": "https://blackoctopus-sound.com/product/stephane-deschezeaux-rare-funk-collection-2/",
-     "price": 19.95,
-     "was": null,
+     "price": 9.97,
+     "was": 19.95,
      "created": "",
      "items": null,
      "parts": [],
      "sumParts": null,
      "offParts": null,
-     "offWas": null,
+     "offWas": 50,
      "genres": [],
      "kind": "сэмплы/паки"
     },
@@ -4091,14 +4058,14 @@
      "shop": "Black Octopus",
      "title": "Stephane Deschezeaux Rare Funk Collection",
      "url": "https://blackoctopus-sound.com/product/stephane-deschezeaux-rare-funk-collection/",
-     "price": 19.95,
-     "was": null,
+     "price": 9.97,
+     "was": 19.95,
      "created": "",
      "items": null,
      "parts": [],
      "sumParts": null,
      "offParts": null,
-     "offWas": null,
+     "offWas": 50,
      "genres": [
       "deep house"
      ],
@@ -4108,14 +4075,14 @@
      "shop": "Black Octopus",
      "title": "Artfx – Snare Drum Collection Vol 2",
      "url": "https://blackoctopus-sound.com/product/artfx-snare-drum-collection-vol-2/",
-     "price": 19.95,
-     "was": null,
+     "price": 9.97,
+     "was": 19.95,
      "created": "",
      "items": null,
      "parts": [],
      "sumParts": null,
      "offParts": null,
-     "offWas": null,
+     "offWas": 50,
      "genres": [],
      "kind": "сэмплы/паки"
     },
@@ -4123,14 +4090,14 @@
      "shop": "Black Octopus",
      "title": "ARTFX Kick Drum Collection",
      "url": "https://blackoctopus-sound.com/product/artfx-kick-drum-collection/",
-     "price": 19.95,
-     "was": null,
+     "price": 9.97,
+     "was": 19.95,
      "created": "",
      "items": null,
      "parts": [],
      "sumParts": null,
      "offParts": null,
-     "offWas": null,
+     "offWas": 50,
      "genres": [],
      "kind": "сэмплы/паки"
     },
@@ -4138,14 +4105,14 @@
      "shop": "Black Octopus",
      "title": "Tech House Collection by Stefano Crabuzza",
      "url": "https://blackoctopus-sound.com/product/tech-house-collection-stefano-crabuzza/",
-     "price": 17.95,
-     "was": null,
+     "price": 8.97,
+     "was": 17.95,
      "created": "",
      "items": null,
      "parts": [],
      "sumParts": null,
      "offParts": null,
-     "offWas": null,
+     "offWas": 50,
      "genres": [
       "tech house"
      ],
@@ -4155,14 +4122,14 @@
      "shop": "Black Octopus",
      "title": "Artfx – Snare Drum Collection Vol 1",
      "url": "https://blackoctopus-sound.com/product/artfx-snare-drum-collection-vol-1/",
-     "price": 17.95,
-     "was": null,
+     "price": 8.97,
+     "was": 17.95,
      "created": "",
      "items": null,
      "parts": [],
      "sumParts": null,
      "offParts": null,
-     "offWas": null,
+     "offWas": 50,
      "genres": [
       "dubstep"
      ],
@@ -4172,14 +4139,14 @@
      "shop": "Black Octopus",
      "title": "SOR – Top Loop Collection Vol. 2",
      "url": "https://blackoctopus-sound.com/product/sor-top-loop-collection-vol-2/",
-     "price": 16.95,
-     "was": null,
+     "price": 8.47,
+     "was": 16.95,
      "created": "",
      "items": null,
      "parts": [],
      "sumParts": null,
      "offParts": null,
-     "offWas": null,
+     "offWas": 50,
      "genres": [
       "melodic techno",
       "house",
@@ -4191,14 +4158,14 @@
      "shop": "Black Octopus",
      "title": "SOR – Top Loop Collection Vol.1",
      "url": "https://blackoctopus-sound.com/product/sor-top-loop-collection-vol-1/",
-     "price": 16.95,
-     "was": null,
+     "price": 8.47,
+     "was": 16.95,
      "created": "",
      "items": null,
      "parts": [],
      "sumParts": null,
      "offParts": null,
-     "offWas": null,
+     "offWas": 50,
      "genres": [
       "melodic techno",
       "house",
@@ -4210,108 +4177,18 @@
      "shop": "Black Octopus",
      "title": "Ultimate EDM Collection",
      "url": "https://blackoctopus-sound.com/product/ultimate-edm-collection/",
-     "price": 16.9,
-     "was": null,
+     "price": 8.45,
+     "was": 16.9,
      "created": "",
      "items": null,
      "parts": [],
      "sumParts": null,
      "offParts": null,
-     "offWas": null,
+     "offWas": 50,
      "genres": [
       "edm"
      ],
      "kind": "пресеты"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Black Friday Ambient Bundle – 10 packs for $15",
-     "url": "https://blackoctopus-sound.com/product/black-friday-ambient-bundle-10-packs-for-15/",
-     "price": 15,
-     "was": 293.5,
-     "created": "",
-     "items": 1,
-     "parts": [
-      "Ambient House $19.95"
-     ],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 95,
-     "genres": [
-      "ambient"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Black Friday Vocal Bundle – 10 packs for $15",
-     "url": "https://blackoctopus-sound.com/product/black-friday-vocal-bundle-10-packs-for-15/",
-     "price": 15,
-     "was": 409.5,
-     "created": "",
-     "items": 10,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 96,
-     "genres": [
-      "house",
-      "pop"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Black Friday Drum and Bass Bundle – 10 packs for $15",
-     "url": "https://blackoctopus-sound.com/product/black-friday-drum-and-bass-bundle-10-packs-for-15/",
-     "price": 15,
-     "was": 324.5,
-     "created": "",
-     "items": 10,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 95,
-     "genres": [
-      "drum and bass"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Black Friday Techno Bundle – 10 packs for 15",
-     "url": "https://blackoctopus-sound.com/product/black-friday-techno-bundle-10-packs-for-15/",
-     "price": 15,
-     "was": 303.54,
-     "created": "",
-     "items": 1,
-     "parts": [
-      "Hyper Techno Essentials by Blamers & Cyborgs $29.95"
-     ],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 95,
-     "genres": [
-      "techno"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Viper Recordings – Legacy Sample Pack Bundle",
-     "url": "https://blackoctopus-sound.com/product/viper-recordings-legacy-sample-pack-bundle/",
-     "price": 11.24,
-     "was": 44.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 75,
-     "genres": [
-      "dnb"
-     ],
-     "kind": "сэмплы/паки"
     },
     {
      "shop": "Black Octopus",
@@ -5828,8 +5705,8 @@
   }
  ],
  "summary": {
-  "bundles": 344,
-  "templateBundles": 54,
+  "bundles": 337,
+  "templateBundles": 53,
   "medPrice": 194,
   "medItems": 3,
   "medPerItem": 65.67,
