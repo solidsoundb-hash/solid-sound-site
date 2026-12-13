@@ -7,7 +7,7 @@
 - 🟠 xmlrpc.php включён — через него подбирают пароли (если Jetpack не нужен — выключить)
 - 🟡 нет заголовка X-Content-Type-Options
 - 🟡 нет заголовка защита от встраивания в чужой сайт (X-Frame-Options)
-- 🟡 на странице видна версия WordPress 7.1.5
+- 🟡 на странице видна версия WordPress 7.2
 - ⚪ нет заголовка Referrer-Policy
 - ⚪ нет заголовка Content-Security-Policy
 - ⚪ нет заголовка Permissions-Policy

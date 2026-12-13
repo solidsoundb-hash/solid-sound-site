@@ -1,13 +1,11 @@
-# Роботы-аналитики сайта — 2026-12-06 21:34 UTC
+# Роботы-аналитики сайта — 2026-12-13 21:31 UTC
 
-Запущены: 🧹 Мёртвый код (7 с), 🛒 Покупатель (69 с), 💶 Цены (43 с), 🎛 Товары (16 с), 🔎 SEO страниц (2711 с), ✍️ Тексты (137 с), ♿ Доступность (208 с), ✉️ Письма (3 с), 🛡 Безопасность (61 с), 🍪 Cookie/GDPR (84 с), 🩺 Здоровье (39 с), 📝 Формы (55 с), 🗄 Сервер (1433 с).
+Запущены: 🧹 Мёртвый код (5 с), 🛒 Покупатель (44 с), 💶 Цены (24 с), 🎛 Товары (15 с), 🔎 SEO страниц (1855 с), ✍️ Тексты (134 с), ♿ Доступность (174 с), ✉️ Письма (3 с), 🛡 Безопасность (59 с), 🍪 Cookie/GDPR (65 с), 🩺 Здоровье (36 с), 📝 Формы (51 с), 🗄 Сервер (1439 с).
 
 ## ⚠️ Главное
 
-- Скидка осталась после конца акции
 - SEO: 1 серьёзных проблем (см. раздел SEO)
 - Доступность: 2 критичных нарушений
-- Формы: 1 не работают
 
 Для Claude: 🔴 — чинить сразу, 🟠 — в ближайшей правке, 🟡/⚪ — по возможности. Правило «скрины до и после» действует.
 
@@ -15,7 +13,7 @@
 
 ## 🧹 Код: мёртвый код и ошибки
 
-Проверено файлов: **104** (2707 КБ).
+Проверено файлов: **110** (2846 КБ).
 
 | Проверка | Найдено |
 |---|---|
@@ -25,11 +23,11 @@
 | 🟠 Файлы сборки, которые никто не грузит | 0 |
 | 🟡 PHP-функции без вызовов | 3 |
 | 🟡 JS-функции без вызовов | 0 |
-| 🟡 Наши CSS-классы, которых нет в разметке | 38 |
-| 🟡 setInterval (правило: только MutationObserver/rAF) | 17 |
+| 🟡 Наши CSS-классы, которых нет в разметке | 39 |
+| 🟡 setInterval (правило: только MutationObserver/rAF) | 7 |
 | 🟡 Скрипты без defer | 2 |
 | ⚪ console.log в коде | 1 |
-| ⚪ Повторы кода (6+ одинаковых строк) | 26 |
+| ⚪ Повторы кода (6+ одинаковых строк) | 27 |
 
 ### 🟠 Модули не подключены (мёртвые файлы)
 - `modules/i18n-dict-de.php`
@@ -37,7 +35,7 @@
 - `modules/i18n-dict-fr.php`
 
 ### 🟡 PHP-функции, которые нигде не вызываются
-- `plugin/solid-sound-custom/src/custom.php:6946` — ss_is_vendor_user()
+- `plugin/solid-sound-custom/src/custom.php:6961` — ss_is_vendor_user()
 - `plugin/solid-sound-custom/src/modules/account.php:18` — ss_acc_is_vendor_only()
 - `plugin/solid-sound-custom/src/modules/packages.php:51` — ss_pk_html()
 
@@ -71,6 +69,7 @@
 - `.ss-ap-dl`
 - `.ss-ap-bpm`
 - `.ss-ap-key`
+- `.ss-bak`
 - `.ss-pp-buy`
 - `.ss-wm-send`
 - `.ss-ap-send`
@@ -82,57 +81,47 @@
 - `.ss-lead-msg`
 
 ### 🟡 setInterval
-- `plugin/solid-sound-custom/src/account/dashboard.js:134` — `setInterval(function(){ var ta=D.querySelector('#ssb textarea, .ssb-in textarea'); n++; if`
-- `plugin/solid-sound-custom/src/custom.php:2034` — `setInterval(ss,1500);apply();`
-- `plugin/solid-sound-custom/src/custom.php:2661` — `setInterval(fix,600);})();</script>`
-- `plugin/solid-sound-custom/src/custom.php:4822` — `setInterval(upd,600);document.addEventListener('ssp:state',upd);`
-- `plugin/solid-sound-custom/src/custom.php:5047` — `setInterval(function(){if(!document.body.contains(root)||over||document.hidden||Date.now()`
-- `plugin/solid-sound-custom/src/custom.php:5518` — `setInterval(lift,800);addEventListener('resize',lift);`
-- `plugin/solid-sound-custom/src/custom.php:6272` — `setInterval(function(){if(wrapSSP()||++tries>40)clearInterval(iv)},500)}}`
 - `plugin/solid-sound-custom/src/home/app.template.html:669` — `setInterval(function () { self.setState({ tick: Date.now() }); }, 1000);`
 - `plugin/solid-sound-custom/src/home/app.template.html:670` — `setInterval(function () {`
 - `plugin/solid-sound-custom/src/home/patches.js:69` — `setInterval(function () { self.setState({ tick: Date.now() }); }, 60000);").join("this._cd`
 - `plugin/solid-sound-custom/src/home/patches.js:69` — `setInterval(function () { self.setState({ tick: Date.now() }); }, 1000);")`
 - `plugin/solid-sound-custom/src/home/patches.js:70` — `setInterval(function () { self.setState({ tick: Date.now() }); }, 1000);").join("this._cd `
 - `plugin/solid-sound-custom/src/home/patches.js:70` — `setInterval(function () { var L = self.cd(), S = self.cd(true), n = document.querySelector`
-- `plugin/solid-sound-custom/src/modules/new-slider.php:146` — `setInterval(function(){if(document.hidden)return;if(Date.now()<hold)return;if(R.querySelec`
-- `plugin/solid-sound-custom/src/ss-global.js:354` — `setInterval(function(){ var t=p.querySelector('.p-t'); if(t) t.textContent=promoLeft(); },`
-- `plugin/solid-sound-custom/src/ss-global.js:402` — `setInterval(playIcons,800);`
-- `plugin/solid-sound-custom/src/ss-global.js:451` — `setInterval(paint,700); window.addEventListener('resize',function(){ paint(true); },{passi`
+- `plugin/solid-sound-custom/src/home/patches.js:77` — `setInterval(function () {\n      var st = self.state;\n      if (st.page !== 'home' || st.`
 
 ### 🟡 Скрипты без defer
 - `plugin/solid-sound-custom/src/modules/prices.php:14`
 - `plugin/solid-sound-custom/src/modules/prices.php:15`
 
 ### ⚪ Повторы кода
-- `plugin/solid-sound-custom/src/audio/ss-audio.js:269` = `plugin/solid-sound-custom/src/custom.php:3361`
+- `plugin/solid-sound-custom/src/audio/ss-audio.js:269` = `plugin/solid-sound-custom/src/custom.php:3374`
 - `plugin/solid-sound-custom/src/modules/forum.php:248` = `plugin/solid-sound-custom/src/modules/forum.php:264`
 - `plugin/solid-sound-custom/src/modules/home-wow.php:239` = `plugin/solid-sound-custom/src/modules/home-wow.php:250`
-- `plugin/solid-sound-custom/src/home/ai-search.js:2` = `plugin/solid-sound-custom/src/ss-global.js:405`
-- `plugin/solid-sound-custom/src/home/ai-search.js:8` = `plugin/solid-sound-custom/src/ss-global.js:411`
-- `plugin/solid-sound-custom/src/home/ai-search.js:18` = `plugin/solid-sound-custom/src/ss-global.js:424`
-- `plugin/solid-sound-custom/src/home/ai-search.js:43` = `plugin/solid-sound-custom/src/ss-global.js:453`
-- `plugin/solid-sound-custom/src/home/ai-search.js:49` = `plugin/solid-sound-custom/src/ss-global.js:459`
-- `plugin/solid-sound-custom/src/home/ai-search.js:55` = `plugin/solid-sound-custom/src/ss-global.js:465`
-- `plugin/solid-sound-custom/src/home/ai-search.js:61` = `plugin/solid-sound-custom/src/ss-global.js:471`
-- `plugin/solid-sound-custom/src/home/ai-search.js:67` = `plugin/solid-sound-custom/src/ss-global.js:477`
-- `plugin/solid-sound-custom/src/home/ai-search.js:73` = `plugin/solid-sound-custom/src/ss-global.js:483`
-- `plugin/solid-sound-custom/src/home/ai-search.js:87` = `plugin/solid-sound-custom/src/ss-global.js:497`
-- `plugin/solid-sound-custom/src/home/ai-search.js:96` = `plugin/solid-sound-custom/src/ss-global.js:506`
-- `plugin/solid-sound-custom/src/home/ai-search.js:102` = `plugin/solid-sound-custom/src/ss-global.js:512`
-- … и ещё 11
+- `plugin/solid-sound-custom/src/modules/speed-diet.php:33` = `plugin/solid-sound-custom/src/modules/speed-diet.php:51`
+- `plugin/solid-sound-custom/src/home/ai-search.js:2` = `plugin/solid-sound-custom/src/ss-global.js:416`
+- `plugin/solid-sound-custom/src/home/ai-search.js:8` = `plugin/solid-sound-custom/src/ss-global.js:422`
+- `plugin/solid-sound-custom/src/home/ai-search.js:18` = `plugin/solid-sound-custom/src/ss-global.js:435`
+- `plugin/solid-sound-custom/src/home/ai-search.js:43` = `plugin/solid-sound-custom/src/ss-global.js:464`
+- `plugin/solid-sound-custom/src/home/ai-search.js:49` = `plugin/solid-sound-custom/src/ss-global.js:470`
+- `plugin/solid-sound-custom/src/home/ai-search.js:55` = `plugin/solid-sound-custom/src/ss-global.js:476`
+- `plugin/solid-sound-custom/src/home/ai-search.js:61` = `plugin/solid-sound-custom/src/ss-global.js:482`
+- `plugin/solid-sound-custom/src/home/ai-search.js:67` = `plugin/solid-sound-custom/src/ss-global.js:488`
+- `plugin/solid-sound-custom/src/home/ai-search.js:73` = `plugin/solid-sound-custom/src/ss-global.js:494`
+- `plugin/solid-sound-custom/src/home/ai-search.js:87` = `plugin/solid-sound-custom/src/ss-global.js:508`
+- `plugin/solid-sound-custom/src/home/ai-search.js:96` = `plugin/solid-sound-custom/src/ss-global.js:517`
+- … и ещё 12
 
 ### Самые большие файлы
 | Файл | КБ | Строк |
 |---|---|---|
-| `plugin/solid-sound-custom/src/custom.php` | 663 | 7045 |
+| `plugin/solid-sound-custom/src/custom.php` | 678 | 7070 |
 | `plugin/solid-sound-custom/src/home/app.template.html` | 130 | 1139 |
-| `plugin/solid-sound-custom/src/modules/i18n-dict-fr.php` | 121 | 1262 |
-| `plugin/solid-sound-custom/src/modules/i18n-dict-de.php` | 118 | 1282 |
-| `plugin/solid-sound-custom/src/modules/i18n-dict-es.php` | 118 | 1262 |
+| `plugin/solid-sound-custom/src/modules/i18n-dict-fr.php` | 122 | 1265 |
+| `plugin/solid-sound-custom/src/modules/i18n-dict-de.php` | 119 | 1285 |
+| `plugin/solid-sound-custom/src/modules/i18n-dict-es.php` | 119 | 1265 |
 | `plugin/solid-sound-custom/src/modules/home-wow.php` | 105 | 832 |
-| `plugin/solid-sound-custom/src/ss-global.js` | 74 | 645 |
-| `plugin/solid-sound-custom/src/modules/services-prices-html.php` | 69 | 33 |
+| `plugin/solid-sound-custom/src/ss-global.js` | 75 | 656 |
+| `plugin/solid-sound-custom/src/modules/files-first.php` | 69 | 435 |
 
 ---
 
@@ -144,43 +133,41 @@
 
 | Шаг | Время | Итог |
 |---|---|---|
-| Главная | 5.6 с | ✅  |
-| Каталог | 4.2 с | ✅ первый товар: /product/time-goes-fast-documentary-piano/ |
-| Страница товара | 3.1 с | ✅ Time Goes Fast Documentary Piano – Cinematic Royalty-Free Mu |
-| Добавить в корзину | 3.7 с | ✅ товар добавлен за 3.6 с ⚠️ медленно (покупатель видит паузу) |
-| Корзина | 5.9 с | ✅ товаров: 1, итого €15.00 |
-| Оформление (форма видна) | 2.2 с | ✅ есть блок оплаты, быстрые кнопки оплаты есть. Саму оплату робот не делает — проходит ли она, видно только по реальному заказу |
+| Главная | 2.9 с | ✅  |
+| Каталог | 2.1 с | ✅ первый товар: /product/time-goes-fast-documentary-piano/ |
+| Страница товара | 1.8 с | ✅ Time Goes Fast Documentary Piano – Cinematic Royalty-Free Mu |
+| Добавить в корзину | 2.2 с | ✅ товар добавлен за 2.1 с |
+| Корзина | 4.5 с | ✅ товаров: 1, итого €15.00 |
+| Оформление (форма видна) | 2.0 с | ✅ есть блок оплаты, быстрые кнопки оплаты есть. Саму оплату робот не делает — проходит ли она, видно только по реальному заказу |
 
 **Samsung A31** — ✅ весь путь пройден
 
 | Шаг | Время | Итог |
 |---|---|---|
-| Главная | 5.0 с | ✅  |
-| Каталог | 4.4 с | ✅ первый товар: /product/time-goes-fast-documentary-piano/ |
-| Страница товара | 6.8 с | ✅ Time Goes Fast Documentary Piano – Cinematic Royalty-Free Mu |
-| Добавить в корзину | 6.9 с | ✅ товар добавлен за 6.8 с ⚠️ медленно (покупатель видит паузу) |
-| Корзина | 6.3 с | ✅ товаров: 1, итого €15.00 |
-| Оформление (форма видна) | 6.2 с | ✅ есть блок оплаты, быстрые кнопки оплаты есть. Саму оплату робот не делает — проходит ли она, видно только по реальному заказу |
+| Главная | 1.6 с | ✅  |
+| Каталог | 1.0 с | ✅ первый товар: /product/time-goes-fast-documentary-piano/ |
+| Страница товара | 0.5 с | ✅ Time Goes Fast Documentary Piano – Cinematic Royalty-Free Mu |
+| Добавить в корзину | 2.4 с | ✅ товар добавлен за 2.4 с |
+| Корзина | 4.5 с | ✅ товаров: 1, итого €15.00 |
+| Оформление (форма видна) | 2.1 с | ✅ есть блок оплаты, быстрые кнопки оплаты есть. Саму оплату робот не делает — проходит ли она, видно только по реальному заказу |
 
 
 ---
 
 ## 💶 Цены: одна цена везде
 
-Товаров: **8**, со скидкой в магазине: **7**, с расхождениями: **0**.
-
-🔴 Акция закончилась 30.11, а у 7 товаров всё ещё скидка.
+Товаров: **8**, со скидкой в магазине: **0**, с расхождениями: **0**.
 
 | Товар | Обычная | Магазин | Google | На странице | Что не так |
 |---|---|---|---|---|---|
 | [Time Goes Fast Documentary Piano](https://solid-sound.net/product/time-goes-fast-documentary-piano/) | 15 | 15 | 15 | 15 | ✅ |
-| [Melodic Techno Presets](https://solid-sound.net/product/melodic-techno-presets/) | 9 | 4.5 | 4.5 | 4.5 | ✅ |
-| [Pitch](https://solid-sound.net/product/pitch/) | 24 | 12 | 12 | 12 | ✅ |
-| [Mutualism](https://solid-sound.net/product/mutualism/) | 24 | 12 | 12 | 12 | ✅ |
-| [Intricate](https://solid-sound.net/product/intricate/) | 24 | 12 | 12 | 12 | ✅ |
-| [Infinity](https://solid-sound.net/product/infinity/) | 24 | 12 | 12 | 12 | ✅ |
-| [Kratos](https://solid-sound.net/product/kratos/) | 24 | 12 | 12 | 12 | ✅ |
-| [Protos](https://solid-sound.net/product/protos/) | 24 | 12 | 12 | 12 | ✅ |
+| [Melodic Techno Presets](https://solid-sound.net/product/melodic-techno-presets/) | 9 | 9 | 9 | 9 | ✅ |
+| [Pitch](https://solid-sound.net/product/pitch/) | 24 | 24 | 24 | 24 | ✅ |
+| [Mutualism](https://solid-sound.net/product/mutualism/) | 24 | 24 | 24 | 24 | ✅ |
+| [Intricate](https://solid-sound.net/product/intricate/) | 24 | 24 | 24 | 24 | ✅ |
+| [Infinity](https://solid-sound.net/product/infinity/) | 24 | 24 | 24 | 24 | ✅ |
+| [Kratos](https://solid-sound.net/product/kratos/) | 24 | 24 | 24 | 24 | ✅ |
+| [Protos](https://solid-sound.net/product/protos/) | 24 | 24 | 24 | 24 | ✅ |
 
 ---
 
@@ -203,9 +190,9 @@
 
 ## 🔎 SEO: полная проверка глазами Google
 
-Страниц обойдено: **688** (из карты сайта 152 + найдены по ссылкам). Картинок проверено: 120. 🔴 1 · 🟠 62 · 🟡 84 · ⚪ 293
+Страниц обойдено: **693** (из карты сайта 156 + найдены по ссылкам). Картинок проверено: 120. 🔴 1 · 🟠 62 · 🟡 85 · ⚪ 297
 
-robots.txt: ✅ (карта сайта указана) · карта сайта: ✅ 152 адресов · языки в hreflang: de, en, es, fr, it, pt, uk, x-default
+robots.txt: ✅ (карта сайта указана) · карта сайта: ✅ 156 адресов · языки в hreflang: de, en, es, fr, it, pt, uk, x-default
 
 ### Проблемы на страницах
 
@@ -214,12 +201,12 @@ robots.txt: ✅ (карта сайта указана) · карта сайта:
 | 🔴 | закрыта от Google (noindex), а стоит в карте сайта | 1 | /en/cancel-order/ |
 | 🟠 | нет в карте сайта (Google найдёт её позже или не найдёт) | 42 | /en/why-solid-sound/, /en/get-heard/, /studio-calculator/, /de/all-products/, /de/services-prices/, /de/faq/, /de/terms/, /de/refund_returns/ … |
 | 🟠 | canonical указывает на другую страницу | 19 | /en/community/say-hi/, /en/community/main-forum/, /en/community/main-forum/ideas-suggestions/, /en/community/rate-my-track/, /en/community/ableton-help/, /en/community/sound-design-presets/, /en/community/collabs-vocals/, /en/community/releasing-promo/ … |
-| 🟡 | мало текста (151 слов) — «тонкая» страница | 37 | /en/contacts/, /en/presets/, /en/music/, /en/prices/, /en/free/, /en/legal-notice/, /ua/presety/, /ua/muzyka/ … |
-| 🟡 | нет ссылок на языковые версии (hreflang) | 25 | /en/forum/, /en/prices/, /en/wiki/how-much-do-djs-get-paid/, /en/wiki/how-to-promote-yourself-as-a-dj/, /en/wiki/how-to-get-booked-as-a-dj/, /en/wiki/how-much-does-mixing-and-mastering-cost/, /en/wiki/techno-rumble-kick-ableton/, /en/wiki/how-loud-should-techno-master-be/ … |
+| 🟡 | мало текста (151 слов) — «тонкая» страница | 34 | /en/contacts/, /en/presets/, /en/music/, /en/prices/, /en/free/, /en/legal-notice/, /ua/presety/, /ua/muzyka/ … |
+| 🟡 | нет ссылок на языковые версии (hreflang) | 29 | /en/forum/, /en/prices/, /en/wiki/how-much-do-djs-get-paid/, /en/wiki/how-to-promote-yourself-as-a-dj/, /en/wiki/how-to-get-booked-as-a-dj/, /en/wiki/how-much-does-mixing-and-mastering-cost/, /en/wiki/techno-rumble-kick-ableton/, /en/wiki/how-loud-should-techno-master-be/ … |
 | 🟡 | сирота | 14 | /en/prices/, /en/sitemap/, /ua/kontakty/, /ua/wiki-ua/, /de/kontakt/, /de/wiki-de/, /fr/contact/, /fr/wiki-fr/ … |
 | 🟡 | FAQ без разметки FAQPage (вопросы могут показываться прямо в Google) | 4 | /en/faq/, /de/faq/, /fr/faq/, /es/faq/ |
 | 🟡 | описание короткое (12 зн.) | 3 | /en/community/recent/, /en/community/tags/, /en/community/ |
-| ⚪ | картинок без размеров (width/height) | 215 | /en/all-products/, /en/privacy-policy/, /en/refund_returns/, /en/license/, /en/contacts/, /en/faq/, /en/templates/, /en/presets/ … |
+| ⚪ | картинок без размеров (width/height) | 219 | /en/all-products/, /en/privacy-policy/, /en/refund_returns/, /en/license/, /en/contacts/, /en/faq/, /en/templates/, /en/presets/ … |
 | ⚪ | товар без рейтинга (звёзды появятся с отзывами) | 56 | /product/protos/, /ua/product/protos/, /de/product/protos/, /fr/product/protos/, /pt/product/protos/, /es/product/protos/, /it/product/protos/, /product/kratos/ … |
 | ⚪ | нет хлебных крошек (BreadcrumbList) | 22 | /en/forum/, /en/why-solid-sound/, /en/get-heard/, /en/community/say-hi/, /en/community/main-forum/, /en/community/main-forum/ideas-suggestions/, /en/community/rate-my-track/, /en/community/ableton-help/ … |
 
@@ -272,7 +259,7 @@ robots.txt: ✅ (карта сайта указана) · карта сайта:
 
 ### Картинки
 - Тяжелее 250 КБ: **0**
-- JPEG/PNG больше 60 КБ (в WebP были бы в 2–3 раза легче): **34**
+- JPEG/PNG больше 60 КБ (в WebP были бы в 2–3 раза легче): **36**
 
 ### Один заголовок на нескольких страницах
 - «Privacy Policy / Solid Sound» — /en/privacy-policy/, /de/privacy-policy/, /fr/privacy-policy/, /es/privacy-policy/
@@ -308,17 +295,16 @@ _Что видит сам Google (индекс, запросы, позиции, 
 
 ## ✍️ Тексты: опечатки и ошибки (английский)
 
-Проверено: 12 страниц и 8 описаний товаров. Возможных ошибок: **27**.
+Проверено: 12 страниц и 8 описаний товаров. Возможных ошибок: **28**.
 
 | Слово | Что не так | Как исправить | Где | Фрагмент |
 |---|---|---|---|---|
 | kbps | Spelling mistake | KBS / KBP | /en/services-prices/, товар «Infinity», товар «Protos» | …WAV 24-bit 44.1 kHz + MP3 320 kbps ✓ Optional extras Stems +10 €… |
-|  and | Use a comma before ‘and’ if it connects two independent clauses (unless they are closely connected and short). | , and | /en/faq/, /en/terms/ | …or Operator) Please contact us and we’ll try to solve this issue… |
+|  and | Use a comma before ‘and’ if it connects two independent clauses (unless they are closely connected and short). | , and | /en/faq/, /en/sell/, /en/terms/ | …or Operator) Please contact us and we’ll try to solve this issue… |
 | royalty free | Compound | royalty-free | /en/all-products/, /en/faq/ | …eton live project dark techno royalty free positive #Pitch #Techno #Pres… |
 | low end | Did you mean the adjective “high-end” (spelled with a hyphen)? | high-end | /en/services-prices/, товар «Pitch» | …Mud and rumble removed, tight low end Real messages from clients An… |
 | Anouch Anouch | Word repetition | Anouch | /en/services-prices/ | …nd Real messages from clients Anouch Anouch Marco L. Marco L. Marco L. Ma… |
 | package Package | Word repetition | package | /en/services-prices/ | …x Ultra from 450€ Label-ready package Package Versions Radio edit What is i… |
-| books | Possible agreement error | book | /en/get-heard/, /en/wiki/ | …ed at clubs and festivals Who books, when they book, and the mess… |
 | Sølid | Spelling mistake | Solid / Slid | /en/terms/, /en/legal-notice/ | …olid-sound.net is operated by Sølid Søund Studio, Cannes, France … |
 | Søund | Spelling mistake | Sound | /en/terms/, /en/legal-notice/ | …ound.net is operated by Sølid Søund Studio, Cannes, France (detai… |
 | fxp | Spelling mistake | FDP / FP | товар «Melodic Techno Presets» | …ck contains 4 Serum presets (.fxp) designed for melodic techno:… |
@@ -338,14 +324,16 @@ _Что видит сам Google (индекс, запросы, позиции, 
 | me | Consider adding a comma here to clarify the structure of the sentence. | me, | /en/sell/ | …ucts — please upload them for me I have 5+ products — please u… |
 | Solid Sound Solid Sound | Duplicated phrase | Solid Sound | /en/get-heard/ | …by Club & Festival Managers / Solid Sound Solid Sound · Artist support Get your set… |
 | Mixcloud | Spelling mistake | Mix cloud | /en/get-heard/ | …. 1 Send one link SoundCloud, Mixcloud, YouTube or a private downloa… |
+| books | Possible agreement error | book | /en/get-heard/ | …ed at clubs and festivals Who books, when they book, and the mess… |
 | licence | Possible spelling mistake. ‘licence’ is British English. | license | /en/terms/ | …License Agreement . You buy a licence to use the content, not owner… |
+| dBTP | Spelling mistake | DTP / BTP | /en/wiki/ | …6 LUFS for club, true peak −1 dBTP.… 4 min read · Read → Mixing … |
 
 
 ---
 
 ## ♿ Доступность (контраст, подписи, клавиатура)
 
-Проверено страниц: **18** (9 адресов × компьютер и A31). Правил нарушено: 🔴 2 · 🟠 4 · 🟡 1 · ⚪ 1
+Проверено страниц: **18** (9 адресов × компьютер и A31). Правил нарушено: 🔴 2 · 🟠 4 · 🟡 0 · ⚪ 1
 
 | | Что не так | Элементов | Страниц | Пример (где искать) |
 |---|---|---|---|---|
@@ -355,7 +343,6 @@ _Что видит сам Google (индекс, запросы, позиции, 
 | 🟠 | кнопка внутри кнопки/ссылки | 4 | 4 | `.ssw-match[role="button"]` |
 | 🟠 | прокручиваемый блок недоступен с клавиатуры | 4 | 2 | `ol[data-dc-tpl="691"]` |
 | 🟠 | Links must be distinguishable without relying on color | 2 | 2 | `.muted > a` |
-| 🟡 | часть текста вне разметки областей | 90 | 18 | `.p-b` |
 | ⚪ | Table header text should not be empty | 2 | 2 | `#pr-mixing > .pr-tw > table > tfoot > tr > .pr-f` |
 
 ---
@@ -383,7 +370,7 @@ _Что видит сам Google (индекс, запросы, позиции, 
 - 🟠 xmlrpc.php включён — через него подбирают пароли (если Jetpack не нужен — выключить)
 - 🟡 нет заголовка X-Content-Type-Options
 - 🟡 нет заголовка защита от встраивания в чужой сайт (X-Frame-Options)
-- 🟡 на странице видна версия WordPress 7.1.5
+- 🟡 на странице видна версия WordPress 7.2
 - ⚪ нет заголовка Referrer-Policy
 - ⚪ нет заголовка Content-Security-Policy
 - ⚪ нет заголовка Permissions-Policy
@@ -409,38 +396,38 @@ _Что видит сам Google (индекс, запросы, позиции, 
 
 ## 🩺 Здоровье: файлы, база, магазин, внешние сервисы
 
-Проверено на сервере за 15.3 с, WordPress 7.1.5.
+Проверено на сервере за 17.2 с, WordPress 7.2.
 
 ### Подмена файлов (признаки взлома)
 
-✅ Ядро WordPress: все 3783 файлов совпадают с оригиналом
-✅ Плагины с wordpress.org (18): файлы совпадают с оригиналом
+✅ Ядро WordPress: все 4127 файлов совпадают с оригиналом
+✅ Плагины с wordpress.org (19): файлы совпадают с оригиналом
 ⚪ Не проверены (платные/не с wordpress.org): Ultimate_VC_Addons, js_composer, us-core
 ✅ В загрузках нет чужих PHP-файлов (1 известный файл плагина Ultimate Addons — шрифты иконок)
 
 ### База данных
 
-Размер **70.7 МБ**, таблиц 149. Самые большие: posts 30.8 МБ, usermeta 6.9 МБ, options 6.3 МБ, mwai_mcp_changes 5.5 МБ, actionscheduler_actions 5.1 МБ.
+Размер **71.3 МБ**, таблиц 149. Самые большие: posts 31.1 МБ, usermeta 6.7 МБ, mwai_mcp_changes 6.5 МБ, options 5.6 МБ, actionscheduler_actions 4.8 МБ.
 
 | | Что | Сколько |
 |---|---|---|
-| ✅ | Автозагрузка (грузится на КАЖДОЙ странице) | 480 КБ (норма до ~500) |
-| ✅ | Ревизии страниц | 1400 |
-| ✅ | Пустые черновики | 0 |
+| ✅ | Автозагрузка (грузится на КАЖДОЙ странице) | 484 КБ (норма до ~500) |
+| ✅ | Ревизии страниц | 1413 |
+| ✅ | Пустые черновики | 1 |
 | ✅ | В корзине | 2 |
-| ✅ | Просроченные временные записи | 275 из 2133 |
+| ✅ | Просроченные временные записи | 484 из 3119 |
 | ✅ | Мусорные поля без записей | 1 |
 | ✅ | Спам/удалённые комментарии | 2 |
-| ✅ | Старые фоновые задачи (Action Scheduler) | 8184 |
-| ✅ | Упавшие фоновые задачи | 23 |
+| ✅ | Старые фоновые задачи (Action Scheduler) | 8518 |
+| ✅ | Упавшие фоновые задачи | 25 |
 | ✅ | Фоновые задачи, застрявшие >1 ч | 0 |
 | ✅ | Просроченные задания WP-Cron | 0 |
-| ✅ | Сессии корзин | 673 |
+| ✅ | Сессии корзин | 1793 |
 
 ### Магазин и отзывы
 
 - Способы оплаты включены: WooPayments (карты, Apple/Google Pay), woocommerce_payments_alipay, woocommerce_payments_bancontact, woocommerce_payments_eps, woocommerce_payments_ideal, woocommerce_payments_multibanco, woocommerce_payments_klarna, woocommerce_payments_p24, woocommerce_payments_wechat_pay, woocommerce_payments_apple_pay, woocommerce_payments_google_pay, woocommerce_payments_amazon_pay, amazon_payments_advanced_express
-- Заказы за 7 дней: оплачено 1, неудачных 0, брошено на оплате 0, отменено 0. Последний оплаченный заказ: 2026-12-01
+- Заказы за 7 дней: оплачено 0, неудачных 0, брошено на оплате 0, отменено 0. Последний оплаченный заказ: 2026-12-01
 - Отзывы: всего 0, новых за неделю 0, ждут проверки **0**; комментарии ждут проверки: 0
 
 ### Внешние сервисы
@@ -459,43 +446,43 @@ _Что видит сам Google (индекс, запросы, позиции, 
 | | Форма | Страница | Итог |
 |---|---|---|---|
 | ✅ | Контакты | /en/contacts/ | полей 5 (видно 5), кнопка есть, защита от спама есть; пустую не отправляет ✅ |
-| ✅ | Бесплатный разбор трека | /en/free-demo-feedback/ | полей 6 (видно 7), кнопка есть, защита от спама есть; пустую не отправляет ✅ |
-| ✅ | Get your set heard | /en/get-heard/ | полей 12 (видно 13), кнопка есть, защита от спама есть; пустую не отправляет ✅ |
-| ✅ | Заявка на услугу (калькулятор) | /studio-calculator/?s=mixing | полей 4 (видно 5), кнопка есть, защита от спама есть; пустую не отправляет ✅ |
-| 🔴 | Эксклюзивная лицензия (товар) | /product/infinity/ | полей 2 (видно 0), кнопка есть, защита от спама есть; поля не видны (форма спрятана в окне? открыть кнопкой) |
+| ✅ | Бесплатный разбор трека | /en/free-demo-feedback/ | полей 6 (видно 6), кнопка есть, защита от спама есть; пустую не отправляет ✅ |
+| ✅ | Get your set heard | /en/get-heard/ | полей 12 (видно 12), кнопка есть, защита от спама есть; пустую не отправляет ✅ |
+| ✅ | Заявка на услугу (калькулятор) | /studio-calculator/?s=mixing | полей 4 (видно 4), кнопка есть, защита от спама есть; пустую не отправляет ✅ |
+| ✅ | Эксклюзивная лицензия (товар) | /product/infinity/ | полей 2 (видно 2), кнопка есть, защита от спама есть; пустую не отправляет ✅ |
 
 ---
 
 ## 🗄 Сервер: что лежит на хостинге и не нужно
 
-Файлов: **14791**, всего **617.8 МБ** (обход остановлен на лимите — показано не всё). Робот только смотрит, ничего не удаляет.
+Файлов: **13746**, всего **624.7 МБ** (обход остановлен на лимите — показано не всё). Робот только смотрит, ничего не удаляет.
 
 | Папка | Размер |
 |---|---|
-| `solid-sound.net/www` | 617.8 МБ |
-| `solid-sound.net/www/wp-content` | 526.9 МБ |
-| `solid-sound.net/www/wp-content/uploads` | 333.5 МБ |
-| `solid-sound.net/www/wp-content/plugins` | 98.4 МБ |
+| `solid-sound.net/www/wp-content/uploads` | 340.9 МБ |
+| `solid-sound.net/www/wp-content` | 340.9 МБ |
+| `solid-sound.net/www` | 340.9 МБ |
+| `solid-sound.net/www_old` | 220.2 МБ |
+| `solid-sound.net/_removed` | 63.7 МБ |
+| `solid-sound.net/www/wp-content/plugins` | 0.0 МБ |
 | `solid-sound.net/www/wp-content/themes` | 0.0 МБ |
 | `solid-sound.net/www/wp-content/cache` | 0.0 МБ |
-| `solid-sound.net/_removed` | 0.0 МБ |
 | `solid-sound.net/landingpt` | 0.0 МБ |
 | `solid-sound.net/post` | 0.0 МБ |
 | `solid-sound.net/ss-paid-files` | 0.0 МБ |
 | `solid-sound.net/ssl` | 0.0 МБ |
 | `solid-sound.net/studio` | 0.0 МБ |
 | `solid-sound.net/templates` | 0.0 МБ |
-| `solid-sound.net/test` | 0.0 МБ |
 
 Загрузки по годам: 
 
-### ⚪ Логи и архивы закрыты от интернета (60): сервер отвечает 403 — опасности нет, место занимают (4.5 МБ)
+### ⚪ Логи и архивы закрыты от интернета (60): сервер отвечает 403 — опасности нет, место занимают (5.7 МБ)
 
 ### 🟡 Копии .htaccess (сервер обычно не отдаёт .ht*, но лучше убрать)
-- `/www/.htaccess.bak`
+- `/_removed/landingpt-2026-11-21/.htaccess.bak`
 
 ### 🟠 Папки старых копий (1)
-- `solid-sound.net/_removed` — 0.0 МБ
+- `solid-sound.net/_removed` — 63.7 МБ
 
 ### Самые большие файлы
 | Файл | Размер |
@@ -504,17 +491,60 @@ _Что видит сам Google (индекс, запросы, позиции, 
 | `solid-sound.net/www/wp-content/uploads/01-After.mp3` | 16.3 МБ |
 | `solid-sound.net/www/wp-content/uploads/02-After.mp3` | 14.1 МБ |
 | `solid-sound.net/www/wp-content/uploads/01-Before.mp3` | 13.6 МБ |
-| `solid-sound.net/www/wp-includes/js/dist/script-modules/vips/worker.min.js` | 12.8 МБ |
 | `solid-sound.net/www/wp-content/uploads/Mixing-Cases-Feeling-Good.mp4` | 8.9 МБ |
 | `solid-sound.net/www/wp-content/uploads/Mixing-Example-AVA-KEDAVRA.mp4.mp4` | 7.9 МБ |
 | `solid-sound.net/www/wp-content/uploads/Example-In-My-Mind.mp4` | 7.8 МБ |
+| `solid-sound.net/www_old/wp-content/themes/Impreza/Addons/revslider.zip` | 7.7 МБ |
 | `solid-sound.net/www/wp-content/uploads/02-Example-Before-After.mp4` | 7.5 МБ |
 | `solid-sound.net/www/wp-content/uploads/01-Example-Before-After.mp4` | 7.5 МБ |
 | `solid-sound.net/www/wp-content/uploads/Intricate_Dark-Techno_128kbps.mp3` | 6.9 МБ |
 | `solid-sound.net/www/wp-content/uploads/melisa_ft_tommo_-_im_alone_2021.mp3` | 6.8 МБ |
 | `solid-sound.net/www/wp-content/uploads/ss-ab-pp-gatnoe.mp4` | 6.6 МБ |
+| `solid-sound.net/www_old/wp-content/themes/Impreza/Addons/js_composer.zip` | 6.5 МБ |
 | `solid-sound.net/www/wp-content/uploads/03-Before.mp3` | 6.5 МБ |
-| `solid-sound.net/www/wp-content/uploads/03-After.mp3` | 6.5 МБ |
 
-⏸ Медиатека не ответила — сравнение загрузок с медиатекой пропущено.
+### 🟡 Загрузки, которых нет в медиатеке (68 файлов, 10.4 МБ)
+Кандидаты на удаление: файл лежит в uploads, но в медиатеке WordPress такого нет. Перед удалением — проверить поиском по сайту.
+
+- `acf-master-1.zip` — 6.1 МБ
+- `0621-Обложка.jpg` — 0.3 МБ
+- `0621-Обложка-e1750602842251.jpg` — 0.3 МБ
+- `vocal-recording-checklist-de-1-pdf.jpg` — 0.2 МБ
+- `vocal-recording-checklist-fr-1-pdf.jpg` — 0.2 МБ
+- `vocal-recording-checklist-it-1-pdf.jpg` — 0.2 МБ
+- `vocal-recording-checklist-pt-1-pdf.jpg` — 0.2 МБ
+- `vocal-recording-checklist-ua-1-pdf.jpg` — 0.2 МБ
+- `vocal-recording-checklist-es-1-pdf.jpg` — 0.2 МБ
+- `0621-Обложка-e1750602842251-1200x896.jpg` — 0.2 МБ
+- `vocal-recording-checklist-en-1-pdf.jpg` — 0.2 МБ
+- `0621-Обложка-1200x675.jpg` — 0.1 МБ
+- `vocal-recording-checklist-de-1-pdf-848x1200.jpg` — 0.1 МБ
+- `vocal-recording-checklist-fr-1-pdf-848x1200.jpg` — 0.1 МБ
+- `vocal-recording-checklist-ua-1-pdf-848x1200.jpg` — 0.1 МБ
+- `vocal-recording-checklist-it-1-pdf-848x1200.jpg` — 0.1 МБ
+- `vocal-recording-checklist-pt-1-pdf-848x1200.jpg` — 0.1 МБ
+- `vocal-recording-checklist-es-1-pdf-848x1200.jpg` — 0.1 МБ
+- `0621-Обложка-e1755550985382.jpg` — 0.1 МБ
+- `vocal-recording-checklist-en-1-pdf-848x1200.jpg` — 0.1 МБ
+- `0621-Обложка-e1750602842251-600x448.jpg` — 0.1 МБ
+- `Монтажная-область-0_3-400x164.png` — 0.1 МБ
+- `vocal-recording-checklist-fr-1-pdf-424x600.jpg` — 0.0 МБ
+- `vocal-recording-checklist-de-1-pdf-424x600.jpg` — 0.0 МБ
+- `vocal-recording-checklist-it-1-pdf-424x600.jpg` — 0.0 МБ
+- `Монтажная-область-0_3.png` — 0.0 МБ
+- `0621-Обложка-600x338.jpg` — 0.0 МБ
+- `vocal-recording-checklist-pt-1-pdf-424x600.jpg` — 0.0 МБ
+- `vocal-recording-checklist-ua-1-pdf-424x600.jpg` — 0.0 МБ
+- `vocal-recording-checklist-es-1-pdf-424x600.jpg` — 0.0 МБ
+- `Монтажная-область-0_3-400x167.png` — 0.0 МБ
+- `vocal-recording-checklist-en-1-pdf-424x600.jpg` — 0.0 МБ
+- `0621-Обложка-e1750602842251-400x400.jpg` — 0.0 МБ
+- `0621-Обложка-400x400.jpg` — 0.0 МБ
+- `0621-Обложка-e1750602842251-400x299.jpg` — 0.0 МБ
+- `kc-lights-ableton-remake-300x300.jpg` — 0.0 МБ
+- `0621-Обложка-400x225.jpg` — 0.0 МБ
+- `Монтажная-область-0_3-200x82.png` — 0.0 МБ
+- `Монтажная-область-0_3-150x150.png` — 0.0 МБ
+- `Монтажная-область-0_3-180x74.png` — 0.0 МБ
+- … и ещё 28
 

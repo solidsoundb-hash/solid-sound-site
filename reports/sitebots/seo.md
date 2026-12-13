@@ -1,8 +1,8 @@
 ## 🔎 SEO: полная проверка глазами Google
 
-Страниц обойдено: **688** (из карты сайта 152 + найдены по ссылкам). Картинок проверено: 120. 🔴 1 · 🟠 62 · 🟡 84 · ⚪ 293
+Страниц обойдено: **693** (из карты сайта 156 + найдены по ссылкам). Картинок проверено: 120. 🔴 1 · 🟠 62 · 🟡 85 · ⚪ 297
 
-robots.txt: ✅ (карта сайта указана) · карта сайта: ✅ 152 адресов · языки в hreflang: de, en, es, fr, it, pt, uk, x-default
+robots.txt: ✅ (карта сайта указана) · карта сайта: ✅ 156 адресов · языки в hreflang: de, en, es, fr, it, pt, uk, x-default
 
 ### Проблемы на страницах
 
@@ -11,12 +11,12 @@ robots.txt: ✅ (карта сайта указана) · карта сайта:
 | 🔴 | закрыта от Google (noindex), а стоит в карте сайта | 1 | /en/cancel-order/ |
 | 🟠 | нет в карте сайта (Google найдёт её позже или не найдёт) | 42 | /en/why-solid-sound/, /en/get-heard/, /studio-calculator/, /de/all-products/, /de/services-prices/, /de/faq/, /de/terms/, /de/refund_returns/ … |
 | 🟠 | canonical указывает на другую страницу | 19 | /en/community/say-hi/, /en/community/main-forum/, /en/community/main-forum/ideas-suggestions/, /en/community/rate-my-track/, /en/community/ableton-help/, /en/community/sound-design-presets/, /en/community/collabs-vocals/, /en/community/releasing-promo/ … |
-| 🟡 | мало текста (151 слов) — «тонкая» страница | 37 | /en/contacts/, /en/presets/, /en/music/, /en/prices/, /en/free/, /en/legal-notice/, /ua/presety/, /ua/muzyka/ … |
-| 🟡 | нет ссылок на языковые версии (hreflang) | 25 | /en/forum/, /en/prices/, /en/wiki/how-much-do-djs-get-paid/, /en/wiki/how-to-promote-yourself-as-a-dj/, /en/wiki/how-to-get-booked-as-a-dj/, /en/wiki/how-much-does-mixing-and-mastering-cost/, /en/wiki/techno-rumble-kick-ableton/, /en/wiki/how-loud-should-techno-master-be/ … |
+| 🟡 | мало текста (151 слов) — «тонкая» страница | 34 | /en/contacts/, /en/presets/, /en/music/, /en/prices/, /en/free/, /en/legal-notice/, /ua/presety/, /ua/muzyka/ … |
+| 🟡 | нет ссылок на языковые версии (hreflang) | 29 | /en/forum/, /en/prices/, /en/wiki/how-much-do-djs-get-paid/, /en/wiki/how-to-promote-yourself-as-a-dj/, /en/wiki/how-to-get-booked-as-a-dj/, /en/wiki/how-much-does-mixing-and-mastering-cost/, /en/wiki/techno-rumble-kick-ableton/, /en/wiki/how-loud-should-techno-master-be/ … |
 | 🟡 | сирота | 14 | /en/prices/, /en/sitemap/, /ua/kontakty/, /ua/wiki-ua/, /de/kontakt/, /de/wiki-de/, /fr/contact/, /fr/wiki-fr/ … |
 | 🟡 | FAQ без разметки FAQPage (вопросы могут показываться прямо в Google) | 4 | /en/faq/, /de/faq/, /fr/faq/, /es/faq/ |
 | 🟡 | описание короткое (12 зн.) | 3 | /en/community/recent/, /en/community/tags/, /en/community/ |
-| ⚪ | картинок без размеров (width/height) | 215 | /en/all-products/, /en/privacy-policy/, /en/refund_returns/, /en/license/, /en/contacts/, /en/faq/, /en/templates/, /en/presets/ … |
+| ⚪ | картинок без размеров (width/height) | 219 | /en/all-products/, /en/privacy-policy/, /en/refund_returns/, /en/license/, /en/contacts/, /en/faq/, /en/templates/, /en/presets/ … |
 | ⚪ | товар без рейтинга (звёзды появятся с отзывами) | 56 | /product/protos/, /ua/product/protos/, /de/product/protos/, /fr/product/protos/, /pt/product/protos/, /es/product/protos/, /it/product/protos/, /product/kratos/ … |
 | ⚪ | нет хлебных крошек (BreadcrumbList) | 22 | /en/forum/, /en/why-solid-sound/, /en/get-heard/, /en/community/say-hi/, /en/community/main-forum/, /en/community/main-forum/ideas-suggestions/, /en/community/rate-my-track/, /en/community/ableton-help/ … |
 
@@ -69,7 +69,7 @@ robots.txt: ✅ (карта сайта указана) · карта сайта:
 
 ### Картинки
 - Тяжелее 250 КБ: **0**
-- JPEG/PNG больше 60 КБ (в WebP были бы в 2–3 раза легче): **34**
+- JPEG/PNG больше 60 КБ (в WebP были бы в 2–3 раза легче): **36**
 
 ### Один заголовок на нескольких страницах
 - «Privacy Policy / Solid Sound» — /en/privacy-policy/, /de/privacy-policy/, /fr/privacy-policy/, /es/privacy-policy/

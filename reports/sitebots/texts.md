@@ -1,16 +1,15 @@
 ## ✍️ Тексты: опечатки и ошибки (английский)
 
-Проверено: 12 страниц и 8 описаний товаров. Возможных ошибок: **27**.
+Проверено: 12 страниц и 8 описаний товаров. Возможных ошибок: **28**.
 
 | Слово | Что не так | Как исправить | Где | Фрагмент |
 |---|---|---|---|---|
 | kbps | Spelling mistake | KBS / KBP | /en/services-prices/, товар «Infinity», товар «Protos» | …WAV 24-bit 44.1 kHz + MP3 320 kbps ✓ Optional extras Stems +10 €… |
-|  and | Use a comma before ‘and’ if it connects two independent clauses (unless they are closely connected and short). | , and | /en/faq/, /en/terms/ | …or Operator) Please contact us and we’ll try to solve this issue… |
+|  and | Use a comma before ‘and’ if it connects two independent clauses (unless they are closely connected and short). | , and | /en/faq/, /en/sell/, /en/terms/ | …or Operator) Please contact us and we’ll try to solve this issue… |
 | royalty free | Compound | royalty-free | /en/all-products/, /en/faq/ | …eton live project dark techno royalty free positive #Pitch #Techno #Pres… |
 | low end | Did you mean the adjective “high-end” (spelled with a hyphen)? | high-end | /en/services-prices/, товар «Pitch» | …Mud and rumble removed, tight low end Real messages from clients An… |
 | Anouch Anouch | Word repetition | Anouch | /en/services-prices/ | …nd Real messages from clients Anouch Anouch Marco L. Marco L. Marco L. Ma… |
 | package Package | Word repetition | package | /en/services-prices/ | …x Ultra from 450€ Label-ready package Package Versions Radio edit What is i… |
-| books | Possible agreement error | book | /en/get-heard/, /en/wiki/ | …ed at clubs and festivals Who books, when they book, and the mess… |
 | Sølid | Spelling mistake | Solid / Slid | /en/terms/, /en/legal-notice/ | …olid-sound.net is operated by Sølid Søund Studio, Cannes, France … |
 | Søund | Spelling mistake | Sound | /en/terms/, /en/legal-notice/ | …ound.net is operated by Sølid Søund Studio, Cannes, France (detai… |
 | fxp | Spelling mistake | FDP / FP | товар «Melodic Techno Presets» | …ck contains 4 Serum presets (.fxp) designed for melodic techno:… |
@@ -30,5 +29,7 @@
 | me | Consider adding a comma here to clarify the structure of the sentence. | me, | /en/sell/ | …ucts — please upload them for me I have 5+ products — please u… |
 | Solid Sound Solid Sound | Duplicated phrase | Solid Sound | /en/get-heard/ | …by Club & Festival Managers / Solid Sound Solid Sound · Artist support Get your set… |
 | Mixcloud | Spelling mistake | Mix cloud | /en/get-heard/ | …. 1 Send one link SoundCloud, Mixcloud, YouTube or a private downloa… |
+| books | Possible agreement error | book | /en/get-heard/ | …ed at clubs and festivals Who books, when they book, and the mess… |
 | licence | Possible spelling mistake. ‘licence’ is British English. | license | /en/terms/ | …License Agreement . You buy a licence to use the content, not owner… |
+| dBTP | Spelling mistake | DTP / BTP | /en/wiki/ | …6 LUFS for club, true peak −1 dBTP.… 4 min read · Read → Mixing … |
 
