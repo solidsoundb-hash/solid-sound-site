@@ -30,14 +30,14 @@
    "p": 2,
    "cmp": 0
   },
-  "trance-uplifting-drop-template": {
-   "t": "TRANCE UPLIFTING DROP TEMPLATE",
-   "p": 2,
-   "cmp": 0
-  },
   "melodic-techno-collection": {
    "t": "Melodic Techno Collection",
    "p": 8,
+   "cmp": 0
+  },
+  "trance-uplifting-drop-template": {
+   "t": "TRANCE UPLIFTING DROP TEMPLATE",
+   "p": 2,
    "cmp": 0
   },
   "future-bass": {
@@ -85,6 +85,11 @@
    "p": 2,
    "cmp": 0
   },
+  "melodic-dubstep-ableton-template-stems-midi": {
+   "t": "Melodic Dubstep Ableton Template, Stems, MIDI",
+   "p": 2,
+   "cmp": 0
+  },
   "michael-bibi-endor-inspired-tech-house-track": {
    "t": "Michael Bibi / Endor inspired Tech House track",
    "p": 15,
@@ -105,9 +110,9 @@
    "p": 2,
    "cmp": 0
   },
-  "melodic-dubstep-ableton-template-stems-midi": {
-   "t": "Melodic Dubstep Ableton Template, Stems, MIDI",
-   "p": 2,
+  "wheats-detlef-ableton-template": {
+   "t": "WHEATS / DETLEF Ableton Template",
+   "p": 15,
    "cmp": 0
   },
   "fallon-hellbent-inspired-latin-tech-house-template": {
@@ -128,11 +133,6 @@
   "pop-tropical-house": {
    "t": "POP TROPICAL HOUSE",
    "p": 2,
-   "cmp": 0
-  },
-  "wheats-detlef-ableton-template": {
-   "t": "WHEATS / DETLEF Ableton Template",
-   "p": 15,
    "cmp": 0
   },
   "slap-house-brazillian-bass-drop-template": {
@@ -1539,6 +1539,216 @@
   }
  },
  "Cymatics": {
+  "vomit-serum-vol-2-yt": {
+   "t": "Vomit for Serum Vol. 2 - YT",
+   "p": 3,
+   "cmp": 0
+  },
+  "vomit-xfer-serum-yt": {
+   "t": "Vomit for XFER Serum - YT",
+   "p": 3,
+   "cmp": 0
+  },
+  "vibes-for-xfer-serum": {
+   "t": "Vibes for XFER Serum",
+   "p": 67,
+   "cmp": 0
+  },
+  "ultimate-serum-collection": {
+   "t": "Ultimate Serum Collection",
+   "p": 400,
+   "cmp": 0
+  },
+  "serum-toolkit": {
+   "t": "Serum <br/>Toolkit",
+   "p": 0,
+   "cmp": 35
+  },
+  "supernova-for-xfer-serum-dubstep": {
+   "t": "Supernova for Xfer Serum (Dubstep)",
+   "p": 15,
+   "cmp": 0
+  },
+  "spirits-for-serum": {
+   "t": "Spirits for Serum",
+   "p": 1,
+   "cmp": 0
+  },
+  "spectrum-serum-presets": {
+   "t": "Spectrum - Serum Presets",
+   "p": 47,
+   "cmp": 0
+  },
+  "slugs-vol-1": {
+   "t": "Slugs Vol. 1 for XFER Serum",
+   "p": 37,
+   "cmp": 0
+  },
+  "sintra-plucks-serum-spring-sale": {
+   "t": "Sintra Plucks for Serum - Spring Sale",
+   "p": 7,
+   "cmp": 0
+  },
+  "screech-for-xfer-serum-hardstyle": {
+   "t": "Screech for Xfer Serum (Hardstyle)",
+   "p": 15,
+   "cmp": 0
+  },
+  "onyx-for-xfer-serum": {
+   "t": "ONYX For Xfer Serum",
+   "p": 30,
+   "cmp": 0
+  },
+  "notorious-for-xfer-serum-g-house": {
+   "t": "Notorious for Xfer Serum (G House)",
+   "p": 15,
+   "cmp": 0
+  },
+  "neutron-for-xfer-serum-techno": {
+   "t": "Neutron for Xfer Serum (Techno)",
+   "p": 15,
+   "cmp": 0
+  },
+  "monsters-vol-1": {
+   "t": "Monsters Vol. 1 for XFER Serum",
+   "p": 37,
+   "cmp": 0
+  },
+  "lush-leads-serum-vol-2": {
+   "t": "Lush Leads for Serum Vol 2 - Spring Sale",
+   "p": 7,
+   "cmp": 0
+  },
+  "lush-leads-for-xfer-serum-yt": {
+   "t": "Lush Leads for Xfer Serum - YT",
+   "p": 3,
+   "cmp": 0
+  },
+  "hybrid-for-xfer-serum-hybrid-trap": {
+   "t": "Hybrid for Xfer Serum (Hybrid Trap)",
+   "p": 15,
+   "cmp": 0
+  },
+  "genesis-for-xfer-serum-bass-house": {
+   "t": "Genesis for Xfer Serum (Bass House)",
+   "p": 15,
+   "cmp": 0
+  },
+  "gecko-for-xfer-serum-future-house-soundbank": {
+   "t": "Gecko for Xfer Serum (Future House)",
+   "p": 15,
+   "cmp": 27
+  },
+  "elements-xfer-serum-bundle-7-packs-15": {
+   "t": "Elements for Xfer Serum Bundle",
+   "p": 27,
+   "cmp": 0
+  },
+  "eclipse-for-xfer-serum-progressive-house": {
+   "t": "Eclipse for Xfer Serum (Progressive House)",
+   "p": 15,
+   "cmp": 0
+  },
+  "dragon-for-xfer-serum-riddim": {
+   "t": "Dragon for Xfer Serum (Riddim)",
+   "p": 15,
+   "cmp": 0
+  },
+  "cyborgs-for-xfer-serum-riddim": {
+   "t": "Cyborgs for Xfer Serum (Riddim)",
+   "p": 15,
+   "cmp": 0
+  },
+  "cosmic-pads-serum-pw": {
+   "t": "Cosmic Pads for Serum - PW",
+   "p": 7,
+   "cmp": 0
+  },
+  "cobra-for-xfer-serum-hybrid-trap": {
+   "t": "Cobra for Xfer Serum (Hybrid Trap)",
+   "p": 15,
+   "cmp": 0
+  },
+  "catalyst-for-xfer-serum-psytrance": {
+   "t": "Catalyst for Xfer Serum (Psytrance)",
+   "p": 15,
+   "cmp": 0
+  },
+  "carbon-for-xfer-serum": {
+   "t": "Carbon for Xfer Serum",
+   "p": 27,
+   "cmp": 75
+  },
+  "blasta-for-xfer-serum-moombahton": {
+   "t": "Blasta for Xfer Serum (Moombahton)",
+   "p": 15,
+   "cmp": 0
+  },
+  "black-hip-hop-collection": {
+   "t": "BLACK - Hip Hop Serum Collection",
+   "p": 30,
+   "cmp": 0
+  },
+  "black-friday-serum": {
+   "t": "Black Friday for Serum",
+   "p": 3,
+   "cmp": 0
+  },
+  "black-serum-collection-bundle": {
+   "t": "BLACK - Serum Collection Bundle",
+   "p": 67,
+   "cmp": 180
+  },
+  "atomic-for-xfer-serum-dubstep": {
+   "t": "Atomic for Xfer Serum (Dubstep)",
+   "p": 15,
+   "cmp": 0
+  },
+  "arps-serum-vol-3": {
+   "t": "Arps for Serum Vol 3",
+   "p": 25,
+   "cmp": 0
+  },
+  "arps-serum-vol-2-747": {
+   "t": "Arps for Serum Vol 2 - 747",
+   "p": 25,
+   "cmp": 0
+  },
+  "arps-for-serum-soa": {
+   "t": "Arps for Serum Vol 1 - SOa",
+   "p": 25,
+   "cmp": 0
+  },
+  "anniversary-serum-pack-vomit": {
+   "t": "Anniversary Serum Pack + Vomit",
+   "p": 2,
+   "cmp": 0
+  },
+  "anniversary-serum-pack": {
+   "t": "Anniversary Serum Pack",
+   "p": 1,
+   "cmp": 0
+  },
+  "animals-for-serum-standard-edition": {
+   "t": "Animals for Serum - Standard Edition",
+   "p": 97,
+   "cmp": 0
+  },
+  "animals-for-serum-gold-edition": {
+   "t": "Animals for Serum - Gold Edition",
+   "p": 127,
+   "cmp": 0
+  },
+  "serum-7-7-deal": {
+   "t": "Serum 7 for 7 Deal",
+   "p": 7,
+   "cmp": 0
+  },
+  "cobra-usb-shipping": {
+   "t": "COBRA - USB Shipping",
+   "p": 0,
+   "cmp": 0
+  },
   "bonsai-pro": {
    "t": "BONSAI Pro",
    "p": 25,
@@ -2577,216 +2787,6 @@
   "gems-vol-4-dark-trap-melodies": {
    "t": "Gems Vol. 4 - Dark Trap Melodies",
    "p": 0,
-   "cmp": 0
-  },
-  "gems-vol-3-nostalgic-melodies": {
-   "t": "Gems Vol. 3 - Nostalgic Melodies",
-   "p": 0,
-   "cmp": 0
-  },
-  "gems-vol-2-lofi-melodies": {
-   "t": "Gems Vol. 2 - Lofi Melodies",
-   "p": 0,
-   "cmp": 0
-  },
-  "gems-vol-1-trap-melodies": {
-   "t": "Gems Vol. 1 - Trap Melodies",
-   "p": 0,
-   "cmp": 0
-  },
-  "tinkerbox": {
-   "t": "TINKERBOX",
-   "p": 0,
-   "cmp": 0
-  },
-  "tinkerbox-pro": {
-   "t": "TINKERBOX Pro",
-   "p": 25,
-   "cmp": 0
-  },
-  "shuffle-pro": {
-   "t": "SHUFFLE Pro",
-   "p": 25,
-   "cmp": 0
-  },
-  "shuffle": {
-   "t": "SHUFFLE",
-   "p": 0,
-   "cmp": 0
-  },
-  "omnikey-bundle": {
-   "t": "OMNIKEY Bundle",
-   "p": 47,
-   "cmp": 0
-  },
-  "omnichoir-early-access-bundle": {
-   "t": "OMNICHOIR - Early Access Bundle",
-   "p": 47,
-   "cmp": 0
-  },
-  "drill-gods-melodies": {
-   "t": "Drill Gods - Melodies",
-   "p": 0,
-   "cmp": 0
-  },
-  "dollar-pack-club-10-day-free-trial-yr": {
-   "t": "Dollar Pack Club (10 Day Free Trial) (Yr)",
-   "p": 0,
-   "cmp": 0
-  },
-  "dollar-pack-club-10-day-free-trial": {
-   "t": "Dollar Pack Club (10 Day Free Trial)",
-   "p": 0,
-   "cmp": 0
-  },
-  "dollar-pack-club-yr": {
-   "t": "Dollar Pack Club (Yr)",
-   "p": 99,
-   "cmp": 0
-  },
-  "dollar-pack-club": {
-   "t": "Dollar Pack Club",
-   "p": 9.99,
-   "cmp": 0
-  },
-  "echoes-launch-edition-free": {
-   "t": "Echoes Launch Edition",
-   "p": 0,
-   "cmp": 0
-  },
-  "alchemy-launch-edition-free": {
-   "t": "Alchemy Launch Edition",
-   "p": 0,
-   "cmp": 0
-  },
-  "browser": {
-   "t": "BROWSER",
-   "p": 0,
-   "cmp": 0
-  },
-  "vocal-deluxe-collection-free": {
-   "t": "Vocal: Deluxe Collection",
-   "p": 0,
-   "cmp": 0
-  },
-  "scorpio-vocal-samples-free": {
-   "t": "Scorpio: Vocal Samples",
-   "p": 0,
-   "cmp": 0
-  },
-  "infinity-vocal-collection": {
-   "t": "Infinity: Vocal Collection",
-   "p": 0,
-   "cmp": 0
-  },
-  "paradox-2-drill-drum-loops": {
-   "t": "Paradox 2 - Drill Drum Loops",
-   "p": 0,
-   "cmp": 0
-  },
-  "paradox-2-drill-drum-kit": {
-   "t": "Paradox 2 - Drill Drum Kit",
-   "p": 0,
-   "cmp": 0
-  },
-  "paradox-2-drill-melodies": {
-   "t": "Paradox 2 - Drill Melodies",
-   "p": 0,
-   "cmp": 0
-  },
-  "miami-guitar-loops": {
-   "t": "Miami - Guitar Loops",
-   "p": 0,
-   "cmp": 0
-  },
-  "rumble-bass-multi-kit-free": {
-   "t": "Rumble - Bass Multi-Kit",
-   "p": 0,
-   "cmp": 0
-  },
-  "aether-guitar-loops": {
-   "t": "Aether - Guitar Loops",
-   "p": 0,
-   "cmp": 0
-  },
-  "aria-vintage-melodies": {
-   "t": "Aria - Vintage Melodies",
-   "p": 0,
-   "cmp": 0
-  },
-  "reborn-fx-collection": {
-   "t": "Reborn - FX Collection",
-   "p": 0,
-   "cmp": 0
-  },
-  "moment-drum-loops": {
-   "t": "Moment - Drum Loops",
-   "p": 0,
-   "cmp": 0
-  },
-  "equinox-platinum-expansion-free": {
-   "t": "Equinox - Platinum Expansion",
-   "p": 0,
-   "cmp": 0
-  },
-  "apex-midi-ambient": {
-   "t": "Apex MIDI - Ambient",
-   "p": 0,
-   "cmp": 0
-  },
-  "apex-midi-electronic": {
-   "t": "Apex MIDI - Electronic",
-   "p": 0,
-   "cmp": 0
-  },
-  "whiplash-drum-loops": {
-   "t": "Whiplash - Drum Loops",
-   "p": 0,
-   "cmp": 0
-  },
-  "ricochet-hihat-loops-midi": {
-   "t": "Ricochet - Hihat Loops & MIDI",
-   "p": 0,
-   "cmp": 0
-  },
-  "crater-trap-melodies": {
-   "t": "Crater - Trap Melodies",
-   "p": 0,
-   "cmp": 0
-  },
-  "generations-2-2010s": {
-   "t": "Generations 2 - 2010s",
-   "p": 0,
-   "cmp": 0
-  },
-  "infernum-drum-loops": {
-   "t": "Infernum - Drum Loops",
-   "p": 0,
-   "cmp": 0
-  },
-  "shades-midi-collection": {
-   "t": "Shades - MIDI Collection",
-   "p": 0,
-   "cmp": 0
-  },
-  "trap-demons-melodies": {
-   "t": "Trap Demons - Melodies",
-   "p": 0,
-   "cmp": 0
-  },
-  "generations-3-1960s": {
-   "t": "Generations 3 - 1960s",
-   "p": 0,
-   "cmp": 0
-  },
-  "apex-trap-drums": {
-   "t": "Apex - Trap Drums",
-   "p": 0,
-   "cmp": 0
-  },
-  "breaker-pro": {
-   "t": "BREAKER Pro",
-   "p": 25,
    "cmp": 0
   }
  }
