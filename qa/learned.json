@@ -209,8 +209,6 @@
   "circle|Próximo": "2026-12-08",
   "circle|без текста": "2026-12-08",
   "kb|kb-link-empty|Ссылка-пустышка: href=\"#\" или пусто, ничего не происходит": "2026-12-08",
-  "kb|kb-mob-font|Слишком мелкий текст на телефоне (меньше 12 px)": "2026-12-08",
-  "kb|kb-a11y-contrast|Текст плохо читается: слишком бледный на фоне": "2026-12-08",
   "menutr|desktop|ua": "2026-12-08",
   "menutr|desktop|de": "2026-12-08",
   "menutr|phone|de": "2026-12-08",
@@ -593,7 +591,10 @@
   "link|/en/wiki/how-much-do-djs-get-paid/?currency=AUD": "2026-12-08",
   "link|/en/wiki/how-much-do-djs-get-paid/?currency=CHF": "2026-12-08",
   "link|/en/wiki/how-much-do-djs-get-paid/?currency=DKK": "2026-12-08",
-  "link|/en/wiki/how-much-do-djs-get-paid/?currency=HKD": "2026-12-08"
+  "link|/en/wiki/how-much-do-djs-get-paid/?currency=HKD": "2026-12-08",
+  "js|console: Permissions policy violation: compute-pressure is not allowed in this document.": "2026-12-14",
+  "plus-fh|/en/sell/": "2026-12-14",
+  "plus-ring|/en/sell/": "2026-12-14"
  },
  "must": [
   {
