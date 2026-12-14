@@ -1,19 +1,51 @@
 {
- "updated": "2026-12-13T19:02:52.042Z",
+ "updated": "2026-12-14T20:48:48.659Z",
  "currency": "EUR",
  "rows": [
   {
+   "d": "2026-12-14",
+   "dirty": false,
+   "rawS": 97,
+   "rawV": 97,
+   "rawCtry": "Other: Asia 47, Singapore 12, United States 9",
+   "rawPhone": 2,
+   "add": 0,
+   "s": 9,
+   "people": 9,
+   "bots": 0,
+   "v": 9,
+   "prod": 0,
+   "cart": 4,
+   "co": 0,
+   "thx": 0,
+   "orders": 0,
+   "paid": 0,
+   "sum": 0,
+   "phone": 2,
+   "src": "(direct) 7, chatgpt.com 1, com.google.android.googlequicksearchbox 1",
+   "ctry": "Other: Asia 7, Indonesia 1, Germany 1",
+   "funnelPaths": {
+    "/fr/cart": 4
+   },
+   "lang": "en 8, uk 1",
+   "sessCountry": {
+    "Indonesia": 1,
+    "Other: Asia": 7,
+    "Germany": 1
+   }
+  },
+  {
    "d": "2026-12-13",
    "dirty": false,
-   "rawS": 62,
-   "rawV": 72,
-   "rawCtry": "United States 18, Singapore 10, Other: Asia 7",
+   "rawS": 77,
+   "rawV": 93,
+   "rawCtry": "United States 19, Singapore 12, Other: Asia 10",
    "rawPhone": 4,
    "add": 0,
-   "s": 6,
-   "people": 6,
+   "s": 8,
+   "people": 8,
    "bots": 0,
-   "v": 16,
+   "v": 23,
    "prod": 0,
    "cart": 0,
    "co": 0,
@@ -22,16 +54,18 @@
    "paid": 0,
    "sum": 0,
    "phone": 4,
-   "src": "(direct) 3, chatgpt.com 2, google.com 1",
+   "src": "(direct) 4, chatgpt.com 3, google.com 1",
    "ctry": "France 2, Other: America 1, United Kingdom 1",
    "funnelPaths": {},
-   "lang": "uk 2, es 1, en 1, de 1",
+   "lang": "uk 3, es 1, en 1, de 1",
    "sessCountry": {
     "Other: America": 1,
     "United Kingdom": 1,
     "France": 2,
     "Germany": 1,
-    "Israel": 1
+    "Israel": 1,
+    "Ukraine": 1,
+    "Brazil": 1
    }
   },
   {
@@ -1038,11 +1072,28 @@
  ],
  "miss": [
   {
+   "d": "2026-12-14",
+   "q": {
+    "happiness": 1,
+    "peaceful": 2,
+    "relaxing": 1,
+    "soothing": 1,
+    "hopeful": 1,
+    "comfort": 1,
+    "#presets": 1,
+    "mindful": 1,
+    "cinematic": 2,
+    "optimism": 1,
+    "emotional": 1
+   }
+  },
+  {
    "d": "2026-12-13",
    "q": {
     "mindful": 1,
     "emotional": 1,
-    "inspirational": 1
+    "inspirational": 1,
+    "calmness": 1
    }
   },
   {
