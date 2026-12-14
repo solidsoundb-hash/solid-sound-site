@@ -1,19 +1,19 @@
 {
- "updated": "2026-12-13T19:16:35.091Z",
+ "updated": "2026-12-14T21:13:22.108Z",
  "hours": 24,
  "orders": [],
  "funnel": {
-  "day": "2026-12-13",
+  "day": "2026-12-14",
   "product": 0,
-  "cart": 0,
+  "cart": 4,
   "checkout": 0,
   "thanks": 0,
   "orders": 0
  },
  "leads": [
   {
-   "id": 2787,
-   "date": "2026-12-13T17:19:08+00:00",
+   "id": 2789,
+   "date": "2026-12-13T23:23:35+00:00",
    "form": "Get your set heard",
    "test": false,
    "spam": false,
