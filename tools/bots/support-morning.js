@@ -117,7 +117,7 @@ if (require.main !== module) { module.exports = { scrub, action, orderAction, ur
   const all = R.leads || [], real = all.filter(x => !x.test && !x.spam), junk = all.length - real.length;
   const byForm = Object.entries(real.reduce((o, x) => (o[x.form] = (o[x.form] || 0) + 1, o), {})).map(([f, n]) => `${f} ${n}`).join(', ');
   L.push('', `## Заявки с форм (${real.length}${junk ? ', спам/тест ' + junk : ''})`, !R.leads ? '_нет данных_' : !real.length ? '_Новых заявок нет._' :
-    (real.length > 10 ? `⚠ Много одинаковых — проверь на спам: ${byForm}\n` : '') + real.slice(0, 10).map(x => `- ${x.date.slice(0, 16).replace('T', ' ')} — ${x.form}${x.reply ? '' : ' (без e-mail)'} — ответить: wp-admin → Requests #${x.id}`).join('\n') + (real.length > 10 ? `\n- … и ещё ${real.length - 10}` : ''));
+    (real.length > 10 ? `⚠ Много одинаковых — проверь на спам: ${byForm}\n` : '') + real.slice(0, 10).map(x => `- ${x.date.slice(0, 16).replace('T', ' ')} — ${x.form}${x.reply ? '' : ' (без e-mail)'} — ответить: wp-admin → Requests #${x.id}`).join('\n') + (real.length > 10 ? `\n- … и ещё ${real.length - 10}` : '') + '\n_Каждую настоящую заявку — наблюдением в docs/clients/personas.md (роль, что хотел, где застрял)._');
   if (R.errors.length) L.push('', '## Ошибки робота', ...R.errors.map(e => '- ' + e));
   const md = L.join('\n') + '\n';
   if (/[\w.+-]+@[\w-]+\.[a-z]{2,}/i.test(md.replace(/actions@users\.noreply\.github\.com/g, ''))) { console.log('STOP: в отчёте нашлась почта — не сохраняю'); process.exit(1); }
