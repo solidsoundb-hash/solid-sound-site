@@ -1,1 +1,47 @@
 06:28:00 a31 каталог EN {"url":"/en/all-products/","lang":"en-US","h1":"Turn Your Ideas into Solid Sound","cart":"0","items":0,"price":"€15.00"}
+06:28:13 a31 каталог → UA {"url":"/ua/","lang":"uk","h1":"Перетворіть свої ідеї на Solid Sound","cart":"","items":0,"price":""}
+06:28:28 a31 get-heard → DE {"url":"/de/","lang":"de-DE","h1":"Mach aus deinen Ideen Solid Sound","cart":"","items":0,"price":""}
+06:28:43 a31 калькулятор → FR {"url":"/fr/studio-calculator/","lang":"fr-FR","h1":"Calculateur de prix studio","cart":"0","items":0,"price":""}
+06:28:54 a31 калькулятор FR → EN {"url":"/en/studio-calculator/","lang":"en-US","h1":"Studio price calculator","cart":"0","items":0,"price":""}
+06:28:58 a31 товар {"url":"/product/infinity/","lang":"en-US","h1":"InfinityDark Techno Ableton Live Template","cart":"0","items":0,"price":"€24.00"}
+06:28:58 a31 кнопка демо видна: true
+06:28:58 a31 Add mixing видна: true
+06:29:09 a31 корзина EN {"url":"/en/cart/","lang":"en-US","h1":"Cart","cart":"","items":1,"price":"€24.00"}
+06:30:20 a31 корзина → de {"url":"/de/cart/","lang":"de-DE","h1":"Warenkorb","cart":"","items":1,"price":"€24.00"}
+06:31:33 a31 корзина → uk {"url":"/en/cart/","lang":"en-US","h1":"Cart","cart":"","items":1,"price":"€24.00"}
+06:32:46 a31 корзина → it {"url":"/en/cart/","lang":"en-US","h1":"Cart","cart":"","items":1,"price":"€24.00"}
+06:33:59 a31 корзина → en {"url":"/en/cart/","lang":"en-US","h1":"Cart","cart":"","items":1,"price":"€24.00"}
+06:34:14 a31 товар → DE {"url":"/de/product/infinity/","lang":"de-DE","h1":"InfinityDark Techno Ableton Live Vorlage","cart":"1","items":0,"price":"€24.00"}
+06:34:23 a31 товар DE → PT {"url":"/pt/product/infinity/","lang":"pt-PT","h1":"InfinityDark Techno Template Ableton Live","cart":"1","items":0,"price":"€24.00"}
+06:34:33 a31 товар PT → EN {"url":"/product/infinity/","lang":"en-US","h1":"InfinityDark Techno Ableton Live Template","cart":"1","items":0,"price":"€24.00"}
+06:34:39 a31 оформление {"url":"/en/checkout/","lang":"en-US","h1":"Terms of Sale","cart":"","items":1,"price":"€24.00"}
+06:34:44 a31 вход {"url":"/en/my-account/","lang":"en-US","h1":"My Account","cart":"1","items":0,"price":""} регистрация есть: 2
+06:34:47 a31 F1-free-feedback {"url":"/en/free-demo-feedback/","lang":"en-US","h1":"Your tracks sound weaker than top-DJs","cart":"1","items":0,"price":""} полей: 7
+06:34:51 a31 F2-get-heard {"url":"/en/get-heard/","lang":"en-US","h1":"Get your set heard by the right people","cart":"1","items":0,"price":""} полей: 13
+06:34:55 a31 BPM в слайдере: 7
+06:35:55 a31 ❌ поле поиска locator.fill: Timeout 30000ms exceeded.
+Call log:
+[2m  - wa
+06:36:30 a31 поиск «dark techno 130» {"url":"/en/","lang":"en-US","h1":"Turn Your Ideas into Solid Sound","cart":"1","items":0,"price":""} результатов-товаров: 8
+06:37:35 a31 ❌ поле поиска locator.fill: Timeout 30000ms exceeded.
+Call log:
+[2m  - wa
+06:38:10 a31 поиск «serene» {"url":"/en/","lang":"en-US","h1":"Turn Your Ideas into Solid Sound","cart":"1","items":0,"price":""} результатов-товаров: 8
+06:38:14 a31 ошибки JS: 
+06:38:14 pc 429, жду 60с
+06:39:15 pc 429, жду 60с
+06:40:16 pc 429, жду 60с
+06:41:16 pc каталог EN {"url":"/en/all-products/","lang":"uk","h1":"Перевірка безпеки","cart":"","items":0,"price":""}
+06:42:55 pc каталог → UA {"url":"/en/all-products/","lang":"uk","h1":"Перевірка безпеки","cart":"","items":0,"price":""}
+06:42:56 pc 429, жду 60с
+06:43:56 pc 429, жду 60с
+06:44:57 pc 429, жду 60с
+06:47:36 pc get-heard → DE {"url":"/en/get-heard/","lang":"uk","h1":"Перевірка безпеки","cart":"","items":0,"price":""}
+06:47:36 pc 429, жду 60с
+06:48:37 pc 429, жду 60с
+06:49:38 pc 429, жду 60с
+06:52:17 pc калькулятор → FR {"url":"/studio-calculator/","lang":"uk","h1":"Перевірка безпеки","cart":"","items":0,"price":""}
+06:53:55 pc калькулятор FR → EN {"url":"/studio-calculator/","lang":"uk","h1":"Перевірка безпеки","cart":"","items":0,"price":""}
+06:53:56 pc 429, жду 60с
+06:54:57 pc 429, жду 60с
+06:55:58 pc 429, жду 60с
