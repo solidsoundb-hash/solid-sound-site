@@ -5755,6 +5755,16 @@ if ( ! function_exists( 'ss_tg_api' ) ) {
 			}
 			return array( 'ok' => true );
 		}
+		/* 15.12 («Задачи»: review cards drown among client requests) /moderation inside a topic of the SAME connected group →
+		   product review cards go to that topic (option ss_tg_mod_target). Only the group the bot is already paired with. */
+		if ( preg_match( '#^/moderation(@\w+)?\b#i', $text ) ) {
+			$t0 = ss_tg_target();
+			if ( ! empty( $t0['chat'] ) && (string) $t0['chat'] === $chat ) {
+				update_option( 'ss_tg_mod_target', array( 'chat' => $chat, 'thread' => $thr ), false );
+				ss_tg_api( 'sendMessage', array( 'chat_id' => $chat, 'message_thread_id' => $thr ?: null, 'text' => '✅ Product review cards will arrive in this topic.' ) );
+			}
+			return array( 'ok' => true );
+		}
 
 		$t = ss_tg_target();
 		if ( empty( $t['chat'] ) || $chat !== (string) $t['chat'] ) return array( 'ok' => true );

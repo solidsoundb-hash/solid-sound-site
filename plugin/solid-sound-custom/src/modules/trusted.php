@@ -39,7 +39,7 @@ add_action( 'shutdown', function () {
 	update_post_meta( $post->ID, '_ss_trusted_pub', gmdate( 'Y-m' ) );
 	wp_update_post( array( 'ID' => $post->ID, 'post_status' => 'publish' ) );
 	if ( function_exists( 'ss_tg_api' ) && function_exists( 'ss_tg_target' ) ) {
-		$t = ss_tg_target();
+		$t = function_exists( 'ss_tg_mod_target' ) ? ss_tg_mod_target() : ss_tg_target();
 		if ( ! empty( $t['chat'] ) ) {
 			$u = get_userdata( (int) $post->post_author ); $n = ss_tr_month_used( (int) $post->post_author );
 			$a = array( 'chat_id' => $t['chat'], 'text' => "✅ Auto-published (trusted creator, {$n} of " . SS_TR_MONTH . " this month)\n\n" . $post->post_title . "\nby " . ( $u ? $u->display_name : '—' ) . "\n" . get_permalink( $post->ID ), 'disable_web_page_preview' => true );

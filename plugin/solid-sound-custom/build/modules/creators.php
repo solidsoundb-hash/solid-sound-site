@@ -16,6 +16,18 @@
  * Admins (manage_woocommerce) are not checked.
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
+/* 15.12 (first live creator WavaChop, product 2792: no robot report, no QA verdict) «our staff» = admin or shop manager.
+   NOT manage_woocommerce: the WCFM role «Store Vendor» has that capability too. */
+/* 15.12 review cards → the «Moderation» topic when the owner set it (/moderation in that topic), else the usual chat */
+function ss_tg_mod_target() { $m = (array) get_option( 'ss_tg_mod_target', array() ); return ! empty( $m['chat'] ) ? $m : ( function_exists( 'ss_tg_target' ) ? ss_tg_target() : array() ); }
+if ( ! function_exists( 'ss_is_staff' ) ) {
+	function ss_is_staff( $uid = 0 ) {
+		$u = $uid ? get_userdata( (int) $uid ) : wp_get_current_user();
+		if ( ! $u || ! $u->ID ) return false;
+		if ( user_can( $u, 'manage_options' ) ) return true;
+		return in_array( 'shop_manager', (array) $u->roles, true ) && ! in_array( 'wcfm_vendor', (array) $u->roles, true );
+	}
+}
 
 define( 'SS_CR_MAX_ZIP', 2 * 1024 * 1024 * 1024 );
 define( 'SS_CR_MAX_COVER', 10 * 1024 * 1024 );
@@ -77,7 +89,7 @@ add_action( 'template_redirect', function () {
 
 /* guidelines + required agreement on the upload form, guidelines on the dashboard Help page */
 add_action( 'wp_footer', function () {
-	if ( ! is_user_logged_in() || current_user_can( 'manage_woocommerce' ) ) return;
+	if ( ! is_user_logged_in() || ss_is_staff() ) return; /* 15.12: was manage_woocommerce — WCFM vendors have it, so every creator skipped the robot check */
 	?>
 <style><?php echo ss_cr_css(); ?></style>
 <script>(function(){
@@ -194,7 +206,7 @@ function ss_cr_dup( $key, $md5, $exclude_author = 0 ) {
 }
 
 add_action( 'admin_post_solid_sound_add_product', function () {
-	if ( ! is_user_logged_in() || current_user_can( 'manage_woocommerce' ) ) return;
+	if ( ! is_user_logged_in() || ss_is_staff() ) return; /* 15.12: was manage_woocommerce — WCFM vendors have it, so every creator skipped the robot check */
 	$uid = get_current_user_id();
 	$keys = function_exists( 'ss_ap_keys' ) ? ss_ap_keys() : array();
 	$acf  = ( isset( $_POST['acf'] ) && is_array( $_POST['acf'] ) ) ? wp_unslash( $_POST['acf'] ) : array();
@@ -348,12 +360,12 @@ add_action( 'transition_post_status', function ( $new, $old, $post ) {
 	if ( 'pending' !== $new || 'pending' === $old || 'product' !== $post->post_type ) return;
 	if ( ! function_exists( 'ss_tg_api' ) || ! function_exists( 'ss_tg_target' ) ) return;
 	if ( ! empty( $GLOBALS['ss_tr_pub'][ $post->ID ] ) ) return; /* trusted creator: published at once, no review card (trusted.php) */
-	$t = ss_tg_target(); if ( empty( $t['chat'] ) ) return;
+	$t = ss_tg_mod_target(); if ( empty( $t['chat'] ) ) return;
 	$id = $post->ID; $u = get_userdata( (int) $post->post_author );
 	$p = function_exists( 'wc_get_product' ) ? wc_get_product( $id ) : null;
 	$qa = function_exists( 'ss_qa_tg_lines' ) ? ss_qa_tg_lines( $id ) : ''; /* 10.12 QA gate (track-check.php): «🤖 алгоритм сомневается» */
 	$cap = ( $qa ? $qa . "\n\n" : '' ) . "🆕 New product for review\n\n" . $post->post_title . "\nby " . ( $u ? $u->display_name : '—' ) . ( $p && $p->get_price() !== '' ? ' · $' . $p->get_price() : '' )
-		. "\n\n🤖 Robot: passed\n" . trim( (string) get_post_meta( $id, '_ss_robot', true ) ) . "\n\nPreview: " . get_preview_post_link( $id );
+		. "\n\n🤖 Robot: passed" . ( function_exists( 'ss_qa_tg_short' ) && ( $qs = ss_qa_tg_short( $id ) ) ? ' · ' . $qs : '' ) . "\n" . trim( (string) get_post_meta( $id, '_ss_robot', true ) ) . "\n\nPreview: " . get_preview_post_link( $id );
 	$kb = array( 'inline_keyboard' => array( array( array( 'text' => '✅ Publish', 'callback_data' => 'ssok:' . $id ), array( 'text' => '🌱 Decline…', 'callback_data' => 'ssno:' . $id ) ) ) );
 	$base = array( 'chat_id' => $t['chat'] ); if ( ! empty( $t['thread'] ) ) $base['message_thread_id'] = (int) $t['thread'];
 	$img = get_the_post_thumbnail_url( $id, 'large' );
@@ -369,7 +381,8 @@ add_action( 'transition_post_status', function ( $new, $old, $post ) {
 function ss_cr_tg_callback( $cq ) {
 	$t = ss_tg_target();
 	$chat = isset( $cq['message']['chat']['id'] ) ? (string) $cq['message']['chat']['id'] : '';
-	if ( empty( $t['chat'] ) || $chat !== (string) $t['chat'] ) { ss_tg_api( 'answerCallbackQuery', array( 'callback_query_id' => $cq['id'] ) ); return array( 'ok' => true ); }
+	$tm = ss_tg_mod_target(); /* 15.12: the moderation topic may be in another chat */
+	if ( '' === $chat || ! in_array( $chat, array_filter( array( (string) ( $t['chat'] ?? '' ), (string) ( $tm['chat'] ?? '' ) ) ), true ) ) { ss_tg_api( 'answerCallbackQuery', array( 'callback_query_id' => $cq['id'] ) ); return array( 'ok' => true ); }
 	$data = isset( $cq['data'] ) ? (string) $cq['data'] : '';
 	$who  = isset( $cq['from']['first_name'] ) ? sanitize_text_field( $cq['from']['first_name'] ) : 'team';
 	$mid  = isset( $cq['message']['message_id'] ) ? (int) $cq['message']['message_id'] : 0;
@@ -442,3 +455,12 @@ function ss_cr_status_note( $pid, $st ) {
 add_action( 'transition_post_status', function ( $new, $old, $post ) {
 	if ( 'pending' === $new && 'product' === $post->post_type ) delete_post_meta( $post->ID, '_ss_declined' );
 }, 1, 3 );
+
+/* 15.12 (owner, phone, product 2792 of the first creator: «▯ | ▯» over the cover) WCFM «Sold by» block: the store-rating stars are
+   drawn with WCFM's icon font, which this site does not load → empty boxes. No reviews → no stars; the rest of the block stays. */
+add_action( 'wp_head', function () {
+	if ( is_admin() || ! function_exists( 'is_woocommerce' ) || ! ( is_woocommerce() || is_product() ) ) return;
+	echo '<style id="ss-wcfm-rating">.wcfmmp-store-rating,.wcfmmp_sold_by_container_advanced .wcfmmp-store-rating{display:none!important}'
+		. '.wcfmmp_sold_by_container_advanced [class^="wcfmfa"],.wcfmmp_sold_by_container_advanced [class*=" wcfmfa"],.wcfmmp_sold_by_wrapper .wcfmfa{display:none!important}'
+		. '.wcfmmp_sold_by_container_advanced{display:flex;align-items:center;gap:10px;margin:10px 0}.wcfmmp_sold_by_container_left img{width:36px;height:36px;border-radius:50%;object-fit:cover}</style>';
+}, 30 );
