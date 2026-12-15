@@ -438,7 +438,7 @@ add_action( 'rest_api_init', function () {
 
 /* ---------- admin: status + rebuild + try a query (WooCommerce → Solid Sound AI) ---------- */
 add_action( 'ss_ai_admin_page_after', function () {
-	if ( ! current_user_can( 'manage_woocommerce' ) ) return;
+	if ( ! ss_is_staff() ) return;
 	$msg = '';
 	if ( isset( $_POST['ss_ssx_rebuild'] ) && check_admin_referer( 'ss_ssx' ) ) $msg = 'Rebuilt: ' . esc_html( ss_ssx_refresh() );
 	if ( isset( $_POST['ss_ssx_toggle'] ) && check_admin_referer( 'ss_ssx' ) ) { update_option( 'ss_ssx_off', ss_ssx_on() ? 1 : 0, false ); }

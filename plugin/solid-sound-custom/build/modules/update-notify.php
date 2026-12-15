@@ -24,7 +24,7 @@ function ss_un_buyers( $pid ) {
 }
 function ss_un_can( $pid ) {
 	$p = get_post( $pid );
-	return $p && 'product' === $p->post_type && ( (int) $p->post_author === get_current_user_id() || current_user_can( 'manage_woocommerce' ) );
+	return $p && 'product' === $p->post_type && ( (int) $p->post_author === get_current_user_id() || ss_is_staff() );
 }
 
 /* count before sending */

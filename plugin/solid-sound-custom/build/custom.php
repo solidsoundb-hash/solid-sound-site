@@ -1929,7 +1929,7 @@ if ( ! function_exists( 'ss_cp_pages' ) ) {
 		}
 		if ( 'reply' === $act ) {
 			$cid = absint( $_POST['comment_id'] ?? 0 ); $c = get_comment( $cid ); $txt = trim( wp_kses_post( wp_unslash( $_POST['reply'] ?? '' ) ) );
-			if ( $c && $txt && ( (int) get_post_field( 'post_author', $c->comment_post_ID ) === $id || current_user_can( 'manage_woocommerce' ) ) ) {
+			if ( $c && $txt && ( (int) get_post_field( 'post_author', $c->comment_post_ID ) === $id || ( function_exists( 'ss_is_staff' ) && ss_is_staff() ) ) ) { /* 15.12: was manage_woocommerce — any creator could answer reviews on anyone's product */
 				$u = wp_get_current_user();
 				wp_insert_comment( array( 'comment_post_ID' => $c->comment_post_ID, 'comment_parent' => $cid, 'comment_content' => $txt, 'user_id' => $id, 'comment_author' => $u->display_name, 'comment_author_email' => $u->user_email, 'comment_approved' => 1, 'comment_type' => 'review' ) );
 			}
@@ -5715,7 +5715,7 @@ require_once __DIR__ . '/modules/home.php';
 /* Who is looking (for the account menu): guest / customer / vendor / admin, plus a working log-out link */
 add_action( 'wp_head', function () {
 	if ( is_admin() ) return;
-	$role = ! is_user_logged_in() ? 'guest' : ( current_user_can( 'manage_woocommerce' ) ? 'admin' : ( function_exists( 'wcfm_is_vendor' ) && wcfm_is_vendor() ? 'vendor' : 'customer' ) );
+	$role = ! is_user_logged_in() ? 'guest' : ( ( function_exists( 'ss_is_staff' ) ? ss_is_staff() : current_user_can( 'manage_options' ) ) ? 'admin' : /* 15.12: creators were «admin» here */ ( function_exists( 'wcfm_is_vendor' ) && wcfm_is_vendor() ? 'vendor' : 'customer' ) );
 	$out  = is_user_logged_in() && function_exists( 'wc_logout_url' ) ? wc_logout_url() : '';
 	echo '<script>window.ssRole=' . wp_json_encode( $role ) . ';window.ssLogout=' . wp_json_encode( $out ) . ';</script>';
 }, 1 );

@@ -64,7 +64,7 @@ function ss_rk_recalc() {
 		$prev = (float) get_post_meta( $id, '_ss_score', true );
 		$uid = (int) get_post_field( 'post_author', $id );
 		$rows[ $id ] = array( 'score' => $score, 'sales' => $sl, 'rating' => $rating, 'reviews' => $n, 'avg' => $avg, 'refunds' => isset( $refunds[ $id ] ) ? $refunds[ $id ] : 0,
-			'trusted' => user_can( $uid, 'manage_woocommerce' ), 'featured' => $p->is_featured(), 'hide_home' => (bool) get_post_meta( $id, '_ss_hide_home', true ),
+			'trusted' => ss_is_staff( $uid ) /* 15.12: vendors have manage_woocommerce */, 'featured' => $p->is_featured(), 'hide_home' => (bool) get_post_meta( $id, '_ss_hide_home', true ),
 			'growth' => $prev > 0 ? ( $score - $prev ) / $prev : ( $score > 0 ? 1 : 0 ) );
 	}
 	uasort( $rows, function ( $a, $b ) { return $b['score'] <=> $a['score']; } );
@@ -100,7 +100,7 @@ function ss_rk_home_catalog( $limit = 12 ) {
 		$tier = (string) get_post_meta( $id, '_ss_tier', true );
 		if ( ! isset( $order[ $tier ] ) || get_post_meta( $id, '_ss_hide_home', true ) ) continue;
 		$uid = (int) get_post_field( 'post_author', $id );
-		if ( 'catalog' === $tier && ! user_can( $uid, 'manage_woocommerce' ) ) continue; /* authors reach home only by merit */
+		if ( 'catalog' === $tier && ! ss_is_staff( $uid ) ) continue; /* authors reach home only by merit */
 		$items[] = array( $order[ $tier ], -(float) get_post_meta( $id, '_ss_score', true ), $id, $tier );
 	}
 	sort( $items );
@@ -141,14 +141,14 @@ add_action( 'wp_head', function () {
 
 /* ---------- owner controls ---------- */
 add_action( 'post_submitbox_misc_actions', function ( $post ) {
-	if ( 'product' !== $post->post_type || ! current_user_can( 'manage_woocommerce' ) ) return;
+	if ( 'product' !== $post->post_type || ! ss_is_staff() ) return;
 	wp_nonce_field( 'ss_rk_box', 'ss_rk_nonce' );
 	$tier = get_post_meta( $post->ID, '_ss_tier', true );
 	echo '<div class="misc-pub-section"><label><input type="checkbox" name="ss_hide_home" value="1"' . checked( (bool) get_post_meta( $post->ID, '_ss_hide_home', true ), true, false ) . '> Hide from home page</label>'
 		. ( $tier ? '<br><small>Ranking: <b>' . esc_html( $tier ) . '</b> · score ' . esc_html( (string) get_post_meta( $post->ID, '_ss_score', true ) ) . ' · #' . (int) get_post_meta( $post->ID, '_ss_rank', true ) . '</small>' : '' ) . '</div>';
 } );
 add_action( 'save_post_product', function ( $id ) {
-	if ( ! isset( $_POST['ss_rk_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['ss_rk_nonce'] ), 'ss_rk_box' ) || ! current_user_can( 'manage_woocommerce' ) ) return;
+	if ( ! isset( $_POST['ss_rk_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['ss_rk_nonce'] ), 'ss_rk_box' ) || ! ss_is_staff() ) return;
 	empty( $_POST['ss_hide_home'] ) ? delete_post_meta( $id, '_ss_hide_home' ) : update_post_meta( $id, '_ss_hide_home', 1 );
 	delete_transient( 'ss_rk_home' );
 } );
@@ -157,7 +157,7 @@ add_action( 'admin_menu', function () {
 	add_submenu_page( 'woocommerce', 'Ranking', 'Ranking', 'manage_woocommerce', 'ss-ranking', 'ss_rk_admin_page' );
 }, 60 );
 function ss_rk_admin_page() {
-	if ( ! current_user_can( 'manage_woocommerce' ) ) return;
+	if ( ! ss_is_staff() ) return;
 	if ( isset( $_POST['ss_rk_do'] ) && check_admin_referer( 'ss_rk_admin' ) ) {
 		if ( 'save' === $_POST['ss_rk_do'] ) {
 			$new = array();

@@ -34,7 +34,7 @@ add_action( 'admin_menu', function () {
 } );
 
 function ss_ai_admin_page() {
-	if ( ! current_user_can( 'manage_woocommerce' ) ) return;
+	if ( ! ss_is_staff() ) return;
 	$msg = '';
 	if ( isset( $_POST['ss_ai_save'] ) && check_admin_referer( 'ss_ai_save' ) ) {
 		update_option( 'ss_cf_account', sanitize_text_field( wp_unslash( $_POST['ss_cf_account'] ?? '' ) ), false );
