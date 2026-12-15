@@ -15,6 +15,21 @@
 | Украиноязычный клиент | всё по-украински, цена в гривне | то же, /ua/ | — |
 | Клиент со слабого телефона | чтобы не тормозило | всё | — |
 
+## Маркетинг: где обитает и что цепляет (Маркетолог, 15.12.2026)
+Сообщения — на английском (как увидит клиент); основание — наши данные (pains.md, reviews.md, Search Console, заявки).
+
+| Роль | Где обитает | Сообщение, которое цепляет | Куда ведём |
+|---|---|---|---|
+| Продюсер-новичок | YouTube Shorts/TikTok (уроки), r/edmproduction, r/ableton, ChatGPT/ИИ-поиск (заявка #2780) | «Finish your first track — free Ableton template + honest feedback» | `/en/free/`, бесплатный разбор, вики |
+| Опытный техно-/хаус-продюсер | r/Techno, KVR/Gearspace, Discord-сообщества, Instagram продюсеров | «Open a pro techno project. Stock devices only. Demo = the exact .als» (гарантия против главной жалобы рынка) | карточки шаблонов, пресеты |
+| Диджей со своими треками | Instagram, клубные/DJ-группы, Resident Advisor | «Your track, club-loud — without losing the kick» / «Why labels say "not ready"» | мастеринг, Get heard |
+| Вокалист / артист без продакшна | Instagram, TikTok, SoundBetter | «Send your vocal — get a finished track» + звук до/после | кастомный продакшн, сведение |
+| Автор-продавец | r/ableton, форумы, Discord, сами продавцы на Gumroad/Scraps | «Sell your templates — up to 85% per sale» (сверить с /sell/) | `/en/sell/` |
+| Видеоблогер / контентмейкер | YouTube (создатели), поиск «royalty free documentary piano» (★ в Search Console) | «Music you can use — no copyright strikes» | музыка, лицензия |
+| Лейбл / менеджер | LinkedIn, e-mail, Beatport/лейбл-сообщества | «Album mastering, fixed price, on deadline» | мастеринг альбома, калькулятор |
+| Украиноязычный клиент | Telegram-каналы, Instagram UA | «Зведення й мастеринг — ціна в гривні, все українською» | `/ua/` |
+| Клиент со слабого телефона | везде, мобильный трафик | короткие ролики 9:16, лёгкие страницы — сообщение не меняется, меняется вес страницы | облегчённый режим `ss-lite` |
+
 ## Наблюдения
 - 11.12 · заявка на разбор #2780 · новичок (Melodic EDM) пришёл из ChatGPT на /en/free/: «одна из первых работ, что улучшить, советы новичку» → роль «продюсер-новичок» реальна, ИИ-поиск приводит.
 - 11.12 · Get heard · диджей Deep House из ЮАР: клубы и фестивали.
