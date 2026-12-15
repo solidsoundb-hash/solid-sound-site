@@ -155,7 +155,7 @@ function open(name,type,url,pid){
 }
 function close(){dlg.hidden=true;document.documentElement.style.overflow=''}
 function post(email,pid,consent,el,hp){
-  var f=new FormData();f.append('action','ss_fd_get');f.append('email',email);f.append('pid',String(pid||''));f.append('consent',consent?'1':'');f.append('el',String(el));f.append('website',hp||'');
+  var f=new FormData();f.append('action','ss_fd_get');f.append('email',email);f.append('pid',String(pid||''));f.append('consent',consent?'1':'');f.append('el',String(el));f.append('website',hp||'');if(window.ssLeadSrc){var ls=ssLeadSrc();f.append('ss_land',ls.l||'');f.append('ss_ref',ls.r||'')} /* lead-source.php */
   return fetch(AJAX,{method:'POST',credentials:'same-origin',body:f}).then(function(r){return r.json().catch(function(){return {success:r.ok}})});
 }
 function errTxt(j){var m=j&&j.data&&j.data.m;return m==='rate'?'Too many requests — please try again later.':(m==='invalid'?'Please enter a valid email.':(m==='nofile'?'This product can’t be sent automatically — please message us.':'Something went wrong — please try again.'))}

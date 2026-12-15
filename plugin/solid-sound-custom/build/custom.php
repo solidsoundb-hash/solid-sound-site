@@ -4307,6 +4307,7 @@ if ( ! function_exists( 'ss_tg_api' ) ) {
 	function ss_tg_send( $text, $reply_to = 0 ) {
 		$t = ss_tg_target();
 		if ( empty( $t['chat'] ) ) return 0;
+		if ( ! empty( $GLOBALS['ss_lead_line'] ) && false === strpos( $text, 'Source: ' ) ) $text .= "\n" . $GLOBALS['ss_lead_line']; /* 11.12 lead-source.php: where the lead came from */
 		$a = array( 'chat_id' => $t['chat'], 'text' => mb_substr( $text, 0, 4000 ), 'disable_web_page_preview' => true );
 		if ( ! empty( $t['thread'] ) ) $a['message_thread_id'] = (int) $t['thread'];
 		if ( $reply_to ) $a['reply_parameters'] = array( 'message_id' => (int) $reply_to, 'allow_sending_without_reply' => true );
@@ -4635,7 +4636,7 @@ if ( ! function_exists( 'ss_fb_t' ) ) {
 		<div class="ssfb-wide ssfb-msg" role="status" aria-live="polite"></div>
 	</form>
 </div></section>
-<?php ss_asset('css-l5889'); ?>
+<?php ss_asset('css-l5890'); ?>
 <script>
 (function(){var root=document.getElementById('ss-fb');if(!root||root.dataset.on)return;root.dataset.on=1;var f=root.querySelector('form'),msg=f.querySelector('.ssfb-msg'),t0=Date.now();
 var T=<?php echo wp_json_encode( array( 'ok' => $T['ok'], 'err' => $T['err'], 'fail' => $T['fail'] ) ); ?>;
@@ -5215,7 +5216,7 @@ if ( ! function_exists( 'ss_free_follow_html' ) ) {
 <div class="ssfw"><div class="ssfw-t"><b><?php echo esc_html( $t[0] ); ?></b><span><?php echo esc_html( $t[1] ); ?></span></div><div class="ssfw-b">
 <a class="ssfw-ig" href="<?php echo esc_url( $ig ); ?>" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><?php echo esc_html( $t[2] ); ?></a>
 <a class="ssfw-yt" href="<?php echo esc_url( $yt ); ?>" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none"/></svg><?php echo esc_html( $t[3] ); ?></a></div></div>
-<?php ss_asset('css-l6506'); ?>
+<?php ss_asset('css-l6507'); ?>
 		<?php
 		return ob_get_clean();
 	}
@@ -5772,6 +5773,7 @@ if ( $ss_bg || false !== strpos( $ss_uri, '/store-manager' ) ) require_once __DI
 require_once __DIR__ . '/modules/ap-draft.php'; /* 08.12 owner: Add Product draft kept in the browser (no server requests) */
 require_once __DIR__ . '/modules/ap-upload.php'; /* 08.12 owner: upload progress (%, MB, time left) for big ZIPs */
 require_once __DIR__ . '/modules/key-detect.php'; /* 19.11 owner: key from the audio, own analyser */
+require_once __DIR__ . '/modules/lead-source.php'; /* 11.12: where each lead came from (Get heard, calculator, license, contacts, vendor sign-up, Try it free) */
 require_once __DIR__ . '/modules/track-check.php'; /* 09.12 owner: «анализатор, хорошо ли сведён трек» — in the browser, 0 requests */
 require_once __DIR__ . '/modules/listen-depth.php'; /* 19.11 creator tools: where listeners stop in the previews */
 require_once __DIR__ . '/modules/copy-guard.php'; /* 19.11 owner «защиту от копий делай»: audio fingerprints vs every product */
