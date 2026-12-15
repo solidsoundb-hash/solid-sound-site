@@ -101,3 +101,54 @@ add_filter( 'the_content', function ( $c ) {
 	$h .= '<script type="application/ld+json">' . wp_json_encode( $ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>';
 	return $c . $h;
 }, 20 );
+
+/* 15.12 GEO: product-specific questions (Copywriter, facts from the product pages and /license/ 15.12) go first in the
+   product's own FAQ card (.ss-faq3, custom.php, woocommerce_after_single_product_summary @7); numbers re-counted;
+   one FAQPage for the whole card. EN only. Price is left out on purpose (Offer markup carries it). */
+function ss_geo_product_faq() {
+	$rel = 'Yes, once you have changed all the main melodies. That\'s the minimum the Solid Sound license asks; you can keep the drum samples, patterns, structure, effects and processing. Releasing the template rendered as is isn\'t allowed. Its samples, presets and racks are royalty-free in your own tracks. Want it only for you? Request an exclusive license and we reply with the price within 24 hours.';
+	return array(
+		'mutualism' => array(
+			array( 'What is the Mutualism Ableton template?', 'Mutualism is a dark techno Ableton Live template by Solid Sound: a full 6:06 track at 128 BPM in G, built only with Ableton\'s built-in devices, so it opens in Live 11 or later on PC and Mac without third-party plugins. Inside are 15 MIDI, 3 audio and 2 return tracks. Instant download.' ),
+			array( 'What is inside the Mutualism project?', 'A ZIP with the Ableton Live project and all the samples it uses. The set has 15 MIDI tracks, 3 audio tracks and 2 return tracks, with a full arrangement from intro to breakdown and drop. Because the parts are MIDI, you can solo any track and see how the kick, the bass and the percussion lock together.' ),
+			array( 'What tempo, key and style is Mutualism?', '128 BPM, in G, 6:06 long. It\'s hypnotic dark techno inspired by Adam Beyer and Vitaly Mc\'lay: driving drums, a deep bass line and sharp percussive shots. It uses few elements, so the project stays easy to read while still showing a full club arrangement.' ),
+			array( 'Can I release a track made from Mutualism?', $rel ),
+		),
+		'pitch' => array(
+			array( 'What is the Pitch Ableton template?', 'Pitch is a techno Ableton Live template by Solid Sound: a 7:30 club track at 130 BPM in B minor, inspired by Dino Maggiorana. It\'s built with Ableton\'s stock devices, so it opens in Live 11 or later on PC and Mac with no third-party plugins. Inside are 17 MIDI, 3 audio and 2 return tracks. Instant download.' ),
+			array( 'What is inside the Pitch project?', 'A ZIP with the Ableton Live project and all the samples it uses. The set has 17 MIDI tracks, 3 audio tracks and 2 return tracks, arranged as a full 7:30 club track rather than a short loop. You can solo each part and see how the groove is layered, how tension builds into the drop and how the low end stays tight.' ),
+			array( 'What tempo, key and style is Pitch?', '130 BPM, in B minor, 7:30 long. It\'s energetic, hypnotic techno inspired by the driving style of Dino Maggiorana. It suits producers who already know the basics of Ableton and want to study a professional techno arrangement from start to finish.' ),
+			array( 'Can I release a track made from Pitch?', $rel ),
+		),
+	);
+}
+function ss_geo_product_key() {
+	if ( get_option( 'ss_geo_faq_off' ) || ! function_exists( 'is_product' ) || ! is_product() ) return '';
+	if ( function_exists( 'pll_current_language' ) && 'en' !== pll_current_language() ) return '';
+	if ( function_exists( 'ss_vp_lang' ) && ss_vp_lang() ) return '';
+	$slug = (string) get_post_field( 'post_name', get_queried_object_id() );
+	return isset( ss_geo_product_faq()[ $slug ] ) ? $slug : '';
+}
+add_action( 'woocommerce_after_single_product_summary', function () { if ( ss_geo_product_key() ) ob_start(); }, 6 );
+add_action( 'woocommerce_after_single_product_summary', function () {
+	$k = ss_geo_product_key(); if ( ! $k ) return;
+	echo ss_geo_product_inject( (string) ob_get_clean(), ss_geo_product_faq()[ $k ] );
+}, 8 );
+function ss_geo_product_inject( $h, $qs ) {
+	$p = strpos( $h, '<div class="ss-faq3-in">' );
+	if ( false === $p ) return $h;
+	$add = '';
+	foreach ( $qs as $q ) $add .= '<details><summary><b>00</b>' . esc_html( $q[0] ) . '<i></i></summary><p>' . wp_kses( $q[1], array( 'a' => array( 'href' => array() ) ) ) . '</p></details>';
+	$p += strlen( '<div class="ss-faq3-in">' );
+	/* the general «Can I release music made with it?» is replaced by the product's own answer — no duplicate */
+	$h = preg_replace( '#<details><summary><b>\d\d</b>Can I release music made with it\?<i></i></summary>.*?</details>#s', '', $h, 1 );
+	$h = substr_replace( $h, $add, $p, 0 );
+	$n = 0;
+	$h = preg_replace_callback( '#<summary><b>\d\d</b>#', function () use ( &$n ) { return '<summary><b>' . sprintf( '%02d', ++$n ) . '</b>'; }, $h );
+	$e = strpos( $h, '</section>', $p );
+	$ld = array( '@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array() );
+	if ( false !== $e && preg_match_all( '#<summary><b>\d\d</b>(.*?)<i></i></summary><p>(.*?)</p></details>#s', substr( $h, $p, $e - $p ), $m, PREG_SET_ORDER ) ) {
+		foreach ( $m as $x ) $ld['mainEntity'][] = array( '@type' => 'Question', 'name' => html_entity_decode( wp_strip_all_tags( $x[1] ), ENT_QUOTES, 'UTF-8' ), 'acceptedAnswer' => array( '@type' => 'Answer', 'text' => trim( html_entity_decode( wp_strip_all_tags( $x[2] ), ENT_QUOTES, 'UTF-8' ), " →" ) ) );
+	}
+	return $h . '<script type="application/ld+json">' . wp_json_encode( $ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>';
+}
