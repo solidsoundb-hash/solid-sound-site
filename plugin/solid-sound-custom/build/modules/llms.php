@@ -13,7 +13,7 @@ function ss_llms_text( $full = false ) {
 Key facts:
 - Free track feedback: send a link to your track and get honest notes on arrangement, mix and master by email. Free, no payment needed.
 - Free downloads: Ableton templates, presets and samples for subscribers (one form, max 2 emails a month).
-- Ableton Live templates: full techno / dark techno projects (Ableton Live 11, most need no external plugins), royalty-free under our License Agreement.
+- Ableton Live templates: full techno / dark techno projects for Ableton Live 10 or 11, no external plugins needed, royalty-free under our License Agreement.
 - Studio services (from): mixing €69 (stereo mastering included), mastering €35, mix + master €99, remix €190, remake €120, custom production €350, post production €90, release kit €49. First project review is free. Pay 50% to start, the rest after you approve. Revisions included, WAV 24-bit + MP3 320, full rights stay with the client.
 - Sell your sounds: free to list, non-exclusive, creators keep 75% of the net sale price for the first 12 months, then 50%.
 - Languages: English, German, French, Spanish, Italian, Portuguese, Ukrainian.
@@ -71,7 +71,7 @@ TXT;
 - Mastering — stereo from €35, stem mastering from €59; album/EP (5+ songs) −20% per song. Free mastering demo.
 - Mix + Master bundles — from €99.
 - Remix — from €190. Remake — from €120.
-- Custom production (track made around your idea or vocal) — from €350, paid in 2–3 parts.
+- Custom production (track made around your idea or vocal) — from €350.
 - Project rework — first review free.
 - Post production (video, film, ads) — from €90. Release kit (cover, Canvas, clips) — from €49.
 - How it works: 1) choose and pay 50%; 2) send stems or the DAW project; 3) review and comment on your private page; 4) approve, pay the balance, download every file.
