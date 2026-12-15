@@ -7007,6 +7007,7 @@ require_once __DIR__ . '/modules/sale.php';
 require_once __DIR__ . '/modules/search.php';
 require_once __DIR__ . '/modules/wiki.php';
 require_once __DIR__ . '/modules/seo.php';
+require_once __DIR__ . '/modules/geo-faq.php'; /* 15.12 GEO: short answer + FAQ (FAQPage) on key EN pages; off: ss_geo_faq_off */
 require_once __DIR__ . '/modules/creator-apply.php';
 require_once __DIR__ . '/modules/mix-upsell.php';
 require_once __DIR__ . '/modules/sticky-buy.php';
