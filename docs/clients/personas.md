@@ -30,6 +30,24 @@
 | Украиноязычный клиент | Telegram-каналы, Instagram UA | «Зведення й мастеринг — ціна в гривні, все українською» | `/ua/` |
 | Клиент со слабого телефона | везде, мобильный трафик | короткие ролики 9:16, лёгкие страницы — сообщение не меняется, меняется вес страницы | облегчённый режим `ss-lite` |
 
+## Что вводят в Google и ChatGPT (SEO, 15.12.2026)
+Запросы — как вводит клиент (англ.); ★ — уже видны в Search Console; «ИИ» — как спрашивают ChatGPT/Perplexity (длинный вопрос целиком). Страница — куда должен попасть (одна страница на запрос, `docs/seo/keyword-grid.md`).
+
+| Роль | Google | ChatGPT / ИИ-поиск | Наша страница | Пробел |
+|---|---|---|---|---|
+| Продюсер-новичок | free ableton templates, free track feedback, how to finish a track, techno kick ableton, mixing vs mastering | «where can I get free feedback on my first track?», «my track sounds amateur, what to improve?» (заявка #2780) | `/en/free/`, `/en/free-demo-feedback/`, вики | нет статьи «how to finish your first track»; FAQ на /free-demo-feedback/ под вопросы ИИ |
+| Опытный техно-/хаус-продюсер | dark techno ableton template, techno ableton project file, buy ableton project, serum presets melodic techno | «best place to buy professional techno Ableton projects with stock devices» | `/en/templates/`, товары, Melodic Techno Presets | нет подборки Dark Techno (сетка №2); мало текста в /templates/ |
+| Диджей со своими треками | how loud should techno master be, techno lufs, online mastering service, how to send demo to labels, get booked as a DJ ✅ | «how do I make my track loud enough for club play?», «why do labels ignore my demo?» | 2665, 2712, `/en/services-prices/`, `/en/get-heard/` | — |
+| Вокалист / артист без продакшна | vocal mixing online, custom track production, ghost producer, record vocals at home ✅ | «who can produce a track around my vocals online?» | `/en/services-prices/`, статьи о вокале | нет страницы Ghost/Custom Production (сетка №12) |
+| Автор-продавец | sell ableton templates, where to sell sample packs, sell presets online | «best marketplace to sell my Ableton templates, what commission?» | `/en/sell/` | `/sell/` без FAQ про комиссию/выплаты |
+| Видеоблогер / контентмейкер | documentary piano music royalty free ★, royalty free music for video, no copyright music | «royalty-free cinematic piano for YouTube without strikes» | Time Goes Fast, `/en/music/` | `/en/music/` тонкая (сетка №7) |
+| Лейбл / менеджер | album mastering price, mix and master prices ★, professional mastering rates ★ | «how much does album mastering cost per track?» | `/en/services-prices/`, калькулятор, 2640 | — |
+| Украиноязычный клиент | зведення і мастеринг ціна, мастеринг онлайн, шаблони ableton | «де зробити мастеринг треку онлайн в Україні?» | `/ua/` | проверить UA title/description под «ціна» |
+| Немецкоязычный (наблюдение SC) | mastering kosten ★ (10), vinyl mastering kosten ★, mixing mastering preise ★ | «was kostet mastering eines tracks?» | `/de/services-prices/` | статья DE «Was kostet Mastering» (сетка №22) |
+| Клиент со слабого телефона | те же запросы — с телефона | те же | все | скорость = позиция в Google (Core Web Vitals) |
+
+Как ИИ находит нас: ChatGPT/Perplexity берут ответ из страниц с прямым ответом в первом абзаце, FAQ-разметкой и упоминаниями бренда на внешних сайтах. Поэтому: короткий ответ в начале статьи, FAQPage, `robots.txt` не закрывает GPTBot/OAI-SearchBot/PerplexityBot (проверено 08.12), IndexNow (Bing — основа поиска ChatGPT) после каждой публикации — `.github/indexnow.txt`.
+
 ## Наблюдения
 - 11.12 · заявка на разбор #2780 · новичок (Melodic EDM) пришёл из ChatGPT на /en/free/: «одна из первых работ, что улучшить, советы новичку» → роль «продюсер-новичок» реальна, ИИ-поиск приводит.
 - 11.12 · Get heard · диджей Deep House из ЮАР: клубы и фестивали.
