@@ -1972,6 +1972,16 @@ body #solid-sound-upload-form .ss-wm-drop{background:#0b1220!important;border:2p
 body #solid-sound-upload-form .ss-wm-drop:hover,body #solid-sound-upload-form .ss-wm-drop.over{background:rgba(245,158,11,.06)!important;border-color:#f59e0b!important}
 body #solid-sound-upload-form .ss-wm-drop b{color:#fff!important}body #solid-sound-upload-form .ss-wm-drop small{color:#94a3b8!important}
 body #solid-sound-upload-form .ss-wm-chips span{background:rgba(255,255,255,.04)!important}
+body #solid-sound-upload-form .ss-wm-req{margin:26px 0 0;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:#0f1626;padding:0}
+body #solid-sound-upload-form .ss-wm-req summary{cursor:pointer;list-style:none;padding:12px 16px;font-weight:700;color:#fff;font-size:15px}
+body #solid-sound-upload-form .ss-wm-req summary::-webkit-details-marker{display:none}
+body #solid-sound-upload-form .ss-wm-req summary:after{content:" ▾";color:#f59e0b}body #solid-sound-upload-form .ss-wm-req[open] summary:after{content:" ▴"}
+body #solid-sound-upload-form .ss-wm-req .g{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 20px;padding:0 16px 14px}
+body #solid-sound-upload-form .ss-wm-req .g b{display:block;color:#f59e0b;font-size:13px;text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px}
+body #solid-sound-upload-form .ss-wm-req ul{margin:0!important;padding:0 0 0 16px!important;color:#cbd5e1;font-size:13px;line-height:1.45}
+body #solid-sound-upload-form .ss-wm-req li{margin:0 0 4px!important;list-style:disc!important}body #solid-sound-upload-form .ss-wm-req em{font-style:normal;color:#fff;font-weight:600}
+body #solid-sound-upload-form .ss-wm-req+.ss-wm-drop{margin-top:12px}
+@media(max-width:767px){body #solid-sound-upload-form .ss-wm-req .g{grid-template-columns:1fr;gap:10px}body #solid-sound-upload-form .ss-wm-req summary{padding:10px 12px;font-size:14px}}
 body #solid-sound-upload-form .ss-wm-chips .c{color:#d8b4fe!important;border-color:#a855f7!important}body #solid-sound-upload-form .ss-wm-chips .z{color:#fcd34d!important;border-color:#f59e0b!important}body #solid-sound-upload-form .ss-wm-chips .m{color:#86efac!important;border-color:#22c55e!important}
 body #solid-sound-upload-form .ss-wm-chips span.ok{color:#111!important}body #solid-sound-upload-form .ss-wm-chips .c.ok{background:#c084fc!important}body #solid-sound-upload-form .ss-wm-chips .z.ok{background:#f59e0b!important}body #solid-sound-upload-form .ss-wm-chips .m.ok{background:#4ade80!important}
 body #solid-sound-upload-form .ss-wm-files{color:#cbd5e1!important}
@@ -1998,6 +2008,15 @@ var top=el('div','ss-wm-top','<h2>Add Product</h2><div><button type="button" cla
 var body=el('div','ss-wm-body');
 var ai=el('div','ss-wm-ai','<div class="in"><div class="hd"><span>Content Completeness</span><b class="pc">0%</b></div><div class="bar"><i></i></div><div class="chips"></div></div>');
 var drop=el('div','ss-wm-drop','<div class="ic">📂</div><b>Drop files here</b><small>or click to browse</small><div class="ss-wm-chips"><span class="c">🖼 JPG 1000×1000+ → Cover</span><span class="z">📦 ZIP → Project</span><span class="m">🎵 MP3 → Demo</span></div>');
+/* 15.12 (creator WavaChop) what we accept, BEFORE the upload: 3 columns on a computer, folded «File requirements ▾» on a phone.
+   Sizes and thresholds are the real ones: the server's upload limit (wp_max_upload_size) and the QA gate (ss_qa_thr). */
+<?php $ss_thr = function_exists( 'ss_qa_thr' ) ? (array) ss_qa_thr() : array(); ?>
+var REQ={mx:<?php echo wp_json_encode( size_format( wp_max_upload_size() ) ); ?>,len:<?php echo (int) ( $ss_thr['min_len'] ?? 30 ); ?>,kb:<?php echo (int) ( $ss_thr['min_kbps'] ?? 128 ); ?>};
+var req=el('details','ss-wm-req','<summary>File requirements</summary><div class="g">'
+ +'<div><b>Tech specs</b><ul><li>Audio inside your pack: <em>WAV or AIFF</em>, 16 or 24 bit, 44.1 or 48 kHz</li><li>Demo: <em>MP3</em> (320 kbps best, at least '+REQ.kb+' kbps), '+REQ.len+' s or longer — MP3 is only for the preview</li><li>Project: ZIP, RAR or 7z · cover: JPG or PNG, 1000×1000 px or more</li><li>Max upload: <em>'+REQ.mx+'</em> for all files together</li></ul></div>'
+ +'<div><b>Accepted content</b><ul><li>100% your own work</li><li>Samples and loops only if cleared or royalty-free with resale allowed</li><li>No copies of other creators’ products — every demo is compared with the catalog</li></ul></div>'
+ +'<div><b>Quality</b><ul><li>Clean mix, no clipping or distortion</li><li>Keep the dynamics — don’t squash the master</li><li>No long silence at the start or end; fade out the ending</li></ul></div></div>');
+try{req.open=window.matchMedia('(min-width:768px)').matches}catch(e){}
 var files=el('div','ss-wm-files');
 var multi=el('input','ss-wm-hidden');multi.type='file';multi.multiple=true;multi.accept='image/*,.zip,.rar,.7z,audio/*';
 var row3=el('div','ss-wm-row'),row2=el('div','ss-wm-row2');
@@ -2006,7 +2025,7 @@ function add(x,parent){if(x)(parent||body).appendChild(x)}
 add(F('format'));add(F('genre'));add(ai);add(pName);add(pDesc);
 add(row2);['daw','version','ext','mood','dl'].forEach(function(n){add(F(n),row2)});
 add(pPrice);add(row3);['length','bpm','key'].forEach(function(n){add(F(n),row3)});
-add(F('tag'));add(drop);add(files);add(multi);
+add(F('tag'));add(req);add(drop);add(files);add(multi);
 [pImg,pCanvas,pFile].forEach(function(p){if(p)p.classList.add('ss-wm-hidden')});
 var mp3=F('mp3');if(mp3){mp3.classList.add('ss-wm-hidden');var alt=el('span','ss-wm-alt','Prefer the media library for the MP3 demo?');alt.onclick=function(){mp3.classList.toggle('ss-wm-hidden');add(mp3)};add(alt)}
 var fs=q('fieldset');if(fs&&!fs.querySelector('.acf-field:not(.ss-ap-hide)'))fs.classList.add('ss-wm-empty');

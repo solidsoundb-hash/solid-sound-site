@@ -16,7 +16,7 @@ add_action( 'save_post_product', function ( $pid ) {
 	$q = json_decode( wp_unslash( (string) $_POST['ss_qa'] ), true );
 	if ( ! is_array( $q ) || ! isset( $q['score'] ) ) return;
 	$keep = array( 'score' => max( 0, min( 100, (int) $q['score'] ) ), 'at' => time() );
-	foreach ( array( 'lufs', 'tp', 'plr', 'corr', 'dur', 'kbps', 'clips' ) as $k ) if ( isset( $q[ $k ] ) && is_numeric( $q[ $k ] ) ) $keep[ $k ] = round( (float) $q[ $k ], 1 );
+	foreach ( array( 'lufs', 'tp', 'plr', 'corr', 'dur', 'kbps', 'clips', 'sr', 'bits' ) as $k ) if ( isset( $q[ $k ] ) && is_numeric( $q[ $k ] ) ) $keep[ $k ] = round( (float) $q[ $k ], 1 );
 	if ( isset( $q['items'] ) && is_array( $q['items'] ) ) foreach ( array_slice( $q['items'], 0, 12 ) as $it ) {
 		if ( is_array( $it ) && isset( $it['l'], $it['t'] ) ) $keep['items'][] = array( 'l' => substr( sanitize_key( $it['l'] ), 0, 6 ), 't' => sanitize_text_field( substr( (string) $it['t'], 0, 160 ) ) );
 	}
@@ -167,9 +167,9 @@ function rate(r,file){var g=genre(),it=[],lossy=/\.(mp3|m4a|ogg|aac)$/i.test(fil
  else add('ok','Stereo fine','Correlation '+r.corr+', bass mono-safe.');
  /* 6. other */
  var o=[];if(r.dc>0.003)o.push('DC offset — add a high-pass at 20–30 Hz');if(r.sil_start>2)o.push(r.sil_start+' s of silence at the start');if(r.sil_end>2)o.push(r.sil_end+' s of silence at the end');
- if(r.end_db>-25)o.push('ends abruptly — add a short fade out');if(r.duration<30)o.push('very short demo ('+Math.round(r.duration)+' s)');if(r.sr<44100)o.push('sample rate '+r.sr+' Hz — use 44.1 kHz or more');
+ if(r.end_db>-25)o.push('ends abruptly — add a short fade out');if(r.duration<30)o.push('very short demo ('+Math.round(r.duration)+' s)');var H=r.hdr,SR=H&&H.sr?H.sr:r.sr;if(SR<44100)o.push('sample rate '+SR+' Hz — use 44.1 or 48 kHz');if(H&&H.bits&&H.bits<16)o.push(H.bits+'-bit audio — export 16 or 24 bit');
  if(lossy&&kb&&kb<192)o.push('MP3 at ~'+kb+' kbps — export 320 kbps or WAV');
- if(o.length)add('yel','File',o.join('; ')+'.');else add('ok','File fine',Math.round(r.duration/60*10)/10+' min, '+(r.sr/1000)+' kHz'+(lossy&&kb?', ~'+kb+' kbps':'')+'.');
+ if(o.length)add('yel','File',o.join('; ')+'.');else add('ok','File fine',Math.round(r.duration/60*10)/10+' min, '+(H&&H.bits?(H.fl?'32-bit float':H.bits+'-bit')+', ':'')+(SR/1000)+' kHz'+(lossy&&kb?', ~'+kb+' kbps':'')+'.');
  var red=it.filter(function(x){return x.l==='red'}).length,yel=it.filter(function(x){return x.l==='yel'}).length,score=Math.max(0,100-25*red-8*yel);
  /* 10.12 gate: the same rules as the server (ss_qa_verdict) — show the creator at once */
  var rej=[];if(r.lufs<=THR.silent_lufs)rej.push('The demo is silent or almost silent.');if(r.duration<THR.min_len)rej.push('The demo is too short — at least '+THR.min_len+' s.');
@@ -185,12 +185,20 @@ function show(q,r){var b=box();if(!b)return;b.className='';var col=q.score>=85?'
   +(q.rej.length?'<div class="tc-rej"><b>This demo will not be accepted — fix it and send again:</b><ul>'+q.rej.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>':'')
   +'<details><summary>Numbers</summary>LUFS '+r.lufs+' · short-term max '+r.st_max+' · true peak '+r.tp_db+' dBTP · PLR '+r.plr+' · crest '+r.crest_db+(r.channels>1?' · correlation '+r.corr+' · low-end correlation '+r.low_corr:'')+' · bands '+Object.keys(r.bands).map(function(k){return k+' '+r.bands[k]}).join(', ')+'</details>';
  var h=form.querySelector('input[name=ss_qa]');if(!h){h=document.createElement('input');h.type='hidden';h.name='ss_qa';form.appendChild(h)}
- h.value=JSON.stringify({score:q.score,lufs:r.lufs,tp:r.tp_db,plr:r.plr,corr:r.corr,dur:Math.round(r.duration),kbps:q.kb,lossy:q.lossy?1:0,clips:r.clips,items:q.items.map(function(x){return {l:x.l,t:x.t}})});res=q}
+ h.value=JSON.stringify({sr:r.hdr&&r.hdr.sr||undefined,bits:r.hdr&&r.hdr.bits||undefined,score:q.score,lufs:r.lufs,tp:r.tp_db,plr:r.plr,corr:r.corr,dur:Math.round(r.duration),kbps:q.kb,lossy:q.lossy?1:0,clips:r.clips,items:q.items.map(function(x){return {l:x.l,t:x.t}})});res=q}
 function fail(){var h=form.querySelector('input[name=ss_qa]');if(!h){h=document.createElement('input');h.type='hidden';h.name='ss_qa';form.appendChild(h)}h.value='{"err":1}';res=null} /* → «doubt»: the owner checks it */
 function run(buf,file){var b=box();if(!b||!window.SSAudio||!SSAudio.quality)return;b.className='wt';b.textContent='Checking your mix…';
  setTimeout(function(){var chs=[];for(var c=0;c<Math.min(2,buf.numberOfChannels);c++)chs.push(buf.getChannelData(c));var r;
   try{r=SSAudio.quality(chs,buf.sampleRate,{lite:document.documentElement.classList.contains('ss-lite')})}catch(e){b.className='';b.textContent='';fail();return}
-  show(rate(r,file),r)},80)}
+  hdr(file).then(function(h){r.hdr=h;show(rate(r,file),r)})},80)}
+/* 15.12 (creator WavaChop: «check bit depth and sample rate for WAV») the decoded buffer has the browser's rate, not the file's:
+   read them from the WAV «fmt » / AIFF «COMM» header — the first 64 KB of the file, nothing is sent anywhere */
+function hdr(file){if(!file||!/\.(wav|aiff?)$/i.test(file.name||'')||!file.slice||!window.DataView)return Promise.resolve(null);
+ return file.slice(0,65536).arrayBuffer().then(function(ab){var d=new DataView(ab),n=ab.byteLength,id=function(o){return String.fromCharCode(d.getUint8(o),d.getUint8(o+1),d.getUint8(o+2),d.getUint8(o+3))};if(n<12)return null;
+  var t=id(0),o=12,sz;
+  if(t==='RIFF'&&id(8)==='WAVE'){while(o+8<=n){sz=d.getUint32(o+4,true);if(id(o)==='fmt '&&o+24<=n){var fm=d.getUint16(o+8,true);if(fm===65534&&o+34<=n)fm=d.getUint16(o+32,true);return {sr:d.getUint32(o+12,true),bits:d.getUint16(o+22,true),fl:fm===3}}o+=8+sz+(sz&1)}return null}
+  if(t==='FORM'&&/^AIF[FC]$/.test(id(8))){while(o+8<=n){sz=d.getUint32(o+4);if(id(o)==='COMM'&&o+26<=n){var ex=d.getUint16(o+16)&0x7fff,hi=d.getUint32(o+18),sr=Math.round(hi*Math.pow(2,ex-16383-31));return {sr:sr,bits:d.getUint16(o+14),fl:false}}o+=8+sz+(sz&1)}return null}
+  return null}).catch(function(){return null})}
 function init(){form=document.getElementById('solid-sound-upload-form');if(!form||form.dataset.tc)return !!form;form.dataset.tc=1;
  document.addEventListener('ss:audio',function(e){if(e.detail)run(e.detail.buf,e.detail.file)});
  /* real clipping: ask once before sending (a hint, not a ban) */
