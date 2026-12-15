@@ -16,3 +16,14 @@
 - Правки на живом сайте — только после «ок» владельца; сначала список «было → станет».
 - Без мусорных текстов «для роботов» и массовых страниц-пустышек — только полезное людям.
 - Не трогать цены и оплату.
+
+## GEO — видимость в ответах ИИ (выжимка «учиться у лучших», 15.12.2026)
+План: `docs/seo/geo-plan.md`. ТЗ текстов: `docs/seo/geo-copy-tz.md`.
+Что реально работает (источники ниже), по порядку пользы:
+1. **Быть в индексе, который читает ИИ.** ChatGPT search и Copilot опираются на Bing, Gemini/AI Overviews — на Google. Значит: Bing Webmaster Tools + IndexNow после каждой публикации; в robots.txt не закрывать OAI-SearchBot (поиск ChatGPT), ChatGPT-User, PerplexityBot, Bingbot. GPTBot — это обучение, не поиск (можно держать открытым). Капча хостинга не должна резать настоящих ботов.
+2. **Прямой ответ + факты на странице.** Исследование Princeton/IIT/Allen AI (KDD 2024, «GEO: Generative Engine Optimization»): цифры, цитаты и ссылки на источники поднимают видимость в ответах ИИ до +40 % (Perplexity — до +37 %); «набивка ключевыми словами» не работает. Практика: короткий ответ 40–60 слов под H1, FAQ с вопросами «как спрашивают ИИ», один абзац = одна мысль (ИИ вырезает куски).
+3. **Упоминания бренда на других сайтах.** Ahrefs (75 000 брендов, 2025–2026): видимость в ChatGPT/AI Mode/AI Overviews сильнее всего связана с упоминаниями на YouTube (~0,74) и вообще в вебе; ChatGPT чаще всего ссылается на Википедию и Reddit, AI Overviews — на YouTube. Только честно: полезные ответы, без спама.
+4. **Единые данные о бренде**: Organization schema с sameAs, одинаковое описание на сайте, в соцсетях, каталогах и llms.txt.
+5. **llms.txt** — дёшево, но доказательств пользы нет: Google его не использует, Ahrefs (137 тыс. сайтов) — 97 % файлов ИИ не читает. Держим, не тратим на него время.
+6. **Измерять**: `utm_source=chatgpt.com` ставит ChatGPT сам; Bing Webmaster Tools → AI Performance (с февраля 2026) показывает цитаты в Copilot/Bing и запросы.
+Источники: arxiv.org/abs/2311.09735 (GEO, KDD 2024) · help.openai.com/en/articles/12627856 (Publishers FAQ) · ahrefs.com/blog/ai-brand-visibility-correlations · ahrefs.com/blog/llmstxt-study · blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview

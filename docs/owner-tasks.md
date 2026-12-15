@@ -11,6 +11,10 @@
   - /en/wiki/ableton-cpu-latency-routing/ · /en/wiki/how-to-recreate-a-sound-synth/ · /en/wiki/reverb-width-stereo-depth/ · /en/wiki/compression-sidechain-explained/
 - [ ] **adm.tools → «Захист»**: проверить, что поисковые боты (Google, Bing) не получают капчу; если можно — добавить в исключения. 5 мин. (Задачи, 09.12) + там же: можно ли сделать капчу на английском или поднять порог — 15.12 её получил наш робот на ПК, текст только по-украински, иностранный клиент не поймёт (Тестировщик, `qa/lang-1512/pc-L1-catalog-to-ua.png`).
 
+- [ ] **Bing Webmaster Tools**: войти (аккаунт Microsoft или Google) → «Import from Google Search Console» → solid-sound.net. Зачем: ChatGPT и Copilot ищут через Bing; там бесплатный отчёт AI Performance — сколько раз ИИ нас цитировал. 5 мин. (SEO/GEO, 15.12)
+- [ ] **adm.tools → «Захист»**: добавить в исключения ботов ИИ — OAI-SearchBot, ChatGPT-User, PerplexityBot (и Googlebot, Bingbot). С облака на их имена сайт отвечает 429 + капча; если так же и настоящим — ChatGPT нас не прочитает. 5 мин. (SEO/GEO, 15.12)
+- [ ] **Решение: робот «называет ли нас ChatGPT»** — раз в неделю 10 запросов через OpenAI API с поиском, ~$1–2 в месяц (точную цену назову перед включением), нужен ключ API. Да / нет. (SEO/GEO, 15.12)
+
 ## 💳 Оплата через monobank (инструкция: `docs/legal/mono-pidkliuchennia-2026-12-09.md`)
 - [ ] **Ответ: где живёт владелица ФОП — в Украине или во Франции?** От этого зависит вся схема (раздел 0.3). (Задачи)
 - [ ] **Решение по НДС ЕС**: регистрация non-Union OSS (Ирландия) / Paddle / отложить. (Задачи)
