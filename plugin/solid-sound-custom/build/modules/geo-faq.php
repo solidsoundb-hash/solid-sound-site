@@ -97,7 +97,7 @@ add_filter( 'the_content', function ( $c ) {
 		$ld['mainEntity'][] = array( '@type' => 'Question', 'name' => $q[0], 'acceptedAnswer' => array( '@type' => 'Answer', 'text' => wp_strip_all_tags( $q[1] ) ) );
 	}
 	$h .= '</section>';
-	$h .= '<style>.ss-geo{max-width:860px;margin:48px auto 32px;padding:0 16px;font-size:15px;line-height:1.6}.ss-geo h2{font-size:clamp(20px,2.4vw,26px)!important;margin:0 0 10px!important}.ss-geo-a{margin:0 0 16px;opacity:.9}.ss-geo details{border-top:1px solid rgba(255,255,255,.12);padding:10px 0}.ss-geo details:last-child{border-bottom:1px solid rgba(255,255,255,.12)}.ss-geo summary{cursor:pointer;font-weight:600;list-style-position:outside}.ss-geo details p{margin:8px 0 0;opacity:.85}.ss-geo a{text-decoration:underline}</style>';
+	$h .= '<style>.ss-geo{max-width:860px;margin:48px auto 32px;padding:0 16px;font-size:15px;line-height:1.6}.ss-geo h2{font-size:clamp(20px,2.4vw,26px)!important;margin:0 0 10px!important}.ss-geo-a{margin:0 0 16px;opacity:.9}.ss-geo details{border-top:1px solid rgba(255,255,255,.12);padding:10px 0}.ss-geo details:last-child{border-bottom:1px solid rgba(255,255,255,.12)}.ss-geo summary{cursor:pointer;font-weight:600;list-style-position:inside}.ss-geo details p{margin:8px 0 0;opacity:.85}.ss-geo a{text-decoration:underline}</style>';
 	$h .= '<script type="application/ld+json">' . wp_json_encode( $ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>';
 	return $c . $h;
 }, 20 );
