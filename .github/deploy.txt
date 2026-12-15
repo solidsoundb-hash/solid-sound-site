@@ -519,3 +519,4 @@
 2026-12-15 Источник заявок во всех формах (Get heard, калькулятор, лицензия, контакты, стать автором, Try it free): строка Source в Telegram и письмах. Выкл. ss_lead_src_off. Откат: revert
 2026-12-15 GEO: /llms.txt и /llms-full.txt (только на этих адресах, кэш сутки, выкл. ss_llms_off). Откат: revert
 2026-12-15 GEO: «Quick answers» (короткий ответ + FAQ + разметка) на /free-demo-feedback/, /free/, /templates/; title/description разбора трека; llms.txt уточнён. Выкл. ss_geo_faq_off. Откат: revert
+2026-12-15 Языки: переключатель не уводит на главную; /ua/ на украинском (словарь 1278 строк); Get heard с переводами; корзина/кабинет UA; компактный cookie-баннер на телефоне; калькулятор — один адрес; GEO-FAQ /sell/ и услуги. Откат: revert
