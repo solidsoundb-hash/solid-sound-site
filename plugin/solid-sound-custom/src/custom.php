@@ -1072,7 +1072,9 @@ window.ssConsentRun=function(){if(window.ssConsentRan)return;window.ssConsentRan
 body.ssp-open .ss-cc{bottom:88px}
 .ss-cc-open{cursor:pointer;color:inherit!important;opacity:.7;text-decoration:underline;font-size:.9em}
 /* (13.11.2026, QA bot: the banner covered BUY on phones) compact on phones, above the bottom menu bar */
-.ss-cc{z-index:2147483646}@media(max-width:600px){.ss-cc{left:8px;right:8px;bottom:76px;padding:10px 12px;font-size:12.5px;line-height:1.4;border-radius:12px}.ss-cc b{display:none}.ss-cc p{margin:0 0 8px}.ss-cc-row{flex-wrap:nowrap;gap:8px}.ss-cc button{flex:1 1 0;padding:8px 10px;font-size:13px}body.ssp-open .ss-cc{bottom:140px}body:has(.ss-cc:not([hidden])) .ssb-fab{visibility:hidden}}</style>
+.ss-cc-s{display:none}
+/* (15.12 Tester, A31: the banner hid «Log in» and the start of forms) phones: short text + small buttons in one row, ~70 px tall */
+.ss-cc{z-index:2147483646}@media(max-width:600px){.ss-cc{left:8px;right:8px;bottom:76px;padding:8px 10px;font-size:12px;line-height:1.35;border-radius:12px;display:flex;align-items:center;gap:8px;box-shadow:0 6px 18px rgba(0,0,0,.45)}.ss-cc[hidden]{display:none}.ss-cc b,.ss-cc .ss-cc-l{display:none}.ss-cc .ss-cc-s{display:inline}.ss-cc p{margin:0;flex:1 1 auto;min-width:0}.ss-cc-row{flex:none;flex-wrap:nowrap;gap:6px}.ss-cc button{flex:none;padding:7px 10px;font-size:12.5px;border-radius:8px}body.ssp-open .ss-cc{bottom:140px}body:has(.ss-cc:not([hidden])) .ssb-fab{visibility:hidden}}</style>
 		<?php
 	}
 	add_action( 'wp_head', 'ss_consent_head', -1000 );
@@ -1083,8 +1085,8 @@ body.ssp-open .ss-cc{bottom:88px}
 		?>
 <div class="ss-cc" id="ss-cc" role="dialog" aria-live="polite" aria-label="Cookie consent" hidden>
 <b>We value your privacy</b>
-<p>We use essential cookies to run this site (cart, login, checkout). With your permission we also use marketing cookies (Meta Pixel) to measure and improve our ads.<?php if ( $pp ) : ?> <a href="<?php echo esc_url( $pp ); ?>">Privacy Policy</a><?php endif; ?></p>
-<div class="ss-cc-row"><button type="button" class="ss-cc-no">Reject non-essential</button><button type="button" class="ss-cc-yes">Accept all</button></div>
+<p><span class="ss-cc-l">We use essential cookies to run this site (cart, login, checkout). With your permission we also use marketing cookies (Meta Pixel) to measure and improve our ads.</span><span class="ss-cc-s">Essential cookies run the cart and login; Meta Pixel for ads only if you allow.</span><?php if ( $pp ) : ?> <a href="<?php echo esc_url( $pp ); ?>">Privacy Policy</a><?php endif; ?></p>
+<div class="ss-cc-row"><button type="button" class="ss-cc-no"><span class="ss-cc-l">Reject non-essential</span><span class="ss-cc-s">Reject</span></button><button type="button" class="ss-cc-yes"><span class="ss-cc-l">Accept all</span><span class="ss-cc-s">Accept</span></button></div>
 </div>
 <script>
 (function(){
@@ -2760,7 +2762,12 @@ if ( ! function_exists( 'ss_i18n_dict' ) ) {
 			foreach ( array_keys( ss_i18n_titles() ) as $src ) { $t = pll_get_post( $src, $cur ); if ( $t ) $map[ untrailingslashit( get_permalink( $src ) ) ] = get_permalink( $t ); }
 		}
 		$items = array();
-		foreach ( $langs as $l ) $items[] = array( 'u' => ( function_exists( 'ss_untr_ctx' ) && ss_untr_ctx() ) ? ss_lang_url( $l['slug'] ) : $l['url'], 'f' => $l['flag'], 'n' => $l['name'], 's' => $l['slug'], 'c' => ! empty( $l['current_lang'] ) );
+		foreach ( $langs as $l ) {
+			/* 15.12 (owner: «кликаешь, перекидывает на другую страницу»): the same page in that language or the language is left out — never the home page (i18n-pages.php) */
+			$u = function_exists( 'ss_lang_item_url' ) ? ss_lang_item_url( $l ) : ( ( function_exists( 'ss_untr_ctx' ) && ss_untr_ctx() ) ? ss_lang_url( $l['slug'] ) : $l['url'] );
+			if ( ! $u ) continue;
+			$items[] = array( 'u' => $u, 'f' => $l['flag'], 'n' => $l['name'], 's' => $l['slug'], 'c' => ! empty( $l['current_lang'] ) );
+		}
 		?>
 <style id="ss-flags">
 .ss-flags{display:inline-flex;align-items:center;gap:4px;margin:0 10px;position:relative}

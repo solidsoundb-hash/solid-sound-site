@@ -17,7 +17,9 @@ add_filter( 'the_content', function ( $c ) {
 	/* 26.11 (QA swarm: 0 visible H1 after the 25.11 SEO change): the page's own <h1> sits in the old hero section, which is hidden
 	   (custom.php ssh-css, `.l-section:has(.type_carousel):has(a[href="#templates"])`) — so the visible banner title is the one H1,
 	   and the hidden old one becomes a div. Same look (the banner keeps class ssh-h1; the old block is not shown). */
-	$h = preg_replace( '~<div class="ssh-h1">(.*?)</div>~s', '<h1 class="ssh-h1">$1</h1>', $h, 1 );
+	/* 15.12 (Tester: the first H1 of the catalog was the home slogan «Turn Your Ideas into Solid Sound») the catalog's own H1 says what
+	   the page is; the banner keeps its look as a div. Visually hidden (screen readers and search engines read it), design unchanged. */
 	$c = preg_replace( '~<h1(\s[^>]*)?>(.*?)</h1>~s', '<div class="ss-old-h1"$1>$2</div>', $c );
-	return '<div id="ss-old-hero">' . $h . '</div>' . $c;
+	$h1 = '<h1 class="screen-reader-text" style="position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">All Products — Ableton Templates, Presets &amp; Music</h1>';
+	return $h1 . '<div id="ss-old-hero">' . $h . '</div>' . $c;
 }, 0 );

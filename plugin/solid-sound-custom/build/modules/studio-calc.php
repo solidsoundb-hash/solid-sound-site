@@ -62,6 +62,12 @@ function ss_sc_request() {
 	exit;
 }
 
+/* 15.12 (Tester: two English addresses of one page) /en/studio-calculator/ → 301 → /studio-calculator/ (the canonical one) */
+add_action( 'template_redirect', function () {
+	$u = (string) ( $_SERVER['REQUEST_URI'] ?? '' );
+	if ( ! preg_match( '#^/en/studio-calculator/?(\?.*)?$#', $u, $m ) ) return;
+	wp_safe_redirect( home_url( '/studio-calculator/' ) . ( $m[1] ?? '' ), 301 ); exit;
+}, 0 );
 add_action( 'template_redirect', function () {
 	if ( ! ss_sc_path_ok() ) return;
 	global $wp_query;
@@ -76,7 +82,7 @@ add_action( 'template_redirect', function () {
 	add_action( 'wp_head', function () {
 		$h = untrailingslashit( get_option( 'home' ) );
 		echo '<link rel="alternate" hreflang="en" href="' . esc_url( $h . '/studio-calculator/' ) . '">' . "\n";
-		foreach ( ( function_exists( 'ss_vp_langs' ) ? ss_vp_langs() : array() ) as $l ) echo '<link rel="alternate" hreflang="' . esc_attr( 'ua' === $l ? 'uk' : $l ) . '" href="' . esc_url( $h . '/' . $l . '/studio-calculator/' ) . '">' . "\n";
+		foreach ( ( function_exists( 'ss_vp_dict_langs' ) ? ss_vp_dict_langs() : array() ) as $l ) echo '<link rel="alternate" hreflang="' . esc_attr( 'ua' === $l ? 'uk' : $l ) . '" href="' . esc_url( $h . '/' . $l . '/studio-calculator/' ) . '">' . "\n";
 		echo '<link rel="alternate" hreflang="x-default" href="' . esc_url( $h . '/studio-calculator/' ) . '">' . "\n";
 	}, 2 );
 	add_action( 'wp_head', function () { echo '<style>' . ss_sc_css() . '</style>'; } );

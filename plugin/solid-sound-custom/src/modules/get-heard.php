@@ -92,7 +92,8 @@ add_action( 'template_redirect', function () {
 	add_filter( 'pre_get_document_title', function () use ( $title ) { return $title; } );
 	add_action( 'wp_head', function () use ( $desc, $r ) {
 		echo '<meta name="description" content="' . esc_attr( $desc ) . '">' . "\n";
-		echo '<link rel="canonical" href="' . esc_url( home_url( '/en/' . ( 'heard' === $r ? 'get-heard' : 'why-solid-sound' ) . '/' ) ) . '">' . "\n";
+		$cl = ( function_exists( 'ss_vp_lang' ) && ss_vp_lang() && ss_vp_dict( ss_vp_lang() ) ) ? ss_vp_lang() : 'en'; /* 15.12: /de/get-heard/ is its own page */
+		echo '<link rel="canonical" href="' . esc_url( home_url( '/' . $cl . '/' . ( 'heard' === $r ? 'get-heard' : 'why-solid-sound' ) . '/' ) ) . '">' . "\n";
 		if ( ! ss_gh_live() ) echo '<meta name="robots" content="noindex,nofollow">' . "\n";
 		echo '<style>' . ss_gh_css() . '</style>';
 	}, 1 );
