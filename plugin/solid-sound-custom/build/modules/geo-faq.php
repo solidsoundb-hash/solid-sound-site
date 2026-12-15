@@ -150,6 +150,12 @@ function ss_geo_product_faq() {
 			array( 'What tempo, key and length is it?', '130 BPM, in D, 3:18 long. It\'s driving, energetic melodic techno: steady and driving, so it carries montage, product shots or an intro without getting in the way of speech. Listen to the demo on the product page to check the mood before you buy.' ),
 			array( 'Can I resell or share the music file?', 'No. You can use the track in your own projects, but you may not resell or share the file itself, on its own or as part of a music library, and you may not upload it for others to download. Not sure your project fits? Ask us through the Questions link on the product page before you buy.' ),
 		),
+		'time-goes-fast-documentary-piano' => array(
+			array( 'What is Time Goes Fast — Documentary Piano?', 'Time Goes Fast is a royalty-free solo piano piece from Solid Sound: 2:49 long, in A minor, calm, cinematic and emotional. Its gentle melody is about the fleeting nature of time, made for documentaries, storytelling, films about people\'s lives and moments of memory and reflection. It comes as a full-length audio track for any editor.' ),
+			array( 'What can I use this track for?', 'It\'s licensed royalty-free for videos, podcasts and business projects: documentaries and storytelling, ads and presentations, YouTube and social media. You buy the license once and use the track without paying per view or per stream, and you get a personal license certificate after purchase.' ),
+			array( 'Does it work under a voice-over or interview?', 'Yes. The calm pace leaves space for a voice, so it sits under interviews and narration as well as on its own. Simple piano and a slow build make it easy to edit around cuts and fades. Listen to the full demo on the product page to check it under your footage before you buy.' ),
+			array( 'Can I resell or share the music file?', 'No. You can use the track in your own projects, but you may not resell or share the file itself, on its own or as part of a music library, and you may not upload it for others to download. Not sure your project fits? Ask us through the Questions link on the product page before you buy.' ),
+		),
 		'pitch' => array(
 			array( 'What is the Pitch Ableton template?', 'Pitch is a techno Ableton Live template by Solid Sound: a 7:30 club track at 130 BPM in B minor, inspired by Dino Maggiorana. It\'s built with Ableton\'s stock devices, so it opens in Live 11 or later on PC and Mac with no third-party plugins. Inside are 17 MIDI, 3 audio and 2 return tracks. Instant download.' ),
 			array( 'What is inside the Pitch project?', 'A ZIP with the Ableton Live project and all the samples it uses. The set has 17 MIDI tracks, 3 audio tracks and 2 return tracks, arranged as a full 7:30 club track rather than a short loop. You can solo each part and see how the groove is layered, how tension builds into the drop and how the low end stays tight.' ),
@@ -170,7 +176,7 @@ add_action( 'woocommerce_after_single_product_summary', function () {
 	$k = ss_geo_product_key(); if ( ! $k ) return;
 	/* presets and music: the general «What can I do with it?» / «What exactly do I get?» are written for templates
 	   (main melodies, Ableton project) — wrong there; the product's own questions cover both */
-	$drop = in_array( $k, array( 'melodic-techno-presets', 'techno-christmas-synthwave' ), true ) ? array( 'What can I do with it?', 'What exactly do I get?' ) : array();
+	$drop = in_array( $k, array( 'melodic-techno-presets', 'techno-christmas-synthwave', 'time-goes-fast-documentary-piano' ), true ) ? array( 'What can I do with it?', 'What exactly do I get?' ) : array();
 	echo ss_geo_product_inject( (string) ob_get_clean(), ss_geo_product_faq()[ $k ], $drop );
 }, 8 );
 function ss_geo_product_inject( $h, $qs, $drop = array() ) {
