@@ -13,7 +13,12 @@
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-function ss_vp_langs() { return array( 'de', 'fr', 'es' ); }
+/* (15.12 owner: «переводы глючат — кликаешь, перекидывает на другую страницу»; new texts only EN + UA) ua is served like de/fr/es:
+   with its dictionary when there is one, else the English page under /ua/ with a small «🇬🇧 English version» note (no SEO duplicate:
+   canonical → English, no hreflang). Languages that are not here (it, pt) are simply not offered on these pages — never the home page. */
+function ss_vp_langs() { return array( 'de', 'fr', 'es', 'ua' ); }
+/* languages that really have a dictionary (hreflang / canonical only for these) */
+function ss_vp_dict_langs() { return array_values( array_filter( ss_vp_langs(), function ( $l ) { return (bool) ss_vp_dict( $l ); } ) ); }
 function ss_vp_slugs() { return 'all-products|services-prices|studio-calculator|services-calculator|mastering-album-calculator|free|sell|faq|why-solid-sound|get-heard|free-demo-feedback|terms|refund_returns|license|privacy-policy|legal-notice|about|creator-terms'; }
 /* the English pages behind the slugs (for links printed by WordPress: get_permalink → /de/…) */
 function ss_vp_page_ids() { return array( 2, 1947, 1260, 1498, 2108, 1970, 567, 1709, 2169, 35, 385, 3, 2170, 2617, 1972 ); }
@@ -23,9 +28,9 @@ function ss_vp_is_page() { return '' !== ss_vp_lang(); }
 function ss_vp_url( $slug, $path ) {
 	if ( ! ss_vp_is_page() ) return null;
 	$home = untrailingslashit( get_option( 'home' ) );
-	if ( 'en' === $slug ) return $home . '/en' . $path;
+	if ( 'en' === $slug ) return $home . ( 0 === strpos( $path, '/studio-calculator' ) ? '' : '/en' ) . $path; /* the calculator's English address has no /en/ */
 	if ( in_array( $slug, ss_vp_langs(), true ) ) return $home . '/' . $slug . $path;
-	return function_exists( 'pll_home_url' ) ? pll_home_url( $slug ) : $home . '/' . $slug . '/';
+	return false; /* 15.12: no copy in this language → not offered (was the language's home page) */
 }
 function ss_vp_dict( $l ) {
 	static $c = array();
@@ -54,6 +59,7 @@ add_action( 'wp', function () {
 function ss_vp_path() { return preg_replace( '#\?.*$#', '', preg_replace( '#^/(en|' . implode( '|', ss_vp_langs() ) . ')(?=/)#', '', (string) ( $_SERVER['REQUEST_URI'] ?? '/' ) ) ); }
 function ss_vp_en_page() {
 	if ( ss_vp_is_page() ) return true;
+	if ( function_exists( 'ss_gh_route' ) && ss_gh_route() ) return true; /* Get heard / Why Solid Sound: routes, not pages */
 	return is_page() && in_array( (int) get_queried_object_id(), ss_vp_page_ids(), true ) && ( ! function_exists( 'pll_current_language' ) || 'en' === pll_current_language() );
 }
 add_filter( 'pll_rel_hreflang_attributes', function ( $h ) { return ( ss_vp_en_page() && ! is_front_page() ) ? array() : $h; }, 100 );
@@ -62,11 +68,18 @@ add_action( 'wp_head', function () {
 	$home = untrailingslashit( get_option( 'home' ) ); $p = ss_vp_path();
 	$loc = array( 'de' => 'de', 'fr' => 'fr', 'es' => 'es', 'ua' => 'uk', 'it' => 'it', 'pt' => 'pt' );
 	echo '<link rel="alternate" hreflang="en" href="' . esc_url( $home . '/en' . $p ) . "\" />\n";
-	foreach ( ss_vp_langs() as $l ) echo '<link rel="alternate" hreflang="' . esc_attr( $loc[ $l ] ?? $l ) . '" href="' . esc_url( $home . '/' . $l . $p ) . "\" />\n";
+	foreach ( ss_vp_dict_langs() as $l ) echo '<link rel="alternate" hreflang="' . esc_attr( $loc[ $l ] ?? $l ) . '" href="' . esc_url( $home . '/' . $l . $p ) . "\" />\n";
 	echo '<link rel="alternate" hreflang="x-default" href="' . esc_url( $home . '/en' . $p ) . "\" />\n";
 }, 2 );
-add_filter( 'get_canonical_url', function ( $u ) { return ss_vp_is_page() ? untrailingslashit( get_option( 'home' ) ) . '/' . ss_vp_lang() . ss_vp_path() : $u; }, 99 );
-add_filter( 'wpseo_canonical', function ( $u ) { return ss_vp_is_page() ? untrailingslashit( get_option( 'home' ) ) . '/' . ss_vp_lang() . ss_vp_path() : $u; }, 99 );
+function ss_vp_canonical() { return untrailingslashit( get_option( 'home' ) ) . '/' . ( ss_vp_dict( ss_vp_lang() ) ? ss_vp_lang() : 'en' ) . ss_vp_path(); } /* no dictionary yet → the English page is the original */
+add_filter( 'get_canonical_url', function ( $u ) { return ss_vp_is_page() ? ss_vp_canonical() : $u; }, 99 );
+add_filter( 'wpseo_canonical', function ( $u ) { return ss_vp_is_page() ? ss_vp_canonical() : $u; }, 99 );
+/* the language has no dictionary yet: English text + a small note on top (no extra request) */
+add_action( 'wp_body_open', function () {
+	if ( ! ss_vp_is_page() || ss_vp_dict( ss_vp_lang() ) ) return;
+	$t = 'ua' === ss_vp_lang() ? '🇬🇧 English version — українська версія готується' : '🇬🇧 English version';
+	echo '<div class="ss-vp-en" style="background:#131B2E;color:#CBD5E1;text-align:center;font:600 13px/1.4 system-ui,sans-serif;padding:6px 12px;border-bottom:1px solid rgba(255,255,255,.08)">' . esc_html( $t ) . '</div>';
+}, 1 );
 
 /* swap the texts in the finished HTML (only on /de/<slug>/ and on /de/ shop pages: product, cart, checkout, account) */
 function ss_vp_on() {
@@ -130,10 +143,14 @@ function ss_vp_tr_html( $html, $l ) {
 	}
 	return $out;
 }
-add_action( 'template_redirect', function () {
+$ss_vp_ob = function () {
+	if ( ! empty( $GLOBALS['ss_vp_ob'] ) ) return;
 	$l = ss_vp_on(); if ( ! $l ) return;
+	$GLOBALS['ss_vp_ob'] = 1;
 	ob_start( function ( $html ) use ( $l ) { return ss_vp_tr_html( $html, $l ); } );
-}, 9999 );
+};
+add_action( 'template_redirect', $ss_vp_ob, 9999 );
+add_action( 'template_redirect', function () use ( $ss_vp_ob ) { if ( function_exists( 'ss_gh_route' ) && ss_gh_route() ) $ss_vp_ob(); }, 0 ); /* Get heard / Why render at priority 1 and exit */
 
 /* texts printed by scripts after load (header, calculator, filters, cart drawer): same dictionary */
 add_action( 'wp_footer', function () {
@@ -161,3 +178,34 @@ function ss_terms_eur( $c ) {
 }
 add_filter( 'the_content', 'ss_terms_eur', 99 );
 add_filter( 'woocommerce_format_content', 'ss_terms_eur', 99 );
+
+/* 15.12 language switcher link (header flags → the menu of ss-global.js reads them): the same page in that language, never the
+   language's home page. Translation → it; a page we serve under /<lang>/ (dictionary pages, shop pages) → there; else → null =
+   the language is not offered on this page (it / pt on pages without a copy). */
+function ss_lang_item_url( $l ) {
+	$slug = (string) $l['slug']; $untr = function_exists( 'ss_untr_ctx' ) && ss_untr_ctx();
+	if ( ! empty( $l['current_lang'] ) ) return $untr ? ss_lang_url( $slug ) : $l['url'];
+	if ( $untr ) {
+		/* products and shop lists exist in every language (prefix + forced language) */
+		if ( is_singular( 'product' ) || ( function_exists( 'is_product_taxonomy' ) && is_product_taxonomy() ) || ( function_exists( 'is_shop' ) && is_shop() ) ) return ss_lang_url( $slug );
+		/* dictionary pages and cart / checkout / account: only the languages served there */
+		if ( 'en' !== $slug && ! in_array( $slug, ss_vp_langs(), true ) ) return null;
+		$u = ss_lang_url( $slug );
+		return $u ? $u : null;
+	}
+	if ( empty( $l['no_translation'] ) || is_front_page() ) return $l['url'];
+	if ( ss_vp_en_page() && in_array( $slug, ss_vp_langs(), true ) ) return untrailingslashit( get_option( 'home' ) ) . '/' . $slug . ss_vp_path();
+	return null;
+}
+/* the same rule for Polylang's own switcher (null = the language is hidden) */
+add_filter( 'pll_the_language_link', function ( $url, $slug ) {
+	if ( is_admin() || is_front_page() || ! $url || ( function_exists( 'pll_current_language' ) && pll_current_language() === $slug ) ) return $url;
+	$home = function_exists( 'pll_home_url' ) ? untrailingslashit( pll_home_url( $slug ) ) : '';
+	$u = ss_lang_item_url( array( 'slug' => $slug, 'url' => $url, 'no_translation' => $home && untrailingslashit( $url ) === $home ) );
+	return $u ? $u : null;
+}, 20, 2 );
+
+/* 15.12 (Tester: the first H1 on checkout was «Terms of Sale» from the hidden terms box) the terms text inside checkout has no H1 */
+add_filter( 'woocommerce_format_content', function ( $c ) {
+	return ( function_exists( 'is_checkout' ) && is_checkout() ) ? preg_replace( array( '~<h1(\s|>)~i', '~</h1>~i' ), array( '<h2$1', '</h2>' ), $c ) : $c;
+}, 5 );
