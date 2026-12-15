@@ -1084,11 +1084,16 @@ body.ssp-open .ss-cc{bottom:88px}
 	function ss_consent_footer() {
 		if ( is_admin() ) return;
 		$pp = get_privacy_policy_url();
+		/* 15.12 (A31 check: /ua/ home showed this banner in English and without the Privacy link) — translated here from the
+		   language dictionary, so every page gets it, not only the ones the page translator walks; no translated privacy page → the English one */
+		$d  = ( function_exists( 'ss_vp_dict' ) && function_exists( 'ss_i18n_lang' ) && ss_i18n_lang() && 'en' !== ss_i18n_lang() ) ? ss_vp_dict( ss_i18n_lang() ) : array();
+		$t  = function ( $s ) use ( $d ) { return esc_html( isset( $d[ $s ] ) && is_string( $d[ $s ] ) ? $d[ $s ] : $s ); };
+		if ( ! $pp && ( $pid = (int) get_option( 'wp_page_for_privacy_policy' ) ) ) $pp = get_permalink( $pid );
 		?>
 <div class="ss-cc" id="ss-cc" role="dialog" aria-live="polite" aria-label="Cookie consent" hidden>
-<b>We value your privacy</b>
-<p><span class="ss-cc-l">We use essential cookies to run this site (cart, login, checkout). With your permission we also use marketing cookies (Meta Pixel) to measure and improve our ads.</span><span class="ss-cc-s">Essential cookies run the cart and login; Meta Pixel for ads only if you allow.</span><?php if ( $pp ) : ?> <a href="<?php echo esc_url( $pp ); ?>">Privacy Policy</a><?php endif; ?></p>
-<div class="ss-cc-row"><button type="button" class="ss-cc-no"><span class="ss-cc-l">Reject non-essential</span><span class="ss-cc-s">Reject</span></button><button type="button" class="ss-cc-yes"><span class="ss-cc-l">Accept all</span><span class="ss-cc-s">Accept</span></button></div>
+<b><?php echo $t( 'We value your privacy' ); ?></b>
+<p><span class="ss-cc-l"><?php echo $t( 'We use essential cookies to run this site (cart, login, checkout). With your permission we also use marketing cookies (Meta Pixel) to measure and improve our ads.' ); ?></span><span class="ss-cc-s"><?php echo $t( 'Essential cookies run the cart and login; Meta Pixel for ads only if you allow.' ); ?></span><?php if ( $pp ) : ?> <a href="<?php echo esc_url( $pp ); ?>"><?php echo $t( 'Privacy Policy' ); ?></a><?php endif; ?></p>
+<div class="ss-cc-row"><button type="button" class="ss-cc-no"><span class="ss-cc-l"><?php echo $t( 'Reject non-essential' ); ?></span><span class="ss-cc-s"><?php echo $t( 'Reject' ); ?></span></button><button type="button" class="ss-cc-yes"><span class="ss-cc-l"><?php echo $t( 'Accept all' ); ?></span><span class="ss-cc-s"><?php echo $t( 'Accept' ); ?></span></button></div>
 </div>
 <script>
 (function(){
