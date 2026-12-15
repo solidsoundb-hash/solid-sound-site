@@ -114,6 +114,42 @@ function ss_geo_product_faq() {
 			array( 'What tempo, key and style is Mutualism?', '128 BPM, in G, 6:06 long. It\'s hypnotic dark techno inspired by Adam Beyer and Vitaly Mc\'lay: driving drums, a deep bass line and sharp percussive shots. It uses few elements, so the project stays easy to read while still showing a full club arrangement.' ),
 			array( 'Can I release a track made from Mutualism?', $rel ),
 		),
+		'infinity' => array(
+			array( 'What is the Infinity Ableton template?', 'Infinity is a techno Ableton Live template by Solid Sound, produced by Grenør: a complete 5:21 track at 130 BPM in A minor, built around polyrhythmic, syncopated grooves. Every sound comes from Ableton\'s own instruments and effects, so it opens in Live 11 or later on PC and Mac with no external plugins.' ),
+			array( 'What is inside the Infinity project, and what do I need to open it?', 'A ZIP with the Ableton Live project and the samples it uses: 14 MIDI tracks and 2 return tracks. You need Ableton Live 11 or later on Windows or macOS, and nothing else, because no external plugins are used. A project saved in Live 11 won\'t open in Live 10 or older.' ),
+			array( 'What tempo, key and style is Infinity?', '130 BPM, in A minor, 5:21 long. It\'s driving, energetic techno where the percussion layers play against each other instead of just repeating. A good study piece if you want to see how the bass locks to the kick and how small changes keep a long groove interesting.' ),
+			array( 'Can I release a track made from Infinity?', 'Yes, once you have changed all the main melodies. That\'s the minimum the Solid Sound license asks; you can keep the drum samples, patterns, structure, effects and processing. Releasing the template rendered as is isn\'t allowed. Its samples, presets and racks are royalty-free in your own tracks. Want it only for you? Request an exclusive license and we reply with the price within 24 hours.' ),
+		),
+		'intricate' => array(
+			array( 'What is the Intricate Ableton template?', 'Intricate is a dark techno Ableton Live template by Solid Sound, produced by Grenør: a full-length 7:34 track at 130 BPM in G. Its kick and hi-hats are made with FM synthesis inside Ableton\'s stock devices, so you can see how a punchy techno drum kit is built without samples or third-party plugins.' ),
+			array( 'What is inside the Intricate project, and what do I need to open it?', 'A ZIP with the Ableton Live project and the samples it uses: 31 MIDI tracks, 3 audio tracks and 2 return tracks. You need Ableton Live 11 or later on Windows or macOS; no external plugins are used. Open the devices to read the FM settings behind the drums.' ),
+			array( 'What tempo, key and style is Intricate?', '130 BPM, in G, 7:34 long. It\'s dark, hypnotic techno with a detailed modern arrangement, enough layers to follow how every part is built. It suits producers who are curious about sound design as much as arrangement: change the patterns, recreate the sound in your own style or reshape it into a new track.' ),
+			array( 'Can I release a track made from Intricate?', 'Yes, once you have changed all the main melodies. That\'s the minimum the Solid Sound license asks; you can keep the drum samples, patterns, structure, effects and processing. Releasing the template rendered as is isn\'t allowed. Its samples, presets and racks are royalty-free in your own tracks. Want it only for you? Request an exclusive license and we reply with the price within 24 hours.' ),
+		),
+		'kratos' => array(
+			array( 'What is the Kratos Ableton template?', 'Kratos is a dark techno Ableton Live template by Solid Sound, produced by Grenør: a full-length 6:46 track at 128 BPM. With 34 MIDI, 4 audio and 2 return tracks it\'s one of the most detailed projects in the catalogue, and it uses only Ableton\'s stock devices, so it opens in Live 10 or newer.' ),
+			array( 'What is inside the Kratos project, and what do I need to open it?', 'A ZIP with the Ableton Live project and the samples it uses: 34 MIDI tracks, 4 audio tracks and 2 return tracks. You need Ableton Live 10 or newer on Windows or macOS. No external plugins are used, so nothing is missing when you open it.' ),
+			array( 'What tempo and style is Kratos?', '128 BPM, 6:46 long. It\'s dark, energetic techno with a dense arrangement. Study how the low end, the percussion and the other layers share the space and stay clear, then reshape any part or cut it down to a DJ-friendly edit.' ),
+			array( 'Can I release a track made from Kratos?', 'Yes, once you have changed all the main melodies. That\'s the minimum the Solid Sound license asks; you can keep the drum samples, patterns, structure, effects and processing. Releasing the template rendered as is isn\'t allowed. Its samples, presets and racks are royalty-free in your own tracks. Want it only for you? Request an exclusive license and we reply with the price within 24 hours.' ),
+		),
+		'protos' => array(
+			array( 'What is the Protos Ableton template?', 'Protos is a techno Ableton Live template by Solid Sound, produced by Grenør: a complete 3:49 track at 128 BPM in B minor, packed with samples and syncopated, polyrhythmic grooves. It uses only Ableton\'s stock devices, so it opens in Live 10 or newer, and its compact length makes the whole structure easy to follow.' ),
+			array( 'What is inside the Protos project, and what do I need to open it?', 'A ZIP with the Ableton Live project and the samples it uses: 16 MIDI tracks, 4 audio tracks and 3 return tracks. You need Ableton Live 10 or newer on Windows or macOS. No external plugins are used, so it sounds like the demo as soon as you open it. All parts are MIDI, so you can change the samples, reprogram the grooves or extend the arrangement.' ),
+			array( 'What tempo, key and style is Protos?', '128 BPM, in B minor, 3:49 long. It\'s driving, energetic techno made for the dance floor. Because the track is short, you can follow it from intro to outro: how the drums are programmed, how the return tracks shape the space and how each section hands over to the next.' ),
+			array( 'Can I release a track made from Protos?', 'Yes, once you have changed all the main melodies. That\'s the minimum the Solid Sound license asks; you can keep the drum samples, patterns, structure, effects and processing. Releasing the template rendered as is isn\'t allowed. Its samples, presets and racks are royalty-free in your own tracks. Want it only for you? Request an exclusive license and we reply with the price within 24 hours.' ),
+		),
+		'melodic-techno-presets' => array(
+			array( 'What are the Solid Sound Melodic Techno Presets?', 'Melodic Techno Presets is a pack of 4 Serum presets (.fxp) by Solid Sound, designed for melodic techno: uplifting, emotional sounds for leads, melodic layers and hooks. Each one is a finished, mix-ready starting point that stays fully editable. They work in Serum by Xfer Records on PC and Mac, and the pack is 1 MB.' ),
+			array( 'Which version of Serum do I need?', 'Serum by Xfer Records, version 1.363 or later, on Windows or macOS. The presets are regular Serum patches, so you load them like any other preset and can change the wavetables, filters and effects, or transform the sounds completely and save them as your own.' ),
+			array( 'What style of music are they for?', 'Melodic techno first, and also progressive or any emotional electronic track that needs a lead, a melodic layer or a hook. Drop a preset into your project and start writing, or open it to see how the sound is built: oscillators, filters, modulation and effects.' ),
+			array( 'Can I use these presets in music I release?', 'Yes. The presets are royalty-free in your own music, including tracks you release commercially. What you can\'t do is resell or share the preset files themselves, alone or in a pack of your own. Every buyer gets a royalty-free licence to use the product in their own music, plus a personal license certificate after purchase.' ),
+		),
+		'techno-christmas-synthwave' => array(
+			array( 'What is Techno Christmas Synthwave?', 'Techno Christmas Synthwave is a royalty-free melodic techno track by WavaChop, sold on Solid Sound: 3:18 long, 130 BPM, in D, with a driving, energetic, hypnotic feel. It comes as a full-length, ready-to-use audio track that drops straight into any DAW or video editor, made for creators who need festive, upbeat music for videos, podcasts and business projects.' ),
+			array( 'What can I use this track for?', 'It\'s licensed royalty-free for videos, podcasts and business projects. The product page lists videos, documentaries and storytelling; ads, presentations and business projects; YouTube, podcasts and social media. You get a personal license certificate after purchase, and the download is available right away on the order page, by email and in your account.' ),
+			array( 'What tempo, key and length is it?', '130 BPM, in D, 3:18 long. It\'s driving, energetic melodic techno: steady and driving, so it carries montage, product shots or an intro without getting in the way of speech. Listen to the demo on the product page to check the mood before you buy.' ),
+			array( 'Can I resell or share the music file?', 'No. You can use the track in your own projects, but you may not resell or share the file itself, on its own or as part of a music library, and you may not upload it for others to download. Not sure your project fits? Ask us through the Questions link on the product page before you buy.' ),
+		),
 		'pitch' => array(
 			array( 'What is the Pitch Ableton template?', 'Pitch is a techno Ableton Live template by Solid Sound: a 7:30 club track at 130 BPM in B minor, inspired by Dino Maggiorana. It\'s built with Ableton\'s stock devices, so it opens in Live 11 or later on PC and Mac with no third-party plugins. Inside are 17 MIDI, 3 audio and 2 return tracks. Instant download.' ),
 			array( 'What is inside the Pitch project?', 'A ZIP with the Ableton Live project and all the samples it uses. The set has 17 MIDI tracks, 3 audio tracks and 2 return tracks, arranged as a full 7:30 club track rather than a short loop. You can solo each part and see how the groove is layered, how tension builds into the drop and how the low end stays tight.' ),
@@ -132,9 +168,12 @@ function ss_geo_product_key() {
 add_action( 'woocommerce_after_single_product_summary', function () { if ( ss_geo_product_key() ) ob_start(); }, 6 );
 add_action( 'woocommerce_after_single_product_summary', function () {
 	$k = ss_geo_product_key(); if ( ! $k ) return;
-	echo ss_geo_product_inject( (string) ob_get_clean(), ss_geo_product_faq()[ $k ] );
+	/* presets and music: the general «What can I do with it?» / «What exactly do I get?» are written for templates
+	   (main melodies, Ableton project) — wrong there; the product's own questions cover both */
+	$drop = in_array( $k, array( 'melodic-techno-presets', 'techno-christmas-synthwave' ), true ) ? array( 'What can I do with it?', 'What exactly do I get?' ) : array();
+	echo ss_geo_product_inject( (string) ob_get_clean(), ss_geo_product_faq()[ $k ], $drop );
 }, 8 );
-function ss_geo_product_inject( $h, $qs ) {
+function ss_geo_product_inject( $h, $qs, $drop = array() ) {
 	$p = strpos( $h, '<div class="ss-faq3-in">' );
 	if ( false === $p ) return $h;
 	$add = '';
@@ -142,6 +181,7 @@ function ss_geo_product_inject( $h, $qs ) {
 	$p += strlen( '<div class="ss-faq3-in">' );
 	/* the general «Can I release music made with it?» is replaced by the product's own answer — no duplicate */
 	$h = preg_replace( '#<details><summary><b>\d\d</b>Can I release music made with it\?<i></i></summary>.*?</details>#s', '', $h, 1 );
+	foreach ( $drop as $dq ) $h = preg_replace( '#<details><summary><b>\d\d</b>' . preg_quote( esc_html( $dq ), '#' ) . '<i></i></summary>.*?</details>#s', '', $h, 1 );
 	$h = substr_replace( $h, $add, $p, 0 );
 	$n = 0;
 	$h = preg_replace_callback( '#<summary><b>\d\d</b>#', function () use ( &$n ) { return '<summary><b>' . sprintf( '%02d', ++$n ) . '</b>'; }, $h );
