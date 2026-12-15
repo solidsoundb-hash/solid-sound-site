@@ -155,6 +155,21 @@ add_action( 'init', function () {
 	status_header( 200 ); header( 'Content-Type: text/plain; charset=utf-8' ); echo SS_INDEXNOW_KEY; exit;
 }, 0 );
 
+/* 15.12 SEO/GEO: /llms.txt and /llms-full.txt for AI assistants (texts in llms.php, loaded only here).
+   Cached by browsers/proxies for a day. Off: option ss_llms_off. */
+add_action( 'init', function () {
+	$p = (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? $_SERVER['REQUEST_URI'] : '', PHP_URL_PATH );
+	if ( '/llms.txt' !== $p && '/llms-full.txt' !== $p ) return;
+	if ( get_option( 'ss_llms_off' ) ) return;
+	require_once __DIR__ . '/llms.php';
+	status_header( 200 );
+	header( 'Content-Type: text/plain; charset=utf-8' );
+	header( 'Cache-Control: public, max-age=86400' );
+	header( 'X-Robots-Tag: noindex' );
+	echo ss_llms_text( '/llms-full.txt' === $p );
+	exit;
+}, 0 );
+
 /* 29.11 (SEO → Tester): unique «About …» paragraphs in product descriptions are English only for now — wrapped in
    <div class="ss-about">. On other languages the block is left out until the Copywriter adds its translation
    (then: put the translated block in ss_about_tr below, keyed by product ID and language). */
