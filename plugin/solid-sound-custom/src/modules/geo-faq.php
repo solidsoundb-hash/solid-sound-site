@@ -10,6 +10,18 @@ function ss_geo_faq_data() {
 	$prices = 'https://solid-sound.net/en/services-prices/';
 	$lic    = 'https://solid-sound.net/en/license/';
 	return array(
+		/* services: no own block — the 5 new questions go into the page's existing «Questions & answers» (.pr-faq), and
+		   FAQPage covers old + new questions */
+		'services-prices' => array(
+			'',
+			array(
+				array( 'How much does mixing and mastering cost online?', 'At Solid Sound, mixing starts from €69 for 2–8 tracks, and that price already includes stereo mastering. Mastering a finished mix on its own starts from €35. The Mix + Master bundle starts from €99 and adds stem mastering, streaming and club masters, and a 30-minute call with the engineer. Bigger projects cost more; the calculator shows your exact price.' ),
+				array( 'Is mastering included in mixing?', 'Yes. Every Solid Sound mixing package (Start, Pro and Ultra) includes Stereo Mastering Pro at no extra cost. Want stem mastering, separate streaming and club masters, and the stems back? Choose a Mix + Master bundle instead.' ),
+				array( 'How much does album mastering cost per track?', 'Stereo Mastering Pro is €35 per track, and Stem Mastering is €59. Send an album or EP of 5 or more songs and every song is 20% off, mastered for one consistent sound across the record. The album calculator adds it up for you.' ),
+				array( 'How many revisions do I get?', 'Each package says how many. Mixing comes with 3, 5 or 10 revisions depending on its size, and stereo mastering with 2. One revision is one list of changes sent in a single message. Need more? Extra revisions can be added at any time.' ),
+				array( 'How long does mixing and mastering take?', 'Stereo mastering takes 24–48 hours. Mixing takes 2–3 days for 2–8 tracks, 5–7 days for 9–31 tracks and 7–9 days for 32–52 tracks. Need it sooner? Rush delivery is +€30.' ),
+			),
+		),
 		'free-demo-feedback' => array(
 			'Solid Sound gives free feedback on your track. Send a link, your email and genre, and our engineers reply by email with honest notes on the arrangement, the mix and the master. It\'s free, with no payment and no obligation. If you then want the fixes done for you, mixing starts from €69.',
 			array(
@@ -65,6 +77,19 @@ add_filter( 'the_content', function ( $c ) {
 	$done = true;
 	$d = ss_geo_faq_data()[ $k ];
 	$allow = array( 'a' => array( 'href' => array() ) );
+	if ( '' === $d[0] ) { /* inject into the page's own FAQ */
+		$p = strpos( $c, '<section class="pr-faq">' );
+		$e = false === $p ? false : strpos( $c, '</section>', $p );
+		if ( false === $e ) return $c;
+		$add = '';
+		foreach ( $d[1] as $q ) $add .= '<details><summary>' . esc_html( $q[0] ) . '</summary><p>' . wp_kses( $q[1], $allow ) . '</p></details>';
+		$c = substr_replace( $c, $add, $e, 0 );
+		$ld = array( '@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array() );
+		if ( preg_match_all( '#<details><summary>(.*?)</summary><p>(.*?)</p></details>#s', substr( $c, $p, $e - $p + strlen( $add ) ), $m, PREG_SET_ORDER ) ) {
+			foreach ( $m as $x ) $ld['mainEntity'][] = array( '@type' => 'Question', 'name' => html_entity_decode( wp_strip_all_tags( $x[1] ), ENT_QUOTES, 'UTF-8' ), 'acceptedAnswer' => array( '@type' => 'Answer', 'text' => html_entity_decode( wp_strip_all_tags( $x[2] ), ENT_QUOTES, 'UTF-8' ) ) );
+		}
+		return $c . '<script type="application/ld+json">' . wp_json_encode( $ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>';
+	}
 	$h = '<section class="ss-geo" aria-labelledby="ss-geo-h"><h2 id="ss-geo-h">Quick answers</h2><p class="ss-geo-a">' . esc_html( $d[0] ) . '</p>';
 	$ld = array( '@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array() );
 	foreach ( $d[1] as $q ) {

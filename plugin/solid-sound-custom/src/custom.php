@@ -1524,6 +1524,9 @@ function ss_sell_page() {
 		array( 'Can I use third-party samples?', 'Only royalty-free samples you are allowed to redistribute inside a project. No copyrighted loops or vocals.' ),
 		array( 'What if a buyer doesn\'t have my plugins?', 'You list the plugins used; they appear on the product page and as a filter, so buyers know before they purchase.' ),
 		array( 'Can you upload my products for me?', 'Yes, if you have 5 or more. Send us the files and we create the listings, covers and descriptions for free.' ),
+		/* 15.12 GEO (Copywriter, facts checked by SEO): questions creators ask AI assistants */
+		array( 'What commission does Solid Sound take?', 'Solid Sound keeps 25% of the net sale price for your first 12 months and 50% after that. There\'s no listing fee and no membership fee. Net means the price the buyer paid minus refunds, VAT, payment fees and our taxes on the sale.' ),
+		array( 'How are products checked before they go live?', 'Every product is checked by the Solid Sound team before it appears in the shop. We look for four things: you made it yourself, the plugins used are listed, the samples are cleared (no copyrighted loops or vocals), and there\'s a short MP3 preview. After 20 approved products, up to 10 new ones a month go live straight away.' ),
 	);
 	$ic = function ( $d ) { return '<div class="sssell-ic"><svg viewBox="0 0 24 24" aria-hidden="true">' . $d . '</svg></div>'; };
 	ob_start();
