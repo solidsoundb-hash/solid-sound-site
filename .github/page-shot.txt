@@ -91,3 +91,4 @@
 2026-12-15 19:58:16 a31-check /en/ /en/all-products/ /product/infinity/ /ua/
 2026-12-15 20:03:12 geo-prod-before /product/mutualism/ /product/pitch/
 2026-12-15 20:05:59 a31x-1512 /en/free-demo-feedback/ /en/free/ /en/templates/ /en/sell/ /en/services-prices/ /en/my-account/ /store-manager/ss-add-product/ /ua/cart/ /ua/checkout/ /ua/ /en/
+2026-12-15 20:07:20 fdf-before /en/free-demo-feedback/ /ua/free-demo-feedback/
