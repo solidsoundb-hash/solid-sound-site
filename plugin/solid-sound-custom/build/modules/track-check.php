@@ -64,7 +64,7 @@ function ss_qa_log( $line ) {
 }
 /* before the product is created (custom.php creates it at priority 10; creators.php checks at 0) */
 add_action( 'admin_post_solid_sound_add_product', function () {
-	if ( get_option( 'ss_qa_gate_off' ) || ! is_user_logged_in() || current_user_can( 'manage_woocommerce' ) ) return;
+	if ( get_option( 'ss_qa_gate_off' ) || ! is_user_logged_in() || ( function_exists( 'ss_is_staff' ) && ss_is_staff() ) ) return; /* 15.12: vendors have manage_woocommerce */
 	$q = ss_qa_in(); list( $v, $why ) = ss_qa_verdict( $q );
 	$GLOBALS['ss_qa_gate'] = array( 'v' => $v, 'why' => $why, 'q' => $q );
 	$uid = get_current_user_id(); $title = isset( $_POST['product_name'] ) ? sanitize_text_field( wp_unslash( $_POST['product_name'] ) ) : '';
@@ -88,6 +88,15 @@ add_action( 'transition_post_status', function ( $new, $old, $post ) {
 	ss_qa_log( $g['v'] . "\tproduct {$post->ID}\t" . ( $g['q']['score'] ?? '-' ) . "\t" . $post->post_title . "\t" . implode( ' | ', $g['why'] ) );
 }, 6, 3 );
 /* for the Telegram card (creators.php) */
+/* 15.12 («Задачи»: owner decides faster) one line after «Robot: passed»: score + the 2 main 🟡/🔴 points */
+function ss_qa_tg_short( $pid ) {
+	$g = isset( $GLOBALS['ss_qa_gate'] ) ? $GLOBALS['ss_qa_gate'] : null;
+	$q = $g && is_array( $g['q'] ) ? $g['q'] : get_post_meta( $pid, 'ss_qa', true );
+	if ( ! is_array( $q ) || ! isset( $q['score'] ) ) return '';
+	$s = (int) $q['score'] . '/100'; $n = 0;
+	foreach ( (array) ( $q['items'] ?? array() ) as $it ) { if ( ! is_array( $it ) || 'ok' === ( $it['l'] ?? 'ok' ) || $n >= 2 ) continue; $n++; $s .= ' · ' . ( 'red' === $it['l'] ? '🔴 ' : '' ) . $it['t']; }
+	return $s;
+}
 function ss_qa_tg_lines( $pid ) {
 	$g = isset( $GLOBALS['ss_qa_gate'] ) ? $GLOBALS['ss_qa_gate'] : null; /* the card is sent before save_post stores the meta */
 	$v = $g ? $g['v'] : get_post_meta( $pid, '_ss_qa_verdict', true ); $q = $g && is_array( $g['q'] ) ? $g['q'] : get_post_meta( $pid, 'ss_qa', true );
