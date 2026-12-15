@@ -1,4 +1,4 @@
-# Контент конкурентов и авторов ниши — 2026-12-07 05:28 UTC (run)
+# Контент конкурентов и авторов ниши — 2026-12-15 12:41 UTC (run)
 
 Публичные блоги (последние статьи) и YouTube (лента канала: просмотры и лайки — публичные). Тема = боль из pain-watch. Без имён людей.
 
@@ -21,18 +21,18 @@
 
 ## Production Music Live
 
-- Блог: статей много, разобрал 8: медиана 717 слов, картинок 6, с аудио 0, с видео 0.
+- Блог: статей много, разобрал 8: медиана 820 слов, картинок 7, с аудио 0, с видео 0.
 
 | Дата | Статья | Формат | Тема (боль) | Слов | Подзаг. | Карт. | Аудио | Видео |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-14 | [How to Use EchoBoy as a Pattern Generator](https://www.productionmusiclive.com/blogs/news/how-to-use-echoboy) | гайд / how-to | — | 820 | 7 | 8 | 0 | 0 |
+| 2026-12-07 | [17 Mistakes That Make Your Track Sound Amateur (and How to Fix Them)](https://www.productionmusiclive.com/blogs/news/track-sound-amateur) | «N ошибок / советов» | — | 976 | 7 | 4 | 0 | 0 |
 | 2026-11-28 | [End of Year Sale 2026: Every Production Music Live Deal in One List](https://www.productionmusiclive.com/blogs/news/end-of-year-sale-2026-deals) | новости/релиз/реклама | — | 1475 | 10 | 0 | 0 | 0 |
 | 2026-11-15 | [How to Sidechain Your Bass Properly (Free Max for Live Volume Ducker)](https://www.productionmusiclive.com/blogs/news/how-to-sidechain-your-bass-volume-ducker) | гайд / how-to | Кик и бас мешают друг другу, сайдчейн | 561 | 9 | 8 | 0 | 0 |
 | 2026-11-14 | [Free Ableton Template Afro House - Pierre Johnson - Vibey](https://www.productionmusiclive.com/blogs/news/free-ableton-template-afro-house-pierre-johnson-vibey) | другое | Ableton и DAW: роутинг, CPU, рабочий процесс | 659 | 8 | 4 | 0 | 0 |
 | 2026-10-26 | [13 Melodic House Sounds That Make Your Track](https://www.productionmusiclive.com/blogs/news/melodic-house-sounds) | «N ошибок / советов» | — | 807 | 17 | 5 | 0 | 0 |
 | 2026-10-19 | [8 Tricks Behind Emotional Leads](https://www.productionmusiclive.com/blogs/news/lead-patterns) | «N ошибок / советов» | — | 861 | 12 | 11 | 0 | 0 |
 | 2026-10-14 | [5 Indie Dance Production Tips From Brunello, BLOND:ISH and Notre Dame](https://www.productionmusiclive.com/blogs/news/indie-dance-production-tips) | «N ошибок / советов» | — | 672 | 8 | 7 | 0 | 0 |
-| 2026-10-07 | [5 Indie Dance Lessons from Notre Dame](https://www.productionmusiclive.com/blogs/news/indie-dance-lessons-notre-dame) | «N ошибок / советов» | — | 589 | 8 | 6 | 0 | 0 |
-| 2026-09-29 | [How to Make Indie Dance: The Brunello Formula](https://www.productionmusiclive.com/blogs/news/how-to-make-indie-dance) | гайд / how-to | — | 717 | 8 | 5 | 0 | 0 |
 
 - YouTube: ❌ ждёт ключ YOUTUBE_KEY (бесплатный, YouTube Data API; robots.txt YouTube закрывает ленты)
 
@@ -61,18 +61,18 @@
 
 ## Black Octopus
 
-- Блог: статей много, разобрал 8: медиана 465 слов, картинок 4, с аудио 0, с видео 0.
+- Блог: статей много, разобрал 8: медиана 150 слов, картинок 4, с аудио 0, с видео 0.
 
 | Дата | Статья | Формат | Тема (боль) | Слов | Подзаг. | Карт. | Аудио | Видео |
 |---|---|---|---|---|---|---|---|---|
 | 2026-11-16 | [Black Friday Ambient Week! 10 packs for $15!](https://blackoctopus-sound.com/black-friday-ambient-week-10-packs-for-15/) | новости/релиз/реклама | — | 107 | 0 | 1 | 0 | 0 |
-| 2026-11-02 | [Win a Sequential Fourm this Black Friday at Black Octopus Sound!](https://blackoctopus-sound.com/win-a-sequential-fourm-this-black-friday-at-black-octopus-sound/) | новости/релиз/реклама | — | 465 | 1 | 0 | 0 | 0 |
 | 2026-11-02 | [The Black Friday Megalist 2026 – All sales in one place + win a FREE Sequential Fourm.](https://blackoctopus-sound.com/the-black-friday-megalist-2026-all-sales-in-one-place-win-a-free-sequential-fourm/) | новости/релиз/реклама | — | 150 | 13 | 16 | 0 | 0 |
 | 2026-06-11 | [Kisnou](https://blackoctopus-sound.com/kisnou/) | интервью / артист | — | 613 | 4 | 3 | 0 | 0 |
 | 2026-05-26 | [Behind the Octopus: Interview with Toby](https://blackoctopus-sound.com/behind-the-octopus-interview-with-toby/) | другое | — | 1065 | 2 | 3 | 0 | 0 |
 | 2026-04-26 | [Behind the Octopus: Interview with Steve](https://blackoctopus-sound.com/behind-the-octopus-interview-with-steve/) | другое | — | 1079 | 2 | 4 | 0 | 0 |
 | 2026-02-23 | [Basement Freaks](https://blackoctopus-sound.com/basement-freaks/) | интервью / артист | — | 124 | 2 | 5 | 0 | 0 |
 | 2026-02-23 | [AK](https://blackoctopus-sound.com/ak-2/) | интервью / артист | — | 47 | 2 | 5 | 0 | 0 |
+| 2026-02-23 | [Misch/Aruku](https://blackoctopus-sound.com/misch-aruku/) | другое | — | 63 | 0 | 2 | 0 | 0 |
 
 - YouTube: ❌ ждёт ключ YOUTUBE_KEY (бесплатный, YouTube Data API; robots.txt YouTube закрывает ленты)
 
@@ -95,35 +95,35 @@
 
 ## Sample Tools by Cr2
 
-- Блог: статей много, разобрал 8: медиана 754 слов, картинок 0, с аудио 0, с видео 0.
+- Блог: статей много, разобрал 8: медиана 1273 слов, картинок 1, с аудио 0, с видео 0.
 
 | Дата | Статья | Формат | Тема (боль) | Слов | Подзаг. | Карт. | Аудио | Видео |
 |---|---|---|---|---|---|---|---|---|
 | 2021-09-23 | [8 Tips To Improve Your Music Production Skills](https://sampletoolsbycr2.com/8-tips-to-improve-your-music-production-skills/) | «N ошибок / советов» | — | 812 | 7 | 0 | 0 | 0 |
 | 2021-07-02 | [Ways To Stay Creative During Lockdown](https://sampletoolsbycr2.com/ways-to-stay-creative-during-lockdown/) | другое | — | 754 | 0 | 0 | 0 | 0 |
 | 2021-06-21 | [How To Make Your Productions Sound Vintage](https://sampletoolsbycr2.com/how-to-make-your-productions-sound-vintage/) | гайд / how-to | — | 434 | 0 | 0 | 0 | 0 |
-| 2021-04-26 | [Latest Release: Modular Electronica](https://sampletoolsbycr2.com/latest-release-modular-electronica/) | новости/релиз/реклама | — | 177 | 0 | 0 | 0 | 0 |
-| 2021-03-29 | [Eats Everything Vol.1 – Available to Pre-Order! [Exclusive to Sample Tools by Cr2]](https://sampletoolsbycr2.com/eatseverythingpreorder/) | новости/релиз/реклама | — | 772 | 0 | 0 | 0 | 0 |
-| 2021-03-23 | [NEW: Acid Tech House](https://sampletoolsbycr2.com/new-acid-tech-house/) | новости/релиз/реклама | — | 190 | 0 | 0 | 0 | 0 |
-| 2021-03-09 | [Pirra (FREE Vocal Samples)](https://sampletoolsbycr2.com/pirra-free-vocals/) | новости/релиз/реклама | Вокал: обработка, сидит в миксе | 205 | 0 | 0 | 0 | 0 |
 | 2021-02-17 | [Workflow Tips you NEED to start using!](https://sampletoolsbycr2.com/workflow-tips-you-need-to-start-using/) | «N ошибок / советов» | Ableton и DAW: роутинг, CPU, рабочий процесс | 962 | 0 | 0 | 0 | 0 |
+| 2020-11-20 | [ST2 In Session No. 2: TAIKI NULIGHT](https://sampletoolsbycr2.com/st2-in-session-no-2-taiki-nulight/) | другое | — | 1318 | 0 | 3 | 0 | 0 |
+| 2020-11-13 | [How Has COVID-19 Changed The Way We Consume Music And How Can Music Producers Adapt?](https://sampletoolsbycr2.com/how-has-covid-19-changed-the-way-we-consume-music-and-how-can-music-producers-adapt/) | другое | — | 1817 | 0 | 1 | 0 | 0 |
+| 2020-10-16 | [5 USEFUL SERUM TRICKS YOU DIDN’T KNOW ABOUT](https://sampletoolsbycr2.com/5-useful-serum-tricks-you-didnt-know-about/) | «N ошибок / советов» | Саунд-дизайн: как сделать этот звук, синт, пресет | 1273 | 0 | 5 | 0 | 0 |
+| 2020-10-09 | [5 Essential Mixing Tips to Improve Your Mixdowns](https://sampletoolsbycr2.com/5-essential-mixing-tips-to-improve-your-mixdowns/) | «N ошибок / советов» | — | 1501 | 0 | 1 | 0 | 0 |
 
 - YouTube: ❌ ждёт ключ YOUTUBE_KEY (бесплатный, YouTube Data API; robots.txt YouTube закрывает ленты)
 
 ## Attack Magazine (автор ниши)
 
-- Блог: статей много, разобрал 8: медиана 911 слов, картинок 18, с аудио 1, с видео 1.
+- Блог: статей много, разобрал 8: медиана 1187 слов, картинок 17, с аудио 1, с видео 3.
 
 | Дата | Статья | Формат | Тема (боль) | Слов | Подзаг. | Карт. | Аудио | Видео |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-15 | [Bassline-Ready House Organ Using Diva](https://www.attackmagazine.com/technique/synth-secrets/bassline-ready-house-organ-using-diva/) | другое | — | 1003 | 2 | 20 | 6 | 0 |
+| 2026-12-12 | [Jeff Mills, LEFTFIELD & Egyptian Lover Lead Bloc’s Return](https://www.attackmagazine.com/news/jeff-mills-leftfield-egyptian-lover-lead-blocs-return/) | другое | — | 816 | 6 | 15 | 0 | 0 |
+| 2026-12-09 | [Win An Erica Synths Razornator](https://www.attackmagazine.com/features/quizzes/win-an-erica-synths-razornator/) | другое | Саунд-дизайн: как сделать этот звук, синт, пресет | 1222 | 2 | 17 | 0 | 0 |
+| 2026-12-09 | [Ollie BC – “I Organise My Music By Different Feelings And Vibes”](https://www.attackmagazine.com/features/qa/ollie-bc/) | другое | — | 1187 | 32 | 17 | 0 | 1 |
+| 2026-12-08 | [Algoriddim’s djay Pro 6 Maps Song Structure On-Device](https://www.attackmagazine.com/news/algoriddims-djay-pro-6-maps-song-structure-on-device/) | другое | Аранжировка: структура, брейк, дроп, переходы | 909 | 6 | 16 | 0 | 1 |
+| 2026-12-07 | [Jean-Michel Jarre’s Machines: A History Of Electronic Music Told Through His Instruments](https://www.attackmagazine.com/news/jean-michel-jarre-machines-history-of-electronic-music-book/) | другое | — | 623 | 4 | 15 | 0 | 0 |
+| 2026-12-07 | [Max For Live Vs The Extensions SDK: What’s The Difference?](https://www.attackmagazine.com/technique/tutorials/max-for-live-vs-the-extensions-sdk-whats-the-difference/) | до / после | — | 1506 | 8 | 12 | 0 | 0 |
 | 2026-12-03 | [Ten of the Best Drum Machine Firmware Mods](https://www.attackmagazine.com/reviews/the-best/ten-of-the-best-drum-machine-firmware-mods/) | подборка / обзор | Барабаны и грув: хэты, перкуссия, свинг | 1818 | 12 | 24 | 0 | 10 |
-| 2026-12-03 | [fabric Records Launches New Residents Series](https://www.attackmagazine.com/news/fabric-records-launches-new-residents-series/) | новости/релиз/реклама | — | 805 | 5 | 15 | 0 | 0 |
-| 2026-12-02 | [Make Music From Maps With A Stranger Abroad](https://www.attackmagazine.com/news/make-music-from-maps-with-a-stranger-abroad/) | другое | — | 824 | 6 | 18 | 0 | 0 |
-| 2026-11-30 | [Not Afraid To Brick: How Serum Ended Up Running On A Cheap Chinese Synth](https://www.attackmagazine.com/features/long-read/not-afraid-to-brick-how-serum-ended-up-running-on-a-cheap-chinese-synth/) | другое | Саунд-дизайн: как сделать этот звук, синт, пресет | 1727 | 8 | 20 | 0 | 0 |
-| 2026-11-27 | [Black Friday 2026: The Deals Worth Your Time](https://www.attackmagazine.com/news/black-friday-2026-the-deals-worth-your-time/) | новости/релиз/реклама | — | 911 | 2 | 14 | 0 | 0 |
-| 2026-11-27 | [LANDR, Reason Studios & Synchro Arts Launch Black Friday Sales](https://www.attackmagazine.com/news/landr-reason-studios-synchro-arts-launch-black-friday-sales/) | новости/релиз/реклама | — | 486 | 2 | 17 | 0 | 0 |
-| 2026-11-26 | [CRSSD Festival Announces Lineup For Spring 2027 Edition](https://www.attackmagazine.com/news/crssd-festival-announces-lineup-for-spring-2027-edition/) | новости/релиз/реклама | — | 791 | 3 | 16 | 0 | 0 |
-| 2026-11-24 | [Cassiopeia Production Suite 1 Bundle](https://www.attackmagazine.com/reviews/gear-software/cassiopeia-production-suite-1-bundle/) | новости/релиз/реклама | — | 1926 | 7 | 23 | 1 | 0 |
 
 - YouTube: ❌ ждёт ключ YOUTUBE_KEY (бесплатный, YouTube Data API; robots.txt YouTube закрывает ленты)
 
@@ -135,9 +135,9 @@
 |---|---|---|---|---|---|---|---|---|
 | 2026-09-29 | [Ableton Hybrid Reverb: 6 Creative Techniques for Space, Rhythm and Sound Design](https://www.edmprod.com/ableton-hybrid-reverb-guide/) | «N ошибок / советов» | Пространство: ревер, ширина, стерео, фаза; Саунд-дизайн: как сделать этот звук, синт, пресет | 3523 | 9 | 11 | 9 | 1 |
 | 2026-09-21 | [Ableton Sampler: The Complete Guide to Sampling and Sound Design](https://www.edmprod.com/ableton-sampler-guide/) | гайд / how-to | Саунд-дизайн: как сделать этот звук, синт, пресет; Ableton и DAW: роутинг, CPU, рабочий процесс | 8185 | 17 | 31 | 23 | 1 |
-| 2026-09-14 | [Serum 2 Wavetable Editor: Build, Import, and Refine Your Own Sounds](https://www.edmprod.com/serum-2-wavetable-editor/) | другое | Саунд-дизайн: как сделать этот звук, синт, пресет | 6404 | 12 | 30 | 20 | 1 |
-| 2026-09-10 | [Serum 2 Filters: A Practical Guide to Sound Design](https://www.edmprod.com/serum-2-filters/) | гайд / how-to | Саунд-дизайн: как сделать этот звук, синт, пресет | 7128 | 12 | 54 | 34 | 1 |
-| 2026-09-09 | [Ableton Live Workflow Guide: From First Idea to Finished Arrangement](https://www.edmprod.com/ableton-workflow-guide/) | гайд / how-to | Аранжировка: структура, брейк, дроп, переходы; Ableton и DAW: роутинг, CPU, рабочий процесс | 8834 | 15 | 49 | 9 | 1 |
+| 2026-09-14 | [Serum 2 Wavetable Editor: Build, Import, and Refine Your Own Sounds](https://www.edmprod.com/serum-2-wavetable-editor/) | другое | Саунд-дизайн: как сделать этот звук, синт, пресет | 6415 | 12 | 30 | 20 | 1 |
+| 2026-09-10 | [Serum 2 Filters: A Practical Guide to Sound Design](https://www.edmprod.com/serum-2-filters/) | гайд / how-to | Саунд-дизайн: как сделать этот звук, синт, пресет | 7122 | 12 | 54 | 34 | 1 |
+| 2026-09-09 | [Ableton Live Workflow Guide: From First Idea to Finished Arrangement](https://www.edmprod.com/ableton-workflow-guide/) | гайд / how-to | Аранжировка: структура, брейк, дроп, переходы; Ableton и DAW: роутинг, CPU, рабочий процесс | 8717 | 15 | 49 | 9 | 1 |
 | 2026-09-09 | [Ableton Operator: The Complete Guide to FM Sound Design](https://www.edmprod.com/ableton-operator/) | гайд / how-to | Саунд-дизайн: как сделать этот звук, синт, пресет; Ableton и DAW: роутинг, CPU, рабочий процесс | 12371 | 19 | 45 | 22 | 1 |
 | 2026-09-07 | [Ableton Wavetable: The Complete Guide to Sound Design](https://www.edmprod.com/ableton-wavetable/) | гайд / how-to | Саунд-дизайн: как сделать этот звук, синт, пресет; Ableton и DAW: роутинг, CPU, рабочий процесс | 11435 | 24 | 53 | 17 | 1 |
 | 2026-09-06 | [Serum 2 Arpeggiator: The Complete Guide to Patterns, Expression & Glide](https://www.edmprod.com/serum-2-arpeggiator/) | гайд / how-to | Саунд-дизайн: как сделать этот звук, синт, пресет | 5951 | 14 | 27 | 11 | 1 |
@@ -155,16 +155,17 @@
 
 | Формат | Статей | Медиана слов |
 |---|---|---|
+| другое | 19 | 1003 |
 | гайд / how-to | 17 | 2022 |
-| новости/релиз/реклама | 14 | 486 |
-| другое | 12 | 1065 |
-| «N ошибок / советов» | 10 | 807 |
+| «N ошибок / советов» | 12 | 861 |
 | подборка / обзор | 4 | 1818 |
+| новости/релиз/реклама | 4 | 153 |
 | интервью / артист | 3 | 124 |
 | разбор трека / «как у X» | 2 | 1950 |
 | боль → решение («Stuck in…? Stop…») | 2 | 727 |
+| до / после | 1 | 1506 |
 
-**Темы (боли), о которых уже пишут и снимают:** Саунд-дизайн: как сделать этот звук, синт, пресет 10 · Ableton и DAW: роутинг, CPU, рабочий процесс 8 · Барабаны и грув: хэты, перкуссия, свинг 3 · Права на сэмплы, royalty-free, лицензия 2 · Аранжировка: структура, брейк, дроп, переходы 2 · Кик и бас мешают друг другу, сайдчейн 1 · Мастеринг сам / цепочка мастеринга 1 · Грязный низ, саб, бас гудит 1 · Мелодия и гармония: аккорды, тональность 1 · Вокал: обработка, сидит в миксе 1 · Пространство: ревер, ширина, стерео, фаза 1
+**Темы (боли), о которых уже пишут и снимают:** Саунд-дизайн: как сделать этот звук, синт, пресет 11 · Ableton и DAW: роутинг, CPU, рабочий процесс 8 · Барабаны и грув: хэты, перкуссия, свинг 3 · Аранжировка: структура, брейк, дроп, переходы 3 · Права на сэмплы, royalty-free, лицензия 2 · Кик и бас мешают друг другу, сайдчейн 1 · Мастеринг сам / цепочка мастеринга 1 · Грязный низ, саб, бас гудит 1 · Мелодия и гармония: аккорды, тональность 1 · Пространство: ревер, ширина, стерео, фаза 1
 
 _Сравнить с `reports/analyst/pains.md`: боль есть у клиентов, а контента по ней мало — это наша тема._
 
