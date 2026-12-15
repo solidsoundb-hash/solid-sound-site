@@ -1069,13 +1069,18 @@ window.ssConsentRun=function(){if(window.ssConsentRan)return;window.ssConsentRan
 	function ss_consent_footer() {
 		if ( is_admin() ) return;
 		$pp = get_privacy_policy_url();
+		/* 15.12 (A31 check: /ua/ home showed this banner in English and without the Privacy link) — translated here from the
+		   language dictionary, so every page gets it, not only the ones the page translator walks; no translated privacy page → the English one */
+		$d  = ( function_exists( 'ss_vp_dict' ) && function_exists( 'ss_i18n_lang' ) && ss_i18n_lang() && 'en' !== ss_i18n_lang() ) ? ss_vp_dict( ss_i18n_lang() ) : array();
+		$t  = function ( $s ) use ( $d ) { return esc_html( isset( $d[ $s ] ) && is_string( $d[ $s ] ) ? $d[ $s ] : $s ); };
+		if ( ! $pp && ( $pid = (int) get_option( 'wp_page_for_privacy_policy' ) ) ) $pp = get_permalink( $pid );
 		?>
 <div class="ss-cc" id="ss-cc" role="dialog" aria-live="polite" aria-label="Cookie consent" hidden>
-<b>We value your privacy</b>
-<p><span class="ss-cc-l">We use essential cookies to run this site (cart, login, checkout). With your permission we also use marketing cookies (Meta Pixel) to measure and improve our ads.</span><span class="ss-cc-s">Essential cookies run the cart and login; Meta Pixel for ads only if you allow.</span><?php if ( $pp ) : ?> <a href="<?php echo esc_url( $pp ); ?>">Privacy Policy</a><?php endif; ?></p>
-<div class="ss-cc-row"><button type="button" class="ss-cc-no"><span class="ss-cc-l">Reject non-essential</span><span class="ss-cc-s">Reject</span></button><button type="button" class="ss-cc-yes"><span class="ss-cc-l">Accept all</span><span class="ss-cc-s">Accept</span></button></div>
+<b><?php echo $t( 'We value your privacy' ); ?></b>
+<p><span class="ss-cc-l"><?php echo $t( 'We use essential cookies to run this site (cart, login, checkout). With your permission we also use marketing cookies (Meta Pixel) to measure and improve our ads.' ); ?></span><span class="ss-cc-s"><?php echo $t( 'Essential cookies run the cart and login; Meta Pixel for ads only if you allow.' ); ?></span><?php if ( $pp ) : ?> <a href="<?php echo esc_url( $pp ); ?>"><?php echo $t( 'Privacy Policy' ); ?></a><?php endif; ?></p>
+<div class="ss-cc-row"><button type="button" class="ss-cc-no"><span class="ss-cc-l"><?php echo $t( 'Reject non-essential' ); ?></span><span class="ss-cc-s"><?php echo $t( 'Reject' ); ?></span></button><button type="button" class="ss-cc-yes"><span class="ss-cc-l"><?php echo $t( 'Accept all' ); ?></span><span class="ss-cc-s"><?php echo $t( 'Accept' ); ?></span></button></div>
 </div>
-<?php ss_asset('js-l1090'); ?>
+<?php ss_asset('js-l1096'); ?>
 		<?php
 	}
 	add_action( 'wp_footer', 'ss_consent_footer', 5 );
@@ -1339,7 +1344,7 @@ function ss_sell_page() {
 	ob_start();
 	?>
 <div class="sssell">
-<?php ss_asset('css-l1536'); ?>
+<?php ss_asset('css-l1541'); ?>
 
 <section class="sssell-hero">
 	<span class="sssell-kick">For everyone who makes sound</span>
@@ -1749,7 +1754,7 @@ if ( ! function_exists( 'ss_wd_is_page' ) ) {
 /* 15.11.2026 owner review: clearer stat labels for producers; no empty sales chart (its axis went below zero) */
 add_action( 'wp_footer', function () {
 	if ( ! function_exists( 'ss_wd_is_page' ) || ! ss_wd_is_page() ) return; ?>
-<?php ss_asset('js-l2237'); ?>
+<?php ss_asset('js-l2242'); ?>
 <?php }, 40 );
 
 /* ═══ Solid Sound — 14.10.2026: "Add Product" inside the WCFM dashboard (WeMake-style) ═══ */
@@ -1786,7 +1791,7 @@ if ( ! function_exists( 'ss_menu_order_js' ) ) {
 #wcfm_menu .wcfm_menu_items a.wcfm_menu_item:hover{box-shadow:none}
 #wcfm_menu .wcfm_menu_items.ss-soon a.wcfm_menu_item{opacity:.55}
 </style>
-<?php ss_asset('js-l2274'); ?>
+<?php ss_asset('js-l2279'); ?>
 	<?php }
 	add_action( 'wp_footer', 'ss_menu_order_js', 40 );
 }
@@ -3963,7 +3968,7 @@ if ( ! function_exists( 'ss_h3_t' ) ) {
 	</div>
 </div></section>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&display=swap" media="print" onload="this.media='all'">
-<?php ss_asset('js-l4823'); ?>
+<?php ss_asset('js-l4828'); ?>
 <?php ss_asset('ssh-css'); ?>
 <?php ss_asset('ssh-js'); ?>
 <?php
@@ -4646,7 +4651,7 @@ if ( ! function_exists( 'ss_fb_t' ) ) {
 		<div class="ssfb-wide ssfb-msg" role="status" aria-live="polite"></div>
 	</form>
 </div></section>
-<?php ss_asset('css-l5902'); ?>
+<?php ss_asset('css-l5907'); ?>
 <script>
 (function(){var root=document.getElementById('ss-fb');if(!root||root.dataset.on)return;root.dataset.on=1;var f=root.querySelector('form'),msg=f.querySelector('.ssfb-msg'),t0=Date.now();
 var T=<?php echo wp_json_encode( array( 'ok' => $T['ok'], 'err' => $T['err'], 'fail' => $T['fail'] ) ); ?>;
@@ -5226,7 +5231,7 @@ if ( ! function_exists( 'ss_free_follow_html' ) ) {
 <div class="ssfw"><div class="ssfw-t"><b><?php echo esc_html( $t[0] ); ?></b><span><?php echo esc_html( $t[1] ); ?></span></div><div class="ssfw-b">
 <a class="ssfw-ig" href="<?php echo esc_url( $ig ); ?>" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><?php echo esc_html( $t[2] ); ?></a>
 <a class="ssfw-yt" href="<?php echo esc_url( $yt ); ?>" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none"/></svg><?php echo esc_html( $t[3] ); ?></a></div></div>
-<?php ss_asset('css-l6519'); ?>
+<?php ss_asset('css-l6524'); ?>
 		<?php
 		return ob_get_clean();
 	}

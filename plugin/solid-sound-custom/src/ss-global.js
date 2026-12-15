@@ -183,6 +183,8 @@ var css=[
 ' #ssg-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9500;background:#1E2630;border-top:1px solid rgba(255,255,255,.08);padding:4px 2px env(safe-area-inset-bottom);font-family:"Exo 2",system-ui,sans-serif}',
 ' #ssg-bar a,#ssg-bar button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;border:0;background:transparent;color:#CBD5E1!important;font-weight:600;font-size:11px;line-height:1.1;font-family:inherit;text-decoration:none!important}',
 ' #ssg-bar .cur{color:#F59E0B!important}#ssg-bar .gfree{color:#34D399!important}',
+/* 15.12 A31 + large system font: long labels (UA «Безкоштовно») ran into the neighbours — now they shrink and never leave their cell */
+' #ssg-bar .g-bl{display:block;max-width:100%;padding:0 1px;box-sizing:border-box;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;letter-spacing:-.2px}html[lang^=uk] #ssg-bar .g-bl,html[lang^=ua] #ssg-bar .g-bl{font-size:10px;letter-spacing:-.35px}',
 ' #ssg-bar a{position:relative}#ssg-bar .g-barcnt{position:absolute;top:2px;left:50%;margin-left:4px;min-width:15px;height:15px;padding:0 3px;box-sizing:border-box;border-radius:8px;background:#F59E0B;color:#111;font-size:10px;font-weight:800;line-height:15px;text-align:center}',
 ' body.ssg-bar-on{padding-bottom:calc(64px + env(safe-area-inset-bottom))}',
 ' body.ssg-bar-on #ssp{bottom:calc(63px + env(safe-area-inset-bottom))!important}',
@@ -271,7 +273,7 @@ function sheetHtml(){
 }
 var BAR=[['Home','home',L+'/'],['Shop','grid',L+'/all-products/'],['Studio','serv',L+'/services-prices/'],['Free','free',L+'/free/'],['Sell','sell',L+'/sell/'],['Saved','fav',FAV.h]];
 if(LG) BAR.forEach(function(b){ b[2]=tr(b[2]); });
-var barHtml=BAR.map(function(b){ return tag('a',{href:b[2],'class':((b[0]!=='Saved' ? (isCur(b[2]) || (b[0]==='Shop' && inSec('Products')) || (b[0]==='Studio' && inSec('Services'))) : false) ? 'cur' : '')+(b[0]==='Free' ? ' gfree' : '')+(b[0]==='Saved' ? ' gsaved' : '')},ico(I[b[1]],22)+b[0]); }).join('');
+var barHtml=BAR.map(function(b){ return tag('a',{href:b[2],'class':((b[0]!=='Saved' ? (isCur(b[2]) || (b[0]==='Shop' && inSec('Products')) || (b[0]==='Studio' && inSec('Services'))) : false) ? 'cur' : '')+(b[0]==='Free' ? ' gfree' : '')+(b[0]==='Saved' ? ' gsaved' : '')},ico(I[b[1]],22)+LT+'span class="g-bl"'+GT+b[0]+LT+'/span'+GT); }).join('');
 
 /* (13.11.2026) keep the cart badge (header + bottom bar) in sync when WooCommerce updates the mini-cart via AJAX */
 window.ssCartPaint=cartPaint;

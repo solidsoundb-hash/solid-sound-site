@@ -1,0 +1,749 @@
+
+<!--ssx-->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0a0b;
+            --bg-card: #161618;
+            --accent: #00d4ff;
+            --accent-pink: #bc00ff;
+            --text-main: #ffffff;
+            --danger: #ff4d4d;
+            --success: #00ff88;
+            --section-padding: clamp(40px, 8vh, 100px);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html, body { 
+            background-color: var(--bg-dark); 
+            color: var(--text-main); 
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        h1, h2, h3 { font-weight: 800; text-transform: uppercase; line-height: 1.1; }
+        h2 { font-size: clamp(1.5rem, 4vw, 2.5rem); text-align: center; margin-bottom: clamp(30px, 5vh, 60px); color: var(--accent); }
+
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: #000;
+            padding: 18px 45px;
+            font-weight: 800;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-transform: uppercase;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover { transform: scale(1.05); box-shadow: 0 0 40px rgba(0, 212, 255, 0.5); }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+            padding: 12px 30px;
+            margin-top: 30px;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+        .btn-outline:hover { background: var(--accent); color: #000; }
+
+        section { padding: var(--section-padding) 0; border-bottom: 1px solid #1a1a1a; }
+
+        .transition-text {
+            text-align: center;
+            padding: 40px 20px;
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            font-style: italic;
+            color: var(--accent);
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .transition-text::before, .transition-text::after {
+            content: ""; display: block; width: 50px; height: 2px;
+            background: var(--accent-pink); margin: 15px auto;
+        }
+
+        /* --- HERO --- */
+        .hero {
+            min-height: 90vh;
+            background: linear-gradient(rgba(10,10,11,0.7), rgba(10,10,11,0.95)), 
+                        url('https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex; align-items: center;
+        }
+        .hero h1 { font-size: clamp(1.8rem, 6vw, 3.8rem); margin-bottom: 20px; }
+        .hero h1 span { color: var(--danger); }
+        .pain-list { 
+            max-width: 550px; 
+            margin-bottom: 40px; 
+            background: rgba(255, 77, 77, 0.05); 
+            padding: 25px; 
+            border-left: 4px solid var(--danger);
+            border-radius: 0 15px 15px 0;
+        }
+        .pain-list li { list-style: none; margin-bottom: 12px; font-weight: 600; display: flex; align-items: center; }
+        .pain-list li::before { content: "✕"; color: var(--danger); margin-right: 15px; font-weight: 900; }
+
+        /* --- CARDS & GRIDS --- */
+        .dream-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .dream-card { background: var(--bg-card); padding: 30px; border-radius: 20px; text-align: center; border-bottom: 3px solid var(--accent); }
+        .dream-card span { font-size: 3rem; display: block; margin-bottom: 15px; }
+
+        .reality-box { background: #000; padding: clamp(30px, 5vw, 60px); border-radius: 30px; border: 1px solid #222; }
+        .reality-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 40px; }
+        .reality-item h4 { color: var(--danger); margin-bottom: 10px; }
+
+        /* --- WORKFLOW --- */
+        .workflow-section {
+            background: #121214;
+            border-top: 1px solid #333;
+            border-bottom: 2px solid var(--accent);
+            margin-bottom: 40px;
+        }
+        .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .step { position: relative; padding: 25px; background: #1a1a1d; border-radius: 15px; overflow: hidden; border: 1px solid #333;}
+        .step-num { position: absolute; top: 10px; right: 15px; font-size: 2.5rem; font-weight: 900; color: rgba(255,255,255,0.05); }
+
+        /* --- AUDIO COMPARISON SECTION (RESTORED) --- */
+        .audio-compare-section {
+            background: #000;
+            padding: 80px 0;
+        }
+        .compare-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        @media (max-width: 900px) { .compare-grid { grid-template-columns: 1fr; } }
+        
+        .audio-card-wrapper {
+            background: #161618;
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid #333;
+        }
+        .audio-card-wrapper h3 { margin-bottom: 25px; font-size: 1.5rem; }
+        
+        .player-row {
+            background: #0a0a0b;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #333;
+        }
+        .player-row.original { border-color: var(--danger); }
+        .player-row.after { border-color: var(--success); }
+        
+        .player-label {
+            font-size: 0.8rem; font-weight: 800; text-transform: uppercase; margin-bottom: 5px; display: block;
+        }
+        .player-row.original .player-label { color: var(--danger); }
+        .player-row.after .player-label { color: var(--success); }
+
+        audio { width: 100%; height: 35px; filter: invert(1); opacity: 0.8; }
+
+        /* --- REVIEWS SLIDER --- */
+        .client-case {
+            background: #111;
+            border-radius: 25px;
+            padding: clamp(20px, 4vw, 40px);
+            margin-bottom: 40px;
+            border: 1px solid #1a1a1a;
+        }
+        .case-header {
+            display: flex; align-items: center; gap: 15px;
+            margin-bottom: 25px; border-left: 4px solid var(--accent-pink); padding-left: 15px;
+        }
+        .case-header h3 { font-size: 1.2rem; color: #fff; }
+        .case-header span { color: var(--accent); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; }
+
+        .slider-wrapper { position: relative; display: flex; align-items: center; }
+
+        .reviews-grid-pro { 
+            display: flex; gap: 15px; overflow-x: auto; scroll-behavior: smooth;
+            padding-bottom: 10px; scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch; width: 100%; scrollbar-width: none; 
+        }
+        .reviews-grid-pro::-webkit-scrollbar { display: none; }
+
+        .review-item { 
+            flex: 0 0 auto; width: 220px; aspect-ratio: 9/16;
+            scroll-snap-align: start; position: relative; border-radius: 15px; 
+            overflow: hidden; border: 1px solid #222; cursor: zoom-in; transition: 0.3s;
+            background: #000;
+        }
+        .review-item:hover { transform: translateY(-5px); border-color: var(--accent); }
+        .review-item img { width: 100%; height: 100%; object-fit: cover; }
+
+        .slider-arrow {
+            background: rgba(0,0,0,0.8); color: var(--accent); border: 1px solid var(--accent);
+            border-radius: 50%; width: 40px; height: 40px;
+            display: flex; justify-content: center; align-items: center;
+            cursor: pointer; z-index: 10; position: absolute; transition: 0.2s; user-select: none;
+        }
+        .slider-arrow:hover { background: var(--accent); color: #000; }
+        .slider-arrow.left { left: -20px; }
+        .slider-arrow.right { right: -20px; }
+
+        @media (max-width: 768px) { .slider-arrow { display: none; } }
+
+        .hidden { display: none; }
+
+        /* --- VIDEO / AUDIO GALLERY STYLE --- */
+        .studio-gallery-section {
+            background: #050505; padding: 80px 0; overflow: hidden;
+        }
+        
+        .studio-scroll-container {
+            display: flex; gap: 30px; overflow-x: auto; scroll-behavior: smooth;
+            padding: 20px 40px 60px 40px; scrollbar-width: none; -ms-overflow-style: none;
+            align-items: stretch;
+        }
+        .studio-scroll-container::-webkit-scrollbar { display: none; }
+
+        .studio-card {
+            width: 350px;
+            flex: 0 0 auto; 
+            background: #101010;
+            border-radius: 20px; border: 1px solid #222; overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column; 
+            height: 100%;
+        }
+        .studio-card:hover {
+            transform: translateY(-10px); border-color: var(--accent-pink);
+            box-shadow: 0 10px 40px rgba(188, 0, 255, 0.15);
+        }
+
+        /* --- ВІДЕО ПЛЕЄР (БЕЗ КНОПКИ) --- */
+        .video-box {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            background: #000;
+            cursor: pointer;
+            width: 100%;
+        }
+        
+        .video-box video {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: contain;
+            outline: none;
+        }
+
+        /* Кнопка Play ВИДАЛЕНА як просили */
+
+        .studio-card-content {
+            padding: 25px; display: flex; gap: 15px;
+            background: linear-gradient(180deg, #101010 0%, #151515 100%);
+            flex-grow: 1;
+        }
+
+        .studio-line {
+            width: 4px; height: auto; min-height: 40px; background: var(--accent);
+            border-radius: 2px; box-shadow: 0 0 10px var(--accent);
+        }
+        .studio-card:nth-child(even) .studio-line {
+            background: var(--accent-pink); box-shadow: 0 0 10px var(--accent-pink);
+        }
+
+        .studio-text h4 { color: #fff; margin: 0 0 8px 0; font-size: 1.1rem; letter-spacing: 1px; }
+        .studio-text p { color: #888; font-size: 0.85rem; line-height: 1.4; margin: 0; }
+
+        .gallery-nav-btn {
+            position: absolute; top: 45%; transform: translateY(-50%);
+            width: 50px; height: 50px; border-radius: 50%;
+            background: rgba(0,0,0,0.6); border: 1px solid var(--accent);
+            color: var(--accent); font-size: 24px; display: flex;
+            align-items: center; justify-content: center; cursor: pointer;
+            z-index: 20; transition: all 0.3s;
+        }
+        .gallery-nav-btn:hover { background: var(--accent); color: #000; box-shadow: 0 0 20px var(--accent); }
+        
+        @media (max-width: 768px) {
+            .studio-card { width: 85vw; }
+            .gallery-nav-btn { display: none; }
+            .studio-scroll-container { padding: 20px; }
+        }
+
+        /* --- CHOICE & LIGHTBOX --- */
+        .choice-wrapper { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .choice-card { padding: 40px; border-radius: 25px; border: 2px solid #222; }
+        .choice-card.pro { border-color: var(--success); background: rgba(0, 255, 136, 0.03); }
+        .choice-list li { list-style: none; margin-bottom: 12px; display: flex; align-items: center; }
+        .choice-card.pro li::before { content: "✓"; color: var(--success); margin-right: 10px; font-weight: 900; }
+        .choice-card.solo li::before { content: "✕"; color: var(--danger); margin-right: 10px; font-weight: 900; }
+
+        .lightbox {
+            display: none; position: fixed; z-index: 9999; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95); justify-content: center; align-items: center; flex-direction: column;
+        }
+        .lightbox-content { position: relative; display: flex; align-items: center; justify-content: center; max-width: 100%; }
+        .lightbox img { max-width: 90vw; max-height: 85vh; border-radius: 5px; user-select: none; }
+        
+        .lb-nav {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            background: rgba(0,0,0,0.5); color: #fff; border: none; font-size: 2rem;
+            padding: 10px 20px; cursor: pointer; transition: 0.2s; border-radius: 5px; user-select: none;
+        }
+        .lb-nav:hover { background: var(--accent); color: #000; }
+        .lb-prev { left: 20px; }
+        .lb-next { right: 20px; }
+        .lb-close { position: absolute; top: 20px; right: 30px; font-size: 2rem; color: #fff; cursor: pointer; }
+        @media (max-width: 768px) { .lb-nav { display: none; } }
+
+        /* --- FINAL CTA (RESTORED) --- */
+        .final-cta {
+            text-align: center;
+            padding: 100px 20px;
+            background: #0a0a0b;
+        }
+        .final-cta h2 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: var(--accent-pink);
+            margin-bottom: 40px;
+        }
+        .btn-purple {
+            background: #bc00ff;
+            color: white;
+            padding: 20px 60px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 0 30px rgba(188, 0, 255, 0.4);
+            transition: 0.3s;
+        }
+        .btn-purple:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 50px rgba(188, 0, 255, 0.6);
+        }
+    </style>
+<!--ssxx-->
+<header class="hero">
+        <div class="container">
+            <h1>Your tracks sound weaker than <span>top-DJs</span></h1>
+            <p>We help bring your sound to club and streaming standards: mixing, arrangement, and sound design tailored for real-world venues.</p>
+            <ul class="pain-list">
+                <li>The track doesn't "hit" on a big sound system</li>
+                <li>Bass conflicts and the mix sounds muddy</li>
+                <li>Labels are ignoring your demos</li>
+                <li>Your sound is quieter than competitors on streaming</li>
+            </ul>
+            <a href="#contact" class="btn">Get a Free Demo Feedback</a>
+        </div>
+    </header>
+
+    <section>
+        <div class="container">
+            <h2>Imagine your track...</h2>
+            <div class="dream-grid">
+                <div class="dream-card"><span>🔊</span><h4>Pumping with confidence in the club</h4></div>
+                <div class="dream-card"><span>🎧</span><h4>Standing out in curated playlists</h4></div>
+                <div class="dream-card"><span>📝</span><h4>Getting accepted by labels</h4></div>
+                <div class="dream-card"><span>🎹</span><h4>Sounding exactly as you envisioned</h4></div>
+            </div>
+            <div class="transition-text">You focus on the idea and the style — we handle the technical execution.</div>
+        </div>
+    </section>
+
+    <section style="background: #0d0d0f;">
+        <div class="container">
+            <div class="reality-box">
+                <h2>Why most producers get stuck at one level</h2>
+                <div class="reality-grid">
+                    <div class="reality-item">
+                        <h4>YouTube & Presets ≠ Pro Mix</h4>
+                        <p>One-size-fits-all solutions don't account for the unique character of your source material.</p>
+                    </div>
+                    <div class="reality-item">
+                        <h4>Home Studio ≠ Club System</h4>
+                        <p>Without treated acoustics, it's impossible to hear what's really happening in the low end.</p>
+                    </div>
+                    <div class="reality-item">
+                        <h4>No "Second Pair of Ears"</h4>
+                        <p>Ear fatigue prevents you from spotting errors that are obvious to a professional.</p>
+                    </div>
+                </div>
+                <div class="transition-text" style="color: var(--danger); border-color: var(--danger);">
+                    The problem isn't you or your idea. <br>
+                    The problem is the lack of a proper production partner.
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <section id="contact" style="text-align: center; background: radial-gradient(circle at center, #1a1a1e 0%, #0a0a0b 100%);">
+        <div class="container">
+            <h2 style="color: var(--accent-pink);">Get a free demo feedback</h2>
+            <a href="https://www.instagram.com/solid.sound.studio/" class="btn" style="background: var(--accent-pink); color: #fff;">Write us now!</a>
+        </div>
+    </section>
+
+    <section class="workflow-section">
+        <div class="container">
+            <h2>A Clear Workflow</h2>
+            <div class="steps-grid">
+                <div class="step"><div class="step-num">01</div><h3>Analysis</h3><p>Identifying the demo's weak points.</p></div>
+                <div class="step"><div class="step-num">02</div><h3>Edit</h3><p>Enhancing arrangement and core ideas.</p></div>
+                <div class="step"><div class="step-num">03</div><h3>Mix</h3><p>Clarity, balance, and dynamics.</p></div>
+                <div class="step"><div class="step-num">04</div><h3>Master</h3><p>Power for clubs and streaming platforms.</p></div>
+                <div class="step"><div class="step-num">05</div><h3>Check</h3><p>Final quality control on multiple systems.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 50px;">
+                <h2 style="color: var(--accent-pink);">WHO WE ARE & WHY OUR CLIENTS TRUST US</h2>
+                <p style="max-width: 700px; margin: 0 auto; opacity: 0.9;">Our philosophy: "We don't manufacture sound; we amplify your style." We work with DJs as artists, helping you find that "signature" sound that opens doors to major labels.</p>
+            </div>
+
+            <div class="client-case">
+                <div class="case-header hidden"><h3></h3><span></span></div>
+                <div class="slider-wrapper">
+                    <div class="slider-arrow left" onclick="scrollSlider(this, -300)">&#10094;</div>
+                    <div class="reviews-grid-pro">
+                        <div class="review-item" onclick="openLightbox(this)"><img src="https://solid-sound.net/wp-content/uploads/P1_1.jpg" alt="Review 1"></div>
+                        <div class="review-item" onclick="openLightbox(this)"><img src="https://solid-sound.net/wp-content/uploads/P1_2.jpg" alt="Review 2"></div>
+                        <div class="review-item" onclick="openLightbox(this)"><img src="https://solid-sound.net/wp-content/uploads/P1_3.jpg" alt="Review 3"></div>
+                        <div class="review-item" onclick="openLightbox(this)"><img src="https://solid-sound.net/wp-content/uploads/P1_4.jpg" alt="Review 4"></div>
+                        <div class="review-item" onclick="openLightbox(this)"><img src="https://solid-sound.net/wp-content/uploads/P1_5.jpg" alt="Review 5"></div>
+                        <div class="review-item" onclick="openLightbox(this)"><img src="https://solid-sound.net/wp-content/uploads/P1_6.jpg" alt="Review 6"></div>
+                        <div style="min-width: 50px;"></div>
+                    </div> 
+                    <div class="slider-arrow right" onclick="scrollSlider(this, 300)">&#10095;</div>
+                </div> 
+            </div> 
+
+            <div id="hidden-reviews" class="hidden">
+                <div class="client-case">
+                    <div class="case-header hidden">
+                        <h3>Client Cases</h3><span>Project: Mixing & Mastering Feedback</span>
+                    </div>
+                    <div class="slider-wrapper">
+                        <div class="slider-arrow left" onclick="scrollSlider(this, -300)">&#10094;</div>
+                        <div class="reviews-grid-pro">
+                            <div class="review-item" onclick="openLightbox(this)"><img src="https://solid-sound.net/wp-content/uploads/M1_1.jpg" alt="Review 1"></div>
+                            <div class="review-item" onclick="openLightbox(this)"><img src="https://solid-sound.net/wp-content/uploads/M1_2.jpg" alt="Review 2"></div>
+                            <div class="review-item" onclick="openLightbox(this)"><img src="https://solid-sound.net/wp-content/uploads/M1_3.jpg" alt="Review 3"></div>
+                            <div class="review-item" onclick="openLightbox(this)"><img src="https://solid-sound.net/wp-content/uploads/M1_4.jpg" alt="Review 4"></div>
+                            <div class="review-item" onclick="openLightbox(this)"><img src="https://solid-sound.net/wp-content/uploads/M1_5.jpg" alt="Review 5"></div>
+                            <div class="review-item" onclick="openLightbox(this)"><img src="https://solid-sound.net/wp-content/uploads/M1_6.jpg" alt="Review 6"></div>
+                            <div style="min-width: 50px;"></div>
+                        </div> 
+                        <div class="slider-arrow right" onclick="scrollSlider(this, 300)">&#10095;</div>
+                    </div> 
+                </div> 
+
+                <div class="client-case">
+                    <div class="case-header hidden">
+                        <h3>Client Cases</h3><span>Project: Mixing & Mastering Feedback</span>
+                    </div>
+                    <div class="slider-wrapper">
+                        <div class="slider-arrow left" onclick="scrollSlider(this, -300)">&#10094;</div>
+                        <div class="reviews-grid-pro">
+                            <div class="review-item" onclick="openLightbox(this)"><img src="https://solid-sound.net/wp-content/uploads/H1_1.jpg" alt="Review 1"></div>
+                            <div class="review-item" onclick="openLightbox(this)"><img src="https://solid-sound.net/wp-content/uploads/H1_2.jpg" alt="Review 2"></div>
+                            <div class="review-item" onclick="openLightbox(this)"><img src="https://solid-sound.net/wp-content/uploads/H1_3.jpg" alt="Review 3"></div>
+                            <div class="review-item" onclick="openLightbox(this)"><img src="https://solid-sound.net/wp-content/uploads/H1_4.jpg" alt="Review 4"></div>
+                            <div class="review-item" onclick="openLightbox(this)"><img src="https://solid-sound.net/wp-content/uploads/H1_5.jpg" alt="Review 5"></div>
+                            <div style="min-width: 50px;"></div>
+                        </div> 
+                        <div class="slider-arrow right" onclick="scrollSlider(this, 300)">&#10095;</div>
+                    </div> 
+                </div> 
+                
+                 <div class="client-case">
+                    <div class="slider-wrapper">
+                        <div class="slider-arrow left" onclick="scrollSlider(this, -300)">&#10094;</div>
+                        <div class="reviews-grid-pro">
+                            <div class="review-item" onclick="openLightbox(this)"><img src="https://solid-sound.net/wp-content/uploads/A1_1.jpg" alt="Review 1"></div>
+                            <div class="review-item" onclick="openLightbox(this)"><img src="https://solid-sound.net/wp-content/uploads/A1_2.jpg" alt="Review 2"></div>
+                            <div style="min-width: 50px;"></div>
+                        </div> 
+                        <div class="slider-arrow right" onclick="scrollSlider(this, 300)">&#10095;</div>
+                    </div> 
+                </div> 
+            </div>
+
+            <div style="text-align: center;">
+                <button id="toggleBtn" class="btn-outline" onclick="toggleReviews()">See More Client Stories</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="audio-compare-section">
+        <div class="container">
+            <h2 style="color: #00f2ff; margin-bottom: 50px;">EXAMPLES (BEFORE / AFTER)</h2>
+
+                    <div style="width: 50px; height: 3px; background: var(--accent-pink); margin-bottom: 20px;"></div>
+                    <p style="color: #aaa; font-size: 1.1rem; line-height: 1.8;">
+                        Here you can listen to examples of our work in a before/after format, taking into account the wishes of our clients.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="studio-gallery-section">
+        <div style="position: relative; max-width: 1440px; margin: 0 auto;">
+            
+            <button onclick="scrollGalleryLeft()" class="gallery-nav-btn" style="left: 10px;">&#10094;</button>
+            <button onclick="scrollGalleryRight()" class="gallery-nav-btn" style="right: 10px;">&#10095;</button>
+
+            <div id="studioGalleryScroll" class="studio-scroll-container">
+                
+                <div class="studio-card">
+                    <div class="video-box" onclick="toggleVideo(this)">
+                        <video preload="metadata">
+                            <source src="https://solid-sound.net/wp-content/uploads/Mixing-Example-Anouch-Space-Echo.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="studio-card-content">
+                        <div class="studio-line"></div>
+                        <div class="studio-text">
+                            <h4>Example Before / After</h4>
+                            <p>Transformation of a demo into a wide, punchy mix ready for labels.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="studio-card">
+                    <div class="video-box" onclick="toggleVideo(this)">
+                        <video preload="metadata">
+                            <source src="https://solid-sound.net/wp-content/uploads/Mixing-Cases-Feeling-Good.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="studio-card-content">
+                        <div class="studio-line"></div>
+                        <div class="studio-text">
+                            <h4>Example Before / After</h4>
+                            <p>Adding loudness and glue without destroying the dynamics of the track.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="studio-card">
+                    <div class="video-box" onclick="toggleVideo(this)">
+                        <video preload="metadata">
+                            <source src="https://solid-sound.net/wp-content/uploads/Mixing-Example-Anouch-Eco-Techno.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="studio-card-content">
+                        <div class="studio-line"></div>
+                        <div class="studio-text">
+                            <h4>Example Before / After</h4>
+                            <p>Professional tuning, compression, and spatial effects for vocals.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="studio-card">
+                    <div class="video-box" onclick="toggleVideo(this)">
+                        <video preload="metadata">
+                            <source src="https://solid-sound.net/wp-content/uploads/Mixing-Example-Escape.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="studio-card-content">
+                        <div class="studio-line"></div>
+                        <div class="studio-text"><h4>Example Before / After</h4><p>Adding warmth and depth using outboard gear.</p></div>
+                    </div>
+                </div>
+
+                <div class="studio-card">
+                    <div class="video-box" onclick="toggleVideo(this)">
+                        <video preload="metadata">
+                            <source src="https://solid-sound.net/wp-content/uploads/02-Example-Before-After.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="studio-card-content">
+                        <div class="studio-line"></div>
+                        <div class="studio-text"><h4>Example Before / After</h4><p>Making kick and bass work together perfectly.</p></div>
+                    </div>
+                </div>
+
+                <div class="studio-card">
+                    <div class="video-box" onclick="toggleVideo(this)">
+                        <video preload="metadata">
+                             <source src="https://solid-sound.net/wp-content/uploads/Example-In-My-Mind.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="studio-card-content">
+                        <div class="studio-line"></div>
+                        <div class="studio-text"><h4>Example Before / After</h4><p>Sound design tricks to make transitions huge.</p></div>
+                    </div>
+                </div>
+
+                <div class="studio-card">
+                    <div class="video-box" onclick="toggleVideo(this)">
+                        <video preload="metadata">
+                            <source src="https://solid-sound.net/wp-content/uploads/Mixing-Example-AVA-KEDAVRA.mp4.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="studio-card-content">
+                        <div class="studio-line"></div>
+                        <div class="studio-text"><h4>Example Before / After</h4><p>Removing mud and rumble for a tight bottom end.</p></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <section>
+        <div class="container">
+            <h2>Your Choice</h2>
+            <div class="choice-wrapper">
+                <div class="choice-card">
+                    <h3 style="color: var(--danger);">Solo</h3>
+                    <ul class="choice-list">
+                        <li>✕ Months of trial and error</li>
+                        <li>✕ Constant doubt about the sound</li>
+                        <li>✕ Zero pro feedback</li>
+                    </ul>
+                </div>
+                <div class="choice-card pro">
+                    <h3 style="color: var(--success);">With Us</h3>
+                    <ul class="choice-list">
+                        <li>✓ Proven technical results</li>
+                        <li>✓ Experience with top labels</li>
+                        <li>✓ Release-ready quality</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <section id="contact" style="text-align: center; background: radial-gradient(circle at center, #1a1a1e 0%, #0a0a0b 100%);">
+        <div class="container">
+            <h2 style="color: var(--accent-pink);">Get free professional Feedback on your Demo</h2>
+            <a href="https://www.instagram.com/solid.sound.studio/" class="btn" style="background: var(--accent-pink); color: #fff;">Message us now!</a>
+        </div>
+    </section>
+
+    <footer style="padding: 30px 0; text-align: center; opacity: 0.3; font-size: 0.8rem;">
+        <p> </p>
+    </footer>
+
+    <div id="lightbox" class="lightbox">
+        <div class="lb-close" onclick="closeLightbox()">✕</div>
+        <div class="lightbox-content">
+            <button class="lb-nav lb-prev" onclick="changeImage(-1)">&#10094;</button>
+            <img id="lightboxImg" src="">
+            <button class="lb-nav lb-next" onclick="changeImage(1)">&#10095;</button>
+        </div>
+    </div>
+
+    <script>
+        // --- REVIEW SLIDER LOGIC ---
+        function scrollSlider(btn, distance) {
+            const wrapper = btn.closest('.slider-wrapper');
+            const container = wrapper.querySelector('.reviews-grid-pro');
+            container.scrollBy({ left: distance, behavior: 'smooth' });
+        }
+
+        function toggleReviews() {
+            const hiddenSection = document.getElementById('hidden-reviews');
+            const btn = document.getElementById('toggleBtn');
+            if (hiddenSection.classList.contains('hidden')) {
+                hiddenSection.classList.remove('hidden');
+                hiddenSection.classList.add('fade-in');
+                btn.innerText = "Show Less";
+            } else {
+                hiddenSection.classList.add('hidden');
+                hiddenSection.classList.remove('fade-in');
+                btn.innerText = "See More Client Stories";
+                document.getElementById('reviews').scrollIntoView({behavior: 'smooth'});
+            }
+        }
+
+        // --- STUDIO GALLERY SCROLL ---
+        function scrollGalleryLeft() {
+            document.getElementById('studioGalleryScroll').scrollBy({ left: -350, behavior: 'smooth' });
+        }
+        function scrollGalleryRight() {
+            document.getElementById('studioGalleryScroll').scrollBy({ left: 350, behavior: 'smooth' });
+        }
+
+        // --- VIDEO PLAY LOGIC (SIMPLE TOGGLE) ---
+        function toggleVideo(container) {
+            const video = container.querySelector('video');
+            
+            // Pause all other videos
+            document.querySelectorAll('video').forEach(v => {
+                if (v !== video) {
+                    v.pause();
+                    v.closest('.video-box').classList.remove('playing');
+                }
+            });
+
+            if (video.paused) {
+                video.play();
+                container.classList.add('playing');
+            } else {
+                video.pause();
+                container.classList.remove('playing');
+            }
+        }
+
+        // --- LIGHTBOX LOGIC ---
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        let currentImageIndex = 0;
+        let allImages = [];
+
+        function openLightbox(element) {
+            const img = element.querySelector('img');
+            // Collect all review images
+            allImages = Array.from(document.querySelectorAll('.review-item img')).map(img => img.src);
+            currentImageIndex = allImages.indexOf(img.src);
+            
+            lightboxImg.src = img.src;
+            lightbox.style.display = 'flex';
+            document.body.style.overflow = 'hidden'; 
+        }
+
+        function closeLightbox() {
+            lightbox.style.display = 'none';
+            document.body.style.overflow = 'auto'; 
+        }
+
+        function changeImage(direction) {
+            currentImageIndex += direction;
+            if (currentImageIndex < 0) currentImageIndex = allImages.length - 1;
+            if (currentImageIndex >= allImages.length) currentImageIndex = 0;
+            lightboxImg.src = allImages[currentImageIndex];
+        }
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+        
+        document.addEventListener('keydown', (e) => {
+            if (lightbox.style.display === 'flex') {
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') changeImage(-1);
+                if (e.key === 'ArrowRight') changeImage(1);
+            }
+        });
+    </script>
+<!--ssxx-->

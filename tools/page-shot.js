@@ -14,18 +14,27 @@ console.log('folder on shots-ab: ' + label);
 const OUT = 'page-shot/' + label; fs.mkdirSync(OUT, { recursive: true });
 const S = 'https://solid-sound.net';
 const DEV = [['pc', { viewport: { width: 1366, height: 768 }, userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36 SolidSoundQA/1.0' }], ['a31', { viewport: { width: 412, height: 700 }, isMobile: true, hasTouch: true, userAgent: 'Mozilla/5.0 (Linux; Android 12; SM-A315F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Mobile Safari/537.36 SolidSoundQA/1.0' }]];
+/* 15.12 («на A31 всё поплыло»): label a31x… = phone only, 3 variants — plain 412×780 (cookie banner left visible),
+   html.ss-lite (weak-phone mode), system text ×1.3 (Samsung font size; Chrome applies it like text-size-adjust) — plus
+   horizontal overflow (page wider than the screen) in the report */
+const A31X = /^a31x/.test(label);
+if (A31X) { const ua = DEV[1][1].userAgent; DEV.length = 0;
+  DEV.push(['a31', { viewport: { width: 412, height: 780 }, isMobile: true, hasTouch: true, userAgent: ua }], ['a31lite', { viewport: { width: 412, height: 780 }, isMobile: true, hasTouch: true, userAgent: ua, ssv: 'lite' }], ['a31font', { viewport: { width: 412, height: 780 }, isMobile: true, hasTouch: true, userAgent: ua, ssv: 'font' }]); }
 (async () => {
   const b = await chromium.launch({ channel: process.env.PW_CHANNEL || undefined });
   const md = ['# Страницы до/после — ' + label + ' — ' + new Date().toISOString(), '', '| Страница | Где | До действий: вес / запросов | Вес | Запросов | YouTube | Ошибки JS | Снимки |', '|---|---|---|---|---|---|---|---|'];
   for (const p0 of paths) for (const [dn, o] of DEV) {
-    const ctx = await b.newContext({ ...o, locale: 'en-US', deviceScaleFactor: 1 });
+    const { ssv, ...o2 } = o; const ctx = await b.newContext({ ...o2, locale: 'en-US', deviceScaleFactor: 1 });
     await ctx.addCookies([{ name: 'ss_cc', value: '1', domain: 'solid-sound.net', path: '/' }]);
     const p = await ctx.newPage(); let n = 0, yt = 0, kb = 0; const errs = [];
     p.on('response', async r => { n++; if (/youtube|ytimg|googlevideo/.test(r.url())) yt++; const l = +(r.headers()['content-length'] || 0); kb += l; });
     p.on('pageerror', e => errs.push(e.message.slice(0, 120)));
     await p.goto(S + p0, { waitUntil: 'networkidle', timeout: 120000 }).catch(() => {});
     await p.waitForTimeout(2500);
-    await p.evaluate(() => document.querySelectorAll('body *').forEach(z => { const s = getComputedStyle(z); if (s.position === 'fixed' && /privacy|cookie/i.test((z.textContent || '').slice(0, 200)) && (z.textContent || '').length < 900) z.style.display = 'none'; })).catch(() => {});
+    if (ssv === 'lite') await p.evaluate(() => document.documentElement.classList.add('ss-lite')).catch(() => {});
+    if (ssv === 'font') await p.addStyleTag({ content: 'html{-webkit-text-size-adjust:130%!important;text-size-adjust:130%!important}' }).catch(() => {});
+    if (A31X) { await p.waitForTimeout(600); const ov = await p.evaluate(() => { const w = innerWidth, wide = []; document.querySelectorAll('body *').forEach(z => { const r = z.getBoundingClientRect(); if (r.width > 0 && r.right > w + 2 && getComputedStyle(z).position !== 'fixed') wide.push((z.id ? '#' + z.id : z.tagName.toLowerCase() + (z.className && typeof z.className === 'string' ? '.' + z.className.trim().split(/\s+/)[0] : '')) + ' ' + Math.round(r.right - w) + 'px'); }); return { sw: document.documentElement.scrollWidth - w, wide: [...new Set(wide)].slice(0, 6) }; }).catch(() => ({ sw: -1, wide: [] })); if (ov.sw > 1 || ov.wide.length) errs.push('wider than the screen by ' + ov.sw + 'px: ' + ov.wide.join(', ')); }
+    if (!A31X) await p.evaluate(() => document.querySelectorAll('body *').forEach(z => { const s = getComputedStyle(z); if (s.position === 'fixed' && /privacy|cookie/i.test((z.textContent || '').slice(0, 200)) && (z.textContent || '').length < 900) z.style.display = 'none'; })).catch(() => {});
     const n0 = n, kb0 = await p.evaluate(() => Math.round(performance.getEntriesByType('resource').reduce((a, e) => a + (e.transferSize || 0), 0) / 1024)).catch(() => 0); // before any action
     for (let y = 0; y < 12; y++) { await p.mouse.wheel(0, 900); await p.waitForTimeout(200); } await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(1200);
     const res = await p.evaluate(() => Math.round(performance.getEntriesByType('resource').reduce((a, e) => a + (e.transferSize || 0), 0) / 1024)).catch(() => 0);
@@ -43,7 +52,7 @@ const DEV = [['pc', { viewport: { width: 1366, height: 768 }, userAgent: 'Mozill
       const scripts = await p.evaluate(() => JSON.stringify([...document.scripts].map(s => s.src ? { src: s.src } : { type: s.type || '', code: s.textContent }))).catch(() => '[]');
       fs.writeFileSync(`${OUT}/${slug}_scripts.json`, scripts);
     }
-    md.push(`| ${p0} | ${dn === 'pc' ? 'ПК 1366' : 'A31 412×700'} | ${kb0} КБ / ${n0} | ${Math.max(res, Math.round(kb / 1024))} КБ | ${n} | ${yt} | ${errs.length ? errs.join(' / ') : '—'} | [экран](${slug}.jpg) · [целиком](${slug}_full.jpg) |`);
+    md.push(`| ${p0} | ${dn === 'pc' ? 'ПК 1366' : (A31X ? dn + ' 412×780' : 'A31 412×700')} | ${kb0} КБ / ${n0} | ${Math.max(res, Math.round(kb / 1024))} КБ | ${n} | ${yt} | ${errs.length ? errs.join(' / ') : '—'} | [экран](${slug}.jpg) · [целиком](${slug}_full.jpg) |`);
     await ctx.close();
   }
   fs.writeFileSync(`${OUT}/report.md`, md.join('\n') + '\n'); console.log(md.join('\n')); await b.close();
