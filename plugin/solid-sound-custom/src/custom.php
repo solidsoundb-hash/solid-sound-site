@@ -563,7 +563,9 @@ if ( ! function_exists( 'ss_seo_pages' ) ) {
 		return array(
 			/* 21.11 owner «поработать над SEO-выдачей»: brand first (we compete with «Solid Sound Ann Arbor» on our own name), what we are, a price */
 			'__front' => array( 'Solid Sound — Ableton Templates, Serum Presets & Mixing Studio', 'Online mixing & mastering studio and marketplace: royalty-free Ableton Live templates, Serum presets and music for video. Mixing from €69, free track feedback.' ),
-			'templates' => array( 'Ableton Live Templates – Royalty-Free | Solid Sound', 'Royalty-free Ableton Live templates in techno and tech house. Fully mixed and mastered projects with native plugins – learn, remix and release.' ),
+			'templates' => array( 'Ableton Live Templates – Royalty-Free | Solid Sound', 'Royalty-free techno and dark techno Ableton Live templates: full projects, no external plugins, Live 10/11. Learn, remix and release your own track.' ), /* 15.12 GEO: no tech house products */
+			/* 15.12 GEO: was «Free-demo-feedback – Solid Sound» + a garbage description; the page ChatGPT sent our first lead to */
+			'free-demo-feedback' => array( 'Free Track Feedback – Honest Notes on Your Mix | Solid Sound', 'Send a link to your track and get free, honest notes on the arrangement, mix and master by email. No payment, no obligation — from the Solid Sound studio.' ),
 			'presets' => array( 'Serum Presets & Sound Packs | Solid Sound', 'Serum presets for melodic techno and more. Ready-to-use sounds by Solid Sound – instant download, royalty-free.' ),
 			'music' => array( 'Royalty-Free Music for Video & Business | Solid Sound', 'Royalty-free music for videos, documentaries and business projects. Cinematic piano and more – instant download with a clear license.' ),
 			'services-calculator' => array( 'Online Mixing & Mastering – Price Calculator | Solid Sound', 'Get an instant quote for online mixing & mastering. Choose the number of tracks, vocal tuning and extras – prices in EUR, send your request in one click.' ),
@@ -1524,6 +1526,9 @@ function ss_sell_page() {
 		array( 'Can I use third-party samples?', 'Only royalty-free samples you are allowed to redistribute inside a project. No copyrighted loops or vocals.' ),
 		array( 'What if a buyer doesn\'t have my plugins?', 'You list the plugins used; they appear on the product page and as a filter, so buyers know before they purchase.' ),
 		array( 'Can you upload my products for me?', 'Yes, if you have 5 or more. Send us the files and we create the listings, covers and descriptions for free.' ),
+		/* 15.12 GEO (Copywriter, facts checked by SEO): questions creators ask AI assistants */
+		array( 'What commission does Solid Sound take?', 'Solid Sound keeps 25% of the net sale price for your first 12 months and 50% after that. There\'s no listing fee and no membership fee. Net means the price the buyer paid minus refunds, VAT, payment fees and our taxes on the sale.' ),
+		array( 'How are products checked before they go live?', 'Every product is checked by the Solid Sound team before it appears in the shop. We look for four things: you made it yourself, the plugins used are listed, the samples are cleared (no copyrighted loops or vocals), and there\'s a short MP3 preview. After 20 approved products, up to 10 new ones a month go live straight away.' ),
 	);
 	$ic = function ( $d ) { return '<div class="sssell-ic"><svg viewBox="0 0 24 24" aria-hidden="true">' . $d . '</svg></div>'; };
 	ob_start();
@@ -7014,6 +7019,7 @@ require_once __DIR__ . '/modules/sale.php';
 require_once __DIR__ . '/modules/search.php';
 require_once __DIR__ . '/modules/wiki.php';
 require_once __DIR__ . '/modules/seo.php';
+require_once __DIR__ . '/modules/geo-faq.php'; /* 15.12 GEO: short answer + FAQ (FAQPage) on key EN pages; off: ss_geo_faq_off */
 require_once __DIR__ . '/modules/creator-apply.php';
 require_once __DIR__ . '/modules/mix-upsell.php';
 require_once __DIR__ . '/modules/sticky-buy.php';
