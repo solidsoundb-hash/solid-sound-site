@@ -1,5 +1,5 @@
 {
- "date": "2026-12-07 05:54",
+ "date": "2026-12-15 10:22",
  "pages": {
   "/en/": {
    "title": "Solid Sound — Ableton Templates, Serum Presets & Mixing Studio",
@@ -294,8 +294,32 @@
    "desc": "Mixing vs mastering explained for techno producers: what each step fixes, how to tell which one your track needs, and what to send. Solid Sound.",
    "h1": "Mixing vs Mastering: Which One Do You Need?",
    "brand": ""
+  },
+  "/en/wiki/ableton-cpu-latency-routing/": {
+   "title": "Ableton CPU Overload and Latency – Solid Sound",
+   "desc": "Fix Ableton CPU spikes, crackles and latency: buffer size, freeze, resample, returns and routing. Settings from a 40-track techno project.",
+   "h1": "Ableton CPU Overload and Latency: 9 Fixes That Work",
+   "brand": ""
+  },
+  "/en/wiki/how-to-recreate-a-sound-synth/": {
+   "title": "How to Recreate Any Sound on a Synth – Solid Sound",
+   "desc": "Recreate a sound you hear in 5 steps: source, oscillator, filter, envelope and effects. Worked examples in Serum and Ableton stock synths.",
+   "h1": "How to Recreate Any Sound on a Synth: A 5-Step Method",
+   "brand": ""
+  },
+  "/en/wiki/reverb-width-stereo-depth/": {
+   "title": "Reverb, Width and Depth: Make Your Mix Sound 3D – Solid Sound",
+   "desc": "Place sounds front to back and left to right: pre-delay, reverb sends, EQ on returns, width, phase and mono checks. Settings for techno mixes.",
+   "h1": "Reverb, Width and Depth: Make Your Mix Sound 3D",
+   "brand": ""
+  },
+  "/en/wiki/compression-sidechain-explained/": {
+   "title": "Compression and Sidechain Explained – Solid Sound",
+   "desc": "What a compressor does, how attack, release and ratio change punch, and how to set up sidechain in Ableton so kick and bass stop fighting.",
+   "h1": "Compression and Sidechain Explained: Attack, Release, Ratio",
+   "brand": ""
   }
  },
- "runs": 13,
+ "runs": 14,
  "exam": "Экзамен: 10/10 ✅"
 }

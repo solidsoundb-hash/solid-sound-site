@@ -1,52 +1,14 @@
-# SEO: сниппеты ключевых страниц — 2026-12-07 05:54 UTC
+# SEO: сниппеты ключевых страниц — 2026-12-15 10:22 UTC
 
 Экзамен: 10/10 ✅
 
-Страниц: 55. Большой обход всего сайта (битые ссылки, карта сайта, сироты, hreflang) — `reports/sitebots/seo.md` (по воскресеньям).
+Страниц: 59. Большой обход всего сайта (битые ссылки, карта сайта, сироты, hreflang) — `reports/sitebots/seo.md` (по воскресеньям).
 
 ## Что поправить (0)
 - ✅ всё в порядке
 
-## Что изменилось с прошлого прогона (2026-11-30 05:54)
-- /product/infinity/ **title**: «Infinity – Techno Ableton Live Template | Solid Sound» → «Infinity – Dark Techno Ableton Live Template | Solid Sound»
-- /product/infinity/ **h1**: «Infinity» → «InfinityDark Techno Ableton Live Template»
-- /ua/product/infinity/ **title**: «Infinity – Techno Шаблон Ableton Live | Solid Sound» → «Infinity – Dark Techno Шаблон Ableton Live | Solid Sound»
-- /ua/product/infinity/ **h1**: «Infinity» → «InfinityDark Techno Шаблон Ableton Live»
-- /de/product/infinity/ **title**: «Infinity – Techno Ableton Live Vorlage | Solid Sound» → «Infinity – Dark Techno Ableton Live Vorlage | Solid Sound»
-- /de/product/infinity/ **h1**: «Infinity» → «InfinityDark Techno Ableton Live Vorlage»
-- /fr/product/infinity/ **title**: «Infinity – Techno Template Ableton Live | Solid Sound» → «Infinity – Dark Techno Template Ableton Live | Solid Sound»
-- /fr/product/infinity/ **h1**: «Infinity» → «InfinityDark Techno Template Ableton Live»
-- /pt/product/infinity/ **title**: «Infinity – Techno Template Ableton Live | Solid Sound» → «Infinity – Dark Techno Template Ableton Live | Solid Sound»
-- /pt/product/infinity/ **h1**: «Infinity» → «InfinityDark Techno Template Ableton Live»
-- /es/product/infinity/ **title**: «Infinity – Techno Plantilla Ableton Live | Solid Sound» → «Infinity – Dark Techno Plantilla Ableton Live | Solid Sound»
-- /es/product/infinity/ **desc**: «Infinity: plantilla de Ableton Live de Techno, proyecto completo mezclado y masterizado con plugins nativos. Escucha la demo, descarga inmediata, sin ro…» → «Infinity: plantilla de Ableton Live de Dark Techno, proyecto completo mezclado y masterizado con plugins nativos. Escucha la demo, descarga inmediata, s…»
-- /es/product/infinity/ **h1**: «Infinity» → «InfinityDark Techno Plantilla Ableton Live»
-- /it/product/infinity/ **title**: «Infinity – Techno Template Ableton Live | Solid Sound» → «Infinity – Dark Techno Template Ableton Live | Solid Sound»
-- /it/product/infinity/ **desc**: «Infinity: template Ableton Live Techno, progetto completo mixato e masterizzato con plugin nativi. Ascolta la demo, download immediato, royalty-free.» → «Infinity: template Ableton Live Dark Techno, progetto completo mixato e masterizzato con plugin nativi. Ascolta la demo, download immediato, royalty-free.»
-- /it/product/infinity/ **h1**: «Infinity» → «InfinityDark Techno Template Ableton Live»
-- /product/pitch/ **h1**: «Pitch» → «PitchTechno Ableton Live Template»
-- /ua/product/pitch/ **h1**: «Pitch» → «PitchTechno Шаблон Ableton Live»
-- /de/product/pitch/ **h1**: «Pitch» → «PitchTechno Ableton Live Vorlage»
-- /fr/product/pitch/ **h1**: «Pitch» → «PitchTechno Template Ableton Live»
-- /pt/product/pitch/ **h1**: «Pitch» → «PitchTechno Template Ableton Live»
-- /es/product/pitch/ **h1**: «Pitch» → «PitchTechno Plantilla Ableton Live»
-- /it/product/pitch/ **h1**: «Pitch» → «PitchTechno Template Ableton Live»
-- /product/kratos/ **title**: «Kratos – Techno Ableton Live Template | Solid Sound» → «Kratos – Dark Techno Ableton Live Template | Solid Sound»
-- /product/kratos/ **h1**: «Kratos» → «KratosDark Techno Ableton Live Template»
-- /ua/product/kratos/ **title**: «Kratos – Techno Шаблон Ableton Live | Solid Sound» → «Kratos – Dark Techno Шаблон Ableton Live | Solid Sound»
-- /ua/product/kratos/ **h1**: «Kratos» → «KratosDark Techno Шаблон Ableton Live»
-- /de/product/kratos/ **title**: «Kratos – Techno Ableton Live Vorlage | Solid Sound» → «Kratos – Dark Techno Ableton Live Vorlage | Solid Sound»
-- /de/product/kratos/ **h1**: «Kratos» → «KratosDark Techno Ableton Live Vorlage»
-- /fr/product/kratos/ **title**: «Kratos – Techno Template Ableton Live | Solid Sound» → «Kratos – Dark Techno Template Ableton Live | Solid Sound»
-- /fr/product/kratos/ **h1**: «Kratos» → «KratosDark Techno Template Ableton Live»
-- /pt/product/kratos/ **title**: «Kratos – Techno Template Ableton Live | Solid Sound» → «Kratos – Dark Techno Template Ableton Live | Solid Sound»
-- /pt/product/kratos/ **h1**: «Kratos» → «KratosDark Techno Template Ableton Live»
-- /es/product/kratos/ **title**: «Kratos – Techno Plantilla Ableton Live | Solid Sound» → «Kratos – Dark Techno Plantilla Ableton Live | Solid Sound»
-- /es/product/kratos/ **desc**: «Kratos: plantilla de Ableton Live de Techno, proyecto completo mezclado y masterizado con plugins nativos. Escucha la demo, descarga inmediata, sin roya…» → «Kratos: plantilla de Ableton Live de Dark Techno, proyecto completo mezclado y masterizado con plugins nativos. Escucha la demo, descarga inmediata, sin…»
-- /es/product/kratos/ **h1**: «Kratos» → «KratosDark Techno Plantilla Ableton Live»
-- /it/product/kratos/ **title**: «Kratos – Techno Template Ableton Live | Solid Sound» → «Kratos – Dark Techno Template Ableton Live | Solid Sound»
-- /it/product/kratos/ **desc**: «Kratos: template Ableton Live Techno, progetto completo mixato e masterizzato con plugin nativi. Ascolta la demo, download immediato, royalty-free.» → «Kratos: template Ableton Live Dark Techno, progetto completo mixato e masterizzato con plugin nativi. Ascolta la demo, download immediato, royalty-free.»
-- /it/product/kratos/ **h1**: «Kratos» → «KratosDark Techno Template Ableton Live»
+## Что изменилось с прошлого прогона (2026-12-07 05:54)
+- ничего
 
 ## Все страницы
 | Страница | Язык | title | H1 | hreflang | Замечания |
@@ -100,6 +62,10 @@
 | Вики | en | How Loud Should a Techno Master Be? – Solid Sound | How Loud Should a Techno Master Be? LUFS for Streaming vs Cl | 0 | ✅ |
 | Вики | en | Why Labels Ignore Your Techno Demo – Solid Sound | Why Labels Ignore Your Techno Demo: 3 Mistakes (and How to F | 0 | ✅ |
 | Вики | en | Mixing vs Mastering: Which One Do You Need? – Solid Sound | Mixing vs Mastering: Which One Do You Need? | 0 | ✅ |
+| Вики | en | Ableton CPU Overload and Latency – Solid Sound | Ableton CPU Overload and Latency: 9 Fixes That Work | 0 | ✅ |
+| Вики | en | How to Recreate Any Sound on a Synth – Solid Sound | How to Recreate Any Sound on a Synth: A 5-Step Method | 0 | ✅ |
+| Вики | en | Reverb, Width and Depth: Make Your Mix Sound 3D – Solid Sound | Reverb, Width and Depth: Make Your Mix Sound 3D | 0 | ✅ |
+| Вики | en | Compression and Sidechain Explained – Solid Sound | Compression and Sidechain Explained: Attack, Release, Ratio | 0 | ✅ |
 | видимые H1 | en | /en/ | | | ✅ 1 |
 | видимые H1 | en | /en/all-products/ | | | ✅ 1 |
 | видимые H1 | en | /en/services-prices/ | | | ✅ 1 |
