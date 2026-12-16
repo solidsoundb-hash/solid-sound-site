@@ -1,4 +1,4 @@
-# Лёгкая проверка 2026-12-16 06:08 UTC
+# Лёгкая проверка 2026-12-16 06:16 UTC
 
 **Всё отвечает: 8 проверок, 200**
 
@@ -8,7 +8,7 @@
 | гость | каталог `/en/all-products/` | 200 ✅ | 1.0 с | Ableton Templates, Serum Presets & Music | Solid Sound |
 | гость | товар `/product/infinity/` | 200 ✅ | 2.1 с | Infinity – Dark Techno Ableton Live Template | Solid Sound |
 | гость | корзина `/cart/` | 200 ✅ | 3.6 с | Cart – Solid Sound → /en/cart/ |
-| гость | вход / аккаунт `/en/my-account/` | 200 ✅ | 1.9 с | My Account – Solid Sound |
+| гость | вход / аккаунт `/en/my-account/` | 200 ✅ | 2.0 с | My Account – Solid Sound |
 | гость | стать автором `/en/sell/` | 200 ✅ | 1.9 с | Sell Your Music – Solid Sound |
-| гость | цены на услуги `/en/prices/` | 200 ✅ | 1.7 с | Prices – Solid Sound |
+| гость | цены на услуги `/en/prices/` | 200 ✅ | 1.9 с | Prices – Solid Sound |
 | гость | robots.txt `/robots.txt` | 200 ✅ | 1.3 с |  |
