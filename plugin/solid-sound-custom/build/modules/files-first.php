@@ -15,6 +15,17 @@
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
+/* 16.12 («Задачи», WavaChop's journey п.6) a finished track gets the category «Royalty-Free Music», not WooCommerce's default
+   «Music Production»: when the format is Music and the product has only the default category (or none). Others are left alone. */
+function ss_music_cat( $pid ) {
+	if ( 'product' !== get_post_type( $pid ) || ! has_term( 'music', 'product-format', $pid ) ) return;
+	$t = get_term_by( 'slug', 'royalty-free-music', 'product_cat' ); if ( ! $t ) return;
+	$cur = wp_get_post_terms( $pid, 'product_cat', array( 'fields' => 'ids' ) ); if ( is_wp_error( $cur ) ) return;
+	$def = (int) get_option( 'default_product_cat' );
+	if ( ! $cur || ( 1 === count( $cur ) && (int) $cur[0] === $def ) ) wp_set_post_terms( $pid, array( (int) $t->term_id ), 'product_cat', false );
+}
+add_action( 'acf/save_post', function ( $pid ) { if ( is_numeric( $pid ) ) ss_music_cat( (int) $pid ); }, 40 );
+add_action( 'save_post_product', function ( $pid ) { if ( ! wp_is_post_revision( $pid ) ) ss_music_cat( (int) $pid ); }, 99 );
 /* 16.12 the demo's waveform, drawn in the creator's browser (ss_peaks / ss_pdur, see demoPeaks), is saved with the product once
    its ACF fields (the demo MP3) are in: same meta as the site player's own (_ss_peaks / _ss_dur / _ss_peaks_src) */
 add_action( 'acf/save_post', function ( $pid ) {
