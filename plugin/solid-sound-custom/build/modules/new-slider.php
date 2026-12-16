@@ -66,7 +66,7 @@ function ss_ns_render() {
 		if ( ! $p || ! $p->is_visible() || ! has_post_thumbnail( $pid ) || get_post_meta( $pid, '_ss_hide_home', true ) ) continue;
 		$fmts = wp_get_post_terms( $pid, 'product-format', array( 'fields' => 'slugs' ) ); $fmt = '';
 		if ( ! is_wp_error( $fmts ) ) foreach ( $fl as $k => $v ) if ( in_array( $k, $fmts, true ) ) { $fmt = $k; break; }
-		$mp3 = ''; if ( preg_match( '#https?://[^\s"\'\]]+?\.mp3#i', get_post_field( 'post_excerpt', $pid ) . ' ' . get_post_field( 'post_content', $pid ), $m ) ) $mp3 = $m[0];
+		$mp3 = function_exists( 'ss_product_mp3' ) ? ss_product_mp3( $pid ) : '';
 		$chips = ss_ns_terms( $pid, 'product-genre', 3 );
 		$s[] = array( 'id' => $pid, 't' => get_the_title(), 'u' => get_permalink(), 'img' => get_the_post_thumbnail_url( $pid, 'woocommerce_single' ), 'th' => get_the_post_thumbnail_url( $pid, 'thumbnail' ),
 			'fmt' => $fmt, 'fl' => $fmt ? $fl[ $fmt ] : '', 'chips' => $chips, 'yt' => isset( $yt[ $pid ] ) ? (string) $yt[ $pid ] : '', 'sp' => ss_ns_specs( $pid, $p, $fmt ), 'd' => ss_ns_desc( $pid ), 'lk' => (int) get_post_meta( $pid, '_ss_likes', true ), 'pr' => function_exists( 'ss_h3_price' ) ? ss_h3_price( $p ) : esc_html( wp_strip_all_tags( $p->get_price_html() ) ),

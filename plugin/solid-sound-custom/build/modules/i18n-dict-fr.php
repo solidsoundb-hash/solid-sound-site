@@ -358,6 +358,8 @@ return json_decode( <<<'SSFR'
 "Playlist pitching — curators for your genre": "Pitch playlist — curateurs de votre genre",
 "Plan my release": "Planifier ma sortie",
 "You pay 50 % to start and the other 50 % only when you approve the result. Payments are accepted by card (Stripe) and PayPal. Prices are in EUR.": "Vous payez 50 % pour démarrer et les 50 % restants seulement quand vous validez le résultat. Paiement par carte (Stripe) ou PayPal. Les prix sont en EUR.",
+"You pay 50 % to start and the other 50 % only when you approve the result. Prices are in EUR.": "Vous payez 50 % pour démarrer et les 50 % restants seulement quand vous validez le résultat. Les prix sont en EUR.",
+"✓ Prices in EUR": "✓ Prix en EUR",
 "Recording vocals at home before you send them to us?": "Vous enregistrez la voix chez vous avant de nous l’envoyer ?",
 "Read our guide: 3 mic rules for clean vocals →": "Lisez notre guide : 3 règles de micro pour une voix propre →",
 "@start:Play ": "Lire : ",

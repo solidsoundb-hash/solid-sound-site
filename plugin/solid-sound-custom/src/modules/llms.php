@@ -75,7 +75,7 @@ TXT;
 - Project rework — first review free.
 - Post production (video, film, ads) — from €90. Release kit (cover, Canvas, clips) — from €49.
 - How it works: 1) choose and pay 50%; 2) send stems or the DAW project; 3) review and comment on your private page; 4) approve, pay the balance, download every file.
-- Delivery: WAV 24-bit 44.1 kHz + MP3 320 kbps. Rights stay with the client. Card and PayPal.
+- Delivery: WAV 24-bit 44.1 kHz + MP3 320 kbps. Rights stay with the client. Prices in EUR; payment methods are shown at checkout.
 
 ## License (summary — the License Agreement is the binding text)
 - Templates can be used to learn, practise, play live and in clubs, and their samples, presets and racks can be used in your own commercial productions.

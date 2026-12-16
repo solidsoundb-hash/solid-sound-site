@@ -265,7 +265,7 @@ function ss_ssx_doc( $id ) {
 	$key = ''; foreach ( $tn( 'pa_root-key' ) as $k ) { $key = ss_ssx_low( str_replace( array( ' minor', ' major', 'min' ), array( 'm', '', 'm' ), $k ) ); break; }
 	$ver = 0; foreach ( $tn( 'product-version' ) as $v ) { if ( preg_match( '/(9|10|11|12)/', $v, $m ) ) $ver = max( $ver, (int) $m[1] ); }
 	$fmt = function_exists( 'ss_pd_format' ) ? ss_pd_format( $id ) : '';
-	$mp3 = preg_match( '/https?:[^\s"\'<>]+?\.mp3/i', $content, $m ) ? $m[0] : '';
+	$mp3 = function_exists( 'ss_product_mp3' ) ? ss_product_mp3( $id, $content ) : ( preg_match( '/https?:[^\s"\'<>]+?\.mp3/i', $content, $m ) ? $m[0] : '' );
 	$genres = $tn( 'product-genre' );
 	$tags = array_merge( $tn( 'product_tag' ), $tn( 'product_cat' ), $tn( 'pa_genre' ), $tn( 'external-plugin' ), $tn( 'pa_mood' ) ); /* 09.12: + mood */
 	$img = get_the_post_thumbnail_url( $id, 'woocommerce_thumbnail' );

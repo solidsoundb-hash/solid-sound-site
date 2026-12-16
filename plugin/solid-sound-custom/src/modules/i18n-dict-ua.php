@@ -808,6 +808,8 @@ return json_decode( <<<'SSUA'
     "Playlist pitching — curators for your genre": "Пітчинг у плейлисти — куратори вашого жанру",
     "Plan my release": "Спланувати мій реліз",
     "You pay 50 % to start and the other 50 % only when you approve the result. Payments are accepted by card (Stripe) and PayPal. Prices are in EUR.": "Ви платите 50 % на старті, а інші 50 % — тільки коли затвердите результат. Приймаємо картку (Stripe) і PayPal. Ціни в євро.",
+    "You pay 50 % to start and the other 50 % only when you approve the result. Prices are in EUR.": "Ви платите 50 % на старті, а інші 50 % — тільки коли затвердите результат. Ціни в євро.",
+    "✓ Prices in EUR": "✓ Ціни в євро",
     "Recording vocals at home before you send them to us?": "Записуєте вокал удома, перш ніж надіслати нам?",
     "Read our guide: 3 mic rules for clean vocals →": "Читайте наш гайд: 3 правила мікрофона для чистого вокалу →",
     "@start:Play ": "Відтворити ",

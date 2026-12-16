@@ -38,9 +38,13 @@ const groupTopics = (items) => { const m = new Map();
     if (!m.has(k)) m.set(k, { title: it.title.replace(/^RE:\s*/i, ''), url: k, date: it.date, replies: 0 });
     const g = m.get(k); if (reply) g.replies++; else { g.title = it.title; g.date = it.date || g.date; } }
   return [...m.values()]; };
+// Get heard (16.12, «Задачи»): sets wait for a reply ≤ 14 days (promise on /get-heard/) → who waits, days left, ⚠ at ≤ 3
+const ghWaiting = (leads, done, now) => (leads || []).filter(x => /get your set heard/i.test(x.form) && !x.spam && !x.test && !(done || []).includes(x.id))
+  .map(x => { const left = 14 - Math.round((Date.parse(new Date(now).toISOString().slice(0, 10)) - Date.parse(x.date.slice(0, 10))) / 864e5); /* calendar days: sent 11.12 → reply by 25.12 */ return { id: x.id, date: x.date.slice(0, 10), left, warn: left <= 3 }; })
+  .sort((a, b) => a.left - b.left);
 const isQuestion = (title) => /\?|^(how|why|what|where|which|can|does|is|help|wie|comment|cómo|как|чому|чем|що)\b/i.test(String(title || '').trim());
 
-if (require.main !== module) { module.exports = { scrub, action, orderAction, urgent, isQuestion, parseRss, decode, groupTopics }; return; }
+if (require.main !== module) { module.exports = { ghWaiting, scrub, action, orderAction, urgent, isQuestion, parseRss, decode, groupTopics }; return; }
 
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
@@ -89,6 +93,10 @@ if (require.main !== module) { module.exports = { scrub, action, orderAction, ur
     const l = await ctx.request.get(`${S}/wp-json/ss/v1/leads?days=${Math.max(1, Math.ceil(HOURS / 24))}`, H);
     if (l.status() === 200) { const d = await l.json(); R.leads = (d.leads || []).map(x => ({ id: x.id, date: x.date, form: scrub(x.form), test: !!x.test, spam: !!x.spam, reply: !!x.has_email })); }
     else R.errors.push('заявки: ответ ' + l.status());
+    const g = await ctx.request.get(`${S}/wp-json/ss/v1/leads?days=16`, H);
+    if (g.status() === 200) { let done = []; try { done = JSON.parse(fs.readFileSync(OUT + '/get-heard-done.json', 'utf8')); } catch (e) {}
+      R.getHeard = ghWaiting((await g.json()).leads || [], done, Date.now()); }
+    else R.errors.push('Get heard: ответ ' + g.status());
   } catch (e) { R.errors.push(e.message.split('\n')[0]); }
 
   // 3. forum: wpForo RSS of all topics (public, titles + dates only — no nicknames); new = published within HOURS
@@ -105,9 +113,10 @@ if (require.main !== module) { module.exports = { scrub, action, orderAction, ur
 
   // ---- report (Russian, for the role) ----
   const L = [`# Утренняя сводка поддержки — ${R.updated.slice(0, 16).replace('T', ' ')} UTC (за ${HOURS} ч)`, ''];
+  const ghWarn = (R.getHeard || []).filter(x => x.warn).length;
   const todo = R.orders.filter(x => urgent(x.status) && Number(x.total) > 0);
   L.push(`**Сделать сегодня:** ${todo.length ? todo.length + ' заказ(ов) без оплаты — написать клиенту' : 'неоплаченных заказов нет'}` +
-    `${R.forum.some(f => f.fresh) ? '; новые темы на форуме — ответить' : ''}.`, '');
+    `${R.forum.some(f => f.fresh) ? '; новые темы на форуме — ответить' : ''}${ghWarn ? '; ⚠ Get heard: ' + ghWarn + ' ждут ответа ≤ 3 дн.' : ''}.`, '');
   L.push('## Заказы', R.orders.length ? '| № | Статус | Что делать | Товары | Сумма | Страна | Оплата |' : '_Новых заказов нет._');
   if (R.orders.length) { L.push('|---|---|---|---|---|---|---|'); for (const x of R.orders) L.push(`| #${x.id} | ${x.status} | ${orderAction(x)} | ${x.items} | ${x.total} ${x.currency} | ${x.country} | ${x.method} |`); }
   L.push('', '## Корзина без заказа (Solid Stats, последний день)');
@@ -118,6 +127,9 @@ if (require.main !== module) { module.exports = { scrub, action, orderAction, ur
   const byForm = Object.entries(real.reduce((o, x) => (o[x.form] = (o[x.form] || 0) + 1, o), {})).map(([f, n]) => `${f} ${n}`).join(', ');
   L.push('', `## Заявки с форм (${real.length}${junk ? ', спам/тест ' + junk : ''})`, !R.leads ? '_нет данных_' : !real.length ? '_Новых заявок нет._' :
     (real.length > 10 ? `⚠ Много одинаковых — проверь на спам: ${byForm}\n` : '') + real.slice(0, 10).map(x => `- ${x.date.slice(0, 16).replace('T', ' ')} — ${x.form}${x.reply ? '' : ' (без e-mail)'} — ответить: wp-admin → Requests #${x.id}`).join('\n') + (real.length > 10 ? `\n- … и ещё ${real.length - 10}` : '') + '\n_Каждую настоящую заявку — наблюдением в docs/clients/personas.md (роль, что хотел, где застрял)._');
+  if (R.getHeard) L.push('', `## Get heard — ждут ответа (${R.getHeard.length}), срок 14 дней`, R.getHeard.length ? R.getHeard.map(x =>
+    `- ${x.warn ? '⚠ ' : ''}#${x.id} · пришёл ${x.date} · ${x.left > 0 ? 'осталось ' + x.left + ' дн.' : 'СРОК ПРОШЁЛ (' + (-x.left) + ' дн.)'} — шаблоны docs/support/get-heard-replies.md, ответ отправляет владелец`).join('\n') +
+    '\n_Ответили — номер в reports/support/get-heard-done.json._' : '_Никто не ждёт._');
   if (R.errors.length) L.push('', '## Ошибки робота', ...R.errors.map(e => '- ' + e));
   const md = L.join('\n') + '\n';
   if (/[\w.+-]+@[\w-]+\.[a-z]{2,}/i.test(md.replace(/actions@users\.noreply\.github\.com/g, ''))) { console.log('STOP: в отчёте нашлась почта — не сохраняю'); process.exit(1); }

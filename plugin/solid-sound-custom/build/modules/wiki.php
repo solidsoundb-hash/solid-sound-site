@@ -353,7 +353,7 @@ function ss_wiki_product( $slug ) {
 	$c = array();
 	$p = get_page_by_path( $slug, OBJECT, 'product' );
 	if ( $p && 'publish' === $p->post_status && function_exists( 'wc_get_product' ) && ( $w = wc_get_product( $p->ID ) ) ) {
-		$mp3 = ''; if ( preg_match( '#https?://[^\s"\'\]]+?\.mp3#i', $p->post_excerpt . ' ' . $p->post_content, $m ) ) $mp3 = $m[0];
+		$mp3 = function_exists( 'ss_product_mp3' ) ? ss_product_mp3( $p->ID, $p->post_excerpt . ' ' . $p->post_content ) : '';
 		$fmt = wp_get_post_terms( $p->ID, 'product-format', array( 'fields' => 'names' ) );
 		$c = array( 'id' => $p->ID, 't' => get_the_title( $p ), 'u' => get_permalink( $p ), 'img' => (string) get_the_post_thumbnail_url( $p->ID, 'woocommerce_thumbnail' ),
 			'th' => (string) get_the_post_thumbnail_url( $p->ID, 'thumbnail' ), 'mp3' => $mp3, 'pr' => trim( html_entity_decode( wp_strip_all_tags( $w->get_price_html() ), ENT_QUOTES, 'UTF-8' ) ),
