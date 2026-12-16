@@ -1425,7 +1425,23 @@ return json_decode( <<<'SSUA'
     "I agree that Solid Sound may show my set to partner managers and bookers": "Я погоджуюся, що Solid Sound може показати мій сет менеджерам і букерам-партнерам",
     "Fine for streaming and video: Spotify and YouTube play tracks at about −14 LUFS. Club DJs usually play louder masters ({a}…{b} LUFS) — master it louder only if you want it in club sets.": "Для стримінгу й відео — нормально: Spotify і YouTube відтворюють треки приблизно на −14 LUFS. Діджеї в клубах зазвичай грають гучніші мастери ({a}…{b} LUFS) — робіть мастер гучнішим, лише якщо хочете, щоб трек звучав у клубних сетах.",
     "Quieter than streaming level (about −14 LUFS): on Spotify, YouTube or in a video it will sound weaker than other tracks. Raise the master by {n} dB.": "Тихіше за рівень стримінгу (приблизно −14 LUFS): на Spotify, YouTube чи у відео звучатиме слабше за інші треки. Підніміть мастер на {n} дБ.",
-    "{list} — compared with well-mixed {g} tracks. A hint, not a rule: if this is your sound on purpose, it is fine. Check it on headphones and a phone speaker.": "{list} — порівняно з добре зведеними треками {g}. Це підказка, а не правило: якщо це ваш задум, усе гаразд. Перевірте звучання в навушниках і на динаміку телефона."
+    "{list} — compared with well-mixed {g} tracks. A hint, not a rule: if this is your sound on purpose, it is fine. Check it on headphones and a phone speaker.": "{list} — порівняно з добре зведеними треками {g}. Це підказка, а не правило: якщо це ваш задум, усе гаразд. Перевірте звучання в навушниках і на динаміку телефона.",
+    "This is {t} — export MP3 or WAV in your DAW (File → Export Audio).": "Це {t} — експортуйте MP3 або WAV у вашій DAW (File → Export Audio).",
+    "This is a video file — upload the audio as WAV or MP3.": "Це відеофайл — завантажте аудіо у форматі WAV або MP3.",
+    "This is only the project file — in Ableton use File → Collect All and Save, then ZIP the whole project folder and upload the ZIP.": "Це лише файл проєкту — в Ableton виконайте File → Collect All and Save, потім запакуйте всю папку проєкту в ZIP і завантажте ZIP.",
+    "{t} can’t be checked here — a ZIP is better (right-click the folder → Compress / Send to → ZIP).": "{t} тут не перевірити — краще ZIP (правий клік на папці → Стиснути / Надіслати → ZIP).",
+    "A MIDI file on its own — put it into the ZIP together with the project.": "Окремий MIDI-файл — покладіть його в ZIP разом із проєктом.",
+    "The cover must be JPG or PNG — save it as JPG (1000×1000 or larger).": "Обкладинка має бути JPG або PNG — збережіть її як JPG (1000×1000 або більше).",
+    "This file type ({t}) is not accepted — use WAV / AIFF / FLAC / MP3 for audio, ZIP for the project, JPG / PNG for the cover.": "Такий тип файлу ({t}) не приймаємо — для аудіо WAV / AIFF / FLAC / MP3, для проєкту ZIP, для обкладинки JPG / PNG.",
+    "{n}-bit — export 16 or 24 bit.": "{n} біт — експортуйте 16 або 24 біт.",
+    "32-bit float is fine in a project, but export the track as 24-bit WAV.": "32-бітний float годиться в проєкті, але трек експортуйте як WAV 24 біт.",
+    "Sample rate {n} kHz — export at 44.1 or 48 kHz (File → Export Audio → Sample Rate).": "Частота {n} кГц — експортуйте з частотою 44,1 або 48 кГц (File → Export Audio → Sample Rate).",
+    "MP3 at {n} kbps sounds dull — export 320 kbps MP3 or WAV.": "MP3 {n} kbps звучить глухо — експортуйте MP3 320 kbps або WAV.",
+    "Only {n} s long — the demo must be at least {m} s.": "Лише {n} с — демо має бути щонайменше {m} с.",
+    "Cover is {w}×{h} — use at least 1000×1000.": "Обкладинка {w}×{h} — потрібно щонайменше 1000×1000.",
+    "Not square — it will be cropped to a square on the site.": "Не квадратна — на сайті її обріжуть до квадрата.",
+    "The ZIP has no project, audio or presets — check you zipped the right folder (Ableton: File → Collect All and Save, then ZIP the folder).": "У ZIP немає проєкту, аудіо чи пресетів — перевірте, чи ту папку ви запакували (Ableton: File → Collect All and Save, потім ZIP папки).",
+    "Replace this file first: {f}": "Спершу замініть цей файл: {f}"
 }
 SSUA
 , true );

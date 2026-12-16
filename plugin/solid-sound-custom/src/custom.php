@@ -7130,6 +7130,7 @@ require_once __DIR__ . '/modules/site-polish.php'; /* 19.11 owner: «проше�
 if ( $ss_bg || false !== strpos( $ss_uri, '/store-manager' ) ) require_once __DIR__ . '/modules/files-first.php'; /* 08.12: only in the creator space (68 KB) */ /* 19.11 owner: Add Product starts with the files, AI fills the rest */
 require_once __DIR__ . '/modules/ap-draft.php'; /* 08.12 owner: Add Product draft kept in the browser (no server requests) */
 require_once __DIR__ . '/modules/ap-upload.php'; /* 08.12 owner: upload progress (%, MB, time left) for big ZIPs */
+require_once __DIR__ . '/modules/ap-format.php'; /* 16.12 owner: file format hints in Add Product (red = wrong type, yellow = better otherwise) */
 require_once __DIR__ . '/modules/key-detect.php'; /* 19.11 owner: key from the audio, own analyser */
 require_once __DIR__ . '/modules/lead-source.php'; /* 11.12: where each lead came from (Get heard, calculator, license, contacts, vendor sign-up, Try it free) */
 require_once __DIR__ . '/modules/track-check.php'; /* 09.12 owner: «анализатор, хорошо ли сведён трек» — in the browser, 0 requests */
