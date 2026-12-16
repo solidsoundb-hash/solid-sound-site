@@ -2417,6 +2417,7 @@ if ( ! function_exists( 'ss_untr_ctx' ) ) {
 	function ss_untr_ctx() {
 		if ( is_admin() ) return false;
 		if ( is_singular( 'product' ) || ! empty( $GLOBALS['ss_vp'] ) || ( function_exists( 'ss_vp_is_page' ) && ss_vp_is_page() ) ) return true;
+		if ( function_exists( 'is_wcfm_page' ) && is_wcfm_page() ) return true; /* 16.12: cabinet — the switch keeps the section */
 		return function_exists( 'is_woocommerce' ) && ( is_woocommerce() || is_cart() || is_checkout() || is_account_page() );
 	}
 	add_action( 'template_redirect', function () {
@@ -2538,7 +2539,14 @@ if ( ! function_exists( 'ss_lang_url' ) ) {
 		$GLOBALS['ss_forced_lang'] = $ssm[1];
 		$GLOBALS['ss_req_path']    = $ssm[2];
 		$_SERVER['REQUEST_URI']    = $ssm[2];
+	} elseif ( isset( $_SERVER['REQUEST_URI'] ) && preg_match( '#^/(ua)(/store-manager(?:/|\?|$).*)$#', $_SERVER['REQUEST_URI'], $ssm ) ) {
+		/* 16.12 (creator WavaChop: «the language switch in the cabinet must keep the same section») the creator cabinet in
+		   Ukrainian: /ua/store-manager/<section>/ = the same WCFM page, texts from the UA dictionary. Only EN and UA there. */
+		$GLOBALS['ss_forced_lang'] = $ssm[1];
+		$GLOBALS['ss_req_path']    = $ssm[2];
+		$_SERVER['REQUEST_URI']    = $ssm[2];
 	}
+	function ss_wcfm_page_id() { $o = (array) get_option( 'wcfm_page_options', array() ); return (int) ( $o['wc_frontend_manager_page_id'] ?? 0 ); }
 	function ss_lang_url( $slug ) {
 		$p = preg_replace( '#[?&]ss_lang=[^&]*#', '', $GLOBALS['ss_req_path'] );
 		$p = preg_replace( '#^/en(?=/)#', '', $p );
@@ -2561,6 +2569,7 @@ if ( ! function_exists( 'ss_lang_url' ) ) {
 	add_filter( 'page_link', function ( $url, $id ) {
 		if ( ! function_exists( 'wc_get_page_id' ) ) return $url;
 		if ( function_exists( 'ss_vp_page_ids' ) && in_array( (int) $id, ss_vp_page_ids(), true ) && in_array( function_exists( 'pll_current_language' ) ? pll_current_language() : '', ss_vp_langs(), true ) ) return ss_add_prefix( $url );
+		if ( (int) $id === ss_wcfm_page_id() ) return ( function_exists( 'pll_current_language' ) && 'ua' === pll_current_language() ) ? ss_add_prefix( $url ) : $url; /* 16.12 cabinet: EN / UA only */
 		return in_array( (int) $id, array( wc_get_page_id( 'cart' ), wc_get_page_id( 'checkout' ), wc_get_page_id( 'myaccount' ), wc_get_page_id( 'shop' ) ), true ) ? ss_add_prefix( $url ) : $url;
 	}, 99, 2 );
 }
@@ -3985,7 +3994,7 @@ if ( ! function_exists( 'ss_h3_t' ) ) {
 	</div>
 </div></section>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&display=swap" media="print" onload="this.media='all'">
-<?php ss_asset('js-l4855'); ?>
+<?php ss_asset('js-l4865'); ?>
 <?php ss_asset('ssh-css'); ?>
 <?php ss_asset('ssh-js'); ?>
 <?php
@@ -4678,7 +4687,7 @@ if ( ! function_exists( 'ss_fb_t' ) ) {
 		<div class="ssfb-wide ssfb-msg" role="status" aria-live="polite"></div>
 	</form>
 </div></section>
-<?php ss_asset('css-l5944'); ?>
+<?php ss_asset('css-l5954'); ?>
 <script>
 (function(){var root=document.getElementById('ss-fb');if(!root||root.dataset.on)return;root.dataset.on=1;var f=root.querySelector('form'),msg=f.querySelector('.ssfb-msg'),t0=Date.now();
 var T=<?php echo wp_json_encode( array( 'ok' => $T['ok'], 'err' => $T['err'], 'fail' => $T['fail'] ) ); ?>;
@@ -5258,7 +5267,7 @@ if ( ! function_exists( 'ss_free_follow_html' ) ) {
 <div class="ssfw"><div class="ssfw-t"><b><?php echo esc_html( $t[0] ); ?></b><span><?php echo esc_html( $t[1] ); ?></span></div><div class="ssfw-b">
 <a class="ssfw-ig" href="<?php echo esc_url( $ig ); ?>" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><?php echo esc_html( $t[2] ); ?></a>
 <a class="ssfw-yt" href="<?php echo esc_url( $yt ); ?>" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none"/></svg><?php echo esc_html( $t[3] ); ?></a></div></div>
-<?php ss_asset('css-l6561'); ?>
+<?php ss_asset('css-l6571'); ?>
 		<?php
 		return ob_get_clean();
 	}

@@ -47,7 +47,7 @@ add_filter( 'redirect_canonical', function ( $u ) { return ss_vp_keep_lang() ? f
 function ss_vp_keep_lang() {
 	if ( ss_vp_is_page() ) return true;
 	$f = (string) ( $GLOBALS['ss_forced_lang'] ?? '' );
-	return '' !== $f && in_array( $f, ss_vp_langs(), true ) && preg_match( '#^/(cart|checkout|my-account)(/|\?|$)#', (string) ( $GLOBALS['ss_req_path'] ?? '' ) );
+	return '' !== $f && in_array( $f, ss_vp_langs(), true ) && preg_match( '#^/(cart|checkout|my-account|store-manager)(/|\?|$)#', (string) ( $GLOBALS['ss_req_path'] ?? '' ) );
 }
 add_action( 'wp', function () {
 	if ( ! ss_vp_keep_lang() || ! function_exists( 'PLL' ) ) return;
@@ -190,6 +190,7 @@ function ss_lang_item_url( $l ) {
 		if ( is_singular( 'product' ) || ( function_exists( 'is_product_taxonomy' ) && is_product_taxonomy() ) || ( function_exists( 'is_shop' ) && is_shop() ) ) return ss_lang_url( $slug );
 		/* dictionary pages and cart / checkout / account: only the languages served there */
 		if ( 'en' !== $slug && ! in_array( $slug, ss_vp_langs(), true ) ) return null;
+		if ( function_exists( 'is_wcfm_page' ) && is_wcfm_page() && ! in_array( $slug, array( 'en', 'ua' ), true ) ) return null; /* 16.12 cabinet: EN / UA */
 		$u = ss_lang_url( $slug );
 		return $u ? $u : null;
 	}
