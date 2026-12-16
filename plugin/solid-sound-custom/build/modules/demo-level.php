@@ -19,7 +19,7 @@ function ss_demo_level_map() {
 	foreach ( $ids as $id ) {
 		$lu = (float) get_post_meta( $id, '_ss_lufs', true );
 		$mp3 = function_exists( 'ss_product_mp3' ) ? ss_product_mp3( $id ) : '';
-		if ( $mp3 && $lu < 0 && $lu > -60 ) $m[ rawurldecode( basename( (string) wp_parse_url( $mp3, PHP_URL_PATH ) ) ) ] = round( $lu, 1 );
+		if ( $mp3 && $lu < 0 && $lu > -60 ) $m[ rawurldecode( basename( (string) wp_parse_url( $mp3, PHP_URL_PATH ) ) ) ] = number_format( $lu, 1, '.', '' ); /* a string: no 17-digit floats in the page */
 	}
 	set_transient( 'ss_demo_lufs_map', $m, 12 * HOUR_IN_SECONDS );
 	return $m;
@@ -42,9 +42,12 @@ add_action( 'wp_footer', function () {
 	$m = ss_demo_level_map(); if ( ! $m ) return;
 	?>
 <script id="ss-dlv">(function(){var M=<?php echo wp_json_encode( $m ); ?>,T=<?php echo wp_json_encode( (float) get_option( 'ss_demo_lufs', -9 ) ); ?>,C=null,W=window.WeakMap?new WeakMap():null;if(!W)return;
+/* 16.12 iPhone / iPad: audio routed through Web Audio stops when the screen locks and leaves the lock-screen controls (Media Session —
+   the wiki read-aloud, the site player) — there the files play as they are */
+if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))return;
 function nm(u){try{return decodeURIComponent(String(u||'').split(/[?#]/)[0].split('/').pop())}catch(e){return ''}}
 function same(u){try{return new URL(u,location.href).origin===location.origin}catch(e){return false}}
-function hook(el){if(!el||el.tagName!=='AUDIO')return;var u=el.currentSrc||el.src,z=M[nm(u)],n=W.get(el);if(z==null&&!n)return;if(!n&&!same(u))return;
+function hook(el){if(!el||el.tagName!=='AUDIO')return;var u=el.currentSrc||el.src,z=M[nm(u)],n=W.get(el);if(z!=null)z=+z;if(z==null&&!n)return;if(!n&&!same(u))return;
  try{if(!C){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;C=new AC()}if(C.state==='suspended')C.resume();
   if(!n){var s=C.createMediaElementSource(el),g=C.createGain(),l=C.createDynamicsCompressor();l.threshold.value=-1.5;l.knee.value=0;l.ratio.value=20;l.attack.value=0.002;l.release.value=0.08;s.connect(g);g.connect(l);l.connect(C.destination);n={g:g};W.set(el,n)}
   var db=z==null?0:Math.max(-12,Math.min(9,T-z));n.g.gain.value=Math.pow(10,db/20)}catch(x){}}
