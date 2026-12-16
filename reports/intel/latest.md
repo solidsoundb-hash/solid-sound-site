@@ -1,27 +1,26 @@
-# Разведка — 2026-12-12
+# Разведка — 2026-12-16
 
-_Робот: 7 конкурентов, 8 лент; запросов 31, 62 с. Память: 4002 известных записей._
+_Робот: 7 конкурентов, 8 лент; запросов 31, 57 с. Память: 4099 известных записей._
 
 ## Главное за ночь
-1. Cymatics: 38 новинк(и) — например «Vomit for Serum Vol. 2 - YT» за 3 `[shop:cymatics.fm]`
-2. Ooze Factory releases Notes from the Dew Gland, Plasmatic Jazz Jelly & Ecstatic Voltage Cysts (Rekkerd) — [ссылка](https://rekkerd.org/ooze-factory-releases-notes-from-the-dew-gland-plasmatic-jazz-jelly-ecstatic-voltage-cysts/) `[feed:rekkerd]`
-3. Manifest Audio updates its data-to-music tools, with 20% off for BPB readers (Bedroom Producers Blog) — [ссылка](https://bedroomproducersblog.com/2026/12/09/manifest-audio-sonification-tools/) `[feed:bedroom]`
-4. Black Octopus: 4 новинк(и) — например «SSL Smash & Thrash Bundle» за 40 `[shop:blackoctopus-sound.com]`
-5. Explore Live 13’s New Looplet Device with Will Hatton (Ableton Blog) — [ссылка](https://www.ableton.com/en/blog/will-hatton-looplet/) `[feed:ableton]`
+1. Polyverse Winter Sale: Save up to 40% on plugins & bundles (Rekkerd) — [ссылка](https://rekkerd.org/polyverse-music-plugins-bundles-sale/) `[feed:rekkerd]`
+2. Relic grows to 22 FREE effects with a new tape machine and leveling amp (Bedroom Producers Blog) — [ссылка](https://bedroomproducersblog.com/2026/12/13/relic-tape-machine/) `[feed:bedroom]`
+3. Baby Audio’s BA-Connect lets you design the “synth of your dreams” with “51 modules and a blank canvas” – and it's free for a limited time (MusicRadar) — [ссылка](https://www.musicradar.com/music-tech/baby-audios-ba-connect-lets-you-design-the-synth-of-your-dreams-with-51-modules-and-a-blank-canvas-and-its-free-for-a-limited-time) `[feed:musicradar]`
+4. SSL Smash & Trash Bundle, Pulsar Audio VM-Comp, Roland Cloud D-50: Save up to 77% on these plugin deals! (Gearnews) — [ссылка](https://www.gearnews.com/ssl-smash-trash-bundle-plugin-deals/) `[feed:gearnews]`
+5. Zenhiser: 1 новинк(и) — например «Tungsten - Drum & Bass» за 60 `[shop:zenhiser.com]`
 
 ## Конкуренты
-- **Scraps Audio**: товаров 674, медиана цены 19, со скидкой 40 — без изменений
+- **Scraps Audio**: товаров 672, медиана цены 19, со скидкой 40
+  - убрали товаров: 4
 - **Production Music Live**: товаров 488, медиана цены 39.9, со скидкой 20 — без изменений
-- **Cymatics**: товаров 1000, медиана цены 35, со скидкой 162
-  - 🆕 новинки: [Vomit for Serum Vol. 2 - YT](https://cymatics.fm/products/vomit-serum-vol-2-yt) — 3; [Vomit for XFER Serum - YT](https://cymatics.fm/products/vomit-xfer-serum-yt) — 3; [Vibes for XFER Serum](https://cymatics.fm/products/vibes-for-xfer-serum) — 67; [Ultimate Serum Collection](https://cymatics.fm/products/ultimate-serum-collection) — 400; [Supernova for Xfer Serum (Dubstep)](https://cymatics.fm/products/supernova-for-xfer-serum-dubstep) — 15; [Spectrum - Serum Presets](https://cymatics.fm/products/spectrum-serum-presets) — 47 и ещё 32
-  - убрали товаров: 42
-- **Zenhiser**: товаров 718, медиана цены 37, со скидкой 3
-  - 🆕 новинки: [Legacy Machines II - Mids & High Tones](https://zenhiser.com/products/legacy-machines-ii-mids-high-tones-sample-pack) — 60
+- **Cymatics**: товаров 1000, медиана цены 35, со скидкой 162 — без изменений
+- **Zenhiser**: товаров 719, медиана цены 37, со скидкой 3
+  - 🆕 новинки: [Tungsten - Drum & Bass](https://zenhiser.com/products/tungsten-drum-bass-sample-pack) — 60
 - **Sample Tools by Cr2**: товаров 100, медиана цены 19.99, со скидкой 8 — без изменений
-- **Black Octopus**: товаров 100, медиана цены 69, со скидкой 52
-  - 🆕 новинки: [SSL Smash & Thrash Bundle](https://blackoctopus-sound.com/product/ssl-smash-thrash-bundle/) — 40; [SSL Greatest Hits Bundle](https://blackoctopus-sound.com/product/ssl-greatest-hits-bundle/) — 49; [Harrison MPC Compressor](https://blackoctopus-sound.com/product/harrison-mpc-compressor/) — 25; [Midnight Rollers by Imaginate Sound](https://blackoctopus-sound.com/product/midnight-rollers-by-imaginate/) — 19.95
-  - 💲 цена: Organic Drum & Bass 14.97 → 24.95; Arturia Analog Lab Pro 99.99 → 199.99; Baby Audio SubCulture 69 → 129; Baby Audio Hyperwarp 49 → 99; Arturia FX Collection 6 Pro 249.99 → 499; Arturia V Collection 11 Pro 349.99 → 699
-- **ADSR Sounds**: не прочитал — сайт ограничил доступ (не обходим)
+- **Black Octopus**: товаров 100, медиана цены 66, со скидкой 56
+  - 🆕 новинки: [RS – Substance Techno](https://blackoctopus-sound.com/product/rs-substance-techno/) — 33.95
+  - 💲 цена: GForce Oberheim Matrix-12 119.99 → 83.99; Total Studio 5 MAX 299.99 → 99.99; Retro Dubstep 14.97 → 14.48; Modo Bass + Modo Drum Bundle 199.99 → 99.99; GForce Sequential Prophet 5 119.99 → 79.99
+- **ADSR Sounds**: не прочитал — сайт ограничил доступ (не обходим) (3-й день подряд)
 
 ## Что у них в топе
 - **Scraps Audio** — топ: [Track in 1 Hour](https://scrapsaudio.com/products/track-in-1-hour) (15), [The Juice (800 Sub Special)](https://scrapsaudio.com/products/the-juice-800-sub-special) (2), [Liquid Drum and Bass](https://scrapsaudio.com/products/liquid-drum-and-bass) (5), [MODERN TECH 2](https://scrapsaudio.com/products/modern-tech-2) (4), [Newage House Drop](https://scrapsaudio.com/products/newage-house-drop-bv) (5) _(как вчера)_
@@ -29,30 +28,32 @@ _Робот: 7 конкурентов, 8 лент; запросов 31, 62 с. �
 - **Zenhiser** — топ: [80s Retro Drummer](https://zenhiser.com/products/80s-retro-drummer) (30), [Antiutopia SFX](https://zenhiser.com/products/antiutopia-sfx-fx-sounds) (27), [Ultra 80's Drum Kit](https://zenhiser.com/products/ultra-80-s-drum-kit) (25), [Dark Techno FX](https://zenhiser.com/products/dark-techno-fx-sounds) (25), [Spinback And Tapestop FX](https://zenhiser.com/products/spinback-and-tapestop-fx) (25) _(как вчера)_
 
 ## Новости сферы
-- [“Anything can modulate everything”: Bitwig Studio 6.2 is here with new modulation tools, stem separation and ARA 2 support](https://www.musicradar.com/music-tech/anything-can-modulate-everything-bitwig-studio-6-2-is-here-with-new-modulation-tools-stem-separation-and-ara-2-support) — MusicRadar
-- [“Let this be our Christmas gift to the musicians around the globe!”: KV331 Audio is giving away SynthMaster 2 for free until December 14](https://www.musicradar.com/music-tech/let-this-be-our-christmas-gift-to-the-musicians-around-the-globe-kv331-audio-is-giving-away-synthmaster-2-for-free-until-december-14) — MusicRadar
-- [Max For Live Vs The Extensions SDK: What’s The Difference?](https://www.attackmagazine.com/technique/tutorials/max-for-live-vs-the-extensions-sdk-whats-the-difference/) — Attack Magazine
-- [Win An Erica Synths Razornator](https://www.attackmagazine.com/features/quizzes/win-an-erica-synths-razornator/) — Attack Magazine
-- [Ollie BC – “I Organise My Music By Different Feelings And Vibes”](https://www.attackmagazine.com/features/qa/ollie-bc/) — Attack Magazine
-- [Explore Live 13’s New Looplet Device with Will Hatton](https://www.ableton.com/en/blog/will-hatton-looplet/) — Ableton Blog
-- [Plugins for Software Synths: Supercharge Your Synth Plugins](https://www.gearnews.com/plugins-for-software-synths-studio/) — Gearnews
-- [Ooze Factory releases Notes from the Dew Gland, Plasmatic Jazz Jelly & Ecstatic Voltage Cysts](https://rekkerd.org/ooze-factory-releases-notes-from-the-dew-gland-plasmatic-jazz-jelly-ecstatic-voltage-cysts/) — Rekkerd
-- [SSL Greatest Hits Bundle: Channel Strip 2, G3 MultiBusComp & FlexVerb for $49 USD](https://rekkerd.org/ssl-greatest-hits-bundle-channel-strip-2-g3-multibuscomp-flexverb-for-49-usd/) — Rekkerd
-- [Save 80% on Smash & Thrash Bundle by Solid State Logic](https://rekkerd.org/smash-thrash-bundle-by-solid-state-logic-on-sale/) — Rekkerd
-- [Manifest Audio updates its data-to-music tools, with 20% off for BPB readers](https://bedroomproducersblog.com/2026/12/09/manifest-audio-sonification-tools/) — Bedroom Producers Blog
-- [HIEKKA intros a FREE sand-covered plate reverb for Ableton Live](https://bedroomproducersblog.com/2026/12/10/hiekka-ableton-reverb/) — Bedroom Producers Blog
-- [Keyspike is a FREE multiband drum gate and envelope shaper for Windows and macOS](https://bedroomproducersblog.com/2026/12/10/keyspike-drum-shaper/) — Bedroom Producers Blog
+- [Baby Audio’s BA-Connect lets you design the “synth of your dreams” with “51 modules and a blank canvas” – and it's free for a limited time](https://www.musicradar.com/music-tech/baby-audios-ba-connect-lets-you-design-the-synth-of-your-dreams-with-51-modules-and-a-blank-canvas-and-its-free-for-a-limited-time) — MusicRadar
+- [IK Multimedia expands Tonex ecosystem with Tube Screamers and holy-grail Dumble plugins](https://www.musicradar.com/guitars/ik-multimedia-tube-screamer-tonex-collection-double-special-collection) — MusicRadar
+- [How a “grimy, dirty” Minimoog bass sweep proved to be the “missing ingredient” in Adéla’s Ain’t In LA](https://www.musicradar.com/artists/it-explodes-in-a-grimy-dirty-adela-way-how-a-filthy-minimoog-bass-sweep-proved-to-be-the-missing-ingredient-in-adelas-aint-in-la) — MusicRadar
+- [Bassline-Ready House Organ Using Diva](https://www.attackmagazine.com/technique/synth-secrets/bassline-ready-house-organ-using-diva/) — Attack Magazine
+- [SSL Smash & Trash Bundle, Pulsar Audio VM-Comp, Roland Cloud D-50: Save up to 77% on these plugin deals!](https://www.gearnews.com/ssl-smash-trash-bundle-plugin-deals/) — Gearnews
+- [ISE 2027: Get Your Free Tickets for the Tech Show Today!](https://www.gearnews.com/ise-2027-register/) — Gearnews
+- [Baby Audio BA-Connect: A Powerful Modular Music Creation Environment](https://www.gearnews.com/baby-audio-ba-connect-synth/) — Gearnews
+- [Polyverse Winter Sale: Save up to 40% on plugins & bundles](https://rekkerd.org/polyverse-music-plugins-bundles-sale/) — Rekkerd
+- [Steinberg releases Cubasis 3.9 with new instruments and production bundle](https://rekkerd.org/steinberg-releases-cubasis-3-9-with-new-instruments-and-production-bundle/) — Rekkerd
+- [UJAM launches The Final Countdown with exclusive deals and free gifts](https://rekkerd.org/ujam-launches-the-final-countdown-with-exclusive-deals-and-free-gifts/) — Rekkerd
+- [Relic grows to 22 FREE effects with a new tape machine and leveling amp](https://bedroomproducersblog.com/2026/12/13/relic-tape-machine/) — Bedroom Producers Blog
+- [Nefoxya releases Resonant Grand, a FREE physically modeled piano for macOS and Windows](https://bedroomproducersblog.com/2026/12/15/nefoxya-resonant-grand/) — Bedroom Producers Blog
+- [The 11 most unusual FREE VST plugins of 2026](https://bedroomproducersblog.com/2026/12/15/unusual-free-plugins-2026/) — Bedroom Producers Blog
 
 ## Новые конкуренты
 ⏸ Поиск новых конкурентов по Google-подобной выдаче ждёт ключ Brave Search (бесплатно, 2000 запросов в месяц) — секрет `BRAVE_KEY`. Пока новых ищу по ссылкам в новостных лентах.
 
 ## Тренды
-- жанры в новинках и топах сегодня: house (17), techno (9), dubstep (8), trap (7), cinematic (7), lofi (5)
-- у конкурентов: товаров 3080, медиана цены 32, на скидке 9 %
+- жанры в новинках и топах сегодня: techno (9), house (8), drum and bass (5), pop (5), edm (3), trap (3)
+- у конкурентов: товаров 3079, медиана цены 32, на скидке 9 %
 
 ## Мы
-- товаров у нас: **8**, медиана цены 24 € (у конкурентов в списке — 32), со скидкой 0, с отзывами 0
+- товаров у нас: **9**, медиана цены 24 € (у конкурентов в списке — 32), со скидкой 0, с отзывами 0
+- без короткого описания: 1 из 9 — карточки хуже продают и хуже ищутся
 - ни одного отзыва на товарах — у конкурентов отзывы и «бестселлеры» на виду; первые отзывы = доверие
+- изменения у нас со вчера: новых 1, цена поменялась у 0
 - визиты, источники и путь покупки (Solid Stats) — добавляю утром в чате
 
 _Обратная связь для обучения: утром Claude пишет в memory.json → feedback, какие пункты (`[ключ]`) были полезны, а какие — шум._
