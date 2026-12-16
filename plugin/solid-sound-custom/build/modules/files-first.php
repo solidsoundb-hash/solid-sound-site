@@ -92,6 +92,11 @@ html body #solid-sound-upload-form#solid-sound-upload-form .acf-taxonomy-field .
 html body #solid-sound-upload-form#solid-sound-upload-form .acf-taxonomy-field .acf-checkbox-list>li:hover{border-color:rgba(245,158,11,.5)!important}
 html body #solid-sound-upload-form#solid-sound-upload-form .acf-taxonomy-field .acf-checkbox-list>li:has(input:checked){border-color:#F59E0B!important;background:rgba(245,158,11,.12)!important;color:#fff!important}
 html body #solid-sound-upload-form#solid-sound-upload-form .acf-taxonomy-field .acf-checkbox-list>li>span{color:inherit!important}
+/* 16.12 (creator WavaChop: Genre / Plugins chips looked like «a button inside a button») when the item has a <label>, only the label is the
+   chip (one frame with its checkbox); the <li> draws nothing, and a parent term's sub-list sits next to it instead of inside its frame */
+html body #solid-sound-upload-form#solid-sound-upload-form .acf-taxonomy-field .acf-checkbox-list li:has(>label){display:contents!important;border:0!important;background:none!important;padding:0!important;min-height:0!important}
+html body #solid-sound-upload-form#solid-sound-upload-form .acf-taxonomy-field .acf-checkbox-list li>ul{display:contents!important;margin:0!important;padding:0!important;border:0!important}
+html.ss-lite body #solid-sound-upload-form#solid-sound-upload-form .acf-field li,html.ss-lite body #solid-sound-upload-form#solid-sound-upload-form .acf-field label{transition:none!important}
 /* Add Product «причесать» (owner 20.11 «всё кривовато, кустарно») — one calm style for every field */
 #solid-sound-upload-form#solid-sound-upload-form .acf-field{border:0!important;padding:0!important;margin:0 0 20px!important}
 #solid-sound-upload-form#solid-sound-upload-form .acf-label{margin:0 0 8px!important}
