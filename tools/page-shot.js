@@ -27,7 +27,7 @@ if (A31X) { const ua = DEV[1][1].userAgent; DEV.length = 0;
     const { ssv, ...o2 } = o; const ctx = await b.newContext({ ...o2, locale: 'en-US', deviceScaleFactor: 1 });
     await ctx.addCookies([{ name: 'ss_cc', value: '1', domain: 'solid-sound.net', path: '/' }]);
     const p = await ctx.newPage(); let n = 0, yt = 0, kb = 0; const errs = [];
-    p.on('response', async r => { n++; if (/youtube|ytimg|googlevideo/.test(r.url())) yt++; const l = +(r.headers()['content-length'] || 0); kb += l; });
+    const big = {}; p.on('response', async r => { n++; if (/youtube|ytimg|googlevideo/.test(r.url())) yt++; const l = +(r.headers()['content-length'] || 0); kb += l; if (l) big[r.url()] = (big[r.url()] || 0) + l; });
     p.on('pageerror', e => errs.push(e.message.slice(0, 120)));
     await p.goto(S + p0, { waitUntil: 'networkidle', timeout: 120000 }).catch(() => {});
     await p.waitForTimeout(2500);
@@ -39,6 +39,8 @@ if (A31X) { const ua = DEV[1][1].userAgent; DEV.length = 0;
     for (let y = 0; y < 12; y++) { await p.mouse.wheel(0, 900); await p.waitForTimeout(200); } await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(1200);
     const res = await p.evaluate(() => Math.round(performance.getEntriesByType('resource').reduce((a, e) => a + (e.transferSize || 0), 0) / 1024)).catch(() => 0);
     const slug = (p0.replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, '') || 'home') + '_' + dn;
+    /* 16.12: the heaviest files (content-length; a media file counted once per range request) — to see what makes the weight */
+    fs.writeFileSync(`${OUT}/${slug}_top.txt`, Object.entries(big).sort((x, y) => y[1] - x[1]).slice(0, 20).map(([u, l]) => Math.round(l / 1024) + ' KB  ' + u).join('\n') + '\n');
     await p.screenshot({ path: `${OUT}/${slug}.jpg`, type: 'jpeg', quality: 60 }).catch(() => {});
     await p.screenshot({ path: `${OUT}/${slug}_full.jpg`, type: 'jpeg', quality: 50, fullPage: true }).catch(() => {});
     for (let ci = 0; ci < clicks.length; ci++) {
@@ -52,7 +54,7 @@ if (A31X) { const ua = DEV[1][1].userAgent; DEV.length = 0;
       const scripts = await p.evaluate(() => JSON.stringify([...document.scripts].map(s => s.src ? { src: s.src } : { type: s.type || '', code: s.textContent }))).catch(() => '[]');
       fs.writeFileSync(`${OUT}/${slug}_scripts.json`, scripts);
     }
-    md.push(`| ${p0} | ${dn === 'pc' ? 'ПК 1366' : (A31X ? dn + ' 412×780' : 'A31 412×700')} | ${kb0} КБ / ${n0} | ${Math.max(res, Math.round(kb / 1024))} КБ | ${n} | ${yt} | ${errs.length ? errs.join(' / ') : '—'} | [экран](${slug}.jpg) · [целиком](${slug}_full.jpg) |`);
+    md.push(`| ${p0} | ${dn === 'pc' ? 'ПК 1366' : (A31X ? dn + ' 412×780' : 'A31 412×700')} | ${kb0} КБ / ${n0} | ${Math.max(res, Math.round(kb / 1024))} КБ | ${n} | ${yt} | ${errs.length ? errs.join(' / ') : '—'} | [экран](${slug}.jpg) · [целиком](${slug}_full.jpg) · [тяжёлые](${slug}_top.txt) |`);
     await ctx.close();
   }
   fs.writeFileSync(`${OUT}/report.md`, md.join('\n') + '\n'); console.log(md.join('\n')); await b.close();
