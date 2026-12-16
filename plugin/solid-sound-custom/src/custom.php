@@ -2290,8 +2290,9 @@ function slug(d){var a=d.querySelector('a');if(!a)return '?';var h=(a.getAttribu
 var by={};items.forEach(function(d){by[slug(d)]=d});
 function pick(keys){for(var i=0;i<keys.length;i++)if(by[keys[i]])return by[keys[i]];return null}
 function lab(d,t,ic){if(!d)return;var s=d.querySelector('.text');if(s)s.textContent=t;if(ic){var i=d.querySelector('span.wcfmfa');if(i)i.className='wcfmfa '+ic}}
-function mk(t,ic,href,soon){var d=tpl.cloneNode(true);d.classList.remove('active');var a=d.querySelector('a');a.classList.remove('active');a.href=href;lab(d,t,ic);if(soon){d.classList.add('ss-soon');a.title='Coming soon';a.addEventListener('click',function(e){e.preventDefault();alert(t+': coming soon')})}return d}
+function mk(t,ic,href,soon){var d=tpl.cloneNode(true);d.classList.remove('active');var a=d.querySelector('a');a.classList.remove('active');a.href=(LP&&href.indexOf('/store-manager/')===0?'/'+LP:'')+href;lab(d,t,ic);if(soon){d.classList.add('ss-soon');a.title='Coming soon';a.addEventListener('click',function(e){e.preventDefault();alert(t+': coming soon')})}return d}
 var tpl=pick(['reviews','settings','products','']);if(!tpl)return;
+var LP=(location.pathname.match(/^\/(ua)\//)||[])[1]; /* 16.12: in the /ua/ cabinet our sections keep the prefix (mk) */
 var seq=[[['ss-add-product'],'Add Product','fa-plus-circle'],[[''],'Dashboard','fa-home'],['stub','Products','fa-play-circle','/store-manager/ss-products/'],['stub','Earnings','fa-dollar-sign','/store-manager/ss-earnings/'],['stub','Payouts','fa-credit-card','/store-manager/ss-payouts/'],['stub','Reviews','fa-star','/store-manager/ss-reviews/'],['stub','Settings','fa-cog','/store-manager/ss-settings/'],['stub','Help / FAQ','fa-question-circle','/store-manager/ss-help/']];
 var used=[];seq.forEach(function(o){var d;if(o[0]==='stub')d=mk(o[1],o[2],o[3],false);else if(o[0]==='soon')d=mk(o[1],o[2],'#',true);else if(o[0]==='help'){d=mk(o[1],o[2],'/sell/#faq',false);d.querySelector('a').target='_blank'}else{d=pick(o[0]);if(!d&&o[3])d=mk(o[1],o[2],o[3],false);if(!d)return;lab(d,o[1],o[2])}box.appendChild(d);used.push(d)});
 items.forEach(function(d){if(used.indexOf(d)>-1||slug(d)==='logout')return;var sl=slug(d),t=d.querySelector('.text');if(t&&['products','payments','reviews','settings','profile','reports-sales-by-date','withdrawal','withdrawal-requests'].indexOf(sl)>-1&&!/^WCFM /.test(t.textContent))t.textContent='WCFM '+t.textContent.trim();box.appendChild(d)});
@@ -2949,6 +2950,7 @@ if ( ! function_exists( 'ss_untr_ctx' ) ) {
 	function ss_untr_ctx() {
 		if ( is_admin() ) return false;
 		if ( is_singular( 'product' ) || ! empty( $GLOBALS['ss_vp'] ) || ( function_exists( 'ss_vp_is_page' ) && ss_vp_is_page() ) ) return true;
+		if ( function_exists( 'is_wcfm_page' ) && is_wcfm_page() ) return true; /* 16.12: cabinet — the switch keeps the section */
 		return function_exists( 'is_woocommerce' ) && ( is_woocommerce() || is_cart() || is_checkout() || is_account_page() );
 	}
 	add_action( 'template_redirect', function () {
@@ -3070,7 +3072,14 @@ if ( ! function_exists( 'ss_lang_url' ) ) {
 		$GLOBALS['ss_forced_lang'] = $ssm[1];
 		$GLOBALS['ss_req_path']    = $ssm[2];
 		$_SERVER['REQUEST_URI']    = $ssm[2];
+	} elseif ( isset( $_SERVER['REQUEST_URI'] ) && preg_match( '#^/(ua)(/store-manager(?:/|\?|$).*)$#', $_SERVER['REQUEST_URI'], $ssm ) ) {
+		/* 16.12 (creator WavaChop: «the language switch in the cabinet must keep the same section») the creator cabinet in
+		   Ukrainian: /ua/store-manager/<section>/ = the same WCFM page, texts from the UA dictionary. Only EN and UA there. */
+		$GLOBALS['ss_forced_lang'] = $ssm[1];
+		$GLOBALS['ss_req_path']    = $ssm[2];
+		$_SERVER['REQUEST_URI']    = $ssm[2];
 	}
+	function ss_wcfm_page_id() { $o = (array) get_option( 'wcfm_page_options', array() ); return (int) ( $o['wc_frontend_manager_page_id'] ?? 0 ); }
 	function ss_lang_url( $slug ) {
 		$p = preg_replace( '#[?&]ss_lang=[^&]*#', '', $GLOBALS['ss_req_path'] );
 		$p = preg_replace( '#^/en(?=/)#', '', $p );
@@ -3093,6 +3102,7 @@ if ( ! function_exists( 'ss_lang_url' ) ) {
 	add_filter( 'page_link', function ( $url, $id ) {
 		if ( ! function_exists( 'wc_get_page_id' ) ) return $url;
 		if ( function_exists( 'ss_vp_page_ids' ) && in_array( (int) $id, ss_vp_page_ids(), true ) && in_array( function_exists( 'pll_current_language' ) ? pll_current_language() : '', ss_vp_langs(), true ) ) return ss_add_prefix( $url );
+		if ( (int) $id === ss_wcfm_page_id() ) return ( function_exists( 'pll_current_language' ) && 'ua' === pll_current_language() ) ? ss_add_prefix( $url ) : $url; /* 16.12 cabinet: EN / UA only */
 		return in_array( (int) $id, array( wc_get_page_id( 'cart' ), wc_get_page_id( 'checkout' ), wc_get_page_id( 'myaccount' ), wc_get_page_id( 'shop' ) ), true ) ? ss_add_prefix( $url ) : $url;
 	}, 99, 2 );
 }
