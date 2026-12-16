@@ -209,3 +209,15 @@ add_filter( 'pll_the_language_link', function ( $url, $slug ) {
 add_filter( 'woocommerce_format_content', function ( $c ) {
 	return ( function_exists( 'is_checkout' ) && is_checkout() ) ? preg_replace( array( '~<h1(\s|>)~i', '~</h1>~i' ), array( '<h2$1', '</h2>' ), $c ) : $c;
 }, 5 );
+
+/* 16.12 (SEO via «Задачи»: /en/refund-policy/ is 404, the page is /refund_returns/) old or guessed address → 301, language kept.
+   Only on a 404, so it costs nothing on normal pages. */
+add_action( 'template_redirect', function () {
+	if ( ! is_404() ) return;
+	$p = (string) wp_parse_url( (string) ( $_SERVER['REQUEST_URI'] ?? '' ), PHP_URL_PATH );
+	$f = (string) ( $GLOBALS['ss_forced_lang'] ?? '' );
+	if ( ! preg_match( '#^/(?:(en|ua|de|fr|es|it|pt)/)?(?:refund-policy|refund-returns|refunds?|return-policy)/?$#', $f ? '/' . $f . $p : $p, $m ) ) return;
+	$l = ! empty( $m[1] ) && 'en' !== $m[1] && in_array( $m[1], ss_vp_langs(), true ) ? $m[1] : 'en';
+	wp_safe_redirect( untrailingslashit( get_option( 'home' ) ) . '/' . $l . '/refund_returns/', 301 );
+	exit;
+}, 1 );
