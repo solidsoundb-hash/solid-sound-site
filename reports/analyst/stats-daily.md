@@ -1,15 +1,17 @@
-# Наш сайт по дням — 2026-12-14 20:48 UTC
+# Наш сайт по дням — 2026-12-16 00:20 UTC
 
 ## 7 чистых дней
 - ⚠ дни 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27 — «грязные» (внешний краулер), в итог не входят
-- люди (засчитанные визиты): **53 (+47 % к прошлой неделе)**; страниц: 101 (-9 % к прошлой неделе); сырых загрузок: 1232; событий «в корзину»: 25
-- воронка: товар 2 → корзина 13 → оформление 0 → «спасибо» 0; заказов 0, оплачено 0 на 0 EUR
-- с телефона: 21 из 53 сессий
+- люди (засчитанные визиты): **50 (+67 % к прошлой неделе)**; страниц: 117 (+75 % к прошлой неделе); сырых загрузок: 978; событий «в корзину»: 2
+- воронка: товар 2 → корзина 9 → оформление 0 → «спасибо» 0; заказов 0, оплачено 0 на 0 EUR
+- с телефона: 20 из 50 сессий
 
 ## По дням (UTC)
 | День | Люди | Роботы | Страниц | Сырые загрузки | В корзину | Товар | Корзина | Оформл. | Заказы (оплач.) | Сумма | Источники | Страны |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2026-12-14 | 9 | 0 | 9 | 97 (Other: Asia 47, Singapore 12, United States 9; тел. 2) | 0 | 0 | 4 | 0 | 0 (0) | 0 | (direct) 7, chatgpt.com 1, com.google.android.googlequicksearchbox 1 | Other: Asia 7, Indonesia 1, Germany 1 |
+| 2026-12-16 | 0 | 0 | 0 | 1 (Other: Asia 1; тел. 0) | 0 | 0 | 0 | 0 | 0 (0) | 0 |  |  |
+| 2026-12-15 | 8 | 0 | 18 | 72 (Other: Asia 12, United States 10, Singapore 8; тел. 5) | 2 | 0 | 0 | 0 | 0 (0) | 0 | (direct) 6, chatgpt.com 2 | France 5, United States 2, Italy 1 |
+| 2026-12-14 | 11 | 0 | 25 | 117 (Other: Asia 47, Singapore 13, United States 9; тел. 2) | 0 | 0 | 4 | 0 | 0 (0) | 0 | (direct) 9, chatgpt.com 1, com.google.android.googlequicksearchbox 1 | Other: Asia 7, Indonesia 1, Germany 1 |
 | 2026-12-13 | 8 | 0 | 23 | 93 (United States 19, Singapore 12, Other: Asia 10; тел. 4) | 0 | 0 | 0 | 0 | 0 (0) | 0 | (direct) 4, chatgpt.com 3, google.com 1 | France 2, Other: America 1, United Kingdom 1 |
 | 2026-12-12 | 3 | 0 | 24 | 107 (Other: Asia 30, Singapore 13, United States 11; тел. 2) | 0 | 0 | 0 | 0 | 0 (0) | 0 | chatgpt.com 2, (direct) 1 | France 2, Ukraine 1 |
 | 2026-12-11 | 9 | 0 | 13 | 142 (Other: Asia 30, Singapore 21, United States 17; тел. 1) | 0 | 1 | 1 | 0 | 0 (0) | 0 | (direct) 6, chatgpt.com 3 | Italy 2, Other: Asia 2, Mexico 1 |
@@ -46,7 +48,8 @@ _С 27.11 05:02 UTC визит засчитывается только посл�
 ## Искали и не нашли
 | День | Запросы (сколько раз) |
 |---|---|
-| 2026-12-14 | peaceful ×2; cinematic ×2; happiness; relaxing; soothing; hopeful; comfort; #presets; mindful; optimism; emotional |
+| 2026-12-15 | morning ×2; calmness ×2; peaceful; relaxing; dark techno; melodic techno; cinematic; happiness; tender; royalty free |
+| 2026-12-14 | peaceful ×2; cinematic ×2; emotional ×2; happiness; relaxing; soothing; hopeful; comfort; #presets; mindful; optimism; joyful; inspirational |
 | 2026-12-13 | mindful; emotional; inspirational; calmness |
 | 2026-12-12 | optimism; inspirational; peaceful |
 | 2026-12-11 | relaxing; joyful; happiness; morning; soothing; dreamy |

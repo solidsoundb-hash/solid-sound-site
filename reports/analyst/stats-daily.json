@@ -1,19 +1,75 @@
 {
- "updated": "2026-12-14T20:48:48.659Z",
+ "updated": "2026-12-16T00:20:13.657Z",
  "currency": "EUR",
  "rows": [
   {
+   "d": "2026-12-16",
+   "dirty": false,
+   "rawS": 1,
+   "rawV": 1,
+   "rawCtry": "Other: Asia 1",
+   "rawPhone": 0,
+   "add": 0,
+   "s": 0,
+   "people": 0,
+   "bots": 0,
+   "v": 0,
+   "prod": 0,
+   "cart": 0,
+   "co": 0,
+   "thx": 0,
+   "orders": 0,
+   "paid": 0,
+   "sum": 0,
+   "phone": 0,
+   "src": "",
+   "ctry": "",
+   "funnelPaths": {},
+   "lang": "",
+   "sessCountry": []
+  },
+  {
+   "d": "2026-12-15",
+   "dirty": false,
+   "rawS": 62,
+   "rawV": 72,
+   "rawCtry": "Other: Asia 12, United States 10, Singapore 8",
+   "rawPhone": 5,
+   "add": 2,
+   "s": 8,
+   "people": 8,
+   "bots": 0,
+   "v": 18,
+   "prod": 0,
+   "cart": 0,
+   "co": 0,
+   "thx": 0,
+   "orders": 0,
+   "paid": 0,
+   "sum": 0,
+   "phone": 6,
+   "src": "(direct) 6, chatgpt.com 2",
+   "ctry": "France 5, United States 2, Italy 1",
+   "funnelPaths": {},
+   "lang": "uk 5, en 2, it 1",
+   "sessCountry": {
+    "United States": 2,
+    "France": 5,
+    "Italy": 1
+   }
+  },
+  {
    "d": "2026-12-14",
    "dirty": false,
-   "rawS": 97,
-   "rawV": 97,
-   "rawCtry": "Other: Asia 47, Singapore 12, United States 9",
+   "rawS": 103,
+   "rawV": 117,
+   "rawCtry": "Other: Asia 47, Singapore 13, United States 9",
    "rawPhone": 2,
    "add": 0,
-   "s": 9,
-   "people": 9,
+   "s": 11,
+   "people": 11,
    "bots": 0,
-   "v": 9,
+   "v": 25,
    "prod": 0,
    "cart": 4,
    "co": 0,
@@ -22,16 +78,18 @@
    "paid": 0,
    "sum": 0,
    "phone": 2,
-   "src": "(direct) 7, chatgpt.com 1, com.google.android.googlequicksearchbox 1",
+   "src": "(direct) 9, chatgpt.com 1, com.google.android.googlequicksearchbox 1",
    "ctry": "Other: Asia 7, Indonesia 1, Germany 1",
    "funnelPaths": {
     "/fr/cart": 4
    },
-   "lang": "en 8, uk 1",
+   "lang": "en 8, uk 2, nl 1",
    "sessCountry": {
     "Indonesia": 1,
     "Other: Asia": 7,
-    "Germany": 1
+    "Germany": 1,
+    "Belgium": 1,
+    "Ukraine": 1
    }
   },
   {
@@ -1072,6 +1130,21 @@
  ],
  "miss": [
   {
+   "d": "2026-12-15",
+   "q": {
+    "peaceful": 1,
+    "relaxing": 1,
+    "morning": 2,
+    "dark techno": 1,
+    "calmness": 2,
+    "melodic techno": 1,
+    "cinematic": 1,
+    "happiness": 1,
+    "tender": 1,
+    "royalty free": 1
+   }
+  },
+  {
    "d": "2026-12-14",
    "q": {
     "happiness": 1,
@@ -1084,7 +1157,9 @@
     "mindful": 1,
     "cinematic": 2,
     "optimism": 1,
-    "emotional": 1
+    "emotional": 2,
+    "joyful": 1,
+    "inspirational": 1
    }
   },
   {
