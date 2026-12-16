@@ -24,7 +24,7 @@ add_action( 'init', function () {
 function ss_cancel_mail_shop() { return get_option( 'woocommerce_email_from_address' ) ?: get_option( 'admin_email' ); }
 
 add_shortcode( 'ss_cancel_order', function () {
-	$terms = home_url( '/en/terms/' ); $refund = home_url( '/refund_returns/' ); $shop = ss_cancel_mail_shop();
+	$terms = home_url( '/en/terms/' ); $refund = home_url( '/en/refund_returns/' ); $shop = ss_cancel_mail_shop();
 	$css = '<style id="ss-cxo-css">.ss-cxo{max-width:560px;margin:0 auto 40px;color:#dfe3ee;font-size:15px;line-height:1.55}.ss-cxo p{margin:0 0 12px}.ss-cxo a{color:#F59E0B}'
 		. '.ss-cxo form{margin-top:16px;padding:18px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(255,255,255,.03)}'
 		. '.ss-cxo label{display:block;margin:0 0 12px;font-weight:600;font-size:14px}.ss-cxo input,.ss-cxo textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:11px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:#0B1220;color:#fff;font:inherit}'
