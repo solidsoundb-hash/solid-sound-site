@@ -4,6 +4,7 @@
 if ( ! defined( 'ABSPATH' ) ) exit;
 return json_decode( <<<'SSFR'
 {
+"I agree that Solid Sound may show my set to partner managers and bookers": "J’accepte que Solid Sound présente mon set à des managers et bookers partenaires",
 "Home": "Accueil",
 "Products": "Produits",
 "All products": "Tous les produits",

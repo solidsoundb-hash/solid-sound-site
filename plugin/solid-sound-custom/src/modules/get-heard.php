@@ -63,12 +63,13 @@ function ss_gh_submit() {
 	$d = array(
 		'ss_link' => $link, 'ss_email' => $email, 'ss_genre' => $f( 'genre', 60 ), 'ss_city' => $f( 'city', 80 ),
 		'ss_goals' => implode( ', ', $goals ), 'ss_social' => $f( 'social', 120 ),
+		'ss_mgr_ok' => empty( $_POST['mgr_ok'] ) ? '' : '1', /* 16.12: «show my set to partner managers and bookers» */
 	);
 	$note = isset( $_POST['note'] ) ? mb_substr( sanitize_textarea_field( wp_unslash( $_POST['note'] ) ), 0, 1500 ) : '';
 	$id = wp_insert_post( array( 'post_type' => 'ss_set', 'post_status' => 'private', 'post_title' => $artist, 'post_content' => $note ) );
 	if ( is_wp_error( $id ) || ! $id ) $go( 'err', 'save' );
 	foreach ( $d as $k => $v ) update_post_meta( $id, '_' . $k, $v );
-	$txt = "New set for «Get heard»\n\nArtist: {$artist}\nSet: {$link}\nGenre: {$d['ss_genre']}\nCity: {$d['ss_city']}\nLooking for: {$d['ss_goals']}\nSocials: {$d['ss_social']}\nEmail: {$email}\n\n{$note}\n\nAll submissions: " . admin_url( 'edit.php?post_type=ss_set' );
+	$txt = "New set for «Get heard»\n\nArtist: {$artist}\nSet: {$link}\nGenre: {$d['ss_genre']}\nCity: {$d['ss_city']}\nLooking for: {$d['ss_goals']}\nSocials: {$d['ss_social']}\nEmail: {$email}\nManagers page: " . ( $d['ss_mgr_ok'] ? 'agreed' : 'no' ) . "\n\n{$note}\n\nAll submissions: " . admin_url( 'edit.php?post_type=ss_set' );
 	wp_mail( get_option( 'admin_email' ), 'New set: ' . $artist . ( $d['ss_genre'] ? ' (' . $d['ss_genre'] . ')' : '' ), $txt, array( 'Reply-To: ' . $email ) );
 	if ( function_exists( 'ss_tg_send' ) ) ss_tg_send( '🎧 ' . $txt );
 	$hi = "Hi {$artist},\n\nThanks for sending your set to Solid Sound. We got it, and a sound engineer will listen to it personally.\n\n"
@@ -174,6 +175,7 @@ function ss_gh_html() {
 	$o .= '</div><label class="l" for="gh-s">Instagram or other socials (optional)</label><input id="gh-s" type="text" name="social" maxlength="120" placeholder="@yourname">'
 		. '<label class="l" for="gh-n">Anything we should know? (optional)</label><textarea id="gh-n" name="note" maxlength="1500" placeholder="Past gigs, releases, where you’d love to play…"></textarea>'
 		. '<label class="ck"><input type="checkbox" name="consent" value="1" required><span>I made this set / track (or have the rights to share it), and I agree that Solid Sound may share it with venue managers.</span></label>'
+		. '<label class="ck"><input type="checkbox" name="mgr_ok" value="1"><span>I agree that Solid Sound may show my set to partner managers and bookers</span></label>' /* 16.12: managers page (artists-mgr.php), off by default */
 		. '<button class="btn" type="submit">Send my set →</button></form></div>';
 	$o .= '<h3 class="sec">Make your set ready for a big room</h3><p class="secs">Managers hear hundreds of sets. A clean mix and a loud, balanced master make you stand out in the first 30 seconds.</p><div class="grid">'
 		. '<a class="card" href="' . esc_url( home_url( '/free-demo-feedback/' ) ) . '"><span class="ic">' . ss_gh_icon( 'M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z' ) . '</span><b>Free feedback first</b><span>Not sure it’s ready? A sound engineer tells you what to fix, for free.</span><em>Get free feedback →</em></a>'
