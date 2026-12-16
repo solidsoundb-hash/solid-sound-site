@@ -1421,7 +1421,8 @@ return json_decode( <<<'SSUA'
     "The demo is silent or almost silent ({n} LUFS).": "Демо тихе або майже тихе ({n} LUFS).",
     "The demo is too short ({n} s) — at least {m} s.": "Демо надто коротке ({n} с) — щонайменше {m} с.",
     "The audio is clipped all the way through ({n} clipped places) — lower the master until it stops.": "Звук кліпує всюди ({n} місць із кліпінгом) — зменшуйте мастер, доки це не зникне.",
-    "The mix check score is {n}/100 — see the tips under your audio.": "Оцінка перевірки зведення — {n}/100. Дивіться поради під вашим аудіо."
+    "The mix check score is {n}/100 — see the tips under your audio.": "Оцінка перевірки зведення — {n}/100. Дивіться поради під вашим аудіо.",
+    "I agree that Solid Sound may show my set to partner managers and bookers": "Я погоджуюся, що Solid Sound може показати мій сет менеджерам і букерам-партнерам"
 }
 SSUA
 , true );
