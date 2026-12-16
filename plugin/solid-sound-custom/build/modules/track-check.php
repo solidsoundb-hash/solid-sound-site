@@ -62,6 +62,25 @@ function ss_qa_log( $line ) {
 	if ( ! is_dir( $d ) ) { wp_mkdir_p( $d ); @file_put_contents( $d . '/.htaccess', "Require all denied\nDeny from all\n" ); }
 	@file_put_contents( $d . '/qa-gate.log', gmdate( 'Y-m-d H:i:s' ) . "\t" . $line . "\n", FILE_APPEND | LOCK_EX );
 }
+/* 16.12 the reject page in the creator's language (the form posts to admin-post.php, so the language comes from the page it was
+   sent from: /ua/store-manager/…). Reasons with numbers are matched to whole-sentence templates, then the numbers go back in.
+   The log and Telegram keep the English text. Returns escaped HTML. */
+function ss_qa_tr( $en ) {
+	static $d = null;
+	if ( null === $d ) { $l = preg_match( '#^https?://[^/]+/(ua|de|fr|es)/#', (string) wp_get_referer(), $m ) ? $m[1] : ''; $d = ( $l && function_exists( 'ss_vp_dict' ) ) ? ss_vp_dict( $l ) : array(); }
+	$T = array(
+		'#^The demo is silent or almost silent \((-?[\d.]+) LUFS\)\.$#' => 'The demo is silent or almost silent ({n} LUFS).',
+		'#^The demo is too short \((\d+) s\) — at least (\d+) s\.$#' => 'The demo is too short ({n} s) — at least {m} s.',
+		'#^The MP3 quality is too low \(~(\d+) kbps\) — export 320 kbps MP3 or WAV\.$#' => 'The MP3 quality is too low (~{n} kbps) — export 320 kbps MP3 or WAV.',
+		'#^The audio is clipped all the way through \((\d+) clipped places\) — lower the master until it stops\.$#' => 'The audio is clipped all the way through ({n} clipped places) — lower the master until it stops.',
+		'#^The mix check score is (\d+)/100 — see the tips under your audio\.$#' => 'The mix check score is {n}/100 — see the tips under your audio.',
+	);
+	foreach ( $T as $re => $tpl ) if ( preg_match( $re, $en, $m ) ) {
+		$t = isset( $d[ $tpl ] ) && is_string( $d[ $tpl ] ) ? $d[ $tpl ] : $tpl;
+		return esc_html( strtr( $t, array( '{n}' => $m[1], '{m}' => $m[2] ?? '' ) ) );
+	}
+	return esc_html( isset( $d[ $en ] ) && is_string( $d[ $en ] ) ? $d[ $en ] : $en );
+}
 /* before the product is created (custom.php creates it at priority 10; creators.php checks at 0) */
 add_action( 'admin_post_solid_sound_add_product', function () {
 	if ( get_option( 'ss_qa_gate_off' ) || ! is_user_logged_in() || ( function_exists( 'ss_is_staff' ) && ss_is_staff() ) ) return; /* 15.12: vendors have manage_woocommerce */
@@ -71,9 +90,9 @@ add_action( 'admin_post_solid_sound_add_product', function () {
 	if ( 'reject' !== $v ) { set_transient( 'ss_qa_gate_' . $uid, $GLOBALS['ss_qa_gate'], HOUR_IN_SECONDS ); return; }
 	ss_qa_log( "reject\tuser {$uid}\t" . ( $q['score'] ?? '-' ) . "\t{$title}\t" . implode( ' | ', $why ) );
 	$h = '<style>body{background:#070A12!important;color:#E5E7EB;font-family:system-ui,sans-serif}#error-page{background:#131B2E!important;border:1px solid rgba(255,255,255,.1);border-radius:16px;max-width:720px;box-shadow:none}h1{color:#fff;font-size:22px}li{margin:6px 0}a{color:#F59E0B}</style>'
-		. '<h1>Your demo did not pass the quality check</h1><p>Fix this and send the product again — your files were not saved:</p><ol>';
-	foreach ( $why as $w ) $h .= '<li>' . esc_html( $w ) . '</li>';
-	$h .= '</ol><p><a href="javascript:history.back()">&larr; Back to the form</a> · <a href="' . esc_url( home_url( '/studio-calculator/?s=mixing' ) ) . '">Get it mixed and mastered by our studio</a></p>';
+		. '<h1>' . ss_qa_tr( 'Your demo did not pass the quality check' ) . '</h1><p>' . ss_qa_tr( 'Fix this and send the product again — your files were not saved:' ) . '</p><ol>';
+	foreach ( $why as $w ) $h .= '<li>' . ss_qa_tr( $w ) . '</li>';
+	$h .= '</ol><p><a href="javascript:history.back()">&larr; ' . ss_qa_tr( 'Back to the form' ) . '</a> · <a href="' . esc_url( home_url( '/studio-calculator/?s=mixing' ) ) . '">' . ss_qa_tr( 'Get it mixed and mastered by our studio' ) . '</a></p>';
 	wp_die( $h, 'Please fix your demo', array( 'response' => 200 ) ); // phpcs:ignore -- built from escaped strings
 }, 1 );
 /* the product exists (pending): keep the decision; doubt → no auto-publish for trusted creators (trusted.php sets it at priority 5) */
@@ -136,49 +155,52 @@ function genre(){var t='';[].forEach.call(form.querySelectorAll('.ss-ap-genre se
  return /ambient|cinematic|piano|film|documentary|orchestral|chill/.test(t)?'ambient':/melodic|progressive|indie|afro|organic|deep/.test(t)?'melodic':'techno'}
 function box(){var b=document.getElementById('ss-tc');if(!b){b=document.createElement('div');b.id='ss-tc';b.setAttribute('aria-live','polite');var w=form.querySelector('.ss-ff-c1')||form.querySelector('.ss-wm-drop')||form.querySelector('.ss-ap-key');if(!w)return null;w.appendChild(b)}return b}
 function f1(v){return (v>0?'+':'')+(+v).toFixed(1)}
+/* 16.12 (Copywriter: «… in 3 place(s)», «(PLR 12 dB)» were glued from pieces, so the language dictionary never matched them)
+   whole sentences with {placeholders}: the dictionary (window.ssVPT, modules/i18n-pages.php) translates the template, then the numbers go in */
+function L(t,v){var s=window.ssVPT?window.ssVPT(t):t;return s.replace(/\{(\w+)\}/g,function(m,k){return v&&v[k]!=null?v[k]:m})}
 function rate(r,file){var g=genre(),it=[],lossy=/\.(mp3|m4a|ogg|aac)$/i.test(file.name||''),kb=r.duration?Math.round(file.size*8/r.duration/1000):0;
  function add(l,t,s){it.push({l:l,t:t,s:s})}
  /* 1. clipping / true peak */
  /* browsers clamp decoded MP3 to ±1, so flat tops in a lossy file only mean «hot», not proven clipping */
- if(r.clips>0&&lossy)add('yel','Hot master','Peaks hit full scale in '+r.clips+' place'+(r.clips>1?'s':'')+' — it may be clipping. Set the limiter ceiling to −1 dBTP (and check the WAV).');
- else if(r.clips>0)add('red','Clipping','The audio is cut flat at full scale in '+r.clips+' place'+(r.clips>1?'s':'')+'. Lower the master (or the limiter input) until it stops.');
- else if(r.tp_db>0)add('yel','Hot master',f1(r.tp_db)+' dBTP'+(lossy?' after MP3 decoding':'')+' — it can distort on phones and streaming. Set the limiter ceiling to −1 dBTP.');
- else if(r.tp_db>-1)add('yel','True peak '+f1(r.tp_db)+' dBTP','Keep it at −1 dBTP or lower for streaming.');
- else add('ok','No clipping','True peak '+f1(r.tp_db)+' dBTP.');
+ if(r.clips>0&&lossy)add('yel','Hot master',L(r.clips>1?'Peaks hit full scale in {n} places — it may be clipping. Set the limiter ceiling to −1 dBTP (and check the WAV).':'Peaks hit full scale in 1 place — it may be clipping. Set the limiter ceiling to −1 dBTP (and check the WAV).',{n:r.clips}));
+ else if(r.clips>0)add('red','Clipping',L(r.clips>1?'The audio is cut flat at full scale in {n} places. Lower the master (or the limiter input) until it stops.':'The audio is cut flat at full scale in 1 place. Lower the master (or the limiter input) until it stops.',{n:r.clips}));
+ else if(r.tp_db>0)add('yel','Hot master',L(lossy?'{v} dBTP after MP3 decoding — it can distort on phones and streaming. Set the limiter ceiling to −1 dBTP.':'{v} dBTP — it can distort on phones and streaming. Set the limiter ceiling to −1 dBTP.',{v:f1(r.tp_db)}));
+ else if(r.tp_db>-1)add('yel',L('True peak {v} dBTP',{v:f1(r.tp_db)}),'Keep it at −1 dBTP or lower for streaming.');
+ else add('ok','No clipping',L('True peak {v} dBTP.',{v:f1(r.tp_db)}));
  /* 2. loudness */
- var t=LU[g];if(r.lufs<t[0]-1)add('yel','Quiet: '+r.lufs+' LUFS','For '+g+' demos '+t[0]+'…'+t[1]+' LUFS is usual — it will sound weaker next to other tracks.');
- else if(r.lufs>t[1]+1)add('yel','Very loud: '+r.lufs+' LUFS','Above '+t[1]+' LUFS the kick and drops lose punch. Ease the limiter a little.');
- else add('ok','Loudness '+r.lufs+' LUFS','Right for '+g+' (short-term max '+r.st_max+' LUFS).');
+ var t=LU[g];if(r.lufs<t[0]-1)add('yel',L('Quiet: {v} LUFS',{v:r.lufs}),L('For {g} demos {a}…{b} LUFS is usual — it will sound weaker next to other tracks.',{g:g,a:t[0],b:t[1]}));
+ else if(r.lufs>t[1]+1)add('yel',L('Very loud: {v} LUFS',{v:r.lufs}),L('Above {b} LUFS the kick and drops lose punch. Ease the limiter a little.',{b:t[1]}));
+ else add('ok',L('Loudness {v} LUFS',{v:r.lufs}),L('Right for {g} (short-term max {m} LUFS).',{g:g,m:r.st_max}));
  /* 3. dynamics */
- if(r.plr<4)add('red','Over-compressed (PLR '+r.plr+' dB)','The peaks are crushed — back off the limiter / clipper by 2–3 dB.');
- else if(r.plr<6)add('yel','Squashed (PLR '+r.plr+' dB)','Little punch left between peaks and loudness. Try 1–2 dB less limiting.');
- else if(g!=='ambient'&&r.plr>16)add('yel','Very dynamic (PLR '+r.plr+' dB)','Sounds unmastered for '+g+'. A gentle master will make it hold up.');
- else add('ok','Dynamics fine','PLR '+r.plr+' dB, crest '+r.crest_db+' dB.');
+ if(r.plr<4)add('red',L('Over-compressed (PLR {v} dB)',{v:r.plr}),'The peaks are crushed — back off the limiter / clipper by 2–3 dB.');
+ else if(r.plr<6)add('yel',L('Squashed (PLR {v} dB)',{v:r.plr}),'Little punch left between peaks and loudness. Try 1–2 dB less limiting.');
+ else if(g!=='ambient'&&r.plr>16)add('yel',L('Very dynamic (PLR {v} dB)',{v:r.plr}),L('Sounds unmastered for {g}. A gentle master will make it hold up.',{g:g}));
+ else add('ok','Dynamics fine',L('PLR {v} dB, crest {c} dB.',{v:r.plr,c:r.crest_db}));
  /* 4. tonal balance */
- var ref=REF[g],bad=[];if(ref)Object.keys(BN).forEach(function(k){var d=r.bands[k]-ref[k];if(Math.abs(d)>4)bad.push([Math.abs(d),BN[k][d>0?0:1]+' ('+f1(d)+' dB)'])});
+ var ref=REF[g],bad=[];if(ref)Object.keys(BN).forEach(function(k){var d=r.bands[k]-ref[k];if(Math.abs(d)>4)bad.push([Math.abs(d),L(BN[k][d>0?0:1])+' ('+f1(d)+' dB)'])});
  bad.sort(function(a,b){return b[0]-a[0]});
- if(!ref)add('ok','Tonal balance','Not compared — ambient and cinematic music varies too much.');else if(bad.length)add('yel','Tonal balance',bad.slice(0,2).map(function(x){return x[1]}).join('; ')+' — compared with well-mixed '+g+' tracks.');else add('ok','Tonal balance','Close to well-mixed '+g+' tracks.');
+ if(!ref)add('ok','Tonal balance','Not compared — ambient and cinematic music varies too much.');else if(bad.length)add('yel','Tonal balance',L('{list} — compared with well-mixed {g} tracks.',{list:bad.slice(0,2).map(function(x){return x[1]}).join('; '),g:g}));else add('ok','Tonal balance',L('Close to well-mixed {g} tracks.',{g:g}));
  /* 5. stereo */
  if(r.channels<2||r.side_db<-60)add('yel','Mono','Both channels are the same — fine for a demo, but a stereo master sounds wider.');
- else if(r.corr<0)add('red','Phase problem (correlation '+r.corr+')','Parts cancel in mono (club systems, phones). Check stereo wideners and flipped polarity.');
+ else if(r.corr<0)add('red',L('Phase problem (correlation {v})',{v:r.corr}),'Parts cancel in mono (club systems, phones). Check stereo wideners and flipped polarity.');
  else if(r.low_corr<0.8)add('yel','Stereo low end','Below 120 Hz the left and right differ — make the bass and kick mono there.');
- else if(r.corr<0.3)add('yel','Very wide','Correlation '+r.corr+' — check how it sounds in mono.');
- else if(r.side_db<-25)add('yel','Almost mono','Very narrow stereo image (side '+r.side_db+' dB). Pads and FX can go wider.');
- else add('ok','Stereo fine','Correlation '+r.corr+', bass mono-safe.');
+ else if(r.corr<0.3)add('yel','Very wide',L('Correlation {v} — check how it sounds in mono.',{v:r.corr}));
+ else if(r.side_db<-25)add('yel','Almost mono',L('Very narrow stereo image (side {v} dB). Pads and FX can go wider.',{v:r.side_db}));
+ else add('ok','Stereo fine',L('Correlation {v}, bass mono-safe.',{v:r.corr}));
  /* 6. other */
- var o=[];if(r.dc>0.003)o.push('DC offset — add a high-pass at 20–30 Hz');if(r.sil_start>2)o.push(r.sil_start+' s of silence at the start');if(r.sil_end>2)o.push(r.sil_end+' s of silence at the end');
- if(r.end_db>-25)o.push('ends abruptly — add a short fade out');if(r.duration<30)o.push('very short demo ('+Math.round(r.duration)+' s)');var H=r.hdr,SR=H&&H.sr?H.sr:r.sr;if(SR<44100)o.push('sample rate '+SR+' Hz — use 44.1 or 48 kHz');if(H&&H.bits&&H.bits<16)o.push(H.bits+'-bit audio — export 16 or 24 bit');
- if(lossy&&kb&&kb<192)o.push('MP3 at ~'+kb+' kbps — export 320 kbps or WAV');
- if(o.length)add('yel','File',o.join('; ')+'.');else add('ok','File fine',Math.round(r.duration/60*10)/10+' min, '+(H&&H.bits?(H.fl?'32-bit float':H.bits+'-bit')+', ':'')+(SR/1000)+' kHz'+(lossy&&kb?', ~'+kb+' kbps':'')+'.');
+ var o=[];if(r.dc>0.003)o.push(L('DC offset — add a high-pass at 20–30 Hz'));if(r.sil_start>2)o.push(L('{n} s of silence at the start',{n:r.sil_start}));if(r.sil_end>2)o.push(L('{n} s of silence at the end',{n:r.sil_end}));
+ if(r.end_db>-25)o.push(L('ends abruptly — add a short fade out'));if(r.duration<30)o.push(L('very short demo ({n} s)',{n:Math.round(r.duration)}));var H=r.hdr,SR=H&&H.sr?H.sr:r.sr;if(SR<44100)o.push(L('sample rate {n} Hz — use 44.1 or 48 kHz',{n:SR}));if(H&&H.bits&&H.bits<16)o.push(L('{n}-bit audio — export 16 or 24 bit',{n:H.bits}));
+ if(lossy&&kb&&kb<192)o.push(L('MP3 at ~{n} kbps — export 320 kbps or WAV',{n:kb}));
+ if(o.length)add('yel','File',o.join('; ')+'.');else add('ok','File fine',[L('{n} min',{n:Math.round(r.duration/60*10)/10})].concat(H&&H.bits?[H.fl?'32-bit float':L('{n}-bit',{n:H.bits})]:[],[L('{n} kHz',{n:SR/1000})],lossy&&kb?['~'+kb+' kbps']:[]).join(', ')+'.');
  var red=it.filter(function(x){return x.l==='red'}).length,yel=it.filter(function(x){return x.l==='yel'}).length,score=Math.max(0,100-25*red-8*yel);
  /* 10.12 gate: the same rules as the server (ss_qa_verdict) — show the creator at once */
- var rej=[];if(r.lufs<=THR.silent_lufs)rej.push('The demo is silent or almost silent.');if(r.duration<THR.min_len)rej.push('The demo is too short — at least '+THR.min_len+' s.');
- if(lossy&&kb&&kb<THR.min_kbps)rej.push('The MP3 quality is too low (~'+kb+' kbps) — export 320 kbps MP3 or WAV.');if(!lossy&&r.clips/Math.max(1,r.duration/60)>=THR.clip_per_min)rej.push('The audio is clipped all the way through.');
- if(score<THR.reject_score)rej.push('The mix check score is '+score+'/100.');
+ var rej=[];if(r.lufs<=THR.silent_lufs)rej.push('The demo is silent or almost silent.');if(r.duration<THR.min_len)rej.push(L('The demo is too short — at least {n} s.',{n:THR.min_len}));
+ if(lossy&&kb&&kb<THR.min_kbps)rej.push(L('The MP3 quality is too low (~{n} kbps) — export 320 kbps MP3 or WAV.',{n:kb}));if(!lossy&&r.clips/Math.max(1,r.duration/60)>=THR.clip_per_min)rej.push('The audio is clipped all the way through.');
+ if(score<THR.reject_score)rej.push(L('The mix check score is {n}/100.',{n:score}));
  return {g:g,items:it,score:score,red:red,clip:r.clips>0&&!lossy,lossy:lossy,kb:kb,rej:rej}}
 function show(q,r){var b=box();if(!b)return;b.className='';var col=q.score>=85?'#22c55e':q.score>=60?'#F59E0B':'#ef4444',ic={ok:'🟢',yel:'🟡',red:'🔴'};
  var top=q.items.filter(function(x){return x.l!=='ok'}).sort(function(a,b){return (a.l==='red'?0:1)-(b.l==='red'?0:1)}).slice(0,3);
- b.innerHTML='<div class="tc-h"><span class="tc-s" style="background:'+col+'">'+q.score+'</span><span><b>Track check: '+(q.score>=85?'sounds ready':q.score>=60?'good, a few things to polish':'needs work before release')+'</b><small>Measured in your browser · compared with '+q.g+' masters · a hint, not a rule</small></span></div>'
+ b.innerHTML='<div class="tc-h"><span class="tc-s" style="background:'+col+'">'+q.score+'</span><span><b>'+L('Track check: {v}',{v:L(q.score>=85?'sounds ready':q.score>=60?'good, a few things to polish':'needs work before release')})+'</b><small>Measured in your browser · compared with '+q.g+' masters · a hint, not a rule</small></span></div>'
   +'<ul>'+q.items.map(function(x){return '<li><i>'+ic[x.l]+'</i><span><b>'+x.t+'</b> — '+x.s+'</span></li>'}).join('')+'</ul>'
   +(top.length?'<div class="tc-top"><b>Top tips</b><ol>'+top.map(function(x){return '<li>'+x.s+'</li>'}).join('')+'</ol></div>':'')
   +(q.red?'<a class="tc-fix" href="'+FIX+'" target="_blank" rel="noopener">Fix it with our mixing &amp; mastering'+(MIX?' (+'+money(MIX)+')':'')+' →</a>':'')
