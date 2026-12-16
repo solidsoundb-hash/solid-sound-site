@@ -67,8 +67,42 @@ add_action( 'wp_ajax_ss_aic_tags', function () {
 
 /* 20.11 owner («описание придумывает того, чего нет»): the AI writes ONLY the prose, «What's inside» is built here from the facts,
    and every number / key / count the AI writes is checked against the facts — one rewrite, then invented sentences are cut. */
+/* 16.12 (Copywriter, docs/copy/ai-music-desc.md; WavaChop's journey п.5) a finished track: the buyer is a video maker / podcaster /
+   business, not a producer — own prompt, scenes only from the mood table (fact «Fits»), only what the music license allows */
+function ss_aic_is_music( $f ) { $x = (string) ( $f['format'] ?? '' ); return (bool) preg_match( '/\bmusic\b/i', $x ) && ! preg_match( '/production|template|preset|sample/i', $x ); }
+function ss_aic_fits( $mood ) {
+	$T = array(
+		'/driving|energetic|uplifting|upbeat/i'          => array( 'a fast montage', 'a product reveal', 'a sports or workout clip', 'an intro' ),
+		'/hypnotic|dark|deep/i'                          => array( 'a night-city sequence', 'a tech or gaming video', 'a teaser' ),
+		'/calm|reflective|serene|peaceful/i'             => array( 'documentary narration', 'an interview background', 'a slow travel sequence' ),
+		'/hopeful|inspiring|emotional/i'                 => array( 'a brand story', 'a charity or explainer video', 'a closing scene' ),
+		'/happy|playful|fun/i'                           => array( 'a vlog', 'a social media ad', 'a tutorial' ),
+		'/epic|cinematic|dramatic/i'                     => array( 'a trailer', 'a title sequence', 'a reveal' ),
+	);
+	$out = array(); $rows = array(); /* the first two DIFFERENT rows of the table */
+	foreach ( array_map( 'trim', explode( ',', (string) $mood ) ) as $m ) {
+		if ( '' === $m || count( $rows ) >= 2 ) continue;
+		foreach ( $T as $re => $sc ) if ( preg_match( $re, $m ) ) { if ( ! isset( $rows[ $re ] ) ) { $rows[ $re ] = 1; $out = array_merge( $out, $sc ); } break; }
+	}
+	$out = array_slice( array_values( array_unique( $out ) ), 0, 5 );
+	return $out ? $out : array( 'a YouTube video', 'a podcast intro', 'a presentation' );
+}
+function ss_aic_banned( $t ) {
+	$re = "/\\b(distinct|unique) sound|one-of-a-kind|high[- ]quality|top-notch|premium quality|professional[- ]grade|studio[- ]quality|versatile|perfect for any|wide range of|(audio|music) asset|ready-to-use audio|captivating|mesmeri[sz]ing|stunning|breathtaking|masterpiece|sonic (journey|landscape)|immerse|elevate|unleash|next level|game[- ]changer|ultimate|cutting[- ]edge|state[- ]of[- ]the[- ]art|look no further|whether you'?re|in today'?s world|producers?\\b|beatmakers?|copyright[- ]free|no copyright|content id|monetiz|unlimited use|free to use anywhere|as your own|dj set|twitch|game soundtrack|^this track is|^it has a/im";
+	return preg_match_all( $re, $t, $m ) ? array_values( array_unique( array_map( 'strtolower', $m[0] ) ) ) : array();
+}
 function ss_aic_inside( $f ) {
 	$L = array();
+	if ( ss_aic_is_music( $f ) ) {
+		if ( ! empty( $f['length'] ) ) $L[] = 'Full-length track, ' . $f['length'];
+		$tk = array(); if ( ! empty( $f['bpm'] ) ) $tk[] = preg_replace( '/\s*bpm$/i', '', $f['bpm'] ) . ' BPM'; if ( ! empty( $f['key'] ) ) $tk[] = 'key ' . $f['key'];
+		if ( $tk ) $L[] = implode( ', ', $tk );
+		$au = array_values( array_intersect( array( 'WAV', 'MP3' ), array_map( 'trim', explode( ',', strtoupper( (string) ( $f['audio'] ?? '' ) ) ) ) ) );
+		if ( $au ) $L[] = ( count( $au ) > 1 ? 'Audio files: ' : 'Audio file: ' ) . implode( ' and ', $au );
+		$L[] = 'Royalty-free license for videos, podcasts and business projects';
+		$L[] = 'Personal license certificate after purchase';
+		return "What's inside:\n- " . implode( "\n- ", $L );
+	}
 	$fmt = $f['format'] ?? ''; $daw = trim( ( $f['daw'] ?? '' ) . ( ! empty( $f['daw_version'] ) && false === stripos( $f['daw'] ?? '', $f['daw_version'] ) ? ' (' . $f['daw_version'] . ')' : '' ) );
 	if ( $fmt || $daw ) $L[] = trim( $fmt . ( $daw ? ' for ' . $daw : '' ) );
 	$tk = array(); if ( ! empty( $f['bpm'] ) ) $tk[] = preg_replace( '/\s*bpm$/i', '', $f['bpm'] ) . ' BPM'; if ( ! empty( $f['key'] ) ) $tk[] = 'key ' . $f['key']; if ( ! empty( $f['length'] ) ) $tk[] = 'length ' . $f['length'];
@@ -97,7 +131,20 @@ add_action( 'wp_ajax_ss_aic_desc', function () {
 		'detailed' => "Write TWO short paragraphs, 60-90 words in total: what it is and how it sounds, then who it is for and what they get from it.",
 		'story'    => "Write 50-80 words in a warm producer-to-producer voice: the vibe and where it works (club, festival, late night), then what the buyer gets.",
 	);
-	$sys = "You write product descriptions for Solid Sound, a marketplace of Ableton Live templates, synth presets, sample packs and royalty-free music.\n"
+	$music = ss_aic_is_music( $f );
+	if ( $music ) { $facts .= 'Fits: ' . implode( '; ', ss_aic_fits( $f['mood'] ?? '' ) ) . "\nLicensed for: videos, documentaries, storytelling; ads, presentations, business projects; YouTube, podcasts, social media\n"; }
+	$sys = $music ? "You write the description of ONE royalty-free music track for Solid Sound.\n"
+		. "The buyer is a video maker, podcaster or business that needs music under their pictures or voice — NOT a music producer. Never use the word \"producer\".\n"
+		. "Write 2-4 short sentences, 35-70 words in total, prose only:\n"
+		. "1) How it sounds: genre and the mood words from the facts, plus the tempo (the BPM from the facts or a plain word like \"steady\", \"slow\", \"fast\").\n"
+		. "2) Where it works: name 2-3 concrete scenes, chosen ONLY from \"Fits\" in the facts.\n"
+		. "3) Optional: one practical reason it is easy to use (it stays under a voice, steady energy for cutting to the beat) — only if the mood supports it.\n"
+		. "STRICT RULES:\n- Use ONLY the facts. Do not describe intro, drop, breakdown, build-up, outro, instruments or vocals unless the facts name them.\n"
+		. "- No numbers except the BPM and the length exactly as in the facts.\n"
+		. "- Do not mention DJ sets, live performance, streaming platforms, games, releasing the track, monetisation or Content ID.\n"
+		. "- Do not repeat the track title. Do not write \"royalty-free\", \"high-quality\", \"unique\", \"distinct\", \"versatile\", \"asset\", \"perfect for any project\".\n"
+		. "- No emojis, hashtags, headings or lists. Output only the description text."
+		: "You write product descriptions for Solid Sound, a marketplace of Ableton Live templates, synth presets, sample packs and royalty-free music.\n"
 		. ( $shape[ $style ] ?? $shape['detailed'] ) . "\n"
 		. "STRICT RULES:\n- Use ONLY the facts given. Never invent anything.\n- Do NOT write any number, BPM, BPM range, key, version, track length, channel count or number of files/templates/tracks unless it appears exactly in the facts. If unsure, leave it out.\n- It is ONE product (one template / one pack), not several, unless the facts say otherwise.\n- No list, no 'What's inside' section, no headings — prose only.\n"
 		. "- Plain, confident producer language. No emojis, hashtags, or words like ultimate, game-changer, unleash, elevate, next level. Output only the description text.";
@@ -117,6 +164,11 @@ add_action( 'wp_ajax_ss_aic_desc', function () {
 		$sent = preg_split( '/(?<=[.!?])\s+/', $t ); $keep = array();
 		foreach ( $sent as $sx ) { $hit = false; foreach ( $bad as $b ) if ( false !== stripos( $sx, $b ) ) { $hit = true; break; } if ( ! $hit ) $keep[] = $sx; }
 		$t = trim( implode( ' ', $keep ) );
+	}
+	if ( $music && '' !== $t ) { /* banned phrases (Copywriter's list): one rewrite, then the sentences that still carry them are cut */
+		$bn = ss_aic_banned( $t );
+		if ( $bn ) { $t2 = $ask( "\nYour last draft used banned phrases: " . implode( ', ', $bn ) . ". Write it again without them." ); if ( $t2 && ! ss_aic_invented( $t2, $f ) ) { $t = $t2; $bn = ss_aic_banned( $t ); } }
+		if ( $bn ) { $keep = array(); foreach ( preg_split( '/(?<=[.!?])\s+/', $t ) as $sx ) if ( ! ss_aic_banned( $sx ) ) $keep[] = $sx; $t = trim( implode( ' ', $keep ) ); }
 	}
 	if ( '' === $t ) wp_send_json_error( array( 'm' => 'Empty answer — please try again.' ), 502 );
 	$in = ss_aic_inside( $f ); if ( $in ) $t .= "\n\n" . $in;
@@ -233,6 +285,8 @@ function facts(f){var o={},q=function(s){return f.querySelector(s)};
   var a=[];fl.querySelectorAll('input:checked').forEach(function(i){var l=i.closest('label');a.push((l?l.textContent:i.value).trim())});fl.querySelectorAll('select').forEach(function(sl){[].forEach.call(sl.selectedOptions||[],function(op){if(op.value)a.push(op.text.trim())})});fl.querySelectorAll('input[type=text],input[type=number],input[type=url]').forEach(function(i){if(i.value&&i.name!=='product_name')a.push(i.value)});fl.querySelectorAll('textarea').forEach(function(t){if(t.name!=='product_description'&&t.value)a.push(t.value.slice(0,200))});
   var v=a.filter(Boolean).join(', ');if(!v||seen[v.toLowerCase()])return;seen[v.toLowerCase()]=1;var key=L.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,40);if(key&&!o[key])o[key]=v});
  var zf=document.getElementById('ss-zf');if(zf){var zt=zf.textContent.replace(/\s+/g,' ').trim();if(zt)o.project_check=zt.slice(0,300)}
+ /* 16.12 (Music: «Audio file: MP3 / WAV» in What's inside) the audio formats the buyer gets: the product file itself or what the ZIP check saw */
+ var au={},pf=q('[name=product_file]'),pn=(pf&&pf.files&&pf.files[0]?pf.files[0].name:'').toLowerCase(),zt2=zf?zf.textContent:'';if(/\.(wav|aiff?)$/.test(pn)||/\bwav\b/i.test(zt2))au.WAV=1;if(/\.mp3$/.test(pn)||/\bmp3\b/i.test(zt2))au.MP3=1;if(Object.keys(au).length)o.audio=Object.keys(au).join(', ');
  o.price=(q('[name=product_price]')||{}).value||'';return o}
 window.ssAicFacts=function(f){return facts(f)}; /* 19.11 files-first.php */
 function post(action,f,extra){var fd=new FormData();fd.append('action',action);fd.append('n',N);for(var k in (extra||{}))fd.append(k,extra[k]);fd.append('f',JSON.stringify(facts(f)));return fetch(AJAX,{method:'POST',credentials:'same-origin',body:fd}).then(function(r){return r.json()})}
