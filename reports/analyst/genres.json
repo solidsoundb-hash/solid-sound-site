@@ -1,9 +1,9 @@
 {
- "date": "2026-12-07",
+ "date": "2026-12-16",
  "shops": [
   {
    "name": "Scraps Audio",
-   "catalog": 658,
+   "catalog": 656,
    "focus": 235,
    "fresh": [],
    "top": [
@@ -50,7 +50,7 @@
      "tpl": true
     },
     {
-     "r": 13,
+     "r": 12,
      "t": "No Hablo Español",
      "p": 19.95,
      "g": "melodic house",
@@ -119,31 +119,72 @@
    "name": "Production Music Live",
    "catalog": 487,
    "focus": 347,
-   "fresh": [
-    {
-     "t": "Organica Vol. 7 - Full Production Suite",
-     "p": 47,
-     "g": "melodic house",
-     "tpl": true,
-     "d": "2026-11-11"
-    }
-   ],
-   "top": [],
-   "newSince": []
-  },
-  {
-   "name": "Cymatics",
-   "catalog": 493,
-   "focus": 1,
    "fresh": [],
    "top": [],
    "newSince": []
   },
   {
-   "name": "Zenhiser",
-   "catalog": 717,
-   "focus": 346,
+   "name": "Cymatics",
+   "catalog": 494,
+   "focus": 6,
    "fresh": [
+    {
+     "t": "Notorious for Xfer Serum (G House)",
+     "p": 15,
+     "g": "house",
+     "tpl": false,
+     "d": "2026-12-08"
+    },
+    {
+     "t": "Neutron for Xfer Serum (Techno)",
+     "p": 15,
+     "g": "techno",
+     "tpl": false,
+     "d": "2026-12-08"
+    },
+    {
+     "t": "Genesis for Xfer Serum (Bass House)",
+     "p": 15,
+     "g": "house",
+     "tpl": false,
+     "d": "2026-12-08"
+    },
+    {
+     "t": "Gecko for Xfer Serum (Future House)",
+     "p": 15,
+     "g": "house",
+     "tpl": false,
+     "d": "2026-12-08"
+    },
+    {
+     "t": "Eclipse for Xfer Serum (Progressive House)",
+     "p": 15,
+     "g": "progressive house",
+     "tpl": false,
+     "d": "2026-12-08"
+    }
+   ],
+   "top": [],
+   "newSince": [
+    "Notorious for Xfer Serum (G House)",
+    "Neutron for Xfer Serum (Techno)",
+    "Genesis for Xfer Serum (Bass House)",
+    "Gecko for Xfer Serum (Future House)",
+    "Eclipse for Xfer Serum (Progressive House)"
+   ]
+  },
+  {
+   "name": "Zenhiser",
+   "catalog": 719,
+   "focus": 347,
+   "fresh": [
+    {
+     "t": "Legacy Machines II - Mids & High Tones",
+     "p": 60,
+     "g": "house",
+     "tpl": false,
+     "d": "2026-12-08"
+    },
     {
      "t": "Frazzle - Tech House",
      "p": 60,
@@ -157,13 +198,6 @@
      "g": "techno",
      "tpl": false,
      "d": "2026-11-17"
-    },
-    {
-     "t": "Legacy Machines 1",
-     "p": 60,
-     "g": "house",
-     "tpl": false,
-     "d": "2026-11-10"
     }
    ],
    "top": [
@@ -288,53 +322,32 @@
     }
    ],
    "newSince": [
-    "Frazzle - Tech House"
+    "Legacy Machines II - Mids & High Tones"
    ]
   },
   {
    "name": "Black Octopus",
-   "catalog": 298,
-   "focus": 78,
+   "catalog": 299,
+   "focus": 77,
    "fresh": [
     {
-     "t": "Black Friday Vocal Bundle – 10 packs for $15",
-     "p": 15,
-     "g": "house",
-     "tpl": false,
-     "d": ""
-    },
-    {
-     "t": "Black Friday Techno Bundle – 10 packs for 15",
-     "p": 15,
+     "t": "RS – Substance Techno",
+     "p": 33.95,
      "g": "techno",
      "tpl": false,
      "d": ""
     },
     {
-     "t": "Black Octopus Mega Vocal Bundle 2",
-     "p": 249,
+     "t": "SSL Smash & Thrash Bundle",
+     "p": 40,
      "g": "house",
      "tpl": false,
      "d": ""
     },
     {
-     "t": "Complete World Percussion",
-     "p": 317.49,
-     "g": "house",
-     "tpl": false,
-     "d": ""
-    },
-    {
-     "t": "Resonance Sound – Techno Producer Bundle",
-     "p": 38.95,
+     "t": "SSL Greatest Hits Bundle",
+     "p": 49,
      "g": "techno",
-     "tpl": false,
-     "d": ""
-    },
-    {
-     "t": "Soniqe Sound Bundle",
-     "p": 136.8,
-     "g": "tech house",
      "tpl": false,
      "d": ""
     },
@@ -347,35 +360,56 @@
     },
     {
      "t": "GForce Oberheim Matrix-12",
-     "p": 119.99,
+     "p": 83.99,
      "g": "techno",
      "tpl": false,
      "d": ""
     },
     {
      "t": "Mainstage Techno Presets for Serum 2",
-     "p": 34.95,
+     "p": 17.48,
      "g": "techno",
      "tpl": false,
      "d": ""
     },
     {
      "t": "Baby Audio SubCulture",
-     "p": 69,
+     "p": 129,
      "g": "techno",
      "tpl": false,
      "d": ""
     },
     {
-     "t": "Free Techno & Tech House Samples – Black Friday 2026",
-     "p": 0,
-     "g": "tech house",
+     "t": "House Pop Vocals by Robbie Hutton",
+     "p": 17.48,
+     "g": "house",
      "tpl": false,
      "d": ""
     },
     {
-     "t": "House Pop Vocals by Robbie Hutton",
-     "p": 34.95,
+     "t": "Nightcall – Festival Deep House for Serum 2",
+     "p": 17.48,
+     "g": "deep house",
+     "tpl": false,
+     "d": ""
+    },
+    {
+     "t": "Deep House for Serum 2",
+     "p": 14.97,
+     "g": "deep house",
+     "tpl": false,
+     "d": ""
+    },
+    {
+     "t": "Indian Bamboo Flute Vol 2 by KV Balakrishnan",
+     "p": 19.98,
+     "g": "organic house",
+     "tpl": false,
+     "d": ""
+    },
+    {
+     "t": "RS – Ambient House Tools",
+     "p": 11.47,
      "g": "house",
      "tpl": false,
      "d": ""
@@ -397,86 +431,79 @@
      "tpl": false
     },
     {
-     "r": 24,
-     "t": "Free Techno & Tech House Samples – Black Friday 2026",
-     "p": 0,
-     "g": "tech house",
-     "tpl": false
-    },
-    {
-     "r": 28,
+     "r": 27,
      "t": "Black Octopus Mega Vocal Bundle",
      "p": 249,
      "g": "house",
      "tpl": false
     },
     {
-     "r": 30,
+     "r": 29,
      "t": "Leviathan 5 – LEAKED Samples & Serum2 Presets",
      "p": 0,
      "g": "house",
      "tpl": false
     },
     {
-     "r": 36,
+     "r": 35,
      "t": "Vocal Atmospheres by Cory Friesenhan",
-     "p": 29.95,
+     "p": 14.97,
      "g": "deep house",
      "tpl": false
     },
     {
-     "r": 44,
+     "r": 41,
      "t": "Deep India",
-     "p": 44.95,
+     "p": 22.47,
      "g": "deep house",
      "tpl": false
     },
     {
-     "r": 46,
-     "t": "Delicious House Drums & Loops by Bound to Divide",
-     "p": 19.95,
+     "r": 43,
+     "t": "Tribal & African Percussion",
+     "p": 14.95,
      "g": "house",
      "tpl": false
     },
     {
-     "r": 47,
-     "t": "Tribal & African Percussion",
-     "p": 29.95,
+     "r": 44,
+     "t": "Delicious House Drums & Loops by Bound to Divide",
+     "p": 9.97,
+     "g": "house",
+     "tpl": false
+    },
+    {
+     "r": 57,
+     "t": "Ilkay Sencan’s Secret LAB Vol.1",
+     "p": 17.48,
      "g": "house",
      "tpl": false
     },
     {
      "r": 59,
-     "t": "Ilkay Sencan’s Secret LAB Vol.1",
-     "p": 34.95,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 61,
      "t": "Basement Freaks Funk Legends",
-     "p": 34.95,
+     "p": 17.48,
      "g": "house",
      "tpl": false
     },
     {
-     "r": 67,
+     "r": 66,
      "t": "Zara Taylor In Pieces – Vocal Samples",
-     "p": 49.95,
+     "p": 24.98,
      "g": "progressive house",
      "tpl": false
     },
     {
      "r": 72,
      "t": "Crisp Melodic Techno by Imaginate Sound",
-     "p": 34.95,
+     "p": 17.48,
      "g": "melodic techno",
      "tpl": false
     },
     {
      "r": 73,
      "t": "Just Organic Shakers",
-     "p": 17.95,
+     "p": 8.97,
      "g": "deep house",
      "tpl": false
     },
@@ -488,44 +515,53 @@
      "tpl": false
     },
     {
-     "r": 84,
-     "t": "Blackwarp – Bass House Vol 1",
-     "p": 39.95,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 85,
-     "t": "Aftershock Tech House by Blackwarp",
-     "p": 34.95,
-     "g": "tech house",
-     "tpl": false
-    },
-    {
-     "r": 89,
+     "r": 81,
      "t": "Warm Melodic House by Bound To Divide",
-     "p": 19.95,
+     "p": 9.97,
      "g": "melodic house",
      "tpl": false
     },
     {
-     "r": 98,
+     "r": 83,
+     "t": "Blackwarp – Bass House Vol 1",
+     "p": 19.98,
+     "g": "house",
+     "tpl": false
+    },
+    {
+     "r": 84,
+     "t": "Aftershock Tech House by Blackwarp",
+     "p": 17.48,
+     "g": "tech house",
+     "tpl": false
+    },
+    {
+     "r": 96,
      "t": "Bigroom Rave Techno Vol 1",
-     "p": 34.95,
+     "p": 17.48,
      "g": "techno",
      "tpl": false
     },
     {
-     "r": 99,
+     "r": 97,
      "t": "Enchanted Thailand & Burma by David Starfire",
-     "p": 39.95,
+     "p": 19.98,
+     "g": "house",
+     "tpl": false
+    },
+    {
+     "r": 99,
+     "t": "Basement Freaks & Concord Audio Presents – New York Flash",
+     "p": 18.48,
      "g": "house",
      "tpl": false
     }
    ],
    "newSince": [
-    "Black Friday Vocal Bundle – 10 packs for $15",
-    "Black Friday Techno Bundle – 10 packs for 15"
+    "RS – Substance Techno",
+    "SSL Smash & Thrash Bundle",
+    "SSL Greatest Hits Bundle",
+    "Top Loops Mega Bundle"
    ]
   },
   {
@@ -709,15 +745,15 @@
     },
     {
      "r": 24,
-     "t": "Drum Hits",
-     "p": 3.99,
+     "t": "The Afro & Latin House Full Bundle",
+     "p": 29.99,
      "g": "house",
      "tpl": false
     },
     {
      "r": 25,
-     "t": "The Afro & Latin House Full Bundle",
-     "p": 29.99,
+     "t": "Drum Hits",
+     "p": 3.99,
      "g": "house",
      "tpl": false
     },
@@ -736,7 +772,7 @@
      "tpl": false
     },
     {
-     "r": 31,
+     "r": 30,
      "t": "Full Pack",
      "p": 19.99,
      "g": "tech house",
@@ -813,7 +849,7 @@
      "tpl": false
     },
     {
-     "r": 52,
+     "r": 51,
      "t": "Full Pack",
      "p": 19.99,
      "g": "afro house",
@@ -837,13 +873,13 @@
      "r": 56,
      "t": "Full Pack",
      "p": 19.99,
-     "g": "house",
+     "g": "deep house",
      "tpl": false
     },
     {
      "r": 57,
-     "t": "Full Pack",
-     "p": 19.99,
+     "t": "Tech House Megapack",
+     "p": 24.99,
      "g": "tech house",
      "tpl": false
     },
@@ -851,13 +887,13 @@
      "r": 58,
      "t": "Full Pack",
      "p": 19.99,
-     "g": "deep house",
+     "g": "house",
      "tpl": false
     },
     {
      "r": 59,
-     "t": "Tech House Megapack",
-     "p": 24.99,
+     "t": "Full Pack",
+     "p": 19.99,
      "g": "tech house",
      "tpl": false
     },
@@ -869,7 +905,7 @@
      "tpl": false
     },
     {
-     "r": 63,
+     "r": 61,
      "t": "90s US Deep House | Full Pack",
      "p": 4.99,
      "g": "deep house",
@@ -962,15 +998,15 @@
     {
      "r": 80,
      "t": "Full Pack",
-     "p": 19.99,
-     "g": "tech house",
+     "p": 4.99,
+     "g": "techno",
      "tpl": false
     },
     {
      "r": 81,
      "t": "Full Pack",
-     "p": 4.99,
-     "g": "techno",
+     "p": 19.99,
+     "g": "tech house",
      "tpl": false
     },
     {
@@ -1018,15 +1054,15 @@
     {
      "r": 91,
      "t": "Full Pack",
-     "p": 9.99,
-     "g": "deep house",
+     "p": 19.99,
+     "g": "tech house",
      "tpl": false
     },
     {
      "r": 92,
      "t": "Full Pack",
-     "p": 19.99,
-     "g": "tech house",
+     "p": 9.99,
+     "g": "deep house",
      "tpl": false
     },
     {
@@ -1058,9 +1094,7 @@
      "tpl": false
     }
    ],
-   "newSince": [
-    "DARK DRILL"
-   ]
+   "newSince": []
   }
  ],
  "seen": {
@@ -1646,7 +1680,13 @@
   "Production Music Live|massive-presets-vol-4-tropical-house-1": 1,
   "Production Music Live|massive-presets-vol-1-deep-house": 1,
   "Production Music Live|deep-premium-vol-1-drum-sample-pack-ableton-project-midis": 1,
+  "Cymatics|notorious-for-xfer-serum-g-house": 1,
+  "Cymatics|neutron-for-xfer-serum-techno": 1,
+  "Cymatics|genesis-for-xfer-serum-bass-house": 1,
+  "Cymatics|gecko-for-xfer-serum-future-house-soundbank": 1,
+  "Cymatics|eclipse-for-xfer-serum-progressive-house": 1,
   "Cymatics|infinity-house-samplepack": 1,
+  "Zenhiser|legacy-machines-ii-mids-high-tones-sample-pack": 1,
   "Zenhiser|frazzle-tech-house-sample-pack": 1,
   "Zenhiser|psytechno-sample-pack": 1,
   "Zenhiser|legacy-machines-vol1-low-tones-sample-pack": 1,
@@ -1993,17 +2033,13 @@
   "Zenhiser|pure-house-snares-claps-samples": 1,
   "Zenhiser|berlin-house-grooves-01": 1,
   "Zenhiser|total-club-kick-drum-samples": 1,
-  "Black Octopus|467568": 1,
-  "Black Octopus|467457": 1,
-  "Black Octopus|420438": 1,
-  "Black Octopus|106659": 1,
-  "Black Octopus|496135": 1,
-  "Black Octopus|496120": 1,
+  "Black Octopus|506432": 1,
+  "Black Octopus|506933": 1,
+  "Black Octopus|506929": 1,
   "Black Octopus|488829": 1,
   "Black Octopus|487625": 1,
   "Black Octopus|467294": 1,
   "Black Octopus|486688": 1,
-  "Black Octopus|468069": 1,
   "Black Octopus|457791": 1,
   "Black Octopus|454732": 1,
   "Black Octopus|453953": 1,
@@ -2037,9 +2073,12 @@
   "Black Octopus|419375": 1,
   "Black Octopus|419989": 1,
   "Black Octopus|417499": 1,
+  "Black Octopus|392323": 1,
   "Black Octopus|393798": 1,
   "Black Octopus|383814": 1,
   "Black Octopus|383526": 1,
+  "Black Octopus|420438": 1,
+  "Black Octopus|106659": 1,
   "Black Octopus|371394": 1,
   "Black Octopus|371395": 1,
   "Black Octopus|374628": 1,
@@ -2125,19 +2164,19 @@
  },
  "byGenre": {
   "techno": {
-   "n": 215,
+   "n": 216,
    "tpl": 27,
    "med": 37,
    "medTpl": 32
   },
   "tech house": {
-   "n": 166,
+   "n": 165,
    "tpl": 64,
    "med": 20,
    "medTpl": 15
   },
   "house": {
-   "n": 228,
+   "n": 232,
    "tpl": 56,
    "med": 30,
    "medTpl": 19.9
@@ -2151,7 +2190,7 @@
   "deep house": {
    "n": 101,
    "tpl": 26,
-   "med": 32,
+   "med": 30,
    "medTpl": 14.9
   },
   "afro house": {
@@ -2167,7 +2206,7 @@
    "medTpl": 47
   },
   "progressive house": {
-   "n": 68,
+   "n": 69,
    "tpl": 10,
    "med": 40,
    "medTpl": 67
@@ -2180,6 +2219,15 @@
   }
  },
  "ours": [
+  {
+   "t": "Techno Christmas Synthwave",
+   "p": 24,
+   "was": null,
+   "g": "techno",
+   "rating": 0,
+   "reviews": 0,
+   "url": "https://solid-sound.net/product/techno-christmas-synthwave/"
+  },
   {
    "t": "Time Goes Fast Documentary Piano",
    "p": 15,
@@ -2254,6 +2302,20 @@
   }
  ],
  "priceVsMarket": [
+  {
+   "t": "Techno Christmas Synthwave",
+   "g": "techno",
+   "kind": "шаблон",
+   "eur": 24,
+   "wasEur": null,
+   "usd": 25.2,
+   "med": 32,
+   "now": {
+    "r": 0.79,
+    "v": "в рынке"
+   },
+   "full": null
+  },
   {
    "t": "Melodic Techno Presets",
    "g": "melodic techno",

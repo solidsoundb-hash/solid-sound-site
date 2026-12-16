@@ -1,8 +1,8 @@
-# House / melodic techno у конкурентов — 2026-12-07 04:52 UTC (run)
+# House / melodic techno у конкурентов — 2026-12-16 08:09 UTC (run)
 
 Публичные каталоги и топы магазинов (Shopify «best-sellers», WooCommerce «по популярности»). 🆕 = появилось с прошлого запуска.
 
-## Scraps Audio — house/techno: 235 из 658 (шаблонов 129)
+## Scraps Audio — house/techno: 235 из 656 (шаблонов 129)
 
 **В топе магазина:**
 - #1 🎛 Track in 1 Hour — $15 (tech house)
@@ -11,19 +11,30 @@
 - #7 🎛 Running — $40 (melodic house)
 - #9 🎛 Gravity — $5 (melodic house)
 - #10 🎛 Track in 1 Hour Pt 2 — $15 (house)
-- #13 🎛 No Hablo Español — $19.95 (melodic house)
+- #12 🎛 No Hablo Español — $19.95 (melodic house)
 - #14 🎛 Melodic Vocal House — $3 (house)
 - #15 🎛 Get This Party Started — $40 (tech house)
 - #16 🎛 MODERN TECH HOUSE — $5 (tech house)
 
 ## Production Music Live — house/techno: 347 из 487 (шаблонов 142)
 
+## Cymatics — house/techno: 6 из 494 (шаблонов 0)
+
+**🆕 Новое с прошлого запуска:**
+- Notorious for Xfer Serum (G House) — $15 (house)
+- Neutron for Xfer Serum (Techno) — $15 (techno)
+- Genesis for Xfer Serum (Bass House) — $15 (house)
+- Gecko for Xfer Serum (Future House) — $15 (house)
+- Eclipse for Xfer Serum (Progressive House) — $15 (progressive house)
+
 **Новое за 30 дней:**
-- 🎛 Organica Vol. 7 - Full Production Suite — $47 (melodic house, 2026-11-11)
+- Notorious for Xfer Serum (G House) — $15 (house, 2026-12-08)
+- Neutron for Xfer Serum (Techno) — $15 (techno, 2026-12-08)
+- Genesis for Xfer Serum (Bass House) — $15 (house, 2026-12-08)
+- Gecko for Xfer Serum (Future House) — $15 (house, 2026-12-08)
+- Eclipse for Xfer Serum (Progressive House) — $15 (progressive house, 2026-12-08)
 
-## Cymatics — house/techno: 1 из 493 (шаблонов 0)
-
-## Zenhiser — house/techno: 346 из 717 (шаблонов 0)
+## Zenhiser — house/techno: 347 из 719 (шаблонов 0)
 
 **В топе магазина:**
 - #1 80s Retro Drummer — $30 (tech house)
@@ -38,42 +49,44 @@
 - #19 Vinyl House Drum Samples — $25 (house)
 
 **🆕 Новое с прошлого запуска:**
-- Frazzle - Tech House — $60 (tech house)
+- Legacy Machines II - Mids & High Tones — $60 (house)
 
 **Новое за 30 дней:**
+- Legacy Machines II - Mids & High Tones — $60 (house, 2026-12-08)
 - Frazzle - Tech House — $60 (tech house, 2026-12-03)
 - PsyTechno — $60 (techno, 2026-11-17)
-- Legacy Machines 1 — $60 (house, 2026-11-10)
 
-## Black Octopus — house/techno: 78 из 298 (шаблонов 0)
+## Black Octopus — house/techno: 77 из 299 (шаблонов 0)
 
 **В топе магазина:**
 - #12 Magnetic Mag x Black Octopus Sound – Elements of House – FREE PACK — $0 (house)
 - #14 Free Indian Instrument Samples — $0 (deep house)
-- #24 Free Techno & Tech House Samples – Black Friday 2026 — $0 (tech house)
-- #28 Black Octopus Mega Vocal Bundle — $249 (house)
-- #30 Leviathan 5 – LEAKED Samples & Serum2 Presets — $0 (house)
-- #36 Vocal Atmospheres by Cory Friesenhan — $29.95 (deep house)
-- #44 Deep India — $44.95 (deep house)
-- #46 Delicious House Drums & Loops by Bound to Divide — $19.95 (house)
-- #47 Tribal & African Percussion — $29.95 (house)
-- #59 Ilkay Sencan’s Secret LAB Vol.1 — $34.95 (house)
+- #27 Black Octopus Mega Vocal Bundle — $249 (house)
+- #29 Leviathan 5 – LEAKED Samples & Serum2 Presets — $0 (house)
+- #35 Vocal Atmospheres by Cory Friesenhan — $14.97 (deep house)
+- #41 Deep India — $22.47 (deep house)
+- #43 Tribal & African Percussion — $14.95 (house)
+- #44 Delicious House Drums & Loops by Bound to Divide — $9.97 (house)
+- #57 Ilkay Sencan’s Secret LAB Vol.1 — $17.48 (house)
+- #59 Basement Freaks Funk Legends — $17.48 (house)
 
 **🆕 Новое с прошлого запуска:**
-- Black Friday Vocal Bundle – 10 packs for $15 — $15 (house)
-- Black Friday Techno Bundle – 10 packs for 15 — $15 (techno)
+- RS – Substance Techno — $33.95 (techno)
+- SSL Smash & Thrash Bundle — $40 (house)
+- SSL Greatest Hits Bundle — $49 (techno)
+- Top Loops Mega Bundle — $30 (tech house)
 
 **Последние по дате:**
-- Black Friday Vocal Bundle – 10 packs for $15 — $15 (house)
-- Black Friday Techno Bundle – 10 packs for 15 — $15 (techno)
-- Black Octopus Mega Vocal Bundle 2 — $249 (house)
-- Complete World Percussion — $317.49 (house)
-- Resonance Sound – Techno Producer Bundle — $38.95 (techno)
-- Soniqe Sound Bundle — $136.8 (tech house)
+- RS – Substance Techno — $33.95 (techno)
+- SSL Smash & Thrash Bundle — $40 (house)
+- SSL Greatest Hits Bundle — $49 (techno)
 - Eventide Anthology 27 — $649 (techno)
-- GForce Oberheim Matrix-12 — $119.99 (techno)
-- Mainstage Techno Presets for Serum 2 — $34.95 (techno)
-- Baby Audio SubCulture — $69 (techno)
+- GForce Oberheim Matrix-12 — $83.99 (techno)
+- Mainstage Techno Presets for Serum 2 — $17.48 (techno)
+- Baby Audio SubCulture — $129 (techno)
+- House Pop Vocals by Robbie Hutton — $17.48 (house)
+- Nightcall – Festival Deep House for Serum 2 — $17.48 (deep house)
+- Deep House for Serum 2 — $14.97 (deep house)
 
 ## ADSR Sounds
 
@@ -93,9 +106,6 @@
 - #18 House Heroes (10-year Anniversary Bundle) — $29.99 (house)
 - #19 SOLARDO (SUMMER BUNDLE) — $39.99 (tech house)
 
-**🆕 Новое с прошлого запуска:**
-- DARK DRILL — $19.99 (house)
-
 **Последние по дате:**
 - DARK DRILL — $19.99 (house)
 - ECHOES | Full Pack — $19.99 (house)
@@ -112,19 +122,20 @@
 
 | Жанр | Товаров | Из них шаблонов | Медиана цены | Медиана цены шаблона |
 |---|---|---|---|---|
-| house | 228 | 56 | $30 | $19.9 |
-| techno | 215 | 27 | $37 | $32 |
-| tech house | 166 | 64 | $20 | $15 |
+| house | 232 | 56 | $30 | $19.9 |
+| techno | 216 | 27 | $37 | $32 |
+| tech house | 165 | 64 | $20 | $15 |
 | melodic techno | 131 | 39 | $40 | $57 |
 | melodic house | 104 | 38 | $47 | $47 |
-| deep house | 101 | 26 | $32 | $14.9 |
-| progressive house | 68 | 10 | $40 | $67 |
+| deep house | 101 | 26 | $30 | $14.9 |
+| progressive house | 69 | 10 | $40 | $67 |
 | afro house | 27 | 10 | $57 | $67 |
 | organic house | 18 | 1 | $47 | $67 |
 
-## Наши шаблоны (8, из них house/techno: 7) — кандидаты в бандл
+## Наши шаблоны (9, из них house/techno: 8) — кандидаты в бандл
 
 - Melodic Techno Presets — $9 · melodic techno
+- Techno Christmas Synthwave — $24 · techno
 - Pitch — $24 · techno
 - Mutualism — $24 · techno
 - Intricate — $24 · techno
@@ -136,6 +147,7 @@
 
 | Товар | Жанр | Сейчас | Медиана рынка | Сейчас к рынку | Без скидки к рынку |
 |---|---|---|---|---|---|
+| Techno Christmas Synthwave | techno (шаблон) | €24 ≈ $25.2 | $32 | в рынке (×0.79) | — |
 | Melodic Techno Presets | melodic techno (пресеты) | €9 ≈ $9.45 | $40 | дёшево (×0.24) | — |
 | Pitch | techno (шаблон) | €24 ≈ $25.2 | $32 | в рынке (×0.79) | — |
 | Mutualism | techno (шаблон) | €24 ≈ $25.2 | $32 | в рынке (×0.79) | — |
