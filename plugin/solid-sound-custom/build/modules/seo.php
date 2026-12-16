@@ -10,6 +10,8 @@ add_action( 'wp_head', function () {
 	/* ss_seo_current() already printed a description for mapped pages/products — don't duplicate */
 	$has = function_exists( 'ss_seo_current' ) ? ss_seo_current() : null;
 	if ( $has && ! empty( $has[1] ) ) return;
+	/* 16.12 SEO: the studio calculator (studio-calc.php) prints its own description — the brand default was a second one */
+	if ( false !== strpos( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? $_SERVER['REQUEST_URI'] : '', PHP_URL_PATH ), '/studio-calculator' ) ) return;
 
 	$d = '';
 	if ( function_exists( 'is_cart' ) && is_cart() ) {
