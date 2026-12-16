@@ -288,10 +288,8 @@ function build(audioEl){
   holder.parentNode.insertBefore(box,holder);
   var pk=peaksOf(t);
   box._wave=new Wave(box.querySelector('.ssw-wave'),{peaks:pk,onSeek:function(x){playTrack(t,null,x)}});
-  if(!pk){
-    var go=function(){computePeaks(t,function(p,d){box._wave.setPeaks(p);if(d&&!t.d){t.d=d;box.querySelector('.ssw-dur').textContent=fmt(d)}})};
-    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();go()}},{rootMargin:'200px'});io.observe(box)}else go();
-  }
+  /* 16.12 (catalog weighed 5.5 MB: a card without a stored waveform downloaded its whole MP3 as soon as it scrolled into view)
+     no download until the person presses ▶ — playTrack computes the waveform then, and the server keeps it for everyone (ss_rt_peaks) */
   box.querySelector('.ssw-btn').addEventListener('click',function(){playTrack(t,null)});
   var addB=box.querySelector('.ssw-add');if(addB)addB.addEventListener('click',function(){var ok=addToQueue(t);addB.textContent=ok?'\u2713':'\u2713';addB.classList.add('is-added');setTimeout(function(){addB.textContent='+';addB.classList.remove('is-added')},1400)});
 }
