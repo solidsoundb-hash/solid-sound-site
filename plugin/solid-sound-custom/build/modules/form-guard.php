@@ -121,14 +121,20 @@ function ss_fg_reg_why( $d, $email ) {
 function ss_fg_reg_msg( $why ) {
 	return 'reg dot mail' === $why ? 'Please sign up with your main e-mail address (without extra dots).' : 'Something went wrong. Please refresh the page and try again.';
 }
-add_action( 'wp_ajax_nopriv_wcfm_ajax_controller', function () {
+function ss_fg_wcfm_reg() {
 	if ( get_option( 'ss_fg_off' ) || 'wcfm-memberships-registration' !== ( $_POST['controller'] ?? '' ) ) return;
 	$d = array(); parse_str( (string) wp_unslash( $_POST['wcfm_membership_registration_form'] ?? '' ), $d );
-	$why = ss_fg_reg_why( $d, $d['user_email'] ?? '' );
+	$email = (string) ( $d['user_email'] ?? '' );
+	if ( '' === $email && is_user_logged_in() ) $email = (string) wp_get_current_user()->user_email;
+	$why = ss_fg_reg_why( $d, $email );
 	if ( ! $why ) return;
 	ss_fg_count( $why );
 	wp_send_json( array( 'status' => false, 'message' => ss_fg_reg_msg( $why ) ) );
-}, 0 );
+}
+add_action( 'wp_ajax_nopriv_wcfm_ajax_controller', 'ss_fg_wcfm_reg', 0 );
+/* 16.12 (39 spam «creators» from before 02.12): «become a creator» from an account that is already logged in went through
+   wp_ajax_ (not _nopriv_), so the same check never ran there. Staff are never checked. */
+add_action( 'wp_ajax_wcfm_ajax_controller', function () { if ( ! ( function_exists( 'ss_is_staff' ) && ss_is_staff() ) ) ss_fg_wcfm_reg(); }, 0 );
 /* Woo «My account» and wpForo / WP sign-up already have the JS token + honeypot (custom.php ss_spam_check); add the dot-trick + junk name */
 function ss_fg_reg_err( $err, $email ) {
 	if ( get_option( 'ss_fg_off' ) || ! is_wp_error( $err ) ) return $err;
