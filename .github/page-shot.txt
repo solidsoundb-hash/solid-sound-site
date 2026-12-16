@@ -103,3 +103,4 @@
 2026-12-16 06:15:00 fa-before /en/all-products/ /en/cart/
 2026-12-16 06:25:00 a31x-fa-before /en/all-products/
 2026-12-16 11:10:00 mgr-before /en/get-heard/
+2026-12-16 11:05:00 mgr-after /en/get-heard/ /en/artists-for-managers/
