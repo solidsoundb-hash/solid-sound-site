@@ -1,5 +1,13 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) exit;
+/* 16.12 (WavaChop's product on the home page had no ▶ and no waveform) the demo MP3 of a product: the first .mp3 link in its
+   excerpt / text (our own products) or, for creators' products from Add Product, the ACF preview field. */
+function ss_product_mp3( $id, $txt = null ) {
+	if ( null === $txt ) $txt = get_post_field( 'post_excerpt', $id ) . ' ' . get_post_field( 'post_content', $id );
+	if ( preg_match( '#https?://[^\s"\'\]]+?\.mp3#i', (string) $txt, $m ) ) return $m[0];
+	$f = (string) get_post_meta( $id, 'mp3_file_128kbps:_prewiev_for_play_on_site', true );
+	return ( '' !== $f && preg_match( '#https?://[^\s"\'\]]+?\.mp3#i', $f, $m ) ) ? $m[0] : '';
+}
 //Вывод рейтинга в звездах в каталог
 add_filter('woocommerce_product_get_rating_html', 'your_get_rating_html', 10, 2);
   function your_get_rating_html($rating_html, $rating) {
@@ -360,7 +368,7 @@ if ( ! function_exists( 'ss_rt_products' ) ) {
 			$sales = (int) get_post_meta( $id, 'total_sales', true );
 			$mp3 = '';
 			$txt = get_post_field( 'post_excerpt', $id ) . ' ' . get_post_field( 'post_content', $id );
-			if ( preg_match( '#https?://[^\s"\'\]]+?\.mp3#i', $txt, $m ) ) $mp3 = $m[0];
+			$mp3 = ss_product_mp3( $id, $txt );
 			$genre = '';
 			$g = get_the_terms( $id, 'product-genre' );
 			if ( $g && ! is_wp_error( $g ) ) $genre = $g[0]->name;
@@ -4834,7 +4842,7 @@ if ( ! function_exists( 'ss_h3_t' ) ) {
 						$img = get_the_post_thumbnail_url( $pid, 'woocommerce_single' );
 						$fmts = wp_get_post_terms( $pid, 'product-format', array( 'fields' => 'slugs' ) ); $fmt = '';
 						if ( ! is_wp_error( $fmts ) ) foreach ( array( 'templates', 'presets', 'music' ) as $f ) if ( in_array( $f, $fmts, true ) ) { $fmt = $f; break; } ?>
-						<?php $smp3 = ''; $stxt = get_post_field( 'post_excerpt', $pid ) . ' ' . get_post_field( 'post_content', $pid ); if ( preg_match( '#https?://[^\s"\'\]]+?\.mp3#i', $stxt, $smm ) ) $smp3 = $smm[0]; ?>
+						<?php $smp3 = ss_product_mp3( $pid ); ?>
 						<a class="ssh-card direct-link post-<?php echo (int) $pid; ?>" href="<?php the_permalink(); ?>" title="<?php echo esc_attr( get_the_title() ); ?>" data-pid="<?php echo (int) $pid; ?>"<?php if ( $smp3 ) : ?> data-src="<?php echo esc_url( $smp3 ); ?>" data-t="<?php echo esc_attr( get_the_title() ); ?>" data-i="<?php echo esc_url( get_the_post_thumbnail_url( $pid, 'thumbnail' ) ); ?>"<?php endif; ?>>
 							<span class="ssh-cov"><img src="<?php echo esc_url( $img ); ?>" alt="<?php echo esc_attr( get_the_title() ); ?>" <?php $ssh_i = isset( $ssh_i ) ? $ssh_i + 1 : 0; echo $ssh_i < 2 ? 'loading="eager"' . ( 0 === $ssh_i ? ' fetchpriority="high"' : '' ) : 'loading="lazy"'; ?> decoding="async" width="560" height="560"><?php $ssh_rank++; $ssh_tier = (string) get_post_meta( $pid, '_ss_tier', true ); ?><?php if ( 'new' === $mode ) : ?><?php if ( $ssh_rank <= 3 ) : ?><em class="ssh-rk">New</em><?php endif; ?><?php else : ?><em class="ssh-rk">#<?php echo (int) $ssh_rank; ?></em><?php endif; ?><?php if ( 'best' === $ssh_tier || 'trending' === $ssh_tier ) : ?><em class="ssh-tier ssh-tier-<?php echo esc_attr( $ssh_tier ); ?>"><?php echo 'best' === $ssh_tier ? 'Best seller' : 'Trending'; ?></em><?php endif; ?></span>
 							<span class="ssh-meta"><span class="ssh-tt"><?php the_title(); ?></span><?php $price = ss_h3_price( $p ); if ( $price ) : ?><span class="ssh-pr"><?php echo $price; /* escaped in ss_h3_price */ ?></span><?php endif; ?></span>

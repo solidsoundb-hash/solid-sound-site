@@ -118,7 +118,7 @@ function ss_rk_home_catalog( $limit = 12 ) {
 		$meta = array_filter( array( $bpm ? $bpm . ' BPM' : '', $key ? 'Key ' . $key : '', $p->get_review_count() ? '★ ' . number_format( (float) $p->get_average_rating(), 1 ) : '' ) );
 		$img = get_the_post_thumbnail_url( $id, 'woocommerce_thumbnail' );
 		$txt = get_post_field( 'post_excerpt', $id ) . ' ' . get_post_field( 'post_content', $id );
-		$mp3 = preg_match( '#https?://[^\s"\'\]]+?\.mp3#i', $txt, $m ) ? $m[0] : '';
+		$mp3 = function_exists( 'ss_product_mp3' ) ? ss_product_mp3( $id, $txt ) : ( preg_match( '#https?://[^\s"\'\]]+?\.mp3#i', $txt, $m ) ? $m[0] : '' );
 		$tr = function_exists( 'ss_home_t' ) ? 'ss_home_t' : 'strval';
 		$badge = array( 'featured' => $tr( "Editor's pick" ), 'best' => $tr( 'Best seller' ), 'trending' => $tr( 'Trending' ) );
 		$out[] = array(
