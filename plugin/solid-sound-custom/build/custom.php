@@ -5046,7 +5046,7 @@ window.ssTrack=ev;
 /* consent banner click → update */
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.ss-cc button')){setTimeout(function(){var y=/(?:^|;\s*)ss_consent=yes/.test(document.cookie);gtag('consent','update',{analytics_storage:y?'granted':'denied',ad_storage:y?'granted':'denied',ad_user_data:y?'granted':'denied',ad_personalization:y?'granted':'denied'})},150)}},true);
 /* demo plays (SSP player) — once per track per page */
-var played={};function wrapSSP(){var S=window.SSP;if(!S||!S.play||S.__ssga)return!!(S&&S.__ssga);var o=S.play;S.play=function(t){try{var k=t&&(t.pid||t.src);if(k&&!played[k]){played[k]=1;ev('play_demo',{item_id:t.pid?String(t.pid):'',item_name:t.t||'',content_type:'audio_preview'});px('PlayDemo',{content_ids:t.pid?[String(t.pid)]:[],content_name:t.t||''},1)}}catch(e){}return o.apply(this,arguments)};S.__ssga=1;return true}
+var played={};function wrapSSP(){var S=window.SSP;if(!S||!S.play||S.__ssga)return!!(S&&S.__ssga);var o=S.play;S.play=function(t){try{var k=t&&(t.pid||t.src);if(k&&!played[k]){played[k]=1;ev('play_demo',{item_id:t.pid?String(t.pid):'',item_name:t.t||'',content_type:'audio_preview',place:window.ssPlace||''});/* 16.12 place: btn-analytics.php */px('PlayDemo',{content_ids:t.pid?[String(t.pid)]:[],content_name:t.t||''},1)}}catch(e){}return o.apply(this,arguments)};S.__ssga=1;return true}
 if(!wrapSSP()){var mo=null,chk=function(){if(wrapSSP()){if(mo)mo.disconnect();mo=null}};if(window.MutationObserver){mo=new MutationObserver(chk);mo.observe(document.documentElement,{childList:true,subtree:true})}document.addEventListener('DOMContentLoaded',chk);addEventListener('load',chk)}/* 09.12: MutationObserver until the player is wrapped, then disconnect — no interval timer */
 /* add to cart: AJAX buttons + single product form */
 document.addEventListener('DOMContentLoaded',function(){if(window.jQuery)jQuery(document.body).on('added_to_cart',function(e,f,h,b){var id=b&&b.data?String(b.data('product_id')||''):'';ev('add_to_cart',{currency:CUR,items:[{item_id:id}]})});
@@ -5795,6 +5795,7 @@ require_once __DIR__ . '/modules/forum-help.php';
 require_once __DIR__ . '/modules/free-hub.php';
 require_once __DIR__ . '/modules/get-heard.php'; /* 19.11 owner: «Get heard» + «Why Solid Sound» */
 require_once __DIR__ . '/modules/demo-level.php'; /* 16.12 owner: every demo plays at the same loudness (−9 LUFS) in the site players */
+require_once __DIR__ . '/modules/btn-analytics.php'; /* 16.12 owner: key button clicks → GA4 (with consent only) */
 require_once __DIR__ . '/modules/artists-mgr.php'; /* 16.12 owner: closed artists page for managers (Get heard + consent) */
 require_once __DIR__ . '/modules/wpsc-secret.php'; /* 22.11 owner: new WP Super Cache secret (old one leaked to the public repo), once */
 require_once __DIR__ . '/modules/currency.php'; /* 21.11 owner: store in EUR, each country its currency + switcher in the header */
