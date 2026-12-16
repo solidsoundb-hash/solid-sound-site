@@ -3,7 +3,7 @@
  * Spam-account removal tool for «Задачи» (owner 16.12.2026: «Создай такой инструмент что бы можно было удалять тебе самому при необходимости»).
  * How: set the option ss_user_del = 'go:2911,2913,...' (IDs). On the next request the accounts are deleted and the option becomes
  * 'done:<n>:<date>[:skip=ID:reason,...]'. One run at a time (lock), so parallel requests do not split the list.
- * NEVER deleted (skipped): ID 1, staff (ss_is_staff / manage_options / edit_others_posts), any role other than wcfm_vendor /
+ * NEVER deleted (skipped): our own accounts ID 1, 7 Test, 11 WavaChop (owner 16.12: «своих не трогаем»), staff (ss_is_staff / manage_options / edit_others_posts), any role other than wcfm_vendor /
  * customer / subscriber, accounts with orders, authors of a published product. Log: uploads/ss-logs/user-del.log.
  * Visitors cost nothing: one autoloaded option read.
  */
@@ -20,7 +20,7 @@ add_action( 'init', function () {
 	foreach ( array_slice( $ids, 0, 200 ) as $id ) {
 		$u = get_userdata( $id );
 		if ( ! $u ) { $skip[] = $id . ':gone'; continue; }
-		if ( $id === 1 || user_can( $u, 'manage_options' ) || user_can( $u, 'edit_others_posts' ) || ( function_exists( 'ss_is_staff' ) && ss_is_staff( $id ) ) ) { $skip[] = $id . ':staff'; continue; }
+		if ( in_array( $id, array( 1, 7, 11 ), true ) || user_can( $u, 'manage_options' ) || user_can( $u, 'edit_others_posts' ) || ( function_exists( 'ss_is_staff' ) && ss_is_staff( $id ) ) ) { $skip[] = $id . ':staff'; continue; }
 		if ( array_diff( (array) $u->roles, $ok_roles ) ) { $skip[] = $id . ':role'; continue; }
 		if ( function_exists( 'wc_get_orders' ) && wc_get_orders( array( 'customer_id' => $id, 'limit' => 1, 'return' => 'ids' ) ) ) { $skip[] = $id . ':orders'; continue; }
 		if ( get_posts( array( 'post_type' => 'product', 'author' => $id, 'post_status' => 'publish', 'numberposts' => 1, 'fields' => 'ids' ) ) ) { $skip[] = $id . ':product'; continue; }
