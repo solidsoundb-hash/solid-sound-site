@@ -358,6 +358,8 @@ return json_decode( <<<'SSES'
 "Playlist pitching — curators for your genre": "Pitching a playlists: curadores de tu género",
 "Plan my release": "Planificar mi lanzamiento",
 "You pay 50 % to start and the other 50 % only when you approve the result. Payments are accepted by card (Stripe) and PayPal. Prices are in EUR.": "Pagas el 50 % para empezar y el otro 50 % solo cuando apruebes el resultado. Aceptamos tarjeta (Stripe) y PayPal. Los precios están en EUR.",
+"You pay 50 % to start and the other 50 % only when you approve the result. Prices are in EUR.": "Pagas el 50 % para empezar y el otro 50 % solo cuando apruebes el resultado. Los precios están en EUR.",
+"✓ Prices in EUR": "✓ Precios en EUR",
 "Recording vocals at home before you send them to us?": "¿Grabas voces en casa antes de enviárnoslas?",
 "Read our guide: 3 mic rules for clean vocals →": "Lee nuestra guía: 3 reglas de micro para voces limpias →",
 "@start:Play ": "Reproducir: ",

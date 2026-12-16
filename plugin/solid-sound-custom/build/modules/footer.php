@@ -59,7 +59,7 @@ add_action( 'wp_footer', function () {
 		$h .= '<a href="' . esc_url( $s[2] ) . '" aria-label="' . esc_attr( $s[0] ) . '" style="color:' . $s[1] . '" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' . esc_attr( $s[3] ) . '"></path></svg></a>';
 	}
 	$h .= '</div><div class="legal"><span>© 2026 Solid Sound</span>';
-	$legal = array( array( 'Terms of Sale', $S . '/en/terms/' ), array( 'Privacy Policy', $S . '/privacy-policy/' ), array( 'Refund Policy', $S . '/refund_returns/' ), array( 'License Agreement', $S . '/license/' ), array( 'Legal Notice', $S . '/en/legal-notice/' ), array( 'Cancel an order', $S . '/cancel-order/' ) );
+	$legal = array( array( 'Terms of Sale', $S . '/en/terms/' ), array( 'Privacy Policy', $S . '/privacy-policy/' ), array( 'Refund Policy', $S . '/en/refund_returns/' ), array( 'License Agreement', $S . '/license/' ), array( 'Legal Notice', $S . '/en/legal-notice/' ), array( 'Cancel an order', $S . '/cancel-order/' ) );
 	/* 09.12 (Юрист, mono): on /ua/ the legal links go to the Ukrainian pages — only once each one is published (drafts keep the English link) */
 	if ( function_exists( 'pll_current_language' ) && 'ua' === pll_current_language() ) {
 		$ua = array( array( 'umovy-prodazhu', 'Публічна оферта' ), array( 'konfidentsiinist', 'Політика конфіденційності' ), array( 'povernennia', 'Повернення' ), array( 'litsenziia', 'Ліцензійна угода' ), array( 'pravova-informatsiia', 'Правова інформація' ), array( 'skasuvannia-zamovlennia', 'Скасувати замовлення' ) );

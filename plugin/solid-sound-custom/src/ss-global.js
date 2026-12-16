@@ -70,7 +70,7 @@ var NAV=[
   {t:'Services',i:'serv',h:L+'/services-prices/',sub:[['Services & Prices','tag',L+'/services-prices/'],['Mixing & Mastering Calculator','calc',S+'/studio-calculator/?s=mixing'],['Mastering Album Calculator','disc',S+'/studio-calculator/?s=mastering'],['Get your set heard','mic',L+'/get-heard/'],['Examples','wave',L+'/#examples'],['Reviews','chat',L+'/#reviews'],['How it works','layers',L+'/#dashboard']]},
   {t:'Wiki',i:'wiki',h:L+'/wiki/',sub:[['All guides','wiki',L+'/wiki/'],['Recording','mic',L+'/wiki/#recording'],['Studio Gear & Connections','knob',L+'/wiki/#gear'],['Mixing & Mastering','disc',L+'/wiki/#mixing'],['Ableton Live','layers',L+'/wiki/#producers'],['Promotion & DJ Gigs','wave',L+'/wiki/#promotion']]},  /* owner 02.12: wiki sections in the menu */
   {t:'Forum',i:'forum',h:L+'/forum/'},  /* owner 17.11: «Форум выведи в меню» */
-  {t:'FAQ',i:'faq',sub:[['Why Solid Sound','shield',L+'/why-solid-sound/'],['Common Questions','faq',L+'/faq/'],['Contact Us','mail',S+'/contacts'],['Terms of Sale','doc',L+'/terms/'],['Refund Policy','refund',S+'/refund_returns/'],['License Agreement','shield',S+'/license/'],['Privacy Policy','lock',S+'/privacy-policy/'],['Legal Notice','scale',L+'/legal-notice/']]},
+  {t:'FAQ',i:'faq',sub:[['Why Solid Sound','shield',L+'/why-solid-sound/'],['Common Questions','faq',L+'/faq/'],['Contact Us','mail',S+'/contacts'],['Terms of Sale','doc',L+'/terms/'],['Refund Policy','refund',L+'/refund_returns/'],['License Agreement','shield',S+'/license/'],['Privacy Policy','lock',S+'/privacy-policy/'],['Legal Notice','scale',L+'/legal-notice/']]},
   {t:'Free',i:'free',h:L+'/free/'},
   {t:'Sell',i:'sell',h:L+'/sell/'}
 ];

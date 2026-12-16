@@ -1,5 +1,13 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) exit;
+/* 16.12 (WavaChop's product on the home page had no ▶ and no waveform) the demo MP3 of a product: the first .mp3 link in its
+   excerpt / text (our own products) or, for creators' products from Add Product, the ACF preview field. */
+function ss_product_mp3( $id, $txt = null ) {
+	if ( null === $txt ) $txt = get_post_field( 'post_excerpt', $id ) . ' ' . get_post_field( 'post_content', $id );
+	if ( preg_match( '#https?://[^\s"\'\]]+?\.mp3#i', (string) $txt, $m ) ) return $m[0];
+	$f = (string) get_post_meta( $id, 'mp3_file_128kbps:_prewiev_for_play_on_site', true );
+	return ( '' !== $f && preg_match( '#https?://[^\s"\'\]]+?\.mp3#i', $f, $m ) ) ? $m[0] : '';
+}
 //Вывод рейтинга в звездах в каталог
 add_filter('woocommerce_product_get_rating_html', 'your_get_rating_html', 10, 2);
   function your_get_rating_html($rating_html, $rating) {
@@ -360,7 +368,7 @@ if ( ! function_exists( 'ss_rt_products' ) ) {
 			$sales = (int) get_post_meta( $id, 'total_sales', true );
 			$mp3 = '';
 			$txt = get_post_field( 'post_excerpt', $id ) . ' ' . get_post_field( 'post_content', $id );
-			if ( preg_match( '#https?://[^\s"\'\]]+?\.mp3#i', $txt, $m ) ) $mp3 = $m[0];
+			$mp3 = ss_product_mp3( $id, $txt );
 			$genre = '';
 			$g = get_the_terms( $id, 'product-genre' );
 			if ( $g && ! is_wp_error( $g ) ) $genre = $g[0]->name;
@@ -1037,8 +1045,8 @@ if ( ! function_exists( 'ss_trust_block' ) ) {
 		echo '<ul class="ss-trust">'
 			. '<li>Instant download after payment</li>'
 			/* royalty-free / license: shown once, in the green license box (modules/license.php) */
-			. '<li>Secure payment: card &amp; PayPal</li>'
-			. '<li><a href="' . esc_url( home_url( '/refund_returns/' ) ) . '">Refund policy</a> &middot; <a href="' . esc_url( home_url( '/contacts/' ) ) . '">Questions?</a></li>'
+			. '<li>Secure checkout</li>' /* 16.12: was «card & PayPal» — PayPal is off; methods are shown at checkout (FAQ) */
+			. '<li><a href="' . esc_url( home_url( '/en/refund_returns/' ) ) . '">Refund policy</a> &middot; <a href="' . esc_url( home_url( '/contacts/' ) ) . '">Questions?</a></li>'
 			. '</ul>';
 	}
 	add_action( 'woocommerce_after_add_to_cart_form', 'ss_trust_block' );
@@ -1061,7 +1069,7 @@ window.ssFbLoad=function(){if(window.ssFbLoaded)return;window.ssFbLoaded=1;var t
 window.ssConsentRun=function(){if(window.ssConsentRan)return;window.ssConsentRan=1;[].forEach.call(document.querySelectorAll('script[type="text/plain"][data-ss-consent]'),function(o){var s=document.createElement('script');for(var i=0;i<o.attributes.length;i++){var a=o.attributes[i];if(a.name!=='type'&&a.name!=='data-ss-consent')s.setAttribute(a.name,a.value)}if(!o.src)s.text=o.text;o.parentNode.replaceChild(s,o)})};
 (function(){var c=(document.cookie.match(/(?:^|;\s*)ss_consent=(yes|no)/)||[])[1];window.ssConsent=c||'';if(c==='yes'){window.ssFbLoad();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',window.ssConsentRun);else window.ssConsentRun()}else fbq('consent','revoke');})();
 </script>
-<?php ss_asset('css-l1054'); ?>
+<?php ss_asset('css-l1062'); ?>
 		<?php
 	}
 	add_action( 'wp_head', 'ss_consent_head', -1000 );
@@ -1080,7 +1088,7 @@ window.ssConsentRun=function(){if(window.ssConsentRan)return;window.ssConsentRan
 <p><span class="ss-cc-l"><?php echo $t( 'We use essential cookies to run this site (cart, login, checkout). With your permission we also use marketing cookies (Meta Pixel) to measure and improve our ads.' ); ?></span><span class="ss-cc-s"><?php echo $t( 'Essential cookies run the cart and login; Meta Pixel for ads only if you allow.' ); ?></span><?php if ( $pp ) : ?> <a href="<?php echo esc_url( $pp ); ?>"><?php echo $t( 'Privacy Policy' ); ?></a><?php endif; ?></p>
 <div class="ss-cc-row"><button type="button" class="ss-cc-no"><span class="ss-cc-l"><?php echo $t( 'Reject non-essential' ); ?></span><span class="ss-cc-s"><?php echo $t( 'Reject' ); ?></span></button><button type="button" class="ss-cc-yes"><span class="ss-cc-l"><?php echo $t( 'Accept all' ); ?></span><span class="ss-cc-s"><?php echo $t( 'Accept' ); ?></span></button></div>
 </div>
-<?php ss_asset('js-l1096'); ?>
+<?php ss_asset('js-l1104'); ?>
 		<?php
 	}
 	add_action( 'wp_footer', 'ss_consent_footer', 5 );
@@ -1344,7 +1352,7 @@ function ss_sell_page() {
 	ob_start();
 	?>
 <div class="sssell">
-<?php ss_asset('css-l1541'); ?>
+<?php ss_asset('css-l1549'); ?>
 
 <section class="sssell-hero">
 	<span class="sssell-kick">For everyone who makes sound</span>
@@ -1763,7 +1771,7 @@ if ( ! function_exists( 'ss_wd_is_page' ) ) {
 /* 15.11.2026 owner review: clearer stat labels for producers; no empty sales chart (its axis went below zero) */
 add_action( 'wp_footer', function () {
 	if ( ! function_exists( 'ss_wd_is_page' ) || ! ss_wd_is_page() ) return; ?>
-<?php ss_asset('js-l2261'); ?>
+<?php ss_asset('js-l2269'); ?>
 <?php }, 40 );
 
 /* ═══ Solid Sound — 14.10.2026: "Add Product" inside the WCFM dashboard (WeMake-style) ═══ */
@@ -1800,7 +1808,7 @@ if ( ! function_exists( 'ss_menu_order_js' ) ) {
 #wcfm_menu .wcfm_menu_items a.wcfm_menu_item:hover{box-shadow:none}
 #wcfm_menu .wcfm_menu_items.ss-soon a.wcfm_menu_item{opacity:.55}
 </style>
-<?php ss_asset('js-l2298'); ?>
+<?php ss_asset('js-l2306'); ?>
 	<?php }
 	add_action( 'wp_footer', 'ss_menu_order_js', 40 );
 }
@@ -2442,7 +2450,7 @@ if ( ! function_exists( 'ss_ui_dict2' ) ) {
 "Buy":{"ua":"Купити","de":"Kaufen","fr":"Acheter","pt":"Comprar"},
 "Royalty-free –":{"ua":"Без роялті –","de":"Lizenzfrei –","fr":"Libre de droits –","pt":"Livre de royalties –"},
 "license terms":{"ua":"умови ліцензії","de":"Lizenzbedingungen","fr":"conditions de licence","pt":"termos da licença"},
-"Secure payment: card & PayPal":{"ua":"Безпечна оплата: картка та PayPal","de":"Sichere Zahlung: Karte & PayPal","fr":"Paiement sécurisé : carte & PayPal","pt":"Pagamento seguro: cartão e PayPal"},
+"Secure checkout":{"ua":"Безпечна оплата","de":"Sicherer Checkout","fr":"Paiement sécurisé","pt":"Pagamento seguro"},
 "Refund policy":{"ua":"Повернення коштів","de":"Rückerstattung","fr":"Remboursement","pt":"Reembolsos"},
 "Questions?":{"ua":"Питання?","de":"Fragen?","fr":"Des questions ?","pt":"Dúvidas?"},
 "Category:":{"ua":"Категорія:","de":"Kategorie:","fr":"Catégorie :","pt":"Categoria:"},
@@ -3220,7 +3228,7 @@ if ( ! function_exists( 'ss_pd_t' ) ) {
 		foreach ( $qs as $n ) {
 			$a = ss_pd_t( 'a' . $n );
 			if ( 1 === $n ) $a .= ' <a href="' . esc_url( home_url( '/license/' ) ) . '">→</a>';
-			if ( 5 === $n ) $a .= ' <a href="' . esc_url( home_url( '/refund_returns/' ) ) . '" aria-label="Refund policy">→</a>';
+			if ( 5 === $n ) $a .= ' <a href="' . esc_url( home_url( '/en/refund_returns/' ) ) . '" aria-label="Refund policy">→</a>';
 			echo '<details><summary>' . esc_html( ss_pd_t( 'q' . $n ) ) . '</summary><p>' . wp_kses_post( $a ) . '</p></details>';
 		}
 		echo '</section>';
@@ -3533,7 +3541,7 @@ if ( ! defined( 'SS_PD3' ) ) {
 		foreach ( $qs as $i => $n ) {
 			$a = ss_pd_t( 'a' . $n );
 			if ( 6 === $n ) $a .= ' <a href="' . esc_url( home_url( '/license/' ) ) . '">' . esc_html( ss_pd3_t( 'license' ) ) . ' →</a>';
-			if ( 5 === $n ) $a .= ' <a href="' . esc_url( home_url( '/refund_returns/' ) ) . '" aria-label="Refund policy">→</a>';
+			if ( 5 === $n ) $a .= ' <a href="' . esc_url( home_url( '/en/refund_returns/' ) ) . '" aria-label="Refund policy">→</a>';
 			echo '<details><summary><b>' . sprintf( '%02d', $i + 1 ) . '</b>' . esc_html( ss_pd_t( 'q' . $n ) ) . '<i></i></summary><p>' . wp_kses_post( $a ) . '</p></details>';
 		}
 		echo '</div></section>';
@@ -3961,7 +3969,7 @@ if ( ! function_exists( 'ss_h3_t' ) ) {
 						$img = get_the_post_thumbnail_url( $pid, 'woocommerce_single' );
 						$fmts = wp_get_post_terms( $pid, 'product-format', array( 'fields' => 'slugs' ) ); $fmt = '';
 						if ( ! is_wp_error( $fmts ) ) foreach ( array( 'templates', 'presets', 'music' ) as $f ) if ( in_array( $f, $fmts, true ) ) { $fmt = $f; break; } ?>
-						<?php $smp3 = ''; $stxt = get_post_field( 'post_excerpt', $pid ) . ' ' . get_post_field( 'post_content', $pid ); if ( preg_match( '#https?://[^\s"\'\]]+?\.mp3#i', $stxt, $smm ) ) $smp3 = $smm[0]; ?>
+						<?php $smp3 = ss_product_mp3( $pid ); ?>
 						<a class="ssh-card direct-link post-<?php echo (int) $pid; ?>" href="<?php the_permalink(); ?>" title="<?php echo esc_attr( get_the_title() ); ?>" data-pid="<?php echo (int) $pid; ?>"<?php if ( $smp3 ) : ?> data-src="<?php echo esc_url( $smp3 ); ?>" data-t="<?php echo esc_attr( get_the_title() ); ?>" data-i="<?php echo esc_url( get_the_post_thumbnail_url( $pid, 'thumbnail' ) ); ?>"<?php endif; ?>>
 							<span class="ssh-cov"><img src="<?php echo esc_url( $img ); ?>" alt="<?php echo esc_attr( get_the_title() ); ?>" <?php $ssh_i = isset( $ssh_i ) ? $ssh_i + 1 : 0; echo $ssh_i < 2 ? 'loading="eager"' . ( 0 === $ssh_i ? ' fetchpriority="high"' : '' ) : 'loading="lazy"'; ?> decoding="async" width="560" height="560"><?php $ssh_rank++; $ssh_tier = (string) get_post_meta( $pid, '_ss_tier', true ); ?><?php if ( 'new' === $mode ) : ?><?php if ( $ssh_rank <= 3 ) : ?><em class="ssh-rk">New</em><?php endif; ?><?php else : ?><em class="ssh-rk">#<?php echo (int) $ssh_rank; ?></em><?php endif; ?><?php if ( 'best' === $ssh_tier || 'trending' === $ssh_tier ) : ?><em class="ssh-tier ssh-tier-<?php echo esc_attr( $ssh_tier ); ?>"><?php echo 'best' === $ssh_tier ? 'Best seller' : 'Trending'; ?></em><?php endif; ?></span>
 							<span class="ssh-meta"><span class="ssh-tt"><?php the_title(); ?></span><?php $price = ss_h3_price( $p ); if ( $price ) : ?><span class="ssh-pr"><?php echo $price; /* escaped in ss_h3_price */ ?></span><?php endif; ?></span>
@@ -3977,7 +3985,7 @@ if ( ! function_exists( 'ss_h3_t' ) ) {
 	</div>
 </div></section>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&display=swap" media="print" onload="this.media='all'">
-<?php ss_asset('js-l4847'); ?>
+<?php ss_asset('js-l4855'); ?>
 <?php ss_asset('ssh-css'); ?>
 <?php ss_asset('ssh-js'); ?>
 <?php
@@ -4092,9 +4100,9 @@ if ( ! function_exists( 'ss_bot_texts' ) ) {
 				'free'    => array( 'Free packs', 'Free Ableton templates, presets and samples are in the Free zone. Sign up once with your name and email — and download instantly.', array( 'Open the Free zone', $U['free'] ) ),
 				'license' => array( 'License', 'Templates are royalty-free: you can use the samples, presets, racks and processing in your own commercial tracks.<br>To release a track built on a template, change all the main melodies — drums, structure, effects and presets can stay.', array( 'Read the license', $U['lic'] ) ),
 				'download'=> array( 'Download problem', 'After payment your download links are in the order email and in <b>My account → Downloads</b>. Please check the spam folder too.<br>Still no file? Leave your question below and we’ll fix it.', array( 'My downloads', $U['dl'] ) ),
-				'tech'    => array( 'Template sounds wrong / plugin missing', '• Live can’t find Serum, Sylenth1 or Massive: install or activate the <b>VST</b> version and enable the VST folder in Live’s preferences (File/Folder).<br>• Sounds different from the preview: update the synths to the latest version or load the presets manually — they’re in a separate folder in the zip.', array( 'More answers in FAQ', $U['faq'] ) ),
-				'payment' => array( 'Payment methods', 'We accept Visa, Mastercard, Apple Pay, Google Pay and PayPal. Payments are processed securely by Stripe (WooPayments) and PayPal.', null ),
-				'refund'  => array( 'Refunds', 'Templates and presets are digital downloads, so they can’t be refunded once downloaded. Please check the tech specs before buying. If a file is broken, write to us and we’ll sort it out.', array( 'Refund policy', $U['ref'] ) ),
+				'tech'    => array( 'Template sounds wrong / plugin missing', '• Our own templates use only Ableton’s built-in devices — no extra synths needed.<br>• Check the Live version in Tech specs: older versions of Live can’t open projects saved in newer ones.<br>• A product from another creator needs a plugin you don’t have? Write to us after your purchase — we’ll bounce the synth tracks to audio so it sounds like the demo.', array( 'More answers in FAQ', $U['faq'] ) ),
+				'payment' => array( 'Payment methods', 'Prices are in euros (EUR). The available payment methods are shown at checkout.', null ), /* 16.12: as /en/faq/ — no promises about payment */
+				'refund'  => array( 'Refunds', 'Digital downloads can’t be returned once delivered. If a file is damaged, incomplete, doesn’t match its description or didn’t arrive, write to us within 30 days — we’ll fix it, replace it or refund you. Studio services: cancel within 14 days.', array( 'Refund policy', $U['ref'] ) ),
 			),
 		);
 		/* ---------- UA ---------- */
@@ -4116,9 +4124,9 @@ if ( ! function_exists( 'ss_bot_texts' ) ) {
 				'free'    => array( 'Безкоштовні паки', 'Безкоштовні шаблони Ableton, пресети й семпли — у Free zone. Один раз вкажіть ім’я та email — і завантажуйте одразу.', array( 'Відкрити Free zone', $U['free'] ) ),
 				'license' => array( 'Ліцензія', 'Шаблони royalty-free: семпли, пресети, ракі та обробку можна використовувати у власних комерційних треках.<br>Щоб випустити трек на основі шаблону, змініть усі головні мелодії — барабани, структуру, ефекти й пресети можна лишити.', array( 'Читати ліцензію', $U['lic'] ) ),
 				'download'=> array( 'Проблема із завантаженням', 'Після оплати посилання на файли є в листі із замовленням і в <b>Мій акаунт → Завантаження</b>. Перевірте також папку «Спам».<br>Файлу все одно немає? Залиште запитання нижче — розберемося.', array( 'Мої завантаження', $U['dl'] ) ),
-				'tech'    => array( 'Шаблон звучить не так / немає плагіна', '• Live не бачить Serum, Sylenth1 чи Massive: встановіть або активуйте <b>VST</b>-версію та увімкніть папку VST у налаштуваннях Live (File/Folder).<br>• Звучить інакше, ніж у прев’ю: оновіть синтезатори до останньої версії або завантажте пресети вручну — вони в окремій папці в архіві.', array( 'Більше відповідей у FAQ', $U['faq'] ) ),
-				'payment' => array( 'Способи оплати', 'Приймаємо Visa, Mastercard, Apple Pay, Google Pay і PayPal. Платежі безпечно обробляють Stripe (WooPayments) і PayPal.', null ),
-				'refund'  => array( 'Повернення коштів', 'Шаблони й пресети — цифрові товари, тож після завантаження кошти не повертаються. Перевіряйте технічні вимоги перед покупкою. Якщо файл пошкоджений — напишіть нам, ми все виправимо.', array( 'Політика повернення', $U['ref'] ) ),
+				'tech'    => array( 'Шаблон звучить не так / немає плагіна', '• Наші власні шаблони зроблені лише на вбудованих пристроях Ableton — сторонні синтезатори не потрібні.<br>• Перевірте версію Live у Tech specs: старіша версія Live не відкриє проєкт, збережений у новішій.<br>• Товару іншого автора потрібен плагін, якого у вас немає? Напишіть нам після покупки — ми перетворимо синтезаторні доріжки на аудіо, щоб звучало як у демо.', array( 'Більше відповідей у FAQ', $U['faq'] ) ),
+				'payment' => array( 'Способи оплати', 'Ціни в євро (EUR). Доступні способи оплати показані під час оформлення замовлення.', null ),
+				'refund'  => array( 'Повернення коштів', 'Цифрові файли після доставки повернути не можна. Якщо файл пошкоджений, неповний, не відповідає опису або не надійшов — напишіть нам протягом 30 днів: ми виправимо, замінимо або повернемо гроші. Послуги студії: скасування протягом 14 днів.', array( 'Політика повернення', $U['ref'] ) ),
 			),
 		);
 		/* ---------- DE ---------- */
@@ -4140,9 +4148,9 @@ if ( ! function_exists( 'ss_bot_texts' ) ) {
 				'free'    => array( 'Kostenlose Packs', 'Kostenlose Ableton-Templates, Presets und Samples findest du in der Free Zone. Einmal mit Name und E-Mail anmelden — und sofort herunterladen.', array( 'Zur Free Zone', $U['free'] ) ),
 				'license' => array( 'Lizenz', 'Templates sind lizenzfrei: Samples, Presets, Racks und Processing darfst du in eigenen kommerziellen Tracks nutzen.<br>Um einen Track auf Basis eines Templates zu veröffentlichen, ändere alle Hauptmelodien — Drums, Struktur, Effekte und Presets dürfen bleiben.', array( 'Lizenz lesen', $U['lic'] ) ),
 				'download'=> array( 'Download-Problem', 'Nach der Zahlung findest du die Download-Links in der Bestell-E-Mail und unter <b>Mein Konto → Downloads</b>. Schau auch im Spam-Ordner nach.<br>Immer noch keine Datei? Hinterlasse unten deine Frage — wir lösen das.', array( 'Meine Downloads', $U['dl'] ) ),
-				'tech'    => array( 'Template klingt falsch / Plugin fehlt', '• Live findet Serum, Sylenth1 oder Massive nicht: installiere oder aktiviere die <b>VST</b>-Version und aktiviere den VST-Ordner in Lives Einstellungen (File/Folder).<br>• Klingt anders als die Vorschau: aktualisiere die Synths oder lade die Presets manuell — sie liegen in einem eigenen Ordner im Zip.', array( 'Mehr im FAQ', $U['faq'] ) ),
-				'payment' => array( 'Zahlungsmethoden', 'Wir akzeptieren Visa, Mastercard, Apple Pay, Google Pay und PayPal. Die Zahlungen werden sicher über Stripe (WooPayments) und PayPal abgewickelt.', null ),
-				'refund'  => array( 'Rückerstattung', 'Templates und Presets sind digitale Downloads und können nach dem Download nicht erstattet werden. Bitte prüfe vor dem Kauf die technischen Anforderungen. Ist eine Datei defekt, schreib uns — wir kümmern uns darum.', array( 'Rückerstattungsrichtlinie', $U['ref'] ) ),
+				'tech'    => array( 'Template klingt falsch / Plugin fehlt', '• Unsere eigenen Templates nutzen nur Abletons eingebaute Devices — keine zusätzlichen Synths nötig.<br>• Prüfe die Live-Version in den Tech specs: Ältere Live-Versionen öffnen keine Projekte, die in neueren gespeichert wurden.<br>• Ein Produkt eines anderen Creators braucht ein Plugin, das du nicht hast? Schreib uns nach dem Kauf — wir bouncen die Synth-Spuren zu Audio, damit es wie die Demo klingt.', array( 'Mehr im FAQ', $U['faq'] ) ),
+				'payment' => array( 'Zahlungsmethoden', 'Die Preise sind in Euro (EUR). Die verfügbaren Zahlungsarten siehst du an der Kasse.', null ),
+				'refund'  => array( 'Rückerstattung', 'Digitale Downloads können nach der Lieferung nicht zurückgegeben werden. Ist eine Datei beschädigt, unvollständig, entspricht nicht der Beschreibung oder ist nicht angekommen, schreib uns innerhalb von 30 Tagen — wir reparieren sie, ersetzen sie oder erstatten dir das Geld. Studio-Services: Stornierung innerhalb von 14 Tagen.', array( 'Rückerstattungsrichtlinie', $U['ref'] ) ),
 			),
 		);
 		/* ---------- FR ---------- */
@@ -4164,9 +4172,9 @@ if ( ! function_exists( 'ss_bot_texts' ) ) {
 				'free'    => array( 'Packs gratuits', 'Templates Ableton, presets et samples gratuits dans la Free zone. Inscris-toi une fois avec ton nom et ton e-mail — et télécharge tout de suite.', array( 'Ouvrir la Free zone', $U['free'] ) ),
 				'license' => array( 'Licence', 'Les templates sont libres de droits : tu peux utiliser les samples, presets, racks et traitements dans tes propres morceaux commerciaux.<br>Pour sortir un morceau basé sur un template, change toutes les mélodies principales — batterie, structure, effets et presets peuvent rester.', array( 'Lire la licence', $U['lic'] ) ),
 				'download'=> array( 'Problème de téléchargement', 'Après le paiement, les liens sont dans l’e-mail de commande et dans <b>Mon compte → Téléchargements</b>. Vérifie aussi les spams.<br>Toujours rien ? Laisse ta question ci-dessous, on règle ça.', array( 'Mes téléchargements', $U['dl'] ) ),
-				'tech'    => array( 'Le template sonne mal / plugin manquant', '• Live ne trouve pas Serum, Sylenth1 ou Massive : installe ou active la version <b>VST</b> et active le dossier VST dans les préférences de Live (File/Folder).<br>• Le son diffère de l’aperçu : mets les synthés à jour ou charge les presets à la main — ils sont dans un dossier séparé du zip.', array( 'Plus de réponses (FAQ)', $U['faq'] ) ),
-				'payment' => array( 'Moyens de paiement', 'Nous acceptons Visa, Mastercard, Apple Pay, Google Pay et PayPal. Les paiements sont traités en toute sécurité par Stripe (WooPayments) et PayPal.', null ),
-				'refund'  => array( 'Remboursements', 'Les templates et presets sont des téléchargements numériques : ils ne sont pas remboursables une fois téléchargés. Vérifie la configuration requise avant l’achat. Si un fichier est défectueux, écris-nous et on s’en occupe.', array( 'Politique de remboursement', $U['ref'] ) ),
+				'tech'    => array( 'Le template sonne mal / plugin manquant', '• Nos propres templates n’utilisent que les devices intégrés d’Ableton — aucun synthé en plus.<br>• Vérifie la version de Live dans les Tech specs : une version plus ancienne ne peut pas ouvrir un projet enregistré dans une plus récente.<br>• Un produit d’un autre créateur demande un plugin que tu n’as pas ? Écris-nous après l’achat — nous convertirons les pistes de synthé en audio pour qu’il sonne comme la démo.', array( 'Plus de réponses (FAQ)', $U['faq'] ) ),
+				'payment' => array( 'Moyens de paiement', 'Les prix sont en euros (EUR). Les moyens de paiement disponibles sont affichés au moment du paiement.', null ),
+				'refund'  => array( 'Remboursements', 'Les téléchargements numériques ne peuvent pas être retournés une fois livrés. Si un fichier est endommagé, incomplet, ne correspond pas à sa description ou n’est pas arrivé, écris-nous sous 30 jours : nous le réparons, le remplaçons ou te remboursons. Services studio : annulation sous 14 jours.', array( 'Politique de remboursement', $U['ref'] ) ),
 			),
 		);
 		/* ---------- PT ---------- */
@@ -4188,9 +4196,9 @@ if ( ! function_exists( 'ss_bot_texts' ) ) {
 				'free'    => array( 'Packs grátis', 'Templates Ableton, presets e samples grátis estão na Free zone. Cadastre-se uma vez com nome e e-mail — e baixe na hora.', array( 'Abrir a Free zone', $U['free'] ) ),
 				'license' => array( 'Licença', 'Os templates são livres de royalties: você pode usar samples, presets, racks e processamento nas suas faixas comerciais.<br>Para lançar uma faixa feita a partir de um template, mude todas as melodias principais — bateria, estrutura, efeitos e presets podem ficar.', array( 'Ler a licença', $U['lic'] ) ),
 				'download'=> array( 'Problema com download', 'Após o pagamento, os links estão no e-mail do pedido e em <b>Minha conta → Downloads</b>. Confira também a pasta de spam.<br>Ainda sem o arquivo? Deixe sua pergunta abaixo e resolvemos.', array( 'Meus downloads', $U['dl'] ) ),
-				'tech'    => array( 'Template soa diferente / falta plugin', '• O Live não encontra Serum, Sylenth1 ou Massive: instale ou ative a versão <b>VST</b> e ative a pasta VST nas preferências do Live (File/Folder).<br>• Soa diferente da prévia: atualize os sintetizadores ou carregue os presets manualmente — estão numa pasta separada no zip.', array( 'Mais respostas no FAQ', $U['faq'] ) ),
-				'payment' => array( 'Formas de pagamento', 'Aceitamos Visa, Mastercard, Apple Pay, Google Pay e PayPal. Os pagamentos são processados com segurança pela Stripe (WooPayments) e PayPal.', null ),
-				'refund'  => array( 'Reembolsos', 'Templates e presets são downloads digitais, por isso não são reembolsáveis após o download. Confira os requisitos técnicos antes de comprar. Se um arquivo estiver com defeito, escreva para nós e resolvemos.', array( 'Política de reembolso', $U['ref'] ) ),
+				'tech'    => array( 'Template soa diferente / falta plugin', '• Os nossos templates usam só os dispositivos nativos do Ableton — não precisa de sintetizadores extra.<br>• Confira a versão do Live nas Tech specs: versões mais antigas do Live não abrem projetos guardados em versões mais novas.<br>• Um produto de outro criador precisa de um plugin que não tem? Escreva-nos depois da compra — convertemos as faixas de sintetizador em áudio para soar como a demo.', array( 'Mais respostas no FAQ', $U['faq'] ) ),
+				'payment' => array( 'Formas de pagamento', 'Os preços estão em euros (EUR). Os métodos de pagamento disponíveis aparecem no checkout.', null ),
+				'refund'  => array( 'Reembolsos', 'Downloads digitais não podem ser devolvidos depois de entregues. Se um arquivo estiver danificado, incompleto, não corresponder à descrição ou não tiver chegado, escreva para nós em até 30 dias: corrigimos, substituímos ou devolvemos o dinheiro. Serviços de estúdio: cancelamento em até 14 dias.', array( 'Política de reembolso', $U['ref'] ) ),
 			),
 		);
 		return $T;
@@ -4670,7 +4678,7 @@ if ( ! function_exists( 'ss_fb_t' ) ) {
 		<div class="ssfb-wide ssfb-msg" role="status" aria-live="polite"></div>
 	</form>
 </div></section>
-<?php ss_asset('css-l5936'); ?>
+<?php ss_asset('css-l5944'); ?>
 <script>
 (function(){var root=document.getElementById('ss-fb');if(!root||root.dataset.on)return;root.dataset.on=1;var f=root.querySelector('form'),msg=f.querySelector('.ssfb-msg'),t0=Date.now();
 var T=<?php echo wp_json_encode( array( 'ok' => $T['ok'], 'err' => $T['err'], 'fail' => $T['fail'] ) ); ?>;
@@ -5250,7 +5258,7 @@ if ( ! function_exists( 'ss_free_follow_html' ) ) {
 <div class="ssfw"><div class="ssfw-t"><b><?php echo esc_html( $t[0] ); ?></b><span><?php echo esc_html( $t[1] ); ?></span></div><div class="ssfw-b">
 <a class="ssfw-ig" href="<?php echo esc_url( $ig ); ?>" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><?php echo esc_html( $t[2] ); ?></a>
 <a class="ssfw-yt" href="<?php echo esc_url( $yt ); ?>" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none"/></svg><?php echo esc_html( $t[3] ); ?></a></div></div>
-<?php ss_asset('css-l6553'); ?>
+<?php ss_asset('css-l6561'); ?>
 		<?php
 		return ob_get_clean();
 	}
@@ -5494,8 +5502,8 @@ if ( ! function_exists( 'ss_esit_map' ) ) {
 			'Studio services (all prices in EUR):' => array( 'Servicios de estudio (precios en EUR):', 'Servizi di studio (prezzi in EUR):' ),
 			'Send us your demo and get free professional feedback: what to fix in the arrangement, mix and master.' => array( 'Envíanos tu demo y recibe feedback profesional gratis: qué mejorar en arreglo, mezcla y master.', 'Mandaci la tua demo e ricevi un feedback professionale gratuito: cosa migliorare in arrangiamento, mix e master.' ),
 			'Free Ableton templates, presets and samples are in the Free zone. Sign up once with your name and email — and download instantly.' => array( 'Las plantillas, presets y samples gratis están en la Zona gratuita. Regístrate una vez con nombre y email y descarga al instante.', 'Template, preset e campioni gratuiti sono nella Zona gratuita. Registrati una volta con nome ed email e scarica subito.' ),
-			'We accept Visa, Mastercard, Apple Pay, Google Pay and PayPal. Payments are processed securely by Stripe (WooPayments) and PayPal.' => array( 'Aceptamos Visa, Mastercard, Apple Pay, Google Pay y PayPal. Los pagos se procesan de forma segura con Stripe (WooPayments) y PayPal.', 'Accettiamo Visa, Mastercard, Apple Pay, Google Pay e PayPal. I pagamenti sono gestiti in modo sicuro da Stripe (WooPayments) e PayPal.' ),
-			'Templates and presets are digital downloads, so they can’t be refunded once downloaded. Please check the tech specs before buying. If a file is broken, write to us and we’ll sort it out.' => array( 'Las plantillas y presets son descargas digitales, por lo que no se reembolsan una vez descargados. Revisa las especificaciones técnicas antes de comprar. Si un archivo está dañado, escríbenos y lo resolvemos.', 'Template e preset sono download digitali, quindi non sono rimborsabili dopo il download. Controlla i requisiti tecnici prima dell’acquisto. Se un file è danneggiato, scrivici e lo risolviamo.' ),
+			'Prices are in euros (EUR). The available payment methods are shown at checkout.' => array( 'Los precios están en euros (EUR). Los métodos de pago disponibles se muestran al pagar.', 'I prezzi sono in euro (EUR). I metodi di pagamento disponibili sono indicati al checkout.' ),
+			'Digital downloads can’t be returned once delivered. If a file is damaged, incomplete, doesn’t match its description or didn’t arrive, write to us within 30 days — we’ll fix it, replace it or refund you. Studio services: cancel within 14 days.' => array( 'Las descargas digitales no se pueden devolver una vez entregadas. Si un archivo está dañado, incompleto, no coincide con su descripción o no te llegó, escríbenos en un plazo de 30 días: lo arreglamos, lo sustituimos o te devolvemos el dinero. Servicios de estudio: cancelación en 14 días.', 'I download digitali non si possono restituire dopo la consegna. Se un file è danneggiato, incompleto, non corrisponde alla descrizione o non ti è arrivato, scrivici entro 30 giorni: lo sistemiamo, lo sostituiamo o ti rimborsiamo. Servizi di studio: annullamento entro 14 giorni.' ),
 		);
 		/* single words: only as whole element text */
 		$W = array(
@@ -5638,7 +5646,7 @@ if ( ! function_exists( 'ss_wd_cart_types' ) ) {
 		$legal = home_url( '/legal-notice/' );
 		?>
 <script>(function(){
-var PRIV=<?php echo wp_json_encode( esc_url( $priv ) ); ?>,TERMS=<?php echo wp_json_encode( esc_url( $terms ) ); ?>,LEGAL=<?php echo wp_json_encode( esc_url( $legal ) ); ?>,LIC=<?php echo wp_json_encode( esc_url( home_url( '/license/' ) ) ); ?>,REF=<?php echo wp_json_encode( esc_url( home_url( '/refund_returns/' ) ) ); ?>;
+var PRIV=<?php echo wp_json_encode( esc_url( $priv ) ); ?>,TERMS=<?php echo wp_json_encode( esc_url( $terms ) ); ?>,LEGAL=<?php echo wp_json_encode( esc_url( $legal ) ); ?>,LIC=<?php echo wp_json_encode( esc_url( home_url( '/license/' ) ) ); ?>,REF=<?php echo wp_json_encode( esc_url( home_url( '/en/refund_returns/' ) ) ); ?>;
 function forms(){document.querySelectorAll('form').forEach(function(f){
 if(f.dataset.ssPriv)return;
 if(!f.querySelector('input[type=email],input[name*=email]'))return;
