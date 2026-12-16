@@ -265,7 +265,7 @@ var wmP={};function wmOn(){var c=document.getElementById('ss-wm-on');return !!WM
 function wmVoice(sr){return wmP[sr]||(wmP[sr]=fetch(WMURL).then(function(r){return r.arrayBuffer()}).then(function(ab){var C=window.AudioContext||window.webkitAudioContext,ctx;try{ctx=new C({sampleRate:sr})}catch(e){ctx=new C()}return ctx.decodeAudioData(ab).then(function(b){ctx.close&&ctx.close();
  var v=b.getChannelData(0),k=b.sampleRate/sr;if(k===1)return v;var o=new Float32Array(Math.floor(v.length/k));for(var i=0;i<o.length;i++)o[i]=v[Math.floor(i*k)];return o})}).catch(function(){wmP[sr]=null;return null}))}
 function wmAt(v,t,sr){if(!v)return null;var k=t-5*sr;if(k<0)return null;var i=k%(20*sr);return i<v.length?v[i]:null}
-function encMp3(lj,v,sr,n,get){var enc=new lj.Mp3Encoder(2,sr,192),out=[],B=1152,l=new Int16Array(B),r=new Int16Array(B),lr=[0,0];
+function encMp3(lj,v,sr,n,get,kb){var enc=new lj.Mp3Encoder(2,sr,kb||192),out=[],B=1152,l=new Int16Array(B),r=new Int16Array(B),lr=[0,0];
  for(var p=0;p<n;p+=B){var m=Math.min(B,n-p);if(m<B){l=new Int16Array(m);r=new Int16Array(m)}for(var j=0;j<m;j++){var t=p+j;get(t,lr);var w=wmAt(v,t,sr);if(w!==null){lr[0]=lr[0]*0.85+w*0.9;lr[1]=lr[1]*0.85+w*0.9}l[j]=Math.max(-32768,Math.min(32767,lr[0]*32767));r[j]=Math.max(-32768,Math.min(32767,lr[1]*32767))}var mp=enc.encodeBuffer(l,r);if(mp.length)out.push(new Uint8Array(mp))}
  var end=enc.flush();if(end.length)out.push(new Uint8Array(end));return out}
 /* 16.12 (owner: «демка создавалась автоматом и показывалась там, где нужно») the waveform of the demo is drawn here, in the
@@ -275,32 +275,21 @@ function demoPeaks(n,get,d){var A='0123456789abcdefghijklmnopqrstuvwxyz',N=200,s
  for(var i=0;i<N;i++){var s=0,c=0,b=Math.floor(i*step),e=Math.floor((i+1)*step);for(var j=b;j<e;j+=4){get(j,lr);s+=lr[0]*lr[0]+lr[1]*lr[1];c+=2}var v=c?Math.sqrt(s/c):0;r.push(v);if(v>mx)mx=v}
  var w=r.map(function(v){return A[Math.max(1,Math.round(Math.max(0,Math.min(1,Math.pow(v/(mx||1),1.6)))*35))]}).join('');
  [['ss_peaks',w],['ss_pdur',String(Math.round(d*10)/10)]].forEach(function(x){var h=form.querySelector('input[name='+x[0]+']');if(!h){h=document.createElement('input');h.type='hidden';h.name=x[0];form.appendChild(h)}h.value=x[1]})}
-/* an MP3 demo the creator made: the whole file gets the watermark (same length), then goes to the upload list */
-function wmMp3(f){line('wm','wt','Adding the Solid Sound watermark to '+f.name+'…');
+/* 16.12 (owner: «пускай длинный трек будет просто с водяным знаком») the demo is the WHOLE track: WAV / AIFF / FLAC / MP3 are decoded
+   once here, the «Solid Sound» voice watermark goes on (when the switch is on), and it is encoded as a light 160 kbps MP3. No cutting.
+   The same buffer gives tempo, length and the waveform (demoPeaks). An MP3 with the watermark switched off is uploaded as it is. */
+function fullDemo(f){var isMp=/\.mp3$/i.test(f.name);line('mp3','wt',(wmOn()?'Adding the Solid Sound watermark to ':'Making the demo from ')+f.name+'…');
  return f.arrayBuffer().then(function(ab){var C=window.AudioContext||window.webkitAudioContext;var ctx=new C();return ctx.decodeAudioData(ab).then(function(b){ctx.close&&ctx.close();return b})}).then(function(buf){
-  var sr=buf.sampleRate,c0=buf.getChannelData(0),c1=buf.numberOfChannels>1?buf.getChannelData(1):c0;readMp3Buf(buf,f);demoPeaks(c0.length,function(t,lr){lr[0]=c0[t];lr[1]=c1[t]},buf.duration);
-  return Promise.all([lame(),wmVoice(sr)]).then(function(a){if(!a[1])throw 0;var out=encMp3(a[0],a[1],sr,c0.length,function(t,lr){lr[0]=c0[t];lr[1]=c1[t]});
-   var nm=f.name.replace(/\.mp3$/i,'')+'-wm.mp3',file=new File(out,nm,{type:'audio/mpeg'});file._ssGen=1;return file})}).then(function(file){line('wm','ok','Watermark added: «Solid Sound» at 0:05 and every 20 s.');return file})
- .catch(function(){line('wm','no','Could not add the watermark here — the demo is uploaded as it is.');return f})}
-function makePreview(f,shift){line('mp3','wt','Making a 75-second preview from '+f.name+'…');
- (full&&full.f===f?Promise.resolve(full.buf):f.arrayBuffer().then(function(ab){var C=window.AudioContext||window.webkitAudioContext;var ctx=new C();return ctx.decodeAudioData(ab).then(function(b){ctx.close&&ctx.close();return b})})).then(function(buf){
-  if(!full||full.f!==f){full={f:f,buf:buf,start:null};offerName(f.name,'mp3');readMp3Buf(buf,f)}
-  var sr=buf.sampleRate,L=75,dur=buf.duration,c0=buf.getChannelData(0),c1=buf.numberOfChannels>1?buf.getChannelData(1):c0;
-  if(full.start==null){var sec=[];for(var s0=0;s0+1<=dur;s0++){var e=0,a=Math.floor(s0*sr),b=Math.floor((s0+1)*sr);for(var i=a;i<b;i+=8)e+=c0[i]*c0[i]+c1[i]*c1[i];sec.push(e)}
-   var best=0,bs=0;for(var st0=Math.floor(dur*0.1);st0+L<=sec.length;st0++){var sum=0;for(var k=0;k<L;k++)sum+=sec[st0+k];if(sum>best){best=sum;bs=st0}}full.start=dur<=L+5?0:bs}
-  full.start=Math.max(0,Math.min(Math.max(0,dur-L),full.start+(shift||0)));
-  var a0=Math.floor(full.start*sr),n=Math.min(Math.floor(L*sr),c0.length-a0),pk=0;for(var i=0;i<n;i++)pk=Math.max(pk,Math.abs(c0[a0+i]),Math.abs(c1[a0+i]));
-  var g=Math.min(2,0.89/(pk||1)),fi=1.5*sr,fo=3*sr;
-  return Promise.all([lame(),wmOn()?wmVoice(sr):null]).then(function(a){var lj=a[0],v=a[1];
-   var seg=function(t,lr){var fade=Math.min(1,t/fi,(n-t)/fo);lr[0]=c0[a0+t]*g*fade;lr[1]=c1[a0+t]*g*fade};var out=encMp3(lj,v,sr,n,seg);demoPeaks(n,seg,n/sr);
-   var nm=(cleanName(f.name)||'preview').replace(/[^\w\-]+/g,'-')+'-preview.mp3',file=new File(out,nm,{type:'audio/mpeg'});file._ssGen=1;
-   if(multi){var dt=new DataTransfer();dt.items.add(file);multi._ssff=1;multi.files=dt.files;multi.dispatchEvent(new Event('change',{bubbles:true}));multi._ssff=0}
-   var mm=function(x){return Math.floor(x/60)+':'+('0'+Math.floor(x%60)).slice(-2)};
-   line('mp3','ok','Preview made from your track: '+mm(full.start)+'–'+mm(full.start+n/sr)+', clean level, soft start and end'+(v?', Solid Sound watermark.':'.'));
-   var li=st.querySelector('[data-k=mp3]'),box=document.getElementById('ss-ff-pv');if(!box){box=document.createElement('div');box.id='ss-ff-pv';li.appendChild(box)}
-   box.innerHTML='';var au=document.createElement('audio');au.controls=true;au.src=URL.createObjectURL(file);box.appendChild(au);
-   [['◀ 15 s earlier',-15],['15 s later ▶',15]].forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x[0];b.onclick=function(){makePreview(f,x[1])};box.appendChild(b)})})
- }).catch(function(){line('mp3','no','Could not make a preview here — please export a 60–90 s MP3 yourself.')})}
+  var sr=buf.sampleRate,c0=buf.getChannelData(0),c1=buf.numberOfChannels>1?buf.getChannelData(1):c0,get=function(t,lr){lr[0]=c0[t];lr[1]=c1[t]};
+  full={f:f,buf:buf,start:0};readMp3Buf(buf,f);demoPeaks(c0.length,get,buf.duration);
+  if(isMp&&!wmOn()){line('mp3','ok','Demo: your whole MP3, as it is.');return f}
+  return Promise.all([lame(),wmOn()?wmVoice(sr):null]).then(function(a){if(wmOn()&&!a[1]&&isMp)throw 0;var out=encMp3(a[0],a[1],sr,c0.length,get,160);
+   var nm=(cleanName(f.name)||'demo').replace(/[^\w\-]+/g,'-')+(a[1]?'-wm':'-demo')+'.mp3',file=new File(out,nm,{type:'audio/mpeg'});file._ssGen=1;
+   var mm=Math.floor(buf.duration/60)+':'+('0'+Math.floor(buf.duration%60)).slice(-2);
+   line('mp3','ok','Demo: the whole track ('+mm+')'+(a[1]?', with the «Solid Sound» watermark at 0:05 and every 20 s.':'.'));
+   var li=st.querySelector('[data-k=mp3]'),box=document.getElementById('ss-ff-pv');if(li){if(!box){box=document.createElement('div');box.id='ss-ff-pv';li.appendChild(box)}box.innerHTML='';var au=document.createElement('audio');au.controls=true;au.preload='none';au.src=URL.createObjectURL(file);box.appendChild(au)}
+   return file})
+ }).catch(function(){if(isMp){line('mp3','no','Could not add the watermark here — the demo is uploaded as it is.');return f}line('mp3','no','Could not read this file here — please export an MP3 of the track.');return null})}
 function readMp3Buf(buf,f){/* tempo + length from the full track */var dur=buf.duration,sr=buf.sampleRate,ch0=buf.getChannelData(0),ch1=buf.numberOfChannels>1?buf.getChannelData(1):ch0;var a=Math.floor(Math.min(dur*0.25,30)*sr),b=Math.min(ch0.length,a+Math.floor(45*sr)),x=new Float32Array(b-a);for(var i=a;i<b;i++)x[i-a]=(ch0[i]+ch1[i])/2;
  var bpm=tempo(x,sr);facts.track_length=Math.floor(dur/60)+':'+('0'+Math.round(dur%60)).slice(-2);facts.sound=feel(x);if(bpm&&empty('bpm')&&setText('bpm',String(bpm)))facts.bpm_from_audio=bpm;setText('length',facts.track_length);window.__ssFFmp3=1;done.mp3=true;ai()}
 /* ---------- ZIP: project type, other DAWs, FL tempo/version ---------- */
@@ -458,17 +447,9 @@ function init(){form=document.getElementById('solid-sound-upload-form');if(!form
  function isFull(f){return /\.(wav|aiff?|flac)$/i.test(f.name)}
  function isMp3(f){return !f._ssGen&&/\.mp3$/i.test(f.name)&&!/-preview\.mp3$/i.test(f.name)}
  function reroute(list,e){var fl=[].filter.call(list,isFull),mp=[].filter.call(list,isMp3);if(!(fl.length||mp.length)||!multi)return false;e.stopPropagation();e.preventDefault();var rest=[].filter.call(list,function(f){return !isFull(f)&&!isMp3(f)});
-  var put=function(fs){var dt=new DataTransfer();fs.forEach(function(f){dt.items.add(f)});multi._ssff=1;multi.files=dt.files;multi.dispatchEvent(new Event('change',{bubbles:true}));multi._ssff=0};
-  if(!fl.length&&mp.length){if(window.__ssFFopen)setTimeout(function(){window.__ssFFopen(1)},600);window.__ssFFmp3=1;done.mp3=false;aiRan=false;offerName(mp[0].name,'mp3');
-   /* 16.12 a full-length MP3 (longer than 2:30) becomes a short demo like a WAV; a short one stays whole, with the watermark */
-   line('mp3','wt','Reading '+mp[0].name+'…');
-   mp[0].arrayBuffer().then(function(ab){var C=window.AudioContext||window.webkitAudioContext;var ctx=new C();return ctx.decodeAudioData(ab).then(function(b){ctx.close&&ctx.close();return b})}).then(function(buf){
-    if(buf.duration>150){full={f:mp[0],buf:buf,start:null};readMp3Buf(buf,mp[0]);if(rest.length)put(rest);makePreview(mp[0],0);return}
-    if(wmOn())Promise.all(mp.map(wmMp3)).then(function(fs){put(rest.concat(fs))});
-    else{var c0=buf.getChannelData(0),c1=buf.numberOfChannels>1?buf.getChannelData(1):c0;demoPeaks(c0.length,function(t,lr){lr[0]=c0[t];lr[1]=c1[t]},buf.duration);put(rest.concat(mp))}
-   }).catch(function(){put(rest.concat(mp))});return true}
-  if(rest.length){var dt=new DataTransfer();rest.forEach(function(f){dt.items.add(f)});multi._ssff=1;multi.files=dt.files;multi.dispatchEvent(new Event('change',{bubbles:true}));multi._ssff=0}
-  makePreview(fl[0],0);return true}
+  var put=function(fs){var dt=new DataTransfer();fs.filter(Boolean).forEach(function(f){dt.items.add(f)});multi._ssff=1;multi.files=dt.files;multi.dispatchEvent(new Event('change',{bubbles:true}));multi._ssff=0};
+  var aud=fl.concat(mp);if(window.__ssFFopen)setTimeout(function(){window.__ssFFopen(1)},600);window.__ssFFmp3=1;done.mp3=false;aiRan=false;offerName(aud[0].name,'mp3');
+  fullDemo(aud[0]).then(function(file){put(rest.concat([file]))});return true}
  document.addEventListener('change',function(e){var t=e.target;if(!t||t.type!=='file'||!form.contains(t)||t.name==='product_file'||t.name==='product_image')return;if(t._ssff){seen(t.files);return}if(!reroute(t.files,e))seen(t.files)},true);
  document.addEventListener('drop',function(e){if(!e.target.closest||!e.target.closest('.ss-wm-drop')||!e.dataTransfer)return;if(!reroute(e.dataTransfer.files,e))seen(e.dataTransfer.files);else drop.classList.remove('over')},true);
  return true}
