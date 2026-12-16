@@ -1,12 +1,12 @@
-# Непереведённые строки — 2026-12-16 06:52 UTC
+# Непереведённые строки — 2026-12-16 22:00 UTC
 
-Робот «Копирайтера» (только чтение): 3 яз. × 13 стр., 5 мин. Строка считается английской, если (1) в ней ≥ 3 слов и английские служебные слова (the, your, you, for…) явно перевешивают слова языка страницы, или (2) она слово в слово как на /en/ и в ней есть обычное слово со строчной буквы или номер раздела. Шум убирается через `reports/copy/memory.json` → `noise`.
+Робот «Копирайтера» (только чтение): 3 яз. × 13 стр., 4 мин. Строка считается английской, если (1) в ней ≥ 3 слов и английские служебные слова (the, your, you, for…) явно перевешивают слова языка страницы, или (2) она слово в слово как на /en/ и в ней есть обычное слово со строчной буквы или номер раздела. Шум убирается через `reports/copy/memory.json` → `noise`.
 
 | Язык | Страница | Код | Куда пришли | Англ. строк |
 |---|---|---|---|---|
 | de | /de/refund_returns/ | 200 | — | 1 |
 | de | /de/services-prices/ | 200 | — | 9 |
-| de | /de/all-products/ | 200 | — | 92 |
+| de | /de/all-products/ | 200 | — | 55 |
 | de | /de/product/pitch/ | 200 | — | 8 |
 | de | /de/free/ | 200 | — | 0 |
 | de | /de/sell/ | 200 | — | 28 |
@@ -19,7 +19,7 @@
 | de | /de/creator-terms/ | 200 | — | 0 |
 | fr | /fr/refund_returns/ | 200 | — | 1 |
 | fr | /fr/services-prices/ | 200 | — | 19 |
-| fr | /fr/all-products/ | 200 | — | 92 |
+| fr | /fr/all-products/ | 200 | — | 55 |
 | fr | /fr/product/pitch/ | 200 | — | 8 |
 | fr | /fr/free/ | 200 | — | 0 |
 | fr | /fr/sell/ | 200 | — | 27 |
@@ -32,7 +32,7 @@
 | fr | /fr/creator-terms/ | 200 | — | 0 |
 | es | /es/refund_returns/ | 200 | — | 1 |
 | es | /es/services-prices/ | 200 | — | 19 |
-| es | /es/all-products/ | 200 | — | 93 |
+| es | /es/all-products/ | 200 | — | 56 |
 | es | /es/product/pitch/ | 200 | — | 9 |
 | es | /es/free/ | 200 | — | 0 |
 | es | /es/sell/ | 200 | — | 25 |
@@ -44,7 +44,7 @@
 | es | /es/license/ | 200 | — | 0 |
 | es | /es/creator-terms/ | 200 | — | 0 |
 
-## DE — 162 уникальных строк
+## DE — 128 уникальных строк
 
 | Строка | Где | Страницы |
 |---|---|---|
@@ -81,43 +81,10 @@
 | Infinity is a full-length Ableton Live 11 template produced by Grenør. This driving 130 BPM track in A minor is built with native Ableton plugins only, so no external plugins are needed. | текст | /all-products/ |
 | driving, energetic | текст | /all-products/ |
 | dark, energetic | текст | /all-products/ |
-| harmony | скрыт | /all-products/ |
-| refreshing | скрыт | /all-products/ |
-| optimism | скрыт | /all-products/ |
-| mindful | скрыт | /all-products/ |
-| thoughtful | скрыт | /all-products/ |
-| success | скрыт | /all-products/ |
-| tranquil | скрыт | /all-products/ |
-| soothing | скрыт | /all-products/ |
-| inspiring | скрыт | /all-products/ |
-| meditation | скрыт | /all-products/ |
-| storytelling | скрыт | /all-products/ |
-| ambient | скрыт | /all-products/ |
-| delicate | скрыт | /all-products/ |
-| calmness | скрыт | /all-products/ |
-| classical | скрыт | /all-products/ |
-| creative | скрыт | /all-products/ |
-| comfort | скрыт | /all-products/ |
-| atmospheric | скрыт | /all-products/ |
-| balance | скрыт | /all-products/ |
 | ableton template | скрыт | /all-products/ |
 | ableton live project | скрыт | /all-products/ |
 | dark techno | скрыт | /all-products/ |
 | royalty free | скрыт | /all-products/ |
-| positive | скрыт | /all-products/ |
-| inspirational | скрыт | /all-products/ |
-| uplifting | скрыт | /all-products/ |
-| morning | скрыт | /all-products/ |
-| motivation | скрыт | /all-products/ |
-| relaxing | скрыт | /all-products/ |
-| elegant | скрыт | /all-products/ |
-| emotional | скрыт | /all-products/ |
-| background | скрыт | /all-products/ |
-| cinematic | скрыт | /all-products/ |
-| peaceful | скрыт | /all-products/ |
-| hopeful | скрыт | /all-products/ |
-| happiness | скрыт | /all-products/ |
-| reflective | скрыт | /all-products/ |
 | Vocal Mic Technique: 3 Rules for Clean Vocals at Home | текст | /all-products/ |
 | Add Techno Christmas Synthwave to cart | aria-label | /all-products/ |
 | Add Time Goes Fast Documentary Piano to cart | aria-label | /all-products/ |
@@ -127,7 +94,6 @@
 | Add Intricate to cart | aria-label | /all-products/ |
 | Add Infinity to cart | aria-label | /all-products/ |
 | Add Kratos to cart | aria-label | /all-products/ |
-| Time Goes Fast – emotional documentary piano music, royalty-free | alt | /all-products/ |
 | Melodic Techno Serum presets pack cover | alt | /all-products/ |
 | Kratos – dark techno Ableton Live 10 template cover | alt | /all-products/ |
 | Play all tracks | aria-label | /all-products/ |
@@ -211,7 +177,7 @@
 | You are on the sign-in page — the form is right below. | скрыт | /my-account/ |
 | Your Solid Sound account: orders, downloads and studio projects in one place. | description | /my-account/ |
 
-## FR — 166 уникальных строк
+## FR — 132 уникальных строк
 
 | Строка | Где | Страницы |
 |---|---|---|
@@ -253,43 +219,10 @@
 | Infinity is a full-length Ableton Live 11 template produced by Grenør. This driving 130 BPM track in A minor is built with native Ableton plugins only, so no external plugins are needed. | текст | /all-products/ |
 | driving, energetic | текст | /all-products/ |
 | dark, energetic | текст | /all-products/ |
-| harmony | скрыт | /all-products/ |
-| refreshing | скрыт | /all-products/ |
-| optimism | скрыт | /all-products/ |
-| mindful | скрыт | /all-products/ |
-| thoughtful | скрыт | /all-products/ |
-| success | скрыт | /all-products/ |
-| tranquil | скрыт | /all-products/ |
-| soothing | скрыт | /all-products/ |
-| inspiring | скрыт | /all-products/ |
-| meditation | скрыт | /all-products/ |
-| storytelling | скрыт | /all-products/ |
-| ambient | скрыт | /all-products/ |
-| delicate | скрыт | /all-products/ |
-| calmness | скрыт | /all-products/ |
-| classical | скрыт | /all-products/ |
-| creative | скрыт | /all-products/ |
-| comfort | скрыт | /all-products/ |
-| atmospheric | скрыт | /all-products/ |
-| balance | скрыт | /all-products/ |
 | ableton template | скрыт | /all-products/ |
 | ableton live project | скрыт | /all-products/ |
 | dark techno | скрыт | /all-products/ |
 | royalty free | скрыт | /all-products/ |
-| positive | скрыт | /all-products/ |
-| inspirational | скрыт | /all-products/ |
-| uplifting | скрыт | /all-products/ |
-| morning | скрыт | /all-products/ |
-| motivation | скрыт | /all-products/ |
-| relaxing | скрыт | /all-products/ |
-| elegant | скрыт | /all-products/ |
-| emotional | скрыт | /all-products/ |
-| background | скрыт | /all-products/ |
-| cinematic | скрыт | /all-products/ |
-| peaceful | скрыт | /all-products/ |
-| hopeful | скрыт | /all-products/ |
-| happiness | скрыт | /all-products/ |
-| reflective | скрыт | /all-products/ |
 | Vocal Mic Technique: 3 Rules for Clean Vocals at Home | текст | /all-products/ |
 | Add Techno Christmas Synthwave to cart | aria-label | /all-products/ |
 | Add Time Goes Fast Documentary Piano to cart | aria-label | /all-products/ |
@@ -299,7 +232,6 @@
 | Add Intricate to cart | aria-label | /all-products/ |
 | Add Infinity to cart | aria-label | /all-products/ |
 | Add Kratos to cart | aria-label | /all-products/ |
-| Time Goes Fast – emotional documentary piano music, royalty-free | alt | /all-products/ |
 | Melodic Techno Serum presets pack cover | alt | /all-products/ |
 | Kratos – dark techno Ableton Live 10 template cover | alt | /all-products/ |
 | Play all tracks | aria-label | /all-products/ |
@@ -382,7 +314,7 @@
 | You are on the sign-in page — the form is right below. | скрыт | /my-account/ |
 | Your Solid Sound account: orders, downloads and studio projects in one place. | description | /my-account/ |
 
-## ES — 166 уникальных строк
+## ES — 132 уникальных строк
 
 | Строка | Где | Страницы |
 |---|---|---|
@@ -426,43 +358,10 @@
 | driving, energetic | текст | /all-products/ |
 | Kratos is a full-length dark techno template for Ableton Live 10, produced by Grenør. Built with native Ableton plugins only, it is easy to customize: learn how the sound is made, then reshape it into your own track. | текст | /all-products/ |
 | dark, energetic | текст | /all-products/ |
-| harmony | скрыт | /all-products/ |
-| refreshing | скрыт | /all-products/ |
-| optimism | скрыт | /all-products/ |
-| mindful | скрыт | /all-products/ |
-| thoughtful | скрыт | /all-products/ |
-| success | скрыт | /all-products/ |
-| tranquil | скрыт | /all-products/ |
-| soothing | скрыт | /all-products/ |
-| inspiring | скрыт | /all-products/ |
-| meditation | скрыт | /all-products/ |
-| storytelling | скрыт | /all-products/ |
-| ambient | скрыт | /all-products/ |
-| delicate | скрыт | /all-products/ |
-| calmness | скрыт | /all-products/ |
-| classical | скрыт | /all-products/ |
-| creative | скрыт | /all-products/ |
-| comfort | скрыт | /all-products/ |
-| atmospheric | скрыт | /all-products/ |
-| balance | скрыт | /all-products/ |
 | ableton template | скрыт | /all-products/ |
 | ableton live project | скрыт | /all-products/ |
 | dark techno | скрыт | /all-products/ |
 | royalty free | скрыт | /all-products/ |
-| positive | скрыт | /all-products/ |
-| inspirational | скрыт | /all-products/ |
-| uplifting | скрыт | /all-products/ |
-| morning | скрыт | /all-products/ |
-| motivation | скрыт | /all-products/ |
-| relaxing | скрыт | /all-products/ |
-| elegant | скрыт | /all-products/ |
-| emotional | скрыт | /all-products/ |
-| background | скрыт | /all-products/ |
-| cinematic | скрыт | /all-products/ |
-| peaceful | скрыт | /all-products/ |
-| hopeful | скрыт | /all-products/ |
-| happiness | скрыт | /all-products/ |
-| reflective | скрыт | /all-products/ |
 | Vocal Mic Technique: 3 Rules for Clean Vocals at Home | текст | /all-products/ |
 | Add Techno Christmas Synthwave to cart | aria-label | /all-products/ |
 | Add Time Goes Fast Documentary Piano to cart | aria-label | /all-products/ |
@@ -472,7 +371,6 @@
 | Add Intricate to cart | aria-label | /all-products/ |
 | Add Infinity to cart | aria-label | /all-products/ |
 | Add Kratos to cart | aria-label | /all-products/ |
-| Time Goes Fast – emotional documentary piano music, royalty-free | alt | /all-products/ |
 | Melodic Techno Serum presets pack cover | alt | /all-products/ |
 | Kratos – dark techno Ableton Live 10 template cover | alt | /all-products/ |
 | Play all tracks | aria-label | /all-products/ |
