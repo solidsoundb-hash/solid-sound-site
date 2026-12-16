@@ -1422,7 +1422,10 @@ return json_decode( <<<'SSUA'
     "The demo is too short ({n} s) — at least {m} s.": "Демо надто коротке ({n} с) — щонайменше {m} с.",
     "The audio is clipped all the way through ({n} clipped places) — lower the master until it stops.": "Звук кліпує всюди ({n} місць із кліпінгом) — зменшуйте мастер, доки це не зникне.",
     "The mix check score is {n}/100 — see the tips under your audio.": "Оцінка перевірки зведення — {n}/100. Дивіться поради під вашим аудіо.",
-    "I agree that Solid Sound may show my set to partner managers and bookers": "Я погоджуюся, що Solid Sound може показати мій сет менеджерам і букерам-партнерам"
+    "I agree that Solid Sound may show my set to partner managers and bookers": "Я погоджуюся, що Solid Sound може показати мій сет менеджерам і букерам-партнерам",
+    "Fine for streaming and video: Spotify and YouTube play tracks at about −14 LUFS. Club DJs usually play louder masters ({a}…{b} LUFS) — master it louder only if you want it in club sets.": "Для стримінгу й відео — нормально: Spotify і YouTube відтворюють треки приблизно на −14 LUFS. Діджеї в клубах зазвичай грають гучніші мастери ({a}…{b} LUFS) — робіть мастер гучнішим, лише якщо хочете, щоб трек звучав у клубних сетах.",
+    "Quieter than streaming level (about −14 LUFS): on Spotify, YouTube or in a video it will sound weaker than other tracks. Raise the master by {n} dB.": "Тихіше за рівень стримінгу (приблизно −14 LUFS): на Spotify, YouTube чи у відео звучатиме слабше за інші треки. Підніміть мастер на {n} дБ.",
+    "{list} — compared with well-mixed {g} tracks. A hint, not a rule: if this is your sound on purpose, it is fine. Check it on headphones and a phone speaker.": "{list} — порівняно з добре зведеними треками {g}. Це підказка, а не правило: якщо це ваш задум, усе гаразд. Перевірте звучання в навушниках і на динаміку телефона."
 }
 SSUA
 , true );

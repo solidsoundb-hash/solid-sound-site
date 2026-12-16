@@ -151,6 +151,9 @@ function money(v){return window.ssMoney?window.ssMoney(v):'€'+v} /* visitor's 
 var REF={techno:{sub:9,low:7.8,lowmid:-1.2,mid:-3.7,presence:-6.7,air:-5.2},melodic:{sub:9.9,low:8.7,lowmid:0,mid:-4.1,presence:-7.8,air:-6.6}};
 var LU={techno:[-9,-7],melodic:[-11,-8],ambient:[-16,-12]};
 var BN={sub:['Lots of sub (20–60 Hz)','Not much sub (20–60 Hz)'],low:['Heavy low end (60–250 Hz)','Thin low end (60–250 Hz)'],lowmid:['Muddy low-mids (250–800 Hz)','Hollow low-mids (250–800 Hz)'],mid:['Boxy mids (0.8–3 kHz)','Scooped mids (0.8–3 kHz)'],presence:['Harsh at 3–6 kHz','Dull at 3–6 kHz'],air:['Bright, hissy top (6–16 kHz)','Not much air (6–16 kHz)']};
+/* 16.12 (WavaChop's journey: «Quiet −17.9 LUFS» in yellow for a finished track) the product format: «Music» = a finished track for
+   listening / video, judged by streaming loudness, not by club masters */
+function isMusic(){var t='';[].forEach.call(form.querySelectorAll('.ss-ap-format input:checked,.ss-ap-format select option:checked'),function(x){var l=x.closest&&x.closest('label');t+=' '+((l&&l.textContent)||x.textContent||x.value||'')});return /\bmusic\b/i.test(t)&&!/production/i.test(t)}
 function genre(){var t='';[].forEach.call(form.querySelectorAll('.ss-ap-genre select option:checked,.ss-ap-genre input:checked,.ss-ap-genre .select2-selection__choice,.ss-ap-genre .select2-selection__rendered'),function(x){t+=' '+(x.textContent||x.value||'')});t=t.toLowerCase();
  return /ambient|cinematic|piano|film|documentary|orchestral|chill/.test(t)?'ambient':/melodic|progressive|indie|afro|organic|deep/.test(t)?'melodic':'techno'}
 function box(){var b=document.getElementById('ss-tc');if(!b){b=document.createElement('div');b.id='ss-tc';b.setAttribute('aria-live','polite');var w=form.querySelector('.ss-ff-c1')||form.querySelector('.ss-wm-drop')||form.querySelector('.ss-ap-key');if(!w)return null;w.appendChild(b)}return b}
@@ -168,7 +171,9 @@ function rate(r,file){var g=genre(),it=[],lossy=/\.(mp3|m4a|ogg|aac)$/i.test(fil
  else if(r.tp_db>-1)add('yel',L('True peak {v} dBTP',{v:f1(r.tp_db)}),'Keep it at −1 dBTP or lower for streaming.');
  else add('ok','No clipping',L('True peak {v} dBTP.',{v:f1(r.tp_db)}));
  /* 2. loudness */
- var t=LU[g];if(r.lufs<t[0]-1)add('yel',L('Quiet: {v} LUFS',{v:r.lufs}),L('For {g} demos {a}…{b} LUFS is usual — it will sound weaker next to other tracks.',{g:g,a:t[0],b:t[1]}));
+ var t=LU[g],mus=isMusic();if(mus&&r.lufs>=-18&&r.lufs<t[0]-1)add('ok',L('Loudness {v} LUFS',{v:r.lufs}),L('Fine for streaming and video: Spotify and YouTube play tracks at about −14 LUFS. Club DJs usually play louder masters ({a}…{b} LUFS) — master it louder only if you want it in club sets.',{a:t[0],b:t[1]}));
+ else if(mus&&r.lufs<-18)add('yel',L('Quiet: {v} LUFS',{v:r.lufs}),L('Quieter than streaming level (about −14 LUFS): on Spotify, YouTube or in a video it will sound weaker than other tracks. Raise the master by {n} dB.',{n:Math.round(-14-r.lufs)}));
+ else if(r.lufs<t[0]-1)add('yel',L('Quiet: {v} LUFS',{v:r.lufs}),L('For {g} demos {a}…{b} LUFS is usual — it will sound weaker next to other tracks.',{g:g,a:t[0],b:t[1]}));
  else if(r.lufs>t[1]+1)add('yel',L('Very loud: {v} LUFS',{v:r.lufs}),L('Above {b} LUFS the kick and drops lose punch. Ease the limiter a little.',{b:t[1]}));
  else add('ok',L('Loudness {v} LUFS',{v:r.lufs}),L('Right for {g} (short-term max {m} LUFS).',{g:g,m:r.st_max}));
  /* 3. dynamics */
@@ -179,7 +184,7 @@ function rate(r,file){var g=genre(),it=[],lossy=/\.(mp3|m4a|ogg|aac)$/i.test(fil
  /* 4. tonal balance */
  var ref=REF[g],bad=[];if(ref)Object.keys(BN).forEach(function(k){var d=r.bands[k]-ref[k];if(Math.abs(d)>4)bad.push([Math.abs(d),L(BN[k][d>0?0:1])+' ('+f1(d)+' dB)'])});
  bad.sort(function(a,b){return b[0]-a[0]});
- if(!ref)add('ok','Tonal balance','Not compared — ambient and cinematic music varies too much.');else if(bad.length)add('yel','Tonal balance',L('{list} — compared with well-mixed {g} tracks.',{list:bad.slice(0,2).map(function(x){return x[1]}).join('; '),g:g}));else add('ok','Tonal balance',L('Close to well-mixed {g} tracks.',{g:g}));
+ if(!ref)add('ok','Tonal balance','Not compared — ambient and cinematic music varies too much.');else if(bad.length&&isMusic())add('yel','Tonal balance',L('{list} — compared with well-mixed {g} tracks. A hint, not a rule: if this is your sound on purpose, it is fine. Check it on headphones and a phone speaker.',{list:bad.slice(0,2).map(function(x){return x[1]}).join('; '),g:g}));else if(bad.length)add('yel','Tonal balance',L('{list} — compared with well-mixed {g} tracks.',{list:bad.slice(0,2).map(function(x){return x[1]}).join('; '),g:g}));else add('ok','Tonal balance',L('Close to well-mixed {g} tracks.',{g:g}));
  /* 5. stereo */
  if(r.channels<2||r.side_db<-60)add('yel','Mono','Both channels are the same — fine for a demo, but a stereo master sounds wider.');
  else if(r.corr<0)add('red',L('Phase problem (correlation {v})',{v:r.corr}),'Parts cancel in mono (club systems, phones). Check stereo wideners and flipped polarity.');
