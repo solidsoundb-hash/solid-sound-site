@@ -12,7 +12,7 @@ define( 'SS_SALE_OFF', 0.5 );
 
 function ss_sale_on() {
 	if ( time() > strtotime( SS_SALE_END ) ) return false;
-	if ( isset( $_GET['ss_sale'] ) && '0' === $_GET['ss_sale'] && current_user_can( 'manage_woocommerce' ) ) return false;
+	if ( isset( $_GET['ss_sale'] ) && '0' === $_GET['ss_sale'] && ss_is_staff() ) return false;
 	return true;
 }
 /* templates and presets only (format "music" = no sale); only our own products, not authors' */

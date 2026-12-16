@@ -49,7 +49,7 @@ function ss_media_janitor_run( $dry = false ) {
 
 /* WooCommerce → Solid Sound AI: what was cleaned, and a dry run */
 add_action( 'ss_ai_admin_page_after', function () {
-	if ( ! current_user_can( 'manage_woocommerce' ) ) return;
+	if ( ! ss_is_staff() ) return;
 	echo '<hr><h2>Leftover files (creator uploads)</h2>';
 	if ( isset( $_GET['ss_janitor_dry'] ) ) { $g = ss_media_janitor_run( true ); echo '<p>Would delete now: <b>' . count( $g ) . '</b> ' . esc_html( implode( ', ', array_slice( $g, 0, 15 ) ) ) . '</p>'; }
 	$log = (array) get_option( 'ss_janitor_log', array() );

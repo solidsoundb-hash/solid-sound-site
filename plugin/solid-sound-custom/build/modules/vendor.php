@@ -88,7 +88,7 @@ add_action( 'wp_head', function () {
 
 /* ---------- authors see only their own area ---------- */
 function ss_vendor_only() {
-	return is_user_logged_in() && function_exists( 'wcfm_is_vendor' ) && wcfm_is_vendor() && ! current_user_can( 'manage_woocommerce' );
+	return is_user_logged_in() && function_exists( 'wcfm_is_vendor' ) && wcfm_is_vendor() && ! ss_is_staff(); /* 15.12: was manage_woocommerce — always false for vendors */
 }
 /* no WordPress admin for authors (AJAX and form posts still work) */
 add_action( 'admin_init', function () {

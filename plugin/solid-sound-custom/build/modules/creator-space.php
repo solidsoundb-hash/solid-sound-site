@@ -289,7 +289,7 @@ if(!mount()){var mo=new MutationObserver(function(){requestAnimationFrame(functi
 
 /* keep the old dashboard one click away (owner: "сохрани на всякий пожарный старую версию") */
 add_action( 'admin_init', function () {
-	if ( isset( $_POST['ss_cs_toggle'] ) && current_user_can( 'manage_woocommerce' ) && check_admin_referer( 'ss_cs_toggle' ) ) {
+	if ( isset( $_POST['ss_cs_toggle'] ) && ss_is_staff() && check_admin_referer( 'ss_cs_toggle' ) ) {
 		update_option( 'ss_cs_off', ! empty( $_POST['ss_cs_off'] ) ? 1 : 0, false );
 	}
 } );

@@ -16,7 +16,7 @@ function ss_acc_myaccount_url( $endpoint = '' ) {
 	return $endpoint ? wc_get_endpoint_url( $endpoint, '', $u ) : $u;
 }
 function ss_acc_is_vendor_only() {
-	return is_user_logged_in() && function_exists( 'wcfm_is_vendor' ) && wcfm_is_vendor() && ! current_user_can( 'manage_woocommerce' );
+	return is_user_logged_in() && function_exists( 'wcfm_is_vendor' ) && wcfm_is_vendor() && ! ss_is_staff(); /* 15.12: was manage_woocommerce — always false for vendors */
 }
 function ss_acc_is_client_view() { /* one account, two roles: everyone gets the client view */
 	return is_user_logged_in() && function_exists( 'is_account_page' ) && is_account_page();

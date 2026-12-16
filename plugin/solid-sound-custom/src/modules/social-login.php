@@ -42,7 +42,7 @@ function ss_google_signin( WP_REST_Request $r ) {
 	}
 	$email = sanitize_email( $t['email'] );
 	$user  = get_user_by( 'email', $email );
-	if ( $user && ( user_can( $user, 'manage_options' ) || user_can( $user, 'manage_woocommerce' ) ) ) {
+	if ( $user && ss_is_staff( $user->ID ) ) { /* 15.12: was manage_woocommerce — every creator (WCFM vendor) was refused Google sign-in */
 		return $fail( 'For security, staff accounts sign in with their password.', 403 );
 	}
 	$new = false;
