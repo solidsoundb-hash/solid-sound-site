@@ -198,3 +198,22 @@ function ss_geo_product_inject( $h, $qs, $drop = array() ) {
 	}
 	return $h . '<script type="application/ld+json">' . wp_json_encode( $ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>';
 }
+
+/* 16.12 GEO: /en/faq/ (page 567, rewritten by the Copywriter 16.12, vc_toggle items): FAQPage built from the page's own
+   questions, so the markup always matches what visitors see. EN only. */
+add_filter( 'the_content', function ( $c ) {
+	static $done = false;
+	if ( $done || get_option( 'ss_geo_faq_off' ) || ! did_action( 'wp_head' ) || ! is_page() ) return $c;
+	if ( function_exists( 'pll_current_language' ) && 'en' !== pll_current_language() ) return $c;
+	if ( function_exists( 'ss_vp_lang' ) && ss_vp_lang() ) return $c;
+	if ( 'faq' !== (string) get_post_field( 'post_name', get_queried_object_id() ) || get_the_ID() !== get_queried_object_id() ) return $c;
+	if ( ! preg_match_all( '#<div class="vc_toggle_title">\s*<h\d[^>]*>(.*?)</h\d>.*?<div class="vc_toggle_content">(.*?)</div>\s*</div>#s', $c, $m, PREG_SET_ORDER ) ) return $c;
+	$done = true;
+	$ld = array( '@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array() );
+	foreach ( $m as $x ) {
+		$q = trim( html_entity_decode( wp_strip_all_tags( $x[1] ), ENT_QUOTES, 'UTF-8' ) );
+		$a = trim( preg_replace( '/\s+/', ' ', html_entity_decode( wp_strip_all_tags( $x[2] ), ENT_QUOTES, 'UTF-8' ) ) );
+		if ( $q && $a ) $ld['mainEntity'][] = array( '@type' => 'Question', 'name' => $q, 'acceptedAnswer' => array( '@type' => 'Answer', 'text' => $a ) );
+	}
+	return $c . '<script type="application/ld+json">' . wp_json_encode( $ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>';
+}, 20 );
