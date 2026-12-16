@@ -37,6 +37,8 @@ add_action( 'acf/save_post', function ( $pid ) {
 	update_post_meta( $pid, '_ss_peaks', $p );
 	update_post_meta( $pid, '_ss_dur', $d );
 	update_post_meta( $pid, '_ss_peaks_src', basename( (string) wp_parse_url( $mp3, PHP_URL_PATH ) ) );
+	$lu = isset( $_POST['ss_lufs'] ) && '' !== $_POST['ss_lufs'] ? (float) $_POST['ss_lufs'] : null; /* 16.12 demo loudness for the player's level match */
+	if ( null !== $lu && $lu < 0 && $lu > -60 ) update_post_meta( $pid, '_ss_lufs', round( $lu, 1 ) );
 	if ( function_exists( 'ss_rt_flush' ) ) ss_rt_flush();
 }, 30 );
 
@@ -199,6 +201,7 @@ html.ss-lite #solid-sound-upload-form .ss-ff-steps{box-shadow:none}
 <script id="ss-ff-js">(function(){
 var FF3=<?php echo get_option( 'ss_ff3_on' ) ? 'true' : 'false'; ?>,AJAX=<?php echo wp_json_encode( admin_url( 'admin-ajax.php' ) ); ?>,N=<?php echo wp_json_encode( wp_create_nonce( 'ss_aic' ) ); ?>;
 /* (08.12.2026 owner: «водяной знак Solid Sound на треки автоматически») one file on the server — replace it to change the voice; or option ss_wm_url. Off for everyone: option ss_wm_off */
+var LT=<?php echo wp_json_encode( (float) get_option( 'ss_demo_lufs', -9 ) ); ?>; /* 16.12 demo loudness target, LUFS (option ss_demo_lufs) */
 var WMURL=<?php echo wp_json_encode( get_option( 'ss_wm_off' ) ? '' : ( get_option( 'ss_wm_url' ) ?: content_url( '/plugins/solid-sound-custom/build/media/watermark/ss-watermark.mp3' ) ) ); ?>;
 var form,st,facts={},done={zip:false,mp3:false},aiRan=false,lastZipName='';
 function q(s,r){return (r||form).querySelector(s)}function qa(s,r){return [].slice.call((r||form).querySelectorAll(s))}
@@ -275,18 +278,37 @@ function demoPeaks(n,get,d){var A='0123456789abcdefghijklmnopqrstuvwxyz',N=200,s
  for(var i=0;i<N;i++){var s=0,c=0,b=Math.floor(i*step),e=Math.floor((i+1)*step);for(var j=b;j<e;j+=4){get(j,lr);s+=lr[0]*lr[0]+lr[1]*lr[1];c+=2}var v=c?Math.sqrt(s/c):0;r.push(v);if(v>mx)mx=v}
  var w=r.map(function(v){return A[Math.max(1,Math.round(Math.max(0,Math.min(1,Math.pow(v/(mx||1),1.6)))*35))]}).join('');
  [['ss_peaks',w],['ss_pdur',String(Math.round(d*10)/10)]].forEach(function(x){var h=form.querySelector('input[name='+x[0]+']');if(!h){h=document.createElement('input');h.type='hidden';h.name=x[0];form.appendChild(h)}h.value=x[1]})}
+/* 16.12 (owner: «громкость как у наших шаблонов — везде громкая, одинаковая») every demo is brought to LT LUFS integrated
+   (BS.1770, SSAudio.loudness) with a look-ahead limiter at about −1 dBTP: gain up to +12 dB (or down), the limiter sees 5 ms
+   ahead (running max over the window) and releases over ~60 ms; the ceiling is −2.2 dBFS so the 160 kbps MP3 stays under −1 dBTP.
+   Returns {get, lufs_in}; get(t, lr) must be called with t = 0, 1, 2… in order (that is how encMp3 / demoPeaks read). */
+function loudGet(c0,c1,sr){var li=null;try{if(window.SSAudio&&window.SSAudio.loudness)li=window.SSAudio.loudness([c0,c1],sr).lufs}catch(e){}
+ var gdb=(li==null||li<=-69)?0:Math.max(-12,Math.min(12,LT-li)),G=Math.pow(10,gdb/20),C=Math.pow(10,-2.2/20),N=c0.length,W=Math.max(1,Math.round(sr*0.005)),rel=1-Math.exp(-1/(sr*0.06)),
+  K=W+2;
+ function pk(i){return Math.max(Math.abs(c0[i]),Math.abs(c1[i]))*G}
+ function make(){var dq=new Int32Array(K),dh=0,dt=0,next=0,g=1;return function(t,lr){var lim=Math.min(N-1,t+W);
+  while(next<=lim){var v=pk(next);while(dt>dh&&pk(dq[(dt-1)%K])<=v)dt--;dq[dt%K]=next;dt++;next++}
+  while(dt>dh&&dq[dh%K]<t)dh++;var m=dt>dh?pk(dq[dh%K]):0,req=m>C?C/m:1;g=req<g?req:g+(req-g)*rel;
+  var a=c0[t]*G*g,b=c1[t]*G*g;lr[0]=a>C?C:(a<-C?-C:a);lr[1]=b>C?C:(b<-C?-C:b)}}
+ /* the limiter takes some loudness away: measure the limited result and make it up (4 more passes at most, ±0.3 LU) */
+ if(li!=null&&li>-69){var o0=new Float32Array(N),o1=new Float32Array(N),lr=[0,0];
+  for(var it=0;it<4;it++){var f=make();for(var t=0;t<N;t++){f(t,lr);o0[t]=lr[0];o1[t]=lr[1]}var lo=null;try{lo=window.SSAudio.loudness([o0,o1],sr).lufs}catch(e){}
+   if(lo==null||Math.abs(LT-lo)<0.3)break;var add=Math.max(-6,Math.min(6,LT-lo));if(gdb+add>14)add=14-gdb;if(add<=0.05&&add>=-0.05)break;gdb+=add;G=Math.pow(10,gdb/20)}
+  o0=o1=null}
+ return {make:make,lufs_in:li,gain_db:gdb}}
 /* 16.12 (owner: «пускай длинный трек будет просто с водяным знаком») the demo is the WHOLE track: WAV / AIFF / FLAC / MP3 are decoded
    once here, the «Solid Sound» voice watermark goes on (when the switch is on), and it is encoded as a light 160 kbps MP3. No cutting.
    The same buffer gives tempo, length and the waveform (demoPeaks). An MP3 with the watermark switched off is uploaded as it is. */
 function fullDemo(f){var isMp=/\.mp3$/i.test(f.name);line('mp3','wt',(wmOn()?'Adding the Solid Sound watermark to ':'Making the demo from ')+f.name+'…');
  return f.arrayBuffer().then(function(ab){var C=window.AudioContext||window.webkitAudioContext;var ctx=new C();return ctx.decodeAudioData(ab).then(function(b){ctx.close&&ctx.close();return b})}).then(function(buf){
-  var sr=buf.sampleRate,c0=buf.getChannelData(0),c1=buf.numberOfChannels>1?buf.getChannelData(1):c0,get=function(t,lr){lr[0]=c0[t];lr[1]=c1[t]};
-  full={f:f,buf:buf,start:0};readMp3Buf(buf,f);demoPeaks(c0.length,get,buf.duration);
-  if(isMp&&!wmOn()){line('mp3','ok','Demo: your whole MP3, as it is.');return f}
-  return Promise.all([lame(),wmOn()?wmVoice(sr):null]).then(function(a){if(wmOn()&&!a[1]&&isMp)throw 0;var out=encMp3(a[0],a[1],sr,c0.length,get,160);
+  var sr=buf.sampleRate,c0=buf.getChannelData(0),c1=buf.numberOfChannels>1?buf.getChannelData(1):c0,LG=loudGet(c0,c1,sr);
+  full={f:f,buf:buf,start:0};readMp3Buf(buf,f);demoPeaks(c0.length,LG.make(),buf.duration);
+  var hl=form.querySelector('input[name=ss_lufs]');if(!hl){hl=document.createElement('input');hl.type='hidden';hl.name='ss_lufs';form.appendChild(hl)}hl.value=String(LT);
+  if(isMp&&!wmOn()&&Math.abs(LG.gain_db)<1){hl.value=LG.lufs_in!=null?String(LG.lufs_in):'';line('mp3','ok','Demo: your whole MP3, as it is.');return f}
+  return Promise.all([lame(),wmOn()?wmVoice(sr):null]).then(function(a){if(wmOn()&&!a[1]&&isMp)throw 0;var out=encMp3(a[0],a[1],sr,c0.length,LG.make(),160);
    var nm=(cleanName(f.name)||'demo').replace(/[^\w\-]+/g,'-')+(a[1]?'-wm':'-demo')+'.mp3',file=new File(out,nm,{type:'audio/mpeg'});file._ssGen=1;
    var mm=Math.floor(buf.duration/60)+':'+('0'+Math.floor(buf.duration%60)).slice(-2);
-   line('mp3','ok','Demo: the whole track ('+mm+')'+(a[1]?', with the «Solid Sound» watermark at 0:05 and every 20 s.':'.'));
+   line('mp3','ok','Demo: the whole track ('+mm+')'+(a[1]?', with the «Solid Sound» watermark at 0:05 and every 20 s':'')+(LG.lufs_in!=null?', loudness '+LT+' LUFS like the other demos.':'.'));
    var li=st.querySelector('[data-k=mp3]'),box=document.getElementById('ss-ff-pv');if(li){if(!box){box=document.createElement('div');box.id='ss-ff-pv';li.appendChild(box)}box.innerHTML='';var au=document.createElement('audio');au.controls=true;au.preload='none';au.src=URL.createObjectURL(file);box.appendChild(au)}
    return file})
  }).catch(function(){if(isMp){line('mp3','no','Could not add the watermark here — the demo is uploaded as it is.');return f}line('mp3','no','Could not read this file here — please export an MP3 of the track.');return null})}
