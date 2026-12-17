@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-16T15:29:39.520Z",
+ "updated": "2026-12-17T11:04:53.587Z",
  "hours": 24,
  "orders": [],
  "funnel": {
-  "day": "2026-12-16",
+  "day": "2026-12-17",
   "product": 0,
   "cart": 0,
   "checkout": 0,
@@ -26,19 +26,19 @@
   {
    "id": 2782,
    "date": "2026-12-11",
-   "left": 9,
+   "left": 8,
    "warn": false
   },
   {
    "id": 2789,
    "date": "2026-12-13",
-   "left": 11,
+   "left": 10,
    "warn": false
   },
   {
    "id": 2787,
    "date": "2026-12-13",
-   "left": 11,
+   "left": 10,
    "warn": false
   }
  ]
