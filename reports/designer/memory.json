@@ -48,6 +48,14 @@
    "ok": 50,
    "minutes": 8.5,
    "changes": 7
+  },
+  {
+   "date": "2026-12-17 00:39 UTC",
+   "mode": "run",
+   "sites": 9,
+   "ok": 50,
+   "minutes": 8.4,
+   "changes": 30
   }
  ],
  "noise": [],
@@ -189,12 +197,11 @@
    "badges": 0
   },
   "Cymatics home/pc": {
-   "sliders": 5,
-   "slides": 3,
+   "sliders": 0,
    "hdrH": 62,
-   "popup": false,
+   "popup": true,
    "oldPrice": false,
-   "badges": 0
+   "badges": 1
   },
   "Cymatics catalog/pc": {
    "sliders": 0,
@@ -211,12 +218,11 @@
    "badges": 0
   },
   "Cymatics home/phone": {
-   "sliders": 5,
-   "slides": 3,
+   "sliders": 0,
    "hdrH": 72,
    "popup": false,
    "oldPrice": false,
-   "badges": 0
+   "badges": 1
   },
   "Cymatics catalog/phone": {
    "sliders": 0,
@@ -263,53 +269,58 @@
    "badges": 0
   },
   "Sample Tools by Cr2 home/pc": {
-   "sliders": 5,
-   "slides": 6,
-   "hdrH": 120,
+   "sliders": 6,
+   "slides": 4,
+   "hdrH": 83,
    "popup": false,
-   "oldPrice": false,
-   "badges": 0
+   "oldPrice": true,
+   "badges": 45
   },
   "Sample Tools by Cr2 catalog/pc": {
-   "sliders": 0,
-   "hdrH": 120,
+   "sliders": 6,
+   "slides": 4,
+   "hdrH": 83,
    "popup": null,
-   "oldPrice": false,
-   "badges": 0
+   "oldPrice": true,
+   "badges": 45
   },
   "Sample Tools by Cr2 product/pc": {
-   "buyColor": "#00dc0a",
-   "buyText": "ADD TO BASKET",
-   "buyH": 29,
+   "buyColor": "#20d71d",
+   "buyText": "Add to cart",
+   "buyH": 44,
+   "pricePx": 14,
    "sliders": 0,
-   "hdrH": 120,
+   "hdrH": 83,
    "popup": null,
-   "oldPrice": false,
+   "oldPrice": true,
    "badges": 0
   },
   "Sample Tools by Cr2 home/phone": {
-   "sliders": 5,
-   "slides": 6,
-   "hdrH": 90,
-   "popup": true,
-   "oldPrice": false,
-   "badges": 0
+   "sliders": 7,
+   "slides": 4,
+   "hdrH": 97,
+   "popup": false,
+   "oldPrice": true,
+   "badges": 45
   },
   "Sample Tools by Cr2 catalog/phone": {
-   "sliders": 0,
-   "hdrH": 90,
+   "sliders": 7,
+   "slides": 4,
+   "hdrH": 97,
    "popup": null,
-   "oldPrice": false,
-   "badges": 0
+   "oldPrice": true,
+   "badges": 45
   },
   "Sample Tools by Cr2 product/phone": {
-   "buyColor": "#00dc0a",
-   "buyText": "ADD TO BASKET",
-   "buyH": 29,
-   "sliders": 0,
-   "hdrH": 90,
+   "buyColor": "#20d71d",
+   "buyText": "Add to cart",
+   "buyH": 44,
+   "pricePx": 14,
+   "sliders": 1,
+   "slides": 3,
+   "hdrH": 97,
    "popup": null,
-   "oldPrice": false,
+   "oldPrice": true,
    "badges": 0
   },
   "Black Octopus home/pc": {
@@ -328,7 +339,7 @@
   },
   "ADSR Sounds home/pc": {
    "sliders": 1,
-   "slides": 3,
+   "slides": 4,
    "hdrH": 76,
    "popup": false,
    "oldPrice": true,
@@ -336,7 +347,7 @@
   },
   "ADSR Sounds home/phone": {
    "sliders": 1,
-   "slides": 3,
+   "slides": 4,
    "hdrH": 76,
    "popup": false,
    "oldPrice": true,
@@ -354,7 +365,7 @@
    "slides": 10,
    "hdrH": 60,
    "popup": null,
-   "oldPrice": false,
+   "oldPrice": true,
    "badges": 0
   },
   "We Make Dance Music product/pc": {
@@ -380,7 +391,7 @@
    "slides": 10,
    "hdrH": 56,
    "popup": null,
-   "oldPrice": false,
+   "oldPrice": true,
    "badges": 0
   },
   "We Make Dance Music product/phone": {
@@ -464,25 +475,6 @@
    "badges": 0
   },
   "ADSR Sounds catalog/pc": {
-   "sliders": 0,
-   "hdrH": 76,
-   "popup": null,
-   "oldPrice": true,
-   "badges": 0
-  },
-  "ADSR Sounds product/pc": {
-   "buyColor": "#e0479e",
-   "buyText": "Buy now $39 $59",
-   "buyH": 54,
-   "pricePx": 16,
-   "sliders": 1,
-   "slides": 5,
-   "hdrH": 76,
-   "popup": null,
-   "oldPrice": true,
-   "badges": 0
-  },
-  "ADSR Sounds catalog/phone": {
    "sliders": 1,
    "slides": 1,
    "hdrH": 76,
@@ -490,17 +482,28 @@
    "oldPrice": true,
    "badges": 0
   },
-  "ADSR Sounds product/phone": {
-   "buyColor": "#e0479e",
-   "buyText": "Buy now $39 $59",
-   "buyH": 54,
-   "pricePx": 16,
-   "sliders": 1,
-   "slides": 5,
+  "ADSR Sounds product/pc": {
+   "pricePx": 20,
+   "sliders": 0,
+   "hdrH": 76,
+   "popup": null,
+   "oldPrice": true,
+   "badges": 1
+  },
+  "ADSR Sounds catalog/phone": {
+   "sliders": 0,
    "hdrH": 76,
    "popup": null,
    "oldPrice": true,
    "badges": 0
+  },
+  "ADSR Sounds product/phone": {
+   "pricePx": 22,
+   "sliders": 0,
+   "hdrH": 76,
+   "popup": null,
+   "oldPrice": false,
+   "badges": 1
   },
   "Black Octopus catalog/pc": {
    "sliders": 0,
@@ -511,12 +514,35 @@
   }
  },
  "lastChanges": [
-  "Cymatics Главная pc: slides 47 → 3",
-  "Cymatics Главная phone: slides 47 → 3",
-  "Black Octopus Товар pc: oldPrice false → true",
-  "ADSR Sounds Товар pc: oldPrice false → true",
-  "ADSR Sounds Товар phone: buyColor #b072ff → #e0479e",
-  "ADSR Sounds Товар phone: buyText Buy Prism $129 → Buy now $39 $59",
-  "ADSR Sounds Товар phone: oldPrice false → true"
+  "Cymatics Главная pc: sliders 5 → 0",
+  "Cymatics Главная pc: popup false → true",
+  "Cymatics Главная phone: sliders 5 → 0",
+  "Sample Tools by Cr2 Главная pc: hdrH 120 → 83",
+  "Sample Tools by Cr2 Главная pc: oldPrice false → true",
+  "Sample Tools by Cr2 Главная pc: badges 0 → 45",
+  "Sample Tools by Cr2 Каталог pc: sliders 0 → 6",
+  "Sample Tools by Cr2 Каталог pc: hdrH 120 → 83",
+  "Sample Tools by Cr2 Каталог pc: oldPrice false → true",
+  "Sample Tools by Cr2 Каталог pc: badges 0 → 45",
+  "Sample Tools by Cr2 Товар pc: buyColor #00dc0a → #20d71d",
+  "Sample Tools by Cr2 Товар pc: buyText ADD TO BASKET → Add to cart",
+  "Sample Tools by Cr2 Товар pc: buyH 29 → 44",
+  "Sample Tools by Cr2 Товар pc: hdrH 120 → 83",
+  "Sample Tools by Cr2 Товар pc: oldPrice false → true",
+  "Sample Tools by Cr2 Главная phone: popup true → false",
+  "Sample Tools by Cr2 Главная phone: oldPrice false → true",
+  "Sample Tools by Cr2 Главная phone: badges 0 → 45",
+  "Sample Tools by Cr2 Каталог phone: sliders 0 → 7",
+  "Sample Tools by Cr2 Каталог phone: oldPrice false → true",
+  "Sample Tools by Cr2 Каталог phone: badges 0 → 45",
+  "Sample Tools by Cr2 Товар phone: buyColor #00dc0a → #20d71d",
+  "Sample Tools by Cr2 Товар phone: buyText ADD TO BASKET → Add to cart",
+  "Sample Tools by Cr2 Товар phone: buyH 29 → 44",
+  "Sample Tools by Cr2 Товар phone: oldPrice false → true",
+  "ADSR Sounds Товар pc: pricePx 16 → 20",
+  "ADSR Sounds Товар phone: pricePx 16 → 22",
+  "ADSR Sounds Товар phone: oldPrice true → false",
+  "We Make Dance Music Каталог pc: oldPrice false → true",
+  "We Make Dance Music Каталог phone: oldPrice false → true"
  ]
 }
