@@ -1,19 +1,19 @@
 {
- "updated": "2026-12-16T15:23:01.654Z",
+ "updated": "2026-12-17T10:57:00.323Z",
  "currency": "EUR",
  "rows": [
   {
-   "d": "2026-12-16",
+   "d": "2026-12-17",
    "dirty": false,
-   "rawS": 39,
-   "rawV": 41,
-   "rawCtry": "Other: Asia 14, Singapore 6, United States 5",
+   "rawS": 8,
+   "rawV": 9,
+   "rawCtry": "United States 4, Other: Asia 2, India 1",
    "rawPhone": 2,
    "add": 0,
-   "s": 3,
-   "people": 3,
+   "s": 2,
+   "people": 2,
    "bots": 0,
-   "v": 6,
+   "v": 2,
    "prod": 0,
    "cart": 0,
    "co": 0,
@@ -22,14 +22,46 @@
    "paid": 0,
    "sum": 0,
    "phone": 1,
-   "src": "(direct) 3",
-   "ctry": "United States 1, Other: Asia 1, France 1",
+   "src": "chatgpt.com 1, (direct) 1",
+   "ctry": "India 1, Other: Asia 1",
    "funnelPaths": {},
-   "lang": "en 2, uk 1",
+   "lang": "en 2",
+   "sessCountry": {
+    "India": 1,
+    "Other: Asia": 1
+   }
+  },
+  {
+   "d": "2026-12-16",
+   "dirty": false,
+   "rawS": 49,
+   "rawV": 51,
+   "rawCtry": "Other: Asia 19, Singapore 8, United States 5",
+   "rawPhone": 4,
+   "add": 0,
+   "s": 5,
+   "people": 5,
+   "bots": 0,
+   "v": 8,
+   "prod": 0,
+   "cart": 1,
+   "co": 0,
+   "thx": 0,
+   "orders": 0,
+   "paid": 0,
+   "sum": 0,
+   "phone": 2,
+   "src": "(direct) 5",
+   "ctry": "Other: Asia 2, United States 1, France 1",
+   "funnelPaths": {
+    "/fr/cart": 1
+   },
+   "lang": "en 3, uk 1, ru 1",
    "sessCountry": {
     "United States": 1,
-    "Other: Asia": 1,
-    "France": 1
+    "Other: Asia": 2,
+    "France": 1,
+    "Russia": 1
    }
   },
   {
