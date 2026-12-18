@@ -66,6 +66,75 @@ add_action( 'wp_loaded', function () {
 	} catch ( \Throwable $e ) { error_log( 'ss forum setup v3: ' . $e->getMessage() ); }
 }, 32 );
 
+/* v4 (18.12.2026, owner via «Задачи»: «уберём Say hi и всё такое, очень лаконично, только самые актуальные темы»; plan «ок»)
+   8 sections → 4. The existing sections are renamed (same id, topics stay); the rest are HIDDEN, never deleted:
+   wpForo access «no_access» for every user group except admins (group 1). Old rows → option ss_forum_v4_backup.
+   Undo: option ss_forum_v4_undo = 1 → rows restored, ss_forum_v4 = 'undone'. Old addresses → 301 (below). */
+function ss_fr_v4_plan() {
+	return array(
+		'releasing-promo'      => array( 'Mixing & Mastering Q&A', 'mixing-mastering', 'Mix too muddy, master too quiet, low end out of control? Ask here — producers and engineers answer.', 'fas fa-sliders-h', 1 ),
+		'ableton-help'         => array( 'Templates & Presets help', 'templates-presets-help', 'Questions about a Solid Sound template or preset pack, Ableton Live, routing or synths — ask here.', 'fas fa-folder-open', 2 ),
+		'rate-my-track'        => array( 'Share your track / feedback', 'share-your-track', 'Post your track or a work in progress and get honest feedback. Give feedback, get feedback.', 'fas fa-headphones', 3 ),
+		'main-forum'           => array( 'Ideas for the site', 'ideas', 'What should Solid Sound add or improve? New products, features, anything — we read everything.', 'fas fa-lightbulb', 4 ),
+		'say-hi'               => null,
+		'sound-design-presets' => null,
+		'collabs-vocals'       => null,
+		'lounge'               => null,
+	);
+}
+function ss_fr_v4_redirects() {
+	return array( 'releasing-promo' => 'mixing-mastering', 'ableton-help' => 'templates-presets-help', 'sound-design-presets' => 'templates-presets-help', 'rate-my-track' => 'share-your-track', 'main-forum' => 'ideas', 'say-hi' => '', 'collabs-vocals' => '', 'lounge' => '' );
+}
+add_action( 'wp_loaded', function () {
+	if ( ! ss_fr_ok() || get_transient( 'ss_forum_v4_lock' ) ) return;
+	$t = WPF()->tables->forums;
+	if ( get_option( 'ss_forum_v4_undo' ) && 1 === (int) get_option( 'ss_forum_v4' ) ) {
+		set_transient( 'ss_forum_v4_lock', 1, 120 );
+		foreach ( (array) get_option( 'ss_forum_v4_backup', array() ) as $row ) {
+			$id = (int) $row['forumid']; unset( $row['forumid'] );
+			WPF()->db->update( $t, $row, array( 'forumid' => $id ) );
+		}
+		update_option( 'ss_forum_v4', 'undone', false ); delete_option( 'ss_forum_v4_undo' );
+		if ( function_exists( 'wpforo_clean_cache' ) ) wpforo_clean_cache();
+		return;
+	}
+	if ( get_option( 'ss_forum_v4' ) ) return;
+	set_transient( 'ss_forum_v4_lock', 1, 120 );
+	try {
+		$backup = array(); $log = array();
+		foreach ( ss_fr_v4_plan() as $slug => $to ) {
+			$row = WPF()->db->get_row( WPF()->db->prepare( "SELECT `forumid`,`title`,`slug`,`description`,`icon`,`order`,`permissions` FROM {$t} WHERE `slug` = %s AND `is_cat` = 0 LIMIT 1", $slug ), ARRAY_A );
+			if ( ! $row ) { $log[] = "$slug: not found"; continue; }
+			$backup[] = $row;
+			if ( $to ) {
+				WPF()->db->update( $t, array( 'title' => $to[0], 'slug' => $to[1], 'description' => $to[2], 'icon' => $to[3], 'order' => $to[4] ), array( 'forumid' => (int) $row['forumid'] ) );
+				$log[] = "$slug → {$to[1]}";
+			} else {
+				$p = maybe_unserialize( $row['permissions'] ); $p = is_array( $p ) ? $p : array();
+				foreach ( array( 2, 3, 4, 5 ) as $g ) if ( ! isset( $p[ $g ] ) ) $p[ $g ] = 'no_access'; /* moderator, registered, guest, customer */
+				foreach ( array_keys( $p ) as $g ) if ( 1 !== (int) $g ) $p[ $g ] = 'no_access';
+				WPF()->db->update( $t, array( 'permissions' => serialize( $p ), 'order' => 90 ), array( 'forumid' => (int) $row['forumid'] ) );
+				$log[] = "$slug hidden";
+			}
+		}
+		update_option( 'ss_forum_v4_backup', $backup, false );
+		update_option( 'ss_forum_v4_log', $log, false );
+		update_option( 'ss_forum_v4', 1, false );
+		if ( function_exists( 'wpforo_clean_cache' ) ) wpforo_clean_cache();
+	} catch ( \Throwable $e ) { error_log( 'ss forum v4: ' . $e->getMessage() ); }
+}, 33 );
+/* old section addresses → the new ones (topic paths keep their tail: /main-forum/ideas-suggestions/ → /ideas/ideas-suggestions/) */
+add_action( 'template_redirect', function () {
+	if ( 1 !== (int) get_option( 'ss_forum_v4' ) || is_admin() ) return;
+	$path = (string) parse_url( (string) ( $_SERVER['REQUEST_URI'] ?? '' ), PHP_URL_PATH );
+	if ( ! preg_match( '#^(/(?:[a-z]{2}/)?community/)([a-z0-9-]+)(/.*)?$#', $path, $m ) ) return;
+	$map = ss_fr_v4_redirects();
+	if ( ! isset( $map[ $m[2] ] ) ) return;
+	$to = $m[1] . ( '' === $map[ $m[2] ] ? '' : $map[ $m[2] ] . ( isset( $m[3] ) ? $m[3] : '/' ) );
+	wp_safe_redirect( home_url( $to ), 301 );
+	exit;
+}, 1 );
+
 /* ---------- 3. hide e-mails and phone numbers (nicknames stay) ---------- */
 function ss_fr_mask( $s ) {
 	if ( ! is_string( $s ) || '' === $s ) return $s;
