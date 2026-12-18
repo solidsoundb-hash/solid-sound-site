@@ -21,6 +21,8 @@ function ss_demo_level_map() {
 		$mp3 = function_exists( 'ss_product_mp3' ) ? ss_product_mp3( $id ) : '';
 		if ( $mp3 && $lu < 0 && $lu > -60 ) $m[ rawurldecode( basename( (string) wp_parse_url( $mp3, PHP_URL_PATH ) ) ) ] = number_format( $lu, 1, '.', '' ); /* a string: no 17-digit floats in the page */
 	}
+	/* 18.12 the old files (still on the server, may still be linked somewhere) keep their own level */
+	foreach ( (array) get_option( 'ss_demo_norm_backup', array() ) as $b ) if ( ! empty( $b['old'] ) && is_numeric( $b['old_lufs'] ?? '' ) && ! isset( $m[ $b['old'] ] ) ) $m[ $b['old'] ] = number_format( (float) $b['old_lufs'], 1, '.', '' );
 	set_transient( 'ss_demo_lufs_map', $m, 12 * HOUR_IN_SECONDS );
 	return $m;
 }
