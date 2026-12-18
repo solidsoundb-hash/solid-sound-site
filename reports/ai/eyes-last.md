@@ -1,10 +1,26 @@
-# 👁 ИИ-проверка снимков (openai/gpt-4o-mini, 2026-12-18T01:13 UTC)
+# AI diag 2026-12-18T01:14:23Z
+```
+== GET catalog
+OK
 
-- 👁 ИИ `ai-in/shots-ab/wava-before/en_music_pc.jpg`: пропущено (ошибка ИИ: fetch failed)
-- 👁 ИИ `ai-in/shots-ab/wava-before/en_music_a31.jpg`: пропущено (ошибка ИИ: fetch failed)
-- 👁 ИИ `ai-in/shots-ab/wava-before/product_pitch_pc_full.jpg`: пропущено (ошибка ИИ: fetch failed)
-- 👁 ИИ `ai-in/shots-ab/wava-before/product_techno_christmas_synthwave_a31_full.jpg`: пропущено (ошибка ИИ: fetch failed)
-- 👁 ИИ `docs/design/forum/f-before-sayhi-pc.png`: пропущено (ошибка ИИ: fetch failed)
+HTTP 200 text/plain
 
-Запросов: 5 за прогон, 12 за сутки
-Не ответили: models.github.ai HTTP 200 text/plain «OK »
+== POST openai/gpt-4o-mini text
+HTTP/2 200 
+content-type: text/plain
+
+OK
+
+HTTP 200 text/plain
+
+== POST openai/gpt-4.1-mini text
+HTTP/2 200 
+content-type: text/plain
+
+OK
+
+HTTP 200 text/plain
+
+== DNS azure
+нет DNS
+```
