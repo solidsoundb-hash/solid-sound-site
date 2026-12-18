@@ -1,9 +1,9 @@
 {
- "date": "2026-12-12",
+ "date": "2026-12-18",
  "shops": [
   {
    "name": "Scraps Audio",
-   "catalog": 674,
+   "catalog": 672,
    "bundles": [
     {
      "shop": "Scraps Audio",
@@ -2394,7 +2394,7 @@
   },
   {
    "name": "Zenhiser",
-   "catalog": 718,
+   "catalog": 719,
    "bundles": [
     {
      "shop": "Zenhiser",
@@ -2450,7 +2450,7 @@
   },
   {
    "name": "Black Octopus",
-   "catalog": 389,
+   "catalog": 388,
    "bundles": [
     {
      "shop": "Black Octopus",
@@ -2466,26 +2466,6 @@
      "offWas": null,
      "genres": [],
      "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "GForce Ultimate Bundle V2",
-     "url": "https://blackoctopus-sound.com/product/gforce-everything-bundle/",
-     "price": 1139,
-     "was": null,
-     "created": "",
-     "items": 1,
-     "parts": [
-      "GForce MAP $119.99"
-     ],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "house",
-      "techno"
-     ],
-     "kind": "пресеты"
     },
     {
      "shop": "Black Octopus",
@@ -2521,17 +2501,20 @@
     },
     {
      "shop": "Black Octopus",
-     "title": "GForce Analog Series Bundle V2",
-     "url": "https://blackoctopus-sound.com/product/gforce-heritage-synth-bundle/",
-     "price": 679,
-     "was": null,
+     "title": "GForce Ultimate Bundle V2",
+     "url": "https://blackoctopus-sound.com/product/gforce-everything-bundle/",
+     "price": 699,
+     "was": 1139,
      "created": "",
-     "items": null,
-     "parts": [],
+     "items": 1,
+     "parts": [
+      "GForce MAP $59.99"
+     ],
      "sumParts": null,
      "offParts": null,
-     "offWas": null,
+     "offWas": 39,
      "genres": [
+      "house",
       "techno"
      ],
      "kind": "пресеты"
@@ -2624,18 +2607,20 @@
     },
     {
      "shop": "Black Octopus",
-     "title": "GForce Oberheim Bundle",
-     "url": "https://blackoctopus-sound.com/product/gforce-oberheim-bundle/",
-     "price": 449.99,
-     "was": null,
+     "title": "GForce Analog Series Bundle V2",
+     "url": "https://blackoctopus-sound.com/product/gforce-heritage-synth-bundle/",
+     "price": 479,
+     "was": 679,
      "created": "",
      "items": null,
      "parts": [],
      "sumParts": null,
      "offParts": null,
-     "offWas": null,
-     "genres": [],
-     "kind": "сэмплы/паки"
+     "offWas": 29,
+     "genres": [
+      "techno"
+     ],
+     "kind": "пресеты"
     },
     {
      "shop": "Black Octopus",
@@ -2771,20 +2756,18 @@
     },
     {
      "shop": "Black Octopus",
-     "title": "Total Studio 5 MAX",
-     "url": "https://blackoctopus-sound.com/product/total-studio-5-max/",
+     "title": "GForce Oberheim Bundle",
+     "url": "https://blackoctopus-sound.com/product/gforce-oberheim-bundle/",
      "price": 299.99,
-     "was": null,
+     "was": 449.99,
      "created": "",
      "items": null,
      "parts": [],
      "sumParts": null,
      "offParts": null,
-     "offWas": null,
-     "genres": [
-      "cinematic"
-     ],
-     "kind": "пресеты"
+     "offWas": 33,
+     "genres": [],
+     "kind": "сэмплы/паки"
     },
     {
      "shop": "Black Octopus",
@@ -3033,21 +3016,6 @@
     },
     {
      "shop": "Black Octopus",
-     "title": "Modo Bass + Modo Drum Bundle",
-     "url": "https://blackoctopus-sound.com/product/modo-bass-modo-drum-bundle/",
-     "price": 199.99,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
      "title": "IK Multimedia Tascam Tape Collection",
      "url": "https://blackoctopus-sound.com/product/ik-multimedia-tascam-tape-collection/",
      "price": 199.99,
@@ -3177,21 +3145,6 @@
     },
     {
      "shop": "Black Octopus",
-     "title": "Tape Machine Collection",
-     "url": "https://blackoctopus-sound.com/product/tape-machine-collection/",
-     "price": 199,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
      "title": "EastWest Future Bundle",
      "url": "https://blackoctopus-sound.com/product/eastwest-future-bundle/",
      "price": 159,
@@ -3271,6 +3224,53 @@
      "sumParts": 190.98,
      "offParts": 42,
      "offWas": 46,
+     "genres": [],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Total Studio 5 MAX",
+     "url": "https://blackoctopus-sound.com/product/total-studio-5-max/",
+     "price": 99.99,
+     "was": 299.99,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": 67,
+     "genres": [
+      "cinematic"
+     ],
+     "kind": "пресеты"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Modo Bass + Modo Drum Bundle",
+     "url": "https://blackoctopus-sound.com/product/modo-bass-modo-drum-bundle/",
+     "price": 99.99,
+     "was": 199.99,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": 50,
+     "genres": [],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Tape Machine Collection",
+     "url": "https://blackoctopus-sound.com/product/tape-machine-collection/",
+     "price": 99.99,
+     "was": 199,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": 50,
      "genres": [],
      "kind": "сэмплы/паки"
     },
@@ -3590,23 +3590,6 @@
     },
     {
      "shop": "Black Octopus",
-     "title": "SOR – Melodic Techno Bundle",
-     "url": "https://blackoctopus-sound.com/product/sor-melodic-techno-bundle/",
-     "price": 47.95,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "melodic techno"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
      "title": "Viper Recordings – Legacy Sample Pack Bundle",
      "url": "https://blackoctopus-sound.com/product/viper-recordings-legacy-sample-pack-bundle/",
      "price": 44.95,
@@ -3789,6 +3772,25 @@
      "offWas": null,
      "genres": [
       "techno"
+     ],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Top Loops Mega Bundle",
+     "url": "https://blackoctopus-sound.com/product/top-loops-mega-bundle/",
+     "price": 30,
+     "was": null,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [
+      "tech house",
+      "techno",
+      "minimal"
      ],
      "kind": "сэмплы/паки"
     },
@@ -4213,1503 +4215,15 @@
   },
   {
    "name": "Sample Tools by Cr2",
-   "catalog": 385,
-   "bundles": [
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "Artist Series Bundle (75% OFF)",
-     "url": "https://sampletoolsbycr2.com/product/artist-series-bundle/",
-     "price": 99.99,
-     "was": 424.8,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 76,
-     "genres": [],
-     "kind": "курсы"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "Purple Disco Machine (Full Bundle)",
-     "url": "https://sampletoolsbycr2.com/product/purple-disco-machine-full-bundle/",
-     "price": 79.96,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "GRAMMY AWARD WINNER: Purple Disco Machine",
-     "url": "https://sampletoolsbycr2.com/product/soundcloud-pdm-bundle/",
-     "price": 79.96,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "house"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "Sandy Rivera (70% OFF BUNDLE)",
-     "url": "https://sampletoolsbycr2.com/product/sandy-rivera-60-off-bundle/",
-     "price": 49.99,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 70,
-     "genres": [
-      "house"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "Jonas Rathsman Vol.1 + Vol.2 (BUNDLE)",
-     "url": "https://sampletoolsbycr2.com/product/jonas-rathsman-vol-1-vol-2-bundle/",
-     "price": 49.99,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [],
-     "kind": "курсы"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "Exclusive Virtuoso & Sample Tools by Cr2 Bundle",
-     "url": "https://sampletoolsbycr2.com/product/exclusive-virtuoso-sample-tools-by-cr2-bundle-4/",
-     "price": 49.99,
-     "was": 141.92,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 65,
-     "genres": [
-      "trap"
-     ],
-     "kind": "курсы"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "Exclusive Virtuoso & Sample Tools by Cr2 Bundle",
-     "url": "https://sampletoolsbycr2.com/product/exclusive-virtuoso-sample-tools-by-cr2-bundle-3/",
-     "price": 49.99,
-     "was": 141.92,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 65,
-     "genres": [
-      "techno"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "Exclusive Virtuoso & Sample Tools by Cr2 Bundle",
-     "url": "https://sampletoolsbycr2.com/product/exclusive-virtuoso-sample-tools-by-cr2-bundle-2/",
-     "price": 49.99,
-     "was": 141.92,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 65,
-     "genres": [
-      "house",
-      "minimal"
-     ],
-     "kind": "курсы"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "Exclusive Virtuoso & Sample Tools by Cr2 Bundle",
-     "url": "https://sampletoolsbycr2.com/product/exclusive-virtuoso-sample-tools-by-cr2-bundle/",
-     "price": 49.99,
-     "was": 125.93,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 60,
-     "genres": [
-      "melodic techno"
-     ],
-     "kind": "курсы"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "Exclusive Virtuoso & Sample Tools by Cr2 Bundle",
-     "url": "https://sampletoolsbycr2.com/product/virtuoso-sample-tools-by-cr2-eats-everything-bundle/",
-     "price": 49.99,
-     "was": 137.94,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 64,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "Eats Everything Vol.1 + Vol.2 (Bundle)",
-     "url": "https://sampletoolsbycr2.com/product/eats-everything-vol-1-bundle/",
-     "price": 49.99,
-     "was": 107.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 54,
-     "genres": [
-      "techno"
-     ],
-     "kind": "курсы"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "The Afro & Latin House Bundle (SAVE 75%)",
-     "url": "https://sampletoolsbycr2.com/product/the-afro-latin-house-bundle-save-75/",
-     "price": 39.99,
-     "was": null,
-     "created": "",
-     "items": 2,
-     "parts": [
-      "AFROBEAT & VOCALS Vol. 2 $1.99",
-      "Latin House & Tech House Rhythms $1.99"
-     ],
-     "sumParts": 3.98,
-     "offParts": null,
-     "offWas": 75,
-     "genres": [
-      "house"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "The Tech House Bundle",
-     "url": "https://sampletoolsbycr2.com/product/the-tech-house-bundle-2/",
-     "price": 39.99,
-     "was": 127.92,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 69,
-     "genres": [
-      "tech house"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "The Tech House Bundle",
-     "url": "https://sampletoolsbycr2.com/product/the-tech-house-bundle/",
-     "price": 39.99,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "tech house"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "The Afro Deep House & Vocal Bundle (FULL BUNDLE – SAVE 70%)",
-     "url": "https://sampletoolsbycr2.com/product/the-afro-deep-house-vocal-bundle-full-bundle-save-70/",
-     "price": 39.99,
-     "was": 127.92,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 69,
-     "genres": [
-      "deep house"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "The Afro Deep House & Vocal Bundle",
-     "url": "https://sampletoolsbycr2.com/product/the-afro-deep-house-vocal-bundle/",
-     "price": 39.99,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "deep house"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "10-Year Anniversary Exclusive Collection – Full Bundle",
-     "url": "https://sampletoolsbycr2.com/product/10-year-anniversary-complete-collection-full-bundle/",
-     "price": 39.99,
-     "was": 159.9,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 75,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "Decade Collection (10-year Anniversary Bundle) [LIMITED EDITION 100 COPIES AVAILABLE]",
-     "url": "https://sampletoolsbycr2.com/product/decade-collection-10-year-anniversary-bundle-2/",
-     "price": 39.99,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "Matt Sassari Vol.1 + Vol.2 + Masterclass (BUNDLE)",
-     "url": "https://sampletoolsbycr2.com/product/matt-sassari-vol-1-vol-2-masterclass-bundle/",
-     "price": 39.99,
-     "was": 122.94,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 67,
-     "genres": [
-      "techno"
-     ],
-     "kind": "курсы"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "The Ableton Template Bundle (Full Bundle)",
-     "url": "https://sampletoolsbycr2.com/product/the-ableton-template-bundle-full-bundle/",
-     "price": 39.99,
-     "was": 199.92,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 80,
-     "genres": [],
-     "kind": "шаблоны/проекты"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "The Ableton Template Bundle (80% OFF!)",
-     "url": "https://sampletoolsbycr2.com/product/abletontemplatebundle-exclusive/",
-     "price": 39.99,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 80,
-     "genres": [
-      "tech house",
-      "techno"
-     ],
-     "kind": "шаблоны/проекты"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "Matt Sassari Bundle (50% OFF)",
-     "url": "https://sampletoolsbycr2.com/product/matt-sassari-bundle-50-off/",
-     "price": 39.99,
-     "was": 87.96,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 55,
-     "genres": [
-      "tech house",
-      "techno"
-     ],
-     "kind": "курсы"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "SOLARDO (SUMMER BUNDLE)",
-     "url": "https://sampletoolsbycr2.com/product/solardo-full-november-bundle/",
-     "price": 39.99,
-     "was": 117.94,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 66,
-     "genres": [
-      "tech house"
-     ],
-     "kind": "курсы"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "MOUSSE T. [BONUS BUNDLE]",
-     "url": "https://sampletoolsbycr2.com/product/mousse-t-facebook-instragram-bundle/",
-     "price": 39.99,
-     "was": 107.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 63,
-     "genres": [
-      "deep house"
-     ],
-     "kind": "курсы"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "Cr2 Artist Series (Compete Bundle)",
-     "url": "https://sampletoolsbycr2.com/product/cr2-artist-series/",
-     "price": 39.99,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "pop"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "MOUSSE T. VOL.1 + MOUSSE T. VOL.2 + LIVE PROD. MASTERCLASS [40% OFF]",
-     "url": "https://sampletoolsbycr2.com/product/mousse-t-vol-1-mousse-t-vol-2-live-prod-masterclass/",
-     "price": 39.99,
-     "was": 75.97,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 47,
-     "genres": [
-      "house"
-     ],
-     "kind": "курсы"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "SERUM 2 Full Bundle",
-     "url": "https://sampletoolsbycr2.com/product/serum-2-full-bundle/",
-     "price": 34.99,
-     "was": 119.94,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 71,
-     "genres": [],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "THE SERUM 2 ESSENTIALS PRESET BUNDLE (70% OFF)",
-     "url": "https://sampletoolsbycr2.com/product/the-serum-2-essentials-preset-bunlde-70-off/",
-     "price": 34.99,
-     "was": null,
-     "created": "",
-     "items": 6,
-     "parts": [
-      "SERUM 2: Mainstage Techno Essentials $19.99",
-      "SERUM 2: Speed Garage Essentials $19.99",
-      "SERUM 2: Phonk Essentials $19.99",
-      "SERUM 2: Afro House & Melodic Techno Essentials $19.99",
-      "SERUM 2: Hypertechno Essentials $19.99",
-      "SERUM 2: Drum & Bass Essentials $15.99"
-     ],
-     "sumParts": 115.94,
-     "offParts": 70,
-     "offWas": 70,
-     "genres": [],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "Sandy Rivera Bundle (70% OFF BUNDLE)",
-     "url": "https://sampletoolsbycr2.com/product/sandy-rivera-bundle-2/",
-     "price": 34.99,
-     "was": 117.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 70,
-     "genres": [],
-     "kind": "курсы"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "Ableton Template Bundle (4 packs in 1)",
-     "url": "https://sampletoolsbycr2.com/product/ableton-template-bundle-4-packs-in-1/",
-     "price": 34.99,
-     "was": 99.96,
-     "created": "",
-     "items": 4,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 65,
-     "genres": [],
-     "kind": "шаблоны/проекты"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "Jonas Rathsman Vol.1 (BUNDLE)",
-     "url": "https://sampletoolsbycr2.com/product/jonas-rathsman-vol-1-bundle/",
-     "price": 34.99,
-     "was": 82.96,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 58,
-     "genres": [
-      "melodic house"
-     ],
-     "kind": "курсы"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "SOLARDO (FULL BUNDLE)",
-     "url": "https://sampletoolsbycr2.com/product/solardo-vol-1-bundle/",
-     "price": 34.99,
-     "was": 66.97,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 48,
-     "genres": [
-      "tech house"
-     ],
-     "kind": "курсы"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "The Techno Bundle | Full Bundle",
-     "url": "https://sampletoolsbycr2.com/product/the-techno-bundle-full-bundle-2/",
-     "price": 29.99,
-     "was": 127.92,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 77,
-     "genres": [
-      "techno"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "The Techno Bundle (75% OFF!)",
-     "url": "https://sampletoolsbycr2.com/product/the-techno-bundle-75-off/",
-     "price": 29.99,
-     "was": null,
-     "created": "",
-     "items": 1,
-     "parts": [
-      "Hard Techno & Schranz $1.99"
-     ],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 75,
-     "genres": [
-      "techno"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "JAY ESKAR BUNDLE | FULL BUNDLE",
-     "url": "https://sampletoolsbycr2.com/product/jay-eskar-bundle-full-bundle/",
-     "price": 29.99,
-     "was": 132.92,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 77,
-     "genres": [
-      "tech house",
-      "bass house",
-      "garage"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "JAY ESKAR PRESENTS BUNDLE (75% OFF)",
-     "url": "https://sampletoolsbycr2.com/product/jay-eskar-presents-bundle/",
-     "price": 29.99,
-     "was": null,
-     "created": "",
-     "items": 1,
-     "parts": [
-      "UK Garage & Bassline $1.99"
-     ],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 75,
-     "genres": [],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "The Afro & Latin House Full Bundle",
-     "url": "https://sampletoolsbycr2.com/product/the-afro-latin-house-full-bundle/",
-     "price": 29.99,
-     "was": 127.92,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 77,
-     "genres": [
-      "house"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "EASTER MEGA BUNDLE – FULL BUNDLE",
-     "url": "https://sampletoolsbycr2.com/product/easter-mega-bundle-full-bundle/",
-     "price": 29.99,
-     "was": 159.9,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 81,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "Artist Legends (10-year Anniversary Bundle)",
-     "url": "https://sampletoolsbycr2.com/product/artist-legends-10-year-anniversary-bundle/",
-     "price": 29.99,
-     "was": 199.92,
-     "created": "",
-     "items": 16,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 85,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "Tech House Evolution (10-year Anniversary Bundle)",
-     "url": "https://sampletoolsbycr2.com/product/tech-house-evolution-10-year-anniversary-bundle/",
-     "price": 29.99,
-     "was": 127.92,
-     "created": "",
-     "items": 8,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 77,
-     "genres": [
-      "tech house"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "Techno Resonance (10-year Anniversary Bundle)",
-     "url": "https://sampletoolsbycr2.com/product/techno-resonance-10-year-anniversary-bundle-2/",
-     "price": 29.99,
-     "was": 127.92,
-     "created": "",
-     "items": 8,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 77,
-     "genres": [
-      "techno"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "House Heroes (10-year Anniversary Bundle)",
-     "url": "https://sampletoolsbycr2.com/product/10-year-anniversary-bundle/",
-     "price": 29.99,
-     "was": 127.92,
-     "created": "",
-     "items": 8,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 77,
-     "genres": [
-      "house"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "The 303 Acid House & Rave Bundle (FULL BUNDLE)",
-     "url": "https://sampletoolsbycr2.com/product/the-303-acid-house-rave-bundle-full-bundle/",
-     "price": 29.99,
-     "was": 127.92,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 77,
-     "genres": [
-      "house"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "The 303 Acid House & Rave Bundle (80% OFF!)",
-     "url": "https://sampletoolsbycr2.com/product/the-303-acid-house-rave-bundle-80-off/",
-     "price": 29.99,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 80,
-     "genres": [
-      "house"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "The Mainstage Festival Bundle (FULL BUNDLE)",
-     "url": "https://sampletoolsbycr2.com/product/the-mainstage-bundle-full-bundle/",
-     "price": 29.99,
-     "was": 127.92,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 77,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "The Drum & Bass Bundle (FULL BUNDLE)",
-     "url": "https://sampletoolsbycr2.com/product/the-drum-bass-and-mainstage-bundle-full-bundle/",
-     "price": 29.99,
-     "was": 127.92,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 77,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "The Drum & Bass Bundle (80% OFF!)",
-     "url": "https://sampletoolsbycr2.com/product/the-drum-bass-bundle/",
-     "price": 29.99,
-     "was": null,
-     "created": "",
-     "items": 24,
-     "parts": [
-      "Drum Hits & Loops $4.99",
-      "Bass Hits & Loops $1.99",
-      "Drum Hits & Loops $4.99",
-      "Bass Hits & Loops $1.49",
-      "Drum Hits & Loops $4.99",
-      "Bass Hits & Loops $1.99",
-      "Drum Hits & Loops $4.99",
-      "Bass Hits & Loops $2.49",
-      "Drum Hits & Loops $4.99",
-      "Bass Hits & Loops $2.99",
-      "Drum Hits & Loops $4.99",
-      "Bass Hits & Loops $2.49"
-     ],
-     "sumParts": 90.26,
-     "offParts": 67,
-     "offWas": 80,
-     "genres": [
-      "dnb",
-      "pop"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "The Afro & Deep House Bundle (FULL BUNDLE)",
-     "url": "https://sampletoolsbycr2.com/product/the-afro-deep-house-bundle-full-bundle/",
-     "price": 29.99,
-     "was": 127.92,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 77,
-     "genres": [
-      "deep house"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "The Afro & Deep House Bundle (80% OFF!)",
-     "url": "https://sampletoolsbycr2.com/product/the-afro-house-deep-house-bundle-80-off/",
-     "price": 29.99,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 80,
-     "genres": [
-      "deep house"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "The Techno Bundle (Full Bundle)",
-     "url": "https://sampletoolsbycr2.com/product/the-techno-bundle-full-bundle/",
-     "price": 29.99,
-     "was": 127.92,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 77,
-     "genres": [
-      "techno"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "FULL CR2 ARTIST BUNDLE",
-     "url": "https://sampletoolsbycr2.com/product/pre-order-remix-stems-bundle/",
-     "price": 29.99,
-     "was": 79.96,
-     "created": "",
-     "items": 4,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 62,
-     "genres": [
-      "pop"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "Hyper Techno & Vocals – BUNDLE",
-     "url": "https://sampletoolsbycr2.com/product/hyper-techno-vocals-bundle/",
-     "price": 24.99,
-     "was": 63.96,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 61,
-     "genres": [
-      "techno"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "Garage & Drill Vocals (BUNDLE 50% OFF)",
-     "url": "https://sampletoolsbycr2.com/product/garage-drill-vocals-bundle-50-off/",
-     "price": 24.99,
-     "was": 47.97,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 48,
-     "genres": [
-      "garage"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "Main Stage Bundle (4 packs in 1)",
-     "url": "https://sampletoolsbycr2.com/product/main-stage-bundle-4-packs-in-1/",
-     "price": 24.99,
-     "was": 67.96,
-     "created": "",
-     "items": 4,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 63,
-     "genres": [
-      "future house",
-      "trap",
-      "future bass"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "Tech House Bundle (4 packs in 1)",
-     "url": "https://sampletoolsbycr2.com/product/techhouse-bundle-4-packs-in-1-copy/",
-     "price": 24.99,
-     "was": 67.96,
-     "created": "",
-     "items": 4,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 63,
-     "genres": [
-      "tech house"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "Techno Bundle (4 packs in 1)",
-     "url": "https://sampletoolsbycr2.com/product/techno-bundle-4-packs-in-1/",
-     "price": 24.99,
-     "was": 67.96,
-     "created": "",
-     "items": 4,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 63,
-     "genres": [
-      "techno"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "Special Bundle",
-     "url": "https://sampletoolsbycr2.com/product/special-bundle/",
-     "price": 24.99,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "house"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "Indie Dance (BUNDLE)",
-     "url": "https://sampletoolsbycr2.com/product/indie-dance-bundle/",
-     "price": 24.99,
-     "was": 31.98,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 22,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "UKG & Speed Garage Bundle | Full Bundle",
-     "url": "https://sampletoolsbycr2.com/product/ukg-speed-garage-bundle-full-bundle/",
-     "price": 23.99,
-     "was": 79.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 70,
-     "genres": [
-      "garage"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "UKG & Speed Garage Bundle [70% OFF]",
-     "url": "https://sampletoolsbycr2.com/product/ukg-speed-garage-bundle-70-off/",
-     "price": 23.99,
-     "was": null,
-     "created": "",
-     "items": 3,
-     "parts": [
-      "Vocal UK Garage $15.99",
-      "UK Garage & Bassline $1.99",
-      "SPEED GARAGE Vol. 2 $1.99"
-     ],
-     "sumParts": 19.97,
-     "offParts": null,
-     "offWas": 70,
-     "genres": [
-      "garage"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "FIESTA | Full Bundle",
-     "url": "https://sampletoolsbycr2.com/product/fiesta-full-bundle/",
-     "price": 23.99,
-     "was": 47.97,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "FIESTA: Latin Tech House BUNDLE [50% OFF]",
-     "url": "https://sampletoolsbycr2.com/product/fiesta-latin-tech-house-bundle-50-off/",
-     "price": 23.99,
-     "was": null,
-     "created": "",
-     "items": 1,
-     "parts": [
-      "FIESTA: Latin Tech House Vol. 2 $15.99"
-     ],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [
-      "tech house"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "Tech House & Rave Tools | Full Collection",
-     "url": "https://sampletoolsbycr2.com/product/tech-house-rave-tools-full-collection/",
-     "price": 19.99,
-     "was": 31.98,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 37,
-     "genres": [
-      "tech house"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "RUMBA: Afro & Latin House | Full Collection",
-     "url": "https://sampletoolsbycr2.com/product/rumba-afro-latin-house-vol-2-full-pack/",
-     "price": 19.99,
-     "was": 31.98,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 37,
-     "genres": [
-      "house"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "The Speed Garage & Tech House Bundle (70% off)",
-     "url": "https://sampletoolsbycr2.com/product/the-speed-garage-tech-house-bundle-70-off/",
-     "price": 19.99,
-     "was": 79.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 75,
-     "genres": [
-      "tech house",
-      "garage"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "SPEED GARAGE | BUNDLE",
-     "url": "https://sampletoolsbycr2.com/product/speed-garage-bundle/",
-     "price": 19.99,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "garage"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "The Speed Garage & Tech House Bundle (SAVE 70%)",
-     "url": "https://sampletoolsbycr2.com/product/the-speed-garage-tech-house-bundle-save-70/",
-     "price": 19.99,
-     "was": null,
-     "created": "",
-     "items": 1,
-     "parts": [
-      "SPEED GARAGE Vol. 2 $1.99"
-     ],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 70,
-     "genres": [
-      "tech house",
-      "garage"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "Vol. 1 + Vol. 2 | BUNDLE",
-     "url": "https://sampletoolsbycr2.com/product/vol-1-vol-2-bundle-8/",
-     "price": 19.99,
-     "was": 31.98,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 37,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "Afro House & Vocals | Full Bundle",
-     "url": "https://sampletoolsbycr2.com/product/afro-house-vocals-full-bundle/",
-     "price": 19.99,
-     "was": 31.98,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 37,
-     "genres": [
-      "afro house"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "TECH HOUSE & VOCALS BUNDLE – Full Bundle",
-     "url": "https://sampletoolsbycr2.com/product/tech-house-vocals-bundle-full-bundle-2/",
-     "price": 19.99,
-     "was": 95.94,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 79,
-     "genres": [
-      "tech house"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "FUTURE DISCO & SYNTHWAVE BUNDLE – Full Bundle",
-     "url": "https://sampletoolsbycr2.com/product/future-disco-synthwave-bundle-full-bundle/",
-     "price": 19.99,
-     "was": 79.95,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 75,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "FUTURE DISCO & SYNTHWAVE BUNDLE",
-     "url": "https://sampletoolsbycr2.com/product/future-disco-synthwave-bundle/",
-     "price": 19.99,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "house"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "Purple Disco Machine LIMITED BUNDLE",
-     "url": "https://sampletoolsbycr2.com/product/purple-disco-machine-limited-bundle/",
-     "price": 19.99,
-     "was": 127.93,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 84,
-     "genres": [
-      "house",
-      "pop"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "F.S.H.R + F.S.H.R 3",
-     "url": "https://sampletoolsbycr2.com/product/f-s-h-r-f-s-h-r-3/",
-     "price": 19.99,
-     "was": 31.98,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 37,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "F.S.H.R 2 + F.S.H.R 3",
-     "url": "https://sampletoolsbycr2.com/product/f-s-h-r-2-f-s-h-r-3/",
-     "price": 19.99,
-     "was": 31.98,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 37,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "F.S.H.R + F.S.H.R 2",
-     "url": "https://sampletoolsbycr2.com/product/f-s-h-r-f-s-h-r-2/",
-     "price": 19.99,
-     "was": 31.98,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 37,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "F.S.H.R Complete Collection (Tech House)",
-     "url": "https://sampletoolsbycr2.com/product/f-s-h-r-complete-bundle/",
-     "price": 19.99,
-     "was": null,
-     "created": "",
-     "items": 3,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "tech house"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "WADE Bundle (50% OFF)",
-     "url": "https://sampletoolsbycr2.com/product/wade-bundle-50-off/",
-     "price": 19.99,
-     "was": 51.97,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 62,
-     "genres": [
-      "tech house"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "SOLARDO (Cyber Monday Bundle)",
-     "url": "https://sampletoolsbycr2.com/product/solardo-cyber-monday-bundle-2/",
-     "price": 19.99,
-     "was": 117.94,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 83,
-     "genres": [
-      "tech house"
-     ],
-     "kind": "курсы"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "Full Ultimate Bundle (Was £95.94 now £19.99)",
-     "url": "https://sampletoolsbycr2.com/product/full-ultimate-bundle-4/",
-     "price": 19.99,
-     "was": 95.94,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 79,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "Full Ultimate Bundle",
-     "url": "https://sampletoolsbycr2.com/product/full-ultimate-bundle-3/",
-     "price": 19.99,
-     "was": 95.94,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 79,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "Full Ultimate Bundle",
-     "url": "https://sampletoolsbycr2.com/product/full-ultimate-bundle-2/",
-     "price": 19.99,
-     "was": 95.94,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 79,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "Afro House & Vocals BUNDLE",
-     "url": "https://sampletoolsbycr2.com/product/afro-house-vocals-bundle/",
-     "price": 15.99,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "afro house"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "Tech House Evolution (10-year Anniversary Bundle)",
-     "url": "https://sampletoolsbycr2.com/product/techhouse-evolution-10-year-anniversary-bundle/",
-     "price": 15.99,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "tech house"
-     ],
-     "kind": "курсы"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "Techno Resonance (10-year Anniversary Bundle)",
-     "url": "https://sampletoolsbycr2.com/product/techno-resonance-10-year-anniversary-bundle/",
-     "price": 15.99,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "techno"
-     ],
-     "kind": "курсы"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "House Heroes (10-year Anniversary Bundle)",
-     "url": "https://sampletoolsbycr2.com/product/house-heros-10-year-anniversary-bundle/",
-     "price": 15.99,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "house"
-     ],
-     "kind": "курсы"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "Eats Everything Vol.1 (60% OFF BUNDLE)",
-     "url": "https://sampletoolsbycr2.com/product/eats-everything-vol1/",
-     "price": 14.99,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 60,
-     "genres": [],
-     "kind": "шаблоны/проекты"
-    },
-    {
-     "shop": "Sample Tools by Cr2",
-     "title": "Wade (50% OFF BUNDLE)",
-     "url": "https://sampletoolsbycr2.com/product/wade-cr2-artist-series/",
-     "price": 9.99,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 50,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    }
-   ]
+   "error": "HTTP 400"
   }
  ],
  "summary": {
-  "bundles": 337,
-  "templateBundles": 53,
+  "bundles": 249,
+  "templateBundles": 49,
   "medPrice": 194,
-  "medItems": 3,
+  "medItems": 2,
   "medPerItem": 65.67,
-  "medOffParts": 51
+  "medOffParts": 44
  }
 }
