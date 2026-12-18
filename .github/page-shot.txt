@@ -103,3 +103,4 @@
 2026-12-16 06:15:00 fa-before /en/all-products/ /en/cart/
 2026-12-16 06:25:00 a31x-fa-before /en/all-products/
 2026-12-16 11:10:00 mgr-before /en/get-heard/
+2026-12-18 01:15:00 forum-before /en/community/say-hi/ /en/community/search/?wpfs=zzqx /en/community/recent/ /en/community/participant/grenor/
