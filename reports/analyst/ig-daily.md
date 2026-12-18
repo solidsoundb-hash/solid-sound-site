@@ -1,12 +1,12 @@
-# Instagram: сильные ролики блогеров и 3 темы для нас — 2026-12-17 (run)
+# Instagram: сильные ролики блогеров и 3 темы для нас — 2026-12-18 (run)
 
 Каждое утро. «Сила» = (лайки + 3 × комментарии) ролика, делённые на медиану последних 25 постов того же блогера; берём ролики за 3 дня с силой ≥ 2. Просмотры чужих роликов Instagram по API не отдаёт — только лайки и комментарии.
 
 ## 3 темы для нас (формат эталона «Why labels ignore your demo — 3 mistakes»)
 
-1. **Why your first track never gets finished — 3 mistakes** — 8-bar loop forever · Mixing before arranging · Too many plugins, not enough decisions. Конец: FOLLOW • LIKE • SAVE. _Почему:_ запас по умолчанию.
-2. **Why promoters never book you — 3 mistakes** — No short video of you playing · Mix is 2 hours, nobody listens · You ask for a gig, not offer a crowd. Конец: FOLLOW • LIKE • SAVE. _Почему:_ запас по умолчанию.
-3. **Why streams don’t pay your rent — 3 better incomes** — Sell sample packs or projects · Register with a PRO and collect royalties · Gigs and merch beat streams. Конец: FOLLOW • LIKE • SAVE. _Почему:_ запас по умолчанию.
+1. **First techno track in Ableton — 3 rules** — Kick and bass first · Copy a reference arrangement · Finish in a week, then the next. Конец: FOLLOW • LIKE • SAVE. _Почему:_ запас по умолчанию.
+2. **Your first club gig — 3 things nobody tells you** — Warm-up is not peak time · Bring USB backups · Watch the room, not the screen. Конец: FOLLOW • LIKE • SAVE. _Почему:_ запас по умолчанию.
+3. **3 royalties producers forget to collect** — Performance (PRO) · Neighbouring rights · Publishing / YouTube Content ID. Конец: FOLLOW • LIKE • SAVE. _Почему:_ запас по умолчанию.
 
 ## Сырые отчёты роликов
 
