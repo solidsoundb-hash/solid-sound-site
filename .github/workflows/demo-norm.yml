@@ -1,0 +1,44 @@
+name: Demo loudness files
+# 18.12.2026 owner «да» (option (a)): new demo files at −9 LUFS / −1 dBTP for the 9 demos of 16.12, so iPhone gets even loudness too.
+# One run, by hand (workflow_dispatch), through the site lane. Old files are NOT deleted or overwritten: <name>-norm.mp3 is uploaded
+# next to them, plus uploads/ss-demo-norm.json; the plugin (modules/demo-norm.php) then switches the 9 products to the new files once.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+concurrency: ftp-pull
+jobs:
+  norm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      FTP_HOST: ${{ secrets.FTP_HOST }}
+      FTP_USER: ${{ secrets.FTP_USER }}
+      FTP_PASS: ${{ secrets.FTP_PASS }}
+      REMOTE: solid-sound.net/www/wp-content/uploads
+    steps:
+      - name: Site lane (one robot at a time, only while the site is healthy)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh api repos/${{ github.repository }}/contents/.github/scripts/lane.sh -H 'Accept: application/vnd.github.raw' > "$RUNNER_TEMP/lane.sh" && bash "$RUNNER_TEMP/lane.sh"
+      - uses: actions/checkout@v4
+      - name: ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - name: Make the files (on GitHub, nothing on the server)
+        run: python3 -u tools/demo-norm/demo_norm.py out | tee out/report.txt
+      - name: Do not overwrite anything that is already there
+        run: |
+          for f in out/*-norm.mp3 out/ss-demo-norm.json; do
+            n=$(basename "$f")
+            if python3 tools/ftp_sync.py get "$REMOTE/$n" "/tmp/exists-$n" > /dev/null 2>&1 && [ -s "/tmp/exists-$n" ]; then echo "already on the server: $n — stop"; exit 1; fi
+          done
+      - name: Upload next to the old files
+        run: |
+          for f in out/*-norm.mp3; do python3 tools/ftp_sync.py upload "$f" "$REMOTE/$(basename "$f")"; done
+          python3 tools/ftp_sync.py upload out/ss-demo-norm.json "$REMOTE/ss-demo-norm.json"
+      - name: The new files answer
+        run: |
+          for f in out/*-norm.mp3; do echo "$(curl -s -o /dev/null -w '%{http_code} %{size_download}' -A 'SolidSound-demo-norm/1.0' "https://solid-sound.net/wp-content/uploads/$(basename "$f")") $(basename "$f")"; done
+      - uses: actions/upload-artifact@v4
+        with: { name: demo-norm-report, path: "out/report.txt\nout/ss-demo-norm.json" }
