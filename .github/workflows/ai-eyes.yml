@@ -21,6 +21,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: npm i --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+      - uses: actions/cache/restore@v4
+        with: { path: reports/ai/cache.json, key: ai-cache-${{ github.run_id }}, restore-keys: ai-cache- }
       - name: Look
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -50,10 +52,14 @@ jobs:
             else ARGS="$ARGS $a"; fi
           done
           node tools/ai/vision.js $ARGS | tee reports/ai/eyes-last.md
+      - uses: actions/cache/save@v4
+        if: always()
+        with: { path: reports/ai/cache.json, key: ai-cache-${{ github.run_id }} }
+        continue-on-error: true
       - name: Save
         run: |
           git config user.name "ai-eyes"; git config user.email "actions@users.noreply.github.com"
-          git add reports/ai/eyes-last.md reports/ai/cache.json
+          git add reports/ai/eyes-last.md
           git diff --cached --quiet && exit 0
           git commit -qm "AI eyes $(date -u +%F)"
           for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i*5)); done; exit 1

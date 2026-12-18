@@ -5,3 +5,4 @@ __pycache__/
 live/wp-content/wp-cache-config.php
 live/**/wp-config*.php
 tmp/
+reports/ai/cache.json

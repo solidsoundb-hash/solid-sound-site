@@ -8,6 +8,7 @@ on:
     paths: [".github/page-shot.txt"]
 permissions:
   contents: write
+  models: read
 concurrency: { group: page-shot, cancel-in-progress: false }  # own queue (22.11): sharing «shots-ab» with probe let a 3rd run cancel the 2nd
 jobs:
   shot:
@@ -18,9 +19,21 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm i --no-save playwright@1.49.1
+      - name: AI cache (18.12: «глаза» не смотрят тот же снимок дважды)
+        uses: actions/cache/restore@v4
+        with: { path: reports/ai/cache.json, key: ai-cache-${{ github.run_id }}, restore-keys: ai-cache- }
       - name: Shoot
-        env: { PW_CHANNEL: chrome }
+        env:
+          PW_CHANNEL: chrome
+          GITHUB_TOKEN: ${{ github.token }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          AI_MAX: "20"
         run: node tools/page-shot.js
+      - uses: actions/cache/save@v4
+        if: always()
+        with: { path: reports/ai/cache.json, key: ai-cache-${{ github.run_id }} }
+        continue-on-error: true
       - name: Save to branch shots-ab
         if: always()
         run: |

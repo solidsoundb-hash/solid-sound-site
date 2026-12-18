@@ -42,7 +42,8 @@ async function slices(file, maxH = 1400, maxN = 3) {
   let chromium; try { ({ chromium } = require('playwright')); } catch (e) { return [{ b64: buf.toString('base64'), mime, low: true }]; }
   const w = Math.min(size ? size.w : 1024, 1024), scale = size ? w / size.w : 1;
   const h = size ? Math.round(size.h * scale) : 3000;
-  const b = await chromium.launch();
+  const b = await chromium.launch({ channel: process.env.PW_CHANNEL || undefined }).catch(() => null);
+  if (!b) return [{ b64: buf.toString('base64'), mime, low: true }];
   try {
     const p = await b.newPage({ viewport: { width: w, height: Math.min(h, maxH) } });
     await p.setContent(`<body style="margin:0;background:#000"><img id=i style="width:${w}px;display:block" src="data:${mime};base64,${buf.toString('base64')}"></body>`);

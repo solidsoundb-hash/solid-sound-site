@@ -13,6 +13,7 @@ try { require('child_process').execSync('git fetch -q origin shots-ab', { stdio:
 console.log('folder on shots-ab: ' + label);
 const OUT = 'page-shot/' + label; fs.mkdirSync(OUT, { recursive: true });
 const S = 'https://solid-sound.net';
+const ai = require('./ai/vision'); const aiShots = []; // 18.12 «для всех ботов сделаем ИИ»: «глаза» смотрят уже снятые снимки, на сайт 0 запросов
 const DEV = [['pc', { viewport: { width: 1366, height: 768 }, userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36 SolidSoundQA/1.0' }], ['a31', { viewport: { width: 412, height: 700 }, isMobile: true, hasTouch: true, userAgent: 'Mozilla/5.0 (Linux; Android 12; SM-A315F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Mobile Safari/537.36 SolidSoundQA/1.0' }]];
 /* 15.12 («на A31 всё поплыло»): label a31x… = phone only, 3 variants — plain 412×780 (cookie banner left visible),
    html.ss-lite (weak-phone mode), system text ×1.3 (Samsung font size; Chrome applies it like text-size-adjust) — plus
@@ -43,6 +44,7 @@ if (A31X) { const ua = DEV[1][1].userAgent; DEV.length = 0;
     fs.writeFileSync(`${OUT}/${slug}_top.txt`, Object.entries(big).sort((x, y) => y[1] - x[1]).slice(0, 20).map(([u, l]) => Math.round(l / 1024) + ' KB  ' + u).join('\n') + '\n');
     await p.screenshot({ path: `${OUT}/${slug}.jpg`, type: 'jpeg', quality: 60 }).catch(() => {});
     await p.screenshot({ path: `${OUT}/${slug}_full.jpg`, type: 'jpeg', quality: 50, fullPage: true }).catch(() => {});
+    aiShots.push({ f: `${OUT}/${slug}_full.jpg`, page: p0, dev: dn });
     for (let ci = 0; ci < clicks.length; ci++) {
       const el = p.getByText(clicks[ci], { exact: true }).first();
       try { await el.scrollIntoViewIfNeeded({ timeout: 8000 }); await el.click({ timeout: 8000 }); await p.waitForTimeout(1500); await p.evaluate(() => scrollBy(0, -120));
@@ -57,5 +59,8 @@ if (A31X) { const ua = DEV[1][1].userAgent; DEV.length = 0;
     md.push(`| ${p0} | ${dn === 'pc' ? 'ПК 1366' : (A31X ? dn + ' 412×780' : 'A31 412×700')} | ${kb0} КБ / ${n0} | ${Math.max(res, Math.round(kb / 1024))} КБ | ${n} | ${yt} | ${errs.length ? errs.join(' / ') : '—'} | [экран](${slug}.jpg) · [целиком](${slug}_full.jpg) · [тяжёлые](${slug}_top.txt) |`);
     await ctx.close();
   }
+  md.push('', '## 👁 ИИ — что заметил на снимках (только новые/изменившиеся, кэш по хэшу)');
+  for (const x of aiShots) { const lm = x.page.match(/^\/(ua|de|fr|es|it|pt)\//); md.push(...ai.md(await ai.look(x.f, { page: x.page, lang: lm ? (lm[1] === 'ua' ? 'uk' : lm[1]) : 'en', device: x.dev === 'pc' ? 'desktop 1366' : 'phone 412' }), x.f.split('/').pop())); }
+  { const st = ai.stats(); md.push(`- запросов к ИИ: ${st.used} (за сутки ${st.day})${st.stopped ? ' · ' + st.stopped : ''}`); ai.save(); }
   fs.writeFileSync(`${OUT}/report.md`, md.join('\n') + '\n'); console.log(md.join('\n')); await b.close();
 })();
