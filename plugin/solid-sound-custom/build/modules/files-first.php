@@ -22,7 +22,8 @@ function ss_music_cat( $pid ) {
 	$t = get_term_by( 'slug', 'royalty-free-music', 'product_cat' ); if ( ! $t ) return;
 	$cur = wp_get_post_terms( $pid, 'product_cat', array( 'fields' => 'ids' ) ); if ( is_wp_error( $cur ) ) return;
 	$def = (int) get_option( 'default_product_cat' );
-	if ( ! $cur || ( 1 === count( $cur ) && (int) $cur[0] === $def ) ) wp_set_post_terms( $pid, array( (int) $t->term_id ), 'product_cat', false );
+	/* 18.12: ADDED next to «Music Production», not instead — the /music/ grid asks for product_cat «sound» + format «music» (it went empty) */
+	if ( ! in_array( (int) $t->term_id, array_map( 'intval', (array) $cur ), true ) ) wp_set_post_terms( $pid, array( (int) $t->term_id ), 'product_cat', true );
 }
 add_action( 'acf/save_post', function ( $pid ) { if ( is_numeric( $pid ) ) ss_music_cat( (int) $pid ); }, 40 );
 add_action( 'save_post_product', function ( $pid ) { if ( ! wp_is_post_revision( $pid ) ) ss_music_cat( (int) $pid ); }, 99 );
