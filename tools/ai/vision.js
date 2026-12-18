@@ -89,7 +89,30 @@ const ENDPOINTS = process.env.AI_ENDPOINT ? [[process.env.AI_ENDPOINT, MODEL]] :
   ['https://models.inference.ai.azure.com/chat/completions', MODEL.replace(/^[a-z-]+\//, '')],
 ];
 let epOk = -1, epNotes = [];
+// Cloudflare Workers AI (бесплатно 10 000 «нейронов» в сутки). Секреты: CF_ACCOUNT_ID, CF_API_TOKEN (вводит владелец).
+const CF_ID = process.env.CF_ACCOUNT_ID || '', CF_TOKEN = process.env.CF_API_TOKEN || '';
+const CF_MODEL = process.env.CF_MODEL || '@cf/meta/llama-3.2-11b-vision-instruct';
+let cfAgreed = false;
+async function askCF(o, im) {
+  const url = `https://api.cloudflare.com/client/v4/accounts/${CF_ID}/ai/run/${CF_MODEL}`;
+  const hdr = { Authorization: 'Bearer ' + CF_TOKEN, 'Content-Type': 'application/json' };
+  if (!cfAgreed && /llama-3\.2/.test(CF_MODEL)) { // модель Meta просит один раз принять лицензию
+    await fetch(url, { method: 'POST', headers: hdr, body: JSON.stringify({ prompt: 'agree' }), signal: AbortSignal.timeout(60000) }).catch(() => {});
+    cfAgreed = true;
+  }
+  const r = await fetch(url, { method: 'POST', headers: hdr, signal: AbortSignal.timeout(120000),
+    body: JSON.stringify({ messages: [{ role: 'user', content: prompt(o) }], image: im.b64, max_tokens: 600, temperature: 0 }) });
+  if (r.status === 429) { stopped = 'лимит Cloudflare AI (429)'; throw new Error(stopped); }
+  const raw = await r.text(); let j = null; try { j = JSON.parse(raw); } catch (e) {}
+  if (r.status === 401 || r.status === 403) { stopped = `нет доступа к Cloudflare AI (${r.status})`; throw new Error(stopped); }
+  if (!r.ok || !j || !j.success) throw new Error(`Cloudflare HTTP ${r.status} «${raw.slice(0, 120).replace(/\s+/g, ' ')}»`);
+  const txt = String((j.result || {}).response || '');
+  const m = txt.match(/\{[\s\S]*\}/);
+  const out = JSON.parse(m ? m[0] : '{"issues":[]}');
+  return { issues: Array.isArray(out.issues) ? out.issues : [], tokens: 0 };
+}
 async function ask(o, imgs) {
+  if (CF_ID && CF_TOKEN) return askCF(o, imgs[0]);
   const content = [{ type: 'text', text: prompt(o) }].concat(imgs.map(i => ({ type: 'image_url', image_url: { url: `data:${i.mime};base64,${i.b64}`, detail: i.low ? 'low' : 'high' } })));
   const list = epOk >= 0 ? [ENDPOINTS[epOk]] : ENDPOINTS;
   let j = null, last = '';
@@ -127,7 +150,7 @@ async function look(file, o = {}) {
     const hash = crypto.createHash('sha1').update(fs.readFileSync(file)).update(JSON.stringify([o.page, o.lang, MODEL])).digest('hex');
     const c = load().items[hash];
     if (c && !o.force) return Object.assign({ cached: true }, c.res);
-    if (!TOKEN) return { skipped: 'нет GITHUB_TOKEN' };
+    if (!TOKEN && !(CF_ID && CF_TOKEN)) return { skipped: 'нет ключа ИИ' };
     if (stopped) return { skipped: stopped };
     if (used >= MAX_RUN) return { skipped: `потолок прогона ${MAX_RUN}` };
     const imgs = await slices(file);
@@ -169,7 +192,7 @@ function save() {
   fs.mkdirSync(path.dirname(CACHE), { recursive: true });
   fs.writeFileSync(CACHE, JSON.stringify(db, null, 1));
 }
-function stats() { return { used, day: dayCount(), stopped, limits: lastLimits, model: MODEL, endpoint: epOk >= 0 ? ENDPOINTS[epOk][0] : '', notes: epNotes }; }
+function stats() { return { used, day: dayCount(), stopped, limits: lastLimits, model: CF_ID && CF_TOKEN ? CF_MODEL : MODEL, endpoint: epOk >= 0 ? ENDPOINTS[epOk][0] : '', notes: epNotes }; }
 
 module.exports = { look, md, save, stats };
 
@@ -177,7 +200,7 @@ if (require.main === module) {
   (async () => {
     const args = process.argv.slice(2);
     const opt = {}; args.filter(a => a.startsWith('--')).forEach(a => { const [k, v] = a.slice(2).split('='); opt[k] = v; });
-    const out = [`# 👁 ИИ-проверка снимков (${MODEL}, ${new Date().toISOString().slice(0, 16)} UTC)`, ''];
+    const out = [`# 👁 ИИ-проверка снимков (${stats().model}, ${new Date().toISOString().slice(0, 16)} UTC)`, ''];
     for (const f of args.filter(a => !a.startsWith('--'))) {
       const m = path.basename(f).match(/(?:^|[-_])(ua|uk|de|fr|es|it|pt)(?:[-_.]|$)/i);
       const r = await look(f, { page: opt.page || path.basename(f), lang: opt.lang || (m ? m[1].toLowerCase() : 'en'), device: /a31|m7\d\d|412/i.test(f) ? 'phone 412px' : 'desktop' });
@@ -185,6 +208,7 @@ if (require.main === module) {
     }
     const s = stats();
     out.push('', `Запросов: ${s.used} за прогон, ${s.day} за сутки${s.stopped ? ' · остановлено: ' + s.stopped : ''}`);
+    if (CF_ID && CF_TOKEN) out.push('Адрес модели: Cloudflare Workers AI');
     if (s.endpoint) out.push('Адрес модели: ' + s.endpoint);
     if (s.notes.length) out.push('Не ответили: ' + [...new Set(s.notes)].slice(0, 4).join(' · '));
     if (s.limits && Object.keys(s.limits).length) out.push('Лимиты (заголовки ответа): ' + Object.entries(s.limits).map(([k, v]) => k + '=' + v).join(', '));

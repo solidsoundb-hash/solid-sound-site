@@ -2,6 +2,10 @@
 
 **Для кого и зачем:** владелец и команда. Роботы должны замечать то, чего нет в сценарии: пустую /en/music/, белую плашку форума, наезд, невидимую кнопку, текст не на том языке. Клиенты (все роли из `docs/clients/personas.md`) получают меньше таких мест.
 
+## ⚠ Факт 18.12: GitHub Models из наших Actions не работает
+С `permissions: models: read` любой запрос к `models.github.ai` (каталог, gpt-4o-mini, gpt-4.1-mini) возвращает `HTTP 200 text/plain «OK»` без ответа модели. Старый адрес `models.inference.ai.azure.com` — нет DNS. Диагностика: `reports/ai/eyes-last.md`, прогоны workflow `ai-eyes.yml` 18.12.
+→ **Основной поставщик теперь Cloudflare Workers AI** (`@cf/meta/llama-3.2-11b-vision-instruct`, бесплатно 10 000 нейронов в сутки). Модуль `tools/ai/vision.js` сам берёт Cloudflare, если есть секреты `CF_ACCOUNT_ID` и `CF_API_TOKEN` (строка в `docs/owner-tasks.md`). Без ключа роботы работают по-старому: «ИИ: пропущено».
+
 ## Модели и цена
 - **Основная — GitHub Models, бесплатно**, из Actions по `GITHUB_TOKEN`. В workflow: `permissions: models: read`. Адрес: `https://models.github.ai/inference/chat/completions`.
   - Снимки: `openai/gpt-4o-mini` (понимает картинки, нижняя «Low»-ступень лимитов).
