@@ -69,7 +69,7 @@ def main(outdir):
         kb = '128k' if '128' in name.lower() else '160k'  # a 128 kbps original gains nothing from a higher bitrate
         g, lim = TARGET_I - float(m['input_i']), 10 ** (-2.0 / 20)
         chain = lambda g, lim: (f'volume={g:.2f}dB,aresample=176400,alimiter=limit={lim:.4f}:attack=5:release=60:level=0:asc=1,aresample=44100')
-        for rnd in range(3):  # MP3 encoding can push the peaks up: if the encoded file peaks above −1 dBTP, lower the limiter and redo
+        for rnd in range(5):  # MP3 encoding can push the peaks up: if the encoded file peaks above −1 dBTP, lower the limiter and redo
             for it in range(5):  # the limiter takes loudness away: measure the limited result and make it up
                 r = run(['ffmpeg', '-hide_banner', '-nostats', '-i', src, '-af', chain(g, lim) + ',ebur128=peak=true', '-f', 'null', '-'])
                 t = r.stderr
@@ -80,7 +80,7 @@ def main(outdir):
             if r.returncode: print('FAILED', name, r.stderr[-400:]); sys.exit(1)
             tp = float(loud(dst)['input_tp'])
             if tp <= TARGET_TP: break
-            lim *= 10 ** ((TARGET_TP - tp - 0.15) / 20)
+            lim *= 10 ** ((TARGET_TP - tp - 0.3) / 20)
         a = loud(dst)
         w, dur = peaks(dst)
         res[str(pid)] = {'old': name, 'new': new, 'lufs': float(a['input_i']), 'tp': float(a['input_tp']), 'lufs_in': float(m['input_i']), 'dur': dur, 'peaks': w}
