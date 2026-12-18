@@ -14,8 +14,10 @@ add_filter( 'woocommerce_short_description', function ( $d ) {
 	if ( is_admin() || ! function_exists( 'is_product' ) || ! is_product() || preg_match( '#\.mp3#i', (string) $d ) ) return $d;
 	$pid = (int) get_queried_object_id(); if ( ! $pid || (int) get_the_ID() !== $pid ) return $d;
 	$mp3 = ss_product_mp3( $pid ); if ( '' === $mp3 ) return $d;
-	return wp_audio_shortcode( array( 'src' => $mp3, 'preload' => 'none' ) ) . $d;
-}, 5 );
+	/* the shortcode, not rendered HTML: the product layout (ss_pd3_text below) keeps only [audio] under the price and sends the
+	   rest to «Description», where wp_kses_post strips <source> → an empty player (18.12, «Задачи» on the live page) */
+	return '[audio mp3="' . esc_url( $mp3 ) . '"][/audio]' . "\n" . $d;
+}, 4 );
 //Вывод рейтинга в звездах в каталог
 add_filter('woocommerce_product_get_rating_html', 'your_get_rating_html', 10, 2);
   function your_get_rating_html($rating_html, $rating) {
