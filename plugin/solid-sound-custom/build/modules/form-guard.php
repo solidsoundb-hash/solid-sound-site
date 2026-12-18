@@ -146,6 +146,17 @@ function ss_fg_reg_err( $err, $email ) {
 add_filter( 'woocommerce_process_registration_errors', function ( $err, $u = '', $pw = '', $email = '' ) { return ss_fg_reg_err( $err, $email ); }, 6, 4 );
 add_filter( 'registration_errors', function ( $err, $u = '', $email = '' ) { return ss_fg_reg_err( $err, $email ); }, 6, 3 );
 
+/* 18.12 («Задачи»: forum members 2 472) wpForo's own sign-up page /community/sign-up/ was open (its form posts to itself,
+   not through the guarded Woo / WP sign-up). One door only: GET and POST there go to «My account → Join» (honeypot,
+   JS token, dot-trick check). Nothing is created from a POST to the old page. */
+add_action( 'init', function () {
+	if ( get_option( 'ss_fg_off' ) || is_admin() || wp_doing_ajax() || ! preg_match( '#/community/sign-?up/?(\?|$)#', (string) ( $_SERVER['REQUEST_URI'] ?? '' ) ) ) return;
+	if ( 'POST' === ( $_SERVER['REQUEST_METHOD'] ?? '' ) ) ss_fg_count( 'forum signup page' );
+	$acc = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : home_url( '/my-account/' );
+	wp_safe_redirect( add_query_arg( 'ss_tab', 'reg', $acc ), 'POST' === ( $_SERVER['REQUEST_METHOD'] ?? '' ) ? 303 : 302 );
+	exit;
+}, 0 );
+
 /* forum: accounts made by bots before this guard (dot-trick mail, no product, no order) can't open topics or post.
    The site's own robots (ss_kd_as for intros / host replies) are untouched: they pass real creators/buyers only. */
 function ss_fg_forum_bot( $uid ) {
