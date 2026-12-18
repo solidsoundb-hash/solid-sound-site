@@ -8,6 +8,14 @@ function ss_product_mp3( $id, $txt = null ) {
 	$f = (string) get_post_meta( $id, 'mp3_file_128kbps:_prewiev_for_play_on_site', true );
 	return ( '' !== $f && preg_match( '#https?://[^\s"\'\]]+?\.mp3#i', $f, $m ) ) ? $m[0] : '';
 }
+/* 18.12 («Персона Марк»: no player on WavaChop's product page) a creator's demo lives in the ACF field, not in the short description
+   where our own products keep their [audio] — print it there, so the site player turns it into the same ▶ + waveform under the price */
+add_filter( 'woocommerce_short_description', function ( $d ) {
+	if ( is_admin() || ! function_exists( 'is_product' ) || ! is_product() || preg_match( '#\.mp3#i', (string) $d ) ) return $d;
+	$pid = (int) get_queried_object_id(); if ( ! $pid || (int) get_the_ID() !== $pid ) return $d;
+	$mp3 = ss_product_mp3( $pid ); if ( '' === $mp3 ) return $d;
+	return wp_audio_shortcode( array( 'src' => $mp3, 'preload' => 'none' ) ) . $d;
+}, 5 );
 //Вывод рейтинга в звездах в каталог
 add_filter('woocommerce_product_get_rating_html', 'your_get_rating_html', 10, 2);
   function your_get_rating_html($rating_html, $rating) {

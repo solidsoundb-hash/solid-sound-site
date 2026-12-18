@@ -136,6 +136,14 @@ def main():
         # демо
         allh = (p.get('description') or '') + ' ' + (p.get('short_description') or '')
         mp3s = re.findall(r'https?://[^"\'\s<>\]]+?\.mp3', allh)
+        if not mp3s and p.get('permalink'):  # 18.12: a creator's demo is in the ACF field, the Store API text does not have it — read the product page
+            try:
+                pg = get(p['permalink'])
+                pg = pg[2] if isinstance(pg, tuple) else pg
+                pg = pg.decode('utf-8', 'ignore') if isinstance(pg, (bytes, bytearray)) else str(pg)
+                mp3s = re.findall(r'https?://[^"\'\s<>\]]+?\.mp3', pg)
+            except Exception:
+                pass
         if not mp3s:
             issues.append('🔴 нет демо (MP3) на странице')
         else:

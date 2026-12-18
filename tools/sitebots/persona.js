@@ -157,7 +157,7 @@ function markSteps() {
       await S.p.evaluate(() => scrollTo(0, 0));
       return { cta: S.p.locator('.single_add_to_cart_button, button[name="add-to-cart"]').filter({ visible: true }), ctaName: 'Add to cart', note: (await S.p.title()).slice(0, 50) }; }],
     ['Послушать демо', async S => {
-      const play = vis(S.p, '.summary [aria-label*="play" i], .product [aria-label*="play" i], button[aria-label*="play" i], .ss-play, :is(button,a)[class*="play-" i], :is(button,a)[class*="-play" i]');
+      const play = vis(S.p, '.summary .ssw-btn, .woocommerce-product-details__short-description .ssw-btn, .summary [aria-label*="play" i], .product [aria-label*="play" i], button[aria-label*="play" i], .ss-play, :is(button,a)[class*="play-" i], :is(button,a)[class*="-play" i]');
       await S.click(play); const t0 = Date.now(); let ok = false;
       while (Date.now() - t0 < 15000) { ok = await S.p.evaluate(() => [...document.querySelectorAll('audio,video')].concat(window.__ssMedia || []).some(a => !a.paused && a.currentTime > 0.2)); if (ok) break; await S.p.waitForTimeout(300); }
       const t = ((Date.now() - t0) / 1000).toFixed(1);
