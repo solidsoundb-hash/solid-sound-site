@@ -1,0 +1,110 @@
+<style>
+.ssa{max-width:820px;margin:0 auto;padding:24px 16px 56px;font-size:17.5px;line-height:1.75;color:#e6e2dc}
+.ssa h1{font-size:clamp(30px,4.4vw,44px);line-height:1.15;margin:8px 0 14px;color:#fff}
+.ssa h2{font-size:clamp(24px,3vw,31px);line-height:1.25;margin:52px 0 14px;color:#fff;scroll-margin-top:90px}
+.ssa h3{font-size:20px;margin:30px 0 8px;color:#fff}
+.ssa p,.ssa ul,.ssa ol{margin:0 0 18px}
+.ssa a{color:#e09900;text-decoration:underline;text-underline-offset:3px}
+.ssa a:hover{color:#f5ad12}
+.ssa strong{color:#fff}
+.ssa .kick{display:inline-block;padding:4px 12px;border:1px solid rgba(224,153,0,.5);border-radius:999px;color:#e09900;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.ssa .lead{font-size:19.5px;color:#cfcac4}
+.ssa .box{padding:18px 22px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);margin:26px 0}
+.ssa .box.or{background:rgba(224,153,0,.08);border-color:rgba(224,153,0,.4)}
+.ssa .box h3{margin-top:0}
+.ssa .box ul,.ssa .box ol{margin-bottom:0}
+.ssa .toc ol{margin:0;padding-left:22px}
+.ssa .toc li{margin:3px 0}
+.ssa .fix{width:100%;border-collapse:collapse;margin:8px 0 22px;font-size:15.5px;line-height:1.5}
+.ssa .fix th,.ssa .fix td{color:#e6e2dc;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.09);text-align:left;vertical-align:top}
+.ssa .fix th{color:#fff !important;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.ssa .fix td:first-child{color:#fff !important;font-weight:700}
+.ssa .cta{padding:18px 22px;border-radius:14px;background:#1c1a18;border:1px solid rgba(224,153,0,.4);margin:26px 0}
+.ssa .cta b{display:block;color:#fff;margin-bottom:6px}
+.ssa .cta a{display:inline-block;margin-top:10px;padding:10px 18px;border-radius:10px;background:#e09900;color:#111;font-weight:700;text-decoration:none}
+.ssa details{border:1px solid rgba(255,255,255,.09);border-radius:12px;background:#1c1a18;margin:10px 0}
+.ssa summary{cursor:pointer;padding:14px 18px;font-weight:700;color:#fff}
+.ssa details p{padding:0 18px 4px;color:#cfcac4}
+.ssa .q{font-size:14.5px;color:#9b9690}
+@media(max-width:700px){.ssa{font-size:16.5px}.ssa .fix{font-size:14.5px}.ssa .fix th,.ssa .fix td{padding:8px 6px}}
+</style>
+<article class="ssa">
+<span class="kick">Solid Wiki · Ableton Live</span>
+<h1>Ableton CPU Overload and Latency: 9 Fixes That Work</h1>
+<p class="lead">Crackles, a CPU meter in the red, or a keyboard that plays a beat late. These are the most common Ableton problems producers ask about, and most of them are fixed in a few minutes.</p>
+<div class="box or"><b>Short answer:</b> use your interface's own <strong>ASIO / Core Audio driver</strong>, set the buffer to <strong>64–128 samples while recording</strong> and <strong>512–1024 while mixing</strong>, put shared reverbs and delays on <strong>return tracks</strong>, and <strong>freeze</strong> tracks you have finished. That alone solves most CPU and latency problems.</div>
+<p class="q">Producers ask it like this: “Asio4All - couldn't get beneath 24 ms latency”, “How to use two computers simultaneously for production (CPU sharing)”, “Connect a yamaha keyboard to ableton live”.</p>
+<div class="box toc"><b>In this guide</b><ol>
+<li><a href="#why">Why Ableton crackles</a></li>
+<li><a href="#fix1">9 fixes, from quick to deep</a></li>
+<li><a href="#example">Example: how a 40-track project stays light</a></li>
+<li><a href="#midi">Keyboard plays late: MIDI latency</a></li>
+<li><a href="#faq">FAQ</a></li></ol></div>
+
+<h2 id="why">Why Ableton crackles</h2>
+<p>Your computer gets a small block of audio (the <strong>buffer</strong>) and must finish every plugin on every track before the block ends. If it doesn't make it in time, you hear a click. A smaller buffer means less delay but less time per block. A bigger buffer means more delay but more time. Every fix below either gives the computer more time or less work.</p>
+<p>Note: the CPU meter in Ableton shows how much of that time is used, not the load of the whole processor. A meter at 80% with clicks is a buffer problem as often as a “weak computer” problem.</p>
+
+<h2 id="fix1">Fix 1 — Pick the right audio driver</h2>
+<p>On Windows, open <strong>Options → Preferences → Audio</strong> and choose <strong>ASIO</strong> as the driver type, then your interface's own ASIO driver. Generic drivers (MME/DirectX, or ASIO4ALL as a workaround) add delay and break more easily. On Mac, Core Audio is already right.</p>
+<p><b>Settings:</b> Driver Type: ASIO · Audio Device: your interface's driver · no interface? ASIO4ALL is better than MME, but an interface is the real fix</p>
+
+<h2 id="fix2">Fix 2 — Set buffer size for the job</h2>
+<p>There is no single right buffer. Switch it to match what you are doing.</p>
+<table class="fix"><thead><tr><th>Task</th><th>Buffer</th><th>Why</th></tr></thead><tbody>
+<tr><td>Recording, playing a synth live</td><td>64–128 samples</td><td>You hear yourself without delay</td></tr>
+<tr><td>Writing, arranging</td><td>256 samples</td><td>Good balance</td></tr>
+<tr><td>Mixing a big project</td><td>512–1024 samples</td><td>Maximum time for plugins; delay doesn't matter</td></tr>
+</tbody></table>
+<p>Ableton shows the resulting latency in milliseconds under the buffer setting. Under about 10 ms round trip feels instant when you play.</p>
+
+<h2 id="fix3">Fix 3 — Choose 44.1 or 48 kHz</h2>
+<p>At 96 kHz the computer works about twice as hard for the same project. For electronic music 44.1 or 48 kHz is the standard. Pick one at the start and keep it.</p>
+
+<h2 id="fix4">Fix 4 — Use returns instead of inserts</h2>
+<p>Ten tracks with their own Reverb means ten reverbs running. One <strong>return track</strong> with one Reverb, fed by sends from ten tracks, means one. The sound is also more coherent: everything sits in the same space. Create a return with <strong>Ctrl/Cmd+Alt+T</strong>.</p>
+<p><b>Settings:</b> Reverb and delays on returns · return devices 100% wet · send level per track · EQ Eight on the return to cut lows below 200–300 Hz</p>
+
+<h2 id="fix5">Fix 5 — Group and route to buses</h2>
+<p>Select drums, press <strong>Ctrl/Cmd+G</strong>, and put one Glue Compressor or Saturator on the group instead of on every drum. Same for synths and FX. Routing also makes a big project readable: kick, drums, bass, synths, FX, each in its own group.</p>
+
+<div class="cta"><b>See how a finished track is routed</b>Our free producer pack has Ableton projects you can open and take apart.<br><a href="/en/free/?utm_source=wiki&amp;utm_medium=article&amp;utm_campaign=ableton-cpu-latency-routing&amp;utm_content=cta1">Get the free producer pack</a></div>
+
+<h2 id="fix6">Fix 6 — Freeze and flatten finished parts</h2>
+<p>Right-click a track → <strong>Freeze Track</strong>. Ableton renders it to audio in the background and switches its devices off, so they stop using CPU. You can unfreeze any time. When you're sure, <strong>Flatten</strong> turns it into a normal audio track for good.</p>
+<p>Freeze synths with heavy plugins first: wavetable synths with many voices, long reverbs, oversampled saturation.</p>
+
+<h2 id="fix7">Fix 7 — Resample heavy chains</h2>
+<p>Create an audio track, set <strong>Audio From</strong> to <strong>Resampling</strong> (or to one track), arm it and record. Now you have the sound as audio and can delete or deactivate the chain. Many producers do this on purpose: the printed audio is easier to chop, reverse and edit.</p>
+
+<h2 id="fix8">Fix 8 — Find the hungry device</h2>
+<p>Live 12 can show a per-track Performance Impact meter in the mixer; in older versions, deactivate devices one by one and watch the CPU meter. Usually one or two devices take most of the load. Common culprits: high-quality modes in synths, oversampling, linear-phase EQs, many voices with long release. Lower their quality while writing, raise it for the final bounce.</p>
+
+<h2 id="fix9">Fix 9 — Keep latency out of recording</h2>
+<p>Plugins with lookahead (limiters, linear-phase EQs) add delay to the whole project. While recording, bypass them on the master or enable <strong>Options → Reduced Latency When Monitoring</strong>. Add them back when you mix.</p>
+
+<h2 id="example">Example: how a 40-track project stays light</h2>
+<p>Our <a href="/product/kratos/?utm_source=wiki&amp;utm_medium=article&amp;utm_campaign=ableton-cpu-latency-routing&amp;utm_content=example">Kratos dark techno template</a> has 34 MIDI tracks, 4 audio tracks and 2 return tracks and uses only Ableton's stock devices. Open it and look at three things:</p>
+<ul>
+<li><strong>Only 2 returns</strong> carry the shared space for the whole track: no reverb copied onto dozens of channels.</li>
+<li><strong>Stock devices only</strong>, so there is no third-party plugin to slow it down or go missing.</li>
+<li><strong>40 tracks in one full-length track</strong> (128 BPM, 6:46): a realistic size to practise freezing and grouping on.</li>
+</ul>
+<p>The same habits keep your own projects light from the first bar, not only when the computer starts to crackle.</p>
+
+<h2 id="midi">Keyboard plays late: MIDI latency</h2>
+<p>If a MIDI keyboard plays late, it's almost always the audio buffer, not the cable. Lower the buffer to 64–128 while you play. In <strong>Preferences → Link, Tempo &amp; MIDI</strong> make sure your keyboard has <strong>Track</strong> switched on for its input, arm the track and play.</p>
+<p>Recorded audio a few milliseconds late? Set <strong>Driver Error Compensation</strong> in Preferences → Audio using Ableton's own latency test lesson.</p>
+
+<h2 id="done">Get the full project</h2>
+<div class="cta"><b>Dark techno Ableton templates</b>Full projects made with stock devices: open them to see routing, returns and arrangement.<br><a href="/product/kratos/?utm_source=wiki&amp;utm_medium=article&amp;utm_campaign=ableton-cpu-latency-routing&amp;utm_content=cta2">See the Kratos template</a></div>
+<p><b>Also:</b> <a href="/en/services-prices/?utm_source=wiki&amp;utm_medium=article&amp;utm_campaign=ableton-cpu-latency-routing&amp;utm_content=service">professional mixing by our engineers</a> · <a href="/product/intricate/?utm_source=wiki&amp;utm_medium=article&amp;utm_campaign=ableton-cpu-latency-routing&amp;utm_content=cta2">Intricate template</a> · <a href="/en/wiki/reverb-width-stereo-depth/">reverb, width and depth in a mix</a> · <a href="/en/wiki/compression-sidechain-explained/">compression and sidechain explained</a>.</p>
+
+<h2 id="faq">FAQ</h2>
+<details><summary>What buffer size should I use in Ableton?</summary><p>64–128 samples for recording or playing instruments, 256 for writing, 512–1024 for mixing big projects. Switch it to match the task.</p></details>
+<details><summary>Why does Ableton crackle when the CPU meter is not full?</summary><p>The meter shows how much of each audio block is used. Short spikes from one heavy device can cause clicks. Raise the buffer, then find the heavy device and freeze or resample it.</p></details>
+<details><summary>Does freezing a track lose quality?</summary><p>No. Freezing renders the track to audio at the project quality and switches the devices off. You can unfreeze and edit at any time.</p></details>
+<details><summary>Is ASIO4ALL good enough?</summary><p>It works when there is no interface, but your interface’s own ASIO driver gives lower latency and fewer dropouts. On Mac, Core Audio is already the right choice.</p></details>
+<details><summary>Should I use return tracks or put reverb on every track?</summary><p>Use returns for shared reverb and delay. It saves CPU and puts all sounds in the same space. Keep insert reverb for special effects on one sound.</p></details>
+</article><script type="application/ld+json" class="ss-howto">{"@context": "https://schema.org", "@type": "HowTo", "name": "Ableton CPU Overload and Latency: 9 Fixes That Work", "description": "Fix Ableton CPU spikes, crackles and latency: buffer size, freeze, resample, returns and routing. Settings from a 40-track techno project.", "step": [{"@type": "HowToStep", "name": "Pick the right audio driver", "url": "https://solid-sound.net/en/wiki/ableton-cpu-latency-routing/#fix1"}, {"@type": "HowToStep", "name": "Set buffer size for the job", "url": "https://solid-sound.net/en/wiki/ableton-cpu-latency-routing/#fix2"}, {"@type": "HowToStep", "name": "Choose 44.1 or 48 kHz", "url": "https://solid-sound.net/en/wiki/ableton-cpu-latency-routing/#fix3"}, {"@type": "HowToStep", "name": "Use returns instead of inserts", "url": "https://solid-sound.net/en/wiki/ableton-cpu-latency-routing/#fix4"}, {"@type": "HowToStep", "name": "Group and route to buses", "url": "https://solid-sound.net/en/wiki/ableton-cpu-latency-routing/#fix5"}, {"@type": "HowToStep", "name": "Freeze and flatten finished parts", "url": "https://solid-sound.net/en/wiki/ableton-cpu-latency-routing/#fix6"}, {"@type": "HowToStep", "name": "Resample heavy chains", "url": "https://solid-sound.net/en/wiki/ableton-cpu-latency-routing/#fix7"}, {"@type": "HowToStep", "name": "Find the hungry device", "url": "https://solid-sound.net/en/wiki/ableton-cpu-latency-routing/#fix8"}, {"@type": "HowToStep", "name": "Keep latency out of recording", "url": "https://solid-sound.net/en/wiki/ableton-cpu-latency-routing/#fix9"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Ableton CPU Overload and Latency: 9 Fixes That Work", "author": {"@type": "Organization", "name": "Solid Sound", "url": "https://solid-sound.net/"}, "publisher": {"@type": "Organization", "name": "Solid Sound"}, "inLanguage": "en", "description": "Fix Ableton CPU spikes, crackles and latency: buffer size, freeze, resample, returns and routing. Settings from a 40-track techno project.", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "mainEntityOfPage": "https://solid-sound.net/en/wiki/ableton-cpu-latency-routing/"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What buffer size should I use in Ableton?", "acceptedAnswer": {"@type": "Answer", "text": "64–128 samples for recording or playing instruments, 256 for writing, 512–1024 for mixing big projects. Switch it to match the task."}}, {"@type": "Question", "name": "Why does Ableton crackle when the CPU meter is not full?", "acceptedAnswer": {"@type": "Answer", "text": "The meter shows how much of each audio block is used. Short spikes from one heavy device can cause clicks. Raise the buffer, then find the heavy device and freeze or resample it."}}, {"@type": "Question", "name": "Does freezing a track lose quality?", "acceptedAnswer": {"@type": "Answer", "text": "No. Freezing renders the track to audio at the project quality and switches the devices off. You can unfreeze and edit at any time."}}, {"@type": "Question", "name": "Is ASIO4ALL good enough?", "acceptedAnswer": {"@type": "Answer", "text": "It works when there is no interface, but your interface’s own ASIO driver gives lower latency and fewer dropouts. On Mac, Core Audio is already the right choice."}}, {"@type": "Question", "name": "Should I use return tracks or put reverb on every track?", "acceptedAnswer": {"@type": "Answer", "text": "Use returns for shared reverb and delay. It saves CPU and puts all sounds in the same space. Keep insert reverb for special effects on one sound."}}]}]}</script>

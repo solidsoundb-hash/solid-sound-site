@@ -1,0 +1,83 @@
+<style>
+.ssa{max-width:820px;margin:0 auto;padding:24px 16px 56px;font-size:17.5px;line-height:1.75;color:#e6e2dc}
+.ssa h1{font-size:clamp(30px,4.4vw,44px);line-height:1.15;margin:8px 0 14px;color:#fff}
+.ssa h2{font-size:clamp(24px,3vw,31px);line-height:1.25;margin:52px 0 14px;color:#fff;scroll-margin-top:90px}
+.ssa h3{font-size:20px;margin:30px 0 8px;color:#fff}
+.ssa p,.ssa ul,.ssa ol{margin:0 0 18px}
+.ssa a{color:#e09900;text-decoration:underline;text-underline-offset:3px}
+.ssa a:hover{color:#f5ad12}
+.ssa strong{color:#fff}
+.ssa .kick{display:inline-block;padding:4px 12px;border:1px solid rgba(224,153,0,.5);border-radius:999px;color:#e09900;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.ssa .lead{font-size:19.5px;color:#cfcac4}
+.ssa .box{padding:18px 22px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);margin:26px 0}
+.ssa .box.or{background:rgba(224,153,0,.08);border-color:rgba(224,153,0,.4)}
+.ssa .box h3{margin-top:0}
+.ssa .box ul,.ssa .box ol{margin-bottom:0}
+.ssa .toc ol{margin:0;padding-left:22px}
+.ssa .toc li{margin:3px 0}
+.ssa .fix{width:100%;border-collapse:collapse;margin:8px 0 22px;font-size:15.5px;line-height:1.5}
+.ssa .fix th,.ssa .fix td{color:#e6e2dc;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.09);text-align:left;vertical-align:top}
+.ssa .fix th{color:#fff !important;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.ssa .fix td:first-child{color:#fff !important;font-weight:700}
+.ssa .cta{padding:18px 22px;border-radius:14px;background:#1c1a18;border:1px solid rgba(224,153,0,.4);margin:26px 0}
+.ssa .cta b{display:block;color:#fff;margin-bottom:6px}
+.ssa .cta a{display:inline-block;margin-top:10px;padding:10px 18px;border-radius:10px;background:#e09900;color:#111;font-weight:700;text-decoration:none}
+.ssa details{border:1px solid rgba(255,255,255,.09);border-radius:12px;background:#1c1a18;margin:10px 0}
+.ssa summary{cursor:pointer;padding:14px 18px;font-weight:700;color:#fff}
+.ssa details p{padding:0 18px 4px;color:#cfcac4}
+.ssa .q{font-size:14.5px;color:#9b9690}
+@media(max-width:700px){.ssa{font-size:16.5px}.ssa .fix{font-size:14.5px}.ssa .fix th,.ssa .fix td{padding:8px 6px}}
+</style>
+<article class="ssa">
+<span class="kick">Solid Wiki · Mixing</span>
+<h1>Compression and Sidechain Explained: Attack, Release, Ratio</h1>
+<p class="lead">A compressor turns a sound down only when it gets loud. That's it. Sidechain just lets another sound, usually the kick, press the button. That's how bass ducks under the kick.</p>
+<p class="q">“What is side chain compression?” “Compressor vs volume?” Let's clear it up in five minutes.</p>
+
+<h2 id="what">Not a volume knob</h2>
+<p>A fader or normalization moves the whole sound by the same amount. A compressor pulls only the loud parts down, so loud and quiet sit closer together. A fader can't make a bass line even. A compressor can.</p>
+
+<h2 id="controls">Five knobs, one idea</h2>
+<p><strong>Threshold</strong> is the line: above it, the sound gets squeezed. <strong>Ratio</strong> is how hard: 2:1 gentle, 4:1 clearly audible, 10:1 nearly a limiter.</p>
+<p><strong>Attack</strong> is where the punch lives. Slow, 10–30 ms, lets the hit through. Fast, 0.1–1 ms, shaves it off. <strong>Release</strong> is how quickly it lets go: too short sounds jumpy, too long sounds squashed. Make it breathe with the tempo.</p>
+<p><strong>Makeup gain</strong> brings the level back. Careful: louder always sounds better, so match levels before you judge. 2–6 dB of gain reduction on peaks is plenty for most sounds.</p>
+
+<h2 id="start">Where our engineers start</h2>
+<table class="fix"><thead><tr><th>Sound</th><th>Ratio</th><th>Attack</th><th>Release</th><th>Goal</th></tr></thead><tbody>
+<tr><td>Kick</td><td>3–4:1</td><td>10–30 ms</td><td>50–100 ms</td><td>More punch</td></tr>
+<tr><td>Bass</td><td>3–4:1</td><td>5–20 ms</td><td>80–150 ms</td><td>Even level</td></tr>
+<tr><td>Drum group</td><td>2–4:1</td><td>10–30 ms</td><td>auto / with tempo</td><td>Glue</td></tr>
+<tr><td>Vocal</td><td>3–4:1</td><td>3–10 ms</td><td>50–150 ms</td><td>Stays in front</td></tr>
+<tr><td>Master bus</td><td>1.5–2:1</td><td>10–30 ms</td><td>auto</td><td>1–2 dB of glue only</td></tr>
+</tbody></table>
+<p>Starting points, not rules. Then move attack and release by ear.</p>
+
+<div class="cta"><b>Hear it in a finished mix</b>Our free producer pack has Ableton projects with every device open to inspect.<br><a href="/en/free/?utm_source=wiki&amp;utm_medium=article&amp;utm_campaign=compression-sidechain-explained&amp;utm_content=cta1">Get the free producer pack</a></div>
+
+<h2 id="sc1">Sidechain in Ableton, in 4 steps</h2>
+<p>Kick and bass both live around 40–100 Hz. Hit together, they eat headroom and turn to mush. We hear it in client mixes all the time. The fix: the bass steps aside for a split second on every kick.</p>
+<h3>Step 1 — Put Compressor on the bass</h3>
+<p>Ableton's <strong>Compressor</strong>, on the bass track or group.</p>
+<h3 id="sc2">Step 2 — Open the sidechain and pick the kick</h3>
+<p>Click the little triangle in the device's title bar, switch <strong>Sidechain</strong> on and set <strong>Audio From</strong> to your kick.</p>
+<h3 id="sc3">Step 3 — Set ratio, attack and release</h3>
+<p>Ratio 4:1 up to ∞:1. Attack fast, 0.1–1 ms. Release 50–150 ms, shorter at faster tempos. Soft knee.</p>
+<h3 id="sc4">Step 4 — Set the threshold by ear</h3>
+<p>Pull the threshold down until the bass dips 4–10 dB on each kick. Solo the two. Kick clear, bass back before the next hit? Done. For a house “pump”, go deeper and longer; for techno, keep it tight. Or skip sidechain and write the bass between the kicks.</p>
+
+<h2 id="example">Try it on a real track</h2>
+<p>Open our <a href="/product/infinity/?utm_source=wiki&amp;utm_medium=article&amp;utm_campaign=compression-sidechain-explained&amp;utm_content=example">Infinity template</a>: 130 BPM, A minor, 14 MIDI tracks, 2 returns, Ableton's stock devices only. Its notes point right at this: how the bass locks to the kick. Is the bass ducked by a compressor, or written around the kick? Solo kick and bass, mute one, then the other. You'll hear the trick in a minute.</p>
+<p>Darker and denser: <a href="/product/kratos/?utm_source=wiki&amp;utm_medium=article&amp;utm_campaign=compression-sidechain-explained&amp;utm_content=example">Kratos</a>, 128 BPM, 40 tracks. Same idea, rolling low end: our <a href="/en/wiki/techno-rumble-kick-ableton/">techno rumble kick guide</a>.</p>
+
+<h2 id="mistakes">Three traps</h2>
+<p><strong>Fast attack on drums</strong> kills the punch. <strong>Unmatched makeup gain</strong> fools your ears. <strong>A master compressor won't fix a mix</strong>: balance the tracks, let the master only glue. Loudness is another story: <a href="/en/wiki/how-loud-should-techno-master-be/">how loud a techno master should be</a>.</p>
+
+<div class="cta"><b>Techno Ableton templates</b>A finished track, stock devices only, every setting open.<br><a href="/product/infinity/?utm_source=wiki&amp;utm_medium=article&amp;utm_campaign=compression-sidechain-explained&amp;utm_content=cta2">See the Infinity template</a></div>
+<p><b>Also:</b> <a href="/product/kratos/?utm_source=wiki&amp;utm_medium=article&amp;utm_campaign=compression-sidechain-explained&amp;utm_content=cta2">Kratos template</a> · <a href="/en/wiki/reverb-width-stereo-depth/">reverb, width and depth</a> · <a href="/en/wiki/how-to-recreate-a-sound-synth/">how to recreate any sound on a synth</a>.</p>
+
+<h2 id="faq">FAQ</h2>
+<details><summary>What is sidechain compression?</summary><p>A compressor on one sound, triggered by another. Usually the kick triggers a compressor on the bass, so the bass ducks on every kick and the low end stays clean.</p></details>
+<details><summary>How is compression different from volume or normalization?</summary><p>Volume and normalization move the whole sound by the same amount. A compressor turns down only the loud parts, so loud and quiet get closer.</p></details>
+<details><summary>What attack and release should I use?</summary><p>For punch, start with a 10–30 ms attack and a 50–150 ms release, then adjust by ear. For sidechain ducking, use a fast 0.1–1 ms attack.</p></details>
+</article><script type="application/ld+json" class="ss-howto">{"@context": "https://schema.org", "@type": "HowTo", "name": "Compression and Sidechain Explained: Attack, Release, Ratio", "description": "What a compressor does, how attack, release and ratio change punch, and how to set up sidechain in Ableton so kick and bass stop fighting.", "step": [{"@type": "HowToStep", "name": "Put Compressor on the bass", "url": "https://solid-sound.net/en/wiki/compression-sidechain-explained/#sc1"}, {"@type": "HowToStep", "name": "Open the sidechain and pick the kick", "url": "https://solid-sound.net/en/wiki/compression-sidechain-explained/#sc2"}, {"@type": "HowToStep", "name": "Set ratio, attack and release", "url": "https://solid-sound.net/en/wiki/compression-sidechain-explained/#sc3"}, {"@type": "HowToStep", "name": "Set the threshold by ear", "url": "https://solid-sound.net/en/wiki/compression-sidechain-explained/#sc4"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Compression and Sidechain Explained: Attack, Release, Ratio", "author": {"@type": "Organization", "name": "Solid Sound", "url": "https://solid-sound.net/"}, "publisher": {"@type": "Organization", "name": "Solid Sound"}, "inLanguage": "en", "description": "What a compressor does, how attack, release and ratio change punch, and how to set up sidechain in Ableton so kick and bass stop fighting.", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "mainEntityOfPage": "https://solid-sound.net/en/wiki/compression-sidechain-explained/"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is sidechain compression?", "acceptedAnswer": {"@type": "Answer", "text": "A compressor on one sound, triggered by another. Usually the kick triggers a compressor on the bass, so the bass ducks on every kick and the low end stays clean."}}, {"@type": "Question", "name": "How is compression different from volume or normalization?", "acceptedAnswer": {"@type": "Answer", "text": "Volume and normalization move the whole sound by the same amount. A compressor turns down only the loud parts, so loud and quiet get closer."}}, {"@type": "Question", "name": "What attack and release should I use?", "acceptedAnswer": {"@type": "Answer", "text": "For punch, start with a 10–30 ms attack and a 50–150 ms release, then adjust by ear. For sidechain ducking, use a fast 0.1–1 ms attack."}}]}]}</script>
