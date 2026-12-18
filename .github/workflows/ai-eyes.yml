@@ -28,7 +28,15 @@ jobs:
         run: |
           mkdir -p reports/ai
           LINE=$(grep -v '^\s*#' .github/ai-eyes.txt | grep -v '^\s*$' | tail -1)
-          ARGS=$(echo "$LINE" | cut -d'|' -f2-)
+          ARGS=""
+          # «ветка:путь» — снимок из другой ветки (например shots-ab:wava-before/en_music_pc.jpg)
+          for a in $(echo "$LINE" | cut -d'|' -f2-); do
+            if [[ "$a" == *:* && "$a" != --* ]]; then
+              br=${a%%:*}; p=${a#*:}; git fetch -q --depth=1 origin "$br" || continue
+              mkdir -p "ai-in/$br/$(dirname "$p")"; git show "FETCH_HEAD:$p" > "ai-in/$br/$p" || continue
+              ARGS="$ARGS ai-in/$br/$p"
+            else ARGS="$ARGS $a"; fi
+          done
           node tools/ai/vision.js $ARGS | tee reports/ai/eyes-last.md
       - name: Save
         run: |

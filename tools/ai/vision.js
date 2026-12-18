@@ -73,7 +73,7 @@ function prompt(o) {
   return `You are a strict QA reviewer of screenshots of solid-sound.net (dark-themed music store: Ableton templates, presets, mixing/mastering).
 Page: ${o.page || '?'} · device: ${o.device || '?'} · expected language of visible UI text: ${LANGS[o.lang] || o.lang || 'English'}${o.part ? ` · this is part ${o.part} of ${o.of} of a long page` : ''}.
 ${o.context ? 'Context: ' + o.context + '\n' : ''}Report ONLY real visible defects a customer would notice:
-- empty: large empty area / section with a heading but no content / "no items", "0 results", blank page
+- empty: large empty area / section with a heading but no content / "no items", "No results found", "0 results", blank page; a product page (template, preset, music) with no audio demo player or play button
 - overlap: elements covering each other, text cut off, element over the bottom bar
 - hidden_button: button/link with unreadable text (same colour as background) or cut off
 - white_block: a light/white block that breaks the dark design
@@ -83,24 +83,36 @@ Do NOT report: cookie banner, normal design, stylistic opinions, things you are 
 Answer ONLY JSON: {"issues":[{"type":"empty|overlap|hidden_button|white_block|wrong_language|broken","where":"short place on the page","severity":"high|mid|low","note":"what exactly, max 15 words"}]}. No issues → {"issues":[]}.`;
 }
 
+// Адреса GitHub Models: основной и прежний (Azure). Рабочий запоминаем на весь прогон.
+const ENDPOINTS = process.env.AI_ENDPOINT ? [[process.env.AI_ENDPOINT, MODEL]] : [
+  ['https://models.github.ai/inference/chat/completions', MODEL],
+  ['https://models.inference.ai.azure.com/chat/completions', MODEL.replace(/^[a-z-]+\//, '')],
+];
+let epOk = -1, epNotes = [];
 async function ask(o, imgs) {
   const content = [{ type: 'text', text: prompt(o) }].concat(imgs.map(i => ({ type: 'image_url', image_url: { url: `data:${i.mime};base64,${i.b64}`, detail: i.low ? 'low' : 'high' } })));
-  const r = await fetch(ENDPOINT, {
-    method: 'POST',
-    headers: { Authorization: 'Bearer ' + TOKEN, 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify({ model: MODEL, temperature: 0, max_tokens: 600, response_format: { type: 'json_object' }, messages: [{ role: 'user', content }] }),
-    signal: AbortSignal.timeout(90000),
-  });
-  lastLimits = {};
-  r.headers.forEach((v, k) => { if (/ratelimit/i.test(k)) lastLimits[k] = v; });
-  if (r.status === 429) { stopped = 'лимит GitHub Models (429)'; throw new Error(stopped); }
-  if (r.status === 401 || r.status === 403) { stopped = `нет доступа к GitHub Models (${r.status}) — нужно permissions: models: read`; throw new Error(stopped); }
-  if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + (await r.text()).slice(0, 120));
-  const raw = await r.text();
-  let j;
-  try { j = JSON.parse(raw); } catch (e) {
-    const h = []; r.headers.forEach((v, k) => { if (/content-type|server|x-github|x-ms|via/i.test(k)) h.push(k + '=' + v.slice(0, 60)); });
-    throw new Error(`ответ не JSON: HTTP ${r.status} ${r.url} «${raw.slice(0, 80).replace(/\s+/g, ' ')}» ${h.join(' ')}`);
+  const list = epOk >= 0 ? [ENDPOINTS[epOk]] : ENDPOINTS;
+  let j = null, last = '';
+  for (const [url, model] of list) {
+    const r = await fetch(url, {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + TOKEN, 'Content-Type': 'application/json', Accept: 'application/json', 'X-GitHub-Api-Version': '2022-11-28' },
+      body: JSON.stringify({ model, temperature: 0, max_tokens: 600, response_format: { type: 'json_object' }, messages: [{ role: 'user', content }] }),
+      signal: AbortSignal.timeout(90000),
+    });
+    lastLimits = {};
+    r.headers.forEach((v, k) => { if (/ratelimit/i.test(k)) lastLimits[k] = v; });
+    if (r.status === 429) { stopped = 'лимит GitHub Models (429)'; throw new Error(stopped); }
+    const raw = await r.text();
+    try { j = JSON.parse(raw); } catch (e) { j = null; }
+    if (r.ok && j && j.choices) { epOk = ENDPOINTS.findIndex(x => x[0] === url); break; }
+    const ct = r.headers.get('content-type') || '';
+    last = `${new URL(url).host} HTTP ${r.status} ${ct.split(';')[0]} «${raw.slice(0, 100).replace(/\s+/g, ' ')}»`;
+    epNotes.push(last); j = null;
+  }
+  if (!j) {
+    if (/HTTP 40[13]/.test(last)) stopped = 'нет доступа к GitHub Models — ' + last;
+    throw new Error('нет ответа модели: ' + last);
   }
   const txt = (((j.choices || [])[0] || {}).message || {}).content || '';
   const m = txt.match(/\{[\s\S]*\}/);
@@ -157,7 +169,7 @@ function save() {
   fs.mkdirSync(path.dirname(CACHE), { recursive: true });
   fs.writeFileSync(CACHE, JSON.stringify(db, null, 1));
 }
-function stats() { return { used, day: dayCount(), stopped, limits: lastLimits, model: MODEL }; }
+function stats() { return { used, day: dayCount(), stopped, limits: lastLimits, model: MODEL, endpoint: epOk >= 0 ? ENDPOINTS[epOk][0] : '', notes: epNotes }; }
 
 module.exports = { look, md, save, stats };
 
@@ -173,6 +185,8 @@ if (require.main === module) {
     }
     const s = stats();
     out.push('', `Запросов: ${s.used} за прогон, ${s.day} за сутки${s.stopped ? ' · остановлено: ' + s.stopped : ''}`);
+    if (s.endpoint) out.push('Адрес модели: ' + s.endpoint);
+    if (s.notes.length) out.push('Не ответили: ' + [...new Set(s.notes)].slice(0, 4).join(' · '));
     if (s.limits && Object.keys(s.limits).length) out.push('Лимиты (заголовки ответа): ' + Object.entries(s.limits).map(([k, v]) => k + '=' + v).join(', '));
     save();
     console.log(out.join('\n'));
