@@ -1,2 +1,3 @@
 # дата | снимки из репо (через пробел) [--lang=xx] — последняя строка запускает .github/workflows/ai-eyes.yml
 2026-12-18 | docs/design/forum/f-before-forum-pc.png docs/design/forum/f-before-forum-m780.png qa/lang-1512/pc-L1-catalog-to-ua.png qa/lang-1512/a31-A1-account.png qa/lang-1512/a31-S-serene.png docs/design/forum/f-before-sayhi-pc.png
+2026-12-18b | docs/design/forum/f-before-sayhi-pc.png

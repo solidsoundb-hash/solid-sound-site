@@ -96,7 +96,12 @@ async function ask(o, imgs) {
   if (r.status === 429) { stopped = 'лимит GitHub Models (429)'; throw new Error(stopped); }
   if (r.status === 401 || r.status === 403) { stopped = `нет доступа к GitHub Models (${r.status}) — нужно permissions: models: read`; throw new Error(stopped); }
   if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + (await r.text()).slice(0, 120));
-  const j = await r.json();
+  const raw = await r.text();
+  let j;
+  try { j = JSON.parse(raw); } catch (e) {
+    const h = []; r.headers.forEach((v, k) => { if (/content-type|server|x-github|x-ms|via/i.test(k)) h.push(k + '=' + v.slice(0, 60)); });
+    throw new Error(`ответ не JSON: HTTP ${r.status} ${r.url} «${raw.slice(0, 80).replace(/\s+/g, ' ')}» ${h.join(' ')}`);
+  }
   const txt = (((j.choices || [])[0] || {}).message || {}).content || '';
   const m = txt.match(/\{[\s\S]*\}/);
   const out = JSON.parse(m ? m[0] : txt);
@@ -128,7 +133,7 @@ async function look(file, o = {}) {
     load().items[hash] = { at: new Date().toISOString(), file: path.basename(file), page: o.page || '', res };
     return res;
   } catch (e) {
-    return { skipped: stopped || ('ошибка ИИ: ' + String(e.message || e).slice(0, 100)) };
+    return { skipped: stopped || ('ошибка ИИ: ' + String(e.message || e).slice(0, 400)) };
   }
 }
 
