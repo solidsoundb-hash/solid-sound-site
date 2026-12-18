@@ -1,16 +1,25 @@
 {
- "updated": "2026-12-17T11:04:53.587Z",
+ "updated": "2026-12-18T10:40:17.311Z",
  "hours": 24,
  "orders": [],
  "funnel": {
-  "day": "2026-12-17",
+  "day": "2026-12-18",
   "product": 0,
   "cart": 0,
   "checkout": 0,
   "thanks": 0,
   "orders": 0
  },
- "leads": [],
+ "leads": [
+  {
+   "id": 2802,
+   "date": "2026-12-18T08:38:02+00:00",
+   "form": "Get your set heard",
+   "test": false,
+   "spam": false,
+   "reply": true
+  }
+ ],
  "forum": [
   {
    "title": "Ideas & Suggestions",
@@ -26,19 +35,25 @@
   {
    "id": 2782,
    "date": "2026-12-11",
-   "left": 8,
+   "left": 7,
    "warn": false
   },
   {
    "id": 2789,
    "date": "2026-12-13",
-   "left": 10,
+   "left": 9,
    "warn": false
   },
   {
    "id": 2787,
    "date": "2026-12-13",
-   "left": 10,
+   "left": 9,
+   "warn": false
+  },
+  {
+   "id": 2802,
+   "date": "2026-12-18",
+   "left": 14,
    "warn": false
   }
  ]
