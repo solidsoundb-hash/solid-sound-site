@@ -28,6 +28,16 @@ jobs:
         run: |
           mkdir -p reports/ai
           LINE=$(grep -v '^\s*#' .github/ai-eyes.txt | grep -v '^\s*$' | tail -1)
+          if [[ "$LINE" == *--diag* ]]; then
+            { echo "# AI diag $(date -u +%FT%TZ)"; echo '```'
+              echo "== GET catalog"; curl -sS -m 30 -w '\nHTTP %{http_code} %{content_type}\n' -H "Authorization: Bearer $GITHUB_TOKEN" -H 'Accept: application/vnd.github+json' -H 'X-GitHub-Api-Version: 2022-11-28' https://models.github.ai/catalog/models | head -c 1500
+              for M in openai/gpt-4o-mini openai/gpt-4.1-mini; do
+                echo; echo "== POST $M text"; curl -sS -m 60 -w '\nHTTP %{http_code} %{content_type}\n' -X POST -H "Authorization: Bearer $GITHUB_TOKEN" -H 'Accept: application/vnd.github+json' -H 'Content-Type: application/json' -H 'X-GitHub-Api-Version: 2022-11-28' https://models.github.ai/inference/chat/completions -d "{\"model\":\"$M\",\"messages\":[{\"role\":\"user\",\"content\":\"Say hi in JSON {\\\"a\\\":\\\"hi\\\"}\"}]}" -D - | head -c 2000
+              done
+              echo; echo "== DNS azure"; getent hosts models.inference.ai.azure.com || echo "нет DNS"
+              echo '```'; } > reports/ai/eyes-last.md 2>&1
+            sed -i "s/$GITHUB_TOKEN/***/g" reports/ai/eyes-last.md; cat reports/ai/eyes-last.md; exit 0
+          fi
           ARGS=""
           # «ветка:путь» — снимок из другой ветки (например shots-ab:wava-before/en_music_pc.jpg)
           for a in $(echo "$LINE" | cut -d'|' -f2-); do

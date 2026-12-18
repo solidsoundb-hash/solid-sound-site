@@ -2,3 +2,4 @@
 2026-12-18 | docs/design/forum/f-before-forum-pc.png docs/design/forum/f-before-forum-m780.png qa/lang-1512/pc-L1-catalog-to-ua.png qa/lang-1512/a31-A1-account.png qa/lang-1512/a31-S-serene.png docs/design/forum/f-before-sayhi-pc.png
 2026-12-18b | docs/design/forum/f-before-sayhi-pc.png
 2026-12-18c | shots-ab:wava-before/en_music_pc.jpg shots-ab:wava-before/en_music_a31.jpg shots-ab:wava-before/product_pitch_pc_full.jpg shots-ab:wava-before/product_techno_christmas_synthwave_a31_full.jpg docs/design/forum/f-before-sayhi-pc.png
+2026-12-18d | --diag
