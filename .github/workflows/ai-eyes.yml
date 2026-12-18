@@ -1,0 +1,39 @@
+# «Глаза» роботов — проверка ИИ на уже снятых снимках (18.12.2026, владелец: «для всех ботов сделаем ИИ»; docs/ai-robots-plan.md).
+# Ходит ТОЛЬКО в GitHub Models, на сайт — 0 запросов (lane.sh не нужен).
+# Запуск: строка в .github/ai-eyes.txt «дата | снимок [снимок …] [--lang=xx]» (последняя строка) → отчёт reports/ai/eyes-last.md.
+name: AI eyes (snapshots)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/ai-eyes.txt]
+permissions:
+  contents: write
+  models: read
+concurrency: { group: ai-eyes, cancel-in-progress: false }
+jobs:
+  eyes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm i --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+      - name: Look
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          AI_MAX: "12"
+        run: |
+          mkdir -p reports/ai
+          LINE=$(grep -v '^\s*#' .github/ai-eyes.txt | grep -v '^\s*$' | tail -1)
+          ARGS=$(echo "$LINE" | cut -d'|' -f2-)
+          node tools/ai/vision.js $ARGS | tee reports/ai/eyes-last.md
+      - name: Save
+        run: |
+          git config user.name "ai-eyes"; git config user.email "actions@users.noreply.github.com"
+          git add reports/ai/eyes-last.md reports/ai/cache.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "AI eyes $(date -u +%F)"
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i*5)); done; exit 1
