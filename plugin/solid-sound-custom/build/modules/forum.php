@@ -86,8 +86,13 @@ function ss_fr_v4_redirects() {
 	return array( 'releasing-promo' => 'mixing-mastering', 'ableton-help' => 'templates-presets-help', 'sound-design-presets' => 'templates-presets-help', 'rate-my-track' => 'share-your-track', 'main-forum' => 'ideas', 'say-hi' => '', 'collabs-vocals' => '', 'lounge' => '' );
 }
 add_action( 'wp_loaded', function () {
-	if ( ! ss_fr_ok() || get_transient( 'ss_forum_v4_lock' ) ) return;
-	$t = WPF()->tables->forums;
+	/* 19.12: return before touching wpForo — on REST/AJAX requests WPF()->tables has no ->forums yet and the PHP warning
+	   was printed into every /wp-json/ answer */
+	$undo = get_option( 'ss_forum_v4_undo' ) && 1 === (int) get_option( 'ss_forum_v4' );
+	if ( ( get_option( 'ss_forum_v4' ) && ! $undo ) || ! ss_fr_ok() || get_transient( 'ss_forum_v4_lock' ) ) return;
+	$tb = WPF()->tables ?? null;
+	if ( ! is_object( $tb ) || empty( $tb->forums ) ) return;
+	$t = $tb->forums;
 	if ( get_option( 'ss_forum_v4_undo' ) && 1 === (int) get_option( 'ss_forum_v4' ) ) {
 		set_transient( 'ss_forum_v4_lock', 1, 120 );
 		foreach ( (array) get_option( 'ss_forum_v4_backup', array() ) as $row ) {
