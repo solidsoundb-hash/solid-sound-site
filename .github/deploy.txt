@@ -548,3 +548,4 @@
 2026-12-18 Плеер WavaChop: шорткод [audio] из ACF под ценой. Откат: revert
 2026-12-19 Форум: 4 раздела, Say hi и пустые скрыты, 301. Откат: ss_forum_v4_undo=1
 2026-12-19 forum.php: проверка v4 до обращения к таблицам (warning в /wp-json/). Откат: revert
+2026-12-19 GEO: llms.txt авто + Free for artists, FAQPage get-heard и калькулятор, Service 0 €. Откат: ss_llms_off / ss_geo_faq_off / revert
