@@ -72,10 +72,14 @@ function ss_gh_submit() {
 	$txt = "New set for «Get heard»\n\nArtist: {$artist}\nSet: {$link}\nGenre: {$d['ss_genre']}\nCity: {$d['ss_city']}\nLooking for: {$d['ss_goals']}\nSocials: {$d['ss_social']}\nEmail: {$email}\nManagers page: " . ( $d['ss_mgr_ok'] ? 'agreed' : 'no' ) . "\n\n{$note}\n\nAll submissions: " . admin_url( 'edit.php?post_type=ss_set' );
 	wp_mail( get_option( 'admin_email' ), 'New set: ' . $artist . ( $d['ss_genre'] ? ' (' . $d['ss_genre'] . ')' : '' ), $txt, array( 'Reply-To: ' . $email ) );
 	if ( function_exists( 'ss_tg_send' ) ) ss_tg_send( '🎧 ' . $txt );
-	$hi = "Hi {$artist},\n\nThanks for sending your set to Solid Sound. We got it, and a sound engineer will listen to it personally.\n\n"
-		. "If it fits a venue we work with, we'll ask you before we share it. If it isn't ready yet, we'll tell you what to work on. Usually within two weeks.\n\n"
-		. "While you wait, these free guides may help:\n" . home_url( '/en/wiki/' ) . "\n\nKeep making noise,\nSolid Sound";
-	wp_mail( $email, 'We got your set — Solid Sound', $hi );
+	/* 19.12 owner's text (docs/support/get-heard-replies.md §Г): two versions — the «show to managers» box ticked or not.
+	   The form has no title field, so the set is named by its link. */
+	$hi = "Hi {$artist},\n\nThank you for sending us your set ({$link}).\n\n"
+		. ( $d['ss_mgr_ok']
+			? "Your set has been added to our artist list, which is reviewed by the club and festival managers and bookers we work with. If one of them is interested, we'll get in touch with you.\n\n"
+			: "We'd like to add your set to our artist list, which is reviewed by the club and festival managers and bookers we work with. Just reply \"yes\" and we'll add it.\n\n" )
+		. "Best of luck, and thanks for trusting us!\nGrenor — Solid Sound\nsolid-sound.net";
+	wp_mail( $email, 'Thanks for your submission — your set is on our list 🎧', $hi, array( 'Reply-To: ' . get_option( 'admin_email' ) ) ); /* «reply yes» reaches the owner */
 	$go( 'sent', '1' );
 }
 
