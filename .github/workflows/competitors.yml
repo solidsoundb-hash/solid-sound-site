@@ -1,0 +1,29 @@
+# COMPETITOR WATCH (Маркетолог + Тестировщик, owner via «Задачи» 19.12.2026) — plan docs/marketing/competitor-watch-plan.md.
+# Reads only competitors' public pages (never our site → lane not needed). Ladder stage 1: manual, first shop only.
+# Run: add a line to .github/competitors.txt, last word = stage 1/2/3. Weekly schedule — only after stage 2 passes.
+name: Competitor watch
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/competitors.txt"]
+permissions:
+  contents: write
+concurrency: competitors
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Read competitors
+        run: |
+          export STAGE=$(tail -n 1 .github/competitors.txt 2>/dev/null | awk '{print $NF}' | grep -E '^[123]$' || echo 1)
+          node tools/bots/competitors.js
+      - name: Save
+        if: always()
+        run: |
+          BOT_NAME=competitors bash .github/save.sh "competitors: $(date -u +%F)" reports/intel

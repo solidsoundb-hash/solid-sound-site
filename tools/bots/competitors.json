@@ -1,8 +1,38 @@
 {
-  "_note": "Competitor shops watched once a week (public product lists only). Shopify stores expose /products.json. Add or remove lines freely.",
+  "_note": "Competitor shops watched once a week (public pages only, polite: robots.txt, 1 request / 6 s, honest UA). Shopify stores expose /products.json. 'home' = main page for promo banners. Stage 1 (STAGE=1) reads only the first shop. Plan: docs/marketing/competitor-watch-plan.md",
   "shopify": [
-    { "name": "Scraps Audio (Ableton templates)", "url": "https://scrapsaudio.com/collections/ableton-templates/products.json?limit=250" },
-    { "name": "Production Music Live", "url": "https://productionmusiclive.com/products.json?limit=250" },
-    { "name": "Cymatics", "url": "https://cymatics.fm/products.json?limit=250" }
+    {
+      "name": "Scraps Audio (Ableton templates)",
+      "url": "https://scrapsaudio.com/collections/ableton-templates/products.json?limit=250",
+      "home": "https://scrapsaudio.com/"
+    },
+    {
+      "name": "Production Music Live",
+      "url": "https://productionmusiclive.com/products.json?limit=250",
+      "home": "https://productionmusiclive.com/"
+    },
+    {
+      "name": "Cymatics",
+      "url": "https://cymatics.fm/products.json?limit=250",
+      "home": "https://cymatics.fm/"
+    }
+  ],
+  "other": [
+    {
+      "name": "Abletunes",
+      "home": "https://abletunes.com/"
+    },
+    {
+      "name": "Black Octopus Sound",
+      "home": "https://blackoctopus-sound.com/"
+    },
+    {
+      "name": "Sample Tools by Cr2",
+      "home": "https://www.sampletoolsbycr2.com/"
+    },
+    {
+      "name": "WeMakeDanceMusic",
+      "home": "https://wemakedancemusic.com/"
+    }
   ]
 }
