@@ -1,5 +1,6 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) exit;
+require_once __DIR__ . '/modules/mem-log.php'; /* 19.12 memory journal (spikes to 1.5 GB) — first, so it sees the whole request */
 /* 16.12 (WavaChop's product on the home page had no ▶ and no waveform) the demo MP3 of a product: the first .mp3 link in its
    excerpt / text (our own products) or, for creators' products from Add Product, the ACF preview field. */
 function ss_product_mp3( $id, $txt = null ) {
