@@ -63,3 +63,27 @@ Subject: We got your set — reply by {{date}}
 - В «Б» — максимум 3 пункта, и в каждом время в сете или частота. Ссылки на бесплатное идут первыми, платное — вторым и без нажима.
 - «В» — если не успеваем послушать за 10 дней: письмо держит обещание и даёт новую дату.
 - После отправки отметь заявку: её номер в `reports/support/get-heard-done.json`, и робот перестанет её напоминать. Можно сказать мне номер, я запишу сам.
+
+---
+
+## Г. Автоответ на каждую заявку (решение владельца 19.12.2026)
+Отправляется автоматически сразу после заявки (делаем со вт 23.12). Трём старым заявкам (Mhlungu, Kerf, BRUGGIO) — тот же текст вручную, вариант «без согласия».
+
+Subject: Thanks for your submission — your set is on our list 🎧
+
+**Если галочка согласия стоит:**
+> Hi {{artist name}},
+>
+> Thank you for sending us "{{set / track title}}".
+>
+> Your {{set / track}} has been added to our artist list, which is reviewed by the club and festival managers and bookers we work with. If one of them is interested, we'll get in touch with you — your contact details are never shared without your OK.
+>
+> Please note: we can't promise a booking or a reply from every manager — that's always their decision. But your music will be in front of the right people.
+>
+> Best of luck, and thanks for trusting us!
+> Grenor — Solid Sound
+> solid-sound.net
+
+**Если галочки нет (и для трёх старых заявок):**
+> (тот же текст, но 2-й абзац:)
+> We'd like to add your {{set / track}} to our artist list, which is reviewed by the club and festival managers and bookers we work with. Just reply "yes" and we'll add it — your contact details are never shared without your OK.
