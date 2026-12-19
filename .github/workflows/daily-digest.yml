@@ -40,6 +40,12 @@ jobs:
               case "$c" in success) i='✅';; failure) i='❌';; cancelled) i='⏹';; *) i="⏳ $c";; esac
               echo "| $n | ${t:5:11} | $i | [запуск]($u) |"
             done
+            # 19.12: products missing from their places (tools/placement-check.py, night buyer)
+            if [ -f reports/authors/placements.md ] && grep -q '❌' reports/authors/placements.md; then
+              echo; echo "## ❌ Товар не на своём месте"; echo
+              head -n 8 reports/authors/placements.md | tail -n 5 | grep -v '^$' | head -n 3
+              grep '^| \[' reports/authors/placements.md | grep '❌'
+            fi
           } > reports/daily-digest.md
           cat reports/daily-digest.md
       - name: Save
