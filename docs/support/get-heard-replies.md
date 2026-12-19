@@ -80,7 +80,7 @@ Subject: Thanks for your submission — your set is on our list 🎧
 >
 > Best of luck, and thanks for trusting us!
 > The Solid Sound team
-> solid-sound.net
+> www.solid-sound.net
 
 **Если галочки нет (и для трёх старых заявок):**
 > (тот же текст, но 2-й абзац:)

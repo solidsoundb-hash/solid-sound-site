@@ -553,3 +553,4 @@
 2026-12-19 memlog: журнал тяжёлых запросов (≥128 МБ / ≥8 с) в uploads/ss-logs/mem.log — поиск всплесков памяти. Откат: ss_memlog_off=1 / revert
 2026-12-19 Get heard: автоответ артисту по тексту владельца (§Г). Откат: revert
 2026-12-19 Get heard автоответ: подпись «The Solid Sound team». Откат: revert
+2026-12-19 Get heard автоответ: www.solid-sound.net. Откат: revert
