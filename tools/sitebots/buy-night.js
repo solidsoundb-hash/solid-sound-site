@@ -13,8 +13,14 @@ require('./buyer')().then(async r => {
   fs.mkdirSync(OUT, { recursive: true });
   const at = new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
   const broken = r.metrics.buyer_broken;
+  let aiMd = ''; // 18.12 «глаза» ИИ: только снимки, где путь сломался, и корзина/оформление при «shots»; на сайт 0 запросов
+  try { const ai = require('../ai/vision'); const sd = path.join(OUT, 'shots'); const L = [];
+    const fl = fs.existsSync(sd) ? fs.readdirSync(sd).filter(f => /^buyer-(pc|a31)\.png$|^step-.*-full\.jpg$/.test(f) && Date.now() - fs.statSync(path.join(sd, f)).mtimeMs < 3600e3) : [];
+    for (const f of fl) L.push(...ai.md(await ai.look(path.join(sd, f), { page: f.startsWith('buyer') ? 'шаг, где сломалась покупка' : f.replace(/^step-|-(pc|a31)-full\.jpg$/g, ''), lang: 'en', device: /a31/.test(f) ? 'phone 412' : 'desktop 1366', context: 'purchase path: cart / checkout (no payment)' }), f));
+    if (L.length) { const st = ai.stats(); aiMd = '\n## 👁 ИИ — снимки пути покупки\n\n' + L.join('\n') + `\n- запросов к ИИ: ${st.used}${st.stopped ? ' · ' + st.stopped : ''}\n`; ai.save(); }
+  } catch (e) { aiMd = '\n## 👁 ИИ\n\n- пропущено: ' + e.message + '\n'; }
   const md = `# 🛒 Ночная покупка — ${at}\n\n${broken ? '❌ **ПУТЬ ПОКУПКИ СЛОМАН** — тревога: задача «🛒 Покупка сломалась» на GitHub.' : '✅ Путь покупки работает.'}\n\n` +
-    (r.alerts.length ? r.alerts.map(a => '- ' + a).join('\n') + '\n\n' : '') + r.md.replace(/^## .*\n\n/, '') + '\n' + (cx.alerts.length ? cx.alerts.map(x => '- ⚠️ ' + x).join('\n') + '\n\n' : '') + cx.md +
+    (r.alerts.length ? r.alerts.map(a => '- ' + a).join('\n') + '\n\n' : '') + r.md.replace(/^## .*\n\n/, '') + '\n' + (cx.alerts.length ? cx.alerts.map(x => '- ⚠️ ' + x).join('\n') + '\n\n' : '') + cx.md + aiMd +
     '\n---\nРобот `tools/sitebots/buy-night.js`, каждую ночь 02:37 UTC; вручную — строка в `.github/buy-night.txt`.\n';
   fs.writeFileSync(path.join(OUT, 'buy-night.md'), md);
   const csv = path.join(OUT, 'buy-night.csv');

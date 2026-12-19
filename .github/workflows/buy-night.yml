@@ -30,16 +30,31 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm i --no-save playwright@1.49.1
+      - name: AI cache (18.12 — «глаза» не смотрят тот же снимок дважды)
+        uses: actions/cache/restore@v4
+        with:
+          path: reports/ai/cache.json
+          key: ai-cache-${{ github.run_id }}
+          restore-keys: ai-cache-
       - name: Walk the purchase path
         id: b
         env:
           PW_CHANNEL: chrome
           TEST_ADMIN_USER: ${{ secrets.TEST_ADMIN_USER }}   # only for the «Cancel an order» step-2 preview (made-up data)
           TEST_ADMIN_PASS: ${{ secrets.TEST_ADMIN_PASS }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}   # 18.12 «глаза» ИИ (Cloudflare Workers AI, бесплатно); нет ключа — «пропущено»
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          AI_MAX: "5"
         run: |
           set +e; node tools/sitebots/buy-night.js > out.txt 2>&1; c=$?; set -e
           cat out.txt; cat out.txt >> $GITHUB_STEP_SUMMARY
           echo "code=$c" >> $GITHUB_OUTPUT
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: reports/ai/cache.json
+          key: ai-cache-${{ github.run_id }}
+        continue-on-error: true
       - name: Alarm / all clear
         env:
           GH_TOKEN: ${{ github.token }}

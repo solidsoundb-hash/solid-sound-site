@@ -287,6 +287,15 @@ function lenaSteps(acc, A) {
 
 /* ---------------- report ---------------- */
 const AVG = r => (r.sc.easy + r.sc.fast + r.sc.clear + r.sc.pretty) / 4;
+// 18.12 «глаза» ИИ: смотрят только снимки плохих шагов (❌ или оценка < 4,5), на сайт 0 запросов; без ключа — «пропущено»
+async function aiMd(walks) {
+  const ai = require('../ai/vision'); const L = [];
+  for (const w of walks) for (const r of w.rows) if (!r.m.ok || AVG(r) < 4.5)
+    L.push(...ai.md(await ai.look(path.join(SH, r.file), { page: r.title, lang: 'en', device: w.devKey === 'pc' ? 'desktop 1366' : 'phone 412', context: 'persona step: ' + r.title }), r.file));
+  if (!L.length) return '';
+  const st = ai.stats(); ai.save();
+  return `## 👁 ИИ — снимки плохих шагов\n\n${L.join('\n')}\n- запросов к ИИ: ${st.used} (за сутки ${st.day})${st.stopped ? ' · ' + st.stopped : ''}\n\n`;
+}
 function report(name, who, intro, walks, extraMd) {
   const at = new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
   let md = `# 🧑 Персона «${name}» — ${at}\n\n${intro}\n\nОценки 1–5 считает робот из замеров: **удобно** — нажатия, кнопка на первом экране, мелкие касания; **быстро** — секунды (на A31 норма ×1,6); **понятно** — нашлась ли главная кнопка, нет ли ошибок; **красиво** — нет сдвига вбок, контраст кнопки ≥ 4,5, картинки на месте, кнопку ничего не перекрывает. Ощущение — вывод из худшего замера.\n\n`;
@@ -411,7 +420,8 @@ if (require.main === module) (async () => {
     if (who === 'compare') console.log(await compare(browser, devs));
     if (who === 'mark' || who === 'all') {
       const walks = []; for (const d of devs) walks.push(await walk(browser, 'mark', d, markSteps()));
-      console.log(report('Марк', 'mark', 'Покупатель из `docs/customer-avatar.md`: продюсер house / melodic techno, сидит за компьютером, английский. Проходит покупку до кнопки оплаты (не платит), смотрит услуги, калькулятор и чат (пишет, но не отправляет).', walks));
+      const aim = await aiMd(walks).catch(e => '## 👁 ИИ\n\n- пропущено: ' + e.message + '\n\n');
+      console.log(report('Марк', 'mark', 'Покупатель из `docs/customer-avatar.md`: продюсер house / melodic techno, сидит за компьютером, английский. Проходит покупку до кнопки оплаты (не платит), смотрит услуги, калькулятор и чат (пишет, но не отправляет).', walks, aim));
     }
     if (who === 'lena' || who === 'all') {
       const log = []; let extra = '';
@@ -431,6 +441,7 @@ if (require.main === module) (async () => {
         } else await cleanLena(ad, log);
         await ad.ctx.close();
         extra = `## 🧹 Тестовый автор и уборка\n\n${log.map(x => '- ' + x).join('\n')}\n\n`;
+        extra += await aiMd(walks).catch(e => '## 👁 ИИ\n\n- пропущено: ' + e.message + '\n\n');
         console.log(report('Лена', 'lena', 'Автор, активно пользуется кабинетом. Тестовый аккаунт создаётся на прогон и удаляется в конце; «Send for review» робот не нажимает (иначе владельцу каждую ночь приходили бы Telegram и письмо), на витрину ничего не попадает.', walks, extra));
       }
     }

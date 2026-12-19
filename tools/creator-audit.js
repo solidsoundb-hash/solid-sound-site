@@ -4,6 +4,7 @@
 // Output: checks/creator-audit/ (report.md + JPEG). Env: TEST_ADMIN_USER, TEST_ADMIN_PASS.
 const { chromium } = require('playwright');
 const fs = require('fs');
+const ai = require('./ai/vision'); const aiShots = []; // 18.12 «глаза» ИИ смотрят уже снятые снимки, на сайт 0 запросов
 const OUT = 'checks/creator-audit';
 const S = 'https://solid-sound.net';
 const PAGES = ['/en/store-manager/', '/en/store-manager/ss-products/', '/en/store-manager/ss-add-product/', '/en/store-manager/ss-add-product/?ss_ff3=1', '/en/store-manager/ss-earnings/',
@@ -62,6 +63,7 @@ async function login(page, user, pass) {
       const info = await page.evaluate(() => ({ ovf: document.documentElement.scrollWidth - innerWidth, h: document.documentElement.scrollHeight, h1: (document.querySelector('h1,h2') || {}).textContent || '' }));
       const f = `${d.name}_${slug(p)}.jpg`;
       await page.screenshot({ path: `${OUT}/${f}`, type: 'jpeg', quality: 62, fullPage: true });
+      aiShots.push({ f: `${OUT}/${f}`, page: p, dev: d.name });
       lines.push(`- ${p} → HTTP ${st} · height ${info.h}px${info.ovf > 0 ? ' · ⚠ sideways scroll ' + info.ovf + 'px' : ''} · [${f}](${f})`);
       errs.forEach(e => lines.push('    - ' + e));
       if (NET && d.name !== 'phone') {
@@ -151,6 +153,9 @@ async function login(page, user, pass) {
     }
     await ctx.close();
   }
-  fs.writeFileSync(OUT + '/report.md', lines.join('\n') + '\n');
   await browser.close();
+  lines.push('', '## 👁 ИИ — что заметил на снимках (бесплатно, `tools/ai/vision.js`)', '');
+  for (const x of aiShots) lines.push(...ai.md(await ai.look(x.f, { page: x.page, lang: 'en', device: /mob|phone|a31/i.test(x.dev) ? 'phone 412' : 'desktop 1366', context: 'creator area (logged-in author dashboard)' }), x.f.split('/').pop()));
+  { const st = ai.stats(); lines.push(`- запросов к ИИ: ${st.used} (за сутки ${st.day})${st.stopped ? ' · ' + st.stopped : ''}`); ai.save(); }
+  fs.writeFileSync(OUT + '/report.md', lines.join('\n') + '\n');
 })();

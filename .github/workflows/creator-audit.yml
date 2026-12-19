@@ -25,13 +25,28 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm i --no-save playwright@1.49.1
+      - name: AI cache (18.12 — «глаза» не смотрят тот же снимок дважды)
+        uses: actions/cache/restore@v4
+        with:
+          path: reports/ai/cache.json
+          key: ai-cache-${{ github.run_id }}
+          restore-keys: ai-cache-
       - name: Audit the creator area
         env:
           PW_CHANNEL: chrome
           EVENT: ${{ github.event_name }}
           TEST_ADMIN_USER: ${{ secrets.TEST_ADMIN_USER }}
           TEST_ADMIN_PASS: ${{ secrets.TEST_ADMIN_PASS }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}   # 18.12 «глаза» ИИ (Cloudflare Workers AI, бесплатно); нет ключа — «пропущено»
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          AI_MAX: "10"
         run: node tools/creator-audit.js
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: reports/ai/cache.json
+          key: ai-cache-${{ github.run_id }}
+        continue-on-error: true
       - name: Save the result in the repo
         if: always()
         run: |

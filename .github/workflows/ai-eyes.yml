@@ -22,7 +22,10 @@ jobs:
         with: { node-version: 20 }
       - run: npm i --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
       - uses: actions/cache/restore@v4
-        with: { path: reports/ai/cache.json, key: ai-cache-${{ github.run_id }}, restore-keys: ai-cache- }
+        with:
+          path: reports/ai/cache.json
+          key: ai-cache-${{ github.run_id }}
+          restore-keys: ai-cache-
       - name: Look
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -54,7 +57,9 @@ jobs:
           node tools/ai/vision.js $ARGS | tee reports/ai/eyes-last.md
       - uses: actions/cache/save@v4
         if: always()
-        with: { path: reports/ai/cache.json, key: ai-cache-${{ github.run_id }} }
+        with:
+          path: reports/ai/cache.json
+          key: ai-cache-${{ github.run_id }}
         continue-on-error: true
       - name: Save
         run: |

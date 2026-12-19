@@ -39,11 +39,20 @@ jobs:
           ffmpeg -loglevel error -f lavfi -i color=c=0x7a2cff:s=1200x1200 -frames:v 1 cover.jpg
           echo "persona test file" > readme.txt && zip -q project.zip readme.txt
           ffmpeg -loglevel error -f lavfi -i "sine=frequency=440:duration=4" -b:a 96k demo.mp3
+      - name: AI cache (18.12 — «глаза» не смотрят тот же снимок дважды)
+        uses: actions/cache/restore@v4
+        with:
+          path: reports/ai/cache.json
+          key: ai-cache-${{ github.run_id }}
+          restore-keys: ai-cache-
       - name: Walk
         env:
           PW_CHANNEL: chrome
           TEST_ADMIN_USER: ${{ secrets.TEST_ADMIN_USER }}
           TEST_ADMIN_PASS: ${{ secrets.TEST_ADMIN_PASS }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}   # 18.12 «глаза» ИИ (Cloudflare Workers AI, бесплатно); нет ключа — «пропущено»
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          AI_MAX: "25"
         run: |
           W="${{ github.event.inputs.who }}"
           if [ -z "$W" ]; then W=$(tail -n 1 .github/persona.txt | awk '{print $2}'); fi
@@ -51,6 +60,12 @@ jobs:
           [ "${{ github.event.schedule }}" = "37 3 * * 1" ] && W=compare
           node tools/sitebots/persona.js --exam
           node tools/sitebots/persona.js "${W:-all}" both | tee -a $GITHUB_STEP_SUMMARY
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: reports/ai/cache.json
+          key: ai-cache-${{ github.run_id }}
+        continue-on-error: true
       - name: Save
         if: always()
         run: |
