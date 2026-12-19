@@ -26,4 +26,4 @@ jobs:
       - name: Save
         if: always()
         run: |
-          BOT_NAME=competitors bash .github/save.sh "competitors: $(date -u +%F)" reports/intel
+          BOT_NAME=competitors bash .github/save.sh "competitors: $(date -u +%F)" reports/intel reports/weekly/state

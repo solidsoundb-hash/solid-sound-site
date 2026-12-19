@@ -25,7 +25,9 @@ async function allowed(url) {
     }
     robotsCache[u.origin] = rules;
   }
-  return !robotsCache[u.origin].some(d => u.pathname.startsWith(d.replace(/\*.*$/, '')));
+  // robots.txt patterns: * = any chars, $ = end; matched against path + query (Google's rules, without Allow priority)
+  const target = u.pathname + u.search;
+  return !robotsCache[u.origin].some(d => new RegExp('^' + d.replace(/[.+?^{}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\\\$$/, '$')).test(target));
 }
 
 async function fetchPolite(url) {
