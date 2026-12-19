@@ -7047,6 +7047,7 @@ add_filter( 'woocommerce_login_redirect', 'ss_after_auth_redirect', 20, 2 );
 add_filter( 'woocommerce_registration_redirect', function ( $redirect ) { return ss_after_auth_redirect( $redirect, wp_get_current_user() ); }, 20 );
 
 /* Modules (separate files) */
+require_once __DIR__ . '/modules/memlog.php'; /* 19.12 «Задачи»: log of heavy requests (≥128 MB / ≥8 s) to find the host's memory spikes; off: ss_memlog_off */
 require_once __DIR__ . '/modules/account.php';
 require_once __DIR__ . '/modules/home.php';
 
