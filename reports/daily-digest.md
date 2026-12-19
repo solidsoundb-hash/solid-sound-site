@@ -1,14 +1,21 @@
-# Сводка роботов за сутки — 18.12.2026 11:37 UTC
+# Сводка роботов за сутки — 19.12.2026 11:00 UTC
 
 Роботы работают в течение дня по одному (очередь .github/scripts/lane.sh). ✅ готово · ❌ ошибка · ⏹ отменён (сайт не отвечал / ждал больше 90 мин) · ⏳ идёт.
 
 | Робот | Старт (UTC) | Итог | Ссылка |
 |---|---|---|---|
-| Night buyer | 12-17T15:59 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/50095314326) |
-| Client scout | 12-17T17:21 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/50112610868) |
-| Untranslated | 12-17T18:39 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/50128627025) |
-| ig-watch robot | 12-17T21:30 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/50162257611) |
-| Speed bot | 12-17T23:51 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/50187031963) |
-| Wiki voice | 12-18T07:11 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/50246110514) |
-| Stats daily | 12-18T10:31 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/50276691120) |
-| Support morning | 12-18T10:39 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/50278000618) |
+| Content bot | 12-18T12:49 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/50298656571) |
+| Reels bot | 12-18T14:19 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/50313958335) |
+| Intel robot | 12-18T14:25 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/50314984704) |
+| Night buyer | 12-18T15:55 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/50331976060) |
+| Reviews robot | 12-18T16:47 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/50341972616) |
+| Untranslated | 12-18T18:24 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/50359986563) |
+| bundle-watch robot | 12-18T19:57 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/50376740855) |
+| ig-watch robot | 12-18T21:18 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/50390496091) |
+| Wiki voice | 12-19T06:57 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/50457113308) |
+| Optimizer | 12-19T08:16 | ✅ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/50464267486) |
+| Stats daily | 12-19T09:59 | ⏹ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/50473653801) |
+| Support morning | 12-19T10:10 | ⏹ | [запуск](https://github.com/solidsoundb-hash/solid-sound-site/actions/runs/50474665929) |
+
+🪶 Оптимизатор: топ-1 — Сервер: по таймеру на запросе посетителя (запись в базу ×1, обход папки ×1, чтение файла / проверка файла ×3); PHP на каждом посетителе без проверки: 45; миграций: 24
+Подробно: reports/optimize/latest.md
