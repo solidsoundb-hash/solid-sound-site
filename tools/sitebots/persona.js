@@ -153,6 +153,24 @@ function markSteps() {
     ['Каталог', async S => { await S.go('/en/all-products/'); await S.settle(); await S.p.evaluate(() => scrollTo(0, 0));
       const a = vis(S.p, 'a[href*="/product/"]'); await a.waitFor({ timeout: 30000 }); product = await a.getAttribute('href');
       return { cta: a, ctaName: 'карточка товара', note: 'первый: ' + product.replace(BASE, '') }; }],
+    // 19.12 (owner's screenshot: after flipping «What's new» the card's player row fell apart — a full-width «+ Add to queue» oval, no ▶):
+    // flip the slider with the arrow and check each slide's player row is one line with a small «+»
+    ['Слайдер What’s new', async S => {
+      const R = S.p.locator('#ssn'); if (!(await R.count())) return { cta: S.p.locator('a[href*="/product/"]').filter({ visible: true }), ctaName: 'карточка товара', note: 'слайдера нет на странице' };
+      await R.scrollIntoViewIfNeeded(); await S.p.waitForTimeout(800);
+      const nx = R.locator('.ssn-nx'); const bad = [];
+      for (let k = 0; k < 3; k++) {
+        if (k) { await nx.click({ timeout: 5000 }).catch(() => {}); await S.p.waitForTimeout(1200); }
+        const r = await S.p.evaluate(() => { const T = document.querySelector('#ssn .ssn-tr'); if (!T) return null; const i = Math.round(T.scrollLeft / (T.clientWidth || 1)); const s = T.children[i]; if (!s) return null;
+          const w = s.querySelector('.ssn-wv .ssw'); if (!s.querySelector('.ssn-wv')) return { i, skip: 1 }; if (!w) return { i, err: 'нет строки плеера' };
+          const a = w.querySelector('.ssw-add'), b = w.querySelector('.ssw-btn'), ws = getComputedStyle(w), ar = a ? a.getBoundingClientRect() : null, br = b ? b.getBoundingClientRect() : null;
+          const e = []; if (ws.display !== 'flex') e.push('строка плеера display:' + ws.display); if (ar && ar.width > 48) e.push('кнопка «+» шириной ' + Math.round(ar.width) + 'px');
+          if (!br || br.width < 20 || br.height < 20) e.push('кнопки Play не видно'); if (w.getBoundingClientRect().height > 80) e.push('строка плеера высотой ' + Math.round(w.getBoundingClientRect().height) + 'px');
+          return { i, err: e.join(', ') }; });
+        if (r && r.err) bad.push('слайд ' + (r.i + 1) + ': ' + r.err);
+      }
+      if (bad.length) throw new Error('слайдер What’s new: ' + bad.join('; '));
+      return { cta: nx, ctaName: 'стрелка ›', note: 'пролистал 3 слайда — строка плеера ровная' }; }],
     ['Страница товара', async S => { await S.click(vis(S.p, `a[href="${product}"]`)); await S.p.waitForURL(/\/product\//, { timeout: 60000 }); await S.settle();
       await S.p.evaluate(() => scrollTo(0, 0));
       return { cta: S.p.locator('.single_add_to_cart_button, button[name="add-to-cart"]').filter({ visible: true }), ctaName: 'Add to cart', note: (await S.p.title()).slice(0, 50) }; }],
