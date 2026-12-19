@@ -28,7 +28,7 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           gh api repos/${{ github.repository }}/contents/.github/scripts/lane.sh -H 'Accept: application/vnd.github.raw' > "$RUNNER_TEMP/lane.sh" && bash "$RUNNER_TEMP/lane.sh"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { ref: main }
       - name: Mode — after deploy (workflow_run, or a line with «deploy» in .github/speed.txt) or the full nightly run
         run: |
