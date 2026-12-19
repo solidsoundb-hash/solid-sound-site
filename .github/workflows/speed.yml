@@ -50,7 +50,7 @@ jobs:
           sleep 300
           for i in 1 2 3; do c=$(curl -s -o /dev/null -w '%{http_code}' https://solid-sound.net/robots.txt); [ "$c" = 200 ] && exit 0; echo "site answers $c, waiting"; sleep 120; done
           echo "site still busy — skipping the measurement"; echo "SKIP_BUSY=1" >> $GITHUB_ENV
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: steps.gate.outputs.skip != '1' && env.SKIP_BUSY != '1'
         with: { node-version: 22 }
       - name: Lighthouse (local, when there is no PSI_KEY)
