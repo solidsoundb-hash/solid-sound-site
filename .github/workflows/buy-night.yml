@@ -49,6 +49,11 @@ jobs:
           set +e; node tools/sitebots/buy-night.js > out.txt 2>&1; c=$?; set -e
           cat out.txt; cat out.txt >> $GITHUB_STEP_SUMMARY
           echo "code=$c" >> $GITHUB_OUTPUT
+      - name: Every product in all its places (19.12 owner via «Задачи»; HTML only, ~20 requests)
+        continue-on-error: true
+        run: |
+          mkdir -p reports/authors; touch reports/authors/placements.md
+          python3 tools/placement-check.py | tee -a $GITHUB_STEP_SUMMARY
       - uses: actions/cache/save@v4
         if: always()
         with:
@@ -72,4 +77,4 @@ jobs:
       - name: Save
         if: always()
         run: |
-          BOT_NAME=night-buyer bash .github/save.sh "night buyer: $(date -u +%FT%TZ)" reports/tester
+          BOT_NAME=night-buyer bash .github/save.sh "night buyer: $(date -u +%FT%TZ)" reports/tester reports/authors/placements.md

@@ -92,6 +92,7 @@ add_action( 'init', function () {
 
 /* ---------- home "Best products": featured, best sellers, trending; owner's products fill the rest ---------- */
 function ss_rk_home_catalog( $limit = 12 ) {
+	if ( '2' !== get_option( 'ss_rk_home_v' ) ) { delete_transient( 'ss_rk_home' ); update_option( 'ss_rk_home_v', '2', false ); } /* 19.12: tabs filled by format */
 	$cached = get_transient( 'ss_rk_home' );
 	if ( is_array( $cached ) ) return $cached;
 	$order = array( 'featured' => 0, 'best' => 1, 'trending' => 2, 'catalog' => 3 );
@@ -106,9 +107,8 @@ function ss_rk_home_catalog( $limit = 12 ) {
 	sort( $items );
 	$G = 'linear-gradient(180deg, rgba(7,10,18,0) 70%, rgba(7,10,18,0.55) 100%), ';
 	$out = array();
-	foreach ( array_slice( $items, 0, $limit ) as $k => $it ) {
-		list( , , $id, $tier ) = $it;
-		$p = wc_get_product( $id ); if ( ! $p ) continue;
+	$card = function ( $id, $tier, $fy ) use ( $G ) {
+		$p = wc_get_product( $id ); if ( ! $p ) return null;
 		$fmt = wp_get_post_terms( $id, 'product-format', array( 'fields' => 'slugs' ) );
 		$fmt = is_wp_error( $fmt ) ? array() : $fmt;
 		$t = in_array( 'presets', $fmt, true ) ? 'presets' : ( in_array( 'music', $fmt, true ) ? 'music' : 'templates' );
@@ -121,14 +121,32 @@ function ss_rk_home_catalog( $limit = 12 ) {
 		$mp3 = function_exists( 'ss_product_mp3' ) ? ss_product_mp3( $id, $txt ) : ( preg_match( '#https?://[^\s"\'\]]+?\.mp3#i', $txt, $m ) ? $m[0] : '' );
 		$tr = function_exists( 'ss_home_t' ) ? 'ss_home_t' : 'strval';
 		$badge = array( 'featured' => $tr( "Editor's pick" ), 'best' => $tr( 'Best seller' ), 'trending' => $tr( 'Trending' ) );
-		$out[] = array(
+		return array(
 			'id' => 'p' . $id, 'pid' => $id, 'name' => $p->get_name(), 't' => $t, 'genre' => $genre ? $genre : ucfirst( $t ),
 			'sub' => $genre ? $genre : '', 'meta' => $meta ? implode( ' · ', $meta ) : ( $genre ? $genre : ucfirst( $t ) ),
 			'tags' => array_values( array_filter( array( 'templates' === $t ? 'Ableton Live' : ( 'presets' === $t ? 'Serum' : 'WAV' ) ) ) ),
 			'bpm' => $bpm, 'key' => $key, 'live' => 0, 'price' => (float) $p->get_price(),
 			'bg' => $img ? $G . "url('" . esc_url_raw( $img ) . "') center / cover no-repeat #1b1b1b" : '#1b1b1b',
-			'badge' => isset( $badge[ $tier ] ) ? $badge[ $tier ] : '', 'fy' => $k < 4, 'href' => get_permalink( $id ), 'mp3' => $mp3,
+			'badge' => isset( $badge[ $tier ] ) ? $badge[ $tier ] : '', 'fy' => $fy, 'href' => get_permalink( $id ), 'mp3' => $mp3,
 		);
+	};
+	$seen = array(); $per = array();
+	foreach ( array_slice( $items, 0, $limit ) as $k => $it ) {
+		$c = $card( $it[2], $it[3], $k < 4 ); if ( ! $c ) continue;
+		$out[] = $c; $seen[ $it[2] ] = 1; $per[ $c['t'] ] = ( $per[ $c['t'] ] ?? 0 ) + 1;
+	}
+	/* 19.12 (owner: WavaChop's track missing from the Music tab) — every format tab shows 4 cards: a tab with fewer is filled
+	   from ALL published products of that format (authors too, new ones without a score too), best score first.
+	   They go to the end, so «For you» and «All» keep the ranking's top. */
+	$rest = get_posts( array( 'post_type' => 'product', 'post_status' => 'publish', 'numberposts' => 200, 'fields' => 'ids', 'no_found_rows' => true ) );
+	usort( $rest, function ( $x, $y ) { return (float) get_post_meta( $y, '_ss_score', true ) <=> (float) get_post_meta( $x, '_ss_score', true ); } );
+	foreach ( $rest as $id ) {
+		if ( isset( $seen[ $id ] ) || get_post_meta( $id, '_ss_hide_home', true ) ) continue;
+		$f = wp_get_post_terms( $id, 'product-format', array( 'fields' => 'slugs' ) ); $f = is_wp_error( $f ) ? array() : $f;
+		$t = in_array( 'presets', $f, true ) ? 'presets' : ( in_array( 'music', $f, true ) ? 'music' : 'templates' );
+		if ( ( $per[ $t ] ?? 0 ) >= 4 ) continue;
+		$c = $card( $id, (string) get_post_meta( $id, '_ss_tier', true ), false ); if ( ! $c ) continue;
+		$out[] = $c; $seen[ $id ] = 1; $per[ $t ] = ( $per[ $t ] ?? 0 ) + 1;
 	}
 	set_transient( 'ss_rk_home', $out, HOUR_IN_SECONDS );
 	return $out;
