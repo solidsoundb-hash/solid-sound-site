@@ -1,0 +1,24 @@
+pc forum 200 https://solid-sound.net/en/community/
+   текст: 14px/20px Roboto rgb(226, 232, 240) w=569 · высота 1758
+   белые блоки: нет
+pc topic 200 https://solid-sound.net/community/ideas/ideas-suggestions/
+   текст: 14px/22.4px Roboto rgb(226, 232, 240) w=984 · высота 2040
+   белые блоки: div.wpf-please-login «Please Login or Register to re» | div.wpforo-topic-footer «Forum Jump: Solid Sound Commu»
+pc wiki 200 https://solid-sound.net/en/wiki/
+   текст: 16px/25.6px Jura rgb(154, 166, 189) w=680 · высота 3089
+   белые блоки: нет
+pc article 200 https://solid-sound.net/en/wiki/ableton-cpu-latency-routing/
+   текст: 18px/32.4px Jura rgb(207, 202, 196) w=788 · высота 7086
+   белые блоки: нет
+a31 forum 200 https://solid-sound.net/en/community/
+   текст: 14px/20px Roboto rgb(226, 232, 240) w=392 · высота 2629
+   белые блоки: нет
+a31 topic 200 https://solid-sound.net/community/ideas/ideas-suggestions/
+   текст: 14px/22.4px Roboto rgb(226, 232, 240) w=390 · высота 2942
+   белые блоки: div.wpf-please-login «Please Login or Register to re» | div.wpforo-topic-footer «Forum Jump: Solid Sound Commu»
+a31 wiki 200 https://solid-sound.net/en/wiki/
+   текст: 16px/25.6px Jura rgb(154, 166, 189) w=336 · высота 3402
+   белые блоки: нет
+a31 article 200 https://solid-sound.net/en/wiki/ableton-cpu-latency-routing/
+   текст: 17px/30.6px Jura rgb(207, 202, 196) w=338 · высота 9541
+   белые блоки: нет
