@@ -256,7 +256,7 @@ add_action( 'woocommerce_order_status_completed', function ( $oid ) {
 } );
 add_action( 'ss_kd_intro', function ( $uid ) {
 	$sh = (int) get_option( 'ss_kd_sayhi' ); $u = get_userdata( $uid );
-	if ( ! $sh || ! $u || get_user_meta( $uid, 'ss_kd_intro', true ) || ! function_exists( 'WPF' ) ) return;
+	if ( ! $sh || ! $u || get_user_meta( $uid, 'ss_kd_intro', true ) || ! function_exists( 'WPF' ) || get_option( 'ss_forum_v4' ) ) return; /* 18.12 owner: «уберём Say hi» — no more auto-intros */
 	if ( preg_match( '/@example\.(com|org|net)$/i', $u->user_email ) ) return; /* test robots (persona «Lena», e2e) — 02.12.2026 */
 	/* 02.12.2026: spam sign-ups via /en/sell/ get wcfm_vendor at once → «Hi, I'm Twaz» topics. A creator counts only with a published product. */
 	$creator = in_array( 'wcfm_vendor', (array) $u->roles, true ) && count_user_posts( $uid, 'product', true ) > 0;
