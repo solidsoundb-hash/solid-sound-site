@@ -159,7 +159,7 @@ add_action( 'init', function () {
 
 /* 15.12 SEO/GEO: /llms.txt and /llms-full.txt for AI assistants (texts in llms.php, loaded only here).
    Cached by browsers/proxies for a day. Off: option ss_llms_off. */
-add_action( 'init', function () {
+add_action( 'wp_loaded', function () { /* 19.12: wp_loaded, not init — product/page permalinks for the automatic lists need the post types registered */
 	$p = (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? $_SERVER['REQUEST_URI'] : '', PHP_URL_PATH );
 	if ( '/llms.txt' !== $p && '/llms-full.txt' !== $p ) return;
 	if ( get_option( 'ss_llms_off' ) ) return;

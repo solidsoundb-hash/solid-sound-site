@@ -85,10 +85,11 @@ add_action( 'template_redirect', function () {
 		foreach ( ( function_exists( 'ss_vp_dict_langs' ) ? ss_vp_dict_langs() : array() ) as $l ) echo '<link rel="alternate" hreflang="' . esc_attr( 'ua' === $l ? 'uk' : $l ) . '" href="' . esc_url( $h . '/' . $l . '/studio-calculator/' ) . '">' . "\n";
 		echo '<link rel="alternate" hreflang="x-default" href="' . esc_url( $h . '/studio-calculator/' ) . '">' . "\n";
 	}, 2 );
+	if ( ! $vl && function_exists( 'ss_geo_ld' ) ) add_action( 'wp_head', function () { ss_geo_ld( 'calc', ss_geo_calc_faq() ); }, 3 ); /* 19.12 GEO: FAQPage */
 	add_action( 'wp_head', function () { echo '<style>' . ss_sc_css() . '</style>'; } );
 	if ( $vl ) ob_start( function ( $html ) use ( $vl ) { return ss_vp_tr_html( $html, $vl ); } );
 	get_header();
-	echo '<main id="page-content" class="l-main"><section class="l-section"><div class="l-section-h">' . ss_sc_html() . '</div></section></main>';
+	echo '<main id="page-content" class="l-main"><section class="l-section"><div class="l-section-h">' . ss_sc_html() . ( ! $vl && function_exists( 'ss_geo_calc_block' ) ? ss_geo_calc_block() : '' ) . '</div></section></main>'; /* 19.12 GEO: Quick answers, EN only */
 	get_footer();
 	exit;
 }, 1 );

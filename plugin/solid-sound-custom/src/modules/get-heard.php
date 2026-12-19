@@ -79,6 +79,16 @@ function ss_gh_submit() {
 	$go( 'sent', '1' );
 }
 
+/* 19.12 GEO: the page's questions in one place — the visible block and the FAQPage markup use the same text */
+function ss_gh_faq() {
+	return array(
+		array( 'Does it cost anything?', 'No. Submitting a set is free. Our paid services are optional and have no effect on who we recommend.' ),
+		array( 'Will I definitely get a gig?', 'No one can promise that. We pass on the sets we believe in, and the venue decides.' ),
+		array( 'How long until I hear back?', 'Usually within two weeks. If your set fits a specific venue, we ask you before sharing it.' ),
+		array( 'Who will hear my set?', 'First our sound engineer. Then, only if it fits, the managers of the venues we work with. We never publish your set or share your email.' ),
+	);
+}
+
 /* ---------- pages ---------- */
 add_action( 'template_redirect', function () {
 	$r = ss_gh_route();
@@ -96,6 +106,8 @@ add_action( 'template_redirect', function () {
 		$cl = ( function_exists( 'ss_vp_lang' ) && ss_vp_lang() && ss_vp_dict( ss_vp_lang() ) ) ? ss_vp_lang() : 'en'; /* 15.12: /de/get-heard/ is its own page */
 		echo '<link rel="canonical" href="' . esc_url( home_url( '/' . $cl . '/' . ( 'heard' === $r ? 'get-heard' : 'why-solid-sound' ) . '/' ) ) . '">' . "\n";
 		if ( ! ss_gh_live() ) echo '<meta name="robots" content="noindex,nofollow">' . "\n";
+		/* 19.12 GEO: FAQPage + free Service (offers price 0) — English page only */
+		if ( 'heard' === $r && 'en' === $cl && function_exists( 'ss_geo_ld' ) ) ss_geo_ld( 'get-heard', ss_gh_faq() );
 		echo '<style>' . ss_gh_css() . '</style>';
 	}, 1 );
 	get_header();
@@ -185,11 +197,9 @@ function ss_gh_html() {
 		. '<a class="card" href="' . esc_url( home_url( '/en/wiki/how-to-promote-yourself-as-a-dj/' ) ) . '"><span class="ic">' . ss_gh_icon( 'M5 21V4M5 4h11l-2 4 2 4H5' ) . '</span><b>How to start promoting yourself as a DJ</b><span>The first 90 days: your set, your press kit, your first gigs.</span><em>Read · 6 min →</em></a>'
 		. '<a class="card" href="' . esc_url( home_url( '/en/wiki/how-much-do-djs-get-paid/' ) ) . '"><span class="ic">' . ss_gh_icon( 'M17 7a6 6 0 1 0 0 10M4 10h9M4 14h9' ) . '</span><b>How much do DJs get paid?</b><span>Rough fees from bar gigs to festival stages, and what moves you up.</span><em>Read · 5 min →</em></a>'
 		. '<a class="card" href="' . esc_url( home_url( '/en/wiki/how-to-get-booked-as-a-dj/' ) ) . '"><span class="ic">' . ss_gh_icon( 'M3 5h18v14H3zM3 5l9 8 9-8' ) . '</span><b>How to get booked at clubs and festivals</b><span>Who books, when they book, and the message that actually gets answered.</span><em>Read · 6 min →</em></a></div>';
-	$o .= '<h3 class="sec">Questions</h3>'
-		. '<details open><summary>Does it cost anything?</summary><p>No. Submitting a set is free. Our paid services are optional and have no effect on who we recommend.</p></details>'
-		. '<details><summary>Will I definitely get a gig?</summary><p>No one can promise that. We pass on the sets we believe in, and the venue decides.</p></details>'
-		. '<details><summary>How long until I hear back?</summary><p>Usually within two weeks. If your set fits a specific venue, we ask you before sharing it.</p></details>'
-		. '<details><summary>Who will hear my set?</summary><p>First our sound engineer. Then, only if it fits, the managers of the venues we work with. We never publish your set or share your email.</p></details>'
+	$o .= '<h3 class="sec">Questions</h3>';
+	foreach ( ss_gh_faq() as $n => $q ) $o .= '<details' . ( $n ? '' : ' open' ) . '><summary>' . $q[0] . '</summary><p>' . $q[1] . '</p></details>';
+	$o .= ''
 		. '</div><script>(function(){var f=document.getElementById("ssgh-form");if(!f)return;var t=Date.now();f.addEventListener("submit",function(){f.el.value=Math.round((Date.now()-t)/1000)})})();</script>';
 	return $o;
 }

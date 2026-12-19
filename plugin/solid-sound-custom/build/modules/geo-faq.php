@@ -217,3 +217,50 @@ add_filter( 'the_content', function ( $c ) {
 	}
 	return $c . '<script type="application/ld+json">' . wp_json_encode( $ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>';
 }, 20 );
+
+/* 19.12 GEO («Задачи»: all lead magnets and services visible to AI): JSON-LD helpers.
+   ss_geo_ld( key, faq ) prints FAQPage (from the same array the page shows) and, for the free lead magnets, a Service with
+   a free Offer. Called from wp_head of the page (get-heard.php, studio-calc.php) or below for /free-demo-feedback/. */
+function ss_geo_services() {
+	$org = array( '@type' => 'Organization', 'name' => 'Solid Sound', 'url' => home_url( '/' ) );
+	return array(
+		'get-heard' => array( '@context' => 'https://schema.org', '@type' => 'Service', 'name' => 'Get your DJ set heard', 'serviceType' => 'DJ set review and introduction to club and festival managers',
+			'description' => 'Send your best DJ set or original track. A sound engineer listens to every submission, and the ones that stand out go to club and festival managers we work with. Free; no bookings are promised.',
+			'url' => home_url( '/en/get-heard/' ), 'provider' => $org, 'areaServed' => 'Worldwide', 'audience' => array( '@type' => 'Audience', 'audienceType' => 'DJs and electronic music producers' ),
+			'offers' => array( '@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'EUR', 'availability' => 'https://schema.org/InStock' ) ),
+		'free-demo-feedback' => array( '@context' => 'https://schema.org', '@type' => 'Service', 'name' => 'Free track feedback', 'serviceType' => 'Music production feedback (arrangement, mix, master)',
+			'description' => 'Send a link to your track, your email and genre; our engineers reply by email with honest notes on the arrangement, the mix and the master. Free, no payment and no obligation.',
+			'url' => home_url( '/en/free-demo-feedback/' ), 'provider' => $org, 'areaServed' => 'Worldwide', 'audience' => array( '@type' => 'Audience', 'audienceType' => 'Music producers and DJs' ),
+			'offers' => array( '@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'EUR', 'availability' => 'https://schema.org/InStock' ) ),
+	);
+}
+function ss_geo_ld( $key, $faq = array() ) {
+	if ( get_option( 'ss_geo_faq_off' ) ) return;
+	$f = JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE;
+	$sv = ss_geo_services();
+	if ( isset( $sv[ $key ] ) ) echo '<script type="application/ld+json">' . wp_json_encode( $sv[ $key ], $f ) . '</script>' . "\n";
+	if ( $faq ) {
+		$ld = array( '@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array() );
+		foreach ( $faq as $q ) $ld['mainEntity'][] = array( '@type' => 'Question', 'name' => html_entity_decode( wp_strip_all_tags( $q[0] ), ENT_QUOTES, 'UTF-8' ), 'acceptedAnswer' => array( '@type' => 'Answer', 'text' => html_entity_decode( wp_strip_all_tags( $q[1] ), ENT_QUOTES, 'UTF-8' ) ) );
+		echo '<script type="application/ld+json">' . wp_json_encode( $ld, $f ) . '</script>' . "\n";
+	}
+}
+/* /free-demo-feedback/ is a normal page: its FAQPage comes with the «Quick answers» block; here only the free Service */
+add_action( 'wp_head', function () { if ( 'free-demo-feedback' === ss_geo_faq_key() ) ss_geo_ld( 'free-demo-feedback' ); }, 20 );
+
+/* the studio calculator (virtual page, studio-calc.php): a short visible «Quick answers» block + FAQPage, English only.
+   Facts: the calculator page itself (50/50, reply in 24 h, no payment on request, WAV 24-bit + MP3 320, notes in the dashboard). */
+function ss_geo_calc_faq() {
+	return array(
+		array( 'How does the studio price calculator work?', 'Pick a service, the size of your project and any extras: the calculator shows the price, how many revisions are included and when it\'s ready. Send the request and Solid Sound replies within 24 hours to confirm the price and the date.' ),
+		array( 'Do I pay when I send the request?', 'No. Sending a request is free. We confirm the price and the date first; then you pay 50% to start and the second half only after you approve the result.' ),
+		array( 'What files do I get?', 'WAV 24-bit and MP3 320. While we work, you can leave notes on any second of every version in your client dashboard.' ),
+		array( 'Is there a discount for an album or EP?', 'Yes. Albums and EPs of 5 or more songs get 20% off mastering per song. All packages are on the <a href="https://solid-sound.net/en/services-prices/">Services & Prices</a> page.' ),
+	);
+}
+function ss_geo_calc_block() {
+	if ( get_option( 'ss_geo_faq_off' ) ) return '';
+	$h = '<section class="ss-geo" aria-labelledby="ss-geo-h"><h2 id="ss-geo-h">Quick answers</h2>';
+	foreach ( ss_geo_calc_faq() as $q ) $h .= '<details><summary>' . esc_html( $q[0] ) . '</summary><p>' . wp_kses( $q[1], array( 'a' => array( 'href' => array() ) ) ) . '</p></details>';
+	return $h . '</section><style>.ss-geo{max-width:860px;margin:40px auto 32px;padding:0 16px;font-size:15px;line-height:1.6}.ss-geo h2{font-size:clamp(20px,2.4vw,26px)!important;margin:0 0 10px!important}.ss-geo details{border-top:1px solid rgba(255,255,255,.12);padding:10px 0}.ss-geo details:last-child{border-bottom:1px solid rgba(255,255,255,.12)}.ss-geo summary{cursor:pointer;font-weight:600;list-style-position:inside}.ss-geo details p{margin:8px 0 0;opacity:.85}.ss-geo a{text-decoration:underline}</style>';
+}
