@@ -8,7 +8,7 @@
 const fs = require('fs'); const path = require('path');
 const BASE = process.env.BASE || 'https://solid-sound.net';
 const OUT = 'reports/optimize';
-const PAGES = (process.env.PAGES || '/en/,/en/all-products/,/en/product/__first__/,/en/cart/,/en/checkout/,/en/my-account/,/en/mixing-mastering/,/en/community/,/en/blog/,/en/about/').split(',');
+const PAGES = (process.env.PAGES || '/en/,/en/all-products/,/en/product/__first__/,/en/cart/,/en/checkout/,/en/my-account/,/en/mixing-mastering/,/en/community/,/en/wiki/how-much-does-mixing-and-mastering-cost/,/en/about/').split(',');
 const PAUSE = +process.env.PAUSE_MS || 6000;
 const DEV = [
   { key: 'pc', name: 'ПК 1366', viewport: { width: 1366, height: 900 }, isMobile: false, cpu: 1 },

@@ -9,6 +9,7 @@ on:
       live: { description: "живой разбор по сайту (только ночью)", type: boolean, default: false }
   schedule:
     - cron: "37 1 * * 4"   # Thursday 01:37 UTC (02:37 Paris) — night, one robot (lane.sh)
+    - cron: "37 1 23 12 *" # one-off: first live run in the night to Tue 23.12 («Задачи» 19.12) — delete this line after it ran
   push:
     branches: [main]
     paths: [".github/optimize.txt"]
