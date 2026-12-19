@@ -8,7 +8,7 @@
 //     владелец даст доступ (секреты GSC_KEY / BING_WMT_KEY; пока строка «нет доступа»).
 //  3. ИИ-сводка — tools/ai (Cloudflare), когда будет ключ; без ключа — список тревог по важности.
 // Отчёт: reports/seo/watch.md, память: reports/seo/watch-memory.json (сравнение с прошлой неделей).
-// Экзамен без сайта: node tools/seo/watch.js --exam (файлы tools/seo/watch-exam/*.html — три подложенные ошибки).
+// Запуск по сайту: node tools/seo/watch.js --live (без флага — только подсказка). Экзамен без сайта: node tools/seo/watch.js --exam (файлы tools/seo/watch-exam/*.html — три подложенные ошибки).
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -26,11 +26,11 @@ const PAGES = [
   { p: '/en/presets/' },
   { p: '/en/music/' },
   { p: '/en/services-prices/', faq: 10 },
-  { p: '/studio-calculator/' },
+  { p: '/studio-calculator/', faq: 4 },
   { p: '/en/free/', faq: 4 },
   { p: '/en/free-demo-feedback/', faq: 5 },
   { p: '/en/sell/', faq: 9 },
-  { p: '/en/get-heard/' },
+  { p: '/en/get-heard/', faq: 4 },
   { p: '/en/faq/', faq: 17 },
   { p: '/en/about/' },
   { p: '/en/wiki/' },
@@ -195,5 +195,10 @@ function exam() {
   process.exit(ok === cases.length ? 0 : 1);
 }
 
-if (require.main === module) { if (process.argv.includes("--exam")) exam(); else run().catch(e => { console.error(e); process.exit(1); }); }
+// 19.12 (Tester): it goes to the site ONLY with an explicit --live — a bare run just prints help (no accidental daytime crawl)
+if (require.main === module) {
+  if (process.argv.includes('--exam')) exam();
+  else if (process.argv.includes('--live')) run().catch(e => { console.error(e); process.exit(1); });
+  else { console.log('SEO-сторож: node tools/seo/watch.js --exam (без сайта) | --live (ходит по сайту, ~30 GET — только ночью, через lane)'); }
+}
 module.exports = { analyze };

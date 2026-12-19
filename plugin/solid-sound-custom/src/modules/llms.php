@@ -5,6 +5,11 @@
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 function ss_llms_text( $full = false ) {
+	/* 19.12 («Задачи»): products and wiki guides are listed automatically (published ones); the whole text is cached
+	   for a day (transient) — the file is fetched rarely, and never on a visitor's page. */
+	$ck = 'ss_llms_v2_' . ( $full ? 'full' : 'short' );
+	$c = get_transient( $ck );
+	if ( is_string( $c ) && $c ) return $c;
 	$s = <<<'TXT'
 # Solid Sound
 
@@ -18,33 +23,24 @@ Key facts:
 - Sell your sounds: free to list, non-exclusive, creators keep 75% of the net sale price for the first 12 months, then 50%.
 - Languages: English, German, French, Spanish, Italian, Portuguese, Ukrainian.
 
-## Start here
-- [Free track feedback](https://solid-sound.net/en/free-demo-feedback/): free pro notes on your track (arrangement, mix, master)
-- [Free downloads](https://solid-sound.net/en/free/): free Ableton templates, presets and samples
-- [Services & prices](https://solid-sound.net/en/services-prices/): mixing, mastering, remix, custom production — packages and prices
-- [Studio price calculator](https://solid-sound.net/studio-calculator/): price for your exact project
-- [Get heard](https://solid-sound.net/en/get-heard/): send your DJ set or track to be heard
+## Free for artists
+- [Get heard](https://solid-sound.net/en/get-heard/): for DJs and producers — send your best DJ set or track; a sound engineer listens to every one and passes the standouts to club and festival managers. Free, no bookings promised.
+- [Free track feedback](https://solid-sound.net/en/free-demo-feedback/): for producers with a finished or nearly finished track — honest notes on arrangement, mix and master by email. Free, no obligation.
+- [Free packs](https://solid-sound.net/en/free/): for beginners and producers — free Ableton templates, presets and samples by email (max 2 emails a month).
+
+## Studio services
+- [Services & prices](https://solid-sound.net/en/services-prices/): mixing, mastering, remix, remake, custom production, project rework, post production, release — packages and prices
+- [Studio price calculator](https://solid-sound.net/studio-calculator/): price, revisions and delivery date for your exact project
 
 ## Products
 - [All products](https://solid-sound.net/en/all-products/)
 - [Ableton Live templates](https://solid-sound.net/en/templates/): techno and dark techno project files
-- [Presets](https://solid-sound.net/en/presets/): Serum presets for melodic techno
-- [Music](https://solid-sound.net/en/music/): royalty-free music for video
-- [Pitch](https://solid-sound.net/product/pitch/), [Mutualism](https://solid-sound.net/product/mutualism/), [Intricate](https://solid-sound.net/product/intricate/), [Infinity](https://solid-sound.net/product/infinity/), [Kratos](https://solid-sound.net/product/kratos/), [Protos](https://solid-sound.net/product/protos/): techno / dark techno Ableton templates
-- [Melodic Techno Presets](https://solid-sound.net/product/melodic-techno-presets/): Serum preset pack
-- [Time Goes Fast — Documentary Piano](https://solid-sound.net/product/time-goes-fast-documentary-piano/): royalty-free piano track for video
+- [Presets](https://solid-sound.net/en/presets/): Serum presets
+- [Music](https://solid-sound.net/en/music/): music for video
+{{PRODUCTS}}
 
 ## Guides (wiki)
-- [How much does mixing and mastering cost](https://solid-sound.net/en/wiki/how-much-does-mixing-and-mastering-cost/)
-- [Mixing vs mastering](https://solid-sound.net/en/wiki/mixing-vs-mastering/)
-- [How loud should a techno master be](https://solid-sound.net/en/wiki/how-loud-should-techno-master-be/)
-- [Techno rumble kick in Ableton](https://solid-sound.net/en/wiki/techno-rumble-kick-ableton/)
-- [Why labels ignore your techno demo](https://solid-sound.net/en/wiki/why-labels-ignore-your-techno-demo/)
-- [Compression and sidechain explained](https://solid-sound.net/en/wiki/compression-sidechain-explained/)
-- [Reverb, width and depth](https://solid-sound.net/en/wiki/reverb-width-stereo-depth/)
-- [How to recreate any sound on a synth](https://solid-sound.net/en/wiki/how-to-recreate-a-sound-synth/)
-- [Ableton CPU overload and latency](https://solid-sound.net/en/wiki/ableton-cpu-latency-routing/)
-- [How to get booked as a DJ](https://solid-sound.net/en/wiki/how-to-get-booked-as-a-dj/)
+{{WIKI}}
 - [All guides](https://solid-sound.net/en/wiki/)
 
 ## For creators
@@ -62,8 +58,8 @@ Key facts:
 ## Optional
 - [Full version of this file](https://solid-sound.net/llms-full.txt): services, license and FAQ in detail
 TXT;
-	if ( ! $full ) return $s;
-	$s .= "\n\n" . <<<'TXT'
+	$s = str_replace( array( '{{PRODUCTS}}', '{{WIKI}}' ), array( ss_llms_products(), ss_llms_wiki() ), $s );
+	if ( $full ) $s .= "\n\n" . <<<'TXT'
 # Details
 
 ## Studio services (prices from, EUR; current prices on the services page)
@@ -95,5 +91,35 @@ TXT;
 - Payouts start once the payment setup for creators is live; creators are informed by email.
 - Creator perk: 20% off mixing and mastering.
 TXT;
+	set_transient( $ck, $s, DAY_IN_SECONDS );
 	return $s;
+}
+
+/* published products (English URLs only — /product/…, not the /pt/ copies), with their category and format */
+function ss_llms_products() {
+	$out = array();
+	foreach ( get_posts( array( 'post_type' => 'product', 'post_status' => 'publish', 'numberposts' => 200, 'orderby' => 'menu_order title', 'order' => 'ASC', 'suppress_filters' => true ) ) as $p ) {
+		$u = get_permalink( $p );
+		if ( ! preg_match( '#^https?://[^/]+/product/#', (string) $u ) ) continue;
+		$t = array();
+		foreach ( array( 'product_cat', 'product-format' ) as $tax ) {
+			$terms = taxonomy_exists( $tax ) ? get_the_terms( $p, $tax ) : false;
+			if ( $terms && ! is_wp_error( $terms ) ) foreach ( $terms as $x ) if ( ! in_array( strtolower( $x->name ), array( 'uncategorized', 'free' ), true ) ) $t[] = $x->name;
+		}
+		$t = array_values( array_unique( $t ) );
+		$out[] = '- [' . html_entity_decode( wp_strip_all_tags( $p->post_title ), ENT_QUOTES, 'UTF-8' ) . '](' . $u . ')' . ( $t ? ': ' . implode( ', ', array_slice( $t, 0, 4 ) ) : '' );
+	}
+	return implode( "\n", $out );
+}
+/* published English wiki guides: the children of the Solid Wiki page (/en/wiki/) */
+function ss_llms_wiki() {
+	$hub = get_page_by_path( 'wiki' );
+	if ( ! $hub ) return '';
+	$out = array();
+	foreach ( get_pages( array( 'child_of' => $hub->ID, 'post_status' => 'publish', 'sort_column' => 'post_title' ) ) as $p ) {
+		$u = get_permalink( $p );
+		if ( false === strpos( (string) $u, '/en/wiki/' ) ) continue;
+		$out[] = '- [' . html_entity_decode( wp_strip_all_tags( $p->post_title ), ENT_QUOTES, 'UTF-8' ) . '](' . $u . ')';
+	}
+	return implode( "\n", $out );
 }
