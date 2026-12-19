@@ -348,6 +348,7 @@
 4. Регистрация продюсеров на /sell/ работает (починил: грузим скрипт WCFM в modules/creator-apply.php). Робот e2e (tools/e2e-creator.js) регистрирует, но падал на открытии кабинета (ждал networkidle — уже заменил на domcontentloaded), потом всё удаляет.
 
 ## Сделано
+- 19.12 A «SEO» (GEO, задача владельца «все лид-магниты, услуги и продукты — для ИИ»): PR #23 выложен — llms.txt собирает товары и вики сам (кэш сутки, раздел Free for artists), Service 0 € + FAQPage на Get heard, Service на Free feedback, Quick answers + FAQPage на калькуляторе. Проверено вживую + снимки geo-calc-after. Сторож (watch.js) по сайту только с --live; включение — Тестировщик после паузы.
 - 19.12 A «SEO»: робот «SEO-сторож» — tools/seo/watch.js (20 страниц: код, title/descr, H1, canonical, hreflang, noindex, разметка; robots, карта, llms.txt, IndexNow; визиты из поиска/ИИ из stats-daily.json), экзамен --exam 4/4 без сайта, шаг в seo-weekly, ночь пн 02:37 UTC. Отчёт reports/seo/watch.md. Тренировка — Тестировщик. Search Console / Bing API — ждут доступа владельца (owner-tasks).
 
 - 19.12 · A Тестировщик · «Глаза» ИИ (`tools/ai/vision.js`) подключены к page-shot, creator-audit (≤10 снимков), buy-night (только снимки поломки/корзины, ≤5), persona (только плохие шаги, ≤25). Кэш снимков `actions/cache`, на сайт 0 запросов. Без ключей CF пишут «ИИ: пропущено» и работают как раньше. Починен YAML: `${{ }}` внутри `{ }` ломал page-shot.yml и ai-eyes.yml. Ждём секреты CF_ACCOUNT_ID/CF_API_TOKEN (owner-tasks), потом тест на wava-before/форуме.
