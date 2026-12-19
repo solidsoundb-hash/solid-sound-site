@@ -1,0 +1,14 @@
+[
+ {
+  "at": "2026-12-19 08:16 UTC",
+  "open": 45,
+  "once": 24,
+  "printKB": 0.6,
+  "unusedKB": null,
+  "pages": 0,
+  "deadPhp": 3,
+  "deadJs": 0,
+  "css": 42,
+  "buildKB": 4775
+ }
+]

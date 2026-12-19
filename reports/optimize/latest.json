@@ -1,0 +1,65 @@
+{
+ "now": {
+  "at": "2026-12-19 08:16 UTC",
+  "open": 45,
+  "once": 24,
+  "printKB": 0.6,
+  "unusedKB": null,
+  "pages": 0,
+  "deadPhp": 3,
+  "deadJs": 0,
+  "css": 42,
+  "buildKB": 4775
+ },
+ "top": [
+  {
+   "kind": "Сервер: по таймеру на запросе посетителя",
+   "gain": "запись в базу ×1, обход папки ×1, чтение файла / проверка файла ×3",
+   "score": 42,
+   "where": "plugin/solid-sound-custom/src/modules/light-load.php:159 (init)",
+   "todo": "по таймеру: раз в сутки/час один посетитель ждёт эту работу — перенести в WP-Cron ночью или удалить, если диагностика больше не нужна"
+  },
+  {
+   "kind": "setInterval",
+   "gain": "7 мест",
+   "score": 21,
+   "where": "см. раздел «Код» ниже",
+   "todo": "заменить на MutationObserver + requestAnimationFrame (правило проекта)"
+  },
+  {
+   "kind": "Старые одноразовые миграции",
+   "gain": "24 шт., 38 КБ PHP на каждом запросе",
+   "score": 18.89306640625,
+   "where": "plugin/solid-sound-custom/src/modules/prof.php:13, plugin/solid-sound-custom/src/modules/user-audit.php:12, plugin/solid-sound-custom/src/modules/dl-private.php:42, plugin/solid-sound-custom/src/modules/speed-diet.php:15, plugin/solid-sound-custom/src/modules/speed-opts.php:15 …",
+   "todo": "после проверки флага в базе — убрать из сборки (оставить только откат, если нужен)"
+  },
+  {
+   "kind": "Мёртвые модули",
+   "gain": "4 файлов",
+   "score": 16,
+   "where": "см. раздел «Код» ниже",
+   "todo": "удалить из src и сборки"
+  },
+  {
+   "kind": "Выключено навсегда",
+   "gain": "4.9 КБ кода",
+   "score": 6,
+   "where": "plugin/solid-sound-custom/src/custom.php:4379",
+   "todo": "удалить блок из src (функция отключена «return;»)"
+  },
+  {
+   "kind": "Мёртвые CSS-классы",
+   "gain": "42 классов",
+   "score": 4.2,
+   "where": "см. раздел «Код» ниже",
+   "todo": "проверить, что чужой код их не ставит, и убрать правила"
+  },
+  {
+   "kind": "Вставка в каждую страницу",
+   "gain": "~0.6 КБ HTML",
+   "score": 0.6259765625,
+   "where": "plugin/solid-sound-custom/src/custom.php:758 (wp_head)",
+   "todo": "печатать только на нужных страницах или вынести в файл с кешем"
+  }
+ ]
+}
