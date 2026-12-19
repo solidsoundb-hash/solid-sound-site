@@ -46,6 +46,11 @@ jobs:
               head -n 8 reports/authors/placements.md | tail -n 5 | grep -v '^$' | head -n 3
               grep '^| \[' reports/authors/placements.md | grep '❌'
             fi
+            # 19.12: weekly Optimizer (tools/optimize/optimize.js) — one line while the report is fresh (≤ 8 days)
+            if [ -f reports/optimize/digest.txt ]; then
+              d=$(cut -c1-10 reports/optimize/digest.txt); age=$(( ( $(date -u +%s) - $(date -u -d "$d" +%s 2>/dev/null || echo 0) ) / 86400 ))
+              if [ "$age" -le 8 ]; then echo; cut -c12- reports/optimize/digest.txt; echo "Подробно: reports/optimize/latest.md"; fi
+            fi
           } > reports/daily-digest.md
           cat reports/daily-digest.md
       - name: Save

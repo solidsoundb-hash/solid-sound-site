@@ -1,0 +1,57 @@
+# OPTIMIZER (owner via «Задачи» 19.12, role «Тестировщик»): dead code + ways to make the site lighter — report only,
+# nothing on the site changes. Static part (repo, 0 requests to the site) + live part (~10 pages × PC + A31, Chrome
+# Coverage, 6 s pause, stops on 508/429/503). Weekly, Thursday night, through the site lane (one robot at a time).
+# Manual: a line «date» (static only) or «date live» in .github/optimize.txt. Report: reports/optimize/latest.md.
+name: Optimizer
+on:
+  workflow_dispatch:
+    inputs:
+      live: { description: "живой разбор по сайту (только ночью)", type: boolean, default: false }
+  schedule:
+    - cron: "37 1 * * 4"   # Thursday 01:37 UTC (02:37 Paris) — night, one robot (lane.sh)
+  push:
+    branches: [main]
+    paths: [".github/optimize.txt"]
+permissions:
+  contents: write
+  actions: write   # night-only gate in lane.sh cancels late scheduled runs
+concurrency: { group: optimize, cancel-in-progress: false }
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Site lane (09.12 owner — one robot at a time, only while the site is healthy; .github/scripts/lane.sh)
+        if: github.event_name == 'schedule'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh api repos/${{ github.repository }}/contents/.github/scripts/lane.sh -H 'Accept: application/vnd.github.raw' > "$RUNNER_TEMP/lane.sh" && bash "$RUNNER_TEMP/lane.sh"
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i --no-save playwright@1.49.1
+      - name: Optimize
+        env:
+          PW_CHANNEL: chrome
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: |
+          L=""
+          [ "${{ github.event_name }}" = "schedule" ] && L="--live"
+          [ "${{ github.event.inputs.live }}" = "true" ] && L="--live"
+          if [ "${{ github.event_name }}" = "push" ] && tail -n 1 .github/optimize.txt | grep -qw live; then L="--live"; fi
+          # live part only at night (22:00–06:00 UTC): the hosting has 100 CPU-min a day
+          H=$(date -u +%H); if [ -n "$L" ] && [ "$H" -ge 6 ] && [ "$H" -lt 22 ]; then echo "⏸ днём живой разбор не запускаю — только статический"; L=""; fi
+          node tools/optimize/optimize.js $L > out.md
+          cat out.md >> $GITHUB_STEP_SUMMARY
+      - name: Site still answers (rule «проверяй после себя»)
+        if: always()
+        run: |
+          for u in /en/ /en/all-products/ /en/cart/ /en/my-account/ /robots.txt; do
+            echo "$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 https://solid-sound.net$u) $u"
+          done | tee -a $GITHUB_STEP_SUMMARY
+      - name: Save
+        if: always()
+        run: |
+          BOT_NAME=optimizer bash .github/save.sh "optimizer $(date -u +%FT%TZ)" reports/optimize
