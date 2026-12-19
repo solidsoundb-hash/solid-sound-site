@@ -78,7 +78,7 @@ function ss_gh_submit() {
 		. ( $d['ss_mgr_ok']
 			? "Your set has been added to our artist list, which is reviewed by the club and festival managers and bookers we work with. If one of them is interested, we'll get in touch with you.\n\n"
 			: "We'd like to add your set to our artist list, which is reviewed by the club and festival managers and bookers we work with. Just reply \"yes\" and we'll add it.\n\n" )
-		. "Best of luck, and thanks for trusting us!\nGrenor — Solid Sound\nsolid-sound.net";
+		. "Best of luck, and thanks for trusting us!\nThe Solid Sound team\nsolid-sound.net";
 	wp_mail( $email, 'Thanks for your submission — your set is on our list 🎧', $hi, array( 'Reply-To: ' . get_option( 'admin_email' ) ) ); /* «reply yes» reaches the owner */
 	$go( 'sent', '1' );
 }

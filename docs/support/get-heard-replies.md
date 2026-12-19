@@ -79,7 +79,7 @@ Subject: Thanks for your submission — your set is on our list 🎧
 > Your {{set / track}} has been added to our artist list, which is reviewed by the club and festival managers and bookers we work with. If one of them is interested, we'll get in touch with you.
 >
 > Best of luck, and thanks for trusting us!
-> Grenor — Solid Sound
+> The Solid Sound team
 > solid-sound.net
 
 **Если галочки нет (и для трёх старых заявок):**
