@@ -166,7 +166,7 @@ function ss_wiki_t( $s ) {
 		'Mixing & Mastering' => 'Зведення і мастеринг', 'Balance, EQ, compression, loudness — and when to ask an engineer.' => 'Баланс, еквалайзер, компресія, гучність — і коли звернутися до інженера.',
 		'Recording & Gear' => 'Запис і обладнання', 'Record clean vocals at home: interface, cables, headphones, mic technique.' => 'Чистий вокал удома: інтерфейс, кабелі, навушники, робота з мікрофоном.',
 		'Promotion & DJ Gigs' => 'Просування і DJ-виступи', 'Get heard: labels, demos, gigs and what DJs get paid.' => 'Як вас почують: лейбли, демо, виступи і гонорари діджеїв.',
-		'min read' => 'хв читання', 'Read →' => 'Читати →', 'New' => 'Нове', 'Start here for producers' => 'Почніть звідси, продюсерам',
+		'min read' => 'хв читання', 'min' => 'хв', 'Read →' => 'Читати →', 'New' => 'Нове', 'Start here for producers' => 'Почніть звідси, продюсерам',
 		'Set up Ableton' => 'Налаштувати Ableton', 'Kick & bass' => 'Бочка і бас', 'Compression' => 'Компресія', 'Master loudness' => 'Гучність мастера',
 		'Search the wiki: latency, LUFS, vocals…' => 'Пошук у вікі: затримка, LUFS, вокал…', 'Search the wiki' => 'Пошук у вікі', 'No article yet — ' => 'Статті ще немає — ',
 		'ask in the forum →' => 'запитайте на форумі →', 'New in the wiki' => 'Нове у вікі', 'Related articles' => 'Схожі статті', 'All wiki articles →' => 'Усі статті вікі →',
@@ -192,11 +192,33 @@ function ss_wiki_topic_of( $id, $title, $slug ) {
 	foreach ( array( 'mixing', 'recording', 'promotion', 'producers' ) as $k ) if ( preg_match( $T[ $k ][3], $h ) ) return $k;
 	return 'producers';
 }
+/* 22.12 Copywriter (docs/copy/wiki-cards-short.md): short card title ≤ 40 and one-line description ≤ 55 for the wiki lists.
+   slug (EN page) => [title EN, description EN, title UA, description UA]. Article H1/title/SEO stay as they are. */
+function ss_wiki_short() {
+	return array(
+		'ableton-cpu-latency-routing' => array( 'CPU overload and latency: 9 fixes', 'Stop crackles and CPU spikes in Ableton.', 'Перевантаження CPU і затримка: 9 рішень', 'Без тріску і стрибків процесора в Ableton.' ),
+		'techno-rumble-kick-ableton' => array( 'Techno rumble kick in Ableton', 'A deep rumble with stock devices, in 6 steps.', 'Румбл-бочка для техно в Ableton', 'Глибокий румбл на штатних пристроях за 6 кроків.' ),
+		'compression-sidechain-explained' => array( 'Compression and sidechain explained', 'Attack, release, ratio, and kick vs bass.', 'Компресія і сайдчейн простими словами', 'Атака, відновлення, ratio і бочка проти баса.' ),
+		'how-loud-should-techno-master-be' => array( 'How loud should a techno master be?', '−14 LUFS for streaming, −9 to −6 for the club.', 'Якою гучною має бути техно-мастер?', '−14 LUFS для стримінгу, від −9 до −6 для клубу.' ),
+		'how-to-recreate-a-sound-synth' => array( 'Recreate any sound on a synth', '5 steps from reference to patch, Serum or Ableton.', 'Як відтворити будь-який звук на синті', '5 кроків від референсу до пресета: Serum чи Ableton.' ),
+		'reverb-width-stereo-depth' => array( 'Reverb, width and depth', 'Place sounds front to back and left to right.', 'Реверб, ширина і глибина', 'Розставте звуки вперед-назад і вліво-вправо.' ),
+		'how-much-does-mixing-and-mastering-cost' => array( 'Mixing and mastering prices in 2026', 'Real prices per song and what each tier gets you.', 'Ціни на зведення і мастеринг у 2026', 'Реальні ціни за трек і що дає кожен рівень.' ),
+		'mixing-vs-mastering' => array( 'Mixing vs mastering: which do you need?', 'What each step fixes and what to send.', 'Зведення чи мастеринг: що вам потрібно?', 'Що виправляє кожен етап і що надсилати.' ),
+		'audio-interface-for-vocals' => array( 'Audio interface for vocals', 'Gain, 48V and latency: set it up once, right.', 'Аудіоінтерфейс для запису вокалу', 'Гейн, 48V і затримка: налаштуйте раз і правильно.' ),
+		'balanced-vs-unbalanced-cables' => array( 'Balanced vs unbalanced cables', 'XLR, TRS or TS: what goes where, and no hum.', 'Балансні і небалансні кабелі', 'XLR, TRS чи TS: що куди і як прибрати фон.' ),
+		'closed-back-headphones-for-recording' => array( 'Closed-back headphones for vocals', 'Stop bleed: models, fit, levels, click track.', 'Закриті навушники для запису вокалу', 'Без протікання: моделі, посадка, рівні, клік.' ),
+		'record-clean-vocals-at-home' => array( 'Record clean vocals at home', '6 free steps, no vocal booth.', 'Чистий вокал удома', '6 безкоштовних кроків без вокальної кабіни.' ),
+		'how-much-do-djs-get-paid' => array( 'How much DJs get paid', 'Fees from bar gigs to festivals, and what moves you up.', 'Скільки заробляють діджеї', 'Гонорари від бару до фестивалю і що піднімає ціну.' ),
+		'how-to-promote-yourself-as-a-dj' => array( 'Promote yourself as a DJ: 90 days', 'One set, one press kit, your first gigs.', 'Просування діджея: перші 90 днів', 'Один сет, один прес-кит, перші виступи.' ),
+		'how-to-get-booked-as-a-dj' => array( 'Get booked at clubs and festivals', 'Who books, when to write, and a message that works.', 'Як потрапити в лайнап клубу', 'Хто бронює, коли писати і лист, на який відповідають.' ),
+		'why-labels-ignore-your-techno-demo' => array( 'Why labels ignore your demo', '3 mistakes, an email template and a checklist.', 'Чому лейбли ігнорують ваше демо', '3 помилки, шаблон листа і чек-лист.' ),
+	);
+}
 function ss_wiki_auto( $hub ) {
-	$key = 'ss_wiki_hub_' . (int) $hub;
+	$key = 'ss_wiki_hub2_' . (int) $hub; /* 22.12: short titles */
 	$c = get_transient( $key );
 	if ( is_array( $c ) ) return $c;
-	$C = ss_wiki_cards();
+	$C = ss_wiki_cards(); $SH = ss_wiki_short();
 	$by = array_fill_keys( array_keys( ss_wiki_topics() ), array() );
 	foreach ( get_pages( array( 'parent' => (int) $hub, 'post_status' => 'publish', 'sort_column' => 'menu_order,post_date', 'sort_order' => 'ASC' ) ) as $p ) {
 		$slug = $p->post_name; $title = get_the_title( $p );
@@ -204,14 +226,17 @@ function ss_wiki_auto( $hub ) {
 		$txt = trim( preg_replace( '/\s+/u', ' ', wp_strip_all_tags( strip_shortcodes( $p->post_excerpt ? $p->post_excerpt : $p->post_content ) ) ) );
 		$sum = $k && $k[1] ? $k[1] : ( $p->post_excerpt ? wp_trim_words( $txt, 18, '…' ) : '' );
 		$min = $k && $k[2] ? (int) $k[2] : max( 2, (int) round( str_word_count( wp_strip_all_tags( $p->post_content ) ) / 220 ) );
-		$by[ ss_wiki_topic_of( $p->ID, $title, $slug ) ][] = array( 'u' => get_permalink( $p ), 't' => $title, 's' => $sum, 'm' => $min, 'i' => $k ? $k[0] : ss_wiki_pick( '', $title ),
+		$topic = ss_wiki_topic_of( $p->ID, $title, $slug );
+		$en = function_exists( 'pll_get_post' ) ? (int) pll_get_post( $p->ID, 'en' ) : 0; $eslug = $en ? (string) get_post_field( 'post_name', $en ) : $slug;
+		if ( isset( $SH[ $eslug ] ) ) { $u = ss_wiki_uk(); $title = $SH[ $eslug ][ $u ? 2 : 0 ]; $sum = $SH[ $eslug ][ $u ? 3 : 1 ]; }
+		$by[ $topic ][] = array( 'u' => get_permalink( $p ), 't' => $title, 's' => $sum, 'm' => $min, 'i' => $k ? $k[0] : ss_wiki_pick( '', $title ),
 			'st' => $k ? (int) $k[3] : 0, 'new' => ( time() - strtotime( $p->post_date_gmt . ' UTC' ) ) < 14 * DAY_IN_SECONDS );
 	}
 	set_transient( $key, $by, 12 * HOUR_IN_SECONDS );
 	return $by;
 }
 add_action( 'save_post_page', function ( $id, $post ) {
-	foreach ( array( $id, (int) $post->post_parent ) as $h ) if ( $h ) delete_transient( 'ss_wiki_hub_' . $h );
+	foreach ( array( $id, (int) $post->post_parent ) as $h ) if ( $h ) delete_transient( 'ss_wiki_hub2_' . $h );
 }, 10, 2 );
 function ss_wiki_auto_html( $html ) {
 	if ( isset( $_GET['ss_wiki_auto'] ) && '0' === $_GET['ss_wiki_auto'] ) return $html;
@@ -232,7 +257,7 @@ function ss_wiki_auto_html( $html ) {
 		$cards = '';
 		foreach ( $items as $it ) {
 			$cards .= '<a class="card wc t-' . $k . '" href="' . esc_url( $it['u'] ) . '" data-step="' . (int) $it['st'] . '"><span class="wcv"><span class="wi">' . ss_wiki_icon( $it['i'] ) . '</span></span><b>' . esc_html( $it['t'] ) . ( $it['new'] ? ' <em class="wn">' . ss_wiki_t( 'New' ) . '</em>' : '' ) . '</b>'
-				. ( $it['s'] ? '<span class="ws">' . esc_html( $it['s'] ) . '</span>' : '' ) . '<span class="wm">' . (int) $it['m'] . ' ' . ss_wiki_t( 'min read' ) . ' · ' . ss_wiki_t( 'Read →' ) . '</span></a>';
+				. ( $it['s'] ? '<span class="ws">' . esc_html( $it['s'] ) . '</span>' : '' ) . '<span class="wm">' . (int) $it['m'] . ' ' . ss_wiki_t( 'min' ) . '</span></a>'; /* 22.12 mock: «N min», no «Read →» */
 		}
 		$nav .= '<a href="#' . $k . '">' . esc_html( $t[0] ) . '</a>';
 		$sec .= '<section id="' . $k . '"><div class="sh"><span class="ic">' . ss_wiki_icon( $t[1] ) . '</span><h2>' . esc_html( $t[0] ) . '</h2></div><p class="cd">' . esc_html( $t[2] ) . '</p>'
