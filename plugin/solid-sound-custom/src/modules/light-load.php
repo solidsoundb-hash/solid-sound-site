@@ -66,6 +66,8 @@ add_filter( 'heartbeat_settings', function ( $s ) {
 add_filter( 'robots_txt', function ( $txt, $public ) {
 	if ( ! ss_light_on() || ! $public || false !== strpos( (string) $txt, 'AhrefsBot' ) ) return $txt;
 	$bad = array( 'AhrefsBot', 'SemrushBot', 'MJ12bot', 'DotBot', 'PetalBot', 'Bytespider', 'BLEXBot', 'DataForSeoBot', 'serpstatbot', 'SeekportBot', 'Barkrowler', 'MegaIndex', 'AwarioBot', 'ImagesiftBot' );
+	/* 22.12 (mem.log: 1 238 crawler hits on forum member profiles in 3 days, ~180 MB of PHP each) — member pages are not for search */
+	$txt = preg_replace( '/(User-agent:\s*\*\s*\n)/i', "$1Disallow: /participant/\nDisallow: /participants/\nDisallow: /*/participant/\nDisallow: /*/participants/\n", (string) $txt, 1 );
 	$out = "\n# Solid Sound: SEO-tool crawlers load the server and bring no visitors\n";
 	foreach ( $bad as $b ) $out .= "User-agent: {$b}\nDisallow: /\n\n";
 	/* AI assistants: welcome (visibility in AI search), only slower; their own group must repeat the «*» rules */
@@ -79,7 +81,7 @@ add_filter( 'robots_txt', function ( $txt, $public ) {
    were fine. Once, robots.txt is written as a plain file in the site root from the same rules (WordPress + the filter above),
    so the web server sends it without PHP. Rebuilt when SS_ROBOTS_VER changes; delete the file (or option ss_light_off)
    to go back to the WordPress one. A robots.txt that someone else put there is never overwritten. */
-const SS_ROBOTS_VER = 1;
+const SS_ROBOTS_VER = 2; /* 22.12: forum member pages closed */
 add_action( 'init', function () {
 	if ( ! ss_light_on() || (int) ss_ll( 'robots' ) >= SS_ROBOTS_VER || (int) ss_ll( 'robots_try' ) > time() || ! get_option( 'blog_public' ) ) return;
 	ss_ll( 'robots_try', time() + DAY_IN_SECONDS );

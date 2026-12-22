@@ -13,6 +13,13 @@ if ( get_option( 'ss_memlog_off' ) ) return;
 
 $GLOBALS['ss_ml_t0'] = isset( $_SERVER['REQUEST_TIME_FLOAT'] ) ? (float) $_SERVER['REQUEST_TIME_FLOAT'] : microtime( true );
 
+/* 22.12 (from dev/mem-log): the Action Scheduler job running in this request — WooCommerce background work runs inside one
+   cron/ajax request, so «cron» alone does not say which job ate the memory */
+add_action( 'action_scheduler_begin_execute', function ( $id ) {
+	if ( ! class_exists( 'ActionScheduler' ) ) return;
+	try { $a = ActionScheduler::store()->fetch_action( $id ); if ( $a ) $GLOBALS['ss_ml_as'][] = $a->get_hook(); } catch ( \Throwable $e ) {} // phpcs:ignore
+} );
+
 /* cron: remember which hooks were due (only in a cron request — cheap there) */
 add_action( 'init', function () {
 	if ( ! wp_doing_cron() || ! function_exists( 'wp_get_ready_cron_jobs' ) ) return;
@@ -33,7 +40,9 @@ register_shutdown_function( function () {
 	$line = gmdate( 'Y-m-d H:i:s' ) . sprintf( ' %dMB %.1fs ', $peak, $sec ) . $type . ' ' . ( isset( $_SERVER['REQUEST_METHOD'] ) ? $_SERVER['REQUEST_METHOD'] : '-' ) . ' ' . substr( $uri, 0, 160 )
 		. ( $act ? ' action=' . substr( $act, 0, 60 ) : '' )
 		. ( ! empty( $GLOBALS['ss_ml_cron'] ) ? ' cron=' . substr( implode( ',', $GLOBALS['ss_ml_cron'] ), 0, 300 ) : '' )
+		. ( ! empty( $GLOBALS['ss_ml_as'] ) ? ' as=' . substr( implode( ',', array_unique( $GLOBALS['ss_ml_as'] ) ), 0, 200 ) : '' )
 		. ( $fatal ? ' FATAL=' . substr( preg_replace( '/\s+/', ' ', $err['message'] ), 0, 200 ) . ' @' . basename( $err['file'] ) . ':' . $err['line'] : '' )
+		. ' ua=' . substr( preg_replace( '/[^\w\/.;:() +-]/', '', (string) ( $_SERVER['HTTP_USER_AGENT'] ?? '-' ) ), 0, 70 ) /* 22.12: which crawler — no IP stored */
 		. ' limit=' . ini_get( 'memory_limit' ) . "\n";
 	$up = function_exists( 'wp_upload_dir' ) ? wp_upload_dir( null, false ) : null;
 	$dir = ( $up && ! empty( $up['basedir'] ) ? $up['basedir'] : WP_CONTENT_DIR . '/uploads' ) . '/ss-logs';
@@ -42,4 +51,7 @@ register_shutdown_function( function () {
 	$f = $dir . '/mem.log';
 	if ( @filesize( $f ) > 1048576 ) { $old = @file_get_contents( $f ); @file_put_contents( $f, substr( $old, (int) ( strlen( $old ) / 2 ) ) ); }
 	@file_put_contents( $f, $line, FILE_APPEND | LOCK_EX );
+	/* 22.12: the last 40 lines also in option ss_memlog_tail — read with MCP wp_get_option, no FTP. Skipped after a fatal
+	   (no memory left for a DB write) — those stay in the file. */
+	if ( ! $fatal ) { try { $t = (array) get_option( 'ss_memlog_tail', array() ); $t[] = rtrim( $line ); update_option( 'ss_memlog_tail', array_slice( $t, -40 ), false ); } catch ( \Throwable $e ) {} } // phpcs:ignore
 } );
