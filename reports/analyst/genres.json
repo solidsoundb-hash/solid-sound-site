@@ -1,5 +1,5 @@
 {
- "date": "2026-12-16",
+ "date": "2026-12-22",
  "shops": [
   {
    "name": "Scraps Audio",
@@ -125,7 +125,7 @@
   },
   {
    "name": "Cymatics",
-   "catalog": 494,
+   "catalog": 491,
    "focus": 6,
    "fresh": [
     {
@@ -165,13 +165,7 @@
     }
    ],
    "top": [],
-   "newSince": [
-    "Notorious for Xfer Serum (G House)",
-    "Neutron for Xfer Serum (Techno)",
-    "Genesis for Xfer Serum (Bass House)",
-    "Gecko for Xfer Serum (Future House)",
-    "Eclipse for Xfer Serum (Progressive House)"
-   ]
+   "newSince": []
   },
   {
    "name": "Zenhiser",
@@ -191,13 +185,6 @@
      "g": "tech house",
      "tpl": false,
      "d": "2026-12-03"
-    },
-    {
-     "t": "PsyTechno",
-     "p": 60,
-     "g": "techno",
-     "tpl": false,
-     "d": "2026-11-17"
     }
    ],
    "top": [
@@ -321,248 +308,11 @@
      "tpl": false
     }
    ],
-   "newSince": [
-    "Legacy Machines II - Mids & High Tones"
-   ]
+   "newSince": []
   },
   {
    "name": "Black Octopus",
-   "catalog": 299,
-   "focus": 77,
-   "fresh": [
-    {
-     "t": "RS – Substance Techno",
-     "p": 33.95,
-     "g": "techno",
-     "tpl": false,
-     "d": ""
-    },
-    {
-     "t": "SSL Smash & Thrash Bundle",
-     "p": 40,
-     "g": "house",
-     "tpl": false,
-     "d": ""
-    },
-    {
-     "t": "SSL Greatest Hits Bundle",
-     "p": 49,
-     "g": "techno",
-     "tpl": false,
-     "d": ""
-    },
-    {
-     "t": "Eventide Anthology 27",
-     "p": 649,
-     "g": "techno",
-     "tpl": false,
-     "d": ""
-    },
-    {
-     "t": "GForce Oberheim Matrix-12",
-     "p": 83.99,
-     "g": "techno",
-     "tpl": false,
-     "d": ""
-    },
-    {
-     "t": "Mainstage Techno Presets for Serum 2",
-     "p": 17.48,
-     "g": "techno",
-     "tpl": false,
-     "d": ""
-    },
-    {
-     "t": "Baby Audio SubCulture",
-     "p": 129,
-     "g": "techno",
-     "tpl": false,
-     "d": ""
-    },
-    {
-     "t": "House Pop Vocals by Robbie Hutton",
-     "p": 17.48,
-     "g": "house",
-     "tpl": false,
-     "d": ""
-    },
-    {
-     "t": "Nightcall – Festival Deep House for Serum 2",
-     "p": 17.48,
-     "g": "deep house",
-     "tpl": false,
-     "d": ""
-    },
-    {
-     "t": "Deep House for Serum 2",
-     "p": 14.97,
-     "g": "deep house",
-     "tpl": false,
-     "d": ""
-    },
-    {
-     "t": "Indian Bamboo Flute Vol 2 by KV Balakrishnan",
-     "p": 19.98,
-     "g": "organic house",
-     "tpl": false,
-     "d": ""
-    },
-    {
-     "t": "RS – Ambient House Tools",
-     "p": 11.47,
-     "g": "house",
-     "tpl": false,
-     "d": ""
-    }
-   ],
-   "top": [
-    {
-     "r": 12,
-     "t": "Magnetic Mag x Black Octopus Sound – Elements of House – FREE PACK",
-     "p": 0,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 14,
-     "t": "Free Indian Instrument Samples",
-     "p": 0,
-     "g": "deep house",
-     "tpl": false
-    },
-    {
-     "r": 27,
-     "t": "Black Octopus Mega Vocal Bundle",
-     "p": 249,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 29,
-     "t": "Leviathan 5 – LEAKED Samples & Serum2 Presets",
-     "p": 0,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 35,
-     "t": "Vocal Atmospheres by Cory Friesenhan",
-     "p": 14.97,
-     "g": "deep house",
-     "tpl": false
-    },
-    {
-     "r": 41,
-     "t": "Deep India",
-     "p": 22.47,
-     "g": "deep house",
-     "tpl": false
-    },
-    {
-     "r": 43,
-     "t": "Tribal & African Percussion",
-     "p": 14.95,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 44,
-     "t": "Delicious House Drums & Loops by Bound to Divide",
-     "p": 9.97,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 57,
-     "t": "Ilkay Sencan’s Secret LAB Vol.1",
-     "p": 17.48,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 59,
-     "t": "Basement Freaks Funk Legends",
-     "p": 17.48,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 66,
-     "t": "Zara Taylor In Pieces – Vocal Samples",
-     "p": 24.98,
-     "g": "progressive house",
-     "tpl": false
-    },
-    {
-     "r": 72,
-     "t": "Crisp Melodic Techno by Imaginate Sound",
-     "p": 17.48,
-     "g": "melodic techno",
-     "tpl": false
-    },
-    {
-     "r": 73,
-     "t": "Just Organic Shakers",
-     "p": 8.97,
-     "g": "deep house",
-     "tpl": false
-    },
-    {
-     "r": 77,
-     "t": "Complete World Percussion",
-     "p": 317.49,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 81,
-     "t": "Warm Melodic House by Bound To Divide",
-     "p": 9.97,
-     "g": "melodic house",
-     "tpl": false
-    },
-    {
-     "r": 83,
-     "t": "Blackwarp – Bass House Vol 1",
-     "p": 19.98,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 84,
-     "t": "Aftershock Tech House by Blackwarp",
-     "p": 17.48,
-     "g": "tech house",
-     "tpl": false
-    },
-    {
-     "r": 96,
-     "t": "Bigroom Rave Techno Vol 1",
-     "p": 17.48,
-     "g": "techno",
-     "tpl": false
-    },
-    {
-     "r": 97,
-     "t": "Enchanted Thailand & Burma by David Starfire",
-     "p": 19.98,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 99,
-     "t": "Basement Freaks & Concord Audio Presents – New York Flash",
-     "p": 18.48,
-     "g": "house",
-     "tpl": false
-    }
-   ],
-   "newSince": [
-    "RS – Substance Techno",
-    "SSL Smash & Thrash Bundle",
-    "SSL Greatest Hits Bundle",
-    "Top Loops Mega Bundle"
-   ]
+   "error": "сайт ограничил доступ (не обходим)"
   },
   {
    "name": "ADSR Sounds",
@@ -570,531 +320,7 @@
   },
   {
    "name": "Sample Tools by Cr2",
-   "catalog": 136,
-   "focus": 51,
-   "fresh": [
-    {
-     "t": "DARK DRILL",
-     "p": 19.99,
-     "g": "house",
-     "tpl": false,
-     "d": ""
-    },
-    {
-     "t": "ECHOES | Full Pack",
-     "p": 19.99,
-     "g": "house",
-     "tpl": false,
-     "d": ""
-    },
-    {
-     "t": "ECHOES: Melodic Deep House",
-     "p": 19.99,
-     "g": "deep house",
-     "tpl": false,
-     "d": ""
-    },
-    {
-     "t": "Dub Tech House | Full Pack",
-     "p": 19.99,
-     "g": "tech house",
-     "tpl": false,
-     "d": ""
-    },
-    {
-     "t": "Dub Tech House",
-     "p": 15.99,
-     "g": "tech house",
-     "tpl": false,
-     "d": ""
-    },
-    {
-     "t": "Tech House & Rave Tools | Full Collection",
-     "p": 19.99,
-     "g": "tech house",
-     "tpl": false,
-     "d": ""
-    },
-    {
-     "t": "Tech House & Rave Tools Vol. 1 & Vol. 2",
-     "p": 19.99,
-     "g": "tech house",
-     "tpl": false,
-     "d": ""
-    },
-    {
-     "t": "RUMBA: Afro & Latin House | Full Collection",
-     "p": 19.99,
-     "g": "house",
-     "tpl": false,
-     "d": ""
-    },
-    {
-     "t": "RUMBA: Afro & Latin House Vol. 1 & Vol. 2",
-     "p": 15.99,
-     "g": "house",
-     "tpl": false,
-     "d": ""
-    },
-    {
-     "t": "Synth Hits & Loops",
-     "p": 1.99,
-     "g": "deep house",
-     "tpl": false,
-     "d": ""
-    },
-    {
-     "t": "DIAMONDS: Melodic Deep House | Full Pack",
-     "p": 19.99,
-     "g": "deep house",
-     "tpl": false,
-     "d": ""
-    },
-    {
-     "t": "DIAMONDS: Melodic Deep House (incl Vocals)",
-     "p": 1.99,
-     "g": "deep house",
-     "tpl": false,
-     "d": ""
-    }
-   ],
-   "top": [
-    {
-     "r": 2,
-     "t": "Purple Disco Machine (DISCOUNT BUNDLE)",
-     "p": 39.99,
-     "g": "deep house",
-     "tpl": false
-    },
-    {
-     "r": 3,
-     "t": "Latin & Afro House – FREE DOWNLOAD FULL PACK",
-     "p": 0,
-     "g": "afro house",
-     "tpl": false
-    },
-    {
-     "r": 7,
-     "t": "Full Pack",
-     "p": 0,
-     "g": "tech house",
-     "tpl": false
-    },
-    {
-     "r": 8,
-     "t": "Purple Disco Machine LIMITED BUNDLE",
-     "p": 19.99,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 12,
-     "t": "Matt Sassari Bundle (50% OFF)",
-     "p": 39.99,
-     "g": "tech house",
-     "tpl": false
-    },
-    {
-     "r": 13,
-     "t": "Full Pack",
-     "p": 19.99,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 14,
-     "t": "MOUSSE T. VOL.1 + MOUSSE T. VOL.2 + LIVE PROD. MASTERCLASS [40% OFF]",
-     "p": 39.99,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 15,
-     "t": "PURPLE DISCO MACHINE VOL. 2",
-     "p": 19.99,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 18,
-     "t": "House Heroes (10-year Anniversary Bundle)",
-     "p": 29.99,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 19,
-     "t": "SOLARDO (SUMMER BUNDLE)",
-     "p": 39.99,
-     "g": "tech house",
-     "tpl": false
-    },
-    {
-     "r": 22,
-     "t": "The Afro & Deep House Bundle (FULL BUNDLE)",
-     "p": 29.99,
-     "g": "deep house",
-     "tpl": false
-    },
-    {
-     "r": 23,
-     "t": "Eats Everything Vol.1 + Vol.2 (Bundle)",
-     "p": 49.99,
-     "g": "techno",
-     "tpl": false
-    },
-    {
-     "r": 24,
-     "t": "The Afro & Latin House Full Bundle",
-     "p": 29.99,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 25,
-     "t": "Drum Hits",
-     "p": 3.99,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 28,
-     "t": "Full Pack",
-     "p": 19.99,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 29,
-     "t": "Sandy Rivera Vol.1",
-     "p": 29.99,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 30,
-     "t": "Full Pack",
-     "p": 19.99,
-     "g": "tech house",
-     "tpl": false
-    },
-    {
-     "r": 32,
-     "t": "Full Pack",
-     "p": 8.99,
-     "g": "melodic techno",
-     "tpl": false
-    },
-    {
-     "r": 33,
-     "t": "Full Pack",
-     "p": 19.99,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 35,
-     "t": "Full Pack",
-     "p": 29.99,
-     "g": "tech house",
-     "tpl": false
-    },
-    {
-     "r": 36,
-     "t": "Full Pack",
-     "p": 11.99,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 38,
-     "t": "Full Pack",
-     "p": 6.99,
-     "g": "tech house",
-     "tpl": false
-    },
-    {
-     "r": 39,
-     "t": "Full Pack",
-     "p": 19.99,
-     "g": "melodic house",
-     "tpl": false
-    },
-    {
-     "r": 40,
-     "t": "SOLARDO (FULL BUNDLE)",
-     "p": 34.99,
-     "g": "tech house",
-     "tpl": false
-    },
-    {
-     "r": 44,
-     "t": "Tech House Evolution (10-year Anniversary Bundle)",
-     "p": 29.99,
-     "g": "tech house",
-     "tpl": false
-    },
-    {
-     "r": 45,
-     "t": "Full Pack",
-     "p": 19.99,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 48,
-     "t": "Full Pack",
-     "p": 19.99,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 51,
-     "t": "Full Pack",
-     "p": 19.99,
-     "g": "afro house",
-     "tpl": false
-    },
-    {
-     "r": 53,
-     "t": "Full Pack",
-     "p": 19.99,
-     "g": "afro house",
-     "tpl": false
-    },
-    {
-     "r": 55,
-     "t": "Full Pack",
-     "p": 6.99,
-     "g": "tech house",
-     "tpl": false
-    },
-    {
-     "r": 56,
-     "t": "Full Pack",
-     "p": 19.99,
-     "g": "deep house",
-     "tpl": false
-    },
-    {
-     "r": 57,
-     "t": "Tech House Megapack",
-     "p": 24.99,
-     "g": "tech house",
-     "tpl": false
-    },
-    {
-     "r": 58,
-     "t": "Full Pack",
-     "p": 19.99,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 59,
-     "t": "Full Pack",
-     "p": 19.99,
-     "g": "tech house",
-     "tpl": false
-    },
-    {
-     "r": 60,
-     "t": "Full Pack",
-     "p": 19.99,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 61,
-     "t": "90s US Deep House | Full Pack",
-     "p": 4.99,
-     "g": "deep house",
-     "tpl": false
-    },
-    {
-     "r": 64,
-     "t": "Full Pack",
-     "p": 7.99,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 65,
-     "t": "Full Pack",
-     "p": 23.99,
-     "g": "tech house",
-     "tpl": false
-    },
-    {
-     "r": 66,
-     "t": "Full Pack",
-     "p": 19.99,
-     "g": "techno",
-     "tpl": false
-    },
-    {
-     "r": 67,
-     "t": "Full Pack",
-     "p": 4.99,
-     "g": "tech house",
-     "tpl": false
-    },
-    {
-     "r": 69,
-     "t": "Full Pack",
-     "p": 19.99,
-     "g": "tech house",
-     "tpl": false
-    },
-    {
-     "r": 71,
-     "t": "Full Pack",
-     "p": 19.99,
-     "g": "tech house",
-     "tpl": false
-    },
-    {
-     "r": 73,
-     "t": "Full Pack",
-     "p": 19.99,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 74,
-     "t": "Full Pack",
-     "p": 19.99,
-     "g": "melodic house",
-     "tpl": false
-    },
-    {
-     "r": 75,
-     "t": "WADE Bundle (50% OFF)",
-     "p": 19.99,
-     "g": "tech house",
-     "tpl": false
-    },
-    {
-     "r": 76,
-     "t": "Full Pack",
-     "p": 19.99,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 78,
-     "t": "Full Pack",
-     "p": 19.99,
-     "g": "deep house",
-     "tpl": false
-    },
-    {
-     "r": 79,
-     "t": "Full Pack",
-     "p": 19.99,
-     "g": "tech house",
-     "tpl": false
-    },
-    {
-     "r": 80,
-     "t": "Full Pack",
-     "p": 4.99,
-     "g": "techno",
-     "tpl": false
-    },
-    {
-     "r": 81,
-     "t": "Full Pack",
-     "p": 19.99,
-     "g": "tech house",
-     "tpl": false
-    },
-    {
-     "r": 82,
-     "t": "Full Pack",
-     "p": 19.99,
-     "g": "deep house",
-     "tpl": false
-    },
-    {
-     "r": 83,
-     "t": "Full Pack",
-     "p": 19.99,
-     "g": "house",
-     "tpl": false
-    },
-    {
-     "r": 84,
-     "t": "MOUSSE T. [BONUS BUNDLE]",
-     "p": 39.99,
-     "g": "deep house",
-     "tpl": false
-    },
-    {
-     "r": 85,
-     "t": "Full Pack",
-     "p": 19.99,
-     "g": "tech house",
-     "tpl": false
-    },
-    {
-     "r": 89,
-     "t": "Full Pack",
-     "p": 19.99,
-     "g": "tech house",
-     "tpl": false
-    },
-    {
-     "r": 90,
-     "t": "Full Pack",
-     "p": 19.99,
-     "g": "tech house",
-     "tpl": false
-    },
-    {
-     "r": 91,
-     "t": "Full Pack",
-     "p": 19.99,
-     "g": "tech house",
-     "tpl": false
-    },
-    {
-     "r": 92,
-     "t": "Full Pack",
-     "p": 9.99,
-     "g": "deep house",
-     "tpl": false
-    },
-    {
-     "r": 93,
-     "t": "90s Tech & Deep House – Full Pack",
-     "p": 15.99,
-     "g": "deep house",
-     "tpl": false
-    },
-    {
-     "r": 94,
-     "t": "Full Pack",
-     "p": 19.99,
-     "g": "techno",
-     "tpl": false
-    },
-    {
-     "r": 95,
-     "t": "Full Pack",
-     "p": 19.99,
-     "g": "tech house",
-     "tpl": false
-    },
-    {
-     "r": 96,
-     "t": "Full Pack",
-     "p": 19.99,
-     "g": "tech house",
-     "tpl": false
-    }
-   ],
-   "newSince": []
+   "error": "HTTP 404"
   }
  ],
  "seen": {
@@ -2032,187 +1258,59 @@
   "Zenhiser|pure-house-hi-hats-sounds": 1,
   "Zenhiser|pure-house-snares-claps-samples": 1,
   "Zenhiser|berlin-house-grooves-01": 1,
-  "Zenhiser|total-club-kick-drum-samples": 1,
-  "Black Octopus|506432": 1,
-  "Black Octopus|506933": 1,
-  "Black Octopus|506929": 1,
-  "Black Octopus|488829": 1,
-  "Black Octopus|487625": 1,
-  "Black Octopus|467294": 1,
-  "Black Octopus|486688": 1,
-  "Black Octopus|457791": 1,
-  "Black Octopus|454732": 1,
-  "Black Octopus|453953": 1,
-  "Black Octopus|456242": 1,
-  "Black Octopus|455751": 1,
-  "Black Octopus|286954": 1,
-  "Black Octopus|455215": 1,
-  "Black Octopus|454256": 1,
-  "Black Octopus|454241": 1,
-  "Black Octopus|453579": 1,
-  "Black Octopus|453365": 1,
-  "Black Octopus|450753": 1,
-  "Black Octopus|450554": 1,
-  "Black Octopus|448252": 1,
-  "Black Octopus|447076": 1,
-  "Black Octopus|399063": 1,
-  "Black Octopus|398701": 1,
-  "Black Octopus|189973": 1,
-  "Black Octopus|432917": 1,
-  "Black Octopus|434261": 1,
-  "Black Octopus|430399": 1,
-  "Black Octopus|7904": 1,
-  "Black Octopus|350478": 1,
-  "Black Octopus|349084": 1,
-  "Black Octopus|349112": 1,
-  "Black Octopus|427976": 1,
-  "Black Octopus|426028": 1,
-  "Black Octopus|426000": 1,
-  "Black Octopus|425545": 1,
-  "Black Octopus|420388": 1,
-  "Black Octopus|419375": 1,
-  "Black Octopus|419989": 1,
-  "Black Octopus|417499": 1,
-  "Black Octopus|392323": 1,
-  "Black Octopus|393798": 1,
-  "Black Octopus|383814": 1,
-  "Black Octopus|383526": 1,
-  "Black Octopus|420438": 1,
-  "Black Octopus|106659": 1,
-  "Black Octopus|371394": 1,
-  "Black Octopus|371395": 1,
-  "Black Octopus|374628": 1,
-  "Black Octopus|376271": 1,
-  "Black Octopus|376266": 1,
-  "Black Octopus|376251": 1,
-  "Black Octopus|376248": 1,
-  "Black Octopus|376245": 1,
-  "Black Octopus|376240": 1,
-  "Black Octopus|375512": 1,
-  "Black Octopus|374911": 1,
-  "Black Octopus|374908": 1,
-  "Black Octopus|374875": 1,
-  "Black Octopus|374869": 1,
-  "Black Octopus|374849": 1,
-  "Black Octopus|373178": 1,
-  "Black Octopus|374679": 1,
-  "Black Octopus|374675": 1,
-  "Black Octopus|374665": 1,
-  "Black Octopus|374653": 1,
-  "Black Octopus|372669": 1,
-  "Black Octopus|373968": 1,
-  "Black Octopus|373958": 1,
-  "Black Octopus|373953": 1,
-  "Black Octopus|373482": 1,
-  "Black Octopus|372556": 1,
-  "Black Octopus|370360": 1,
-  "Black Octopus|371443": 1,
-  "Black Octopus|368846": 1,
-  "Black Octopus|367314": 1,
-  "Black Octopus|368438": 1,
-  "Sample Tools by Cr2|1116123": 1,
-  "Sample Tools by Cr2|1085494": 1,
-  "Sample Tools by Cr2|1085476": 1,
-  "Sample Tools by Cr2|885359": 1,
-  "Sample Tools by Cr2|885287": 1,
-  "Sample Tools by Cr2|861591": 1,
-  "Sample Tools by Cr2|861127": 1,
-  "Sample Tools by Cr2|847117": 1,
-  "Sample Tools by Cr2|847092": 1,
-  "Sample Tools by Cr2|766418": 1,
-  "Sample Tools by Cr2|763952": 1,
-  "Sample Tools by Cr2|763716": 1,
-  "Sample Tools by Cr2|755739": 1,
-  "Sample Tools by Cr2|753262": 1,
-  "Sample Tools by Cr2|753224": 1,
-  "Sample Tools by Cr2|739446": 1,
-  "Sample Tools by Cr2|739269": 1,
-  "Sample Tools by Cr2|739268": 1,
-  "Sample Tools by Cr2|739205": 1,
-  "Sample Tools by Cr2|739204": 1,
-  "Sample Tools by Cr2|675989": 1,
-  "Sample Tools by Cr2|672339": 1,
-  "Sample Tools by Cr2|646602": 1,
-  "Sample Tools by Cr2|584364": 1,
-  "Sample Tools by Cr2|584363": 1,
-  "Sample Tools by Cr2|584225": 1,
-  "Sample Tools by Cr2|584224": 1,
-  "Sample Tools by Cr2|584166": 1,
-  "Sample Tools by Cr2|584156": 1,
-  "Sample Tools by Cr2|574502": 1,
-  "Sample Tools by Cr2|574501": 1,
-  "Sample Tools by Cr2|574500": 1,
-  "Sample Tools by Cr2|568682": 1,
-  "Sample Tools by Cr2|568681": 1,
-  "Sample Tools by Cr2|556221": 1,
-  "Sample Tools by Cr2|556218": 1,
-  "Sample Tools by Cr2|553334": 1,
-  "Sample Tools by Cr2|508900": 1,
-  "Sample Tools by Cr2|431231": 1,
-  "Sample Tools by Cr2|427252": 1,
-  "Sample Tools by Cr2|333098": 1,
-  "Sample Tools by Cr2|333097": 1,
-  "Sample Tools by Cr2|288015": 1,
-  "Sample Tools by Cr2|287835": 1,
-  "Sample Tools by Cr2|287832": 1,
-  "Sample Tools by Cr2|274722": 1,
-  "Sample Tools by Cr2|272559": 1,
-  "Sample Tools by Cr2|272518": 1,
-  "Sample Tools by Cr2|269599": 1,
-  "Sample Tools by Cr2|260465": 1,
-  "Sample Tools by Cr2|260206": 1
+  "Zenhiser|total-club-kick-drum-samples": 1
  },
  "byGenre": {
   "techno": {
-   "n": 216,
+   "n": 162,
    "tpl": 27,
    "med": 37,
    "medTpl": 32
   },
   "tech house": {
-   "n": 165,
+   "n": 143,
    "tpl": 64,
    "med": 20,
    "medTpl": 15
   },
   "house": {
-   "n": 232,
+   "n": 200,
    "tpl": 56,
-   "med": 30,
+   "med": 32,
    "medTpl": 19.9
   },
   "melodic techno": {
-   "n": 131,
+   "n": 123,
    "tpl": 39,
-   "med": 40,
+   "med": 44,
    "medTpl": 57
   },
   "deep house": {
-   "n": 101,
+   "n": 93,
    "tpl": 26,
-   "med": 30,
+   "med": 35,
    "medTpl": 14.9
   },
   "afro house": {
-   "n": 27,
+   "n": 26,
    "tpl": 10,
    "med": 57,
    "medTpl": 67
   },
   "melodic house": {
-   "n": 104,
+   "n": 103,
    "tpl": 38,
    "med": 47,
    "medTpl": 47
   },
   "progressive house": {
-   "n": 69,
+   "n": 68,
    "tpl": 10,
    "med": 40,
    "medTpl": 67
   },
   "organic house": {
-   "n": 18,
+   "n": 17,
    "tpl": 1,
    "med": 47,
    "medTpl": 67
@@ -2323,9 +1421,9 @@
    "eur": 9,
    "wasEur": null,
    "usd": 9.45,
-   "med": 40,
+   "med": 44,
    "now": {
-    "r": 0.24,
+    "r": 0.21,
     "v": "дёшево"
    },
    "full": null
