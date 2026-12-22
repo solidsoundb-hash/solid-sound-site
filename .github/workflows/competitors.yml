@@ -4,6 +4,8 @@
 name: Competitor watch
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "23 0 23 12 *"   # one-off: stage 1 at night 22→23.12 («Задачи» 22.12, Tester) — stage from the last line of competitors.txt; delete after it ran
   push:
     branches: [main]
     paths: [".github/competitors.txt"]
