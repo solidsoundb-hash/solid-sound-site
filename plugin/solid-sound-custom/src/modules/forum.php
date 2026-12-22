@@ -315,6 +315,46 @@ add_action( 'wp_head', function () {
 		. '#wpforo #wpforo-wrap .wpforo-search-content tr.wpf-htr td{background:#1a2540!important;color:#94a3b8!important;font-weight:700}#wpforo #wpforo-wrap .wpforo-search-content tr.wpf-ptr td{padding:0!important}#wpforo #wpforo-wrap .wpforo-search-content .wpf-p-error{margin:0!important;border-radius:0 0 14px 14px!important}#wpforo #wpforo-wrap .wpforo-search-wrap hr{border-color:rgba(255,255,255,.09)!important}'
 		. '</style>';
 }, 31 );
+
+/* ---------- 22.12 Designer's mock-up (reports/designer/forum-wiki/, approved by «Задачи»): topic = calm dark cards ----------
+   author as one line on top (avatar · name · Team · date), 17 px text ≤ 70 characters wide, quotes with an orange bar,
+   code in monospace, no blue «Last Post» bar, no white «Please Login» / «Forum Jump» / «Currently viewing» blocks.
+   Only CSS (wpForo layout 1 markup stays), no blur and no big shadows (fine for ss-lite). */
+add_action( 'wp_head', function () {
+	if ( ! ss_fr_ok() || ! ss_fr_is_page() ) return;
+	$W = '#wpforo #wpforo-wrap';
+	echo '<style id="ss-forum-mock">'
+		. "$W{--fp1:#0d121d;--fp2:#121927;--fln:#1f2838;--ftx:#e6eaf1;--fmu:#93a0b4;--fac:#f59e0b}"
+		. "$W .wpfl-1 .wpforo-post-head{display:none!important}"
+		. "$W .wpfl-1 .wpforo-post{display:block!important;background:var(--fp1)!important;border:1px solid var(--fln)!important;border-radius:8px!important;padding:18px 22px!important;margin:0 0 12px!important;box-shadow:none!important}"
+		. "$W .wpfl-1 .wpforo-post .wpf-left{float:none!important;width:auto!important;display:flex!important;align-items:center;gap:10px;margin:0 0 10px!important;padding:0!important;text-align:left!important;background:transparent!important;border:0!important}"
+		. "$W .wpfl-1 .wpf-left .author-avatar img{width:34px!important;height:34px!important;border-radius:50%!important;margin:0!important}"
+		. "$W .wpfl-1 .wpf-left .author-data{display:flex!important;align-items:center;gap:8px;flex-wrap:wrap}"
+		. "$W .wpfl-1 .wpf-left .author-name,$W .wpfl-1 .wpf-left .author-name a{font:700 15px \"Exo 2\",Roboto,sans-serif!important;color:var(--ftx)!important;text-decoration:none!important}"
+		. "$W .wpfl-1 .wpf-left .author-title,$W .wpfl-1 .wpf-left .author-joined,$W .wpfl-1 .wpf-left .author-posts,$W .wpfl-1 .wpf-left .author-rating,$W .wpfl-1 .wpf-left .wpforo-memberinfo,$W .wpfl-1 .wpf-left .author-nicename,$W .wpfl-1 .wpf-left .wpf-member-profile-buttons,$W .wpfl-1 .wpf-left .wpf-clear{display:none!important}"
+		. "$W .wpfl-1 .wpf-left .author-usergroup,$W .wpfl-1 .wpf-left .wpf-author-usergroup{font:700 11px \"Exo 2\",sans-serif!important;border:1px solid var(--fac)!important;color:var(--fac)!important;border-radius:4px;padding:0 6px!important;background:transparent!important;margin:0!important}"
+		. "$W .wpfl-1 .wpforo-post .wpf-right{float:none!important;width:auto!important;margin:0!important;padding:0!important;border:0!important}"
+		. "$W .wpfl-1 .wpforo-post-content-top{border:0!important;background:transparent!important;padding:0 0 6px!important;margin:0!important;color:var(--fmu)!important;font-size:13px}"
+		. "$W .wpfl-1 .wpforo-post-content-top *{background:transparent!important;color:var(--fmu)!important;border:0!important}"
+		. "$W .wpforo-post-content,$W .wpforo-post-content p,$W .wpforo-post-content li{font-size:17px!important;line-height:1.65!important;color:var(--ftx)!important}"
+		. "$W .wpforo-post-content{max-width:70ch}$W .wpforo-post-content p{margin:0 0 .8em!important}"
+		. "$W .wpforo-post-content blockquote{margin:0 0 .8em!important;border:0!important;border-left:3px solid var(--fac)!important;background:var(--fp2)!important;padding:10px 14px!important;border-radius:0 6px 6px 0;color:#cbd3df!important}"
+		. "$W .wpforo-post-content code{font:14.5px/1.5 ui-monospace,Consolas,monospace!important;background:#0a0e17!important;border:1px solid var(--fln);border-radius:4px;padding:1px 5px}"
+		. "$W .wpforo-post-content pre{background:#0a0e17!important;border:1px solid var(--fln);border-radius:6px;padding:12px 14px;overflow:auto}$W .wpforo-post-content pre code{border:0;padding:0}"
+		. "$W .wpfl-1 .wpforo-post .bottom,$W .wpfl-1 .wpforo-post .bottom *{background:transparent!important;border:0!important;color:var(--fmu)!important;font:600 13px \"Exo 2\",Roboto,sans-serif!important}"
+		. "$W .wpfl-1 .wpforo-post>br.wpf-clear{display:none}"
+		/* reply: one clear block instead of the white strip */
+		. "$W .wpf-please-login{background:var(--fp1)!important;border:1px solid var(--fln)!important;border-radius:8px!important;padding:16px 20px!important;margin:18px 0!important;color:var(--fmu)!important;font-size:16px!important;text-align:left!important;box-shadow:none!important}"
+		. "$W .wpf-please-login a{display:inline-flex;align-items:center;height:40px;padding:0 16px;margin:0 6px 0 0;border-radius:6px;font:700 14px \"Exo 2\",Roboto,sans-serif!important;text-decoration:none!important;background:var(--fp2);border:1px solid var(--fln);color:var(--ftx)!important}"
+		. "$W .wpf-please-login a:first-of-type{background:var(--fac)!important;border-color:var(--fac)!important;color:#111!important}"
+		/* bottom: small grey line + dark «Go to section» */
+		. "$W .wpf-navi-wrap,$W .wpf-topic-navi,$W .wpf-forum-jump,$W .wpf-viewing-users,$W .wpf-navi-item{background:transparent!important;border:0!important;box-shadow:none!important;color:var(--fmu)!important;font-size:13.5px!important}"
+		. "$W .wpf-navi-wrap{display:flex!important;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--fln)!important;padding:12px 0 0!important;margin:12px 0 0!important}"
+		. "$W .wpf-forum-jump select{height:34px!important;background:var(--fp1)!important;color:var(--ftx)!important;border:1px solid var(--fln)!important;border-radius:6px!important;font:600 13px \"Exo 2\",Roboto,sans-serif!important;padding:0 8px!important;width:auto!important}"
+		. "$W .wpf-forum-jump-title i,$W .wpf-viewing-users i{display:none}"
+		. "@media(max-width:640px){ $W .wpfl-1 .wpforo-post{padding:14px!important} $W .wpforo-post-content,$W .wpforo-post-content p,$W .wpforo-post-content li{font-size:16.5px!important} $W .wpf-please-login a{flex:1;justify-content:center;margin:8px 6px 0 0} }"
+		. '</style>';
+}, 32 );
 add_action( 'wp_footer', function () {
 	if ( ! ss_fr_ok() || ! ss_fr_is_page() ) return;
 	$base = function_exists( 'wpforo_home_url' ) ? wpforo_home_url() : home_url( '/community/' );

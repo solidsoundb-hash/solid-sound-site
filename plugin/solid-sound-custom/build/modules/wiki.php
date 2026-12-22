@@ -249,7 +249,7 @@ function ss_wiki_index( $html ) {
 	$html = preg_replace_callback( '#<a class="card" href="([^"]*/wiki/([^/"]+)/?)"><b>(.*?)</b><span>Read →</span></a>#s', function ( $m ) use ( $C ) {
 		$c = isset( $C[ $m[2] ] ) ? $C[ $m[2] ] : array( ss_wiki_pick( '', $m[3] ), '', 0, 0 );
 		return '<a class="card wc" href="' . esc_url( $m[1] ) . '" data-step="' . (int) $c[3] . '"><span class="wi">' . ss_wiki_icon( $c[0] ) . '</span><b>' . $m[3] . '</b>'
-			. ( $c[1] ? '<span class="ws">' . esc_html( $c[1] ) . '</span>' : '' ) . '<span class="wm">' . ( $c[2] ? (int) $c[2] . ' min read · ' : '' ) . 'Read →</span></a>';
+			. ( $c[1] ? '<span class="ws">' . esc_html( $c[1] ) . '</span>' : '' ) . ( $c[2] ? '<span class="wm">' . (int) $c[2] . ' min</span>' : '' ) . '</a>' /* 22.12 mock: «N min», no «Read →» */;
 	}, $html );
 	/* cards inside a topic in the order of the learning path */
 	$html = preg_replace_callback( '#<div class="grid">((?:(?!</div>|</section>).)*)</div>#s', function ( $m ) {
@@ -323,7 +323,17 @@ function ss_wiki_index( $html ) {
 		. '.ssw .t-producers{--c1:#3b2a0a;--c2:#7a4b06}.ssw .t-mixing{--c1:#10284a;--c2:#1f5f8b}.ssw .t-recording{--c1:#2a1440;--c2:#5b2a7a}.ssw .t-promotion{--c1:#3a1220;--c2:#8a2b3e}'
 		. '.ssw .wc{--cv:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27240%27 height=%2764%27%3E%3Cpath d=%27M0 40 Q30 10 60 40 T120 40 T180 40 T240 40%27 fill=%27none%27 stroke=%27%23ffffff%27 stroke-opacity=%27.16%27 stroke-width=%272%27/%3E%3Cpath d=%27M0 50 Q30 26 60 50 T120 50 T180 50 T240 50%27 fill=%27none%27 stroke=%27%23ffffff%27 stroke-opacity=%27.09%27 stroke-width=%272%27/%3E%3C/svg%3E") right center/240px 64px no-repeat}'
 		. 'html.ss-lite .ssw .wc .wcv{height:48px}'
-		. '@media(max-width:767px){.ssw>nav.toc{padding:8px 16px}.ssw>nav.toc a{padding:6px 12px!important;font-size:13px!important}.ssw .wp-s{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.ssw .wp-s .st{flex:0 0 64%;scroll-snap-align:start}.ssw .wnr{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.ssw .wnr .wnw{flex:0 0 78%;scroll-snap-align:start}.ssw div.grid .card.wc{flex-basis:78%}.ssw .sh h2{font-size:22px}.ssw section{margin-top:22px!important}}</style>';
+		. '@media(max-width:767px){.ssw>nav.toc{padding:8px 16px}.ssw>nav.toc a{padding:6px 12px!important;font-size:13px!important}.ssw .wp-s{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.ssw .wp-s .st{flex:0 0 64%;scroll-snap-align:start}.ssw .wnr{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.ssw .wnr .wnw{flex:0 0 78%;scroll-snap-align:start}.ssw div.grid .card.wc{flex-basis:78%}.ssw .sh h2{font-size:22px}.ssw section{margin-top:22px!important}}</style>' /* 22.12 Designer's mock (reports/designer/forum-wiki/): each topic = one calm list, a row per guide — icon, title, the whole
+		   one-line description, minutes on the right; no covers, no «Start here» / «New in the wiki» blocks (the «New» badge stays) */
+		. '<style id="ss-wiki-mock">.ssw .wpath,.ssw .wnew{display:none!important}'
+		. '.ssw div.grid,.ssw div.grid.few{display:block!important;overflow:visible!important;border:1px solid #1f2838;border-radius:8px;background:#0d121d;padding:0!important}'
+		. '.ssw div.grid .card.wc{display:grid!important;grid-template-columns:36px minmax(0,1fr) auto;column-gap:14px;row-gap:3px;align-items:start;padding:14px 16px!important;margin:0!important;border:0!important;border-top:1px solid #1f2838!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;min-height:0;flex:none!important}'
+		. '.ssw div.grid .card.wc:first-child{border-top:0!important}.ssw div.grid .card.wc:hover{background:#121927!important}'
+		. '.ssw .wc .wcv{display:contents}.ssw .wc .wi{grid-column:1;grid-row:1/3;width:36px!important;height:36px!important;border-radius:6px!important;background:rgba(245,158,11,.12)!important;border:0!important;color:#f59e0b!important}'
+		. '.ssw .wc>b{grid-column:2;grid-row:1;font:700 17px/1.3 "Exo 2",Roboto,sans-serif;color:#e6eaf1}'
+		. '.ssw div.grid .card .ws{grid-column:2;grid-row:2;display:block!important;-webkit-line-clamp:unset;overflow:visible;color:#93a0b4!important;font-size:14.5px!important;line-height:1.5}'
+		. '.ssw .wc .wm{grid-column:3;grid-row:1;margin:0!important;color:#93a0b4!important;font-weight:400!important;font-size:13px!important;white-space:nowrap}'
+		. '@media(max-width:640px){.ssw div.grid .card.wc{grid-template-columns:32px minmax(0,1fr);padding:12px!important;column-gap:10px}.ssw .wc .wi{width:32px!important;height:32px!important;grid-row:1/4}.ssw .wc>b{font-size:16px}.ssw .wc .wm{grid-column:2;grid-row:3}}</style>';
 	/* highlight the current topic: IntersectionObserver + rAF, no timers; no ampersands (wptexturize). 09.12: the menu sticks under the header's BOTTOM edge (admin bar for logged-in people was ignored) */
 	$js = '<script>(function(){function go(){var w=document.querySelector(".ssw"),n=w?w.querySelector(".ssw>nav.toc"):null;if(!n||!window.IntersectionObserver)return;'
 		. 'var H=document.getElementById("ssg"),hb=H?Math.max(0,Math.round(H.getBoundingClientRect().bottom)):0;w.style.setProperty("--ssw-top",hb+"px");'
