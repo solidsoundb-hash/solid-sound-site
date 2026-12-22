@@ -31,7 +31,7 @@ jobs:
         env: { PW_CHANNEL: chrome }
       - name: SEO watch (19.12 — docs/seo/watch-plan.md; ~30 GET, pause 4 s; report reports/seo/watch.md)
         if: always()
-        run: node tools/seo/watch.js --exam && node tools/seo/watch.js   # 19.12: «--live» added by the Tester after the pause (Mon 22:00) — until then the exam only
+        run: H=$(date -u +%H); L=""; { [ "$H" -ge 21 ] || [ "$H" -lt 5 ]; } && L="--live"; [ -z "$L" ] && echo "⏸ днём только экзамен — живой обход ночью"; node tools/seo/watch.js --exam && node tools/seo/watch.js $L   # 22.12 Tester: «--live» on (SEO, «Задачи»); runs at night only (lane.sh: night robot)
         env:
           GSC_KEY: ${{ secrets.GSC_KEY }}
           BING_WMT_KEY: ${{ secrets.BING_WMT_KEY }}

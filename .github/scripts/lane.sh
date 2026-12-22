@@ -1,17 +1,35 @@
 #!/bin/bash
 # SITE LANE (owner 09.12.2026: «не обязательно ночью… распредели ботов на протяжении всего времени так, чтобы не упирались в лимит 100 мин процессора»).
-# Replaces the 08.12 night-only gate. A scheduled robot may start at any hour (GitHub delays schedules by hours anyway), but:
-#  - only ONE site robot at a time: it waits while another one, started earlier, is still running (max 90 min, then cancels itself);
-#  - only when the site is healthy: robots.txt must answer 2xx/3xx; 5xx/508 → the robot cancels itself.
-# Costs no site CPU while waiting (one robots.txt hit per minute). Used by every robot with the «Site lane» step.
+# A scheduled robot may start at any hour (GitHub delays schedules by hours anyway), but:
+#  - only ONE site robot at a time: it waits while another one, started earlier, is still running;
+#  - only when the site is healthy: robots.txt 2xx/3xx. 5xx/508 → the robot cancels itself (site is sick, don't add load).
+# 22.12 (Tester, «Задачи»: stats-daily was cancelled 19–21.12, seo-weekly 21.12 — the robot just vanished):
+#  - 429 / no answer = the hosting's guard or a slow moment, NOT a sick site → wait and ask again, don't cancel at once;
+#  - LIGHT robots (statistics, morning summaries) wait long (up to ~100 min; their jobs have timeout-minutes ≥ 120);
+#  - the wait is shorter than the job's own time limit (was 90 min of waiting inside 15–30 min jobs → killed mid-wait);
+#  - NIGHT robots (heavy, scheduled at night) that GitHub started in the daytime don't run by day — they step aside;
+#  - whatever is cancelled here is not lost: .github/workflows/lane-retry.yml runs it again the next night, one at a time.
+# Costs no site CPU while waiting (one robots.txt hit per minute).
 R="$GITHUB_REPOSITORY"; ME="$GITHUB_RUN_ID"
 P='authors-check|optimize|bundle-watch|buy-night|click-all|client-scout|content-bot|content-watch|creator-audit|design-watch|genre-watch|home-look|ig-watch|intel|legal-weekly|main-robot|pain-watch|persona|qa-swarm|question-watch|reels-bot|reviews|seo-weekly|sitebots|speed|stats-daily|support-morning|untranslated|wiki-voice'
+LIGHT='stats-daily|support-morning|daily-digest'
+NIGHT='optimize|seo-weekly|qa-swarm|wiki-voice|main-robot'
+WF=$(basename "${GITHUB_WORKFLOW_REF%%@*}" .yml)
 mine=$(gh api "repos/$R/actions/runs/$ME" --jq .run_started_at)
-for i in $(seq 1 90); do
+step_aside() { echo "$1 — robot steps aside; lane-retry.yml runs it again at night"; gh run cancel "$ME" -R "$R"; sleep 120; exit 1; }
+H=$(date -u +%H)
+if [[ "$WF" =~ ^($NIGHT)$ ]] && [ "$H" -ge 5 ] && [ "$H" -lt 21 ]; then step_aside "night robot started by GitHub at $H:xx UTC (daytime)"; fi
+if [[ "$WF" =~ ^($LIGHT)$ ]]; then MAX=${LANE_MAX:-100}; else MAX=${LANE_MAX:-12}; fi
+busy=0
+for i in $(seq 1 "$MAX"); do
   code=$(curl -s -o /dev/null -w '%{http_code}' -m 25 https://solid-sound.net/robots.txt)
-  case "$code" in 2*|3*) ;; *) echo "site answered $code — robot cancelled, try next time"; gh run cancel "$ME" -R "$R"; sleep 120; exit 1;; esac
+  case "$code" in
+    2*|3*) ;;
+    429|000) busy=$((busy+1)); echo "$(date -u +%H:%M) site answered $code (guard / slow) — waiting"; sleep 60; continue;;
+    *) step_aside "site answered $code";;
+  esac
   ahead=$(gh api "repos/$R/actions/runs?status=in_progress&per_page=100" --jq "[.workflow_runs[]|select(.id!=$ME and (.path|test(\"/($P)\\\\.yml$\")) and .run_started_at < \"$mine\")]|map(.name)|join(\", \")")
   [ -z "$ahead" ] && { echo "lane free, site $code — go"; exit 0; }
   echo "$(date -u +%H:%M) waiting for: $ahead"; sleep 60
 done
-echo "waited 90 min — cancelled"; gh run cancel "$ME" -R "$R"; sleep 120; exit 1
+[ "$busy" -gt 0 ] && step_aside "site kept answering 429 / nothing for $busy min" || step_aside "waited $MAX min for the lane"

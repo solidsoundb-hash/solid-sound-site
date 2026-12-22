@@ -15,7 +15,7 @@ concurrency: stats-daily
 jobs:
   stats:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 120   # 22.12: may wait up to ~100 min in the site lane (light robot, never cancelled for the queue)
     steps:
       - name: Site lane (09.12 owner — any hour, one robot at a time, only while the site is healthy; .github/scripts/lane.sh)
         if: github.event_name == 'schedule'

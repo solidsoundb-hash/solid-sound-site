@@ -1,0 +1,57 @@
+# LANE RETRY (22.12.2026, Tester; «Задачи»: «если GitHub сдвинул ночной запуск на день, тяжёлый робот должен перенестись на следующую ночь, а не пропасть»).
+# At night: finds scheduled site robots that lane.sh cancelled during the last 48 h (site answered 429, the lane was busy too long,
+# a night robot started by day) and that have not run since — and starts them again ONE AT A TIME: waits until no other site robot
+# is running and robots.txt answers 2xx/3xx, starts one (workflow_dispatch), waits for it to finish, 2 min pause, next one.
+# Light robots (statistics, summaries) first. Stops at 05:00 UTC (06:00 Paris); what is left goes the next night.
+# Sends nothing to the site itself except one robots.txt check per minute. 5xx/508 → stops for tonight.
+name: Lane retry
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "7 23 * * *"   # 00:07 Paris
+    - cron: "7 1 * * *"    # second chance if GitHub dropped / delayed the first
+permissions:
+  actions: write
+  contents: read
+concurrency: { group: lane-retry, cancel-in-progress: false }
+jobs:
+  retry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - name: Re-run cancelled site robots, one at a time
+        env: { GH_TOKEN: "${{ github.token }}", R: "${{ github.repository }}" }
+        run: |
+          P='authors-check|optimize|bundle-watch|buy-night|click-all|client-scout|content-bot|content-watch|creator-audit|design-watch|genre-watch|home-look|ig-watch|intel|legal-weekly|main-robot|pain-watch|persona|qa-swarm|question-watch|reels-bot|reviews|seo-weekly|sitebots|speed|stats-daily|support-morning|untranslated|wiki-voice'
+          night() { H=$(date -u +%H); [ "$H" -ge 21 ] || [ "$H" -lt 5 ]; }
+          night || { echo "⏸ $(date -u +%H:%M) UTC — not night, nothing to do"; exit 0; }
+          since=$(date -u -d '48 hours ago' +%FT%TZ)
+          gh api "repos/$R/actions/runs?per_page=100&created=>$since" --paginate --jq '.workflow_runs[]|[.path,.event,.conclusion // "",.created_at]|@tsv' > runs.tsv
+          # cancelled scheduled runs of lane robots with no later run of the same workflow (any event, any result: no loops)
+          todo=$(awk -F'\t' -v P="^\\.github/workflows/($P)\\.yml$" '$1~P{ if($2=="schedule"&&$3=="cancelled"&&!($1 in last))cand[$1]=$4; if(!($1 in last)||$4>last[$1])last[$1]=$4 } END{for(w in cand) if(cand[w]==last[w]) print w}' runs.tsv | sed 's#.*/##; s#\.yml$##')
+          todo=$(echo "$todo" | grep -E '^(stats-daily|support-morning)$'; echo "$todo" | grep -vE '^(stats-daily|support-morning)$')
+          todo=$(echo "$todo" | sed '/^$/d')
+          [ -z "$todo" ] && { echo "✅ nothing was cancelled — nothing to re-run"; exit 0; }
+          echo "to re-run: $(echo $todo)"
+          for w in $todo; do
+            while :; do
+              night || { echo "⏸ morning — the rest goes next night: $w …"; exit 0; }
+              code=$(curl -s -o /dev/null -w '%{http_code}' -m 25 https://solid-sound.net/robots.txt)
+              case "$code" in 2*|3*) ;; 429|000) echo "$(date -u +%H:%M) site $code — waiting"; sleep 120; continue;; *) echo "🛑 site answered $code — stop for tonight"; exit 0;; esac
+              busy=$(gh api "repos/$R/actions/runs?status=in_progress&per_page=100" --jq "[.workflow_runs[]|select(.path|test(\"/($P)\\\\.yml$\"))]|length")
+              [ "$busy" = "0" ] && break
+              echo "$(date -u +%H:%M) another site robot is running — waiting"; sleep 60
+            done
+            extra=""; [ "$w" = "optimize" ] && extra="-f live=true"
+            t0=$(date -u +%FT%TZ)
+            gh workflow run "$w.yml" -R "$R" --ref main $extra || { echo "⚠ could not start $w"; continue; }
+            echo "▶ $(date -u +%H:%M) started $w"; sleep 30
+            id=$(gh api "repos/$R/actions/workflows/$w.yml/runs?event=workflow_dispatch&per_page=1&created=>=$t0" --jq '.workflow_runs[0].id // empty')
+            [ -z "$id" ] && { sleep 30; id=$(gh api "repos/$R/actions/workflows/$w.yml/runs?event=workflow_dispatch&per_page=1&created=>=$t0" --jq '.workflow_runs[0].id // empty'); }
+            if [ -n "$id" ]; then
+              while [ "$(gh api repos/$R/actions/runs/$id --jq .status)" != "completed" ]; do sleep 60; done
+              echo "■ $(date -u +%H:%M) $w: $(gh api repos/$R/actions/runs/$id --jq .conclusion)"
+            fi
+            sleep 120
+          done
+          echo "✅ done"
