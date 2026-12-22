@@ -1,13 +1,13 @@
-# Непереведённые строки — 2026-12-18 18:28 UTC
+# Непереведённые строки — 2026-12-22 20:06 UTC
 
-Робот «Копирайтера» (только чтение): 3 яз. × 13 стр., 4 мин. Строка считается английской, если (1) в ней ≥ 3 слов и английские служебные слова (the, your, you, for…) явно перевешивают слова языка страницы, или (2) она слово в слово как на /en/ и в ней есть обычное слово со строчной буквы или номер раздела. Шум убирается через `reports/copy/memory.json` → `noise`.
+Робот «Копирайтера» (только чтение): 3 яз. × 13 стр., 5 мин. Строка считается английской, если (1) в ней ≥ 3 слов и английские служебные слова (the, your, you, for…) явно перевешивают слова языка страницы, или (2) она слово в слово как на /en/ и в ней есть обычное слово со строчной буквы или номер раздела. Шум убирается через `reports/copy/memory.json` → `noise`.
 
 | Язык | Страница | Код | Куда пришли | Англ. строк |
 |---|---|---|---|---|
 | de | /de/refund_returns/ | 200 | — | 1 |
 | de | /de/services-prices/ | 200 | — | 9 |
 | de | /de/all-products/ | 200 | — | 92 |
-| de | /de/product/pitch/ | 200 | — | 8 |
+| de | /de/product/pitch/ | 200 | — | 10 |
 | de | /de/free/ | 200 | — | 0 |
 | de | /de/sell/ | 200 | — | 28 |
 | de | /de/faq/ | 200 | — | 40 |
@@ -20,7 +20,7 @@
 | fr | /fr/refund_returns/ | 200 | — | 1 |
 | fr | /fr/services-prices/ | 200 | — | 19 |
 | fr | /fr/all-products/ | 200 | — | 92 |
-| fr | /fr/product/pitch/ | 200 | — | 8 |
+| fr | /fr/product/pitch/ | 200 | — | 10 |
 | fr | /fr/free/ | 200 | — | 0 |
 | fr | /fr/sell/ | 200 | — | 27 |
 | fr | /fr/faq/ | 200 | — | 40 |
@@ -32,7 +32,7 @@
 | fr | /fr/creator-terms/ | 200 | — | 0 |
 | es | /es/refund_returns/ | 200 | — | 1 |
 | es | /es/services-prices/ | 200 | — | 19 |
-| es | /es/all-products/ | 200 | — | 93 |
+| es | /es/all-products/ | 200 | — | 92 |
 | es | /es/product/pitch/ | 200 | — | 9 |
 | es | /es/free/ | 200 | — | 0 |
 | es | /es/sell/ | 200 | — | 25 |
@@ -44,7 +44,7 @@
 | es | /es/license/ | 200 | — | 0 |
 | es | /es/creator-terms/ | 200 | — | 0 |
 
-## DE — 162 уникальных строк
+## DE — 164 уникальных строк
 
 | Строка | Где | Страницы |
 |---|---|---|
@@ -69,17 +69,17 @@
 | Product genres | текст | /all-products/ |
 | driving, energetic, hypnotic | текст | /all-products/ |
 | Product tags | текст | /all-products/ |
-| "Time Goes Fast Documentary Piano" is a reflective and emotional piano composition that captures the fleeting nature of time. | текст | /all-products/ |
+| Calm, cinematic solo piano in A minor, 2:49 long, for documentaries, life stories and scenes of memory and reflection. The slow pace leaves room for a voice-over. | текст | /all-products/ |
 | calm, cinematic, emotional | текст | /all-products/ |
-| The Solid Sound Melodic Techno Serum Preset Collection contains 4 professionally designed sounds that lift your track from the very first notes. Load them into Serum by Xfer Records and start creating. | текст | /all-products/ |
-| Serum v1.363 (or higher) | текст | /all-products/ |
+| 4 melodic techno presets for Serum by Xfer Records, version 1.363 or later: .fxp files for PC and Mac, 1 MB in total. Use them as leads, melodic layers and hooks, then change the wavetables, filters and effects to fit your track. | текст | /all-products/ |
 | uplifting, emotional | текст | /all-products/ |
-| Pitch is a techno template inspired by the legendary Dino Maggiorana. Use it to learn professional techniques and tricks built entirely with native Ableton plugins. | текст | /all-products/ |
-| Mutualism is a fresh take on dark techno, inspired by Adam Beyer and Vitaly Mc'lay. Driving drums, a deep bass line and sharp percussive shots create a dark, hypnotic atmosphere. | текст | /all-products/ |
+| A techno template for Ableton Live 11 or later: a 7:30 club track at 130 BPM in B minor, inspired by Dino Maggiorana. It has 17 MIDI, 3 audio and 2 return tracks, all on stock Ableton devices, so no third-party plugins are needed… | текст | /all-products/ |
+| A dark techno template for Ableton Live 11 or later, inspired by Adam Beyer and Vitaly Mc'lay: 128 BPM, G, 6:06. Its 15 MIDI, 3 audio and 2 return tracks show how a hypnotic groove works with few elements. | текст | /all-products/ |
 | dark, hypnotic | текст | /all-products/ |
-| Intricate is a full-length dark techno template for Ableton Live 11, produced by Grenør. It uses native Ableton plugins only, including FM synthesis for the kick and hi-hats. | текст | /all-products/ |
-| Infinity is a full-length Ableton Live 11 template produced by Grenør. This driving 130 BPM track in A minor is built with native Ableton plugins only, so no external plugins are needed. | текст | /all-products/ |
+| A dark techno template for Ableton Live 11 or later, produced by Grenør: 130 BPM, G, 7:34. The kick and hi-hats are made with FM synthesis in stock Ableton devices, with no samples or third-party plugins. | текст | /all-products/ |
+| A techno template for Ableton Live 11 or later, produced by Grenør: 130 BPM, A minor, 5:21. Its 14 MIDI and 2 return tracks are built on polyrhythmic, syncopated grooves, using stock Ableton devices only, so it opens on PC or Mac… | текст | /all-products/ |
 | driving, energetic | текст | /all-products/ |
+| A dark techno template for Ableton Live 10 or later, produced by Grenør: 128 BPM, 6:46. With 34 MIDI, 4 audio and 2 return tracks, it is one of the most detailed projects in our catalogue. | текст | /all-products/ |
 | dark, energetic | текст | /all-products/ |
 | harmony | скрыт | /all-products/ |
 | refreshing | скрыт | /all-products/ |
@@ -134,8 +134,10 @@
 | Sort products | aria-label | /all-products/ |
 | Add to cart | title | /all-products/ |
 | energetic, hypnotic | текст | /product/pitch/ |
+| A techno template for Ableton Live 11 or later: a 7:30 club track at 130 BPM in B minor, inspired by Dino Maggiorana. It has 17 MIDI, 3 audio and 2 return tracks, all on stock Ableton devices, so no third-party plugins are needed on PC or Mac. Royalty-free: change the main melodies and release your  | текст | /product/pitch/ |
 | Pitch – what’s inside, video | alt | /product/pitch/ |
 | Pitch – video | alt | /product/pitch/ |
+| A techno template for Ableton Live 11 or later: a 7:30 club track at 130 BPM in B minor, inspired by Dino Maggiorana. It has 17 MIDI, 3 audio and 2 return… | description | /product/pitch/ |
 | For everyone who makes sound | текст | /sell/ |
 | Sell your sounds. | текст | /sell/ |
 | Producers, sound designers and composers: upload once, keep 75% of each sale for your first 12 months. | текст | /sell/ |
@@ -211,7 +213,7 @@
 | You are on the sign-in page — the form is right below. | скрыт | /my-account/ |
 | Your Solid Sound account: orders, downloads and studio projects in one place. | description | /my-account/ |
 
-## FR — 166 уникальных строк
+## FR — 168 уникальных строк
 
 | Строка | Где | Страницы |
 |---|---|---|
@@ -241,17 +243,17 @@
 | Product genres | текст | /all-products/ |
 | driving, energetic, hypnotic | текст | /all-products/ |
 | Product tags | текст | /all-products/ |
-| "Time Goes Fast Documentary Piano" is a reflective and emotional piano composition that captures the fleeting nature of time. | текст | /all-products/ |
+| Calm, cinematic solo piano in A minor, 2:49 long, for documentaries, life stories and scenes of memory and reflection. The slow pace leaves room for a voice-over. | текст | /all-products/ |
 | calm, cinematic, emotional | текст | /all-products/ |
-| The Solid Sound Melodic Techno Serum Preset Collection contains 4 professionally designed sounds that lift your track from the very first notes. Load them into Serum by Xfer Records and start creating. | текст | /all-products/ |
-| Serum v1.363 (or higher) | текст | /all-products/ |
+| 4 melodic techno presets for Serum by Xfer Records, version 1.363 or later: .fxp files for PC and Mac, 1 MB in total. Use them as leads, melodic layers and hooks, then change the wavetables, filters and effects to fit your track. | текст | /all-products/ |
 | uplifting, emotional | текст | /all-products/ |
-| Pitch is a techno template inspired by the legendary Dino Maggiorana. Use it to learn professional techniques and tricks built entirely with native Ableton plugins. | текст | /all-products/ |
-| Mutualism is a fresh take on dark techno, inspired by Adam Beyer and Vitaly Mc'lay. Driving drums, a deep bass line and sharp percussive shots create a dark, hypnotic atmosphere. | текст | /all-products/ |
+| A techno template for Ableton Live 11 or later: a 7:30 club track at 130 BPM in B minor, inspired by Dino Maggiorana. It has 17 MIDI, 3 audio and 2 return tracks, all on stock Ableton devices, so no third-party plugins are needed… | текст | /all-products/ |
+| A dark techno template for Ableton Live 11 or later, inspired by Adam Beyer and Vitaly Mc'lay: 128 BPM, G, 6:06. Its 15 MIDI, 3 audio and 2 return tracks show how a hypnotic groove works with few elements. | текст | /all-products/ |
 | dark, hypnotic | текст | /all-products/ |
-| Intricate is a full-length dark techno template for Ableton Live 11, produced by Grenør. It uses native Ableton plugins only, including FM synthesis for the kick and hi-hats. | текст | /all-products/ |
-| Infinity is a full-length Ableton Live 11 template produced by Grenør. This driving 130 BPM track in A minor is built with native Ableton plugins only, so no external plugins are needed. | текст | /all-products/ |
+| A dark techno template for Ableton Live 11 or later, produced by Grenør: 130 BPM, G, 7:34. The kick and hi-hats are made with FM synthesis in stock Ableton devices, with no samples or third-party plugins. | текст | /all-products/ |
+| A techno template for Ableton Live 11 or later, produced by Grenør: 130 BPM, A minor, 5:21. Its 14 MIDI and 2 return tracks are built on polyrhythmic, syncopated grooves, using stock Ableton devices only, so it opens on PC or Mac… | текст | /all-products/ |
 | driving, energetic | текст | /all-products/ |
+| A dark techno template for Ableton Live 10 or later, produced by Grenør: 128 BPM, 6:46. With 34 MIDI, 4 audio and 2 return tracks, it is one of the most detailed projects in our catalogue. | текст | /all-products/ |
 | dark, energetic | текст | /all-products/ |
 | harmony | скрыт | /all-products/ |
 | refreshing | скрыт | /all-products/ |
@@ -306,8 +308,10 @@
 | Sort products | aria-label | /all-products/ |
 | Add to cart | title | /all-products/ |
 | energetic, hypnotic | текст | /product/pitch/ |
+| A techno template for Ableton Live 11 or later: a 7:30 club track at 130 BPM in B minor, inspired by Dino Maggiorana. It has 17 MIDI, 3 audio and 2 return tracks, all on stock Ableton devices, so no third-party plugins are needed on PC or Mac. Royalty-free: change the main melodies and release your  | текст | /product/pitch/ |
 | Pitch – what’s inside, video | alt | /product/pitch/ |
 | Pitch – video | alt | /product/pitch/ |
+| A techno template for Ableton Live 11 or later: a 7:30 club track at 130 BPM in B minor, inspired by Dino Maggiorana. It has 17 MIDI, 3 audio and 2 return… | description | /product/pitch/ |
 | For everyone who makes sound | текст | /sell/ |
 | Sell your sounds. | текст | /sell/ |
 | Producers, sound designers and composers: upload once, keep 75% of each sale for your first 12 months. | текст | /sell/ |
@@ -382,7 +386,7 @@
 | You are on the sign-in page — the form is right below. | скрыт | /my-account/ |
 | Your Solid Sound account: orders, downloads and studio projects in one place. | description | /my-account/ |
 
-## ES — 166 уникальных строк
+## ES — 165 уникальных строк
 
 | Строка | Где | Страницы |
 |---|---|---|
@@ -413,18 +417,17 @@
 | Product genres | текст | /all-products/ |
 | driving, energetic, hypnotic | текст | /all-products/ |
 | Product tags | текст | /all-products/ |
-| "Time Goes Fast Documentary Piano" is a reflective and emotional piano composition that captures the fleeting nature of time. | текст | /all-products/ |
+| Calm, cinematic solo piano in A minor, 2:49 long, for documentaries, life stories and scenes of memory and reflection. The slow pace leaves room for a voice-over. | текст | /all-products/ |
 | calm, cinematic, emotional | текст | /all-products/ |
-| The Solid Sound Melodic Techno Serum Preset Collection contains 4 professionally designed sounds that lift your track from the very first notes. Load them into Serum by Xfer Records and start creating. | текст | /all-products/ |
-| Serum v1.363 (or higher) | текст | /all-products/ |
+| 4 melodic techno presets for Serum by Xfer Records, version 1.363 or later: .fxp files for PC and Mac, 1 MB in total. Use them as leads, melodic layers and hooks, then change the wavetables, filters and effects to fit your track. | текст | /all-products/ |
 | uplifting, emotional | текст | /all-products/ |
-| Pitch is a techno template inspired by the legendary Dino Maggiorana. Use it to learn professional techniques and tricks built entirely with native Ableton plugins. | текст | /all-products/ |
-| Mutualism is a fresh take on dark techno, inspired by Adam Beyer and Vitaly Mc'lay. Driving drums, a deep bass line and sharp percussive shots create a dark, hypnotic atmosphere. | текст | /all-products/ |
+| A techno template for Ableton Live 11 or later: a 7:30 club track at 130 BPM in B minor, inspired by Dino Maggiorana. It has 17 MIDI, 3 audio and 2 return tracks, all on stock Ableton devices, so no third-party plugins are needed… | текст | /all-products/ |
+| A dark techno template for Ableton Live 11 or later, inspired by Adam Beyer and Vitaly Mc'lay: 128 BPM, G, 6:06. Its 15 MIDI, 3 audio and 2 return tracks show how a hypnotic groove works with few elements. | текст | /all-products/ |
 | dark, hypnotic | текст | /all-products/ |
-| Intricate is a full-length dark techno template for Ableton Live 11, produced by Grenør. It uses native Ableton plugins only, including FM synthesis for the kick and hi-hats. | текст | /all-products/ |
-| Infinity is a full-length Ableton Live 11 template produced by Grenør. This driving 130 BPM track in A minor is built with native Ableton plugins only, so no external plugins are needed. | текст | /all-products/ |
+| A dark techno template for Ableton Live 11 or later, produced by Grenør: 130 BPM, G, 7:34. The kick and hi-hats are made with FM synthesis in stock Ableton devices, with no samples or third-party plugins. | текст | /all-products/ |
+| A techno template for Ableton Live 11 or later, produced by Grenør: 130 BPM, A minor, 5:21. Its 14 MIDI and 2 return tracks are built on polyrhythmic, syncopated grooves, using stock Ableton devices only, so it opens on PC or Mac… | текст | /all-products/ |
 | driving, energetic | текст | /all-products/ |
-| Kratos is a full-length dark techno template for Ableton Live 10, produced by Grenør. Built with native Ableton plugins only, it is easy to customize: learn how the sound is made, then reshape it into your own track. | текст | /all-products/ |
+| A dark techno template for Ableton Live 10 or later, produced by Grenør: 128 BPM, 6:46. With 34 MIDI, 4 audio and 2 return tracks, it is one of the most detailed projects in our catalogue. | текст | /all-products/ |
 | dark, energetic | текст | /all-products/ |
 | harmony | скрыт | /all-products/ |
 | refreshing | скрыт | /all-products/ |
@@ -479,7 +482,7 @@
 | Sort products | aria-label | /all-products/ |
 | Add to cart | title | /all-products/ |
 | energetic, hypnotic | текст | /product/pitch/ |
-| Pitch is a techno template inspired by the legendary Dino Maggiorana. Use it to learn professional techniques and tricks built entirely with native Ableton plugins. The full-length arrangement is easy to customize, so you can shape the sound exactly the way you want. | текст | /product/pitch/ |
+| A techno template for Ableton Live 11 or later: a 7:30 club track at 130 BPM in B minor, inspired by Dino Maggiorana. It has 17 MIDI, 3 audio and 2 return tracks, all on stock Ableton devices, so no third-party plugins are needed on PC or Mac. Libre de royalties: change the main melodies and release | текст | /product/pitch/ |
 | Pitch – what’s inside, video | alt | /product/pitch/ |
 | Pitch – video | alt | /product/pitch/ |
 | For everyone who makes sound | текст | /sell/ |
