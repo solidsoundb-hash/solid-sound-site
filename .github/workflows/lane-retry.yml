@@ -36,7 +36,7 @@ jobs:
           for w in $todo; do
             while :; do
               night || { echo "⏸ morning — the rest goes next night: $w …"; exit 0; }
-              code=$(curl -s -o /dev/null -w '%{http_code}' -m 25 https://solid-sound.net/robots.txt)
+              code=$(curl -s -A "Mozilla/5.0 (compatible; SolidSound-robot)" -o /dev/null -w '%{http_code}' -m 25 https://solid-sound.net/robots.txt)
               case "$code" in 2*|3*) ;; 429|000) echo "$(date -u +%H:%M) site $code — waiting"; sleep 120; continue;; *) echo "🛑 site answered $code — stop for tonight"; exit 0;; esac
               busy=$(gh api "repos/$R/actions/runs?status=in_progress&per_page=100" --jq "[.workflow_runs[]|select(.path|test(\"/($P)\\\\.yml$\"))]|length")
               [ "$busy" = "0" ] && break

@@ -10,6 +10,7 @@
 #  - NIGHT robots (heavy, scheduled at night) that GitHub started in the daytime don't run by day — they step aside;
 #  - whatever is cancelled here is not lost: .github/workflows/lane-retry.yml runs it again the next night, one at a time.
 # Costs no site CPU while waiting (one robots.txt hit per minute).
+# 22.12: the hosting guard (adm.tools, since 19.12) answers 429 to «curl/…», «HeadlessChrome», «python-requests» user agents — always send ours.
 R="$GITHUB_REPOSITORY"; ME="$GITHUB_RUN_ID"
 P='authors-check|optimize|bundle-watch|buy-night|click-all|client-scout|content-bot|content-watch|creator-audit|design-watch|genre-watch|home-look|ig-watch|intel|legal-weekly|main-robot|pain-watch|persona|qa-swarm|question-watch|reels-bot|reviews|seo-weekly|sitebots|speed|stats-daily|support-morning|untranslated|wiki-voice'
 LIGHT='stats-daily|support-morning|daily-digest'
@@ -22,7 +23,7 @@ if [[ "$WF" =~ ^($NIGHT)$ ]] && [ "$H" -ge 5 ] && [ "$H" -lt 21 ]; then step_asi
 if [[ "$WF" =~ ^($LIGHT)$ ]]; then MAX=${LANE_MAX:-100}; else MAX=${LANE_MAX:-12}; fi
 busy=0
 for i in $(seq 1 "$MAX"); do
-  code=$(curl -s -o /dev/null -w '%{http_code}' -m 25 https://solid-sound.net/robots.txt)
+  code=$(curl -s -A "Mozilla/5.0 (compatible; SolidSound-robot)" -o /dev/null -w '%{http_code}' -m 25 https://solid-sound.net/robots.txt)
   case "$code" in
     2*|3*) ;;
     429|000) busy=$((busy+1)); echo "$(date -u +%H:%M) site answered $code (guard / slow) — waiting"; sleep 60; continue;;

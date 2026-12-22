@@ -50,7 +50,7 @@ jobs:
         if: always()
         run: |
           for u in /en/ /en/all-products/ /en/cart/ /en/my-account/ /robots.txt; do
-            echo "$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 https://solid-sound.net$u) $u"
+            echo "$(curl -s -A "Mozilla/5.0 (compatible; SolidSound-robot)" -o /dev/null -w '%{http_code}' --max-time 30 https://solid-sound.net$u) $u"
           done | tee -a $GITHUB_STEP_SUMMARY
       - name: Save
         if: always()

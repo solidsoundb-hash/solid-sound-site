@@ -91,5 +91,5 @@ jobs:
         if: steps.plan.outputs.n != '0'
         run: |
           sleep 30
-          for f in out/*.mp3; do curl -s -o /dev/null -w "%{http_code} %{size_download}B $(basename $f)\n" "https://solid-sound.net/wp-content/uploads/wiki-audio/$(basename $f)"; done
-          for u in / /en/all-products/ /product/kratos/ /en/my-account/ /robots.txt /en/wiki/; do curl -s -o /dev/null -w "%{http_code} %{time_total}s $u\n" "https://solid-sound.net$u"; done
+          for f in out/*.mp3; do curl -s -A "Mozilla/5.0 (compatible; SolidSound-robot)" -o /dev/null -w "%{http_code} %{size_download}B $(basename $f)\n" "https://solid-sound.net/wp-content/uploads/wiki-audio/$(basename $f)"; done
+          for u in / /en/all-products/ /product/kratos/ /en/my-account/ /robots.txt /en/wiki/; do curl -s -A "Mozilla/5.0 (compatible; SolidSound-robot)" -o /dev/null -w "%{http_code} %{time_total}s $u\n" "https://solid-sound.net$u"; done
