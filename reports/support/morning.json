@@ -1,29 +1,20 @@
 {
- "updated": "2026-12-18T10:40:17.311Z",
+ "updated": "2026-12-22T11:49:24.407Z",
  "hours": 24,
  "orders": [],
  "funnel": {
-  "day": "2026-12-18",
+  "day": "2026-12-22",
   "product": 0,
   "cart": 0,
   "checkout": 0,
   "thanks": 0,
   "orders": 0
  },
- "leads": [
-  {
-   "id": 2802,
-   "date": "2026-12-18T08:38:02+00:00",
-   "form": "Get your set heard",
-   "test": false,
-   "spam": false,
-   "reply": true
-  }
- ],
+ "leads": [],
  "forum": [
   {
    "title": "Ideas & Suggestions",
-   "url": "https://solid-sound.net/en/community/main-forum/ideas-suggestions/",
+   "url": "https://solid-sound.net/en/community/ideas/ideas-suggestions/",
    "date": "2025-08-21T14:00:09.000Z",
    "replies": 0,
    "question": false,
@@ -35,25 +26,25 @@
   {
    "id": 2782,
    "date": "2026-12-11",
-   "left": 7,
-   "warn": false
+   "left": 3,
+   "warn": true
   },
   {
    "id": 2789,
    "date": "2026-12-13",
-   "left": 9,
+   "left": 5,
    "warn": false
   },
   {
    "id": 2787,
    "date": "2026-12-13",
-   "left": 9,
+   "left": 5,
    "warn": false
   },
   {
    "id": 2802,
    "date": "2026-12-18",
-   "left": 14,
+   "left": 10,
    "warn": false
   }
  ]
