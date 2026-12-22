@@ -127,6 +127,8 @@ function ss_ns_render() {
 @media(max-width:700px){.ssn-s{grid-template-columns:108px minmax(0,1fr);gap:10px 12px;padding:12px}.ssn-b{display:contents}.ssn-cov{grid-column:1;grid-row:1/3}.ssn-top{grid-column:2;grid-row:1;align-self:end}.ssn-t{grid-column:2;grid-row:2;align-self:start;font-size:19px!important}
 .ssn-ch,.ssn-d,.ssn-sp,.ssn-wv,.ssn-f{grid-column:1/-1}.ssn-sp{grid-template-columns:1fr 1fr;padding:8px 0!important}.ssn-sp dd{font-size:13.5px}.ssn-ch span{font-size:12px;padding:4px 8px}.ssn-d{font-size:14px!important;-webkit-line-clamp:2;max-height:3.1em}.ssn-pr{font-size:20px}.ssn-f{gap:8px}.ssn-f button,.ssn-f a{height:40px;padding:0 14px;font-size:14px!important}.ssn-more{display:none!important}.ssn-n{display:none}.ssn-nav button{width:36px;height:36px}.ssn-age{display:none}}
 html.ss-lite .ssn-tr{scroll-behavior:auto}html.ss-lite .ssn-cov img{transition:none}
+/* 22.12 (owner's screenshot 19.12, Тестировщик's CSS): the player row stays one row whatever other CSS says */
+.ssn-wv .ssw{display:flex!important;align-items:center!important;gap:10px}.ssn-wv .ssw-add{flex:0 0 30px!important;width:30px!important;height:30px!important;padding:0!important}.ssn-wv .ssw-cur,.ssn-wv .ssw-dur{flex:0 0 auto!important;display:inline!important}.ssn-wv .ssw-wave{flex:1 1 auto!important;min-width:0}
 </style>
 <script>(function(){var R=document.getElementById('ssn');if(!R)return;var T=R.querySelector('.ssn-tr'),S=[].slice.call(T.children),D=[].slice.call(R.querySelectorAll('.ssn-dots button')),N=R.querySelector('.ssn-n'),cur=0,hold=0,tm;
 function idx(){return Math.round(T.scrollLeft/(T.clientWidth||1))}

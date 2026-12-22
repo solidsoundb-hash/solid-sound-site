@@ -1773,8 +1773,8 @@ if ( ! function_exists( 'ss_wd_is_page' ) ) {
 		if ( ! ss_wd_is_page() ) return;
 		$html = ss_wd_checklist();
 		if ( ! $html ) return; ?>
-<template id="ssw-tpl"><div class="ssw"><?php echo $html; ?></div></template>
-<script>(function(){var t=document.getElementById('ssw-tpl'),w=document.querySelector('.wcfm_welcomebox_header'),st=document.querySelector('.wcfm_dashboard_stats');if(!t||!w||document.querySelector('.ssw'))return;var f=t.content.cloneNode(true),box=f.querySelector('.ssw');w.parentNode.insertBefore(f,w.nextSibling);box=document.querySelector('.ssw');var start=box.querySelector('.ssw-start');if(st){var after=document.createElement('div');after.className='ssw';[].slice.call(box.children).forEach(function(c){if(c!==start)after.appendChild(c)});st.parentNode.insertBefore(after,st.nextSibling)}var h=document.querySelector('.wcfm-page-heading-text');if(h&&/dashboard/i.test(h.textContent))h.textContent='Marketplace Dashboard'})();</script>
+<template id="ssw-tpl"><div class="sswz"><?php echo $html; ?></div></template>
+<script>(function(){var t=document.getElementById('ssw-tpl'),w=document.querySelector('.wcfm_welcomebox_header'),st=document.querySelector('.wcfm_dashboard_stats');if(!t||!w||document.querySelector('.sswz'))return;var f=t.content.cloneNode(true),box=f.querySelector('.ssw');w.parentNode.insertBefore(f,w.nextSibling);box=document.querySelector('.sswz');var start=box.querySelector('.ssw-start');if(st){var after=document.createElement('div');after.className='sswz';[].slice.call(box.children).forEach(function(c){if(c!==start)after.appendChild(c)});st.parentNode.insertBefore(after,st.nextSibling)}var h=document.querySelector('.wcfm-page-heading-text');if(h&&/dashboard/i.test(h.textContent))h.textContent='Marketplace Dashboard'})();</script>
 	<?php }, 30 );
 }
 

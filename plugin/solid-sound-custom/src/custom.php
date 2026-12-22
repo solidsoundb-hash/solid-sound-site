@@ -2211,7 +2211,7 @@ if ( ! function_exists( 'ss_wd_is_page' ) ) {
 .wcfm_dashboard_stats_block strong,.wcfm_dashboard_stats_block .amount{display:block;color:#E5E7EB!important;font-size:24px!important;font-weight:800!important;text-transform:none;letter-spacing:0}
 .wcfm_dashboard_stats_block.wcfm_dashboard_stats_block_clear{display:none}
 #wcfm-main-contentainer .wcfm_submit_button,#wcfm-main-contentainer a.add_new_wcfm_ele_dashboard{background:#D97706!important;color:#fff!important;border-color:#D97706!important;border-radius:8px!important}
-.ssw{margin:0 0 18px;display:block!important;width:100%!important}
+.sswz{margin:0 0 18px;display:block!important;width:100%!important} /* 22.12: was .ssw — same name as the site player row, broke «What's new» */
 .ssw-btn,.ssw-done{white-space:nowrap}
 #wcfm-main-contentainer a.ssw-btn,#wcfm-main-contentainer button.ssw-btn{width:auto!important;min-width:max-content!important;max-width:none!important;height:auto!important;padding:10px 18px!important;font-size:14px!important;line-height:1.3!important;text-align:center}
 .ssw-card{background:#131B2E;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:20px;margin:0 0 18px;color:#CBD5E1;box-shadow:0 1px 2px rgba(16,24,40,.04)}
@@ -2268,8 +2268,8 @@ a.ssw-btn.ghost{background:#131B2E!important;color:#D97706!important;border:1.5p
 		if ( ! ss_wd_is_page() ) return;
 		$html = ss_wd_checklist();
 		if ( ! $html ) return; ?>
-<template id="ssw-tpl"><div class="ssw"><?php echo $html; ?></div></template>
-<script>(function(){var t=document.getElementById('ssw-tpl'),w=document.querySelector('.wcfm_welcomebox_header'),st=document.querySelector('.wcfm_dashboard_stats');if(!t||!w||document.querySelector('.ssw'))return;var f=t.content.cloneNode(true),box=f.querySelector('.ssw');w.parentNode.insertBefore(f,w.nextSibling);box=document.querySelector('.ssw');var start=box.querySelector('.ssw-start');if(st){var after=document.createElement('div');after.className='ssw';[].slice.call(box.children).forEach(function(c){if(c!==start)after.appendChild(c)});st.parentNode.insertBefore(after,st.nextSibling)}var h=document.querySelector('.wcfm-page-heading-text');if(h&&/dashboard/i.test(h.textContent))h.textContent='Marketplace Dashboard'})();</script>
+<template id="ssw-tpl"><div class="sswz"><?php echo $html; ?></div></template>
+<script>(function(){var t=document.getElementById('ssw-tpl'),w=document.querySelector('.wcfm_welcomebox_header'),st=document.querySelector('.wcfm_dashboard_stats');if(!t||!w||document.querySelector('.sswz'))return;var f=t.content.cloneNode(true),box=f.querySelector('.ssw');w.parentNode.insertBefore(f,w.nextSibling);box=document.querySelector('.sswz');var start=box.querySelector('.ssw-start');if(st){var after=document.createElement('div');after.className='sswz';[].slice.call(box.children).forEach(function(c){if(c!==start)after.appendChild(c)});st.parentNode.insertBefore(after,st.nextSibling)}var h=document.querySelector('.wcfm-page-heading-text');if(h&&/dashboard/i.test(h.textContent))h.textContent='Marketplace Dashboard'})();</script>
 	<?php }, 30 );
 }
 
