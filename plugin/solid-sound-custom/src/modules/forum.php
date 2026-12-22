@@ -128,8 +128,18 @@ add_action( 'wp_loaded', function () {
 		if ( function_exists( 'wpforo_clean_cache' ) ) wpforo_clean_cache();
 	} catch ( \Throwable $e ) { error_log( 'ss forum v4: ' . $e->getMessage() ); }
 }, 33 );
+/* 22.12 (mem.log: crawlers walk ~2 500 member profiles, mostly spam sign-ups — 1 238 hits in 3 days at ~180 MB each)
+   member profiles and the member list are for signed-in people only; guests and crawlers go to the forum (one cheap redirect,
+   nothing rendered). robots.txt closes them too (light-load.php). */
+add_action( 'init', function () {
+	if ( is_admin() || wp_doing_ajax() || is_user_logged_in() ) return;
+	$path = (string) parse_url( (string) ( $_SERVER['REQUEST_URI'] ?? '' ), PHP_URL_PATH );
+	if ( ! preg_match( '#^(/(?:[a-z]{2}/)?)(?:community/)?(?:participants?|members?)(?:/|$)#', $path, $m ) ) return;
+	wp_safe_redirect( home_url( $m[1] . 'community/' ), 301 );
+	exit;
+}, 2 );
 /* old section addresses → the new ones (topic paths keep their tail: /main-forum/ideas-suggestions/ → /ideas/ideas-suggestions/) */
-add_action( 'template_redirect', function () {
+add_action( 'init', function () { /* 22.12: init, not template_redirect — wpForo's «no access» answered hidden sections first with 302 → sign-in */
 	if ( 1 !== (int) get_option( 'ss_forum_v4' ) || is_admin() ) return;
 	$path = (string) parse_url( (string) ( $_SERVER['REQUEST_URI'] ?? '' ), PHP_URL_PATH );
 	if ( ! preg_match( '#^(/(?:[a-z]{2}/)?community/)([a-z0-9-]+)(/.*)?$#', $path, $m ) ) return;
