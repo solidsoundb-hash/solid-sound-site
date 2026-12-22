@@ -346,15 +346,25 @@ add_action( 'wp_head', function () {
 		/* reply: one clear block instead of the white strip */
 		. "$W .wpf-please-login{background:var(--fp1)!important;border:1px solid var(--fln)!important;border-radius:8px!important;padding:16px 20px!important;margin:18px 0!important;color:var(--fmu)!important;font-size:16px!important;text-align:left!important;box-shadow:none!important}"
 		. "$W .wpf-please-login a{display:inline-flex;align-items:center;height:40px;padding:0 16px;margin:0 6px 0 0;border-radius:6px;font:700 14px \"Exo 2\",Roboto,sans-serif!important;text-decoration:none!important;background:var(--fp2);border:1px solid var(--fln);color:var(--ftx)!important}"
+		. "$W .ss-fr-join b{display:block;color:var(--ftx);font:700 18px \"Exo 2\",Roboto,sans-serif;margin:0 0 4px}$W .ss-fr-join>span{display:block;margin:0 0 12px}$W .ss-fr-join .ss-fr-jb{display:flex;gap:8px;flex-wrap:wrap;margin:0}"
 		. "$W .wpf-please-login a:first-of-type{background:var(--fac)!important;border-color:var(--fac)!important;color:#111!important}"
 		/* bottom: small grey line + dark «Go to section» */
 		. "$W .wpf-navi-wrap,$W .wpf-topic-navi,$W .wpf-forum-jump,$W .wpf-viewing-users,$W .wpf-navi-item{background:transparent!important;border:0!important;box-shadow:none!important;color:var(--fmu)!important;font-size:13.5px!important}"
 		. "$W .wpf-navi-wrap{display:flex!important;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--fln)!important;padding:12px 0 0!important;margin:12px 0 0!important}"
 		. "$W .wpf-forum-jump select{height:34px!important;background:var(--fp1)!important;color:var(--ftx)!important;border:1px solid var(--fln)!important;border-radius:6px!important;font:600 13px \"Exo 2\",Roboto,sans-serif!important;padding:0 8px!important;width:auto!important}"
 		. "$W .wpf-forum-jump-title i,$W .wpf-viewing-users i{display:none}"
+		. "$W .wpf-forum-jump-title{font-size:0!important}$W .wpf-forum-jump-title::after{content:\"Go to section\";font-size:13.5px;margin-right:8px}" /* designer: «Go to section» */
 		. "@media(max-width:640px){ $W .wpfl-1 .wpforo-post{padding:14px!important} $W .wpforo-post-content,$W .wpforo-post-content p,$W .wpforo-post-content li{font-size:16.5px!important} $W .wpf-please-login a{flex:1;justify-content:center;margin:8px 6px 0 0} }"
 		. '</style>';
 }, 32 );
+/* 22.12 designer: the reply block for guests = «Sign in to reply» (main) + «Create account», instead of wpForo's «Please Login or Register» */
+add_filter( 'wpforo_login_message_in_topic', function ( $html ) {
+	$acc = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : home_url( '/my-account/' );
+	$back = isset( $_SERVER['REQUEST_URI'] ) ? home_url( strtok( (string) wp_unslash( $_SERVER['REQUEST_URI'] ), '?' ) ) : '';
+	return '<div class="wpf-please-login ss-fr-join"><b>Join the conversation</b><span>Sign in to reply — it takes 10 seconds with Google.</span><span class="ss-fr-jb">'
+		. '<a href="' . esc_url( add_query_arg( array( 'ss_tab' => 'login', 'redirect_to' => rawurlencode( $back ) ), $acc ) ) . '">Sign in to reply</a>'
+		. '<a href="' . esc_url( add_query_arg( 'ss_tab', 'reg', $acc ) ) . '">Create account</a></span></div>';
+} );
 add_action( 'wp_footer', function () {
 	if ( ! ss_fr_ok() || ! ss_fr_is_page() ) return;
 	$base = function_exists( 'wpforo_home_url' ) ? wpforo_home_url() : home_url( '/community/' );
