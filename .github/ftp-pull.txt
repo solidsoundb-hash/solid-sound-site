@@ -18,3 +18,5 @@ pull 10:55:34 п.22: core Meta pixel (ParamBuilder) — повтор после 
 only: plugins/official-facebook-pixel/core plugins/official-facebook-pixel/facebook-for-wordpress.php wp-cache-config.php advanced-cache.php
 pull 10:09:27 п.22: журнал памяти mem.log для разбора (Разработчик)
 only: uploads/ss-logs/mem.log
+pull 10:15:38 п.22: шаблоны wpForo для CSS по макету форума (Разработчик)
+only: plugins/wpforo/themes/2022
