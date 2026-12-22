@@ -32,7 +32,7 @@ return array(
   'id' => 'ss-ap'
  ),
  'ss-wcfm-skin' => array(
-  'f' => 'ss-wcfm-skin.36612cab33.css',
+  'f' => 'ss-wcfm-skin.2140256bd7.css',
   't' => 'css',
   'id' => 'ss-wcfm-skin'
  ),
