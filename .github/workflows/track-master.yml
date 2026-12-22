@@ -1,0 +1,52 @@
+name: Track master (sold file)
+# 22.12.2026 owner (via «Задачи»): the SOLD music file is mastered, not only the demo — club −9 LUFS, film/piano −14 LUFS,
+# the master goes into the product only after the author chooses it. Start: Time Goes Fast (owner's product).
+# Stage 1 (this file, mode=measure): download the sold archive by FTP, measure every audio file inside, write a report.
+# Nothing is uploaded, nothing on the site changes, the paid file never leaves the runner (no artifact of it).
+on:
+  workflow_dispatch:
+    inputs:
+      file: { description: "Sold file under solid-sound.net/ss-paid-files/", default: "TimeGoesFast_Masters_Wav_Mp3.zip" }
+permissions:
+  contents: write
+  actions: write
+concurrency: ftp-pull
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FTP_HOST: ${{ secrets.FTP_HOST }}
+      FTP_USER: ${{ secrets.FTP_USER }}
+      FTP_PASS: ${{ secrets.FTP_PASS }}
+      FILE: ${{ github.event.inputs.file }}
+    steps:
+      - name: Site lane (one robot at a time, only while the site is healthy)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh api repos/${{ github.repository }}/contents/.github/scripts/lane.sh -H 'Accept: application/vnd.github.raw' > "$RUNNER_TEMP/lane.sh" && bash "$RUNNER_TEMP/lane.sh"
+      - uses: actions/checkout@v4
+      - name: ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg unzip > /dev/null
+      - name: Download and measure (read-only)
+        run: |
+          set -o pipefail
+          case "$FILE" in */*|*..*) echo "bad name"; exit 1;; esac
+          W="$RUNNER_TEMP/tm"; mkdir -p "$W/x" reports/master
+          python3 tools/ftp_sync.py get "solid-sound.net/ss-paid-files/$FILE" "$W/$FILE"
+          case "$FILE" in *.zip) unzip -q -o "$W/$FILE" -d "$W/x";; *) cp "$W/$FILE" "$W/x/";; esac
+          R=reports/master/measure-$(echo "$FILE" | sed 's/\.[^.]*$//').md
+          { echo "# Замер продаваемого файла: $FILE ($(date -u +'%F %H:%M') UTC)"; echo
+            echo "| Файл | Формат | Частота | Бит | Длина, с | LUFS | Пик, dBTP | LRA |"; echo "|---|---|---|---|---|---|---|---|"
+            find "$W/x" -type f \( -iname '*.wav' -o -iname '*.mp3' -o -iname '*.aif*' -o -iname '*.flac' \) | sort | while read -r f; do
+              i=$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,bits_per_raw_sample,bits_per_sample:format=duration,bit_rate -of default=nw=1 "$f" < /dev/null | tr '\n' ' ')
+              m=$(ffmpeg -nostdin -hide_banner -nostats -i "$f" -af loudnorm=print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p')
+              li=$(echo "$m" | python3 -c 'import json,sys;d=json.load(sys.stdin);print(d["input_i"],d["input_tp"],d["input_lra"])')
+              set -- $li
+              c=$(echo "$i" | grep -oP 'codec_name=\K\S+'); sr=$(echo "$i" | grep -oP 'sample_rate=\K\S+'); bt=$(echo "$i" | grep -oP 'bits_per_(raw_)?sample=\K[1-9]\d*' | head -1); d=$(echo "$i" | grep -oP 'duration=\K[0-9.]+' | cut -d. -f1)
+              echo "| ${f#$W/x/} | $c | $sr | ${bt:--} | $d | $1 | $2 | $3 |"
+            done; } | tee "$R"
+          rm -rf "$W"
+      - name: Save the report (numbers only)
+        run: |
+          BOT_NAME=track-master bash .github/save.sh "track master — замер $FILE" reports/master
