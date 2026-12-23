@@ -730,7 +730,8 @@ if ( ! function_exists( 'ss_seo_pages' ) ) {
 	/* Impreza (UpSolution Core) prints its own meta description from the excerpt. Use ours instead. */
 	add_filter( 'us_meta_tags', function ( $tags ) {
 		$s = ss_seo_current();
-		if ( $s && $s[1] && is_array( $tags ) ) {
+		/* 23.12 SEO-сторож: also when modules/seo.php printed the description from the excerpt (wiki, /sell/) — was printed twice */
+		if ( ( ( $s && $s[1] ) || ! empty( $GLOBALS['ss_desc_done'] ) ) && is_array( $tags ) ) {
 			foreach ( array_keys( $tags ) as $k ) {
 				if ( strtolower( (string) $k ) === 'description' ) unset( $tags[ $k ] );
 			}

@@ -11,7 +11,8 @@ add_action( 'wp_head', function () {
 	$has = function_exists( 'ss_seo_current' ) ? ss_seo_current() : null;
 	if ( $has && ! empty( $has[1] ) ) return;
 	/* 16.12 SEO: the studio calculator (studio-calc.php) prints its own description — the brand default was a second one */
-	if ( false !== strpos( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? $_SERVER['REQUEST_URI'] : '', PHP_URL_PATH ), '/studio-calculator' ) ) return;
+	/* 23.12 SEO-сторож: /get-heard/ and /why-solid-sound/ (get-heard.php) print their own description too */
+	if ( preg_match( '#/(studio-calculator|get-heard|why-solid-sound)(/|$)#', (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? $_SERVER['REQUEST_URI'] : '', PHP_URL_PATH ) ) ) return;
 
 	$d = '';
 	if ( function_exists( 'is_cart' ) && is_cart() ) {
@@ -32,6 +33,7 @@ add_action( 'wp_head', function () {
 	$d = trim( preg_replace( '/\s+/', ' ', $d ) );
 	if ( mb_strlen( $d ) > 160 ) $d = mb_substr( $d, 0, 157 ) . '…';
 	echo '<meta name="description" content="' . esc_attr( $d ) . '">' . "\n";
+	$GLOBALS['ss_desc_done'] = true; /* 23.12: Impreza (us_meta_tags, custom.php) then drops its own copy */
 }, 3 );
 
 /* 19.11.2026 (analytics report): the prices page and the studio calculator had no structured data, so Google and AI search
