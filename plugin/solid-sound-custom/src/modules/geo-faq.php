@@ -41,6 +41,12 @@ function ss_geo_faq_data() {
 				array( 'Can I get feedback on my track for free too?', 'Yes, and you don\'t have to wait for anything. The same page has a free feedback form. Send a link to your track, and Solid Sound\'s engineers reply by email with honest notes on the arrangement, the mix and the master.' ),
 			),
 		),
+		'music' => array( '', array(
+			array( 'Can I use this music in YouTube videos and podcasts?', 'Yes. The tracks are licensed royalty-free for videos, podcasts and business projects, including YouTube and social media. You buy the license once and don\'t pay per view or per stream. After purchase you get a personal license certificate for your records.' ),
+			array( 'What files do I get?', 'A full-length track, ready for any video editor or DAW; Time Goes Fast comes as WAV and MP3. The download is available right after purchase on the order page, by email and in your account.' ),
+			array( 'Can I share or resell the music file?', 'No. You can use the track in your own projects, but you may not resell or share the file itself, on its own or in a music library. Not sure your project fits? Ask through the Questions link on the product page before you buy.' ),
+		), '<p>Find music by the feeling you need, not by genre. Every track here is licensed royalty-free for videos, podcasts and business projects: you buy the license once and use the track without paying per view or per stream, and you get a personal license certificate after purchase. Each one is a full-length track, ready for any video editor.</p><p><strong>Calm, peaceful and cinematic.</strong> Time Goes Fast is a solo piano piece in A minor, 2:49 long, slow and gentle. It suits documentaries, life stories, interviews and quiet podcast intros, and leaves room for a voice-over.</p><p><strong>Upbeat and energetic.</strong> Techno Christmas Synthwave by WavaChop is a melodic techno track at 130 BPM in D, 3:18 long, with a driving, festive feel for montages, product shots, intros and ads.</p><p>Listen to the full demo on each product page to check the mood against your footage before you buy. New tracks from our authors are added to this page as they are released.</p>', 'Royalty-free music by mood' ),
+		'presets' => array( '', array(), '<p>Melodic Techno Presets is a pack of 4 Serum presets for uplifting, emotional leads, melodic layers and hooks. Load one into your project and start writing, or open it to see how the sound is built: oscillators, filters, modulation and effects. Every preset stays fully editable, so you can change the wavetables and effects and save the result as your own sound.</p><p>The pack works in Serum by Xfer Records, version 1.363 or later, on PC and Mac, as .fxp files (1 MB in total). The presets are royalty-free in your own music, including tracks you release; the preset files themselves can\'t be resold or shared.</p>', 'Melodic techno presets for Serum' ),
 		'templates' => array(
 			'Solid Sound sells full Ableton Live techno and dark techno projects. Each one is a finished track you can open, take apart and learn from. All six run on Ableton\'s own devices with no external plugins, at 128–130 BPM, made in Live 10 or 11. Change the main melodies and you can release your track.',
 			array(
@@ -50,6 +56,7 @@ function ss_geo_faq_data() {
 				array( 'Can I release a track made from a template?', 'Yes, if you change all the main melodies. Then you can release it on a label or on Spotify, and use it in videos, ads or games. Rendering the template as it is and releasing it is not allowed. Samples, presets and processing racks from the project are free to use in your own tracks. Details are in the <a href="' . $lic . '">License Agreement</a>.' ),
 				array( 'What\'s the difference between the techno and dark techno templates?', 'Five of the six (Mutualism, Intricate, Infinity, Kratos and Protos) are tagged both techno and dark techno. Pitch is straight techno at 130 BPM in B minor. To find a project in your key, filter by BPM and root key in the catalog.' ),
 			),
+			'<p><strong>Dark techno Ableton templates.</strong></p><p>Five full dark techno tracks as open Ableton Live projects, built with stock devices only, so nothing is missing when you open them on PC or Mac. Play the arrangement, solo any channel and see how the kick, the grooves and the build-ups are made. They are royalty-free: change the main melodies and you can release your track.</p><ul><li><strong>Intricate</strong> — 130 BPM, G, 7:34. Kick and hi-hats made with FM synthesis, 31 MIDI tracks. Live 11+.</li><li><strong>Kratos</strong> — 128 BPM, 6:46. The most detailed: 34 MIDI and 4 audio tracks. Live 10+.</li><li><strong>Mutualism</strong> — 128 BPM, G, 6:06. A hypnotic groove with few elements; the easiest to read. Live 11+.</li><li><strong>Infinity</strong> — 130 BPM, A minor, 5:21. Polyrhythmic, syncopated grooves. Live 11+.</li><li><strong>Protos</strong> — 128 BPM, B minor, 3:49. A compact structure from intro to outro. Live 10+.</li></ul>',
 		),
 	);
 }
@@ -77,7 +84,7 @@ add_filter( 'the_content', function ( $c ) {
 	$done = true;
 	$d = ss_geo_faq_data()[ $k ];
 	$allow = array( 'a' => array( 'href' => array() ) );
-	if ( '' === $d[0] ) { /* inject into the page's own FAQ */
+	if ( 'services-prices' === $k ) { /* inject into the page's own FAQ */
 		$p = strpos( $c, '<section class="pr-faq">' );
 		$e = false === $p ? false : strpos( $c, '</section>', $p );
 		if ( false === $e ) return $c;
@@ -90,15 +97,17 @@ add_filter( 'the_content', function ( $c ) {
 		}
 		return $c . '<script type="application/ld+json">' . wp_json_encode( $ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>';
 	}
-	$h = '<section class="ss-geo" aria-labelledby="ss-geo-h"><h2 id="ss-geo-h">Quick answers</h2><p class="ss-geo-a">' . esc_html( $d[0] ) . '</p>';
+	/* 24.12: optional [2] = extra text (allowed: p, ul, li, strong, a) before the questions, [3] = heading */
+	$h = '<section class="ss-geo" aria-labelledby="ss-geo-h"><h2 id="ss-geo-h">' . esc_html( isset( $d[3] ) ? $d[3] : 'Quick answers' ) . '</h2>' . ( '' !== $d[0] ? '<p class="ss-geo-a">' . esc_html( $d[0] ) . '</p>' : '' )
+		. ( ! empty( $d[2] ) ? wp_kses( $d[2], array( 'p' => array(), 'ul' => array(), 'li' => array(), 'strong' => array(), 'a' => array( 'href' => array() ) ) ) : '' );
 	$ld = array( '@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array() );
 	foreach ( $d[1] as $q ) {
 		$h .= '<details><summary>' . esc_html( $q[0] ) . '</summary><p>' . wp_kses( $q[1], $allow ) . '</p></details>';
 		$ld['mainEntity'][] = array( '@type' => 'Question', 'name' => $q[0], 'acceptedAnswer' => array( '@type' => 'Answer', 'text' => wp_strip_all_tags( $q[1] ) ) );
 	}
 	$h .= '</section>';
-	$h .= '<style>.ss-geo{max-width:860px;margin:48px auto 32px;padding:0 16px;font-size:15px;line-height:1.6}.ss-geo h2{font-size:clamp(20px,2.4vw,26px)!important;margin:0 0 10px!important}.ss-geo-a{margin:0 0 16px;opacity:.9}.ss-geo details{border-top:1px solid rgba(255,255,255,.12);padding:10px 0}.ss-geo details:last-child{border-bottom:1px solid rgba(255,255,255,.12)}.ss-geo summary{cursor:pointer;font-weight:600;list-style-position:inside}.ss-geo details p{margin:8px 0 0;opacity:.85}.ss-geo a{text-decoration:underline}</style>';
-	$h .= '<script type="application/ld+json">' . wp_json_encode( $ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>';
+	$h .= '<style>.ss-geo{max-width:860px;margin:48px auto 32px;padding:0 16px;font-size:15px;line-height:1.6}.ss-geo h2{font-size:clamp(20px,2.4vw,26px)!important;margin:0 0 10px!important}.ss-geo ul{margin:0 0 14px;padding-left:20px}.ss-geo li{margin:4px 0}.ss-geo-a{margin:0 0 16px;opacity:.9}.ss-geo details{border-top:1px solid rgba(255,255,255,.12);padding:10px 0}.ss-geo details:last-child{border-bottom:1px solid rgba(255,255,255,.12)}.ss-geo summary{cursor:pointer;font-weight:600;list-style-position:inside}.ss-geo details p{margin:8px 0 0;opacity:.85}.ss-geo a{text-decoration:underline}</style>';
+	if ( $ld['mainEntity'] ) $h .= '<script type="application/ld+json">' . wp_json_encode( $ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>'; /* 24.12: a text-only block (presets) has no FAQPage */
 	return $c . $h;
 }, 20 );
 
