@@ -1,5 +1,5 @@
 {
- "date": "2026-12-15 10:22",
+ "date": "2026-12-23 03:45",
  "pages": {
   "/en/": {
    "title": "Solid Sound — Ableton Templates, Serum Presets & Mixing Studio",
@@ -46,19 +46,19 @@
   "/en/all-products/": {
    "title": "Ableton Templates, Serum Presets & Music | Solid Sound",
    "desc": "All Solid Sound products in one place: royalty-free Ableton Live templates, Serum presets and music for video. Listen to demos, instant download.",
-   "h1": "Turn Your Ideas into Solid Sound",
+   "h1": "All Products — Ableton Templates, Presets & Music",
    "brand": ""
   },
   "/de/all-products/": {
    "title": "Ableton Templates, Presets, Mixing & Mastering | Solid Sound",
    "desc": "Lizenzfreie Ableton Live Templates, Serum-Presets und Musik für Videos. Lerne an Profi-Projekten oder buche Online-Mixing und -Mastering.",
-   "h1": "Mach aus deinen Ideen Solid Sound",
+   "h1": "All Products — Ableton Templates, Presets & Music",
    "brand": ""
   },
   "/fr/all-products/": {
    "title": "Templates Ableton, presets, mixage & mastering | Solid Sound",
    "desc": "Templates Ableton Live libres de droits, presets Serum et musique pour vidéos. Apprenez avec des projets pro ou commandez un mixage et mastering en ligne.",
-   "h1": "Transforme tes idées en Solid Sound",
+   "h1": "All Products — Ableton Templates, Presets & Music",
    "brand": ""
   },
   "/en/services-prices/": {
@@ -81,49 +81,49 @@
   },
   "/studio-calculator/": {
    "title": "Studio Price Calculator – Mixing & Mastering | Solid Sound",
-   "desc": "Instant prices for mixing, mastering (stereo, stem, multitrack), remix, ghost producing and post production. Pay 50% to start.",
+   "desc": "Instant prices for mixing, mastering (stereo, stem, album), remix, custom production and post production. Pay 50% to start, the rest on approval.",
    "h1": "Studio price calculator",
    "brand": ""
   },
   "/de/studio-calculator/": {
    "title": "Studio-Preisrechner – Mixing, Mastering, Remix | Solid Sound",
-   "desc": "Sofortpreise für Mixing, Mastering (Stereo, Stem, Multitrack), Remix, Ghost Producing und Postproduktion. Start mit 50 % Anzahlung.",
+   "desc": "Instant prices for mixing, mastering (stereo, stem, album), remix, custom production and post production. Pay 50% to start, the rest on approval.",
    "h1": "Studio-Preisrechner",
    "brand": ""
   },
   "/fr/studio-calculator/": {
    "title": "Calculateur de prix – Mixage & Mastering | Solid Sound",
-   "desc": "Prix immédiats pour mixage, mastering (stéréo, stems, multipiste), remix, ghost production et post-production. Démarrez avec 50 % d'acompte.",
+   "desc": "Instant prices for mixing, mastering (stereo, stem, album), remix, custom production and post production. Pay 50% to start, the rest on approval.",
    "h1": "Calculateur de prix studio",
    "brand": ""
   },
   "/product/infinity/": {
    "title": "Infinity – Dark Techno Ableton Live Template | Solid Sound",
-   "desc": "Infinity is a full-length Ableton Live 11 template produced by Grenør. This driving 130 BPM track in A minor is built with native Ableton plugins only, so…",
+   "desc": "A techno template for Ableton Live 11 or later, produced by Grenør: 130 BPM, A minor, 5:21. Its 14 MIDI and 2 return tracks are built on polyrhythmic…",
    "h1": "InfinityDark Techno Ableton Live Template",
    "brand": "Solid Sound"
   },
   "/ua/product/infinity/": {
    "title": "Infinity – Dark Techno Шаблон Ableton Live | Solid Sound",
-   "desc": "Infinity — повноцінний шаблон для Ableton Live 11 від Grenør. Драйвовий трек 130 BPM у ля мінорі зроблений лише на вбудованих плагінах Ableton, тож стор…",
+   "desc": "A techno template for Ableton Live 11 or later, produced by Grenør: 130 BPM, A minor, 5:21. Its 14 MIDI and 2 return tracks are built on polyrhythmic…",
    "h1": "InfinityDark Techno Шаблон Ableton Live",
    "brand": "Solid Sound"
   },
   "/de/product/infinity/": {
    "title": "Infinity – Dark Techno Ableton Live Vorlage | Solid Sound",
-   "desc": "Infinity ist ein vollständiges Ableton-Live-11-Template, produziert von Grenør. Der treibende Track mit 130 BPM in a-Moll ist ausschließlich mit nativen…",
+   "desc": "A techno template for Ableton Live 11 or later, produced by Grenør: 130 BPM, A minor, 5:21. Its 14 MIDI and 2 return tracks are built on polyrhythmic…",
    "h1": "InfinityDark Techno Ableton Live Vorlage",
    "brand": "Solid Sound"
   },
   "/fr/product/infinity/": {
    "title": "Infinity – Dark Techno Template Ableton Live | Solid Sound",
-   "desc": "Infinity est un template complet pour Ableton Live 11, produit par Grenør. Ce morceau entraînant à 130 BPM en la mineur est réalisé uniquement avec des…",
+   "desc": "A techno template for Ableton Live 11 or later, produced by Grenør: 130 BPM, A minor, 5:21. Its 14 MIDI and 2 return tracks are built on polyrhythmic…",
    "h1": "InfinityDark Techno Template Ableton Live",
    "brand": "Solid Sound"
   },
   "/pt/product/infinity/": {
    "title": "Infinity – Dark Techno Template Ableton Live | Solid Sound",
-   "desc": "Infinity é um template completo para Ableton Live 11, produzido por Grenør. Esta faixa enérgica a 130 BPM em lá menor é feita apenas com plugins nativos…",
+   "desc": "A techno template for Ableton Live 11 or later, produced by Grenør: 130 BPM, A minor, 5:21. Its 14 MIDI and 2 return tracks are built on polyrhythmic…",
    "h1": "InfinityDark Techno Template Ableton Live",
    "brand": "Solid Sound"
   },
@@ -141,31 +141,31 @@
   },
   "/product/pitch/": {
    "title": "Pitch – Techno Ableton Live Template | Solid Sound",
-   "desc": "Pitch is a techno template inspired by the legendary Dino Maggiorana. Use it to learn professional techniques and tricks built entirely with native…",
+   "desc": "A techno template for Ableton Live 11 or later: a 7:30 club track at 130 BPM in B minor, inspired by Dino Maggiorana. It has 17 MIDI, 3 audio and 2 return…",
    "h1": "PitchTechno Ableton Live Template",
    "brand": "Solid Sound"
   },
   "/ua/product/pitch/": {
    "title": "Pitch – Techno Шаблон Ableton Live | Solid Sound",
-   "desc": "Pitch — техно-шаблон, натхненний легендарним Dino Maggiorana. Вивчайте на ньому професійні прийоми та трюки, побудовані виключно на вбудованих плагінах…",
+   "desc": "A techno template for Ableton Live 11 or later: a 7:30 club track at 130 BPM in B minor, inspired by Dino Maggiorana. It has 17 MIDI, 3 audio and 2 return…",
    "h1": "PitchTechno Шаблон Ableton Live",
    "brand": "Solid Sound"
   },
   "/de/product/pitch/": {
    "title": "Pitch – Techno Ableton Live Vorlage | Solid Sound",
-   "desc": "Pitch ist ein Techno-Template, inspiriert vom legendären Dino Maggiorana. Lerne damit professionelle Techniken und Tricks, die komplett mit nativen Able…",
+   "desc": "A techno template for Ableton Live 11 or later: a 7:30 club track at 130 BPM in B minor, inspired by Dino Maggiorana. It has 17 MIDI, 3 audio and 2 return…",
    "h1": "PitchTechno Ableton Live Vorlage",
    "brand": "Solid Sound"
   },
   "/fr/product/pitch/": {
    "title": "Pitch – Techno Template Ableton Live | Solid Sound",
-   "desc": "Pitch est un template techno inspiré du légendaire Dino Maggiorana. Utilisez-le pour apprendre des techniques et astuces professionnelles réalisées uniq…",
+   "desc": "A techno template for Ableton Live 11 or later: a 7:30 club track at 130 BPM in B minor, inspired by Dino Maggiorana. It has 17 MIDI, 3 audio and 2 return…",
    "h1": "PitchTechno Template Ableton Live",
    "brand": "Solid Sound"
   },
   "/pt/product/pitch/": {
    "title": "Pitch – Techno Template Ableton Live | Solid Sound",
-   "desc": "Pitch é um template de techno inspirado no lendário Dino Maggiorana. Use-o para aprender técnicas e truques profissionais feitos apenas com plugins nati…",
+   "desc": "A techno template for Ableton Live 11 or later: a 7:30 club track at 130 BPM in B minor, inspired by Dino Maggiorana. It has 17 MIDI, 3 audio and 2 return…",
    "h1": "PitchTechno Template Ableton Live",
    "brand": "Solid Sound"
   },
@@ -183,31 +183,31 @@
   },
   "/product/kratos/": {
    "title": "Kratos – Dark Techno Ableton Live Template | Solid Sound",
-   "desc": "Kratos is a full-length dark techno template for Ableton Live 10, produced by Grenør. Built with native Ableton plugins only, it is easy to customize…",
+   "desc": "A dark techno template for Ableton Live 10 or later, produced by Grenør: 128 BPM, 6:46. With 34 MIDI, 4 audio and 2 return tracks, it is one of the most…",
    "h1": "KratosDark Techno Ableton Live Template",
    "brand": "Solid Sound"
   },
   "/ua/product/kratos/": {
    "title": "Kratos – Dark Techno Шаблон Ableton Live | Solid Sound",
-   "desc": "Kratos — повноцінний дарк-техно шаблон для Ableton Live 10 від Grenør. Зроблений лише на вбудованих плагінах Ableton і легко налаштовується: дізнайтеся…",
+   "desc": "A dark techno template for Ableton Live 10 or later, produced by Grenør: 128 BPM, 6:46. With 34 MIDI, 4 audio and 2 return tracks, it is one of the most…",
    "h1": "KratosDark Techno Шаблон Ableton Live",
    "brand": "Solid Sound"
   },
   "/de/product/kratos/": {
    "title": "Kratos – Dark Techno Ableton Live Vorlage | Solid Sound",
-   "desc": "Kratos ist ein vollständiges Dark-Techno-Template für Ableton Live 10, produziert von Grenør. Komplett mit nativen Ableton-Plugins gebaut und leicht anp…",
+   "desc": "A dark techno template for Ableton Live 10 or later, produced by Grenør: 128 BPM, 6:46. With 34 MIDI, 4 audio and 2 return tracks, it is one of the most…",
    "h1": "KratosDark Techno Ableton Live Vorlage",
    "brand": "Solid Sound"
   },
   "/fr/product/kratos/": {
    "title": "Kratos – Dark Techno Template Ableton Live | Solid Sound",
-   "desc": "Kratos est un template dark techno complet pour Ableton Live 10, produit par Grenør. Réalisé uniquement avec des plugins natifs d’Ableton, il est facile…",
+   "desc": "A dark techno template for Ableton Live 10 or later, produced by Grenør: 128 BPM, 6:46. With 34 MIDI, 4 audio and 2 return tracks, it is one of the most…",
    "h1": "KratosDark Techno Template Ableton Live",
    "brand": "Solid Sound"
   },
   "/pt/product/kratos/": {
    "title": "Kratos – Dark Techno Template Ableton Live | Solid Sound",
-   "desc": "Kratos é um template completo de dark techno para Ableton Live 10, produzido por Grenør. Feito apenas com plugins nativos do Ableton, é fácil de persona…",
+   "desc": "A dark techno template for Ableton Live 10 or later, produced by Grenør: 128 BPM, 6:46. With 34 MIDI, 4 audio and 2 return tracks, it is one of the most…",
    "h1": "KratosDark Techno Template Ableton Live",
    "brand": "Solid Sound"
   },
@@ -320,6 +320,6 @@
    "brand": ""
   }
  },
- "runs": 14,
+ "runs": 15,
  "exam": "Экзамен: 10/10 ✅"
 }

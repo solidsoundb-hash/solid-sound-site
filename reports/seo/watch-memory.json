@@ -1,0 +1,253 @@
+{
+ "pages": {
+  "/en/": {
+   "st": 200,
+   "title": "Solid Sound — Ableton Templates, Serum Presets & Mixing Studio",
+   "desc": "Online mixing & mastering studio and marketplace: royalty-free Ableton Live templates, Serum presets and music for video. Mixing from €69, free track feedback.",
+   "canon": "/en/",
+   "ld": [
+    "Organization",
+    "WebSite"
+   ],
+   "faq": 0,
+   "noindex": false
+  },
+  "/ua/": {
+   "st": 200,
+   "title": "Solid Sound — шаблони Ableton, пресети, зведення онлайн",
+   "desc": "Онлайн-студія зведення й мастерингу та магазин: шаблони Ableton Live без роялті, пресети Serum і музика для відео. Зведення від 69 €.",
+   "canon": "/ua/",
+   "ld": [
+    "Organization",
+    "WebSite"
+   ],
+   "faq": 0,
+   "noindex": false
+  },
+  "/en/all-products/": {
+   "st": 200,
+   "title": "Ableton Templates, Serum Presets & Music | Solid Sound",
+   "desc": "All Solid Sound products in one place: royalty-free Ableton Live templates, Serum presets and music for video. Listen to demos, instant download.",
+   "canon": "/en/all-products/",
+   "ld": [
+    "BreadcrumbList",
+    "ItemList"
+   ],
+   "faq": 0,
+   "noindex": false
+  },
+  "/en/templates/": {
+   "st": 200,
+   "title": "Ableton Live Templates – Royalty-Free | Solid Sound",
+   "desc": "Royalty-free techno and dark techno Ableton Live templates: full projects, no external plugins, Live 10/11. Learn, remix and release your own track.",
+   "canon": "/en/templates/",
+   "ld": [
+    "BreadcrumbList",
+    "ItemList",
+    "FAQPage"
+   ],
+   "faq": 5,
+   "noindex": false
+  },
+  "/en/presets/": {
+   "st": 200,
+   "title": "Serum Presets & Sound Packs | Solid Sound",
+   "desc": "Serum presets for melodic techno and more. Ready-to-use sounds by Solid Sound – instant download, royalty-free.",
+   "canon": "/en/presets/",
+   "ld": [
+    "BreadcrumbList",
+    "ItemList"
+   ],
+   "faq": 0,
+   "noindex": false
+  },
+  "/en/music/": {
+   "st": 200,
+   "title": "Royalty-Free Music for Video & Business | Solid Sound",
+   "desc": "Royalty-free music for videos, documentaries and business projects. Cinematic piano and more – instant download with a clear license.",
+   "canon": "/en/music/",
+   "ld": [
+    "BreadcrumbList",
+    "ItemList"
+   ],
+   "faq": 0,
+   "noindex": false
+  },
+  "/en/services-prices/": {
+   "st": 200,
+   "title": "Mixing, Mastering & Production Prices | Solid Sound",
+   "desc": "Online mixing from 69€, mastering from 35€, mix + master bundles, remixes and custom production. Pay 50 % to start — compare packages and order online.",
+   "canon": "/en/services-prices/",
+   "ld": [
+    "Service",
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "faq": 10,
+   "noindex": false
+  },
+  "/studio-calculator/": {
+   "st": 200,
+   "title": "Studio Price Calculator – Mixing & Mastering | Solid Sound",
+   "desc": "Instant prices for mixing, mastering (stereo, stem, album), remix, custom production and post production. Pay 50% to start, the rest on approval.",
+   "canon": "/studio-calculator/",
+   "ld": [
+    "FAQPage"
+   ],
+   "faq": 4,
+   "noindex": false
+  },
+  "/en/free/": {
+   "st": 200,
+   "title": "Free Ableton Templates, Presets & Track Feedback | Solid Sound",
+   "desc": "Free Ableton templates, presets and samples for producers, plus free track feedback from our mixing engineers.",
+   "canon": "/en/free/",
+   "ld": [
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "faq": 4,
+   "noindex": false
+  },
+  "/en/free-demo-feedback/": {
+   "st": 200,
+   "title": "Free Track Feedback – Honest Notes on Your Mix | Solid Sound",
+   "desc": "Send a link to your track and get free, honest notes on the arrangement, mix and master by email. No payment, no obligation — from the Solid Sound studio.",
+   "canon": "/en/free-demo-feedback/",
+   "ld": [
+    "BreadcrumbList",
+    "Service",
+    "FAQPage"
+   ],
+   "faq": 5,
+   "noindex": false
+  },
+  "/en/sell/": {
+   "st": 200,
+   "title": "Sell Your Music – Solid Sound",
+   "desc": "Sell your Ableton templates, presets and sample packs on Solid Sound. Keep 75% of each sale for your first 12 months, then 50%. No fees, non-exclusive, your …",
+   "canon": "/en/sell/",
+   "ld": [
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "faq": 9,
+   "noindex": false
+  },
+  "/en/get-heard/": {
+   "st": 200,
+   "title": "Get Your DJ Set Heard by Club & Festival Managers | Solid Sound",
+   "desc": "Send your best DJ set or track. A sound engineer listens to every one and passes the standouts to club and festival managers. Free.",
+   "canon": "/en/get-heard/",
+   "ld": [
+    "Service",
+    "FAQPage"
+   ],
+   "faq": 4,
+   "noindex": false
+  },
+  "/en/faq/": {
+   "st": 200,
+   "title": "FAQ – Payments, Licenses & Downloads | Solid Sound",
+   "desc": "Answers about payments, licenses, downloads and using Solid Sound templates in your own productions.",
+   "canon": "/en/faq/",
+   "ld": [
+    "BreadcrumbList",
+    "FAQPage"
+   ],
+   "faq": 17,
+   "noindex": false
+  },
+  "/en/about/": {
+   "st": 200,
+   "title": "About Solid Sound — Online Mixing Studio & Ableton Templates",
+   "desc": "Online music studio and marketplace since 2018: mixing, mastering, remix and custom production, plus royalty-free Ableton templates and Serum presets.",
+   "canon": "/en/about/",
+   "ld": [
+    "BreadcrumbList"
+   ],
+   "faq": 0,
+   "noindex": false
+  },
+  "/en/wiki/": {
+   "st": 200,
+   "title": "Solid Wiki — Music Production Guides | Solid Sound",
+   "desc": "Free guides on music production, mixing, mastering and DJing from the Solid Sound studio: Ableton, vocals, cables, gigs and more.",
+   "canon": "/en/wiki/",
+   "ld": [
+    "BreadcrumbList"
+   ],
+   "faq": 0,
+   "noindex": false
+  },
+  "/en/wiki/how-loud-should-techno-master-be/": {
+   "st": 200,
+   "title": "How Loud Should a Techno Master Be? – Solid Sound",
+   "desc": "Techno loudness targets: about −14 LUFS for streaming, −9 to −6 LUFS for club, true peak −1 dBTP. Measure, compress and limit in 6 steps.",
+   "canon": "/en/wiki/how-loud-should-techno-master-be/",
+   "ld": [
+    "BreadcrumbList",
+    "HowTo",
+    "Article",
+    "FAQPage"
+   ],
+   "faq": 4,
+   "noindex": false
+  },
+  "/en/wiki/how-much-does-mixing-and-mastering-cost/": {
+   "st": 200,
+   "title": "How Much Does Mixing and Mastering Cost in 2026? – Solid Sound",
+   "desc": "Real 2026 prices: mixing $50–2,000+ per song, mastering $10–600+. What each tier gets you, hidden extras, and how to budget your release.",
+   "canon": "/en/wiki/how-much-does-mixing-and-mastering-cost/",
+   "ld": [
+    "BreadcrumbList",
+    "Article",
+    "FAQPage"
+   ],
+   "faq": 4,
+   "noindex": false
+  },
+  "/product/pitch/": {
+   "st": 200,
+   "title": "Pitch – Techno Ableton Live Template | Solid Sound",
+   "desc": "A techno template for Ableton Live 11 or later: a 7:30 club track at 130 BPM in B minor, inspired by Dino Maggiorana. It has 17 MIDI, 3 audio and 2 return…",
+   "canon": "/product/pitch/",
+   "ld": [
+    "FAQPage",
+    "BreadcrumbList",
+    "Product"
+   ],
+   "faq": 9,
+   "noindex": false
+  },
+  "/product/mutualism/": {
+   "st": 200,
+   "title": "Mutualism – Dark Techno Ableton Live Template | Solid Sound",
+   "desc": "A dark techno template for Ableton Live 11 or later, inspired by Adam Beyer and Vitaly Mc'lay: 128 BPM, G, 6:06. Its 15 MIDI, 3 audio and 2 return tracks…",
+   "canon": "/product/mutualism/",
+   "ld": [
+    "FAQPage",
+    "BreadcrumbList",
+    "Product"
+   ],
+   "faq": 9,
+   "noindex": false
+  },
+  "/product/time-goes-fast-documentary-piano/": {
+   "st": 200,
+   "title": "Time Goes Fast Documentary Piano – Cinematic Royalty-Free Music",
+   "desc": "Calm, cinematic solo piano in A minor, 2:49 long, for documentaries, life stories and scenes of memory and reflection. The slow pace leaves room for a…",
+   "canon": "/product/time-goes-fast-documentary-piano/",
+   "ld": [
+    "FAQPage",
+    "BreadcrumbList",
+    "Product"
+   ],
+   "faq": 5,
+   "noindex": false
+  }
+ },
+ "site": {
+  "sitemap": 103
+ }
+}
