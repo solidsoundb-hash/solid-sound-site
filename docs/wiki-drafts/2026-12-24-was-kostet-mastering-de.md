@@ -7,7 +7,7 @@ Title (≤60): Was kostet Mastering 2026? Preise in Euro im Überblick
 Description (≤155): Was kostet Mastering 2026? Marktpreise pro Song von KI bis Profi, Vinyl-Mastering, versteckte Extras und unsere Preise ab 35 € – kurz erklärt.
 Цены студии — с /de/services-prices/ (проверено 24.12): Mastering ab 35 €, Stem Mastering 59 €, Album/EP ab 5 Songs −20 % pro Song, Gratis Mastering-Demo, 50 % Anzahlung. Цены меняет автоцена — только «ab».
 Рыночные цены — из 2640 (в USD, источники RoEx, bchillmix, Twine, SoundBetter, LANDR, проверены 28.11.2026). Перевод в € по курсу ~0,86 и округление — помечено [check].
-Винил (поиск 24.12): Emil Berliner Studios, прайс 01.01.2024; Fascination Street; Diggers Factory. Своей услуги «мастеринг для винила» у студии нет — не обещаем.
+Винил (поиск 24.12): Emil Berliner Studios, прайс 01.01.2024; Fascination Street (Diggers Factory убран по SEO: это печать, не мастеринг). Своей услуги «мастеринг для винила» у студии нет — не обещаем.
 -->
 
 # Was kostet Mastering 2026? Preise in Euro im Überblick
@@ -45,10 +45,10 @@ Zwei Angebote zum gleichen Preis können sehr unterschiedliche Leistungen enthal
 
 Vinyl hat eigene Grenzen: Bass, Stereobreite, Zischlaute und die Spielzeit pro Seite. Deshalb braucht eine Platte oft einen eigenen Master und danach den Lackschnitt (Überspielung) für das Presswerk. Öffentliche Preislisten zeigen, wie unterschiedlich das berechnet wird:
 
-- **Vinyl-Mastering pro Track:** Fascination Street (Schweden) nennt „ab 49 €“ [check]; der Presswerk-Dienst Diggers Factory nennt 60 € pro Track [check].
-- **Lackschnitt pro Seite:** Emil Berliner Studios (Berlin) berechnen laut Preisliste vom 01.01.2024 130 € für eine 7-Zoll-Seite, Half-Speed-Schnitt kostet 120 € pro Seite extra [check].
+- **Vinyl-Mastering pro Track:** Fascination Street (Schweden) nennt „ab 49 €“ [check].
+- **Lackschnitt pro Seite:** Emil Berliner Studios (Berlin) berechnen laut Preisliste (Stand 2024) 130 € für eine 7-Zoll-Seite, Half-Speed-Schnitt kostet 120 € pro Seite extra [check].
 
-Manche Studios rechnen pro Track, andere pro Seite. Frag deshalb nach dem Gesamtpreis für deine Platte und prüf, ob die Mehrwertsteuer (in Deutschland 19 %) schon enthalten ist. Ein Vinyl-Master ersetzt keinen Streaming-Master: Für Spotify & Co. brauchst du meist eine eigene Version.
+Manche Studios rechnen pro Track, andere pro Seite. Frag deshalb nach dem Gesamtpreis für deine Platte und prüf, ob die Mehrwertsteuer (in Deutschland 19 %) schon enthalten ist. Die Pressung der Platten kostet extra. Ein Vinyl-Master ersetzt keinen Streaming-Master: Für Spotify & Co. brauchst du meist eine eigene Version.
 
 ## So viel kostet Mastering bei Solid Sound
 
@@ -77,10 +77,10 @@ Beim Stereo-Mastering bearbeitet der Engineer deine fertige Stereodatei. Beim St
 
 ### Warum ist Vinyl-Mastering teurer?
 
-Eine Platte hat physische Grenzen: zu viel Bass, zu breite Stereobilder oder scharfe Zischlaute können beim Schnitt Probleme machen. Der Engineer passt den Master daran an, danach folgt der Lackschnitt pro Seite. Öffentliche Preislisten nennen etwa 49–60 € pro Track für das Mastering [check], der Schnitt kommt dazu.
+Eine Platte hat physische Grenzen: zu viel Bass, zu breite Stereobilder oder scharfe Zischlaute können beim Schnitt Probleme machen. Der Engineer passt den Master daran an, danach folgt der Lackschnitt pro Seite. Öffentliche Preislisten nennen ab etwa 49 € pro Track für das Mastering [check], der Schnitt und die Pressung kommen dazu.
 
 ---
 
 **Quellen für Marktpreise** (geprüft 28.11.2026, Preise in US-Dollar, umgerechnet [check]): RoEx „How Much Does It Cost to Mix and Master a Song in 2026?“, bchillmix Preisguides 2026, Twine „Mastering engineer rates“, SoundBetter-Profile, LANDR-Preisseite.
-**Quellen Vinyl** (geprüft 24.12.2026): Emil Berliner Studios, Preisliste Vinyl 01.01.2024 (emil-berliner-studios.com); Fascination Street, „Vinyl mastering“ (fascinationstreet.se); Diggers Factory Hilfe-Center, „Do you provide mastering services?“.
+**Quellen Vinyl** (geprüft 24.12.2026): Emil Berliner Studios, Preisliste Vinyl, Stand 2024 (emil-berliner-studios.com); Fascination Street, „Vinyl mastering“ (fascinationstreet.se).
 **Weiterlesen:** [How much does mixing and mastering cost (EN)](https://solid-sound.net/en/wiki/how-much-does-mixing-and-mastering-cost/)
