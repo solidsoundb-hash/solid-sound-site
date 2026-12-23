@@ -2,7 +2,7 @@
 Черновик DE-статьи вики. Копирайтер, 24.12.2026. На сверку SEO, публикация после «да» владельца / хода «Задач».
 Ключ: was kostet mastering 2026; доп.: mastering kosten, vinyl mastering kosten ★, mastering preise
 Основа: EN 2640 /en/wiki/how-much-does-mixing-and-mastering-cost/ — не дословный перевод.
-hreflang: de ↔ en (2640). Адрес предложен: /de/wiki-de/was-kostet-mastering/ (уточнить у SEO, как устроены DE-адреса вики).
+hreflang: de ↔ en (2640). Адрес (SEO подтвердил 24.12): /de/wiki-de/was-kostet-mastering/. SEO: цены в €, «ca.», округлённо; [check] — для владельца.
 Title (≤60): Was kostet Mastering 2026? Preise in Euro im Überblick
 Description (≤155): Was kostet Mastering 2026? Marktpreise pro Song von KI bis Profi, Vinyl-Mastering, versteckte Extras und unsere Preise ab 35 € – kurz erklärt.
 Цены студии — с /de/services-prices/ (проверено 24.12): Mastering ab 35 €, Stem Mastering 59 €, Album/EP ab 5 Songs −20 % pro Song, Gratis Mastering-Demo, 50 % Anzahlung. Цены меняет автоцена — только «ab».
@@ -18,7 +18,7 @@ Jede Woche fragt uns jemand: „Ist dieser Preis fair?“ Hier sind die Preisspa
 
 ## Mastering-Preise 2026: die Spannen
 
-Preise pro Song für einen typischen Track von 3–4 Minuten. Die Quellen nennen Preise in US-Dollar; wir haben sie gerundet in Euro umgerechnet [check]. Hol dir vor der Buchung immer ein aktuelles Angebot.
+Preise pro Song für einen typischen Track von 3–4 Minuten. Das sind Orientierungswerte für 2026: Die Quellen nennen Preise in US-Dollar, wir haben sie gerundet in Euro umgerechnet [check]. Hol dir vor der Buchung immer ein aktuelles Angebot.
 
 | Stufe | Preis pro Song | Gut für |
 |---|---|---|
@@ -59,7 +59,7 @@ Unsere Preise sind in Euro und online einsehbar:
 - **Album / EP** ab 5 Songs: −20 % pro Song
 - In jedem Mixing-Paket ist Stereo Mastering Pro schon enthalten.
 
-Du zahlst 50 % zum Start und den Rest erst, wenn dir das Ergebnis gefällt. Den ersten Song bekommst du als kostenlose Mastering-Demo. Alle aktuellen Preise findest du auf [Preise & Leistungen](https://solid-sound.net/de/services-prices/), deinen Gesamtpreis rechnest du im [Studio-Rechner](https://solid-sound.net/de/studio-calculator/) aus. Ein eigenes Vinyl-Mastering bieten wir derzeit nicht an.
+Du zahlst 50 % zum Start und den Rest erst, wenn dir das Ergebnis gefällt. Den ersten Song bekommst du als kostenlose Mastering-Demo. Alle aktuellen Preise findest du auf [Preise & Leistungen](https://solid-sound.net/de/services-prices/), deinen Gesamtpreis rechnest du im [Studio-Rechner](https://solid-sound.net/de/studio-calculator/?s=mastering) aus. Ein eigenes Vinyl-Mastering bieten wir derzeit nicht an.
 
 ## Häufige Fragen
 
