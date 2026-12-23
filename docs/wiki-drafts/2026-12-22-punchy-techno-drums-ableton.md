@@ -5,13 +5,14 @@
 Для кого и зачем: продюсер техно в Ableton (docs/clients/personas.md) — барабаны «плоские», в клубе не бьют. Ответ + встроенные устройства + шаблон, где это видно.
 Наши ссылки: Intricate (FM-бочка и хэты), Kratos, статьи rumble kick и compression, услуга сведения.
 Slug: punchy-techno-drums-ableton · Тема вики: producers · Время чтения ≈ 5 мин.
-Title (≤60): Punchy Techno Drums in Ableton: 6 Fixes With Stock Devices
+Title (≤60): How to Make Techno Drums Punchy in Ableton: 6 Fixes
+Ключ (SEO 24.12): how to make techno drums punchy in Ableton; доп.: techno kick punch, drum bus compression
 Description (≤155): Make techno drums punch in Ableton with stock devices: Drum Buss, compressor attack, parallel compression, EQ space and saturation. Settings in 6 steps.
 Карточка: «Punchy techno drums in Ableton» / «6 fixes with stock devices, from attack to space.»
 Числа с [check] — сверить в Ableton перед публикацией (Тестировщик или владелец).
 -->
 
-# Punchy Techno Drums in Ableton: 6 Fixes With Stock Devices
+# How to Make Techno Drums Punchy in Ableton: 6 Fixes
 
 Drums punch when the start of each hit is louder than its tail and nothing else fights for that space. In Ableton, stock devices get you there: a slower compressor attack, Drum Buss, parallel compression and EQ cuts around the kick.
 
@@ -21,7 +22,7 @@ Below are six fixes in the order we use them in our own techno projects.
 
 ### 1. Start with the right samples and levels
 
-No processing saves a dull sample. Pick a kick with a clear click at the start and a short, controlled tail. Then set levels before you touch any effect: kick peaking around −6 dBFS [check] on its own channel, hats and percussion clearly below it.
+No processing saves a dull sample. Techno kick punch starts with the sample: pick a kick with a clear click at the start and a short, controlled tail. Then set levels before you touch any effect: kick peaking around −6 dBFS [check] on its own channel, hats and percussion clearly below it.
 
 Turn the master down rather than pushing every channel up. Punch needs headroom. If the master limiter is already working hard, every hit gets flattened before you hear it.
 
@@ -29,7 +30,7 @@ Turn the master down rather than pushing every channel up. Punch needs headroom.
 
 The most common mistake is a compressor with a very fast attack on the drums. It catches the start of the hit and squashes exactly the part that makes it punch.
 
-On the drum group, try Ableton's Glue Compressor:
+For drum bus compression, put Ableton's Glue Compressor on the drum group:
 - Attack: 10 or 30 ms [check], so the first hit passes before the compressor reacts.
 - Release: Auto, or set it so the needle recovers before the next kick.
 - Ratio: 2:1 or 4:1, with 2–4 dB of gain reduction [check].

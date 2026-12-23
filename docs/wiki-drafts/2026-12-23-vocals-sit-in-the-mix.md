@@ -6,6 +6,7 @@
 Наши ссылки: запись чистого вокала, компрессия, ревер и глубина, mixing vs mastering, цены сведения (через страницу, цены меняет автоцена — только «from»), бесплатный разбор.
 Slug: how-to-make-vocals-sit-in-the-mix · Тема вики: mixing · Время чтения ≈ 5 мин.
 Title (≤60): How to Make Vocals Sit in the Mix: 7 Steps That Work
+Ключ (SEO 24.12): how to make vocals sit in the mix; доп.: vocal mixing tips, vocal EQ compression (раздел 2–3)
 Description (≤155): Vocals buried or sitting on top of the beat? Fix them in 7 steps: clean-up, EQ, two-stage compression, de-essing, space and automation. Settings included.
 Карточка: «Make vocals sit in the mix» / «7 steps from clean-up to automation.»
 Числа с [check] — сверить перед публикацией (Тестировщик или владелец).
@@ -15,7 +16,7 @@ Description (≤155): Vocals buried or sitting on top of the beat? Fix them in 7
 
 A vocal sits in the mix when its level stays steady, it has its own frequency space and it shares the same room as the beat. Clean the recording, cut what clashes with EQ, control level with two gentle compressors, tame the "s" sounds, then add space and automate.
 
-Below is the order we use when we mix vocals in the studio.
+These vocal mixing tips follow the order we use in the studio.
 
 ## 7 steps, in order
 
