@@ -1,5 +1,5 @@
 {
- "date": "2026-12-14",
+ "date": "2026-12-23",
  "ran": [
   "products",
   "competitors",
@@ -7,8 +7,8 @@
   "security"
  ],
  "metrics": {
-  "products": 8,
-  "products_with_issues": 0,
+  "products": 9,
+  "products_with_issues": 8,
   "plugins_outdated": 21,
   "plugins_vulnerable": 0
  }

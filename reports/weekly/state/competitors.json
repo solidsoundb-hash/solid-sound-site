@@ -296,2507 +296,2581 @@
   }
  },
  "Production Music Live": {
-  "organica-vol-7-full-production-suite": {
-   "t": "Organica Vol. 7 - Full Production Suite",
-   "p": 47,
-   "cmp": 0
-  },
-  "ableton-creative-toolkit": {
-   "t": "Ableton Live Preset Pack - Ableton Creative Toolkit",
-   "p": 47,
-   "cmp": 0
-  },
-  "melodic-techno-sound-pack-meridian": {
-   "t": "Melodic Techno - Sound Pack - Meridian",
-   "p": 67,
-   "cmp": 0
-  },
-  "melodic-dubstep-sound-pack-stardust": {
-   "t": "Melodic Dubstep & Future Bass - Sound Pack - Stardust",
-   "p": 67,
-   "cmp": 0
-  },
-  "melodic-house-sound-pack-sunset-vibes-vol-2": {
-   "t": "Melodic House - Sound Pack - Sunset Vibes Vol.2",
-   "p": 67,
-   "cmp": 0
-  },
-  "deep-progressive-house-vol-2-sound-pack-grains": {
-   "t": "Deep Progressive House Vol.2 - Sound Pack - Grains",
-   "p": 67,
-   "cmp": 0
-  },
-  "vocals-vol-8-sample-pack-afro-house": {
-   "t": "Vocals Vol.8 - Sample Pack - Afro House",
-   "p": 37,
-   "cmp": 37
-  },
-  "indie-dance-sound-pack-surge": {
-   "t": "Indie Dance - Sound Pack - Surge",
-   "p": 67,
-   "cmp": 0
-  },
-  "melodic-percussive-sound-pack-savanna-vol-2": {
-   "t": "Melodic & Percussive Sound Pack - Savanna Vol.2",
-   "p": 67,
-   "cmp": 0
-  },
-  "progressive-house-sound-pack-mainstage-edm-vibes": {
-   "t": "Progressive House - Sound Pack - Mainstage EDM Vibes",
-   "p": 67,
-   "cmp": 0
-  },
-  "course-afro-tech-from-start-to-finish": {
-   "t": "Course: Afro Tech From Start to Finish",
-   "p": 57,
-   "cmp": 0
-  },
-  "infinite-dreams-vol-8-midi-pack": {
-   "t": "Infinite Dreams Vol.8 - MIDI Pack",
-   "p": 32,
-   "cmp": 0
-  },
-  "timeless-vol-4-sound-pack-electronic-classics": {
-   "t": "Timeless Vol. 4 - Sound Pack - Electronic Classics",
-   "p": 67,
-   "cmp": 0
-  },
-  "melodic-techno-sound-pack-rising": {
-   "t": "Melodic Techno - Sound Pack - Rising",
-   "p": 67,
-   "cmp": 0
-  },
-  "course-deep-progressive-house-from-start-to-finish": {
-   "t": "Course: Deep Progressive House From Start to Finish",
-   "p": 57,
-   "cmp": 0
-  },
-  "melodic-percussive-sound-pack-savanna": {
-   "t": "Melodic & Percussive Sound Pack - Savanna",
-   "p": 67,
-   "cmp": 0
-  },
-  "indie-dance-sound-pack-shift": {
-   "t": "Indie Dance - Sound Pack - Shift",
-   "p": 67,
-   "cmp": 0
-  },
-  "course-indie-dance-from-start-to-finish": {
-   "t": "Course: Indie Dance From Start to Finish",
-   "p": 57,
-   "cmp": 0
-  },
-  "breaks-vol-2-sound-pack-flux": {
-   "t": "Breaks Vol. 2 - Sound Pack - Flux",
-   "p": 67,
-   "cmp": 0
-  },
-  "infinite-dreams-vol-7-midi-pack": {
-   "t": "Infinite Dreams Vol.7 - MIDI Pack",
-   "p": 32,
-   "cmp": 0
-  },
-  "melodic-house-sound-pack-bloom": {
-   "t": "Melodic House - Sound Pack - Bloom",
-   "p": 67,
-   "cmp": 0
-  },
-  "course-melodic-deep-house-from-start-to-finish": {
-   "t": "Course: Melodic Deep House From Start to Finish",
-   "p": 57,
-   "cmp": 0
-  },
-  "serum-2-presets-dimensions-vol-2": {
-   "t": "Serum 2 Presets - Dimensions Vol. 2",
-   "p": 47,
-   "cmp": 0
-  },
-  "trance-vol-2-sound-pack-unity": {
-   "t": "Trance Vol. 2 - Sound Pack - Unity",
-   "p": 67,
-   "cmp": 0
-  },
-  "course-trance-from-start-to-finish": {
-   "t": "Course: Trance From Start to Finish",
-   "p": 57,
-   "cmp": 0
-  },
-  "pml-gift-pack": {
-   "t": "PML Holiday Pack",
-   "p": 47,
-   "cmp": 594
-  },
-  "course-low-end-kick-bass-setup": {
-   "t": "Course: Low End – Kick & Bass Setup",
-   "p": 57,
-   "cmp": 0
-  },
-  "sub-37-vol-2-full-sound-pack": {
-   "t": "Sub 37 Vol. 2 - Full Sound Pack",
-   "p": 37,
-   "cmp": 0
-  },
-  "deep-premium-vol-10-drum-sample-pack": {
-   "t": "Deep Premium Vol.10 - Drum Sample Pack",
-   "p": 47,
-   "cmp": 0
-  },
-  "serum-2-presets-feelings-vol-3": {
-   "t": "Serum 2 Presets - Feelings Vol.3",
-   "p": 47,
-   "cmp": 0
-  },
-  "serum-2-presets-bass-pack-vol-2": {
-   "t": "Serum 2 Presets - Bass Pack Vol.2",
-   "p": 47,
-   "cmp": 0
-  },
-  "techno-bundle-signature-sounds": {
-   "t": "Techno Bundle - Signature Sounds",
-   "p": 234,
-   "cmp": 0
-  },
-  "techno-sound-pack-voltage": {
-   "t": "Techno - Sound Pack - Voltage",
-   "p": 67,
-   "cmp": 0
-  },
-  "tech-house-bundle-signature-sounds": {
-   "t": "Tech House Bundle - Signature Sounds",
-   "p": 234,
-   "cmp": 0
-  },
-  "kicks-sample-pack-vol-3": {
-   "t": "Kicks - Sample Pack Vol.3",
-   "p": 32,
-   "cmp": 0
-  },
-  "deep-progressive-house-sound-pack-particles": {
-   "t": "Deep Progressive House - Sound Pack - Particles",
-   "p": 67,
-   "cmp": 0
-  },
-  "infinite-dreams-vol-6-midi-pack": {
-   "t": "Infinite Dreams Vol.6 - MIDI Pack",
-   "p": 32,
-   "cmp": 0
-  },
-  "course-tech-house-from-start-to-finish": {
-   "t": "Course: Tech House From Start to Finish",
-   "p": 57,
-   "cmp": 0
-  },
-  "tech-house-sound-pack-drift": {
-   "t": "Tech House - Sound Pack - Drift",
-   "p": 67,
-   "cmp": 0
-  },
-  "vocals-vol-7-sample-pack": {
-   "t": "Vocals Vol.7 - Sample Pack",
-   "p": 37,
-   "cmp": 37
-  },
-  "course-timeless-melodic-techno-from-start-to-finish": {
-   "t": "Course: Timeless Melodic Techno From Start to Finish",
-   "p": 57,
-   "cmp": 0
-  },
-  "timeless-vol-3-sound-pack-electronic-classics": {
-   "t": "Timeless Vol. 3 - Sound Pack - Electronic Classics",
-   "p": 67,
-   "cmp": 0
-  },
-  "afro-house-sound-pack-vol-5": {
-   "t": "Afro House Sound Pack Vol.5",
-   "p": 67,
-   "cmp": 0
-  },
-  "melodic-techno-and-trance-diva-presets-by-aiyn-zahev-vol-3": {
-   "t": "Melodic Techno and Trance - Diva Presets by Aiyn Zahev Vol.3",
-   "p": 44,
-   "cmp": 0
-  },
-  "retro-house-sound-pack-zara": {
-   "t": "Retro House - Sound Pack - Zara",
-   "p": 67,
-   "cmp": 0
-  },
-  "complete-melodic-house-start-to-finish-academy-vol-2": {
-   "t": "Complete Melodic House Start to Finish Academy Vol.2",
-   "p": 194,
-   "cmp": 0
-  },
-  "infinite-dreams-vol-5-midi-pack": {
-   "t": "Infinite Dreams Vol.5 - MIDI Pack",
-   "p": 32,
-   "cmp": 0
-  },
-  "everything-bundle-year-edition-2026": {
-   "t": "Everything Bundle - Year Edition (All Courses & All Sound Packs of 2026)",
-   "p": 297,
-   "cmp": 594
-  },
-  "melodic-techno-sound-pack-eclipse": {
-   "t": "Melodic Techno - Sound Pack - Eclipse",
-   "p": 67,
-   "cmp": 0
-  },
-  "course-melodic-techno-track-from-start-to-finish-pml406": {
-   "t": "Course: Melodic Techno Track from Start to Finish (\"Find Love\")",
-   "p": 57,
-   "cmp": 0
-  },
-  "live-set-start-to-finish-academy": {
-   "t": "Live Set Start To Finish Academy",
-   "p": 247,
-   "cmp": 0
-  },
-  "masterclass-becoming-monolink": {
-   "t": "Masterclass: Becoming Monolink",
-   "p": 67,
-   "cmp": 0
-  },
-  "serum-2-techno-vol-2-presets": {
-   "t": "Serum 2 - Techno Presets Vol.2",
-   "p": 47,
-   "cmp": 0
-  },
-  "breakbeat-sound-pack-motion": {
-   "t": "Breakbeat - Sound Pack - Motion",
-   "p": 67,
-   "cmp": 0
-  },
-  "organica-vol-6-full-production-suite": {
-   "t": "Organica Vol. 6 - Full Production Suite",
-   "p": 47,
-   "cmp": 57
-  },
-  "melodic-house-sound-pack-afterglow": {
-   "t": "Melodic House - Sound Pack - Afterglow",
-   "p": 67,
-   "cmp": 0
-  },
-  "melodic-techno-sound-pack-monument": {
-   "t": "Melodic Techno - Sound Pack - Monument",
-   "p": 67,
-   "cmp": 0
-  },
-  "melodic-techno-bundle-signature-sounds": {
-   "t": "Melodic Techno Bundle - Signature Sounds",
-   "p": 234,
-   "cmp": 0
-  },
-  "melodic-house-bundle-signature-sounds": {
-   "t": "Melodic House Bundle - Signature Sounds",
-   "p": 234,
-   "cmp": 0
-  },
-  "dub-techno-sound-pack-flow": {
-   "t": "Dub Techno - Sound Pack - Flow",
-   "p": 67,
-   "cmp": 0
-  },
-  "serum-2-presets-bundle": {
-   "t": "Serum 2 Presets Bundle",
-   "p": 194,
-   "cmp": 178
-  },
-  "infinite-dreams-vol-4-midi-pack": {
-   "t": "Infinite Dreams Vol.4 - MIDI Pack",
-   "p": 32,
-   "cmp": 0
-  },
-  "organic-house-sound-pack-woodlands": {
-   "t": "Organic House - Sound Pack - Woodlands",
-   "p": 67,
-   "cmp": 0
-  },
-  "trance-hard-dance-sound-pack": {
-   "t": "Trance & Hard Dance - Sound Pack - Supersonic",
-   "p": 67,
-   "cmp": 0
-  },
-  "afro-house-sample-pack-sounds-from-the-cape": {
-   "t": "Afro House - Sample Pack - Sounds From The Cape",
-   "p": 37,
-   "cmp": 0
-  },
-  "serum-2-afro-house-presets": {
-   "t": "Serum 2 - Afro House Presets",
-   "p": 37,
-   "cmp": 0
-  },
-  "afro-house-sound-pack-vol-4": {
-   "t": "Afro House Sound Pack Vol.4",
-   "p": 67,
-   "cmp": 0
-  },
-  "course-afro-house-from-start-to-finish": {
-   "t": "Course: Afro House from Start to Finish",
-   "p": 57,
-   "cmp": 0
-  },
-  "course-advanced-sound-design-with-serum-2": {
-   "t": "Course: Advanced Sound Design with Serum 2",
-   "p": 47,
-   "cmp": 0
-  },
-  "timeless-vol-2-sound-pack-electronic-classics": {
-   "t": "Timeless Vol. 2 - Sound Pack - Electronic Classics",
-   "p": 67,
-   "cmp": 0
-  },
-  "serum-2-melodic-progressive-presets": {
-   "t": "Serum 2 - Melodic Progressive Presets",
-   "p": 47,
-   "cmp": 0
-  },
-  "melodic-house-sound-pack-fragments": {
-   "t": "Melodic House - Sound Pack - Fragments",
-   "p": 67,
-   "cmp": 0
-  },
-  "course-melodic-house-track-from-start-to-finish-pml379": {
-   "t": "Course: Melodic House Track from Start to Finish",
-   "p": 57,
-   "cmp": 0
-  },
-  "midi-complete-pack-preset-bundle-upsells": {
-   "t": "MIDI COMPLETE PACK + Preset Bundle Upsells",
-   "p": 294,
-   "cmp": 0
-  },
-  "diva-presets-deep-melodics-vol-1": {
-   "t": "Diva Presets - Deep Melodics Vol.1",
-   "p": 47,
-   "cmp": 0
-  },
-  "diva-presets-deep-melodics-vol-2": {
-   "t": "Diva Presets - Deep Melodics Vol.2",
-   "p": 47,
-   "cmp": 47
-  },
-  "tech-house-sound-pack-pulse": {
-   "t": "Tech House - Sound Pack - Pulse",
-   "p": 57,
-   "cmp": 0
-  },
-  "techno-underground-sample-pack": {
-   "t": "Techno Underground - Sample Pack",
-   "p": 37,
-   "cmp": 0
-  },
-  "techno-sound-pack-energy": {
-   "t": "Techno - Sound Pack - Energy",
-   "p": 57,
-   "cmp": 0
-  },
-  "course-techno-track-from-start-to-finish-pml374": {
-   "t": "Course: Techno Track from Start to Finish",
-   "p": 57,
-   "cmp": 0
-  },
-  "x-upgrade-course-plan": {
-   "t": "PML Custom Pack",
-   "p": 29.9,
-   "cmp": 0
-  },
-  "infinite-dreams-vol-3-midi-pack": {
-   "t": "Infinite Dreams Vol.3 - MIDI Pack",
-   "p": 32,
-   "cmp": 0
-  },
-  "complete-classic-house-start-to-finish-academy": {
-   "t": "Complete Classic House Start to Finish Academy",
-   "p": 194,
-   "cmp": 0
-  },
-  "course-serum-2": {
-   "t": "Course: Serum 2 and Sound Design",
-   "p": 57,
-   "cmp": 0
-  },
-  "serum-2-techno-presets": {
-   "t": "Serum 2 - Techno Presets Vol.1",
-   "p": 47,
-   "cmp": 0
-  },
-  "course-melodic-techno-track-from-start-to-finish": {
-   "t": "Course: Melodic Techno Track from Start to Finish (\"Burning\")",
-   "p": 57,
-   "cmp": 0
-  },
-  "melodic-techno-sound-pack-mesmerize": {
-   "t": "Melodic Techno - Sound Pack - Mesmerize",
-   "p": 67,
-   "cmp": 0
-  },
-  "deep-premium-vol-9-drum-sample-pack": {
-   "t": "Deep Premium Vol.9 - Drum Sample Pack",
-   "p": 47,
-   "cmp": 0
-  },
-  "serum-2-presets-feelings-2": {
-   "t": "Serum 2 Presets - Feelings Vol.2",
-   "p": 47,
-   "cmp": 0
-  },
-  "kicks-sample-pack-vol-2": {
-   "t": "Kicks - Sample Pack Vol.2",
-   "p": 32,
-   "cmp": 0
-  },
-  "trance-sound-pack-eternity": {
-   "t": "Trance - Sound Pack - Eternity",
-   "p": 57,
-   "cmp": 0
-  },
-  "melodic-bass-house-sound-pack-vibes": {
-   "t": "Melodic Bass House - Sound Pack - Vibes",
-   "p": 57,
-   "cmp": 0
-  },
-  "infinite-dreams-vol-2-midi-pack": {
-   "t": "Infinite Dreams Vol.2 - MIDI Pack",
-   "p": 32,
-   "cmp": 0
-  },
-  "arrangement-academy": {
-   "t": "Arrangement Academy",
-   "p": 117,
-   "cmp": 0
-  },
-  "minimal-melodic-techno-sound-pack-voyager": {
-   "t": "Minimal Melodic Techno - Sound Pack - Voyager",
-   "p": 57,
-   "cmp": 0
-  },
-  "melodic-house-sound-pack-beyond-life": {
-   "t": "Melodic House - Sound Pack - Beyond Life",
-   "p": 57,
-   "cmp": 0
-  },
-  "house-sound-pack-fun-times": {
-   "t": "House - Sound Pack - Fun Times",
-   "p": 67,
-   "cmp": 0
-  },
-  "afro-house-sound-pack-vol-3": {
-   "t": "Afro House Sound Pack Vol.3",
-   "p": 67,
-   "cmp": 0
-  },
-  "everything-bundle-year-edition-2025": {
-   "t": "Everything Bundle - Year Edition (All Courses & All Sound Packs of 2025)",
-   "p": 297,
-   "cmp": 594
-  },
-  "everything-bundle-collectors-edition-2024": {
-   "t": "Everything Bundle - Collector's Edition 2024",
-   "p": 997,
-   "cmp": 997
-  },
-  "melodic-techno-sound-pack-mystique": {
-   "t": "Melodic Techno - Sound Pack - Mystique",
-   "p": 67,
-   "cmp": 0
-  },
-  "moon-rocks-ableton-techno-template": {
-   "t": "Techno - Moon Rocks - Ableton Template",
-   "p": 32,
-   "cmp": 0
-  },
-  "deep-dynamics-sound-pack": {
-   "t": "Melodic Techno - Deep Dynamic - Sound Pack",
-   "p": 67,
-   "cmp": 0
-  },
-  "techno-berlin-2010s-sound-pack": {
-   "t": "Techno - Sound Pack - Berlin",
-   "p": 67,
-   "cmp": 0
-  },
-  "progressive-melodic-techno-sound-pack": {
-   "t": "Progressive Melodic Techno - Sound Pack",
-   "p": 67,
-   "cmp": 0
-  },
-  "melodic-techno-axon-terminals-sound-pack": {
-   "t": "Melodic Techno - Axon Terminals - Sound Pack",
-   "p": 57,
-   "cmp": 0
-  },
-  "melodic-techno-analog-rooms-sound-pack": {
-   "t": "Melodic Techno - Analog Rooms - Sound Pack",
-   "p": 67,
-   "cmp": 0
-  },
-  "timeless-vol-1-sound-pack-electronic-classics": {
-   "t": "Timeless Vol. 1 - Sound Pack - Electronic Classics",
-   "p": 67,
-   "cmp": 0
-  },
-  "deep-house-sound-pack-reflections": {
-   "t": "Deep House - Sound Pack - Reflections",
-   "p": 67,
-   "cmp": 0
-  },
-  "acoustic-melodic-house-themes-vol-5": {
-   "t": "Acoustic Melodic House Themes - Vol.5",
-   "p": 47,
-   "cmp": 0
-  },
-  "afro-house-sound-pack-vol-2": {
-   "t": "Afro House Sound Pack Vol.2",
-   "p": 67,
-   "cmp": 0
-  },
-  "vocals-vol-6-sample-pack": {
-   "t": "Vocals Vol.6 - Sample Pack",
-   "p": 37,
-   "cmp": 37
-  },
-  "melodic-techno-sound-pack-mirage": {
-   "t": "Melodic Techno - Sound Pack - Mirage",
-   "p": 67,
-   "cmp": 67
-  },
-  "vocals-vol-5-sample-pack-afro-house": {
-   "t": "Vocals Vol.5 - Sample Pack - Afro House",
-   "p": 39.9,
-   "cmp": 49.9
-  },
-  "vocals-vol-4-sample-pack-tech-house": {
-   "t": "Vocals Vol.4 - Sample Pack - Tech House",
-   "p": 37,
-   "cmp": 44
-  },
-  "cercle-sounds-vol-4-diva-preset-pack": {
-   "t": "Cercle Sounds Vol 4 - Diva Preset Pack for Techno and Melodic House",
-   "p": 39.9,
-   "cmp": 39.9
-  },
-  "complete-afro-house-start-to-finish-academy": {
-   "t": "Complete Afro House Start to Finish Academy",
-   "p": 194,
-   "cmp": 0
-  },
-  "complete-tech-house-academy-to-finish-academy": {
-   "t": "Complete Tech House Start to Finish Academy",
-   "p": 194,
-   "cmp": 0
-  },
-  "afro-house-bundle": {
-   "t": "Afro House Bundle",
-   "p": 234,
-   "cmp": 0
-  },
-  "inner-glow-midi-pack": {
-   "t": "MIDI Pack - Inner Glow - Melodic House and Techno",
-   "p": 47,
-   "cmp": 47
-  },
-  "afro-house-sound-pack": {
-   "t": "Afro House Sound Pack",
-   "p": 47,
-   "cmp": 0
-  },
-  "infinite-dreams-midi-pack": {
-   "t": "Infinite Dreams - MIDI Pack by Francois",
-   "p": 32,
-   "cmp": 32
-  },
-  "organica-vol-5-full-production-suite": {
-   "t": "Organica Vol. 5 - Full Production Suite",
-   "p": 47,
-   "cmp": 57
-  },
-  "complete-techno-start-to-finish-academy": {
-   "t": "Complete Techno Start to Finish Academy",
-   "p": 194,
-   "cmp": 0
-  },
-  "vocals-bundle": {
-   "t": "Vocals Bundle",
-   "p": 87,
-   "cmp": 0
-  },
-  "vocalized-vol-2-sample-pack": {
-   "t": "Vocalized Vol.2 - Sample Pack",
-   "p": 37,
-   "cmp": 39.9
-  },
-  "vocals-vol-3-sample-pack": {
-   "t": "Vocals Vol.3 - Sample Pack",
-   "p": 37,
-   "cmp": 39.9
-  },
-  "kick-sample-pack-vol-1": {
-   "t": "Kicks - Sample Pack Vol.1",
-   "p": 29.6,
-   "cmp": 29.9
-  },
-  "course-beginner-to-advanced-start-to-finish-in-ableton-live-12": {
-   "t": "Course: Beginner to Advanced in Ableton Live 12 - Start to Finish",
-   "p": 97,
-   "cmp": 97
-  },
-  "ableton-live-presets-bundle": {
-   "t": "Ableton Live Presets Bundle",
-   "p": 127,
-   "cmp": 0
-  },
-  "deep-premium-vol-8-drum-sample-pack": {
-   "t": "Deep Premium Vol.8 - Drum Sample Pack",
-   "p": 47,
-   "cmp": 0
-  },
-  "melodic-house-production-kit-twilight-rhythms": {
-   "t": "Melodic House - Sound Pack - Twilight Rhythms",
-   "p": 67,
-   "cmp": 0
-  },
-  "melodic-techno-and-trance-diva-presets-by-aiyn-zahev-vol-2": {
-   "t": "Melodic Techno and Trance - Diva Presets by Aiyn Zahev Vol.2",
-   "p": 44,
-   "cmp": 0
-  },
-  "complete-melodic-techno-start-to-finish-academy-vol-2": {
-   "t": "Complete Melodic Techno Start to Finish Academy Vol.2",
-   "p": 194,
-   "cmp": 0
-  },
-  "serum-presets-melodic-house-feelings": {
-   "t": "Serum Presets - Melodic House - Feelings",
-   "p": 39.9,
-   "cmp": 44
-  },
-  "serum-presets-bass-pack-vol-1": {
-   "t": "Serum Presets - Bass Pack Vol.1",
-   "p": 37,
-   "cmp": 44
-  },
-  "antithesis-techno-sound-pack": {
-   "t": "Techno - Sound Pack - Antithesis",
-   "p": 47,
-   "cmp": 0
-  },
-  "masterclass-julia-borelli-mixing-and-mastering": {
-   "t": "Masterclass: Julia Borelli - Mixing and Mastering",
-   "p": 97,
-   "cmp": 97
-  },
-  "everything-bundle-year-edition-2024": {
-   "t": "Everything Bundle - Year Edition (All Courses  & All Sound Packs of 2024)",
-   "p": 297,
-   "cmp": 394
-  },
-  "everything-bundle-collectors-edition-2023": {
-   "t": "Everything Bundle - Collector's Edition 2023",
-   "p": 497,
-   "cmp": 994
-  },
-  "masterclass-super-flu": {
-   "t": "Masterclass: Super Flu",
-   "p": 57,
-   "cmp": 0
-  },
-  "acoustic-melodic-house-themes-vol-4": {
-   "t": "Acoustic Melodic House Themes - Vol.4",
-   "p": 47,
-   "cmp": 0
-  },
-  "techno-production-pack-radiation": {
-   "t": "Techno Production Pack - Radiation",
-   "p": 47,
-   "cmp": 0
-  },
-  "serum-modern-melodic-techno-presets": {
-   "t": "Serum Modern Melodic Techno Presets",
-   "p": 37,
-   "cmp": 0
-  },
-  "course-serum-sound-design-modern-melodic-techno": {
-   "t": "Course: Serum Sound Design - Modern Melodic Techno",
-   "p": 47,
-   "cmp": 0
-  },
-  "course-organic-house-track-from-start-to-finish-vol-2": {
-   "t": "Course: Organic House Track from Start to Finish Vol.2",
-   "p": 57,
-   "cmp": 0
-  },
-  "organica-vol-4-full-production-suite": {
-   "t": "Organica Vol. 4 - Full Production Suite",
-   "p": 47,
-   "cmp": 0
-  },
-  "fl-full-bundle-by-pml-upsells": {
-   "t": "FL Full Bundle by PML + More",
-   "p": 294,
-   "cmp": 0
-  },
-  "techno-production-pack-overdrive": {
-   "t": "Techno Sound Pack - Overdrive",
-   "p": 97,
-   "cmp": 117
-  },
-  "ultra-progressive-house-edm-bundle": {
-   "t": "Progressive House EDM - Sound Pack - Ultra",
-   "p": 67,
-   "cmp": 0
-  },
-  "serum-preset-bundle": {
-   "t": "Serum Presets Bundle",
-   "p": 294,
-   "cmp": 274
-  },
-  "serum-presets-collection-vol-2": {
-   "t": "Serum Presets Collection Vol. 2",
-   "p": 298,
-   "cmp": 0
-  },
-  "serum-techno-presets-vol-3": {
-   "t": "Serum Techno Presets Vol.3",
-   "p": 37,
-   "cmp": 0
-  },
-  "melodic-organic-sample-pack-by-fejka": {
-   "t": "Fejka: Melodic & Organic Sample Pack",
-   "p": 47,
-   "cmp": 0
-  },
-  "pml-sound-design-bundle": {
-   "t": "Sound Design Bundle",
-   "p": 137,
-   "cmp": 0
-  },
-  "tech-house-start-to-finish-bundle": {
-   "t": "Tech House - Sound Pack - Flow",
-   "p": 67,
-   "cmp": 0
-  },
-  "tech-house-masterclass-start-to-finish-with-fab-massimo": {
-   "t": "Tech House Masterclass - Start To Finish with Fab Massimo",
-   "p": 57,
-   "cmp": 0
-  },
-  "tech-house-essentials-vol-2": {
-   "t": "Tech House Essentials Vol.2 - Sample Pack",
-   "p": 44,
-   "cmp": 0
-  },
-  "percussive-house-vol-2-organic-samples-loops": {
-   "t": "Percussive House Vol. 2 - Organic Samples & Loops",
-   "p": 54,
-   "cmp": 0
-  },
-  "diva-presets-bundle": {
-   "t": "Diva Presets Bundle",
-   "p": 294,
-   "cmp": 0
-  },
-  "melodic-techno-and-trance-diva-presets-by-aiyn-zahev": {
-   "t": "Melodic Techno and Trance - Diva Presets by Aiyn Zahev",
-   "p": 44,
-   "cmp": 44
-  },
-  "diva-preset-bundle-vol-2": {
-   "t": "Diva Presets Collection Vol.2",
-   "p": 294,
-   "cmp": 0
-  },
-  "organic-house-diva-presets-by-yannek-maunz": {
-   "t": "Organic House - Diva Presets by Yannek Maunz",
-   "p": 37,
-   "cmp": 0
-  },
-  "vocalized-sample-pack": {
-   "t": "Vocalized - Sample Pack",
-   "p": 37,
-   "cmp": 0
-  },
-  "vocals-vol-2-sample-pack": {
-   "t": "Vocals Vol.2 - Sample Pack",
-   "p": 37,
-   "cmp": 0
-  },
-  "course-mastering-from-start-to-finish": {
-   "t": "Course - Mastering from Start To Finish",
-   "p": 47,
-   "cmp": 0
-  },
-  "course-mixing-from-start-to-finish": {
-   "t": "Course - Mixing from Start To Finish",
-   "p": 47,
-   "cmp": 0
-  },
-  "super-flu-sample-pack": {
-   "t": "Super Flu - Sample Pack",
-   "p": 47,
-   "cmp": 0
-  },
-  "techno-sound-pack": {
-   "t": "Overdrive - Techno Sound Pack",
-   "p": 54,
-   "cmp": 54
-  },
-  "acoustic-melodic-house-themes-bundle": {
-   "t": "Acoustic Melodic House Themes Bundle",
-   "p": 147,
-   "cmp": 0
-  },
-  "acoustic-melodic-house-themes-vol-3": {
-   "t": "Acoustic Melodic House Themes - Vol.3",
-   "p": 47,
-   "cmp": 47
-  },
-  "midi-pack-melodic-house-white-glow": {
-   "t": "MIDI Pack Melodic House Vol. 2 - White Glow",
-   "p": 24.9,
-   "cmp": 0
-  },
-  "music-theory-for-melodic-techno-and-house": {
-   "t": "Music Theory for Melodic Techno and House",
-   "p": 114,
-   "cmp": 114
-  },
-  "complete-melodic-techno-start-to-finish-academy": {
-   "t": "Complete Melodic Techno Start to Finish Academy",
-   "p": 194,
-   "cmp": 0
-  },
-  "deep-premium-vol-7-drum-sample-pack": {
-   "t": "Deep Premium Vol.7 - Drum Sample Pack",
-   "p": 37,
-   "cmp": 37
-  },
-  "organic-sounds-bundle": {
-   "t": "Organic Sounds Bundle",
-   "p": 194,
-   "cmp": 0
-  },
-  "organica-vol-3-full-production-suite": {
-   "t": "Organica Vol. 3 - Full Production Suite",
-   "p": 47,
-   "cmp": 0
-  },
-  "uk-house-actual-life": {
-   "t": "UK House - Sound Pack - Actual Life",
-   "p": 54,
-   "cmp": 0
-  },
-  "pml-melodic-house-start-to-finish-academy": {
-   "t": "Complete Melodic House Start to Finish Academy",
-   "p": 194,
-   "cmp": 0
-  },
-  "stil-vor-talent-x-pml-artist-pack-oliver-koletzki": {
-   "t": "Stil vor Talent x PML Artist Pack Vol. 3 - Oliver Koletzki",
-   "p": 57,
-   "cmp": 0
-  },
-  "everything-bundle-collectors-edition-2022": {
-   "t": "Everything Bundle - Collector's Edition 2022",
-   "p": 997,
-   "cmp": 0
-  },
-  "jonas-saalbach-loops-song-starters-melodic-techno": {
-   "t": "Jonas Saalbach - Loops & Song Starters - Melodic Techno",
-   "p": 39.9,
-   "cmp": 0
-  },
-  "pml-bound-to-divide-laurent-laiment-vocal-hooks": {
-   "t": "PML - Bound to Divide - Lauren L'aimant Vocal Hooks",
-   "p": 47,
-   "cmp": 0
-  },
-  "artist-kicks-vol-2-by-bound-to-divide": {
-   "t": "Artist Kicks Vol. 2 by Bound to Divide",
-   "p": 27,
-   "cmp": 0
-  },
-  "peak-time-techno-vol-2-samples-by-weska": {
-   "t": "Peak Time Techno Vol. 2 - Samples by WESKA",
-   "p": 37,
-   "cmp": 0
-  },
-  "dreams-vol-2-melodic-house-techno-serum-presets-by-bound-to-divide": {
-   "t": "Dreams Vol. 2 - Melodic House & Techno Serum Presets by Bound to Divide",
-   "p": 39.9,
-   "cmp": 0
-  },
-  "bass-lab-serum-bass-presets-by-bound-to-divide": {
-   "t": "Bass Lab - Serum Bass Presets by Bound to Divide",
-   "p": 39.9,
-   "cmp": 0
-  },
-  "everything-year-2022": {
-   "t": "Everything Bundle - Year Edition 2022",
-   "p": 394,
-   "cmp": 0
-  },
-  "music-streaming-masterclass": {
-   "t": "Music Streaming Masterclass",
-   "p": 97,
-   "cmp": 0
-  },
-  "cercle-sounds-vol-3-diva-preset-pack-for-techno": {
-   "t": "Cercle Sounds Vol 3 - Diva Preset Pack for Techno and Melodic House",
-   "p": 37,
-   "cmp": 0
-  },
-  "everything-bundle-year-2023": {
-   "t": "Everything Bundle - Year Edition (All Courses  & All Sound Packs of 2023)",
-   "p": 297,
-   "cmp": 394
-  },
-  "course-learn-sound-design-with-arturia-pigments": {
-   "t": "Course: Sound Design Beginner to Advanced (with Pigments)",
-   "p": 37,
-   "cmp": 0
-  },
-  "acoustic-melodic-house-themes-2": {
-   "t": "Acoustic Melodic House Themes - Vol.2",
-   "p": 47,
-   "cmp": 47
-  },
-  "jimi-jules-x-pml-artist-sample-pack": {
-   "t": "Jimi Jules - Sample Pack",
-   "p": 39.9,
-   "cmp": 0
-  },
-  "masterclass-jimi-jules": {
-   "t": "Masterclass: Jimi Jules",
-   "p": 57,
-   "cmp": 0
-  },
-  "serum-presets-vibes": {
-   "t": "Serum Presets: Vibes",
-   "p": 27,
-   "cmp": 0
-  },
-  "serum-presets-essentials": {
-   "t": "Serum Presets: Essentials",
-   "p": 27,
-   "cmp": 0
-  },
-  "serum-presets-ultra": {
-   "t": "Serum Presets: Ultra",
-   "p": 27,
-   "cmp": 0
-  },
-  "mixing-start-to-finish-in-fl": {
-   "t": "Mixing Start to Finish in FL",
-   "p": 47,
-   "cmp": 0
-  },
-  "vocals-vol-1-sample-pack": {
-   "t": "Vocals Vol.1 - Sample Pack",
-   "p": 37,
-   "cmp": 0
-  },
-  "dimensions-serum-presets-melodic-techno-vol-2": {
-   "t": "Dimensions - Serum Presets: Melodic Techno Vol.1",
-   "p": 37,
-   "cmp": 0
-  },
-  "inner-lights-melodic-house-midi-pack-vol-1": {
-   "t": "MIDI Pack Melodic House - Inner Lights",
-   "p": 24.9,
-   "cmp": 0
-  },
-  "midi-pack-chord-vibes": {
-   "t": "MIDI Pack - Chords Vibes (Melodies, Chord Progressions, Stab Loops)",
-   "p": 47,
-   "cmp": 49.9
-  },
-  "organica-vol-2-full-production-suite": {
-   "t": "Organica Vol. 2 - Full Production Suite",
-   "p": 47,
-   "cmp": 0
-  },
-  "course-melodic-techno-track-from-start-to-finish-vol-2": {
-   "t": "Course: Melodic Techno Track from Start to Finish Vol. 2",
-   "p": 47,
-   "cmp": 0
-  },
-  "course-percussive-house-track-from-start-to-finish": {
-   "t": "Course: Percussive House Track from Start to Finish",
-   "p": 47,
-   "cmp": 0
-  },
-  "main-stage-techno-sample-pack": {
-   "t": "Main Stage Techno - Sample Pack",
-   "p": 33,
-   "cmp": 0
-  },
-  "become-one-melodic-techno-ableton-template-by-solanca": {
-   "t": "Melodic Techno - Become One - Ableton Template by Solanca",
-   "p": 32,
-   "cmp": 0
-  },
-  "substances-melodic-techno-ableton-template": {
-   "t": "Melodic Techno - Substances - Ableton Template",
-   "p": 32,
-   "cmp": 0
-  },
-  "full-bundle-fl-by-pml": {
-   "t": "FL Full Bundle by PML",
-   "p": 194,
-   "cmp": 0
-  },
-  "techno-start-to-finish-in-fl": {
-   "t": "Techno Start to Finish in FL",
-   "p": 47,
-   "cmp": 0
-  },
-  "peak-time-bunker-vol-1-sample-pack": {
-   "t": "Peak Time Bunker Vol 1 - Techno Sample Pack",
-   "p": 37,
-   "cmp": 0
-  },
-  "vital-preset-pack-melodic-house-by-furcloud": {
-   "t": "Vital Preset Pack - Melodic House by Furcloud",
-   "p": 37,
-   "cmp": 0
-  },
-  "course-organic-house-track-from-start-to-finish": {
-   "t": "Course: Organic House Track from Start to Finish",
-   "p": 47,
-   "cmp": 0
-  },
-  "tim-engelhardt-production-pack-melodic-techno-vol-2": {
-   "t": "Afro House Production Pack - by Tim Engelhardt Vol.2",
-   "p": 57,
-   "cmp": 0
-  },
-  "melodic-techno-start-to-finish-in-fl": {
-   "t": "Melodic Techno Start to Finish in FL",
-   "p": 47,
-   "cmp": 0
-  },
-  "masterclass-cioz-how-to-remix-diplo-damian-lazarus-jungle-don-t-be-afraid": {
-   "t": "Masterclass: Cioz - How to Remix (Diplo, Damian Lazarus, Jungle: Don’t Be Afraid)",
-   "p": 47,
-   "cmp": 0
-  },
-  "beginners-bundle": {
-   "t": "Beginners Bundle",
-   "p": 97,
-   "cmp": 0
-  },
-  "together-again-melodic-house-ableton-template-by-solanca": {
-   "t": "Melodic House - Together Again - Ableton Template by Solanca",
-   "p": 32,
-   "cmp": 0
-  },
-  "serum-presets-house": {
-   "t": "Serum Presets: House",
-   "p": 37,
-   "cmp": 0
-  },
-  "getting-away-breakbeat-ableton-template": {
-   "t": "Breakbeat - Getting Away -  Ableton Template",
-   "p": 32,
-   "cmp": 0
-  },
-  "centuries-modern-melodic-techno-ableton-template-by-dahu": {
-   "t": "Melodic Techno - Centuries - Ableton Template (by Dahu)",
-   "p": 32,
-   "cmp": 0
-  },
-  "stil-vor-talent-x-pml-artist-pack-vol-2-polaroit": {
-   "t": "Stil vor Talent x PML Artist Pack Vol. 2 - Pølaroit",
-   "p": 47,
-   "cmp": 0
-  },
-  "vital-presets-bundle": {
-   "t": "Vital Presets Bundle",
-   "p": 127,
-   "cmp": 0
-  },
-  "vital-techno": {
-   "t": "Vital Techno Presets",
-   "p": 37,
-   "cmp": 0
-  },
-  "vital-presets-afterlight-melodic-deep-techno": {
-   "t": "Vital Presets: Afterlight - Melodic Deep, Techno",
-   "p": 37,
-   "cmp": 0
-  },
-  "masterclass-creative-sound-design-with-the-moog-sub37": {
-   "t": "Masterclass: Creative Sound Design with the Moog Sub37",
-   "p": 57,
-   "cmp": 0
-  },
-  "techno-producer-bundle": {
-   "t": "Full Techno Accelerator Bundle Vol.1",
-   "p": 234,
-   "cmp": 0
-  },
-  "full-melodic-house-bundle": {
-   "t": "Classics - Full Melodic House - Bundle Vol.1",
-   "p": 234,
-   "cmp": 0
-  },
-  "full-melodic-techno-bundle": {
-   "t": "Classics - Melodic Techno Accelerator Vol.1",
-   "p": 234,
-   "cmp": 0
-  },
-  "deep-premium-vol-6-drum-sample-pack": {
-   "t": "Deep Premium Vol.6 - Drum Sample Pack",
-   "p": 37,
-   "cmp": 37
-  },
-  "la-pianista-classic-house-ableton-project-file": {
-   "t": "Classic Piano House - La Pianista - Ableton Project File",
-   "p": 32,
-   "cmp": 0
-  },
-  "touch-classic-house-ableton-project-file": {
-   "t": "Classic Soulful House - Touch - Ableton Project File",
-   "p": 32,
-   "cmp": 0
-  },
-  "melodic-techno-bundle": {
-   "t": "Full Producer Bundle - Melodic Techno & House",
-   "p": 447,
-   "cmp": 0
-  },
-  "course-music-production-in-ableton-live": {
-   "t": "Course: Beginner to Advanced in Ableton Live - Music Production from Start To Finish",
-   "p": 97,
-   "cmp": 97
-  },
-  "vital-presets-boiler-production": {
-   "t": "Vital Presets: Cercle Deep Sounds (Melodic Techno, Deep, Underground)",
-   "p": 37,
-   "cmp": 0
-  },
-  "samples-bundle": {
-   "t": "PML Samples Bundle",
-   "p": 494,
-   "cmp": 0
-  },
-  "diva-preset-bundle": {
-   "t": "Diva Presets Collection Vol.1",
-   "p": 294,
-   "cmp": 0
-  },
-  "serum-presets-bundle": {
-   "t": "Serum Presets Collection Vol.1",
-   "p": 194,
-   "cmp": 0
-  },
-  "miombo-peak-time-festival-track-laroz-sam-shure-cowbell-dub": {
-   "t": "Peak Time Festival Track - Miombo - (Laroz - Sam Shure Cowbell Dub)",
-   "p": 32,
-   "cmp": 0
-  },
-  "woodlands-vol-2-organic-house-sample-pack": {
-   "t": "Woodlands Vol. 2 - Organic House Sample Pack",
-   "p": 37,
-   "cmp": 0
-  },
-  "sub-37-techno-presets": {
-   "t": "Sub 37 - Soundbank for Techno",
-   "p": 37,
-   "cmp": 0
-  },
-  "diablo-future-house-logic-pro-x-serum-template-by-the-producer-tutor": {
-   "t": "Diablo - Future House Logic Pro X & Serum Template",
-   "p": 32,
-   "cmp": 0
-  },
-  "mantra-psy-trance-logic-pro-x-serum-template": {
-   "t": "Mantra - Psy Trance Logic Pro X & Serum Template",
-   "p": 27,
-   "cmp": 0
-  },
-  "odyssey-melodic-techno-ableton-project-file": {
-   "t": "Melodic Techno - Odyssey - Ableton Project File by Johannes Menzel",
-   "p": 32,
-   "cmp": 0
-  },
-  "melodic-techno-vital-presets": {
-   "t": "Vital Preset Pack for Melodic Techno and Techno",
-   "p": 37,
-   "cmp": 0
-  },
-  "artist-kicks-by-bound-to-divide": {
-   "t": "Artist Kicks by Bound to Divide",
-   "p": 27,
-   "cmp": 0
-  },
-  "visions-melodic-house-diva-presets-by-bound-to-divide": {
-   "t": "Visions - Melodic House Diva Presets by Bound to Divide",
-   "p": 39.9,
-   "cmp": 0
-  },
-  "dreams-melodic-house-serum-presets-by-bound-to-divide": {
-   "t": "Dreams - Melodic House Serum Presets by Bound to Divide",
-   "p": 39.9,
-   "cmp": 0
-  },
-  "purity-melodic-house-serum-presets-by-bound-to-divide": {
-   "t": "Purity - Melodic House Serum Presets by Bound to Divide",
-   "p": 37,
-   "cmp": 0
+  "products": {
+   "organica-vol-7-full-production-suite": {
+    "t": "Organica Vol. 7 - Full Production Suite",
+    "p": 47,
+    "cmp": 0
+   },
+   "ableton-creative-toolkit": {
+    "t": "Ableton Live Preset Pack - Ableton Creative Toolkit",
+    "p": 47,
+    "cmp": 0
+   },
+   "melodic-techno-sound-pack-meridian": {
+    "t": "Melodic Techno - Sound Pack - Meridian",
+    "p": 67,
+    "cmp": 0
+   },
+   "melodic-dubstep-sound-pack-stardust": {
+    "t": "Melodic Dubstep & Future Bass - Sound Pack - Stardust",
+    "p": 67,
+    "cmp": 0
+   },
+   "melodic-house-sound-pack-sunset-vibes-vol-2": {
+    "t": "Melodic House - Sound Pack - Sunset Vibes Vol.2",
+    "p": 67,
+    "cmp": 0
+   },
+   "deep-progressive-house-vol-2-sound-pack-grains": {
+    "t": "Deep Progressive House Vol.2 - Sound Pack - Grains",
+    "p": 67,
+    "cmp": 0
+   },
+   "vocals-vol-8-sample-pack-afro-house": {
+    "t": "Vocals Vol.8 - Sample Pack - Afro House",
+    "p": 37,
+    "cmp": 37
+   },
+   "indie-dance-sound-pack-surge": {
+    "t": "Indie Dance - Sound Pack - Surge",
+    "p": 67,
+    "cmp": 0
+   },
+   "melodic-percussive-sound-pack-savanna-vol-2": {
+    "t": "Melodic & Percussive Sound Pack - Savanna Vol.2",
+    "p": 67,
+    "cmp": 0
+   },
+   "progressive-house-sound-pack-mainstage-edm-vibes": {
+    "t": "Progressive House - Sound Pack - Mainstage EDM Vibes",
+    "p": 67,
+    "cmp": 0
+   },
+   "course-afro-tech-from-start-to-finish": {
+    "t": "Course: Afro Tech From Start to Finish",
+    "p": 57,
+    "cmp": 0
+   },
+   "infinite-dreams-vol-8-midi-pack": {
+    "t": "Infinite Dreams Vol.8 - MIDI Pack",
+    "p": 32,
+    "cmp": 0
+   },
+   "timeless-vol-4-sound-pack-electronic-classics": {
+    "t": "Timeless Vol. 4 - Sound Pack - Electronic Classics",
+    "p": 67,
+    "cmp": 0
+   },
+   "melodic-techno-sound-pack-rising": {
+    "t": "Melodic Techno - Sound Pack - Rising",
+    "p": 67,
+    "cmp": 0
+   },
+   "course-deep-progressive-house-from-start-to-finish": {
+    "t": "Course: Deep Progressive House From Start to Finish",
+    "p": 57,
+    "cmp": 0
+   },
+   "melodic-percussive-sound-pack-savanna": {
+    "t": "Melodic & Percussive Sound Pack - Savanna",
+    "p": 67,
+    "cmp": 0
+   },
+   "indie-dance-sound-pack-shift": {
+    "t": "Indie Dance - Sound Pack - Shift",
+    "p": 67,
+    "cmp": 0
+   },
+   "course-indie-dance-from-start-to-finish": {
+    "t": "Course: Indie Dance From Start to Finish",
+    "p": 57,
+    "cmp": 0
+   },
+   "breaks-vol-2-sound-pack-flux": {
+    "t": "Breaks Vol. 2 - Sound Pack - Flux",
+    "p": 67,
+    "cmp": 0
+   },
+   "infinite-dreams-vol-7-midi-pack": {
+    "t": "Infinite Dreams Vol.7 - MIDI Pack",
+    "p": 32,
+    "cmp": 0
+   },
+   "melodic-house-sound-pack-bloom": {
+    "t": "Melodic House - Sound Pack - Bloom",
+    "p": 67,
+    "cmp": 0
+   },
+   "course-melodic-deep-house-from-start-to-finish": {
+    "t": "Course: Melodic Deep House From Start to Finish",
+    "p": 57,
+    "cmp": 0
+   },
+   "serum-2-presets-dimensions-vol-2": {
+    "t": "Serum 2 Presets - Dimensions Vol. 2",
+    "p": 47,
+    "cmp": 0
+   },
+   "trance-vol-2-sound-pack-unity": {
+    "t": "Trance Vol. 2 - Sound Pack - Unity",
+    "p": 67,
+    "cmp": 0
+   },
+   "course-trance-from-start-to-finish": {
+    "t": "Course: Trance From Start to Finish",
+    "p": 57,
+    "cmp": 0
+   },
+   "pml-gift-pack": {
+    "t": "PML Holiday Pack",
+    "p": 47,
+    "cmp": 594
+   },
+   "course-low-end-kick-bass-setup": {
+    "t": "Course: Low End – Kick & Bass Setup",
+    "p": 57,
+    "cmp": 0
+   },
+   "sub-37-vol-2-full-sound-pack": {
+    "t": "Sub 37 Vol. 2 - Full Sound Pack",
+    "p": 37,
+    "cmp": 0
+   },
+   "deep-premium-vol-10-drum-sample-pack": {
+    "t": "Deep Premium Vol.10 - Drum Sample Pack",
+    "p": 47,
+    "cmp": 0
+   },
+   "serum-2-presets-feelings-vol-3": {
+    "t": "Serum 2 Presets - Feelings Vol.3",
+    "p": 47,
+    "cmp": 0
+   },
+   "serum-2-presets-bass-pack-vol-2": {
+    "t": "Serum 2 Presets - Bass Pack Vol.2",
+    "p": 47,
+    "cmp": 0
+   },
+   "techno-bundle-signature-sounds": {
+    "t": "Techno Bundle - Signature Sounds",
+    "p": 234,
+    "cmp": 0
+   },
+   "techno-sound-pack-voltage": {
+    "t": "Techno - Sound Pack - Voltage",
+    "p": 67,
+    "cmp": 0
+   },
+   "tech-house-bundle-signature-sounds": {
+    "t": "Tech House Bundle - Signature Sounds",
+    "p": 234,
+    "cmp": 0
+   },
+   "kicks-sample-pack-vol-3": {
+    "t": "Kicks - Sample Pack Vol.3",
+    "p": 32,
+    "cmp": 0
+   },
+   "deep-progressive-house-sound-pack-particles": {
+    "t": "Deep Progressive House - Sound Pack - Particles",
+    "p": 67,
+    "cmp": 0
+   },
+   "infinite-dreams-vol-6-midi-pack": {
+    "t": "Infinite Dreams Vol.6 - MIDI Pack",
+    "p": 32,
+    "cmp": 0
+   },
+   "course-tech-house-from-start-to-finish": {
+    "t": "Course: Tech House From Start to Finish",
+    "p": 57,
+    "cmp": 0
+   },
+   "tech-house-sound-pack-drift": {
+    "t": "Tech House - Sound Pack - Drift",
+    "p": 67,
+    "cmp": 0
+   },
+   "vocals-vol-7-sample-pack": {
+    "t": "Vocals Vol.7 - Sample Pack",
+    "p": 37,
+    "cmp": 37
+   },
+   "course-timeless-melodic-techno-from-start-to-finish": {
+    "t": "Course: Timeless Melodic Techno From Start to Finish",
+    "p": 57,
+    "cmp": 0
+   },
+   "timeless-vol-3-sound-pack-electronic-classics": {
+    "t": "Timeless Vol. 3 - Sound Pack - Electronic Classics",
+    "p": 67,
+    "cmp": 0
+   },
+   "afro-house-sound-pack-vol-5": {
+    "t": "Afro House Sound Pack Vol.5",
+    "p": 67,
+    "cmp": 0
+   },
+   "melodic-techno-and-trance-diva-presets-by-aiyn-zahev-vol-3": {
+    "t": "Melodic Techno and Trance - Diva Presets by Aiyn Zahev Vol.3",
+    "p": 44,
+    "cmp": 0
+   },
+   "retro-house-sound-pack-zara": {
+    "t": "Retro House - Sound Pack - Zara",
+    "p": 67,
+    "cmp": 0
+   },
+   "complete-melodic-house-start-to-finish-academy-vol-2": {
+    "t": "Complete Melodic House Start to Finish Academy Vol.2",
+    "p": 194,
+    "cmp": 0
+   },
+   "infinite-dreams-vol-5-midi-pack": {
+    "t": "Infinite Dreams Vol.5 - MIDI Pack",
+    "p": 32,
+    "cmp": 0
+   },
+   "everything-bundle-year-edition-2026": {
+    "t": "Everything Bundle - Year Edition (All Courses & All Sound Packs of 2026)",
+    "p": 297,
+    "cmp": 594
+   },
+   "melodic-techno-sound-pack-eclipse": {
+    "t": "Melodic Techno - Sound Pack - Eclipse",
+    "p": 67,
+    "cmp": 0
+   },
+   "course-melodic-techno-track-from-start-to-finish-pml406": {
+    "t": "Course: Melodic Techno Track from Start to Finish (\"Find Love\")",
+    "p": 57,
+    "cmp": 0
+   },
+   "live-set-start-to-finish-academy": {
+    "t": "Live Set Start To Finish Academy",
+    "p": 247,
+    "cmp": 0
+   },
+   "masterclass-becoming-monolink": {
+    "t": "Masterclass: Becoming Monolink",
+    "p": 67,
+    "cmp": 0
+   },
+   "serum-2-techno-vol-2-presets": {
+    "t": "Serum 2 - Techno Presets Vol.2",
+    "p": 47,
+    "cmp": 0
+   },
+   "breakbeat-sound-pack-motion": {
+    "t": "Breakbeat - Sound Pack - Motion",
+    "p": 67,
+    "cmp": 0
+   },
+   "organica-vol-6-full-production-suite": {
+    "t": "Organica Vol. 6 - Full Production Suite",
+    "p": 47,
+    "cmp": 57
+   },
+   "melodic-house-sound-pack-afterglow": {
+    "t": "Melodic House - Sound Pack - Afterglow",
+    "p": 67,
+    "cmp": 0
+   },
+   "melodic-techno-sound-pack-monument": {
+    "t": "Melodic Techno - Sound Pack - Monument",
+    "p": 67,
+    "cmp": 0
+   },
+   "melodic-techno-bundle-signature-sounds": {
+    "t": "Melodic Techno Bundle - Signature Sounds",
+    "p": 234,
+    "cmp": 0
+   },
+   "melodic-house-bundle-signature-sounds": {
+    "t": "Melodic House Bundle - Signature Sounds",
+    "p": 234,
+    "cmp": 0
+   },
+   "dub-techno-sound-pack-flow": {
+    "t": "Dub Techno - Sound Pack - Flow",
+    "p": 67,
+    "cmp": 0
+   },
+   "serum-2-presets-bundle": {
+    "t": "Serum 2 Presets Bundle",
+    "p": 194,
+    "cmp": 178
+   },
+   "infinite-dreams-vol-4-midi-pack": {
+    "t": "Infinite Dreams Vol.4 - MIDI Pack",
+    "p": 32,
+    "cmp": 0
+   },
+   "organic-house-sound-pack-woodlands": {
+    "t": "Organic House - Sound Pack - Woodlands",
+    "p": 67,
+    "cmp": 0
+   },
+   "trance-hard-dance-sound-pack": {
+    "t": "Trance & Hard Dance - Sound Pack - Supersonic",
+    "p": 67,
+    "cmp": 0
+   },
+   "afro-house-sample-pack-sounds-from-the-cape": {
+    "t": "Afro House - Sample Pack - Sounds From The Cape",
+    "p": 37,
+    "cmp": 0
+   },
+   "serum-2-afro-house-presets": {
+    "t": "Serum 2 - Afro House Presets",
+    "p": 37,
+    "cmp": 0
+   },
+   "afro-house-sound-pack-vol-4": {
+    "t": "Afro House Sound Pack Vol.4",
+    "p": 67,
+    "cmp": 0
+   },
+   "course-afro-house-from-start-to-finish": {
+    "t": "Course: Afro House from Start to Finish",
+    "p": 57,
+    "cmp": 0
+   },
+   "course-advanced-sound-design-with-serum-2": {
+    "t": "Course: Advanced Sound Design with Serum 2",
+    "p": 47,
+    "cmp": 0
+   },
+   "timeless-vol-2-sound-pack-electronic-classics": {
+    "t": "Timeless Vol. 2 - Sound Pack - Electronic Classics",
+    "p": 67,
+    "cmp": 0
+   },
+   "serum-2-melodic-progressive-presets": {
+    "t": "Serum 2 - Melodic Progressive Presets",
+    "p": 47,
+    "cmp": 0
+   },
+   "melodic-house-sound-pack-fragments": {
+    "t": "Melodic House - Sound Pack - Fragments",
+    "p": 67,
+    "cmp": 0
+   },
+   "course-melodic-house-track-from-start-to-finish-pml379": {
+    "t": "Course: Melodic House Track from Start to Finish",
+    "p": 57,
+    "cmp": 0
+   },
+   "midi-complete-pack-preset-bundle-upsells": {
+    "t": "MIDI COMPLETE PACK + Preset Bundle Upsells",
+    "p": 294,
+    "cmp": 0
+   },
+   "diva-presets-deep-melodics-vol-1": {
+    "t": "Diva Presets - Deep Melodics Vol.1",
+    "p": 47,
+    "cmp": 0
+   },
+   "diva-presets-deep-melodics-vol-2": {
+    "t": "Diva Presets - Deep Melodics Vol.2",
+    "p": 47,
+    "cmp": 47
+   },
+   "tech-house-sound-pack-pulse": {
+    "t": "Tech House - Sound Pack - Pulse",
+    "p": 57,
+    "cmp": 0
+   },
+   "techno-underground-sample-pack": {
+    "t": "Techno Underground - Sample Pack",
+    "p": 37,
+    "cmp": 0
+   },
+   "techno-sound-pack-energy": {
+    "t": "Techno - Sound Pack - Energy",
+    "p": 57,
+    "cmp": 0
+   },
+   "course-techno-track-from-start-to-finish-pml374": {
+    "t": "Course: Techno Track from Start to Finish",
+    "p": 57,
+    "cmp": 0
+   },
+   "x-upgrade-course-plan": {
+    "t": "PML Custom Pack",
+    "p": 29.9,
+    "cmp": 0
+   },
+   "infinite-dreams-vol-3-midi-pack": {
+    "t": "Infinite Dreams Vol.3 - MIDI Pack",
+    "p": 32,
+    "cmp": 0
+   },
+   "complete-classic-house-start-to-finish-academy": {
+    "t": "Complete Classic House Start to Finish Academy",
+    "p": 194,
+    "cmp": 0
+   },
+   "course-serum-2": {
+    "t": "Course: Serum 2 and Sound Design",
+    "p": 57,
+    "cmp": 0
+   },
+   "serum-2-techno-presets": {
+    "t": "Serum 2 - Techno Presets Vol.1",
+    "p": 47,
+    "cmp": 0
+   },
+   "course-melodic-techno-track-from-start-to-finish": {
+    "t": "Course: Melodic Techno Track from Start to Finish (\"Burning\")",
+    "p": 57,
+    "cmp": 0
+   },
+   "melodic-techno-sound-pack-mesmerize": {
+    "t": "Melodic Techno - Sound Pack - Mesmerize",
+    "p": 67,
+    "cmp": 0
+   },
+   "deep-premium-vol-9-drum-sample-pack": {
+    "t": "Deep Premium Vol.9 - Drum Sample Pack",
+    "p": 47,
+    "cmp": 0
+   },
+   "serum-2-presets-feelings-2": {
+    "t": "Serum 2 Presets - Feelings Vol.2",
+    "p": 47,
+    "cmp": 0
+   },
+   "kicks-sample-pack-vol-2": {
+    "t": "Kicks - Sample Pack Vol.2",
+    "p": 32,
+    "cmp": 0
+   },
+   "trance-sound-pack-eternity": {
+    "t": "Trance - Sound Pack - Eternity",
+    "p": 57,
+    "cmp": 0
+   },
+   "melodic-bass-house-sound-pack-vibes": {
+    "t": "Melodic Bass House - Sound Pack - Vibes",
+    "p": 57,
+    "cmp": 0
+   },
+   "infinite-dreams-vol-2-midi-pack": {
+    "t": "Infinite Dreams Vol.2 - MIDI Pack",
+    "p": 32,
+    "cmp": 0
+   },
+   "arrangement-academy": {
+    "t": "Arrangement Academy",
+    "p": 117,
+    "cmp": 0
+   },
+   "minimal-melodic-techno-sound-pack-voyager": {
+    "t": "Minimal Melodic Techno - Sound Pack - Voyager",
+    "p": 57,
+    "cmp": 0
+   },
+   "melodic-house-sound-pack-beyond-life": {
+    "t": "Melodic House - Sound Pack - Beyond Life",
+    "p": 57,
+    "cmp": 0
+   },
+   "house-sound-pack-fun-times": {
+    "t": "House - Sound Pack - Fun Times",
+    "p": 67,
+    "cmp": 0
+   },
+   "afro-house-sound-pack-vol-3": {
+    "t": "Afro House Sound Pack Vol.3",
+    "p": 67,
+    "cmp": 0
+   },
+   "everything-bundle-year-edition-2025": {
+    "t": "Everything Bundle - Year Edition (All Courses & All Sound Packs of 2025)",
+    "p": 297,
+    "cmp": 594
+   },
+   "everything-bundle-collectors-edition-2024": {
+    "t": "Everything Bundle - Collector's Edition 2024",
+    "p": 997,
+    "cmp": 997
+   },
+   "melodic-techno-sound-pack-mystique": {
+    "t": "Melodic Techno - Sound Pack - Mystique",
+    "p": 67,
+    "cmp": 0
+   },
+   "moon-rocks-ableton-techno-template": {
+    "t": "Techno - Moon Rocks - Ableton Template",
+    "p": 32,
+    "cmp": 0
+   },
+   "deep-dynamics-sound-pack": {
+    "t": "Melodic Techno - Deep Dynamic - Sound Pack",
+    "p": 67,
+    "cmp": 0
+   },
+   "techno-berlin-2010s-sound-pack": {
+    "t": "Techno - Sound Pack - Berlin",
+    "p": 67,
+    "cmp": 0
+   },
+   "progressive-melodic-techno-sound-pack": {
+    "t": "Progressive Melodic Techno - Sound Pack",
+    "p": 67,
+    "cmp": 0
+   },
+   "melodic-techno-axon-terminals-sound-pack": {
+    "t": "Melodic Techno - Axon Terminals - Sound Pack",
+    "p": 57,
+    "cmp": 0
+   },
+   "melodic-techno-analog-rooms-sound-pack": {
+    "t": "Melodic Techno - Analog Rooms - Sound Pack",
+    "p": 67,
+    "cmp": 0
+   },
+   "timeless-vol-1-sound-pack-electronic-classics": {
+    "t": "Timeless Vol. 1 - Sound Pack - Electronic Classics",
+    "p": 67,
+    "cmp": 0
+   },
+   "deep-house-sound-pack-reflections": {
+    "t": "Deep House - Sound Pack - Reflections",
+    "p": 67,
+    "cmp": 0
+   },
+   "acoustic-melodic-house-themes-vol-5": {
+    "t": "Acoustic Melodic House Themes - Vol.5",
+    "p": 47,
+    "cmp": 0
+   },
+   "afro-house-sound-pack-vol-2": {
+    "t": "Afro House Sound Pack Vol.2",
+    "p": 67,
+    "cmp": 0
+   },
+   "vocals-vol-6-sample-pack": {
+    "t": "Vocals Vol.6 - Sample Pack",
+    "p": 37,
+    "cmp": 37
+   },
+   "melodic-techno-sound-pack-mirage": {
+    "t": "Melodic Techno - Sound Pack - Mirage",
+    "p": 67,
+    "cmp": 67
+   },
+   "vocals-vol-5-sample-pack-afro-house": {
+    "t": "Vocals Vol.5 - Sample Pack - Afro House",
+    "p": 39.9,
+    "cmp": 49.9
+   },
+   "vocals-vol-4-sample-pack-tech-house": {
+    "t": "Vocals Vol.4 - Sample Pack - Tech House",
+    "p": 37,
+    "cmp": 44
+   },
+   "cercle-sounds-vol-4-diva-preset-pack": {
+    "t": "Cercle Sounds Vol 4 - Diva Preset Pack for Techno and Melodic House",
+    "p": 39.9,
+    "cmp": 39.9
+   },
+   "complete-afro-house-start-to-finish-academy": {
+    "t": "Complete Afro House Start to Finish Academy",
+    "p": 194,
+    "cmp": 0
+   },
+   "complete-tech-house-academy-to-finish-academy": {
+    "t": "Complete Tech House Start to Finish Academy",
+    "p": 194,
+    "cmp": 0
+   },
+   "afro-house-bundle": {
+    "t": "Afro House Bundle",
+    "p": 234,
+    "cmp": 0
+   },
+   "inner-glow-midi-pack": {
+    "t": "MIDI Pack - Inner Glow - Melodic House and Techno",
+    "p": 47,
+    "cmp": 47
+   },
+   "afro-house-sound-pack": {
+    "t": "Afro House Sound Pack",
+    "p": 47,
+    "cmp": 0
+   },
+   "infinite-dreams-midi-pack": {
+    "t": "Infinite Dreams - MIDI Pack by Francois",
+    "p": 32,
+    "cmp": 32
+   },
+   "organica-vol-5-full-production-suite": {
+    "t": "Organica Vol. 5 - Full Production Suite",
+    "p": 47,
+    "cmp": 57
+   },
+   "complete-techno-start-to-finish-academy": {
+    "t": "Complete Techno Start to Finish Academy",
+    "p": 194,
+    "cmp": 0
+   },
+   "vocals-bundle": {
+    "t": "Vocals Bundle",
+    "p": 87,
+    "cmp": 0
+   },
+   "vocalized-vol-2-sample-pack": {
+    "t": "Vocalized Vol.2 - Sample Pack",
+    "p": 37,
+    "cmp": 39.9
+   },
+   "vocals-vol-3-sample-pack": {
+    "t": "Vocals Vol.3 - Sample Pack",
+    "p": 37,
+    "cmp": 39.9
+   },
+   "kick-sample-pack-vol-1": {
+    "t": "Kicks - Sample Pack Vol.1",
+    "p": 29.6,
+    "cmp": 29.9
+   },
+   "course-beginner-to-advanced-start-to-finish-in-ableton-live-12": {
+    "t": "Course: Beginner to Advanced in Ableton Live 12 - Start to Finish",
+    "p": 97,
+    "cmp": 97
+   },
+   "ableton-live-presets-bundle": {
+    "t": "Ableton Live Presets Bundle",
+    "p": 127,
+    "cmp": 0
+   },
+   "deep-premium-vol-8-drum-sample-pack": {
+    "t": "Deep Premium Vol.8 - Drum Sample Pack",
+    "p": 47,
+    "cmp": 0
+   },
+   "melodic-house-production-kit-twilight-rhythms": {
+    "t": "Melodic House - Sound Pack - Twilight Rhythms",
+    "p": 67,
+    "cmp": 0
+   },
+   "melodic-techno-and-trance-diva-presets-by-aiyn-zahev-vol-2": {
+    "t": "Melodic Techno and Trance - Diva Presets by Aiyn Zahev Vol.2",
+    "p": 44,
+    "cmp": 0
+   },
+   "complete-melodic-techno-start-to-finish-academy-vol-2": {
+    "t": "Complete Melodic Techno Start to Finish Academy Vol.2",
+    "p": 194,
+    "cmp": 0
+   },
+   "serum-presets-melodic-house-feelings": {
+    "t": "Serum Presets - Melodic House - Feelings",
+    "p": 39.9,
+    "cmp": 44
+   },
+   "serum-presets-bass-pack-vol-1": {
+    "t": "Serum Presets - Bass Pack Vol.1",
+    "p": 37,
+    "cmp": 44
+   },
+   "antithesis-techno-sound-pack": {
+    "t": "Techno - Sound Pack - Antithesis",
+    "p": 47,
+    "cmp": 0
+   },
+   "masterclass-julia-borelli-mixing-and-mastering": {
+    "t": "Masterclass: Julia Borelli - Mixing and Mastering",
+    "p": 97,
+    "cmp": 97
+   },
+   "everything-bundle-year-edition-2024": {
+    "t": "Everything Bundle - Year Edition (All Courses  & All Sound Packs of 2024)",
+    "p": 297,
+    "cmp": 394
+   },
+   "everything-bundle-collectors-edition-2023": {
+    "t": "Everything Bundle - Collector's Edition 2023",
+    "p": 497,
+    "cmp": 994
+   },
+   "masterclass-super-flu": {
+    "t": "Masterclass: Super Flu",
+    "p": 57,
+    "cmp": 0
+   },
+   "acoustic-melodic-house-themes-vol-4": {
+    "t": "Acoustic Melodic House Themes - Vol.4",
+    "p": 47,
+    "cmp": 0
+   },
+   "techno-production-pack-radiation": {
+    "t": "Techno Production Pack - Radiation",
+    "p": 47,
+    "cmp": 0
+   },
+   "serum-modern-melodic-techno-presets": {
+    "t": "Serum Modern Melodic Techno Presets",
+    "p": 37,
+    "cmp": 0
+   },
+   "course-serum-sound-design-modern-melodic-techno": {
+    "t": "Course: Serum Sound Design - Modern Melodic Techno",
+    "p": 47,
+    "cmp": 0
+   },
+   "course-organic-house-track-from-start-to-finish-vol-2": {
+    "t": "Course: Organic House Track from Start to Finish Vol.2",
+    "p": 57,
+    "cmp": 0
+   },
+   "organica-vol-4-full-production-suite": {
+    "t": "Organica Vol. 4 - Full Production Suite",
+    "p": 47,
+    "cmp": 0
+   },
+   "fl-full-bundle-by-pml-upsells": {
+    "t": "FL Full Bundle by PML + More",
+    "p": 294,
+    "cmp": 0
+   },
+   "techno-production-pack-overdrive": {
+    "t": "Techno Sound Pack - Overdrive",
+    "p": 97,
+    "cmp": 117
+   },
+   "ultra-progressive-house-edm-bundle": {
+    "t": "Progressive House EDM - Sound Pack - Ultra",
+    "p": 67,
+    "cmp": 0
+   },
+   "serum-preset-bundle": {
+    "t": "Serum Presets Bundle",
+    "p": 294,
+    "cmp": 274
+   },
+   "serum-presets-collection-vol-2": {
+    "t": "Serum Presets Collection Vol. 2",
+    "p": 298,
+    "cmp": 0
+   },
+   "serum-techno-presets-vol-3": {
+    "t": "Serum Techno Presets Vol.3",
+    "p": 37,
+    "cmp": 0
+   },
+   "melodic-organic-sample-pack-by-fejka": {
+    "t": "Fejka: Melodic & Organic Sample Pack",
+    "p": 47,
+    "cmp": 0
+   },
+   "pml-sound-design-bundle": {
+    "t": "Sound Design Bundle",
+    "p": 137,
+    "cmp": 0
+   },
+   "tech-house-start-to-finish-bundle": {
+    "t": "Tech House - Sound Pack - Flow",
+    "p": 67,
+    "cmp": 0
+   },
+   "tech-house-masterclass-start-to-finish-with-fab-massimo": {
+    "t": "Tech House Masterclass - Start To Finish with Fab Massimo",
+    "p": 57,
+    "cmp": 0
+   },
+   "tech-house-essentials-vol-2": {
+    "t": "Tech House Essentials Vol.2 - Sample Pack",
+    "p": 44,
+    "cmp": 0
+   },
+   "percussive-house-vol-2-organic-samples-loops": {
+    "t": "Percussive House Vol. 2 - Organic Samples & Loops",
+    "p": 54,
+    "cmp": 0
+   },
+   "diva-presets-bundle": {
+    "t": "Diva Presets Bundle",
+    "p": 294,
+    "cmp": 0
+   },
+   "melodic-techno-and-trance-diva-presets-by-aiyn-zahev": {
+    "t": "Melodic Techno and Trance - Diva Presets by Aiyn Zahev",
+    "p": 44,
+    "cmp": 44
+   },
+   "diva-preset-bundle-vol-2": {
+    "t": "Diva Presets Collection Vol.2",
+    "p": 294,
+    "cmp": 0
+   },
+   "organic-house-diva-presets-by-yannek-maunz": {
+    "t": "Organic House - Diva Presets by Yannek Maunz",
+    "p": 37,
+    "cmp": 0
+   },
+   "vocalized-sample-pack": {
+    "t": "Vocalized - Sample Pack",
+    "p": 37,
+    "cmp": 0
+   },
+   "vocals-vol-2-sample-pack": {
+    "t": "Vocals Vol.2 - Sample Pack",
+    "p": 37,
+    "cmp": 0
+   },
+   "course-mastering-from-start-to-finish": {
+    "t": "Course - Mastering from Start To Finish",
+    "p": 47,
+    "cmp": 0
+   },
+   "course-mixing-from-start-to-finish": {
+    "t": "Course - Mixing from Start To Finish",
+    "p": 47,
+    "cmp": 0
+   },
+   "super-flu-sample-pack": {
+    "t": "Super Flu - Sample Pack",
+    "p": 47,
+    "cmp": 0
+   },
+   "techno-sound-pack": {
+    "t": "Overdrive - Techno Sound Pack",
+    "p": 54,
+    "cmp": 54
+   },
+   "acoustic-melodic-house-themes-bundle": {
+    "t": "Acoustic Melodic House Themes Bundle",
+    "p": 147,
+    "cmp": 0
+   },
+   "acoustic-melodic-house-themes-vol-3": {
+    "t": "Acoustic Melodic House Themes - Vol.3",
+    "p": 47,
+    "cmp": 47
+   },
+   "midi-pack-melodic-house-white-glow": {
+    "t": "MIDI Pack Melodic House Vol. 2 - White Glow",
+    "p": 24.9,
+    "cmp": 0
+   },
+   "music-theory-for-melodic-techno-and-house": {
+    "t": "Music Theory for Melodic Techno and House",
+    "p": 114,
+    "cmp": 114
+   },
+   "complete-melodic-techno-start-to-finish-academy": {
+    "t": "Complete Melodic Techno Start to Finish Academy",
+    "p": 194,
+    "cmp": 0
+   },
+   "deep-premium-vol-7-drum-sample-pack": {
+    "t": "Deep Premium Vol.7 - Drum Sample Pack",
+    "p": 37,
+    "cmp": 37
+   },
+   "organic-sounds-bundle": {
+    "t": "Organic Sounds Bundle",
+    "p": 194,
+    "cmp": 0
+   },
+   "organica-vol-3-full-production-suite": {
+    "t": "Organica Vol. 3 - Full Production Suite",
+    "p": 47,
+    "cmp": 0
+   },
+   "uk-house-actual-life": {
+    "t": "UK House - Sound Pack - Actual Life",
+    "p": 54,
+    "cmp": 0
+   },
+   "pml-melodic-house-start-to-finish-academy": {
+    "t": "Complete Melodic House Start to Finish Academy",
+    "p": 194,
+    "cmp": 0
+   },
+   "stil-vor-talent-x-pml-artist-pack-oliver-koletzki": {
+    "t": "Stil vor Talent x PML Artist Pack Vol. 3 - Oliver Koletzki",
+    "p": 57,
+    "cmp": 0
+   },
+   "everything-bundle-collectors-edition-2022": {
+    "t": "Everything Bundle - Collector's Edition 2022",
+    "p": 997,
+    "cmp": 0
+   },
+   "jonas-saalbach-loops-song-starters-melodic-techno": {
+    "t": "Jonas Saalbach - Loops & Song Starters - Melodic Techno",
+    "p": 39.9,
+    "cmp": 0
+   },
+   "pml-bound-to-divide-laurent-laiment-vocal-hooks": {
+    "t": "PML - Bound to Divide - Lauren L'aimant Vocal Hooks",
+    "p": 47,
+    "cmp": 0
+   },
+   "artist-kicks-vol-2-by-bound-to-divide": {
+    "t": "Artist Kicks Vol. 2 by Bound to Divide",
+    "p": 27,
+    "cmp": 0
+   },
+   "peak-time-techno-vol-2-samples-by-weska": {
+    "t": "Peak Time Techno Vol. 2 - Samples by WESKA",
+    "p": 37,
+    "cmp": 0
+   },
+   "dreams-vol-2-melodic-house-techno-serum-presets-by-bound-to-divide": {
+    "t": "Dreams Vol. 2 - Melodic House & Techno Serum Presets by Bound to Divide",
+    "p": 39.9,
+    "cmp": 0
+   },
+   "bass-lab-serum-bass-presets-by-bound-to-divide": {
+    "t": "Bass Lab - Serum Bass Presets by Bound to Divide",
+    "p": 39.9,
+    "cmp": 0
+   },
+   "everything-year-2022": {
+    "t": "Everything Bundle - Year Edition 2022",
+    "p": 394,
+    "cmp": 0
+   },
+   "music-streaming-masterclass": {
+    "t": "Music Streaming Masterclass",
+    "p": 97,
+    "cmp": 0
+   },
+   "cercle-sounds-vol-3-diva-preset-pack-for-techno": {
+    "t": "Cercle Sounds Vol 3 - Diva Preset Pack for Techno and Melodic House",
+    "p": 37,
+    "cmp": 0
+   },
+   "everything-bundle-year-2023": {
+    "t": "Everything Bundle - Year Edition (All Courses  & All Sound Packs of 2023)",
+    "p": 297,
+    "cmp": 394
+   },
+   "course-learn-sound-design-with-arturia-pigments": {
+    "t": "Course: Sound Design Beginner to Advanced (with Pigments)",
+    "p": 37,
+    "cmp": 0
+   },
+   "acoustic-melodic-house-themes-2": {
+    "t": "Acoustic Melodic House Themes - Vol.2",
+    "p": 47,
+    "cmp": 47
+   },
+   "jimi-jules-x-pml-artist-sample-pack": {
+    "t": "Jimi Jules - Sample Pack",
+    "p": 39.9,
+    "cmp": 0
+   },
+   "masterclass-jimi-jules": {
+    "t": "Masterclass: Jimi Jules",
+    "p": 57,
+    "cmp": 0
+   },
+   "serum-presets-vibes": {
+    "t": "Serum Presets: Vibes",
+    "p": 27,
+    "cmp": 0
+   },
+   "serum-presets-essentials": {
+    "t": "Serum Presets: Essentials",
+    "p": 27,
+    "cmp": 0
+   },
+   "serum-presets-ultra": {
+    "t": "Serum Presets: Ultra",
+    "p": 27,
+    "cmp": 0
+   },
+   "mixing-start-to-finish-in-fl": {
+    "t": "Mixing Start to Finish in FL",
+    "p": 47,
+    "cmp": 0
+   },
+   "vocals-vol-1-sample-pack": {
+    "t": "Vocals Vol.1 - Sample Pack",
+    "p": 37,
+    "cmp": 0
+   },
+   "dimensions-serum-presets-melodic-techno-vol-2": {
+    "t": "Dimensions - Serum Presets: Melodic Techno Vol.1",
+    "p": 37,
+    "cmp": 0
+   },
+   "inner-lights-melodic-house-midi-pack-vol-1": {
+    "t": "MIDI Pack Melodic House - Inner Lights",
+    "p": 24.9,
+    "cmp": 0
+   },
+   "midi-pack-chord-vibes": {
+    "t": "MIDI Pack - Chords Vibes (Melodies, Chord Progressions, Stab Loops)",
+    "p": 47,
+    "cmp": 49.9
+   },
+   "organica-vol-2-full-production-suite": {
+    "t": "Organica Vol. 2 - Full Production Suite",
+    "p": 47,
+    "cmp": 0
+   },
+   "course-melodic-techno-track-from-start-to-finish-vol-2": {
+    "t": "Course: Melodic Techno Track from Start to Finish Vol. 2",
+    "p": 47,
+    "cmp": 0
+   },
+   "course-percussive-house-track-from-start-to-finish": {
+    "t": "Course: Percussive House Track from Start to Finish",
+    "p": 47,
+    "cmp": 0
+   },
+   "main-stage-techno-sample-pack": {
+    "t": "Main Stage Techno - Sample Pack",
+    "p": 33,
+    "cmp": 0
+   },
+   "become-one-melodic-techno-ableton-template-by-solanca": {
+    "t": "Melodic Techno - Become One - Ableton Template by Solanca",
+    "p": 32,
+    "cmp": 0
+   },
+   "substances-melodic-techno-ableton-template": {
+    "t": "Melodic Techno - Substances - Ableton Template",
+    "p": 32,
+    "cmp": 0
+   },
+   "full-bundle-fl-by-pml": {
+    "t": "FL Full Bundle by PML",
+    "p": 194,
+    "cmp": 0
+   },
+   "techno-start-to-finish-in-fl": {
+    "t": "Techno Start to Finish in FL",
+    "p": 47,
+    "cmp": 0
+   },
+   "peak-time-bunker-vol-1-sample-pack": {
+    "t": "Peak Time Bunker Vol 1 - Techno Sample Pack",
+    "p": 37,
+    "cmp": 0
+   },
+   "vital-preset-pack-melodic-house-by-furcloud": {
+    "t": "Vital Preset Pack - Melodic House by Furcloud",
+    "p": 37,
+    "cmp": 0
+   },
+   "course-organic-house-track-from-start-to-finish": {
+    "t": "Course: Organic House Track from Start to Finish",
+    "p": 47,
+    "cmp": 0
+   },
+   "tim-engelhardt-production-pack-melodic-techno-vol-2": {
+    "t": "Afro House Production Pack - by Tim Engelhardt Vol.2",
+    "p": 57,
+    "cmp": 0
+   },
+   "melodic-techno-start-to-finish-in-fl": {
+    "t": "Melodic Techno Start to Finish in FL",
+    "p": 47,
+    "cmp": 0
+   },
+   "masterclass-cioz-how-to-remix-diplo-damian-lazarus-jungle-don-t-be-afraid": {
+    "t": "Masterclass: Cioz - How to Remix (Diplo, Damian Lazarus, Jungle: Don’t Be Afraid)",
+    "p": 47,
+    "cmp": 0
+   },
+   "beginners-bundle": {
+    "t": "Beginners Bundle",
+    "p": 97,
+    "cmp": 0
+   },
+   "together-again-melodic-house-ableton-template-by-solanca": {
+    "t": "Melodic House - Together Again - Ableton Template by Solanca",
+    "p": 32,
+    "cmp": 0
+   },
+   "serum-presets-house": {
+    "t": "Serum Presets: House",
+    "p": 37,
+    "cmp": 0
+   },
+   "getting-away-breakbeat-ableton-template": {
+    "t": "Breakbeat - Getting Away -  Ableton Template",
+    "p": 32,
+    "cmp": 0
+   },
+   "centuries-modern-melodic-techno-ableton-template-by-dahu": {
+    "t": "Melodic Techno - Centuries - Ableton Template (by Dahu)",
+    "p": 32,
+    "cmp": 0
+   },
+   "stil-vor-talent-x-pml-artist-pack-vol-2-polaroit": {
+    "t": "Stil vor Talent x PML Artist Pack Vol. 2 - Pølaroit",
+    "p": 47,
+    "cmp": 0
+   },
+   "vital-presets-bundle": {
+    "t": "Vital Presets Bundle",
+    "p": 127,
+    "cmp": 0
+   },
+   "vital-techno": {
+    "t": "Vital Techno Presets",
+    "p": 37,
+    "cmp": 0
+   },
+   "vital-presets-afterlight-melodic-deep-techno": {
+    "t": "Vital Presets: Afterlight - Melodic Deep, Techno",
+    "p": 37,
+    "cmp": 0
+   },
+   "masterclass-creative-sound-design-with-the-moog-sub37": {
+    "t": "Masterclass: Creative Sound Design with the Moog Sub37",
+    "p": 57,
+    "cmp": 0
+   },
+   "techno-producer-bundle": {
+    "t": "Full Techno Accelerator Bundle Vol.1",
+    "p": 234,
+    "cmp": 0
+   },
+   "full-melodic-house-bundle": {
+    "t": "Classics - Full Melodic House - Bundle Vol.1",
+    "p": 234,
+    "cmp": 0
+   },
+   "full-melodic-techno-bundle": {
+    "t": "Classics - Melodic Techno Accelerator Vol.1",
+    "p": 234,
+    "cmp": 0
+   },
+   "deep-premium-vol-6-drum-sample-pack": {
+    "t": "Deep Premium Vol.6 - Drum Sample Pack",
+    "p": 37,
+    "cmp": 37
+   },
+   "la-pianista-classic-house-ableton-project-file": {
+    "t": "Classic Piano House - La Pianista - Ableton Project File",
+    "p": 32,
+    "cmp": 0
+   },
+   "touch-classic-house-ableton-project-file": {
+    "t": "Classic Soulful House - Touch - Ableton Project File",
+    "p": 32,
+    "cmp": 0
+   },
+   "melodic-techno-bundle": {
+    "t": "Full Producer Bundle - Melodic Techno & House",
+    "p": 447,
+    "cmp": 0
+   },
+   "course-music-production-in-ableton-live": {
+    "t": "Course: Beginner to Advanced in Ableton Live - Music Production from Start To Finish",
+    "p": 97,
+    "cmp": 97
+   },
+   "vital-presets-boiler-production": {
+    "t": "Vital Presets: Cercle Deep Sounds (Melodic Techno, Deep, Underground)",
+    "p": 37,
+    "cmp": 0
+   },
+   "samples-bundle": {
+    "t": "PML Samples Bundle",
+    "p": 494,
+    "cmp": 0
+   },
+   "diva-preset-bundle": {
+    "t": "Diva Presets Collection Vol.1",
+    "p": 294,
+    "cmp": 0
+   },
+   "serum-presets-bundle": {
+    "t": "Serum Presets Collection Vol.1",
+    "p": 194,
+    "cmp": 0
+   },
+   "miombo-peak-time-festival-track-laroz-sam-shure-cowbell-dub": {
+    "t": "Peak Time Festival Track - Miombo - (Laroz - Sam Shure Cowbell Dub)",
+    "p": 32,
+    "cmp": 0
+   },
+   "woodlands-vol-2-organic-house-sample-pack": {
+    "t": "Woodlands Vol. 2 - Organic House Sample Pack",
+    "p": 37,
+    "cmp": 0
+   },
+   "sub-37-techno-presets": {
+    "t": "Sub 37 - Soundbank for Techno",
+    "p": 37,
+    "cmp": 0
+   },
+   "diablo-future-house-logic-pro-x-serum-template-by-the-producer-tutor": {
+    "t": "Diablo - Future House Logic Pro X & Serum Template",
+    "p": 32,
+    "cmp": 0
+   },
+   "mantra-psy-trance-logic-pro-x-serum-template": {
+    "t": "Mantra - Psy Trance Logic Pro X & Serum Template",
+    "p": 27,
+    "cmp": 0
+   },
+   "odyssey-melodic-techno-ableton-project-file": {
+    "t": "Melodic Techno - Odyssey - Ableton Project File by Johannes Menzel",
+    "p": 32,
+    "cmp": 0
+   },
+   "melodic-techno-vital-presets": {
+    "t": "Vital Preset Pack for Melodic Techno and Techno",
+    "p": 37,
+    "cmp": 0
+   },
+   "artist-kicks-by-bound-to-divide": {
+    "t": "Artist Kicks by Bound to Divide",
+    "p": 27,
+    "cmp": 0
+   },
+   "visions-melodic-house-diva-presets-by-bound-to-divide": {
+    "t": "Visions - Melodic House Diva Presets by Bound to Divide",
+    "p": 39.9,
+    "cmp": 0
+   },
+   "dreams-melodic-house-serum-presets-by-bound-to-divide": {
+    "t": "Dreams - Melodic House Serum Presets by Bound to Divide",
+    "p": 39.9,
+    "cmp": 0
+   },
+   "purity-melodic-house-serum-presets-by-bound-to-divide": {
+    "t": "Purity - Melodic House Serum Presets by Bound to Divide",
+    "p": 37,
+    "cmp": 0
+   }
+  },
+  "home": {
+   "title": "Production Music Live - Melodic Techno Presets, Sample Packs, Courses",
+   "promo": [
+    "sale",
+    "bundle",
+    "40% off",
+    "30% off",
+    "50% off",
+    "cyber monday",
+    "free download"
+   ]
   }
  },
  "Cymatics": {
-  "vomit-serum-vol-2-yt": {
-   "t": "Vomit for Serum Vol. 2 - YT",
-   "p": 3,
-   "cmp": 0
-  },
-  "vomit-xfer-serum-yt": {
-   "t": "Vomit for XFER Serum - YT",
-   "p": 3,
-   "cmp": 0
-  },
-  "vibes-for-xfer-serum": {
-   "t": "Vibes for XFER Serum",
-   "p": 67,
-   "cmp": 0
-  },
-  "ultimate-serum-collection": {
-   "t": "Ultimate Serum Collection",
-   "p": 400,
-   "cmp": 0
-  },
-  "serum-toolkit": {
-   "t": "Serum <br/>Toolkit",
-   "p": 0,
-   "cmp": 35
-  },
-  "supernova-for-xfer-serum-dubstep": {
-   "t": "Supernova for Xfer Serum (Dubstep)",
-   "p": 15,
-   "cmp": 0
-  },
-  "spirits-for-serum": {
-   "t": "Spirits for Serum",
-   "p": 1,
-   "cmp": 0
-  },
-  "spectrum-serum-presets": {
-   "t": "Spectrum - Serum Presets",
-   "p": 47,
-   "cmp": 0
-  },
-  "slugs-vol-1": {
-   "t": "Slugs Vol. 1 for XFER Serum",
-   "p": 37,
-   "cmp": 0
-  },
-  "sintra-plucks-serum-spring-sale": {
-   "t": "Sintra Plucks for Serum - Spring Sale",
-   "p": 7,
-   "cmp": 0
-  },
-  "screech-for-xfer-serum-hardstyle": {
-   "t": "Screech for Xfer Serum (Hardstyle)",
-   "p": 15,
-   "cmp": 0
-  },
-  "onyx-for-xfer-serum": {
-   "t": "ONYX For Xfer Serum",
-   "p": 30,
-   "cmp": 0
-  },
-  "notorious-for-xfer-serum-g-house": {
-   "t": "Notorious for Xfer Serum (G House)",
-   "p": 15,
-   "cmp": 0
-  },
-  "neutron-for-xfer-serum-techno": {
-   "t": "Neutron for Xfer Serum (Techno)",
-   "p": 15,
-   "cmp": 0
-  },
-  "monsters-vol-1": {
-   "t": "Monsters Vol. 1 for XFER Serum",
-   "p": 37,
-   "cmp": 0
-  },
-  "lush-leads-serum-vol-2": {
-   "t": "Lush Leads for Serum Vol 2 - Spring Sale",
-   "p": 7,
-   "cmp": 0
-  },
-  "lush-leads-for-xfer-serum-yt": {
-   "t": "Lush Leads for Xfer Serum - YT",
-   "p": 3,
-   "cmp": 0
-  },
-  "hybrid-for-xfer-serum-hybrid-trap": {
-   "t": "Hybrid for Xfer Serum (Hybrid Trap)",
-   "p": 15,
-   "cmp": 0
-  },
-  "genesis-for-xfer-serum-bass-house": {
-   "t": "Genesis for Xfer Serum (Bass House)",
-   "p": 15,
-   "cmp": 0
-  },
-  "gecko-for-xfer-serum-future-house-soundbank": {
-   "t": "Gecko for Xfer Serum (Future House)",
-   "p": 15,
-   "cmp": 27
-  },
-  "elements-xfer-serum-bundle-7-packs-15": {
-   "t": "Elements for Xfer Serum Bundle",
-   "p": 27,
-   "cmp": 0
-  },
-  "eclipse-for-xfer-serum-progressive-house": {
-   "t": "Eclipse for Xfer Serum (Progressive House)",
-   "p": 15,
-   "cmp": 0
-  },
-  "dragon-for-xfer-serum-riddim": {
-   "t": "Dragon for Xfer Serum (Riddim)",
-   "p": 15,
-   "cmp": 0
-  },
-  "cyborgs-for-xfer-serum-riddim": {
-   "t": "Cyborgs for Xfer Serum (Riddim)",
-   "p": 15,
-   "cmp": 0
-  },
-  "cosmic-pads-serum-pw": {
-   "t": "Cosmic Pads for Serum - PW",
-   "p": 7,
-   "cmp": 0
-  },
-  "cobra-for-xfer-serum-hybrid-trap": {
-   "t": "Cobra for Xfer Serum (Hybrid Trap)",
-   "p": 15,
-   "cmp": 0
-  },
-  "catalyst-for-xfer-serum-psytrance": {
-   "t": "Catalyst for Xfer Serum (Psytrance)",
-   "p": 15,
-   "cmp": 0
-  },
-  "carbon-for-xfer-serum": {
-   "t": "Carbon for Xfer Serum",
-   "p": 27,
-   "cmp": 75
-  },
-  "blasta-for-xfer-serum-moombahton": {
-   "t": "Blasta for Xfer Serum (Moombahton)",
-   "p": 15,
-   "cmp": 0
-  },
-  "black-hip-hop-collection": {
-   "t": "BLACK - Hip Hop Serum Collection",
-   "p": 30,
-   "cmp": 0
-  },
-  "black-friday-serum": {
-   "t": "Black Friday for Serum",
-   "p": 3,
-   "cmp": 0
-  },
-  "black-serum-collection-bundle": {
-   "t": "BLACK - Serum Collection Bundle",
-   "p": 67,
-   "cmp": 180
-  },
-  "atomic-for-xfer-serum-dubstep": {
-   "t": "Atomic for Xfer Serum (Dubstep)",
-   "p": 15,
-   "cmp": 0
-  },
-  "arps-serum-vol-3": {
-   "t": "Arps for Serum Vol 3",
-   "p": 25,
-   "cmp": 0
-  },
-  "arps-serum-vol-2-747": {
-   "t": "Arps for Serum Vol 2 - 747",
-   "p": 25,
-   "cmp": 0
-  },
-  "arps-for-serum-soa": {
-   "t": "Arps for Serum Vol 1 - SOa",
-   "p": 25,
-   "cmp": 0
-  },
-  "anniversary-serum-pack-vomit": {
-   "t": "Anniversary Serum Pack + Vomit",
-   "p": 2,
-   "cmp": 0
-  },
-  "anniversary-serum-pack": {
-   "t": "Anniversary Serum Pack",
-   "p": 1,
-   "cmp": 0
-  },
-  "animals-for-serum-standard-edition": {
-   "t": "Animals for Serum - Standard Edition",
-   "p": 97,
-   "cmp": 0
-  },
-  "animals-for-serum-gold-edition": {
-   "t": "Animals for Serum - Gold Edition",
-   "p": 127,
-   "cmp": 0
-  },
-  "serum-7-7-deal": {
-   "t": "Serum 7 for 7 Deal",
-   "p": 7,
-   "cmp": 0
-  },
-  "cobra-usb-shipping": {
-   "t": "COBRA - USB Shipping",
-   "p": 0,
-   "cmp": 0
-  },
-  "bonsai-pro": {
-   "t": "BONSAI Pro",
-   "p": 25,
-   "cmp": 0
-  },
-  "bonsai": {
-   "t": "BONSAI",
-   "p": 15,
-   "cmp": 0
-  },
-  "xtract-pro": {
-   "t": "XTRACT Pro",
-   "p": 25,
-   "cmp": 0
-  },
-  "xtract": {
-   "t": "XTRACT",
-   "p": 15,
-   "cmp": 0
-  },
-  "whitney-vintage-drum-kit": {
-   "t": "Whitney - Vintage Drum Kit",
-   "p": 0,
-   "cmp": 0
-  },
-  "horizons-soul-midi": {
-   "t": "Horizons - Soul MIDI",
-   "p": 0,
-   "cmp": 0
-  },
-  "echoes-soul-midi": {
-   "t": "Echoes - Soul MIDI",
-   "p": 0,
-   "cmp": 0
-  },
-  "voyage-soul-midi": {
-   "t": "Voyage - Soul MIDI",
-   "p": 0,
-   "cmp": 0
-  },
-  "crackle-vinyl-tape": {
-   "t": "Crackle - Vinyl & Tape",
-   "p": 0,
-   "cmp": 0
-  },
-  "shimmer-hihat-midi": {
-   "t": "Shimmer - Hihat & MIDI",
-   "p": 0,
-   "cmp": 0
-  },
-  "pulse-percussion": {
-   "t": "Pulse - Percussion",
-   "p": 0,
-   "cmp": 0
-  },
-  "charm-ear-candy": {
-   "t": "Charm - Ear Candy",
-   "p": 0,
-   "cmp": 0
-  },
-  "lustre-drum-loops": {
-   "t": "Lustre - Drum Loops",
-   "p": 0,
-   "cmp": 0
-  },
-  "cipher-midi": {
-   "t": "Cipher - MIDI",
-   "p": 0,
-   "cmp": 0
-  },
-  "essence-melodies": {
-   "t": "Essence - Melodies",
-   "p": 0,
-   "cmp": 0
-  },
-  "project-one-production-suite-offer": {
-   "t": "PROJECT ONE - Production Suite",
-   "p": 297,
-   "cmp": 1170
-  },
-  "mystery-cyber-monday-cyber-edition": {
-   "t": "Mystery Cyber Monday - Cyber Edition",
-   "p": 25,
-   "cmp": 0
-  },
-  "mystery-cyber-monday-standard-edition": {
-   "t": "Mystery Cyber Monday - Standard Edition",
-   "p": 15,
-   "cmp": 0
-  },
-  "melodic-toolkit": {
-   "t": "Melodic Toolkit",
-   "p": 35,
-   "cmp": 141
-  },
-  "titan-platinum-expansion-offer": {
-   "t": "Titan: Platinum Expansion",
-   "p": 17,
-   "cmp": 67
-  },
-  "equinox-platinum-expansion-offer": {
-   "t": "EQUINOX - Platinum Expansion",
-   "p": 17,
-   "cmp": 67
-  },
-  "project-one-platinum-expansion-offer": {
-   "t": "PROJECT ONE - Platinum Expansion",
-   "p": 17,
-   "cmp": 67
-  },
-  "ghost-platinum-expansion-offer": {
-   "t": "GHOST - Platinum Expansion",
-   "p": 17,
-   "cmp": 67
-  },
-  "cyber-monday-gems-collection": {
-   "t": "Cyber Monday Gems Collection",
-   "p": 35,
-   "cmp": 440
-  },
-  "cyber-monday-mystery-collection": {
-   "t": "Cyber Monday Mystery Collection",
-   "p": 35,
-   "cmp": 0
-  },
-  "catalyst-midi": {
-   "t": "Catalyst - MIDI",
-   "p": 0,
-   "cmp": 0
-  },
-  "havoc-808s": {
-   "t": "Havoc - 808s",
-   "p": 0,
-   "cmp": 0
-  },
-  "surge-hihat-midi": {
-   "t": "Surge - Hihat & MIDI",
-   "p": 0,
-   "cmp": 0
-  },
-  "striker-percussion": {
-   "t": "Striker - Percussion",
-   "p": 0,
-   "cmp": 0
-  },
-  "monolith-ear-candy": {
-   "t": "Monolith - Ear Candy",
-   "p": 0,
-   "cmp": 0
-  },
-  "gridlock-drum-loops": {
-   "t": "Gridlock - Drum Loops",
-   "p": 0,
-   "cmp": 0
-  },
-  "overdrive-melodies": {
-   "t": "Overdrive - Melodies",
-   "p": 0,
-   "cmp": 0
-  },
-  "ember-ear-candy": {
-   "t": "Ember - Ear Candy",
-   "p": 0,
-   "cmp": 0
-  },
-  "crimson-percussion-loops": {
-   "t": "Crimson - Percussion Loops",
-   "p": 0,
-   "cmp": 0
-  },
-  "auburn-hihat-loops-midi": {
-   "t": "Auburn - Hihat Loops & MIDI",
-   "p": 0,
-   "cmp": 0
-  },
-  "cinder-midi": {
-   "t": "Cinder - MIDI",
-   "p": 0,
-   "cmp": 0
-  },
-  "bronze-vocal-loops": {
-   "t": "Bronze - Vocal Loops",
-   "p": 0,
-   "cmp": 0
-  },
-  "velour-drum-loops": {
-   "t": "Velour - Drum Loops",
-   "p": 0,
-   "cmp": 0
-  },
-  "sepia-melodies": {
-   "t": "Sepia - Melodies",
-   "p": 0,
-   "cmp": 0
-  },
-  "pedalbox-pro": {
-   "t": "PEDALBOX Pro",
-   "p": 67,
-   "cmp": 0
-  },
-  "pedalbox": {
-   "t": "PEDALBOX",
-   "p": 47,
-   "cmp": 0
-  },
-  "bayse-pro": {
-   "t": "BAYSE Pro",
-   "p": 47,
-   "cmp": 0
-  },
-  "bayse": {
-   "t": "BAYSE",
-   "p": 37,
-   "cmp": 0
-  },
-  "mirage-vocal-collection-free": {
-   "t": "Mirage - Vocal Collection",
-   "p": 0,
-   "cmp": 0
-  },
-  "legends-placement-pack-free": {
-   "t": "Legends - Placement Pack",
-   "p": 0,
-   "cmp": 0
-  },
-  "sizzle-hihat-midi-loops-free": {
-   "t": "Sizzle - Hihat MIDI & Loops",
-   "p": 0,
-   "cmp": 0
-  },
-  "lofi-mega-collection-offer": {
-   "t": "Lofi Mega Collection",
-   "p": 5,
-   "cmp": 190
-  },
-  "vocals-mega-bundle-offer": {
-   "t": "Vocals Mega Bundle",
-   "p": 5,
-   "cmp": 393
-  },
-  "omega-production-suite-offer": {
-   "t": "OMEGA - Production Suite",
-   "p": 297,
-   "cmp": 317
-  },
-  "impulse-percussion": {
-   "t": "Impulse - Percussion",
-   "p": 0,
-   "cmp": 0
-  },
-  "rogue-midi": {
-   "t": "Rogue - MIDI",
-   "p": 0,
-   "cmp": 0
-  },
-  "spawn-hihat-midi": {
-   "t": "Spawn - Hihat & MIDI",
-   "p": 0,
-   "cmp": 0
-  },
-  "voyage-bass": {
-   "t": "Voyage - Bass",
-   "p": 0,
-   "cmp": 0
-  },
-  "roses-ear-candy": {
-   "t": "Roses - Ear Candy",
-   "p": 0,
-   "cmp": 0
-  },
-  "midnight-drum-loops": {
-   "t": "Midnight - Drum Loops",
-   "p": 0,
-   "cmp": 0
-  },
-  "velvet-melodies": {
-   "t": "Velvet - Melodies",
-   "p": 0,
-   "cmp": 0
-  },
-  "slayer-production-suite-offer": {
-   "t": "SLAYER - Production Suite",
-   "p": 297,
-   "cmp": 1195
-  },
-  "phoenix-launch-edition-offer": {
-   "t": "PHOENIX - Launch Edition",
-   "p": 297,
-   "cmp": 1050
-  },
-  "predator-production-suite-offer": {
-   "t": "PREDATOR - Production Suite",
-   "p": 297,
-   "cmp": 1292
-  },
-  "ghost-production-suite-offer": {
-   "t": "GHOST - Production Suite",
-   "p": 297,
-   "cmp": 1445
-  },
-  "utopia-plugin-pro": {
-   "t": "UTOPIA Pro",
-   "p": 37,
-   "cmp": 0
-  },
-  "utopia-plugin": {
-   "t": "UTOPIA",
-   "p": 27,
-   "cmp": 0
-  },
-  "analog-mega-bundle": {
-   "t": "Analog Mega Bundle",
-   "p": 127,
-   "cmp": 0
-  },
-  "backbeat-pro": {
-   "t": "BACKBEAT Pro",
-   "p": 47,
-   "cmp": 0
-  },
-  "backbeat": {
-   "t": "BACKBEAT",
-   "p": 37,
-   "cmp": 0
-  },
-  "mystery-vol-18-moonlight-offer": {
-   "t": "Mystery Sample Pack Vol. 18 - Moonlight Edition",
-   "p": 5,
-   "cmp": 25
-  },
-  "mystery-vol-12-gold-offer": {
-   "t": "Mystery Sample Pack Vol. 12 - Gold Edition",
-   "p": 5,
-   "cmp": 25
-  },
-  "paradox-phonk-offer": {
-   "t": "PARADOX - Phonk Collection",
-   "p": 1,
-   "cmp": 40
-  },
-  "8-for-1-anniversary-bundle": {
-   "t": "8 for 8 Anniversary Bundle",
-   "p": 1,
-   "cmp": 200
-  },
-  "mystery-vol-24-gold-offer": {
-   "t": "Mystery Sample Pack Vol. 24 - Gold Edition",
-   "p": 5,
-   "cmp": 25
-  },
-  "ultimate-trap-bundle-offer": {
-   "t": "Ultimate - Trap Bundle",
-   "p": 1,
-   "cmp": 109
-  },
-  "9-for-3-fall-bundle": {
-   "t": "9 for $3 Fall Bundle",
-   "p": 3,
-   "cmp": 135
-  },
-  "legacy-mystery-gold-offer": {
-   "t": "Mystery Legacy Pack - Gold Edition",
-   "p": 5,
-   "cmp": 25
-  },
-  "omnichoir-pro": {
-   "t": "OMNICHOIR Pro",
-   "p": 67,
-   "cmp": 0
-  },
-  "omnichoir": {
-   "t": "OMNICHOIR",
-   "p": 47,
-   "cmp": 0
-  },
-  "spectre-pro": {
-   "t": "SPECTRE Pro",
-   "p": 25,
-   "cmp": 0
-  },
-  "spectre": {
-   "t": "SPECTRE",
-   "p": 0,
-   "cmp": 0
-  },
-  "luna-pro": {
-   "t": "LUNA Pro",
-   "p": 147,
-   "cmp": 0
-  },
-  "luna": {
-   "t": "LUNA",
-   "p": 97,
-   "cmp": 0
-  },
-  "ocean-pluck-2-pro": {
-   "t": "OCEAN PLUCK 2 Pro",
-   "p": 47,
-   "cmp": 0
-  },
-  "ocean-pluck-2": {
-   "t": "OCEAN PLUCK 2",
-   "p": 37,
-   "cmp": 0
-  },
-  "matrix-pro": {
-   "t": "MATRIX Pro",
-   "p": 47,
-   "cmp": 0
-  },
-  "matrix": {
-   "t": "MATRIX",
-   "p": 37,
-   "cmp": 0
-  },
-  "notebook-pro": {
-   "t": "NOTEBOOK Pro",
-   "p": 47,
-   "cmp": 0
-  },
-  "notebook": {
-   "t": "NOTEBOOK",
-   "p": 37,
-   "cmp": 0
-  },
-  "aura-pro": {
-   "t": "AURA Pro",
-   "p": 67,
-   "cmp": 0
-  },
-  "aura": {
-   "t": "AURA",
-   "p": 47,
-   "cmp": 0
-  },
-  "flame-pro": {
-   "t": "FLAME Pro",
-   "p": 25,
-   "cmp": 0
-  },
-  "flame": {
-   "t": "FLAME",
-   "p": 0,
-   "cmp": 0
-  },
-  "acid303-pro": {
-   "t": "ACID303 Pro",
-   "p": 47,
-   "cmp": 0
-  },
-  "acid303": {
-   "t": "ACID303",
-   "p": 37,
-   "cmp": 0
-  },
-  "venom-pro": {
-   "t": "VENOM Pro",
-   "p": 97,
-   "cmp": 0
-  },
-  "venom": {
-   "t": "VENOM",
-   "p": 67,
-   "cmp": 0
-  },
-  "bloom-pro": {
-   "t": "BLOOM Pro",
-   "p": 47,
-   "cmp": 0
-  },
-  "bloom": {
-   "t": "BLOOM",
-   "p": 37,
-   "cmp": 0
-  },
-  "201-tape-echo-pro": {
-   "t": "201 TAPE ECHO Pro",
-   "p": 25,
-   "cmp": 0
-  },
-  "201-tape-echo": {
-   "t": "201 TAPE ECHO",
-   "p": 0,
-   "cmp": 0
-  },
-  "octane-pro": {
-   "t": "OCTANE Pro",
-   "p": 25,
-   "cmp": 0
-  },
-  "octane": {
-   "t": "OCTANE",
-   "p": 0,
-   "cmp": 0
-  },
-  "mythos-pro": {
-   "t": "MYTHOS Pro",
-   "p": 25,
-   "cmp": 0
-  },
-  "mythos": {
-   "t": "MYTHOS",
-   "p": 0,
-   "cmp": 0
-  },
-  "osmora-pro": {
-   "t": "OSMORA Pro",
-   "p": 47,
-   "cmp": 0
-  },
-  "osmora": {
-   "t": "OSMORA",
-   "p": 37,
-   "cmp": 0
-  },
-  "syntax-pro": {
-   "t": "SYNTAX Pro",
-   "p": 25,
-   "cmp": 0
-  },
-  "syntax": {
-   "t": "SYNTAX",
-   "p": 0,
-   "cmp": 0
-  },
-  "slyde-plugin": {
-   "t": "SLYDE",
-   "p": 47,
-   "cmp": 0
-  },
-  "firestorm": {
-   "t": "Firestorm",
-   "p": 0,
-   "cmp": 0
-  },
-  "havoc": {
-   "t": "Havoc",
-   "p": 0,
-   "cmp": 0
-  },
-  "trap-demons-free": {
-   "t": "Trap Demons",
-   "p": 0,
-   "cmp": 0
-  },
-  "dystopia-launch-edition-free": {
-   "t": "Dystopia - Launch Edition",
-   "p": 0,
-   "cmp": 0
-  },
-  "analog-evolution": {
-   "t": "Analog Evolution",
-   "p": 0,
-   "cmp": 0
-  },
-  "dreams-production-suite-free": {
-   "t": "Dreams - Production Suite",
-   "p": 0,
-   "cmp": 0
-  },
-  "artist-series-bundle-free": {
-   "t": "Artist Series Bundle",
-   "p": 0,
-   "cmp": 0
-  },
-  "flavor-drum-loops-free": {
-   "t": "Flavor - Drum Loops",
-   "p": 0,
-   "cmp": 0
-  },
-  "2023-808-collection-free": {
-   "t": "2023 - 808 Collection",
-   "p": 0,
-   "cmp": 0
-  },
-  "2023-midi-collection-free": {
-   "t": "2023 - MIDI Collection",
-   "p": 0,
-   "cmp": 0
-  },
-  "2023-fx-samples-free": {
-   "t": "2023 - FX Samples",
-   "p": 0,
-   "cmp": 0
-  },
-  "2023-melody-collection-free": {
-   "t": "2023 - Melody Collection",
-   "p": 0,
-   "cmp": 0
-  },
-  "rumble-bass-multi-kit-free-2026": {
-   "t": "Rumble - Bass Multi-Kit",
-   "p": 0,
-   "cmp": 0
-  },
-  "cascade-vocal-loops-free": {
-   "t": "Cascade - Vocal Loops",
-   "p": 0,
-   "cmp": 0
-  },
-  "fusion-midi-collection-free": {
-   "t": "Fusion - MIDI Collection",
-   "p": 0,
-   "cmp": 0
-  },
-  "arcadia-bass-one-shots": {
-   "t": "Arcadia - Bass One Shots",
-   "p": 0,
-   "cmp": 0
-  },
-  "descent-trap-drum-kit-free": {
-   "t": "Descent - Trap Drum Kit",
-   "p": 0,
-   "cmp": 0
-  },
-  "shuffle-drums-for-house-free": {
-   "t": "Shuffle - Drums for House",
-   "p": 0,
-   "cmp": 0
-  },
-  "aurora-essential-edm-drum-kit-free-2026": {
-   "t": "Aurora - Essential EDM Drum Kit",
-   "p": 0,
-   "cmp": 0
-  },
-  "galaxy-tonal-ambience-textures-free": {
-   "t": "Galaxy - Tonal Ambience & Textures",
-   "p": 0,
-   "cmp": 0
-  },
-  "phoenix-vocal-loops-free": {
-   "t": "Phoenix - Vocal Loops",
-   "p": 0,
-   "cmp": 0
-  },
-  "solaris-808-bass": {
-   "t": "Solaris - 808 & Bass",
-   "p": 0,
-   "cmp": 0
-  },
-  "azura-drum-loops": {
-   "t": "Azura - Drum Loops",
-   "p": 0,
-   "cmp": 0
-  },
-  "pluto-drum-one-shots-free": {
-   "t": "Pluto - Drum One Shots",
-   "p": 0,
-   "cmp": 0
-  },
-  "risen-midi-compositions": {
-   "t": "Risen - MIDI Compositions",
-   "p": 0,
-   "cmp": 0
-  },
-  "descent-drum-kit": {
-   "t": "Descent - Drum Kit",
-   "p": 0,
-   "cmp": 0
-  },
-  "utopia-hip-hop-sample-pack": {
-   "t": "Utopia - Hip Hop Sample Pack",
-   "p": 0,
-   "cmp": 0
-  },
-  "dawgs-hip-hop-sample-pack-free": {
-   "t": "Dawgs - Hip Hop Sample Pack",
-   "p": 0,
-   "cmp": 0
-  },
-  "spices-hip-hop-sample-pack": {
-   "t": "Spices - Hip Hop Sample Pack",
-   "p": 0,
-   "cmp": 0
-  },
-  "jewel-vocal-loops": {
-   "t": "Jewel - Vocal Loops",
-   "p": 0,
-   "cmp": 0
-  },
-  "garnet-hihat-loops-midi": {
-   "t": "Garnet - Hihat Loops & MIDI",
-   "p": 0,
-   "cmp": 0
-  },
-  "wrld-hip-hop-sample-pack": {
-   "t": "WRLD - Hip Hop Sample Pack",
-   "p": 0,
-   "cmp": 0
-  },
-  "posty-post-malone-type-sample-pack": {
-   "t": "Posty - Post Malone Type Sample Pack",
-   "p": 0,
-   "cmp": 0
-  },
-  "ethereal-vocal-collection": {
-   "t": "Ethereal - Vocal Collection",
-   "p": 0,
-   "cmp": 0
-  },
-  "equinox-platinum-expansion-free-2026": {
-   "t": "Equinox - Platinum Expansion",
-   "p": 0,
-   "cmp": 0
-  },
-  "heartbreak-hip-hop-guitars-free": {
-   "t": "Heartbreak - Hip-Hop Guitars",
-   "p": 0,
-   "cmp": 0
-  },
-  "evolution-mystery-melodies": {
-   "t": "Evolution - Mystery Melodies",
-   "p": 0,
-   "cmp": 0
-  },
-  "evolution-guitar-melodies-free": {
-   "t": "Evolution - Guitar Melodies",
-   "p": 0,
-   "cmp": 0
-  },
-  "evolution-trap-melodies": {
-   "t": "Evolution - Trap Melodies",
-   "p": 0,
-   "cmp": 0
-  },
-  "evolution-rnb-melodies": {
-   "t": "Evolution - RnB Melodies",
-   "p": 0,
-   "cmp": 0
-  },
-  "unreal-sexy-drill-drum-loops": {
-   "t": "Unreal - Sexy Drill Drum Loops",
-   "p": 0,
-   "cmp": 0
-  },
-  "deceit-ear-candy": {
-   "t": "Deceit - Ear Candy",
-   "p": 0,
-   "cmp": 0
-  },
-  "spectral-vocal-loops": {
-   "t": "Spectral - Vocal Loops",
-   "p": 0,
-   "cmp": 0
-  },
-  "sultan-fx": {
-   "t": "Sultan - FX",
-   "p": 0,
-   "cmp": 0
-  },
-  "kings-ear-candy": {
-   "t": "Kings - Ear Candy",
-   "p": 0,
-   "cmp": 0
-  },
-  "triad-percussion-loops": {
-   "t": "Triad - Percussion Loops",
-   "p": 0,
-   "cmp": 0
-  },
-  "grand-hihat-loops-midi": {
-   "t": "Grand - Hihat Loops & MIDI",
-   "p": 0,
-   "cmp": 0
-  },
-  "motto-midi": {
-   "t": "Motto - MIDI",
-   "p": 0,
-   "cmp": 0
-  },
-  "roman-drum-loops": {
-   "t": "Roman - Drum Loops",
-   "p": 0,
-   "cmp": 0
-  },
-  "emperor-melodies": {
-   "t": "Emperor - Melodies",
-   "p": 0,
-   "cmp": 0
-  },
-  "vanish-ear-candy": {
-   "t": "Vanish - Ear Candy",
-   "p": 0,
-   "cmp": 0
-  },
-  "crystal-midi": {
-   "t": "Crystal - MIDI",
-   "p": 0,
-   "cmp": 0
-  },
-  "blizzard-percussion-loops": {
-   "t": "Blizzard - Percussion Loops",
-   "p": 0,
-   "cmp": 0
-  },
-  "rewind-hihat-loops-midi": {
-   "t": "Rewind - Hihat Loops & MIDI",
-   "p": 0,
-   "cmp": 0
-  },
-  "magic-808s": {
-   "t": "Magic - 808s",
-   "p": 0,
-   "cmp": 0
-  },
-  "scorch-drum-loops": {
-   "t": "Scorch - Drum Loops",
-   "p": 0,
-   "cmp": 0
-  },
-  "exodia-melodies": {
-   "t": "Exodia - Melodies",
-   "p": 0,
-   "cmp": 0
-  },
-  "analog-dreams-melody-creation-suite-free": {
-   "t": "Analog Dreams - Melody Creation Suite",
-   "p": 0,
-   "cmp": 0
-  },
-  "slyde-offer-bundle": {
-   "t": "SLYDE - Pro",
-   "p": 67,
-   "cmp": 0
-  },
-  "cobra-mystery-expansion": {
-   "t": "COBRA - Mystery Expansion",
-   "p": 25,
-   "cmp": 0
-  },
-  "cobra-platinum-expansion": {
-   "t": "COBRA - Platinum Expansion",
-   "p": 67,
-   "cmp": 0
-  },
-  "cobra-production-suite-payment-plan": {
-   "t": "COBRA - Production Suite - Payment Plan",
-   "p": 87,
-   "cmp": 2474
-  },
-  "cobra-production-suite": {
-   "t": "COBRA - Production Suite",
-   "p": 297,
-   "cmp": 2354
-  },
-  "opal-drum-loops": {
-   "t": "Opal - Drum Loops",
-   "p": 0,
-   "cmp": 0
-  },
-  "waves-melodic-melody-loops-free": {
-   "t": "Waves - Melodic Melody Loops",
-   "p": 0,
-   "cmp": 0
-  },
-  "mystery-sample-pack-2024-black-friday-edition-free": {
-   "t": "Mystery Sample Pack - 2024 Black Friday Edition",
-   "p": 0,
-   "cmp": 0
-  },
-  "sawz-pro": {
-   "t": "SAWZ Pro",
-   "p": 27,
-   "cmp": 0
-  },
-  "sawz": {
-   "t": "SAWZ",
-   "p": 15,
-   "cmp": 0
-  },
-  "golden-hour-pro": {
-   "t": "GOLDEN HOUR PRO",
-   "p": 47,
-   "cmp": 0
-  },
-  "golden-hour": {
-   "t": "GOLDEN HOUR",
-   "p": 37,
-   "cmp": 0
-  },
-  "morph-pro": {
-   "t": "MORPH Pro",
-   "p": 25,
-   "cmp": 0
-  },
-  "morph": {
-   "t": "MORPH",
-   "p": 0,
-   "cmp": 0
-  },
-  "xray-pro": {
-   "t": "XRAY Pro",
-   "p": 25,
-   "cmp": 0
-  },
-  "xray": {
-   "t": "XRAY",
-   "p": 0,
-   "cmp": 0
-  },
-  "seasons-hip-hop-guitars-free": {
-   "t": "Seasons - Hip Hop Guitars",
-   "p": 0,
-   "cmp": 0
-  },
-  "hydra-drum-kit-free": {
-   "t": "Hydra: Drum Kit",
-   "p": 0,
-   "cmp": 0
-  },
-  "syndicate-drum-loops-free": {
-   "t": "Syndicate: Drum Loops",
-   "p": 0,
-   "cmp": 0
-  },
-  "saturn-essential-trap-drum-kit-free": {
-   "t": "Saturn: Essential Trap Drum Kit",
-   "p": 0,
-   "cmp": 0
-  },
-  "aurora-essential-edm-drum-kit-free": {
-   "t": "Aurora: Essential EDM Drum Kit",
-   "p": 0,
-   "cmp": 0
-  },
-  "gems-vol-12-trap-melodies": {
-   "t": "Gems Vol. 12 - Trap Melodies",
-   "p": 0,
-   "cmp": 0
-  },
-  "gems-vol-11-lofi-melodies": {
-   "t": "Gems Vol. 11 - Lofi Melodies",
-   "p": 0,
-   "cmp": 0
-  },
-  "gems-vol-10-rnb-melodies": {
-   "t": "Gems Vol. 10 - RnB Melodies",
-   "p": 0,
-   "cmp": 0
-  },
-  "gems-vol-9-classic-melodies": {
-   "t": "Gems Vol. 9 - Classic Melodies",
-   "p": 0,
-   "cmp": 0
-  },
-  "gems-vol-8-ethnic-melodies": {
-   "t": "Gems Vol. 8 - Ethnic Melodies",
-   "p": 0,
-   "cmp": 0
-  },
-  "gems-vol-7-drill-melodies-free": {
-   "t": "Gems Vol. 7 - Drill Melodies",
-   "p": 0,
-   "cmp": 0
-  },
-  "gems-vol-6-future-rnb-melodies-free": {
-   "t": "Gems Vol. 6 - Future RnB Melodies",
-   "p": 0,
-   "cmp": 0
-  },
-  "slyde-early-access-bundle": {
-   "t": "SLYDE - Early Access Bundle",
-   "p": 47,
-   "cmp": 0
-  },
-  "slyce-bundle": {
-   "t": "SLYCE Bundle",
-   "p": 37,
-   "cmp": 0
-  },
-  "crystal-bundle": {
-   "t": "CRYSTAL Bundle",
-   "p": 37,
-   "cmp": 0
-  },
-  "knox-pro": {
-   "t": "KNOX Pro",
-   "p": 25,
-   "cmp": 0
-  },
-  "knox": {
-   "t": "KNOX",
-   "p": 0,
-   "cmp": 0
-  },
-  "kitchen-pro": {
-   "t": "KITCHEN Pro",
-   "p": 25,
-   "cmp": 0
-  },
-  "kitchen": {
-   "t": "KITCHEN",
-   "p": 0,
-   "cmp": 0
-  },
-  "fuego-trap-melody-loops-free": {
-   "t": "Fuego - Trap Melody Loops",
-   "p": 0,
-   "cmp": 0
-  },
-  "tremor-808-samples-free": {
-   "t": "Tremor - 808 Samples",
-   "p": 0,
-   "cmp": 0
-  },
-  "apex-vol-3-one-shots": {
-   "t": "Apex Vol. 3 - One Shots",
-   "p": 0,
-   "cmp": 0
-  },
-  "apex-vol-2-one-shots": {
-   "t": "Apex Vol. 2 - One Shots",
-   "p": 0,
-   "cmp": 0
-  },
-  "apex-vol-1-one-shots": {
-   "t": "Apex Vol. 1 - One Shots",
-   "p": 0,
-   "cmp": 0
-  },
-  "crystals-vol-2-guitar-loops": {
-   "t": "Crystals Vol. 2 - Guitar Loops",
-   "p": 0,
-   "cmp": 0
-  },
-  "crystals-vol-1-guitar-loops": {
-   "t": "Crystals Vol. 1 - Guitar Loops",
-   "p": 0,
-   "cmp": 0
-  },
-  "gems-vol-5-happy-trap-melodies": {
-   "t": "Gems Vol. 5 - Happy Trap Melodies",
-   "p": 0,
-   "cmp": 0
-  },
-  "gems-vol-4-dark-trap-melodies": {
-   "t": "Gems Vol. 4 - Dark Trap Melodies",
-   "p": 0,
-   "cmp": 0
+  "products": {
+   "map-music-accelerator-program-payment-plan": {
+    "t": "MAP - Music Accelerator Program - Payment Plan",
+    "p": 197,
+    "cmp": 0
+   },
+   "map-music-accelerator-program": {
+    "t": "MAP - Music Accelerator Program",
+    "p": 497,
+    "cmp": 2200
+   },
+   "2027-hitmaker-collection-30gb": {
+    "t": "2027 Hitmaker Collection - 30GB Version",
+    "p": 67,
+    "cmp": 0
+   },
+   "2027-hitmaker-collection-10gb": {
+    "t": "2027 Hitmaker Collection - 10GB Version",
+    "p": 0,
+    "cmp": 0
+   },
+   "pulse-pick-one": {
+    "t": "PULSE (Pick One Plugin)",
+    "p": 0,
+    "cmp": 0
+   },
+   "crt-pick-one": {
+    "t": "CRT (Pick One Plugin)",
+    "p": 0,
+    "cmp": 0
+   },
+   "voxity-pick-one": {
+    "t": "VOXITY (Pick One Plugin)",
+    "p": 0,
+    "cmp": 0
+   },
+   "quake-pick-one": {
+    "t": "QUAKE (Pick One Plugin)",
+    "p": 0,
+    "cmp": 0
+   },
+   "labyrinth-pro": {
+    "t": "LABYRINTH Pro",
+    "p": 27,
+    "cmp": 0
+   },
+   "labyrinth": {
+    "t": "LABYRINTH",
+    "p": 17,
+    "cmp": 0
+   },
+   "downpour-pro": {
+    "t": "DOWNPOUR Pro",
+    "p": 17,
+    "cmp": 0
+   },
+   "downpour": {
+    "t": "DOWNPOUR",
+    "p": 0,
+    "cmp": 0
+   },
+   "smarteq-max": {
+    "t": "SMARTEQ Max",
+    "p": 37,
+    "cmp": 0
+   },
+   "smarteq": {
+    "t": "SMARTEQ",
+    "p": 25,
+    "cmp": 0
+   },
+   "carve-max": {
+    "t": "CARVE Max",
+    "p": 27,
+    "cmp": 0
+   },
+   "carve": {
+    "t": "CARVE",
+    "p": 0,
+    "cmp": 0
+   },
+   "sphere-pro": {
+    "t": "SPHERE Pro",
+    "p": 27,
+    "cmp": 0
+   },
+   "sphere": {
+    "t": "SPHERE",
+    "p": 0,
+    "cmp": 0
+   },
+   "lm-drum-pro": {
+    "t": "LM-DRUM Pro",
+    "p": 27,
+    "cmp": 0
+   },
+   "lm-drum": {
+    "t": "LM-DRUM",
+    "p": 17,
+    "cmp": 0
+   },
+   "voyage-max": {
+    "t": "VOYAGE Max",
+    "p": 27,
+    "cmp": 0
+   },
+   "voyage": {
+    "t": "VOYAGE",
+    "p": 0,
+    "cmp": 0
+   },
+   "chemical-max": {
+    "t": "CHEMICAL Max",
+    "p": 37,
+    "cmp": 0
+   },
+   "chemical": {
+    "t": "CHEMICAL",
+    "p": 25,
+    "cmp": 0
+   },
+   "liveroom-plugin-max": {
+    "t": "LIVE ROOM Max",
+    "p": 37,
+    "cmp": 0
+   },
+   "liveroom": {
+    "t": "LIVE ROOM",
+    "p": 25,
+    "cmp": 0
+   },
+   "voxbot-pro": {
+    "t": "VOXBOT Pro",
+    "p": 27,
+    "cmp": 0
+   },
+   "voxbot": {
+    "t": "VOXBOT",
+    "p": 17,
+    "cmp": 0
+   },
+   "cymatics-omnichoir-reviews": {
+    "t": "Cymatics OmniChoir Reviews",
+    "p": 0,
+    "cmp": 0
+   },
+   "lumen": {
+    "t": "LUMEN Test",
+    "p": 0,
+    "cmp": 0
+   },
+   "vomit-serum-vol-2-yt": {
+    "t": "Vomit for Serum Vol. 2 - YT",
+    "p": 3,
+    "cmp": 0
+   },
+   "vomit-xfer-serum-yt": {
+    "t": "Vomit for XFER Serum - YT",
+    "p": 3,
+    "cmp": 0
+   },
+   "vibes-for-xfer-serum": {
+    "t": "Vibes for XFER Serum",
+    "p": 67,
+    "cmp": 0
+   },
+   "ultimate-serum-collection": {
+    "t": "Ultimate Serum Collection",
+    "p": 400,
+    "cmp": 0
+   },
+   "serum-toolkit": {
+    "t": "Serum <br/>Toolkit",
+    "p": 0,
+    "cmp": 35
+   },
+   "supernova-for-xfer-serum-dubstep": {
+    "t": "Supernova for Xfer Serum (Dubstep)",
+    "p": 15,
+    "cmp": 0
+   },
+   "spirits-for-serum": {
+    "t": "Spirits for Serum",
+    "p": 1,
+    "cmp": 0
+   },
+   "spectrum-serum-presets": {
+    "t": "Spectrum - Serum Presets",
+    "p": 47,
+    "cmp": 0
+   },
+   "slugs-vol-1": {
+    "t": "Slugs Vol. 1 for XFER Serum",
+    "p": 37,
+    "cmp": 0
+   },
+   "sintra-plucks-serum-spring-sale": {
+    "t": "Sintra Plucks for Serum - Spring Sale",
+    "p": 7,
+    "cmp": 0
+   },
+   "screech-for-xfer-serum-hardstyle": {
+    "t": "Screech for Xfer Serum (Hardstyle)",
+    "p": 15,
+    "cmp": 0
+   },
+   "onyx-for-xfer-serum": {
+    "t": "ONYX For Xfer Serum",
+    "p": 30,
+    "cmp": 0
+   },
+   "notorious-for-xfer-serum-g-house": {
+    "t": "Notorious for Xfer Serum (G House)",
+    "p": 15,
+    "cmp": 0
+   },
+   "neutron-for-xfer-serum-techno": {
+    "t": "Neutron for Xfer Serum (Techno)",
+    "p": 15,
+    "cmp": 0
+   },
+   "monsters-vol-1": {
+    "t": "Monsters Vol. 1 for XFER Serum",
+    "p": 37,
+    "cmp": 0
+   },
+   "lush-leads-serum-vol-2": {
+    "t": "Lush Leads for Serum Vol 2 - Spring Sale",
+    "p": 7,
+    "cmp": 0
+   },
+   "lush-leads-for-xfer-serum-yt": {
+    "t": "Lush Leads for Xfer Serum - YT",
+    "p": 3,
+    "cmp": 0
+   },
+   "hybrid-for-xfer-serum-hybrid-trap": {
+    "t": "Hybrid for Xfer Serum (Hybrid Trap)",
+    "p": 15,
+    "cmp": 0
+   },
+   "genesis-for-xfer-serum-bass-house": {
+    "t": "Genesis for Xfer Serum (Bass House)",
+    "p": 15,
+    "cmp": 0
+   },
+   "gecko-for-xfer-serum-future-house-soundbank": {
+    "t": "Gecko for Xfer Serum (Future House)",
+    "p": 15,
+    "cmp": 27
+   },
+   "elements-xfer-serum-bundle-7-packs-15": {
+    "t": "Elements for Xfer Serum Bundle",
+    "p": 27,
+    "cmp": 0
+   },
+   "eclipse-for-xfer-serum-progressive-house": {
+    "t": "Eclipse for Xfer Serum (Progressive House)",
+    "p": 15,
+    "cmp": 0
+   },
+   "dragon-for-xfer-serum-riddim": {
+    "t": "Dragon for Xfer Serum (Riddim)",
+    "p": 15,
+    "cmp": 0
+   },
+   "cyborgs-for-xfer-serum-riddim": {
+    "t": "Cyborgs for Xfer Serum (Riddim)",
+    "p": 15,
+    "cmp": 0
+   },
+   "cosmic-pads-serum-pw": {
+    "t": "Cosmic Pads for Serum - PW",
+    "p": 7,
+    "cmp": 0
+   },
+   "cobra-for-xfer-serum-hybrid-trap": {
+    "t": "Cobra for Xfer Serum (Hybrid Trap)",
+    "p": 15,
+    "cmp": 0
+   },
+   "catalyst-for-xfer-serum-psytrance": {
+    "t": "Catalyst for Xfer Serum (Psytrance)",
+    "p": 15,
+    "cmp": 0
+   },
+   "carbon-for-xfer-serum": {
+    "t": "Carbon for Xfer Serum",
+    "p": 27,
+    "cmp": 75
+   },
+   "blasta-for-xfer-serum-moombahton": {
+    "t": "Blasta for Xfer Serum (Moombahton)",
+    "p": 15,
+    "cmp": 0
+   },
+   "black-hip-hop-collection": {
+    "t": "BLACK - Hip Hop Serum Collection",
+    "p": 30,
+    "cmp": 0
+   },
+   "black-friday-serum": {
+    "t": "Black Friday for Serum",
+    "p": 3,
+    "cmp": 0
+   },
+   "black-serum-collection-bundle": {
+    "t": "BLACK - Serum Collection Bundle",
+    "p": 67,
+    "cmp": 180
+   },
+   "atomic-for-xfer-serum-dubstep": {
+    "t": "Atomic for Xfer Serum (Dubstep)",
+    "p": 15,
+    "cmp": 0
+   },
+   "arps-serum-vol-3": {
+    "t": "Arps for Serum Vol 3",
+    "p": 25,
+    "cmp": 0
+   },
+   "arps-serum-vol-2-747": {
+    "t": "Arps for Serum Vol 2 - 747",
+    "p": 25,
+    "cmp": 0
+   },
+   "arps-for-serum-soa": {
+    "t": "Arps for Serum Vol 1 - SOa",
+    "p": 25,
+    "cmp": 0
+   },
+   "anniversary-serum-pack-vomit": {
+    "t": "Anniversary Serum Pack + Vomit",
+    "p": 2,
+    "cmp": 0
+   },
+   "anniversary-serum-pack": {
+    "t": "Anniversary Serum Pack",
+    "p": 1,
+    "cmp": 0
+   },
+   "animals-for-serum-standard-edition": {
+    "t": "Animals for Serum - Standard Edition",
+    "p": 97,
+    "cmp": 0
+   },
+   "animals-for-serum-gold-edition": {
+    "t": "Animals for Serum - Gold Edition",
+    "p": 127,
+    "cmp": 0
+   },
+   "serum-7-7-deal": {
+    "t": "Serum 7 for 7 Deal",
+    "p": 7,
+    "cmp": 0
+   },
+   "cobra-usb-shipping": {
+    "t": "COBRA - USB Shipping",
+    "p": 0,
+    "cmp": 0
+   },
+   "bonsai-pro": {
+    "t": "BONSAI Pro",
+    "p": 25,
+    "cmp": 0
+   },
+   "bonsai": {
+    "t": "BONSAI",
+    "p": 15,
+    "cmp": 0
+   },
+   "xtract-pro": {
+    "t": "XTRACT Pro",
+    "p": 25,
+    "cmp": 0
+   },
+   "xtract": {
+    "t": "XTRACT",
+    "p": 15,
+    "cmp": 0
+   },
+   "whitney-vintage-drum-kit": {
+    "t": "Whitney - Vintage Drum Kit",
+    "p": 0,
+    "cmp": 0
+   },
+   "horizons-soul-midi": {
+    "t": "Horizons - Soul MIDI",
+    "p": 0,
+    "cmp": 0
+   },
+   "echoes-soul-midi": {
+    "t": "Echoes - Soul MIDI",
+    "p": 0,
+    "cmp": 0
+   },
+   "voyage-soul-midi": {
+    "t": "Voyage - Soul MIDI",
+    "p": 0,
+    "cmp": 0
+   },
+   "crackle-vinyl-tape": {
+    "t": "Crackle - Vinyl & Tape",
+    "p": 0,
+    "cmp": 0
+   },
+   "shimmer-hihat-midi": {
+    "t": "Shimmer - Hihat & MIDI",
+    "p": 0,
+    "cmp": 0
+   },
+   "pulse-percussion": {
+    "t": "Pulse - Percussion",
+    "p": 0,
+    "cmp": 0
+   },
+   "charm-ear-candy": {
+    "t": "Charm - Ear Candy",
+    "p": 0,
+    "cmp": 0
+   },
+   "lustre-drum-loops": {
+    "t": "Lustre - Drum Loops",
+    "p": 0,
+    "cmp": 0
+   },
+   "cipher-midi": {
+    "t": "Cipher - MIDI",
+    "p": 0,
+    "cmp": 0
+   },
+   "essence-melodies": {
+    "t": "Essence - Melodies",
+    "p": 0,
+    "cmp": 0
+   },
+   "project-one-production-suite-offer": {
+    "t": "PROJECT ONE - Production Suite",
+    "p": 297,
+    "cmp": 1170
+   },
+   "mystery-cyber-monday-cyber-edition": {
+    "t": "Mystery Cyber Monday - Cyber Edition",
+    "p": 25,
+    "cmp": 0
+   },
+   "mystery-cyber-monday-standard-edition": {
+    "t": "Mystery Cyber Monday - Standard Edition",
+    "p": 15,
+    "cmp": 0
+   },
+   "melodic-toolkit": {
+    "t": "Melodic Toolkit",
+    "p": 35,
+    "cmp": 141
+   },
+   "titan-platinum-expansion-offer": {
+    "t": "Titan: Platinum Expansion",
+    "p": 17,
+    "cmp": 67
+   },
+   "equinox-platinum-expansion-offer": {
+    "t": "EQUINOX - Platinum Expansion",
+    "p": 17,
+    "cmp": 67
+   },
+   "project-one-platinum-expansion-offer": {
+    "t": "PROJECT ONE - Platinum Expansion",
+    "p": 17,
+    "cmp": 67
+   },
+   "ghost-platinum-expansion-offer": {
+    "t": "GHOST - Platinum Expansion",
+    "p": 17,
+    "cmp": 67
+   },
+   "cyber-monday-gems-collection": {
+    "t": "Cyber Monday Gems Collection",
+    "p": 35,
+    "cmp": 440
+   },
+   "cyber-monday-mystery-collection": {
+    "t": "Cyber Monday Mystery Collection",
+    "p": 35,
+    "cmp": 0
+   },
+   "catalyst-midi": {
+    "t": "Catalyst - MIDI",
+    "p": 0,
+    "cmp": 0
+   },
+   "havoc-808s": {
+    "t": "Havoc - 808s",
+    "p": 0,
+    "cmp": 0
+   },
+   "surge-hihat-midi": {
+    "t": "Surge - Hihat & MIDI",
+    "p": 0,
+    "cmp": 0
+   },
+   "striker-percussion": {
+    "t": "Striker - Percussion",
+    "p": 0,
+    "cmp": 0
+   },
+   "monolith-ear-candy": {
+    "t": "Monolith - Ear Candy",
+    "p": 0,
+    "cmp": 0
+   },
+   "gridlock-drum-loops": {
+    "t": "Gridlock - Drum Loops",
+    "p": 0,
+    "cmp": 0
+   },
+   "overdrive-melodies": {
+    "t": "Overdrive - Melodies",
+    "p": 0,
+    "cmp": 0
+   },
+   "ember-ear-candy": {
+    "t": "Ember - Ear Candy",
+    "p": 0,
+    "cmp": 0
+   },
+   "crimson-percussion-loops": {
+    "t": "Crimson - Percussion Loops",
+    "p": 0,
+    "cmp": 0
+   },
+   "auburn-hihat-loops-midi": {
+    "t": "Auburn - Hihat Loops & MIDI",
+    "p": 0,
+    "cmp": 0
+   },
+   "cinder-midi": {
+    "t": "Cinder - MIDI",
+    "p": 0,
+    "cmp": 0
+   },
+   "bronze-vocal-loops": {
+    "t": "Bronze - Vocal Loops",
+    "p": 0,
+    "cmp": 0
+   },
+   "velour-drum-loops": {
+    "t": "Velour - Drum Loops",
+    "p": 0,
+    "cmp": 0
+   },
+   "sepia-melodies": {
+    "t": "Sepia - Melodies",
+    "p": 0,
+    "cmp": 0
+   },
+   "pedalbox-pro": {
+    "t": "PEDALBOX Pro",
+    "p": 67,
+    "cmp": 0
+   },
+   "pedalbox": {
+    "t": "PEDALBOX",
+    "p": 47,
+    "cmp": 0
+   },
+   "bayse-pro": {
+    "t": "BAYSE Pro",
+    "p": 47,
+    "cmp": 0
+   },
+   "bayse": {
+    "t": "BAYSE",
+    "p": 37,
+    "cmp": 0
+   },
+   "mirage-vocal-collection-free": {
+    "t": "Mirage - Vocal Collection",
+    "p": 0,
+    "cmp": 0
+   },
+   "legends-placement-pack-free": {
+    "t": "Legends - Placement Pack",
+    "p": 0,
+    "cmp": 0
+   },
+   "sizzle-hihat-midi-loops-free": {
+    "t": "Sizzle - Hihat MIDI & Loops",
+    "p": 0,
+    "cmp": 0
+   },
+   "lofi-mega-collection-offer": {
+    "t": "Lofi Mega Collection",
+    "p": 5,
+    "cmp": 190
+   },
+   "vocals-mega-bundle-offer": {
+    "t": "Vocals Mega Bundle",
+    "p": 5,
+    "cmp": 393
+   },
+   "omega-production-suite-offer": {
+    "t": "OMEGA - Production Suite",
+    "p": 297,
+    "cmp": 317
+   },
+   "impulse-percussion": {
+    "t": "Impulse - Percussion",
+    "p": 0,
+    "cmp": 0
+   },
+   "rogue-midi": {
+    "t": "Rogue - MIDI",
+    "p": 0,
+    "cmp": 0
+   },
+   "spawn-hihat-midi": {
+    "t": "Spawn - Hihat & MIDI",
+    "p": 0,
+    "cmp": 0
+   },
+   "voyage-bass": {
+    "t": "Voyage - Bass",
+    "p": 0,
+    "cmp": 0
+   },
+   "roses-ear-candy": {
+    "t": "Roses - Ear Candy",
+    "p": 0,
+    "cmp": 0
+   },
+   "midnight-drum-loops": {
+    "t": "Midnight - Drum Loops",
+    "p": 0,
+    "cmp": 0
+   },
+   "velvet-melodies": {
+    "t": "Velvet - Melodies",
+    "p": 0,
+    "cmp": 0
+   },
+   "slayer-production-suite-offer": {
+    "t": "SLAYER - Production Suite",
+    "p": 297,
+    "cmp": 1195
+   },
+   "phoenix-launch-edition-offer": {
+    "t": "PHOENIX - Launch Edition",
+    "p": 297,
+    "cmp": 1050
+   },
+   "predator-production-suite-offer": {
+    "t": "PREDATOR - Production Suite",
+    "p": 297,
+    "cmp": 1292
+   },
+   "ghost-production-suite-offer": {
+    "t": "GHOST - Production Suite",
+    "p": 297,
+    "cmp": 1445
+   },
+   "utopia-plugin-pro": {
+    "t": "UTOPIA Pro",
+    "p": 37,
+    "cmp": 0
+   },
+   "utopia-plugin": {
+    "t": "UTOPIA",
+    "p": 27,
+    "cmp": 0
+   },
+   "analog-mega-bundle": {
+    "t": "Analog Mega Bundle",
+    "p": 127,
+    "cmp": 0
+   },
+   "backbeat-pro": {
+    "t": "BACKBEAT Pro",
+    "p": 47,
+    "cmp": 0
+   },
+   "backbeat": {
+    "t": "BACKBEAT",
+    "p": 37,
+    "cmp": 0
+   },
+   "mystery-vol-18-moonlight-offer": {
+    "t": "Mystery Sample Pack Vol. 18 - Moonlight Edition",
+    "p": 5,
+    "cmp": 25
+   },
+   "mystery-vol-12-gold-offer": {
+    "t": "Mystery Sample Pack Vol. 12 - Gold Edition",
+    "p": 5,
+    "cmp": 25
+   },
+   "paradox-phonk-offer": {
+    "t": "PARADOX - Phonk Collection",
+    "p": 1,
+    "cmp": 40
+   },
+   "8-for-1-anniversary-bundle": {
+    "t": "8 for 8 Anniversary Bundle",
+    "p": 1,
+    "cmp": 200
+   },
+   "mystery-vol-24-gold-offer": {
+    "t": "Mystery Sample Pack Vol. 24 - Gold Edition",
+    "p": 5,
+    "cmp": 25
+   },
+   "ultimate-trap-bundle-offer": {
+    "t": "Ultimate - Trap Bundle",
+    "p": 1,
+    "cmp": 109
+   },
+   "9-for-3-fall-bundle": {
+    "t": "9 for $3 Fall Bundle",
+    "p": 3,
+    "cmp": 135
+   },
+   "legacy-mystery-gold-offer": {
+    "t": "Mystery Legacy Pack - Gold Edition",
+    "p": 5,
+    "cmp": 25
+   },
+   "omnichoir-pro": {
+    "t": "OMNICHOIR Pro",
+    "p": 67,
+    "cmp": 0
+   },
+   "omnichoir": {
+    "t": "OMNICHOIR",
+    "p": 47,
+    "cmp": 0
+   },
+   "spectre-pro": {
+    "t": "SPECTRE Pro",
+    "p": 25,
+    "cmp": 0
+   },
+   "spectre": {
+    "t": "SPECTRE",
+    "p": 0,
+    "cmp": 0
+   },
+   "luna-pro": {
+    "t": "LUNA Pro",
+    "p": 147,
+    "cmp": 0
+   },
+   "luna": {
+    "t": "LUNA",
+    "p": 97,
+    "cmp": 0
+   },
+   "ocean-pluck-2-pro": {
+    "t": "OCEAN PLUCK 2 Pro",
+    "p": 47,
+    "cmp": 0
+   },
+   "ocean-pluck-2": {
+    "t": "OCEAN PLUCK 2",
+    "p": 37,
+    "cmp": 0
+   },
+   "matrix-pro": {
+    "t": "MATRIX Pro",
+    "p": 47,
+    "cmp": 0
+   },
+   "matrix": {
+    "t": "MATRIX",
+    "p": 37,
+    "cmp": 0
+   },
+   "notebook-pro": {
+    "t": "NOTEBOOK Pro",
+    "p": 47,
+    "cmp": 0
+   },
+   "notebook": {
+    "t": "NOTEBOOK",
+    "p": 37,
+    "cmp": 0
+   },
+   "aura-pro": {
+    "t": "AURA Pro",
+    "p": 67,
+    "cmp": 0
+   },
+   "aura": {
+    "t": "AURA",
+    "p": 47,
+    "cmp": 0
+   },
+   "flame-pro": {
+    "t": "FLAME Pro",
+    "p": 25,
+    "cmp": 0
+   },
+   "flame": {
+    "t": "FLAME",
+    "p": 0,
+    "cmp": 0
+   },
+   "acid303-pro": {
+    "t": "ACID303 Pro",
+    "p": 47,
+    "cmp": 0
+   },
+   "acid303": {
+    "t": "ACID303",
+    "p": 37,
+    "cmp": 0
+   },
+   "venom-pro": {
+    "t": "VENOM Pro",
+    "p": 97,
+    "cmp": 0
+   },
+   "venom": {
+    "t": "VENOM",
+    "p": 67,
+    "cmp": 0
+   },
+   "bloom-pro": {
+    "t": "BLOOM Pro",
+    "p": 47,
+    "cmp": 0
+   },
+   "bloom": {
+    "t": "BLOOM",
+    "p": 37,
+    "cmp": 0
+   },
+   "201-tape-echo-pro": {
+    "t": "201 TAPE ECHO Pro",
+    "p": 25,
+    "cmp": 0
+   },
+   "201-tape-echo": {
+    "t": "201 TAPE ECHO",
+    "p": 0,
+    "cmp": 0
+   },
+   "octane-pro": {
+    "t": "OCTANE Pro",
+    "p": 25,
+    "cmp": 0
+   },
+   "octane": {
+    "t": "OCTANE",
+    "p": 0,
+    "cmp": 0
+   },
+   "mythos-pro": {
+    "t": "MYTHOS Pro",
+    "p": 25,
+    "cmp": 0
+   },
+   "mythos": {
+    "t": "MYTHOS",
+    "p": 0,
+    "cmp": 0
+   },
+   "osmora-pro": {
+    "t": "OSMORA Pro",
+    "p": 47,
+    "cmp": 0
+   },
+   "osmora": {
+    "t": "OSMORA",
+    "p": 37,
+    "cmp": 0
+   },
+   "syntax-pro": {
+    "t": "SYNTAX Pro",
+    "p": 25,
+    "cmp": 0
+   },
+   "syntax": {
+    "t": "SYNTAX",
+    "p": 0,
+    "cmp": 0
+   },
+   "slyde-plugin": {
+    "t": "SLYDE",
+    "p": 47,
+    "cmp": 0
+   },
+   "firestorm": {
+    "t": "Firestorm",
+    "p": 0,
+    "cmp": 0
+   },
+   "havoc": {
+    "t": "Havoc",
+    "p": 0,
+    "cmp": 0
+   },
+   "trap-demons-free": {
+    "t": "Trap Demons",
+    "p": 0,
+    "cmp": 0
+   },
+   "dystopia-launch-edition-free": {
+    "t": "Dystopia - Launch Edition",
+    "p": 0,
+    "cmp": 0
+   },
+   "analog-evolution": {
+    "t": "Analog Evolution",
+    "p": 0,
+    "cmp": 0
+   },
+   "dreams-production-suite-free": {
+    "t": "Dreams - Production Suite",
+    "p": 0,
+    "cmp": 0
+   },
+   "artist-series-bundle-free": {
+    "t": "Artist Series Bundle",
+    "p": 0,
+    "cmp": 0
+   },
+   "flavor-drum-loops-free": {
+    "t": "Flavor - Drum Loops",
+    "p": 0,
+    "cmp": 0
+   },
+   "2023-808-collection-free": {
+    "t": "2023 - 808 Collection",
+    "p": 0,
+    "cmp": 0
+   },
+   "2023-midi-collection-free": {
+    "t": "2023 - MIDI Collection",
+    "p": 0,
+    "cmp": 0
+   },
+   "2023-fx-samples-free": {
+    "t": "2023 - FX Samples",
+    "p": 0,
+    "cmp": 0
+   },
+   "2023-melody-collection-free": {
+    "t": "2023 - Melody Collection",
+    "p": 0,
+    "cmp": 0
+   },
+   "rumble-bass-multi-kit-free-2026": {
+    "t": "Rumble - Bass Multi-Kit",
+    "p": 0,
+    "cmp": 0
+   },
+   "cascade-vocal-loops-free": {
+    "t": "Cascade - Vocal Loops",
+    "p": 0,
+    "cmp": 0
+   },
+   "fusion-midi-collection-free": {
+    "t": "Fusion - MIDI Collection",
+    "p": 0,
+    "cmp": 0
+   },
+   "arcadia-bass-one-shots": {
+    "t": "Arcadia - Bass One Shots",
+    "p": 0,
+    "cmp": 0
+   },
+   "descent-trap-drum-kit-free": {
+    "t": "Descent - Trap Drum Kit",
+    "p": 0,
+    "cmp": 0
+   },
+   "shuffle-drums-for-house-free": {
+    "t": "Shuffle - Drums for House",
+    "p": 0,
+    "cmp": 0
+   },
+   "aurora-essential-edm-drum-kit-free-2026": {
+    "t": "Aurora - Essential EDM Drum Kit",
+    "p": 0,
+    "cmp": 0
+   },
+   "galaxy-tonal-ambience-textures-free": {
+    "t": "Galaxy - Tonal Ambience & Textures",
+    "p": 0,
+    "cmp": 0
+   },
+   "phoenix-vocal-loops-free": {
+    "t": "Phoenix - Vocal Loops",
+    "p": 0,
+    "cmp": 0
+   },
+   "solaris-808-bass": {
+    "t": "Solaris - 808 & Bass",
+    "p": 0,
+    "cmp": 0
+   },
+   "azura-drum-loops": {
+    "t": "Azura - Drum Loops",
+    "p": 0,
+    "cmp": 0
+   },
+   "pluto-drum-one-shots-free": {
+    "t": "Pluto - Drum One Shots",
+    "p": 0,
+    "cmp": 0
+   },
+   "risen-midi-compositions": {
+    "t": "Risen - MIDI Compositions",
+    "p": 0,
+    "cmp": 0
+   },
+   "descent-drum-kit": {
+    "t": "Descent - Drum Kit",
+    "p": 0,
+    "cmp": 0
+   },
+   "utopia-hip-hop-sample-pack": {
+    "t": "Utopia - Hip Hop Sample Pack",
+    "p": 0,
+    "cmp": 0
+   },
+   "dawgs-hip-hop-sample-pack-free": {
+    "t": "Dawgs - Hip Hop Sample Pack",
+    "p": 0,
+    "cmp": 0
+   },
+   "spices-hip-hop-sample-pack": {
+    "t": "Spices - Hip Hop Sample Pack",
+    "p": 0,
+    "cmp": 0
+   },
+   "jewel-vocal-loops": {
+    "t": "Jewel - Vocal Loops",
+    "p": 0,
+    "cmp": 0
+   },
+   "garnet-hihat-loops-midi": {
+    "t": "Garnet - Hihat Loops & MIDI",
+    "p": 0,
+    "cmp": 0
+   },
+   "wrld-hip-hop-sample-pack": {
+    "t": "WRLD - Hip Hop Sample Pack",
+    "p": 0,
+    "cmp": 0
+   },
+   "posty-post-malone-type-sample-pack": {
+    "t": "Posty - Post Malone Type Sample Pack",
+    "p": 0,
+    "cmp": 0
+   },
+   "ethereal-vocal-collection": {
+    "t": "Ethereal - Vocal Collection",
+    "p": 0,
+    "cmp": 0
+   },
+   "equinox-platinum-expansion-free-2026": {
+    "t": "Equinox - Platinum Expansion",
+    "p": 0,
+    "cmp": 0
+   },
+   "heartbreak-hip-hop-guitars-free": {
+    "t": "Heartbreak - Hip-Hop Guitars",
+    "p": 0,
+    "cmp": 0
+   },
+   "evolution-mystery-melodies": {
+    "t": "Evolution - Mystery Melodies",
+    "p": 0,
+    "cmp": 0
+   },
+   "evolution-guitar-melodies-free": {
+    "t": "Evolution - Guitar Melodies",
+    "p": 0,
+    "cmp": 0
+   },
+   "evolution-trap-melodies": {
+    "t": "Evolution - Trap Melodies",
+    "p": 0,
+    "cmp": 0
+   },
+   "evolution-rnb-melodies": {
+    "t": "Evolution - RnB Melodies",
+    "p": 0,
+    "cmp": 0
+   },
+   "unreal-sexy-drill-drum-loops": {
+    "t": "Unreal - Sexy Drill Drum Loops",
+    "p": 0,
+    "cmp": 0
+   },
+   "deceit-ear-candy": {
+    "t": "Deceit - Ear Candy",
+    "p": 0,
+    "cmp": 0
+   },
+   "spectral-vocal-loops": {
+    "t": "Spectral - Vocal Loops",
+    "p": 0,
+    "cmp": 0
+   },
+   "sultan-fx": {
+    "t": "Sultan - FX",
+    "p": 0,
+    "cmp": 0
+   },
+   "kings-ear-candy": {
+    "t": "Kings - Ear Candy",
+    "p": 0,
+    "cmp": 0
+   },
+   "triad-percussion-loops": {
+    "t": "Triad - Percussion Loops",
+    "p": 0,
+    "cmp": 0
+   },
+   "grand-hihat-loops-midi": {
+    "t": "Grand - Hihat Loops & MIDI",
+    "p": 0,
+    "cmp": 0
+   },
+   "motto-midi": {
+    "t": "Motto - MIDI",
+    "p": 0,
+    "cmp": 0
+   },
+   "roman-drum-loops": {
+    "t": "Roman - Drum Loops",
+    "p": 0,
+    "cmp": 0
+   },
+   "emperor-melodies": {
+    "t": "Emperor - Melodies",
+    "p": 0,
+    "cmp": 0
+   },
+   "vanish-ear-candy": {
+    "t": "Vanish - Ear Candy",
+    "p": 0,
+    "cmp": 0
+   },
+   "crystal-midi": {
+    "t": "Crystal - MIDI",
+    "p": 0,
+    "cmp": 0
+   },
+   "blizzard-percussion-loops": {
+    "t": "Blizzard - Percussion Loops",
+    "p": 0,
+    "cmp": 0
+   },
+   "rewind-hihat-loops-midi": {
+    "t": "Rewind - Hihat Loops & MIDI",
+    "p": 0,
+    "cmp": 0
+   },
+   "magic-808s": {
+    "t": "Magic - 808s",
+    "p": 0,
+    "cmp": 0
+   },
+   "scorch-drum-loops": {
+    "t": "Scorch - Drum Loops",
+    "p": 0,
+    "cmp": 0
+   },
+   "exodia-melodies": {
+    "t": "Exodia - Melodies",
+    "p": 0,
+    "cmp": 0
+   },
+   "analog-dreams-melody-creation-suite-free": {
+    "t": "Analog Dreams - Melody Creation Suite",
+    "p": 0,
+    "cmp": 0
+   },
+   "slyde-offer-bundle": {
+    "t": "SLYDE - Pro",
+    "p": 67,
+    "cmp": 0
+   },
+   "cobra-mystery-expansion": {
+    "t": "COBRA - Mystery Expansion",
+    "p": 25,
+    "cmp": 0
+   },
+   "cobra-platinum-expansion": {
+    "t": "COBRA - Platinum Expansion",
+    "p": 67,
+    "cmp": 0
+   },
+   "cobra-production-suite-payment-plan": {
+    "t": "COBRA - Production Suite - Payment Plan",
+    "p": 87,
+    "cmp": 2474
+   },
+   "cobra-production-suite": {
+    "t": "COBRA - Production Suite",
+    "p": 297,
+    "cmp": 2354
+   },
+   "opal-drum-loops": {
+    "t": "Opal - Drum Loops",
+    "p": 0,
+    "cmp": 0
+   },
+   "waves-melodic-melody-loops-free": {
+    "t": "Waves - Melodic Melody Loops",
+    "p": 0,
+    "cmp": 0
+   },
+   "mystery-sample-pack-2024-black-friday-edition-free": {
+    "t": "Mystery Sample Pack - 2024 Black Friday Edition",
+    "p": 0,
+    "cmp": 0
+   },
+   "sawz-pro": {
+    "t": "SAWZ Pro",
+    "p": 27,
+    "cmp": 0
+   },
+   "sawz": {
+    "t": "SAWZ",
+    "p": 15,
+    "cmp": 0
+   },
+   "golden-hour-pro": {
+    "t": "GOLDEN HOUR PRO",
+    "p": 47,
+    "cmp": 0
+   },
+   "golden-hour": {
+    "t": "GOLDEN HOUR",
+    "p": 37,
+    "cmp": 0
+   },
+   "morph-pro": {
+    "t": "MORPH Pro",
+    "p": 25,
+    "cmp": 0
+   },
+   "morph": {
+    "t": "MORPH",
+    "p": 0,
+    "cmp": 0
+   }
+  },
+  "home": {
+   "title": "Cymatics.fm - The #1 Site For Samplepacks, Plugins &amp; More!",
+   "promo": [
+    "free download",
+    "bundle"
+   ]
+  }
+ },
+ "Abletunes": {
+  "products": {},
+  "home": {
+   "title": "Ableton Templates &amp; Remakes | Abletunes",
+   "promo": [
+    "holiday",
+    "sale"
+   ]
+  }
+ },
+ "Black Octopus Sound": {
+  "products": {},
+  "home": {
+   "title": "Black Octopus Sound - Royalty free sample packs",
+   "promo": [
+    "bundle",
+    "sale",
+    "christmas",
+    "holiday"
+   ]
+  }
+ },
+ "Sample Tools by Cr2": {
+  "products": {},
+  "home": {
+   "title": "Sample Tools by Cr2 | Royalty Free Samples, MIDI, Presets &amp; More",
+   "promo": [
+    "free samples",
+    "sale",
+    "bundle",
+    "70% off",
+    "80% off",
+    "50% off",
+    "75% off",
+    "christmas"
+   ]
+  }
+ },
+ "WeMakeDanceMusic": {
+  "products": {},
+  "home": {
+   "title": "DAW Templates for Ableton, Logic, FL Studio &amp; Cubase",
+   "promo": [
+    "sale",
+    "xmas",
+    "45% off",
+    "50% off",
+    "bundle"
+   ]
   }
  }
 }
