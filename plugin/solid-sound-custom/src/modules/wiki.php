@@ -563,3 +563,12 @@ add_filter( 'the_content', function ( $html ) {
 	if ( is_admin() || ! is_page() || false === strpos( $html, '<article class="ssa"' ) ) return $html;
 	return ss_wiki_article_extra( $html );
 }, 60 );
+
+/* 23.12 («Задачи»: /ua/wiki/ opened the English wiki) the language hubs live at /ua/wiki-ua/, /de/wiki-de/ … (Polylang slugs);
+   /ua/wiki/ is a guessed address and WordPress sent it to /en/wiki/. Send /xx/wiki/… to that language's hub instead. */
+add_action( 'init', function () {
+	$path = (string) parse_url( (string) ( $_SERVER['REQUEST_URI'] ?? '' ), PHP_URL_PATH );
+	if ( ! preg_match( '#^/(ua|de|fr|pt|es|it)/wiki/?$#', $path, $m ) ) return;
+	wp_safe_redirect( home_url( '/' . $m[1] . '/wiki-' . $m[1] . '/' ), 301 );
+	exit;
+}, 1 );
