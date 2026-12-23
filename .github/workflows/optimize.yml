@@ -8,8 +8,7 @@ on:
     inputs:
       live: { description: "живой разбор по сайту (только ночью)", type: boolean, default: false }
   schedule:
-    - cron: "37 1 * * 4"   # Thursday 01:37 UTC (02:37 Paris) — night, one robot (lane.sh)
-    - cron: "37 1 23 12 *" # one-off: first live run in the night to Tue 23.12 («Задачи» 19.12) — delete this line after it ran
+    - cron: "37 21 * * 3"   # Wednesday 21:37 UTC (22:37 Paris). 23.12 Tester: was Thu 01:37 — GitHub delayed it to 07:47 → daytime → stepped aside; starting early leaves ~8 h of night for delays
   push:
     branches: [main]
     paths: [".github/optimize.txt"]

@@ -8,6 +8,7 @@ name: Lane retry
 on:
   workflow_dispatch:
   schedule:
+    - cron: "7 21 * * *"   # 23.12: GitHub delays night crons by 4–6 h — start earlier so a retry still lands at night
     - cron: "7 23 * * *"   # 00:07 Paris
     - cron: "7 1 * * *"    # second chance if GitHub dropped / delayed the first
 permissions:

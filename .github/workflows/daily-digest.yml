@@ -41,7 +41,7 @@ jobs:
               echo "| $n | ${t:5:11} | $i | [запуск]($u) |"
             done
             # 19.12: products missing from their places (tools/placement-check.py, night buyer)
-            if [ -f reports/authors/placements.md ] && grep -q '❌' reports/authors/placements.md; then
+            if [ -f reports/authors/placements.md ] && grep '^| \[' reports/authors/placements.md | grep -q '❌'; then   # 23.12 Tester: ❌ only in the legend → last grep exit 1 → set -e killed the digest
               echo; echo "## ❌ Товар не на своём месте"; echo
               head -n 8 reports/authors/placements.md | tail -n 5 | grep -v '^$' | head -n 3
               grep '^| \[' reports/authors/placements.md | grep '❌'
