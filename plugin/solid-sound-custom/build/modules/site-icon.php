@@ -6,9 +6,9 @@ add_filter( 'site_icon_meta_tags', function ( $tags ) {
 	if ( get_option( 'ss_icon_old' ) ) return $tags;
 	$u = content_url( '/uploads/' );
 	foreach ( (array) $tags as $i => $t ) {
-		if ( strpos( $t, 'apple-touch-icon' ) !== false ) $tags[ $i ] = '<link rel="apple-touch-icon" href="' . esc_url( $u . 'ss-icon-navy2-apple-180.png' ) . '" />';
-		elseif ( strpos( $t, 'sizes="192x192"' ) !== false ) $tags[ $i ] = '<link rel="icon" href="' . esc_url( $u . 'ss-icon-navy2-192.png' ) . '" sizes="192x192" />';
-		elseif ( strpos( $t, 'msapplication-TileImage' ) !== false ) $tags[ $i ] = '<meta name="msapplication-TileImage" content="' . esc_url( $u . 'ss-icon-navy2-512.png' ) . '" />';
+		if ( strpos( $t, 'apple-touch-icon' ) !== false ) $tags[ $i ] = '<link rel="apple-touch-icon" href="' . esc_url( $u . 'ss-icon-navy3-apple-180.png' ) . '" />';
+		elseif ( strpos( $t, 'sizes="192x192"' ) !== false ) $tags[ $i ] = '<link rel="icon" href="' . esc_url( $u . 'ss-icon-navy3-192.png' ) . '" sizes="192x192" />';
+		elseif ( strpos( $t, 'msapplication-TileImage' ) !== false ) $tags[ $i ] = '<meta name="msapplication-TileImage" content="' . esc_url( $u . 'ss-icon-navy3-512.png' ) . '" />';
 	}
 	return $tags;
 } );
