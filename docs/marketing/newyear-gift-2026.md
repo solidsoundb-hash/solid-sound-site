@@ -1,0 +1,33 @@
+# Новогодний подарок за почту — план запуска (решение владельца 23.12: «Только подарок»)
+
+**Что:** бесплатный «New Year Starter» — кусок шаблона Kratos на 16 тактов (кик + rumble + бас + грув, штатные устройства Ableton) + 4 пресета Serum, в обмен на e-mail. Срок: 26.12–6.01. Бандл и скидки — **нет** (решение владельца).
+**Для кого и зачем:** продюсер-новичок и опытный техно-продюсер — попробовать наш проект бесплатно; нам — база почт к запуску оплаты в январе (сейчас 3, цель 30–50).
+
+## Кто что делает
+| # | Что | Кто | Статус |
+|---|---|---|---|
+| 1 | Собрать мини-проект Kratos 16 тактов (.als + сэмплы, Ableton Live 10+), проверить, что открывается без внешних плагинов, ZIP | Контент Комбайн (ПК владельца) / владелец | ждёт |
+| 2 | Положить ZIP как бесплатный файл на `/en/free/` (рядом с Starter Pack), письмо после подписки отдаёт ссылку | Разработчик | ждёт п.1 |
+| 3 | Тексты: блок на `/en/free/`, письмо, посты | Маркетолог | ✅ ниже |
+| 4 | Снимки до/после ПК + A31, проверка подписки → Brevo | Разработчик + Тестировщик | ждёт п.2 |
+| 5 | Публикация постов | владелец | после п.4 |
+
+## Тексты (EN)
+**Блок на /en/free/ (над формой):**
+> **🎁 New Year gift: a free 16-bar techno project**
+> A real slice of our Kratos template — kick, rumble, bass and groove, stock Ableton devices only, plus 4 Serum presets. Drop your email and it's yours. Free until January 6.
+
+**Кнопка:** `Get the free project`
+
+**Письмо (тема / прехедер):** `Your New Year techno project is here 🎁` / `16 bars of Kratos — open it, solo the kick, steal the rumble.`
+> Hey there,
+> Here's your free 16-bar slice of Kratos: [Download →](https://solid-sound.net/en/free/?utm_source=brevo&utm_medium=email&utm_campaign=newyear_gift&utm_content=download)
+> Try this first: solo the kick and the rumble return — see how the reverb is low-passed around 150 Hz and ducked by the kick.
+> Want the full 6-minute track? It's coming to the shop in January — you'll hear from us first.
+> Happy New Year,
+> The Solid Sound team
+> _You're getting this because you asked for the free project. [Unsubscribe]({{ unsubscribe }})_
+
+**Пост (Instagram/TikTok/Reddit-free-раздел), публикует владелец:**
+> New Year gift 🎁 A free 16-bar slice of our Kratos techno project — stock Ableton only, + 4 Serum presets. Free until Jan 6. Link in bio.
+> Ссылка: `https://solid-sound.net/en/free/?utm_source=<instagram|tiktok|reddit>&utm_medium=social&utm_campaign=newyear_gift`
