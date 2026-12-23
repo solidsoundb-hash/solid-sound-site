@@ -3,7 +3,7 @@
 const { chromium } = require('playwright'); const fs = require('fs'); const D = __dirname + '/';
 const LOGO = fs.readFileSync(D + '../favicon/logo-path.txt', 'utf8').trim(); const NAVY = '#0b1430';
 const G = '<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD15C"/><stop offset=".55" stop-color="#F5A623"/><stop offset="1" stop-color="#D9780A"/></linearGradient></defs>';
-function svg(s, share, circle) { const k = s * share / 341, h = 230 * k, x = (s - s * share) / 2, y = (s - h) / 2;
+function svg(s, share, circle) { const k = s * share / 341, h = 230 * k, x = (s - s * share) / 2 + s * 0.03, y = (s - h) / 2; /* +3% вправо: S тяжелее треугольника, оптический центр (владелец: «значок по центру») */
   const bg = circle ? `<circle cx="${s/2}" cy="${s/2}" r="${s/2}" fill="${NAVY}"/>` : `<rect width="${s}" height="${s}" fill="${NAVY}"/>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}">${G}${bg}<g transform="translate(${x},${y}) scale(${k})"><path d="${LOGO}" fill="url(#g)" fill-rule="evenodd"/></g></svg>`; }
 const OUT = [['ss-icon-navy-512', 512, 0.66, 1], ['ss-icon-navy-192', 192, 0.66, 1], ['ss-icon-navy-apple-180', 180, 0.70, 0]];
