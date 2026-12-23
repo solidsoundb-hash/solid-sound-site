@@ -8,10 +8,10 @@ add_filter( 'site_icon_meta_tags', function ( $tags ) {
 	if ( get_option( 'ss_icon_old' ) ) return $tags;
 	$u = content_url( '/uploads/' );
 	foreach ( (array) $tags as $i => $t ) {
-		if ( strpos( $t, 'apple-touch-icon' ) !== false ) $tags[ $i ] = '<link rel="apple-touch-icon" href="' . esc_url( $u . 'ss-fav2-40.png' ) . '" />';
-		elseif ( strpos( $t, 'sizes="192x192"' ) !== false ) $tags[ $i ] = '<link rel="icon" href="' . esc_url( $u . 'ss-fav2-40.png' ) . '" sizes="192x192" />';
-		elseif ( strpos( $t, 'sizes="32x32"' ) !== false ) $tags[ $i ] = '<link rel="icon" href="' . esc_url( $u . 'ss-fav2-32.png' ) . '" sizes="32x32" />';
-		elseif ( strpos( $t, 'msapplication-TileImage' ) !== false ) $tags[ $i ] = '<meta name="msapplication-TileImage" content="' . esc_url( $u . 'ss-fav2-40.png' ) . '" />';
+		if ( strpos( $t, 'apple-touch-icon' ) !== false ) $tags[ $i ] = '<link rel="apple-touch-icon" href="' . esc_url( $u . 'fav-clean.png' ) . '" />';
+		elseif ( strpos( $t, 'sizes="192x192"' ) !== false ) $tags[ $i ] = '<link rel="icon" href="' . esc_url( $u . 'fav-clean.png' ) . '" sizes="192x192" />';
+		elseif ( strpos( $t, 'sizes="32x32"' ) !== false ) $tags[ $i ] = '<link rel="icon" href="' . esc_url( $u . 'ss-fav-32.png' ) . '" sizes="32x32" />';
+		elseif ( strpos( $t, 'msapplication-TileImage' ) !== false ) $tags[ $i ] = '<meta name="msapplication-TileImage" content="' . esc_url( $u . 'fav-clean.png' ) . '" />';
 	}
 	return $tags;
 } );
