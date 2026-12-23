@@ -1,0 +1,49 @@
+# Робот «статьи для вики из вопросов людей» (ТЗ Копирайтера docs/copy/wiki-from-questions.md, сделал Разработчик 23.12.2026).
+# Только черновики в git (docs/wiki-drafts/) + отчёт reports/copywriter/wiki-questions.md. К сайту — 1 GET хаба вики, 0 POST, 0 wp-json.
+# Раз в неделю, ср 03:17 UTC (ночь), через lane. Вручную: строка в .github/wiki-questions.txt, последнее слово — probe (только отчёт) / run.
+name: wiki-questions robot
+on:
+  schedule:
+    - cron: "17 3 * * 3"
+  workflow_dispatch:
+    inputs:
+      mode: { description: "probe / run", default: probe }
+  push:
+    branches: [main]
+    paths: [".github/wiki-questions.txt"]
+permissions:
+  contents: write
+  actions: write
+concurrency: wiki-questions
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Site lane (one robot at a time, only while the site is healthy; .github/scripts/lane.sh)
+        if: github.event_name == 'schedule'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh api repos/${{ github.repository }}/contents/.github/scripts/lane.sh -H 'Accept: application/vnd.github.raw' > "$RUNNER_TEMP/lane.sh" && bash "$RUNNER_TEMP/lane.sh"
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Exam (docs/team/bots.md)
+        run: node tools/bots/wiki-questions/exam.js
+      - name: Questions → topics → draft
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: |
+          MODE="${{ github.event.inputs.mode }}"
+          if [ "${{ github.event_name }}" = "push" ]; then MODE=$(tail -n 1 .github/wiki-questions.txt | awk '{print $NF}'); fi
+          if [ "${{ github.event_name }}" = "schedule" ]; then MODE=run; fi
+          case "$MODE" in probe|run) ;; *) MODE=probe;; esac
+          export MODE; echo "mode: $MODE"
+          node tools/bots/wiki-questions.js | tee -a $GITHUB_STEP_SUMMARY
+      - name: Save
+        if: always()
+        run: |
+          mkdir -p docs/wiki-drafts
+          BOT_NAME=wiki-questions bash .github/save.sh "wiki-questions: $(date -u +%F)" reports/copywriter/wiki-questions.md docs/wiki-drafts

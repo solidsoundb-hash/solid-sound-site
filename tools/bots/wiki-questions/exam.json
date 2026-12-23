@@ -1,0 +1,21 @@
+{
+  "about": "Экзамен робота «статьи вики из вопросов» (docs/copy/wiki-from-questions.md §7). Прогон перед каждым изменением: node tools/bots/wiki-questions/exam.js",
+  "keep": [
+    {"q": "TS vs TRS cables to connect mixer to audio interface", "keep": true, "topic": "cables", "wiki": "balanced-vs-unbalanced-cables"},
+    {"q": "[DEMO] Проект Le Resultat", "keep": false},
+    {"q": "How does ASCAP distribute royalties to individual composers?", "keep": false},
+    {"q": "Пошаговое руководство в судебном разбирательстве о защите авторских прав.", "keep": false},
+    {"q": "How to tune a guitar for drop D", "keep": false},
+    {"q": "Why is my mix sounding dull and amateurish?", "keep": true, "topic": "mud"},
+    {"q": "How loud is 0dB, and what is a good dB to mix to?", "keep": true, "topic": "loudness", "wiki": "how-loud-should-techno-master-be"},
+    {"q": "Ableton crackles and CPU spikes on my laptop", "keep": true, "topic": "latency", "wiki": "ableton-cpu-latency-routing"},
+    {"q": "Is it possible to recreate any sound you hear on a synth?", "keep": true, "topic": "synth", "wiki": "how-to-recreate-a-sound-synth"},
+    {"q": "FLAC compression level comparison", "keep": true, "topic": "formats"},
+    {"q": "Is it ok to release a demo EP with average quality on Spotify?", "keep": true},
+    {"q": "Rate my track please, techno 130", "keep": false},
+    {"q": "Налоги с продаж музыки для ИП", "keep": false}
+  ],
+  "catalog": ["peaceful", "cinematic", "relaxing", "happiness"],
+  "not_catalog": ["how to sidechain in ableton"],
+  "wiki_slugs": ["balanced-vs-unbalanced-cables", "how-loud-should-techno-master-be", "ableton-cpu-latency-routing", "how-to-recreate-a-sound-synth", "compression-sidechain-explained"]
+}
