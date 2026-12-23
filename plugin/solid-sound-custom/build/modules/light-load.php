@@ -158,9 +158,12 @@ add_action( 'init', function () {
 
 /* ---------- 8) why guests do not get the page cache: a one-off look inside WP Super Cache ---------- */
 /* Writes the facts to the option ss_wpsc_diag (read it with wp_get_option); no secrets (the cache secret is never stored). */
+/* 23.12 (Оптимизатор #1): this ran once a day on a VISITOR's request (folder walk + file reads + DB write) — now only on demand:
+   set option ss_wpsc_diag_req = 1 (MCP), the next request writes ss_wpsc_diag and clears the request. */
 add_action( 'init', function () {
-	if ( (int) ss_ll( 'diag' ) > time() ) return;
-	ss_ll( 'diag', time() + DAY_IN_SECONDS );
+	$al = wp_load_alloptions();
+	if ( empty( $al['ss_wpsc_diag_req'] ) ) return;
+	delete_option( 'ss_wpsc_diag_req' );
 	$g = function ( $k ) { return isset( $GLOBALS[ $k ] ) ? $GLOBALS[ $k ] : null; };
 	$dir = WP_CONTENT_DIR . '/cache/supercache/';
 	$n = 0; $sample = array();
@@ -214,3 +217,16 @@ add_action( 'wp_enqueue_scripts', function () {
 	if ( ! ss_light_on() || ( function_exists( 'is_cart' ) && ( is_cart() || is_checkout() ) ) ) return;
 	wp_dequeue_script( 'wc-cart-fragments' );
 }, 99 );
+
+/* ---------- 23.12 (Оптимизатор #3) one-off: done-flags of old migrations → autoloaded ----------
+   These flags were saved with autoload = no, so every request asked the database for each of them (~20 extra SQL queries
+   per visitor) just to learn «already done». Once, they are switched to autoload (values unchanged, code unchanged). */
+add_action( 'init', function () {
+	$al = wp_load_alloptions();
+	if ( ! empty( $al['ss_autoload_flags_v1'] ) || ! function_exists( 'wp_set_option_autoload_values' ) ) return;
+	$keys = array( 'ss_brevo_resync', 'ss_cancel_page', 'ss_forest_spirits_removed', 'ss_test_reviews_removed', 'ss_daw_terms_v1', 'ss_demo_lufs_seed',
+		'ss_dl_orders_kp', 'ss_dl_check_0112', 'ss_dl_tgf_0112', 'ss_dl_testorder', 'ss_forum_setup_v1', 'ss_forum_setup_v2', 'ss_forum_v4',
+		'ss_forum_cleanup_0212', 'ss_forum_cleanup_0212b', 'ss_forum_cleanup_0212c', 'ss_wpsc_secret_0112', 'ss_sale_state', 'ss_user_audit_v' );
+	wp_set_option_autoload_values( array_fill_keys( $keys, true ) );
+	update_option( 'ss_autoload_flags_v1', gmdate( 'c' ), true );
+}, 0 );
