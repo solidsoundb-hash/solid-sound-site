@@ -1,289 +1,298 @@
 {
  "Scraps Audio (Ableton templates)": {
-  "melodic-techno-ableton-template-stems-midi": {
-   "t": "Melodic Techno Ableton Template, Stems, MIDI",
-   "p": 2,
-   "cmp": 0
+  "products": {
+   "melodic-techno-ableton-template-stems-midi": {
+    "t": "Melodic Techno Ableton Template, Stems, MIDI",
+    "p": 2,
+    "cmp": 0
+   },
+   "san-pacho-inspired-ableton-template": {
+    "t": "San Pacho inspired Ableton Template",
+    "p": 15,
+    "cmp": 0
+   },
+   "la-noche-1": {
+    "t": "LA NOCHE",
+    "p": 10,
+    "cmp": 0
+   },
+   "modern-tech-house-1": {
+    "t": "Modern Tech House",
+    "p": 2,
+    "cmp": 0
+   },
+   "slap-house-brazillian-bass-template-complete-track": {
+    "t": "Slap house / Brazillian Bass Template (Complete track)",
+    "p": 2,
+    "cmp": 0
+   },
+   "modern-tech-house-vol-2": {
+    "t": "MODERN TECH HOUSE VOL. 2",
+    "p": 2,
+    "cmp": 0
+   },
+   "melodic-techno-collection": {
+    "t": "Melodic Techno Collection",
+    "p": 8,
+    "cmp": 0
+   },
+   "trance-uplifting-drop-template": {
+    "t": "TRANCE UPLIFTING DROP TEMPLATE",
+    "p": 2,
+    "cmp": 0
+   },
+   "future-bass": {
+    "t": "Future Bass",
+    "p": 2,
+    "cmp": 0
+   },
+   "pajane-inspired-ableton-template": {
+    "t": "PAJANE inspired Ableton template",
+    "p": 15,
+    "cmp": 0
+   },
+   "psytrance-template-astrix-style": {
+    "t": "Psytrance Template - Astrix Style",
+    "p": 20,
+    "cmp": 0
+   },
+   "phonk-ableton-template-stems-midi": {
+    "t": "Phonk Ableton Template, Stems, MIDI",
+    "p": 2,
+    "cmp": 0
+   },
+   "sonny-foder-mk-inspired-ableton-template": {
+    "t": "Sonny Foder / MK inspired Ableton Template",
+    "p": 15,
+    "cmp": 0
+   },
+   "tate-mcrae-greedy-remake": {
+    "t": "Tate McRae Greedy Remake",
+    "p": 9.99,
+    "cmp": 0
+   },
+   "minimal-deep-tech-ableton-template-project-chris-stussy-kolter": {
+    "t": "Minimal Deep Tech - (Ableton Template Project) Chris Stussy, Kolter",
+    "p": 10,
+    "cmp": 0
+   },
+   "future-bass-vol-3": {
+    "t": "FUTURE BASS VOL. 3",
+    "p": 2,
+    "cmp": 0
+   },
+   "melodic-dubstep-vol-2": {
+    "t": "MELODIC DUBSTEP VOL. 2",
+    "p": 2,
+    "cmp": 0
+   },
+   "melodic-dubstep-ableton-template-stems-midi": {
+    "t": "Melodic Dubstep Ableton Template, Stems, MIDI",
+    "p": 2,
+    "cmp": 0
+   },
+   "michael-bibi-endor-inspired-tech-house-track": {
+    "t": "Michael Bibi / Endor inspired Tech House track",
+    "p": 15,
+    "cmp": 0
+   },
+   "drake-travis-scott-type-beat": {
+    "t": "DRAKE/TRAVIS SCOTT TYPE BEAT",
+    "p": 9.99,
+    "cmp": 0
+   },
+   "fisher-type-drop-tech-house-ableton-template-project": {
+    "t": "Fisher Type Drop - Tech House (Ableton Template Project)",
+    "p": 10,
+    "cmp": 0
+   },
+   "future-bass-vol-2": {
+    "t": "FUTURE BASS VOL. 2",
+    "p": 2,
+    "cmp": 0
+   },
+   "wheats-detlef-ableton-template": {
+    "t": "WHEATS / DETLEF Ableton Template",
+    "p": 15,
+    "cmp": 0
+   },
+   "fallon-hellbent-inspired-latin-tech-house-template": {
+    "t": "FALLON / HELLBENT inspired Latin tech house Template",
+    "p": 15,
+    "cmp": 0
+   },
+   "melodic-techno-vol-4": {
+    "t": "MELODIC TECHNO VOL. 4",
+    "p": 2,
+    "cmp": 0
+   },
+   "slap-house-brazillian-bass-vol-4": {
+    "t": "SLAP HOUSE BRAZILLIAN BASS VOL. 3",
+    "p": 2,
+    "cmp": 0
+   },
+   "pop-tropical-house": {
+    "t": "POP TROPICAL HOUSE",
+    "p": 2,
+    "cmp": 0
+   },
+   "slap-house-brazillian-bass-drop-template": {
+    "t": "Slap house / Brazillian Bass Drop template",
+    "p": 2,
+    "cmp": 0
+   },
+   "melodic-techno-ableton-template": {
+    "t": "MELODIC TECHNO (ABLETON TEMPLATE)",
+    "p": 15,
+    "cmp": 0
+   },
+   "toolroom-inspired-template": {
+    "t": "Toolroom Inspired Template",
+    "p": 15,
+    "cmp": 0
+   },
+   "melodic-techno-vol-3": {
+    "t": "MELODIC TECHNO VOL.3",
+    "p": 2,
+    "cmp": 0
+   },
+   "vocal-trap-full-ableton-project-template": {
+    "t": "VOCAL TRAP FULL ABLETON PROJECT TEMPLATE",
+    "p": 2,
+    "cmp": 0
+   },
+   "melodic-vocal-uplifting-trance": {
+    "t": "Melodic Vocal Uplifting Trance",
+    "p": 2,
+    "cmp": 0
+   },
+   "switchback-phonk-ableton-project-file": {
+    "t": "SWITCHBACK - PHONK ABLETON PROJECT FILE",
+    "p": 15,
+    "cmp": 0
+   },
+   "groove-tech-house-ableton-template-eli-brown-style": {
+    "t": "Groove Tech House Ableton Template (Eli Brown Style)",
+    "p": 20,
+    "cmp": 0
+   },
+   "techno-magic-ableton-template-boris-brejcha-style": {
+    "t": "Techno Magic Ableton Template (Boris Brejcha Style)",
+    "p": 20,
+    "cmp": 0
+   },
+   "fiesta-tech-house-ableton-template-toolroom-style": {
+    "t": "Fiesta Tech House Ableton Template (Toolroom Style)",
+    "p": 20,
+    "cmp": 0
+   },
+   "images-ableton": {
+    "t": "Images (Ableton)",
+    "p": 20,
+    "cmp": 0
+   },
+   "vocal-house-vol1": {
+    "t": "Vocal House Vol1",
+    "p": 10,
+    "cmp": 0
+   },
+   "morph-drift-phonk-ableton-template": {
+    "t": "Morph (Drift Phonk Ableton Template)",
+    "p": 20,
+    "cmp": 0
+   },
+   "white-off-inspired-template": {
+    "t": "White Off Inspired Template",
+    "p": 15,
+    "cmp": 0
+   },
+   "mingal": {
+    "t": "Mingal",
+    "p": 5,
+    "cmp": 0
+   },
+   "african-soul-deep-progressive-template-for-ableton-live-cubase-fl-studio-and-logic-pro-x": {
+    "t": "African Soul - Deep Progressive Template for Ableton Live, Cubase, FL Studio and Logic Pro X",
+    "p": 30,
+    "cmp": 0
+   },
+   "acid-in-the-house-house-template-for-ableton-live-logic-pro-x-cubase-and-fl-studio": {
+    "t": "Acid In The House - House Template for Ableton Live, Logic Pro X, Cubase and FL Studio",
+    "p": 30,
+    "cmp": 0
+   },
+   "create-a-house-track-in-ableton-in-20-minutes": {
+    "t": "Create A House Track In Ableton In 20 Minutes",
+    "p": 12.99,
+    "cmp": 0
+   },
+   "detlef-issues-inspired-ableton-project": {
+    "t": "Detlef / Issues inspired Ableton Project",
+    "p": 15,
+    "cmp": 0
+   },
+   "tech-house-project-in-style-of-repopulate-mars-experts-only-real-m": {
+    "t": "Tech House Project In Style Of - Repopulate Mars, Experts Only, REAL M",
+    "p": 20,
+    "cmp": 0
+   },
+   "8-pm": {
+    "t": "8 PM",
+    "p": 30,
+    "cmp": 0
+   },
+   "repopulate-mars-ableton-10-tech-house-template": {
+    "t": "REPOPULATE MARS - Ableton 10 Tech House Template",
+    "p": 20,
+    "cmp": 0
+   },
+   "ableton-production-template": {
+    "t": "Ableton Production Template",
+    "p": 15,
+    "cmp": 0
+   },
+   "ableton-vocal-template": {
+    "t": "Ableton Vocal Template",
+    "p": 15,
+    "cmp": 0
+   },
+   "jungle-tech-house-ableton-template-biscits-style": {
+    "t": "Jungle Tech House Ableton Template (Biscits Style)",
+    "p": 20,
+    "cmp": 0
+   },
+   "flower-power-ableton-template-boris-brejcha-style-yu": {
+    "t": "Flower Power Ableton Template (Boris Brejcha Style)",
+    "p": 20,
+    "cmp": 0
+   },
+   "dream-ship-ableton": {
+    "t": "Dream Ship (Ableton)",
+    "p": 20,
+    "cmp": 0
+   },
+   "regard-ride-it-remake-ableton": {
+    "t": "Regard - Ride it Remake (Ableton)",
+    "p": 20,
+    "cmp": 0
+   },
+   "summer-in-love-ableton": {
+    "t": "Summer In Love (Ableton)",
+    "p": 20,
+    "cmp": 0
+   },
+   "all-i-need-ableton-template-ka": {
+    "t": "All I Need (Ableton Template)",
+    "p": 20,
+    "cmp": 0
+   }
   },
-  "san-pacho-inspired-ableton-template": {
-   "t": "San Pacho inspired Ableton Template",
-   "p": 15,
-   "cmp": 0
-  },
-  "la-noche-1": {
-   "t": "LA NOCHE",
-   "p": 10,
-   "cmp": 0
-  },
-  "modern-tech-house-1": {
-   "t": "Modern Tech House",
-   "p": 2,
-   "cmp": 0
-  },
-  "slap-house-brazillian-bass-template-complete-track": {
-   "t": "Slap house / Brazillian Bass Template (Complete track)",
-   "p": 2,
-   "cmp": 0
-  },
-  "modern-tech-house-vol-2": {
-   "t": "MODERN TECH HOUSE VOL. 2",
-   "p": 2,
-   "cmp": 0
-  },
-  "melodic-techno-collection": {
-   "t": "Melodic Techno Collection",
-   "p": 8,
-   "cmp": 0
-  },
-  "trance-uplifting-drop-template": {
-   "t": "TRANCE UPLIFTING DROP TEMPLATE",
-   "p": 2,
-   "cmp": 0
-  },
-  "future-bass": {
-   "t": "Future Bass",
-   "p": 2,
-   "cmp": 0
-  },
-  "pajane-inspired-ableton-template": {
-   "t": "PAJANE inspired Ableton template",
-   "p": 15,
-   "cmp": 0
-  },
-  "phonk-ableton-template-stems-midi": {
-   "t": "Phonk Ableton Template, Stems, MIDI",
-   "p": 2,
-   "cmp": 0
-  },
-  "psytrance-template-astrix-style": {
-   "t": "Psytrance Template - Astrix Style",
-   "p": 20,
-   "cmp": 0
-  },
-  "sonny-foder-mk-inspired-ableton-template": {
-   "t": "Sonny Foder / MK inspired Ableton Template",
-   "p": 15,
-   "cmp": 0
-  },
-  "tate-mcrae-greedy-remake": {
-   "t": "Tate McRae Greedy Remake",
-   "p": 9.99,
-   "cmp": 0
-  },
-  "minimal-deep-tech-ableton-template-project-chris-stussy-kolter": {
-   "t": "Minimal Deep Tech - (Ableton Template Project) Chris Stussy, Kolter",
-   "p": 10,
-   "cmp": 0
-  },
-  "future-bass-vol-3": {
-   "t": "FUTURE BASS VOL. 3",
-   "p": 2,
-   "cmp": 0
-  },
-  "melodic-dubstep-vol-2": {
-   "t": "MELODIC DUBSTEP VOL. 2",
-   "p": 2,
-   "cmp": 0
-  },
-  "melodic-dubstep-ableton-template-stems-midi": {
-   "t": "Melodic Dubstep Ableton Template, Stems, MIDI",
-   "p": 2,
-   "cmp": 0
-  },
-  "michael-bibi-endor-inspired-tech-house-track": {
-   "t": "Michael Bibi / Endor inspired Tech House track",
-   "p": 15,
-   "cmp": 0
-  },
-  "drake-travis-scott-type-beat": {
-   "t": "DRAKE/TRAVIS SCOTT TYPE BEAT",
-   "p": 9.99,
-   "cmp": 0
-  },
-  "fisher-type-drop-tech-house-ableton-template-project": {
-   "t": "Fisher Type Drop - Tech House (Ableton Template Project)",
-   "p": 10,
-   "cmp": 0
-  },
-  "future-bass-vol-2": {
-   "t": "FUTURE BASS VOL. 2",
-   "p": 2,
-   "cmp": 0
-  },
-  "wheats-detlef-ableton-template": {
-   "t": "WHEATS / DETLEF Ableton Template",
-   "p": 15,
-   "cmp": 0
-  },
-  "fallon-hellbent-inspired-latin-tech-house-template": {
-   "t": "FALLON / HELLBENT inspired Latin tech house Template",
-   "p": 15,
-   "cmp": 0
-  },
-  "melodic-techno-vol-4": {
-   "t": "MELODIC TECHNO VOL. 4",
-   "p": 2,
-   "cmp": 0
-  },
-  "slap-house-brazillian-bass-vol-4": {
-   "t": "SLAP HOUSE BRAZILLIAN BASS VOL. 3",
-   "p": 2,
-   "cmp": 0
-  },
-  "pop-tropical-house": {
-   "t": "POP TROPICAL HOUSE",
-   "p": 2,
-   "cmp": 0
-  },
-  "slap-house-brazillian-bass-drop-template": {
-   "t": "Slap house / Brazillian Bass Drop template",
-   "p": 2,
-   "cmp": 0
-  },
-  "melodic-techno-ableton-template": {
-   "t": "MELODIC TECHNO (ABLETON TEMPLATE)",
-   "p": 15,
-   "cmp": 0
-  },
-  "toolroom-inspired-template": {
-   "t": "Toolroom Inspired Template",
-   "p": 15,
-   "cmp": 0
-  },
-  "melodic-techno-vol-3": {
-   "t": "MELODIC TECHNO VOL.3",
-   "p": 2,
-   "cmp": 0
-  },
-  "vocal-trap-full-ableton-project-template": {
-   "t": "VOCAL TRAP FULL ABLETON PROJECT TEMPLATE",
-   "p": 2,
-   "cmp": 0
-  },
-  "melodic-vocal-uplifting-trance": {
-   "t": "Melodic Vocal Uplifting Trance",
-   "p": 2,
-   "cmp": 0
-  },
-  "switchback-phonk-ableton-project-file": {
-   "t": "SWITCHBACK - PHONK ABLETON PROJECT FILE",
-   "p": 15,
-   "cmp": 0
-  },
-  "groove-tech-house-ableton-template-eli-brown-style": {
-   "t": "Groove Tech House Ableton Template (Eli Brown Style)",
-   "p": 20,
-   "cmp": 0
-  },
-  "techno-magic-ableton-template-boris-brejcha-style": {
-   "t": "Techno Magic Ableton Template (Boris Brejcha Style)",
-   "p": 20,
-   "cmp": 0
-  },
-  "fiesta-tech-house-ableton-template-toolroom-style": {
-   "t": "Fiesta Tech House Ableton Template (Toolroom Style)",
-   "p": 20,
-   "cmp": 0
-  },
-  "images-ableton": {
-   "t": "Images (Ableton)",
-   "p": 20,
-   "cmp": 0
-  },
-  "vocal-house-vol1": {
-   "t": "Vocal House Vol1",
-   "p": 10,
-   "cmp": 0
-  },
-  "morph-drift-phonk-ableton-template": {
-   "t": "Morph (Drift Phonk Ableton Template)",
-   "p": 20,
-   "cmp": 0
-  },
-  "white-off-inspired-template": {
-   "t": "White Off Inspired Template",
-   "p": 15,
-   "cmp": 0
-  },
-  "mingal": {
-   "t": "Mingal",
-   "p": 5,
-   "cmp": 0
-  },
-  "african-soul-deep-progressive-template-for-ableton-live-cubase-fl-studio-and-logic-pro-x": {
-   "t": "African Soul - Deep Progressive Template for Ableton Live, Cubase, FL Studio and Logic Pro X",
-   "p": 30,
-   "cmp": 0
-  },
-  "acid-in-the-house-house-template-for-ableton-live-logic-pro-x-cubase-and-fl-studio": {
-   "t": "Acid In The House - House Template for Ableton Live, Logic Pro X, Cubase and FL Studio",
-   "p": 30,
-   "cmp": 0
-  },
-  "create-a-house-track-in-ableton-in-20-minutes": {
-   "t": "Create A House Track In Ableton In 20 Minutes",
-   "p": 12.99,
-   "cmp": 0
-  },
-  "detlef-issues-inspired-ableton-project": {
-   "t": "Detlef / Issues inspired Ableton Project",
-   "p": 15,
-   "cmp": 0
-  },
-  "tech-house-project-in-style-of-repopulate-mars-experts-only-real-m": {
-   "t": "Tech House Project In Style Of - Repopulate Mars, Experts Only, REAL M",
-   "p": 20,
-   "cmp": 0
-  },
-  "8-pm": {
-   "t": "8 PM",
-   "p": 30,
-   "cmp": 0
-  },
-  "repopulate-mars-ableton-10-tech-house-template": {
-   "t": "REPOPULATE MARS - Ableton 10 Tech House Template",
-   "p": 20,
-   "cmp": 0
-  },
-  "ableton-production-template": {
-   "t": "Ableton Production Template",
-   "p": 15,
-   "cmp": 0
-  },
-  "ableton-vocal-template": {
-   "t": "Ableton Vocal Template",
-   "p": 15,
-   "cmp": 0
-  },
-  "jungle-tech-house-ableton-template-biscits-style": {
-   "t": "Jungle Tech House Ableton Template (Biscits Style)",
-   "p": 20,
-   "cmp": 0
-  },
-  "flower-power-ableton-template-boris-brejcha-style-yu": {
-   "t": "Flower Power Ableton Template (Boris Brejcha Style)",
-   "p": 20,
-   "cmp": 0
-  },
-  "dream-ship-ableton": {
-   "t": "Dream Ship (Ableton)",
-   "p": 20,
-   "cmp": 0
-  },
-  "regard-ride-it-remake-ableton": {
-   "t": "Regard - Ride it Remake (Ableton)",
-   "p": 20,
-   "cmp": 0
-  },
-  "summer-in-love-ableton": {
-   "t": "Summer In Love (Ableton)",
-   "p": 20,
-   "cmp": 0
-  },
-  "all-i-need-ableton-template-ka": {
-   "t": "All I Need (Ableton Template)",
-   "p": 20,
-   "cmp": 0
+  "home": {
+   "title": "Download Project Files, Templates, Sample Packs, and Ghost Production\n&ndash; Scraps Audio",
+   "promo": [
+    "sale",
+    "christmas"
+   ]
   }
  },
  "Production Music Live": {
