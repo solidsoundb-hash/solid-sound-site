@@ -98,11 +98,12 @@ function ss_ssx_dict() {
 			7 => 'video|видео|відео|podcast|подкаст|post production|постпрод|озвуч|foley|sound design|саунд дизайн',
 		),
 		'mood' => array(
-			/* 09.12.2026: + words visitors searched and found nothing (stats-daily «Искали и не нашли»): serene, tranquil, success,
+			/* 24.12 SEO: + happiness, morning, sunrise, mindful, comfort, cozy (stats-daily «miss» 11–15.12).
+			   09.12.2026: + words visitors searched and found nothing (stats-daily «Искали и не нашли»): serene, tranquil, success,
 			   fresh, hopeful, dreamy, warm, harp lullaby — and their neighbours */
 			'emotional reflective' => 'sad|груст|сумн|печал|emotional|эмоц|емоц|melanch|меланх|nostalg|ностал|reflect|tender|romant|heartfelt|touching|cinematic|кинемат|кінемат|sentiment',
-			'uplifting joyful positive' => 'happy|весел|радіс|радост|uplift|positive|позитив|joy|bright|светл|світл|succes|успех|успіх|hope|надежд|надія|fresh|свеж|свіж|inspir|вдохнов|натхн|motivat|мотивац|triumph|victor|optimis|sunny|summer|corporate',
-			'calm relaxing peaceful' => 'calm|спокой|спокій|relax|расслаб|розслаб|peace|мирн|soft|нежн|ніжн|seren|tranquil|dream|мечт|мрі|lullab|колыбел|колисков|sleep|сон\\b|warm|тепл|gentle|ambient|chill|soothing|meditat|ethereal|atmospher|lofi|lo-fi|harp|арф',
+			'uplifting joyful positive' => 'happy|happi|morning|sunrise|утр|ранок|весел|радіс|радост|uplift|positive|позитив|joy|bright|светл|світл|succes|успех|успіх|hope|надежд|надія|fresh|свеж|свіж|inspir|вдохнов|натхн|motivat|мотивац|triumph|victor|optimis|sunny|summer|corporate',
+			'calm relaxing peaceful' => 'calm|mindful|comfort|cozy|cosy|спокой|спокій|relax|расслаб|розслаб|peace|мирн|soft|нежн|ніжн|seren|tranquil|dream|мечт|мрі|lullab|колыбел|колисков|sleep|сон\\b|warm|тепл|gentle|ambient|chill|soothing|meditat|ethereal|atmospher|lofi|lo-fi|harp|арф',
 			'energetic driving' => 'energ|энерг|енерг|power|мощн|потужн|aggress|агресс|агрес|hard|жестк|жорстк',
 			'dark hypnotic' => 'dark|темн|mystic|мистик|містик|hypno|гипно|гіпно',
 		),
