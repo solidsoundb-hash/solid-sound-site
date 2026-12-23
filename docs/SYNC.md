@@ -607,3 +607,4 @@ deploy.yml: в начале шаг «Skip if a newer deploy is already queued» 
 - Тестировщик: client-scout/question-watch раз в неделю, hosting-stats вручную, починить «товар не открылся» и проверку формы лицензии
 - Маркетолог: предложение — лид-магнит, гарантия «демо = содержимое», цифры по входной цене
 - Владелец: скидка после 30.11, ключи Reddit/Brave, авторы tech/melodic house
+- 23.12 Задачи: иконка сайта A поставлена через WordPress Site Icon (вложение 2808, старое было 353 — откат: wp_update_option site_icon=353). Сайт 200. Разработчику: /favicon.ico в корне и manifest из reports/designer/favicon/a/ — по возможности.
