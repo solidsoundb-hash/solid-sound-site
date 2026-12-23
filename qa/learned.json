@@ -36,20 +36,35 @@
    "date": "2026-11-26"
   }
  ],
- "auto": [],
+ "auto": [
+  {
+   "sig": "circle|+",
+   "until": "2027-01-06",
+   "why": "«проверить глазами» 5 проверок подряд — робот отложил сам"
+  },
+  {
+   "sig": "odd|Watch video",
+   "until": "2027-01-06",
+   "why": "«проверить глазами» 5 проверок подряд — робот отложил сам"
+  },
+  {
+   "sig": "kb|kb-perf-dom|Слишком много элементов на странице (>3000)",
+   "until": "2027-01-06",
+   "why": "«проверить глазами» 5 проверок подряд — робот отложил сам"
+  },
+  {
+   "sig": "circle|Watch video",
+   "until": "2027-01-06",
+   "why": "«проверить глазами» 5 проверок подряд — робот отложил сам"
+  }
+ ],
  "sleeps": {
-  "circle|+": 1,
-  "odd|Watch video": 1,
-  "kb|kb-perf-dom|Слишком много элементов на странице (>3000)": 1,
-  "circle|Watch video": 1
+  "circle|+": 2,
+  "odd|Watch video": 2,
+  "kb|kb-perf-dom|Слишком много элементов на странице (>3000)": 2,
+  "circle|Watch video": 2
  },
  "fixed": {
-  "kb|kb-seo-canonical|Canonical указывает на другую страницу или на http": "2026-11-23",
-  "kb|kb-mob-covered|Важную кнопку закрывает что-то сверху (чат, плеер, баннер)": "2026-11-23",
-  "sndicon|PlaySpaceEchoclientt|/en/services-prices/": "2026-11-23",
-  "sndicon|PlayFeelingGoodclien|/en/services-prices/": "2026-11-23",
-  "sndicon|PlayEscapeclienttrac|/en/services-prices/": "2026-11-23",
-  "kb|kb-mob-input-zoom|Поле ввода с шрифтом меньше 16 px — iPhone сам увеличивает страницу": "2026-11-23",
   "img|https://solid-sound.net/wp-content/uploads/audio-interface-patch-cables-usb-connections.webp": "2026-11-25",
   "ears-clip|Pitch_128_kbps.mp3": "2026-11-26",
   "ears-clip|Infinity_Tech_House_128Kbps.mp3": "2026-11-26",
@@ -212,11 +227,8 @@
   "menutr|desktop|ua": "2026-12-08",
   "menutr|desktop|de": "2026-12-08",
   "menutr|phone|de": "2026-12-08",
-  "menutr|desktop|fr": "2026-12-08",
   "menutr|phone|fr": "2026-12-08",
   "menutr|desktop|pt": "2026-12-08",
-  "menutr|desktop|es": "2026-12-08",
-  "menutr|desktop|it": "2026-12-08",
   "menutr|phone|it": "2026-12-08",
   "link|/en/license/?currency=NZD": "2026-12-08",
   "link|/en/license/?currency=PLN": "2026-12-08",
@@ -594,7 +606,15 @@
   "link|/en/wiki/how-much-do-djs-get-paid/?currency=HKD": "2026-12-08",
   "js|console: Permissions policy violation: compute-pressure is not allowed in this document.": "2026-12-14",
   "plus-fh|/en/sell/": "2026-12-14",
-  "plus-ring|/en/sell/": "2026-12-14"
+  "plus-ring|/en/sell/": "2026-12-14",
+  "kb|kb-perf-blocking-js|Скрипты в <head> без defer/async — тормозят показ страницы": "2026-12-23",
+  "plus-js|webkit|ResizeObserver loop completed with undelivered not": "2026-12-23",
+  "plus-js|firefox|[JavaScript Error: \"Cookie “_fbp” has been rejecte": "2026-12-23",
+  "ears-start|01-Before.mp3": "2026-12-23",
+  "plus-ring|/en/": "2026-12-23",
+  "plus-ring|/en/studio-calculator/": "2026-12-23",
+  "plus-vis|pc_en_sell.png": "2026-12-23",
+  "plus-vis|phone_en_sell.png": "2026-12-23"
  },
  "must": [
   {

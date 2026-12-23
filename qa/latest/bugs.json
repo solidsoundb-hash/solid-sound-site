@@ -1,17 +1,13 @@
 {
  "mode": "full",
- "date": "2026-12-14T11:30:31.923Z",
+ "date": "2026-12-23T06:04:16.742Z",
  "stats": {
-  "pages": 122,
-  "clicks": 1040,
-  "sounds": 102,
-  "links": 1583,
-  "blockedRequests": 86,
-  "eyesTiles": 0,
-  "eyesPages": 0,
-  "audioFiles": 35,
-  "plusChecks": 106,
-  "robots": 23
+  "pages": 114,
+  "clicks": 1128,
+  "sounds": 106,
+  "links": 457,
+  "blockedRequests": 91,
+  "audioFiles": 35
  },
  "bugs": [
   {
@@ -27,23 +23,23 @@
    "sig": "kb|kb-mob-tap|Кнопки/ссылки слишком маленькие для пальца",
    "where": [
     "/en/all-products/",
-    "/product/protos/",
     "/en/forum/",
-    "/product/kratos/",
     "/en/wiki/record-clean-vocals-at-home/",
+    "/product/protos/",
+    "/product/kratos/",
     "/product/infinity/",
     "/product/intricate/",
     "/product/mutualism/",
     "/product/pitch/",
     "/product/time-goes-fast-documentary-piano/",
-    "/forum/",
-    "/en/my-account/"
+    "/product/techno-christmas-synthwave/",
+    "/forum/"
    ],
    "devices": [
     "телефон",
     "Samsung A31"
    ],
-   "shot": "shots/10_007.jpg",
+   "shot": "shots/006.jpg",
    "streak": 16,
    "isNew": false
   },
@@ -60,227 +56,138 @@
    "sig": "kb|kb-a11y-dup-id|Одинаковые id у разных элементов",
    "where": [
     "/en/all-products/",
-    "/en/music/",
-    "/en/free-demo-feedback/",
-    "/en/sell/",
     "/en/templates/",
     "/en/presets/",
-    "/en/my-account/",
-    "/en/my-account/edit-account/"
+    "/en/music/",
+    "/en/free-demo-feedback/",
+    "/en/sell/"
    ],
    "devices": [
     "компьютер",
     "телефон",
     "Samsung A31"
    ],
-   "shot": "shots/10_004.jpg",
+   "shot": "shots/004.jpg",
    "streak": 16,
    "isNew": false
   },
   {
    "sev": "major",
-   "type": "kb-perf-blocking-js",
-   "title": "Скрипты в <head> без defer/async — тормозят показ страницы (висит 16 проверок подряд)",
+   "type": "clickerr",
+   "title": "После нажатия «Wiki» — ошибка в коде",
    "steps": [
-    "Открыть https://solid-sound.net/en/my-account/edit-account/ (компьютер)",
-    "Где: https://solid-sound.net/wp-includes/js/zxcvbn-async.min.js; https://solid-sound.net/wp-includes/js/dist/hooks.min.js; https://solid-sound.net/wp-includes/js/dist/i18n.min.js; https://solid-sound.net/wp-admin/js/password-strength-meter.min.js"
+    "Открыть https://solid-sound.net/en/terms/",
+    "Нажать «Wiki»"
    ],
-   "expected": "defer (правило проекта в CLAUDE.md).",
-   "actual": "Почему важно: Браузер ждёт скачивания скрипта, страница белая.",
-   "sig": "kb|kb-perf-blocking-js|Скрипты в <head> без defer/async — тормозят показ страницы",
+   "expected": "Без ошибок",
+   "actual": "Failed to execute 'define' on 'CustomElementRegistry': the name \"wc-order-attribution-inputs\" has already been used with this registry",
+   "sig": "clickerr|Failed to execute 'define' on 'CustomElementRegistry': the name \"wc-order-attribution-inputs\" has already been used with",
    "where": [
-    "/en/my-account/edit-account/"
+    "/en/terms/"
    ],
    "devices": [
-    "компьютер",
-    "телефон"
+    "компьютер"
    ],
-   "shot": "shots/19_003.jpg",
-   "streak": 16,
-   "isNew": false
-  },
-  {
-   "sev": "major",
-   "type": "plus-js",
-   "sig": "plus-js|webkit|ResizeObserver loop completed with undelivered not",
-   "title": "Ошибка скрипта в Safari iPhone: «ResizeObserver loop completed with undelivered notifications.»",
-   "steps": [
-    "Открыть https://solid-sound.net/en/ (Safari iPhone)"
-   ],
-   "expected": "Без ошибок скриптов",
-   "actual": "ResizeObserver loop completed with undelivered notifications.",
-   "where": [
-    "/en/"
-   ],
-   "devices": [
-    "Safari iPhone"
-   ],
-   "shot": "shots/21_001_webkit_en_.jpg",
-   "streak": 2,
-   "isNew": false
-  },
-  {
-   "sev": "major",
-   "type": "plus-js",
-   "sig": "plus-js|firefox|[JavaScript Error: \"Cookie “_fbp” has been rejecte",
-   "title": "Ошибка скрипта в Firefox ПК: «[JavaScript Error: \"Cookie “_fbp” has been rejected for invalid domain»",
-   "steps": [
-    "Открыть https://solid-sound.net/en/ (Firefox ПК)"
-   ],
-   "expected": "Без ошибок скриптов",
-   "actual": "[JavaScript Error: \"Cookie “_fbp” has been rejected for invalid domain.\" {file: \"https://solid-sound.net/en/\" line: 0}]",
-   "where": [
-    "/en/"
-   ],
-   "devices": [
-    "Firefox ПК"
-   ],
-   "shot": "shots/21_012_firefox_en_.jpg",
-   "streak": 2,
-   "isNew": false
-  },
-  {
-   "sev": "major",
-   "type": "kb-a11y-contrast",
-   "title": "↩ вернулся после исправления: Текст плохо читается: слишком бледный на фоне",
-   "steps": [
-    "Открыть https://solid-sound.net/en/free-demo-feedback/ (компьютер)",
-    "Где: a.btn «GET A FREE DEMO FEEDBACK» 1.2:1"
-   ],
-   "expected": "Контраст не ниже 4.5:1 (мелкий текст).",
-   "actual": "Почему важно: На телефоне на улице такой текст не видно.",
-   "sig": "kb|kb-a11y-contrast|Текст плохо читается: слишком бледный на фоне",
-   "where": [
-    "/en/free-demo-feedback/"
-   ],
-   "devices": [
-    "компьютер",
-    "телефон"
-   ],
-   "shot": "shots/12_004.jpg",
+   "shot": "shots/016.jpg",
    "streak": 1,
    "isNew": true
   },
   {
    "sev": "major",
-   "type": "kb-mob-font",
-   "title": "↩ вернулся после исправления: Слишком мелкий текст на телефоне (меньше 12 px)",
+   "type": "menutr",
+   "title": "↩ вернулся после исправления: Меню на FR (компьютер) частично не переведено",
    "steps": [
-    "Открыть https://solid-sound.net/en/prices/ (телефон)",
-    "Где: div.absolute.top-0 «POPULAR» 10px"
+    "Открыть https://solid-sound.net/fr/"
    ],
-   "expected": "Минимум 12–13 px для подписей, 15–16 для текста.",
-   "actual": "Почему важно: Нечитаемо без увеличения.",
-   "sig": "kb|kb-mob-font|Слишком мелкий текст на телефоне (меньше 12 px)",
+   "expected": "Все пункты меню на FR",
+   "actual": "На английском: Services",
+   "sig": "menutr|desktop|fr",
    "where": [
-    "/en/prices/"
+    "/fr/"
    ],
    "devices": [
-    "телефон"
+    "компьютер"
    ],
-   "shot": "shots/13_002.jpg",
+   "shot": "shots/025.jpg",
    "streak": 1,
    "isNew": true
   },
   {
-   "sev": "minor",
-   "type": "ears-start",
-   "title": "Превью «01-Before.mp3» начинается с тишины (4.4 с)",
+   "sev": "major",
+   "type": "menutr",
+   "title": "↩ вернулся после исправления: Меню на ES (компьютер) частично не переведено",
    "steps": [
-    "Открыть https://solid-sound.net/en/all-products/",
-    "Нажать ▶ у трека «01-Before.mp3»"
+    "Открыть https://solid-sound.net/es/"
    ],
-   "expected": "Музыка с первой секунды — покупатель слушает 2–3 секунды",
-   "actual": "Первые 4.4 с тишина",
-   "sig": "ears-start|01-Before.mp3",
+   "expected": "Все пункты меню на ES",
+   "actual": "На английском: Contact Us",
+   "sig": "menutr|desktop|es",
    "where": [
-    "/en/all-products/"
+    "/es/"
    ],
    "devices": [
-    "звук"
+    "компьютер"
    ],
-   "shot": "",
-   "streak": 2,
-   "isNew": false
+   "shot": "shots/028.jpg",
+   "streak": 1,
+   "isNew": true
   },
   {
-   "sev": "minor",
-   "type": "plus-focus-ring",
-   "sig": "plus-ring|/en/",
-   "title": "Не видно, где фокус клавиатуры (нет рамки)",
+   "sev": "major",
+   "type": "menutr",
+   "title": "↩ вернулся после исправления: Меню на IT (компьютер) частично не переведено",
    "steps": [
-    "Открыть https://solid-sound.net/en/",
-    "Нажимать Tab"
+    "Открыть https://solid-sound.net/it/"
    ],
-   "expected": "У кнопки в фокусе видна рамка",
-   "actual": "input «»; input «BPM»; input «on»",
+   "expected": "Все пункты меню на IT",
+   "actual": "На английском: Contact Us",
+   "sig": "menutr|desktop|it",
    "where": [
-    "/en/"
+    "/it/"
    ],
    "devices": [
-    "Клавиатура"
+    "компьютер"
    ],
-   "shot": "shots/22_001_keys_en_.jpg",
-   "streak": 2,
-   "isNew": false
-  },
-  {
-   "sev": "minor",
-   "type": "plus-focus-ring",
-   "sig": "plus-ring|/en/studio-calculator/",
-   "title": "Не видно, где фокус клавиатуры (нет рамки)",
-   "steps": [
-    "Открыть https://solid-sound.net/en/studio-calculator/",
-    "Нажимать Tab"
-   ],
-   "expected": "У кнопки в фокусе видна рамка",
-   "actual": "input «»; input «12»; input «on»",
-   "where": [
-    "/en/studio-calculator/"
-   ],
-   "devices": [
-    "Клавиатура"
-   ],
-   "shot": "shots/22_005_keys_en_studio_calculator_.jpg",
-   "streak": 2,
-   "isNew": false
+   "shot": "shots/030.jpg",
+   "streak": 1,
+   "isNew": true
   },
   {
    "sev": "minor",
    "type": "style-pill",
    "title": "Кнопка «Play demo» круглая («таблетка»), а не в стиле сайта",
    "steps": [
-    "Открыть https://solid-sound.net/en/wiki/techno-rumble-kick-ableton/",
+    "Открыть https://solid-sound.net/en/wiki/record-clean-vocals-at-home/",
     "Найти кнопку «Play demo»"
    ],
    "expected": "Прямоугольная кнопка со скруглёнными углами 8–12px, как остальные кнопки сайта",
    "actual": "Углы скруглены полностью (радиус 999px при высоте 44px)",
    "sig": "pill|Play demo",
    "where": [
+    "/en/wiki/record-clean-vocals-at-home/",
+    "/en/wiki/balanced-vs-unbalanced-cables/",
+    "/en/wiki/audio-interface-for-vocals/",
+    "/en/wiki/closed-back-headphones-for-recording/",
+    "/en/wiki/how-much-do-djs-get-paid/",
+    "/en/wiki/how-to-promote-yourself-as-a-dj/",
+    "/en/wiki/how-to-get-booked-as-a-dj/",
+    "/en/wiki/how-much-does-mixing-and-mastering-cost/",
     "/en/wiki/techno-rumble-kick-ableton/",
     "/en/wiki/how-loud-should-techno-master-be/",
-    "/en/wiki/record-clean-vocals-at-home/",
-    "/en/wiki/how-much-do-djs-get-paid/",
     "/en/wiki/why-labels-ignore-your-techno-demo/",
-    "/en/wiki/how-to-promote-yourself-as-a-dj/",
     "/en/wiki/mixing-vs-mastering/",
-    "/en/wiki/how-to-get-booked-as-a-dj/",
     "/en/wiki/ableton-cpu-latency-routing/",
-    "/en/wiki/balanced-vs-unbalanced-cables/",
     "/en/wiki/how-to-recreate-a-sound-synth/",
-    "/en/wiki/audio-interface-for-vocals/",
     "/en/wiki/reverb-width-stereo-depth/",
-    "/en/wiki/closed-back-headphones-for-recording/",
-    "/en/wiki/how-much-does-mixing-and-mastering-cost/",
     "/en/wiki/compression-sidechain-explained/"
    ],
    "devices": [
     "компьютер",
     "телефон"
    ],
-   "shot": "shots/10_008.jpg",
-   "streak": 1,
-   "isNew": true
+   "shot": "shots/015.jpg",
+   "streak": 2,
+   "isNew": false
   },
   {
    "sev": "minor",
@@ -300,14 +207,60 @@
     "/product/intricate/",
     "/product/mutualism/",
     "/product/pitch/",
-    "/product/melodic-techno-presets/"
+    "/product/melodic-techno-presets/",
+    "/product/time-goes-fast-documentary-piano/"
    ],
    "devices": [
-    "компьютер"
+    "компьютер",
+    "телефон"
    ],
-   "shot": "shots/10_009.jpg",
-   "streak": 1,
-   "isNew": true
+   "shot": "shots/018.jpg",
+   "streak": 2,
+   "isNew": false
+  },
+  {
+   "sev": "minor",
+   "type": "kb-mob-font",
+   "title": "Слишком мелкий текст на телефоне (меньше 12 px)",
+   "steps": [
+    "Открыть https://solid-sound.net/en/prices/ (телефон)",
+    "Где: div.absolute.top-0 «POPULAR» 10px"
+   ],
+   "expected": "Минимум 12–13 px для подписей, 15–16 для текста.",
+   "actual": "Почему важно: Нечитаемо без увеличения.",
+   "sig": "kb|kb-mob-font|Слишком мелкий текст на телефоне (меньше 12 px)",
+   "where": [
+    "/en/prices/",
+    "/ua/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/012.jpg",
+   "streak": 2,
+   "isNew": false
+  },
+  {
+   "sev": "minor",
+   "type": "kb-a11y-contrast",
+   "title": "Текст плохо читается: слишком бледный на фоне",
+   "steps": [
+    "Открыть https://solid-sound.net/en/free-demo-feedback/ (компьютер)",
+    "Где: a.btn «GET A FREE DEMO FEEDBACK» 1.2:1"
+   ],
+   "expected": "Контраст не ниже 4.5:1 (мелкий текст).",
+   "actual": "Почему важно: На телефоне на улице такой текст не видно.",
+   "sig": "kb|kb-a11y-contrast|Текст плохо читается: слишком бледный на фоне",
+   "where": [
+    "/en/free-demo-feedback/"
+   ],
+   "devices": [
+    "компьютер",
+    "телефон"
+   ],
+   "shot": "shots/010.jpg",
+   "streak": 2,
+   "isNew": false
   },
   {
    "sev": "minor",
@@ -327,176 +280,113 @@
     "компьютер",
     "телефон"
    ],
-   "shot": "shots/17_006.jpg",
-   "streak": 1,
-   "isNew": true
-  },
-  {
-   "sev": "check",
-   "type": "style-circle",
-   "title": "Круглая кнопка-значок «+» — нужна ли квадратная со скруглёнными углами?",
-   "steps": [
-    "Открыть https://solid-sound.net/en/all-products/"
-   ],
-   "expected": "Квадратная кнопка со скруглёнными углами 8–12px",
-   "actual": "Круг (радиус 50px, размер 30px)",
-   "sig": "circle|+",
-   "where": [
-    "/en/all-products/",
-    "/en/music/",
-    "/product/protos/",
-    "/product/kratos/",
-    "/product/infinity/",
-    "/product/intricate/",
-    "/product/mutualism/",
-    "/product/pitch/",
-    "/en/templates/",
-    "/product/melodic-techno-presets/",
-    "/en/presets/",
-    "/product/time-goes-fast-documentary-piano/"
-   ],
-   "devices": [
-    "компьютер",
-    "телефон",
-    "Samsung A31"
-   ],
-   "shot": "shots/10_002.jpg",
-   "streak": 4,
+   "shot": "shots/017.jpg",
+   "streak": 2,
    "isNew": false
   },
   {
-   "sev": "check",
-   "type": "kb-perf-dom",
-   "title": "Слишком много элементов на странице (>3000)",
+   "sev": "minor",
+   "type": "kb-perf-img-heavy",
+   "title": "Очень тяжёлая картинка (больше 400 КБ)",
    "steps": [
-    "Открыть https://solid-sound.net/en/all-products/ (компьютер)"
+    "Открыть https://solid-sound.net/product/melodic-techno-presets/ (компьютер)",
+    "Где: https://solid-sound.net/wp-content/uploads/x64d92b5c939ce.png.pagespeed.ic.LNls-UyLeC.png 405 КБ"
    ],
-   "expected": "Меньше вложенности, подгружать по частям.",
-   "actual": "Элементов: 3789. Почему важно: Телефон тормозит при прокрутке и нажатиях. · Элементов: 3772. Почему важно: Телефон тормозит при прокрутке и нажатиях.",
-   "sig": "kb|kb-perf-dom|Слишком много элементов на странице (>3000)",
+   "expected": "WebP/AVIF, сжать, нужный размер.",
+   "actual": "Почему важно: На мобильном интернете страница грузится секунды; Google ставит ниже.",
+   "sig": "kb|kb-perf-img-heavy|Очень тяжёлая картинка (больше 400 КБ)",
    "where": [
-    "/en/all-products/",
-    "/en/services-prices/"
-   ],
-   "devices": [
-    "компьютер",
-    "телефон",
-    "Samsung A31"
-   ],
-   "shot": "shots/10_005.jpg",
-   "streak": 4,
-   "isNew": false,
-   "more": 1
-  },
-  {
-   "sev": "check",
-   "type": "style-circle",
-   "title": "Круглая кнопка-значок «Watch video» — нужна ли квадратная со скруглёнными углами?",
-   "steps": [
-    "Открыть https://solid-sound.net/en/templates/"
-   ],
-   "expected": "Квадратная кнопка со скруглёнными углами 8–12px",
-   "actual": "Круг (радиус 50px, размер 30px)",
-   "sig": "circle|Watch video",
-   "where": [
-    "/en/templates/",
-    "/en/presets/"
+    "/product/melodic-techno-presets/",
+    "/product/time-goes-fast-documentary-piano/",
+    "/product/techno-christmas-synthwave/"
    ],
    "devices": [
     "компьютер",
     "телефон"
    ],
-   "shot": "shots/16_002.jpg",
-   "streak": 4,
-   "isNew": false
+   "shot": "shots/021.jpg",
+   "streak": 1,
+   "isNew": true
   },
   {
-   "sev": "check",
-   "type": "style-odd",
-   "title": "Кнопка «Watch video» скруглена не так, как остальные",
+   "sev": "minor",
+   "type": "kb-a11y-img-alt",
+   "title": "Картинки без подписи (alt)",
    "steps": [
-    "Открыть https://solid-sound.net/en/all-products/"
+    "Открыть https://solid-sound.net/product/melodic-techno-presets/ (компьютер)",
+    "Где: x64d92b5c939ce.png.pagespeed.ic.LNls-UyLeC.png"
    ],
-   "expected": "Скругление углов 8–12px",
-   "actual": "Радиус 0px",
-   "sig": "odd|Watch video",
+   "expected": "alt с названием товара/смыслом.",
+   "actual": "Почему важно: Google Картинки не понимают картинку; незрячий покупатель слышит «изображение».",
+   "sig": "kb|kb-a11y-img-alt|Картинки без подписи (alt)",
    "where": [
-    "/en/all-products/"
+    "/product/melodic-techno-presets/",
+    "/product/time-goes-fast-documentary-piano/"
    ],
    "devices": [
     "компьютер",
-    "телефон",
-    "Samsung A31"
+    "телефон"
    ],
-   "shot": "shots/10_003.jpg",
-   "streak": 4,
-   "isNew": false
+   "shot": "shots/020.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "minor",
+   "type": "kb-perf-img-oversize",
+   "title": "Картинка загружается намного больше, чем показывается",
+   "steps": [
+    "Открыть https://solid-sound.net/en/free-demo-feedback/ (компьютер)",
+    "Где: P1_3.jpg 1080px → 218px"
+   ],
+   "expected": "srcset / миниатюра нужного размера.",
+   "actual": "Почему важно: Лишние мегабайты на каждой загрузке.",
+   "sig": "kb|kb-perf-img-oversize|Картинка загружается намного больше, чем показывается",
+   "where": [
+    "/en/free-demo-feedback/"
+   ],
+   "devices": [
+    "компьютер"
+   ],
+   "shot": "shots/011.jpg",
+   "streak": 1,
+   "isNew": true
   },
   {
    "sev": "check",
    "type": "kb-perf-weight",
    "title": "Страница весит больше 3 МБ",
    "steps": [
-    "Открыть https://solid-sound.net/product/time-goes-fast-documentary-piano/ (компьютер)"
+    "Открыть https://solid-sound.net/product/protos/ (компьютер)"
    ],
    "expected": "Смотреть, что самое тяжёлое.",
    "actual": "Скачано 7.5 МБ. Почему важно: На 3G/4G в дороге — долго и дорого.",
    "sig": "kb|kb-perf-weight|Страница весит больше 3 МБ",
    "where": [
-    "/product/time-goes-fast-documentary-piano/",
-    "/en/my-account/edit-account/"
+    "/product/protos/"
    ],
    "devices": [
     "компьютер",
     "телефон"
    ],
-   "shot": "shots/17_007.jpg",
-   "streak": 2,
+   "shot": "shots/019.jpg",
+   "streak": 3,
    "isNew": false
-  },
-  {
-   "sev": "check",
-   "type": "plus-visual",
-   "sig": "plus-vis|pc_en_sell.png",
-   "title": "Страница сильно изменилась со вчера (компьютер) — так задумано?",
-   "steps": [
-    "Открыть https://solid-sound.net/en/sell/"
-   ],
-   "expected": "Изменения только те, что делали",
-   "actual": "Изменилось 9% картинки, высота 60% (слева вчера, справа сегодня)",
-   "where": [
-    "/en/sell/"
-   ],
-   "devices": [
-    "компьютер"
-   ],
-   "shot": "shots/23_001_visual_pc_en_sell.jpg",
-   "streak": 1,
-   "isNew": true
-  },
-  {
-   "sev": "check",
-   "type": "plus-visual",
-   "sig": "plus-vis|phone_en_sell.png",
-   "title": "Страница сильно изменилась со вчера (телефон) — так задумано?",
-   "steps": [
-    "Открыть https://solid-sound.net/en/sell/"
-   ],
-   "expected": "Изменения только те, что делали",
-   "actual": "Изменилось 13% картинки, высота 63% (слева вчера, справа сегодня)",
-   "where": [
-    "/en/sell/"
-   ],
-   "devices": [
-    "телефон"
-   ],
-   "shot": "shots/23_002_visual_phone_en_sell.jpg",
-   "streak": 1,
-   "isNew": true
   }
  ],
  "notChecked": [
-  "Сценарий «Корзина» прервался: page.$: Execution context was destroyed, most likely because of a navigation"
+  "Сценарий «Корзина» прервался: page.$: Execution context was destroyed, most likely because of a navigation",
+  "/en/my-account/ (компьютер) — не хватило времени",
+  "/en/my-account/orders/ (компьютер) — не хватило времени",
+  "/en/my-account/edit-account/ (компьютер) — не хватило времени",
+  "/en/my-account/ (телефон) — не хватило времени",
+  "/en/my-account/orders/ (телефон) — не хватило времени",
+  "/en/my-account/edit-account/ (телефон) — не хватило времени",
+  "/en/my-account/ (компьютер) — не хватило времени",
+  "/en/store-manager/ (компьютер) — не хватило времени",
+  "/en/my-account/ (телефон) — не хватило времени",
+  "/en/store-manager/ (телефон) — не хватило времени",
+  "Ссылки: проверено 457 из 600 — не хватило времени"
  ],
- "l10nSkipped": 54
+ "l10nSkipped": 24
 }
