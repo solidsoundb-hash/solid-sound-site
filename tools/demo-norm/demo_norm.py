@@ -10,7 +10,9 @@ Nothing is uploaded or changed here (the workflow uploads; the plugin applies th
 """
 import json, os, struct, subprocess, sys, urllib.request
 
-TARGET_I, TARGET_TP, TARGET_LRA = -9.0, -1.0, 11.0
+TARGET_I, TARGET_TP, TARGET_LRA = float(os.environ.get('TARGET_I', '-9.0')), -1.0, 11.0  # 23.12: TGF demo = sold file loudness (−11.2)
+SUFFIX = os.environ.get('SUFFIX', '-norm')
+JSON_NAME = os.environ.get('JSON_NAME', 'ss-demo-norm.json')
 UP = 'https://solid-sound.net/wp-content/uploads/'
 DEMOS = {  # product id → current demo file (16.12 measurement)
     2792: 'Techno_Christmas_Synthwave-wm.mp3', 1541: 'Time-Goes-Fast-Documentary-Piano-Watermark.mp3',
@@ -62,9 +64,9 @@ def main(outdir):
     for pid, name in DEMOS.items():
         if only and str(pid) not in only: continue
         src = os.path.join(outdir, name)
-        urllib.request.urlretrieve(UP + name, src)
+        if not os.path.exists(src): urllib.request.urlretrieve(UP + name, src)  # 23.12: the robot may fetch it by FTP first (host answers robots 429)
         m = loud(src)
-        new = name[:-4] + '-norm.mp3'
+        new = name[:-4] + SUFFIX + '.mp3'
         dst = os.path.join(outdir, new)
         kb = '128k' if '128' in name.lower() else '160k'  # a 128 kbps original gains nothing from a higher bitrate
         g, lim = TARGET_I - float(m['input_i']), 10 ** (-2.0 / 20)
@@ -85,8 +87,8 @@ def main(outdir):
         w, dur = peaks(dst)
         res[str(pid)] = {'old': name, 'new': new, 'lufs': float(a['input_i']), 'tp': float(a['input_tp']), 'lufs_in': float(m['input_i']), 'dur': dur, 'peaks': w}
         print(f"{pid:>5} {name:48s} {m['input_i']:>7} → {a['input_i']:>7} LUFS  TP {a['input_tp']:>6}  {os.path.getsize(dst) // 1024} KB  {dur}s")
-        os.remove(src)
-    json.dump(res, open(os.path.join(outdir, 'ss-demo-norm.json'), 'w'), indent=1)
+        os.remove(src) if not os.environ.get('KEEP_SRC') else None
+    json.dump(res, open(os.path.join(outdir, JSON_NAME), 'w'), indent=1)
 
 
 if __name__ == '__main__':

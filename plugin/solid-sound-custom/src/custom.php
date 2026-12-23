@@ -7109,6 +7109,7 @@ require_once __DIR__ . '/modules/forum-help.php';
 require_once __DIR__ . '/modules/free-hub.php';
 require_once __DIR__ . '/modules/get-heard.php'; /* 19.11 owner: «Get heard» + «Why Solid Sound» */
 require_once __DIR__ . '/modules/demo-level.php'; /* 16.12 owner: every demo plays at the same loudness (−9 LUFS) in the site players */
+require_once __DIR__ . '/modules/track-master.php'; /* 23.12 owner «ок»: sold file peak −1 dBTP + demo at its loudness, switched once after the robot (track-master.yml), undo ss_master_undo=<pid> */
 require_once __DIR__ . '/modules/demo-norm.php'; /* 18.12 owner «да»: the 9 old demos switch to their −9 LUFS files once (robot demo-norm.yml) */
 require_once __DIR__ . '/modules/user-audit.php'; /* 18.12 «Задачи»: read-only count of the 2 472 accounts, once → option ss_user_audit */
 require_once __DIR__ . '/modules/btn-analytics.php'; /* 16.12 owner: key button clicks → GA4 (with consent only) */

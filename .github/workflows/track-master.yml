@@ -3,16 +3,23 @@ name: Track master (sold file)
 # the master goes into the product only after the author chooses it. Start: Time Goes Fast (owner's product).
 # Stage 1 (this file, mode=measure): download the sold archive by FTP, measure every audio file inside, write a report.
 # Nothing is uploaded, nothing on the site changes, the paid file never leaves the runner (no artifact of it).
+# Stage 2 (mode=apply, 23.12 owner «ок» a)+b) for TGF): the sold archive keeps its sound — only the true peak to −1 dBTP
+# (tools/track-master/tp_safe.py) → <name>-tp.zip NEXT to the old one in ss-paid-files; the demo is made at the sold file's
+# loudness from the original watermarked demo → <demo>-sold.mp3 next to it in uploads; uploads/ss-master-<pid>.json tells the
+# plugin (modules/track-master.php) to switch the product once, with a backup and one-option undo. Old files are never touched.
 on:
   workflow_dispatch:
     inputs:
       file: { description: "Sold file under solid-sound.net/ss-paid-files/", default: "TimeGoesFast_Masters_Wav_Mp3.zip" }
+      mode: { description: "measure (read-only) or apply (stage 2: peak-safe sold file + demo at its loudness, uploaded NEXT to the old files)", default: "measure" }
+      pid: { description: "Product id (apply)", default: "1541" }
 permissions:
   contents: write
   actions: write
 concurrency: ftp-pull
 jobs:
   measure:
+    if: github.event.inputs.mode != 'apply'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -50,3 +57,62 @@ jobs:
       - name: Save the report (numbers only)
         run: |
           BOT_NAME=track-master bash .github/save.sh "track master — замер $FILE" reports/master
+
+  apply:
+    if: github.event.inputs.mode == 'apply'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      FTP_HOST: ${{ secrets.FTP_HOST }}
+      FTP_USER: ${{ secrets.FTP_USER }}
+      FTP_PASS: ${{ secrets.FTP_PASS }}
+      FILE: ${{ github.event.inputs.file }}
+      PID: ${{ github.event.inputs.pid }}
+      UP: solid-sound.net/www/wp-content/uploads
+      PAID: solid-sound.net/ss-paid-files
+    steps:
+      - name: Site lane (one robot at a time, only while the site is healthy)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh api repos/${{ github.repository }}/contents/.github/scripts/lane.sh -H 'Accept: application/vnd.github.raw' > "$RUNNER_TEMP/lane.sh" && bash "$RUNNER_TEMP/lane.sh"
+      - uses: actions/checkout@v4
+      - name: ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - name: Make the files (on GitHub; nothing on the server yet)
+        run: |
+          set -eo pipefail
+          case "$FILE$PID" in */*|*..*) echo "bad input"; exit 1;; esac
+          W="$RUNNER_TEMP/tm"; mkdir -p "$W/out" reports/master
+          python3 tools/ftp_sync.py get "$PAID/$FILE" "$W/$FILE"
+          python3 -I tools/track-master/tp_safe.py "$W/$FILE" "$W/out" | tee "$W/tp.txt"
+          DEMO=$(python3 -c "import sys;sys.path.insert(0,'tools/demo-norm');import demo_norm;print(demo_norm.DEMOS.get(int(sys.argv[1]),''))" "$PID")
+          [ -n "$DEMO" ] || { echo "no original demo for $PID"; exit 1; }
+          python3 tools/ftp_sync.py get "$UP/$DEMO" "$W/out/$DEMO"
+          T=$(python3 -c "import json,sys;f=[x for x in json.load(open(sys.argv[1]))['files'] if x['file'].lower().endswith('.wav')] or json.load(open(sys.argv[1]))['files'];print(round(f[0]['lufs'],1))" "$W/out/report.json")
+          echo "demo target = sold file loudness: $T LUFS"
+          ONLY=$PID TARGET_I=$T SUFFIX=-sold JSON_NAME=demo.json python3 -u tools/demo-norm/demo_norm.py "$W/out" | tee -a "$W/tp.txt"
+          python3 - "$W/out" "$PID" <<'PY'
+          import json, sys
+          o, pid = sys.argv[1], sys.argv[2]
+          r = json.load(open(o + '/report.json')); d = json.load(open(o + '/demo.json'))[pid]
+          json.dump({'pid': int(pid), 'zip_old': r['zip_old'], 'zip_new': r['zip_new'], 'files': r['files'], 'demo': d}, open(o + '/ss-master-' + pid + '.json', 'w'), indent=1)
+          PY
+          { echo "# Мастеринг (ступень 2): $FILE → товар $PID ($(date -u +'%F %H:%M') UTC)"; echo; echo '```'; cat "$W/tp.txt"; echo '```'; } > reports/master/apply-$PID.md
+          echo "W=$W" >> $GITHUB_ENV
+      - name: Do not overwrite anything that is already there
+        run: |
+          Z=$(python3 -c "import json;print(json.load(open('$W/out/ss-master-$PID.json'))['zip_new'])"); D=$(python3 -c "import json;print(json.load(open('$W/out/ss-master-$PID.json'))['demo']['new'])")
+          for f in "$PAID/$Z" "$UP/$D" "$UP/ss-master-$PID.json"; do
+            if python3 tools/ftp_sync.py get "$f" "/tmp/exists" > /dev/null 2>&1 && [ -s /tmp/exists ]; then echo "already on the server: $f — stop"; exit 1; fi
+          done
+          echo "Z=$Z" >> $GITHUB_ENV; echo "D=$D" >> $GITHUB_ENV
+      - name: Upload next to the old files (the JSON last — it is the switch)
+        run: |
+          python3 tools/ftp_sync.py upload "$W/out/$Z" "$PAID/$Z"
+          python3 tools/ftp_sync.py upload "$W/out/$D" "$UP/$D"
+          python3 tools/ftp_sync.py upload "$W/out/ss-master-$PID.json" "$UP/ss-master-$PID.json"
+          rm -rf "$W"
+      - name: Save the report (numbers only)
+        if: always()
+        run: |
+          BOT_NAME=track-master bash .github/save.sh "track master — ступень 2, товар $PID" reports/master
