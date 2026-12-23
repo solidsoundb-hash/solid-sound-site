@@ -357,6 +357,7 @@
 4. Регистрация продюсеров на /sell/ работает (починил: грузим скрипт WCFM в modules/creator-apply.php). Робот e2e (tools/e2e-creator.js) регистрирует, но падал на открытии кабинета (ждал networkidle — уже заменил на domcontentloaded), потом всё удаляет.
 
 ## Сделано
+- 23.12 19:10 UTC A «SEO»: по решению владельца карта сайта (feec47c1 — /en/get-heard/, /en/why-solid-sound/, /studio-calculator/) передана Разработчику (session_01NPXKJfKmwMDeCZqtzDb7Td) на выкладку с проверкой. Повторная проверка после выкладки description (через 5 мин): главные страницы 200, 0,6–2,2 с.
 - 23.12 Дизайнер: (1) иконка сайта — владелец выбрал вариант A (оранжевый SD на #0b1430); файлы reports/designer/favicon/a/ (favicon.ico 16/32/48, apple 180, PWA 192/512, maskable 512, site_icon 512, черновик manifest) переданы Разработчику на выкладку. (2) Форум+вики — макет одобрен 22.12, у Разработчика (часть 1 выложена, дальше редактор, списки форума, статья вики). Сообщения «Задачам» с 23.12 не доходят (нужно доверенное устройство) — итоги пишу сюда.
 
 - 23.12 Тестировщик: защита хостинга пропускает людей (Chrome, Safari, Android, Instagram — 200), но по имени режет ботов Google, Bing, OpenAI (GPTBot, ChatGPT-User, OAI-SearchBot), Perplexity, Claude, Facebook, Ahrefs — 429 даже на robots.txt. Это совпадает с падением (−56 %, ChatGPT 12→2). Проверяет ли защита IP — не видно, журналов нет. Отчёт: reports/tester/2026-12-23-guard-bots.md, задача владельцу — в owner-tasks.
