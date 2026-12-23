@@ -85,6 +85,22 @@ add_action( 'wp_head', function () {
 	echo '<script type="application/ld+json">' . wp_json_encode( array( '@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'itemListElement' => $list ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
 }, 5 );
 
+/* 23.12 SEO-сторож: virtual pages (no WP post) were missing from the sitemap — /en/get-heard/, /en/why-solid-sound/
+   (get-heard.php) and /studio-calculator/ (studio-calc.php). Added to the English page sitemap, page 1. Off: ss_seo_sitemap_virtual_off. */
+add_filter( 'wp_sitemaps_posts_pre_url_list', function ( $list, $type, $page ) {
+	static $busy = false;
+	if ( 'page' !== $type || 1 !== (int) $page || $busy || get_option( 'ss_seo_sitemap_virtual_off' ) || ! class_exists( 'WP_Sitemaps_Posts' ) ) return $list;
+	if ( ! preg_match( '#^/en/wp-sitemap#', (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? $_SERVER['REQUEST_URI'] : '', PHP_URL_PATH ) ) ) return $list;
+	if ( null === $list ) { $busy = true; $sp = new WP_Sitemaps_Posts(); $list = $sp->get_url_list( $page, $type ); $busy = false; }
+	if ( ! is_array( $list ) ) return $list;
+	$add = array( '/studio-calculator/' );
+	if ( ! function_exists( 'ss_gh_live' ) || ss_gh_live() ) { $add[] = '/en/get-heard/'; $add[] = '/en/why-solid-sound/'; }
+	$have = wp_list_pluck( $list, 'loc' );
+	$home = untrailingslashit( get_option( 'home' ) ); /* not home_url(): Polylang may add a language */
+	foreach ( $add as $p ) { $u = $home . $p; if ( ! in_array( $u, $have, true ) ) $list[] = array( 'loc' => $u ); }
+	return $list;
+}, 20, 3 );
+
 /* 25.11 SEO audit: language copies of products (/de/product/pitch/ … — same post, language prefix, see ss_add_prefix in custom.php)
    were not in the sitemap (51 addresses). Add them next to the English address. Off: option ss_seo_sitemap_lang_off. */
 add_filter( 'wp_sitemaps_posts_pre_url_list', function ( $list, $type, $page ) {
