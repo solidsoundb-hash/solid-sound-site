@@ -1,5 +1,5 @@
 {
- "date": "2026-12-15",
+ "date": "2026-12-23",
  "sources": [
   {
    "name": "Scraps Audio",
@@ -407,6 +407,20 @@
     "total": null,
     "items": [
      {
+      "title": "Fix My Track",
+      "url": "https://blackoctopus-sound.com/fix-my-track/",
+      "date": "2026-12-17",
+      "words": 1259,
+      "h2": 0,
+      "img": 1,
+      "audio": 0,
+      "video": 0,
+      "lists": 29,
+      "src": "Black Octopus",
+      "fmt": "интервью / артист",
+      "top": []
+     },
+     {
       "title": "Black Friday Ambient Week! 10 packs for $15!",
       "url": "https://blackoctopus-sound.com/black-friday-ambient-week-10-packs-for-15/",
       "date": "2026-11-16",
@@ -416,6 +430,20 @@
       "audio": 0,
       "video": 0,
       "lists": 0,
+      "src": "Black Octopus",
+      "fmt": "новости/релиз/реклама",
+      "top": []
+     },
+     {
+      "title": "The WINNER of the Sequential Fourm is announced!",
+      "url": "https://blackoctopus-sound.com/win-a-sequential-fourm-this-black-friday-at-black-octopus-sound/",
+      "date": "2026-11-02",
+      "words": 470,
+      "h2": 1,
+      "img": 0,
+      "audio": 0,
+      "video": 0,
+      "lists": 13,
       "src": "Black Octopus",
       "fmt": "новости/релиз/реклама",
       "top": []
@@ -488,34 +516,6 @@
       "lists": 0,
       "src": "Black Octopus",
       "fmt": "интервью / артист",
-      "top": []
-     },
-     {
-      "title": "AK",
-      "url": "https://blackoctopus-sound.com/ak-2/",
-      "date": "2026-02-23",
-      "words": 47,
-      "h2": 2,
-      "img": 5,
-      "audio": 0,
-      "video": 0,
-      "lists": 0,
-      "src": "Black Octopus",
-      "fmt": "интервью / артист",
-      "top": []
-     },
-     {
-      "title": "Misch/Aruku",
-      "url": "https://blackoctopus-sound.com/misch-aruku/",
-      "date": "2026-02-23",
-      "words": 63,
-      "h2": 0,
-      "img": 2,
-      "audio": 0,
-      "video": 0,
-      "lists": 0,
-      "src": "Black Octopus",
-      "fmt": "другое",
       "top": []
      }
     ]
@@ -668,125 +668,8 @@
    "name": "Sample Tools by Cr2",
    "kind": "shop",
    "blog": {
-    "total": null,
-    "items": [
-     {
-      "title": "8 Tips To Improve Your Music Production Skills",
-      "url": "https://sampletoolsbycr2.com/8-tips-to-improve-your-music-production-skills/",
-      "date": "2021-09-23",
-      "words": 812,
-      "h2": 7,
-      "img": 0,
-      "audio": 0,
-      "video": 0,
-      "lists": 0,
-      "src": "Sample Tools by Cr2",
-      "fmt": "«N ошибок / советов»",
-      "top": []
-     },
-     {
-      "title": "Ways To Stay Creative During Lockdown",
-      "url": "https://sampletoolsbycr2.com/ways-to-stay-creative-during-lockdown/",
-      "date": "2021-07-02",
-      "words": 754,
-      "h2": 0,
-      "img": 0,
-      "audio": 0,
-      "video": 0,
-      "lists": 0,
-      "src": "Sample Tools by Cr2",
-      "fmt": "другое",
-      "top": []
-     },
-     {
-      "title": "How To Make Your Productions Sound Vintage",
-      "url": "https://sampletoolsbycr2.com/how-to-make-your-productions-sound-vintage/",
-      "date": "2021-06-21",
-      "words": 434,
-      "h2": 0,
-      "img": 0,
-      "audio": 0,
-      "video": 0,
-      "lists": 0,
-      "src": "Sample Tools by Cr2",
-      "fmt": "гайд / how-to",
-      "top": []
-     },
-     {
-      "title": "Workflow Tips you NEED to start using!",
-      "url": "https://sampletoolsbycr2.com/workflow-tips-you-need-to-start-using/",
-      "date": "2021-02-17",
-      "words": 962,
-      "h2": 0,
-      "img": 0,
-      "audio": 0,
-      "video": 0,
-      "lists": 1,
-      "src": "Sample Tools by Cr2",
-      "fmt": "«N ошибок / советов»",
-      "top": [
-       "daw"
-      ]
-     },
-     {
-      "title": "ST2 In Session No. 2: TAIKI NULIGHT",
-      "url": "https://sampletoolsbycr2.com/st2-in-session-no-2-taiki-nulight/",
-      "date": "2020-11-20",
-      "words": 1318,
-      "h2": 0,
-      "img": 3,
-      "audio": 0,
-      "video": 0,
-      "lists": 0,
-      "src": "Sample Tools by Cr2",
-      "fmt": "другое",
-      "top": []
-     },
-     {
-      "title": "How Has COVID-19 Changed The Way We Consume Music And How Can Music Producers Adapt?",
-      "url": "https://sampletoolsbycr2.com/how-has-covid-19-changed-the-way-we-consume-music-and-how-can-music-producers-adapt/",
-      "date": "2020-11-13",
-      "words": 1817,
-      "h2": 0,
-      "img": 1,
-      "audio": 0,
-      "video": 0,
-      "lists": 5,
-      "src": "Sample Tools by Cr2",
-      "fmt": "другое",
-      "top": []
-     },
-     {
-      "title": "5 USEFUL SERUM TRICKS YOU DIDN’T KNOW ABOUT",
-      "url": "https://sampletoolsbycr2.com/5-useful-serum-tricks-you-didnt-know-about/",
-      "date": "2020-10-16",
-      "words": 1273,
-      "h2": 0,
-      "img": 5,
-      "audio": 0,
-      "video": 0,
-      "lists": 0,
-      "src": "Sample Tools by Cr2",
-      "fmt": "«N ошибок / советов»",
-      "top": [
-       "synth"
-      ]
-     },
-     {
-      "title": "5 Essential Mixing Tips to Improve Your Mixdowns",
-      "url": "https://sampletoolsbycr2.com/5-essential-mixing-tips-to-improve-your-mixdowns/",
-      "date": "2020-10-09",
-      "words": 1501,
-      "h2": 0,
-      "img": 1,
-      "audio": 0,
-      "video": 0,
-      "lists": 4,
-      "src": "Sample Tools by Cr2",
-      "fmt": "«N ошибок / советов»",
-      "top": []
-     }
-    ]
+    "error": "нет WordPress-блога (400)",
+    "items": []
    },
    "youtube": {
     "error": "ждёт ключ YOUTUBE_KEY (бесплатный, YouTube Data API; robots.txt YouTube закрывает ленты)",
@@ -799,6 +682,48 @@
    "blog": {
     "total": null,
     "items": [
+     {
+      "title": "u-he Tyrell Pro Enters Public Beta",
+      "url": "https://www.attackmagazine.com/news/u-he-tyrell-pro-enters-public-beta/",
+      "date": "2026-12-17",
+      "words": 733,
+      "h2": 5,
+      "img": 14,
+      "audio": 0,
+      "video": 1,
+      "lists": 6,
+      "src": "Attack Magazine",
+      "fmt": "другое",
+      "top": []
+     },
+     {
+      "title": "The Best Gear Of 2026",
+      "url": "https://www.attackmagazine.com/reviews/the-best/the-best-gear-of-2026/",
+      "date": "2026-12-17",
+      "words": 2239,
+      "h2": 12,
+      "img": 24,
+      "audio": 0,
+      "video": 0,
+      "lists": 0,
+      "src": "Attack Magazine",
+      "fmt": "подборка / обзор",
+      "top": []
+     },
+     {
+      "title": "Anabel Arroyo Announces 2027 Tour Dates Across Europe & Asia",
+      "url": "https://www.attackmagazine.com/news/anabel-arroyo-announces-2027-tour-dates-across-europe-asia/",
+      "date": "2026-12-16",
+      "words": 630,
+      "h2": 2,
+      "img": 14,
+      "audio": 0,
+      "video": 1,
+      "lists": 19,
+      "src": "Attack Magazine",
+      "fmt": "новости/релиз/реклама",
+      "top": []
+     },
      {
       "title": "Bassline-Ready House Organ Using Diva",
       "url": "https://www.attackmagazine.com/technique/synth-secrets/bassline-ready-house-organ-using-diva/",
@@ -831,7 +756,7 @@
       "title": "Win An Erica Synths Razornator",
       "url": "https://www.attackmagazine.com/features/quizzes/win-an-erica-synths-razornator/",
       "date": "2026-12-09",
-      "words": 1222,
+      "words": 1252,
       "h2": 2,
       "img": 17,
       "audio": 0,
@@ -871,50 +796,6 @@
       "fmt": "другое",
       "top": [
        "arrange"
-      ]
-     },
-     {
-      "title": "Jean-Michel Jarre’s Machines: A History Of Electronic Music Told Through His Instruments",
-      "url": "https://www.attackmagazine.com/news/jean-michel-jarre-machines-history-of-electronic-music-book/",
-      "date": "2026-12-07",
-      "words": 623,
-      "h2": 4,
-      "img": 15,
-      "audio": 0,
-      "video": 0,
-      "lists": 4,
-      "src": "Attack Magazine",
-      "fmt": "другое",
-      "top": []
-     },
-     {
-      "title": "Max For Live Vs The Extensions SDK: What’s The Difference?",
-      "url": "https://www.attackmagazine.com/technique/tutorials/max-for-live-vs-the-extensions-sdk-whats-the-difference/",
-      "date": "2026-12-07",
-      "words": 1506,
-      "h2": 8,
-      "img": 12,
-      "audio": 0,
-      "video": 0,
-      "lists": 0,
-      "src": "Attack Magazine",
-      "fmt": "до / после",
-      "top": []
-     },
-     {
-      "title": "Ten of the Best Drum Machine Firmware Mods",
-      "url": "https://www.attackmagazine.com/reviews/the-best/ten-of-the-best-drum-machine-firmware-mods/",
-      "date": "2026-12-03",
-      "words": 1818,
-      "h2": 12,
-      "img": 24,
-      "audio": 0,
-      "video": 10,
-      "lists": 0,
-      "src": "Attack Magazine",
-      "fmt": "подборка / обзор",
-      "top": [
-       "drums"
       ]
      }
     ]
