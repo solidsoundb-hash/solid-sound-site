@@ -1,17 +1,17 @@
-# Site check 2026-12-21T05:27:39.110Z
+# Site check 2026-12-23T06:08:06.226Z
 
 ## guest · phone
-- /en/ → HTTP 200 · inline 288 KB · player files · [guest_phone_en.jpg](guest_phone_en.jpg)
+- /en/ → HTTP 200 · inline 276 KB · player files · [guest_phone_en.jpg](guest_phone_en.jpg)
 - /en/my-account/ → HTTP 200 · ⚠ 1 console errors · inline 148 KB · player files · [guest_phone_en_my_account.jpg](guest_phone_en_my_account.jpg)
     - console: [GSI_LOGGER]: FedCM get() rejects with TypeError: Failed to execute 'get' on 'CredentialsContainer': Failed to read the 'identity' property from 'CredentialRequestOptions': Failed to read the 'mode' p
-- /product/infinity/ → HTTP 200 · inline 167 KB · player files · [guest_phone_product_infinity.jpg](guest_phone_product_infinity.jpg)
-- /en/all-products/ → HTTP 200 · inline 145 KB · player files · [guest_phone_en_all_products.jpg](guest_phone_en_all_products.jpg)
+- /product/infinity/ → HTTP 200 · inline 166 KB · player files · [guest_phone_product_infinity.jpg](guest_phone_product_infinity.jpg)
+- /en/all-products/ → HTTP 200 · inline 144 KB · player files · [guest_phone_en_all_products.jpg](guest_phone_en_all_products.jpg)
 - /en/vendor-register/ → HTTP 200 · inline 189 KB · player files · [guest_phone_en_vendor_register.jpg](guest_phone_en_vendor_register.jpg)
 - /sell/ → HTTP 200 · inline 189 KB · player files · [guest_phone_sell.jpg](guest_phone_sell.jpg)
 - /en/?page_id=2665&preview=true → HTTP 200 · ❌ preview: guest not sent to login · ⚠ 1 console errors · inline 149 KB · player files · [guest_phone_en_page_id_2665_preview_true.jpg](guest_phone_en_page_id_2665_preview_true.jpg)
     - console: [GSI_LOGGER]: FedCM get() rejects with TypeError: Failed to execute 'get' on 'CredentialsContainer': Failed to read the 'identity' property from 'CredentialRequestOptions': Failed to read the 'mode' p
 ## guest · desktop
-- /en/ → HTTP 200 · inline 277 KB · player files · [guest_desktop_en.jpg](guest_desktop_en.jpg)
+- /en/ → HTTP 200 · inline 276 KB · player files · [guest_desktop_en.jpg](guest_desktop_en.jpg)
 - /en/my-account/ → HTTP 200 · ⚠ 1 console errors · inline 148 KB · player files · [guest_desktop_en_my_account.jpg](guest_desktop_en_my_account.jpg)
     - console: [GSI_LOGGER]: FedCM get() rejects with TypeError: Failed to execute 'get' on 'CredentialsContainer': Failed to read the 'identity' property from 'CredentialRequestOptions': Failed to read the 'mode' p
 - /product/infinity/ → HTTP 200 · inline 166 KB · player files · [guest_desktop_product_infinity.jpg](guest_desktop_product_infinity.jpg)
