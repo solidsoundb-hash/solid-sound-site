@@ -1,0 +1,13 @@
+{
+  "name": "Solid Sound",
+  "short_name": "Solid Sound",
+  "start_url": "/en/",
+  "display": "browser",
+  "background_color": "#0b1430",
+  "theme_color": "#0b1430",
+  "icons": [
+    { "src": "/wp-content/uploads/ss-icon/pwa-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/wp-content/uploads/ss-icon/pwa-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/wp-content/uploads/ss-icon/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

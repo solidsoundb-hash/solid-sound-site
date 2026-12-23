@@ -13,3 +13,6 @@
 Пересобрать: `node gen.js`, макет: `node shot.js`.
 
 Для выкладки (Разработчик): Site Icon WordPress = `site-icon-512.png`; в `<head>` — `favicon.ico`, `apple-touch-icon` 180, `manifest.webmanifest` с 192/512 и `maskable-512` (`"purpose":"maskable"`), `theme_color` = цвет фона варианта.
+
+## Решение
+23.12.2026 владелец: **вариант A** (оранжевый SD на тёмно-синем #0b1430). Файлы: `a/`, черновик manifest — `a/manifest.webmanifest` (пути /wp-content/uploads/ss-icon/ — поправить под место заливки).
