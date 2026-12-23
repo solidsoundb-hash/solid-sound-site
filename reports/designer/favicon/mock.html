@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Site icon mock</title>
+<style>body{margin:0;padding:20px;background:#fff;font:14px system-ui;color:#111}h2{font:800 18px system-ui;margin:18px 0 8px}
+.grid{display:grid;grid-template-columns:160px repeat(4,1fr);gap:10px;align-items:center}.grid>b{font-size:13px}
+.tabs{display:flex;flex-direction:column;gap:6px}.tab{display:flex;align-items:center;gap:8px;height:34px;padding:0 12px;border-radius:8px 8px 0 0;width:220px;font:13px system-ui}
+.tab.l{background:#f1f3f4;color:#202124}.tab.d{background:#35363a;color:#e8eaed}.tab img{width:16px;height:16px;image-rendering:auto}
+.home{border-radius:22px;padding:18px 14px;display:grid;grid-template-columns:repeat(4,60px);gap:16px 14px;width:max-content}
+.home.l{background:linear-gradient(160deg,#cfe3ff,#f6e6ff)}.home.d{background:linear-gradient(160deg,#101827,#2a1036)}
+.app{display:flex;flex-direction:column;align-items:center;gap:4px;font:11px system-ui}.home.d .app{color:#fff}
+.app img,.app i{width:60px;height:60px;border-radius:14px;display:block}.app i{background:#9aa3b2}.app.sd img.mask{border-radius:50%}
+.big{display:flex;gap:10px;align-items:end}.big img{display:block}</style></head><body>
+<div class="grid" id="g"></div>
+<script>
+const V=[['before','Сейчас'],['a','A — тёмно-синий'],['b','B — чёрный'],['c','C — оранжевый']];
+const src=(v,n)=>v==='before'?'before-xfav.png':v+'/'+n+'.png';
+let h='<b></b>'+V.map(v=>'<b>'+v[1]+'</b>').join('');
+h+='<b>Вкладка, светлая и тёмная (16 px)</b>'+V.map(([v])=>`<div class="tabs"><div class="tab l"><img src="${src(v,'32')}">Solid Sound — Ableton templ…</div><div class="tab d"><img src="${src(v,'32')}">Solid Sound — Ableton templ…</div></div>`).join('');
+h+='<b>Вблизи: 16 · 32 · 48 px</b>'+V.map(([v])=>`<div class="big"><img src="${src(v,'16')}" style="width:16px"><img src="${src(v,'32')}" style="width:32px"><img src="${src(v,'48')}" style="width:48px"></div>`).join('');
+const home=(v,cls,mask)=>`<div class="home ${cls}">${['Mail','Maps','Music','Photos'].map(n=>`<div class="app"><i></i>${n}</div>`).join('')}<div class="app sd"><img class="${mask?'mask':''}" src="${src(v,mask?'maskable-512':'apple-180')}">Solid Sound</div>${['Notes','Clock','Files'].map(n=>`<div class="app"><i></i>${n}</div>`).join('')}</div>`;
+h+='<b>Ярлык iPhone (светлые обои)</b>'+V.map(([v])=>home(v,'l')).join('');
+h+='<b>Ярлык Android, круглая маска (тёмные обои)</b>'+V.map(([v])=>home(v,'d',1)).join('');
+document.getElementById('g').innerHTML=h;
+</script></body></html>
