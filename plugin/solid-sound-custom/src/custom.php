@@ -6362,7 +6362,7 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
 var played={};function wrapSSP(){var S=window.SSP;if(!S||!S.play||S.__ssga)return!!(S&&S.__ssga);var o=S.play;S.play=function(t){try{var k=t&&(t.pid||t.src);if(k&&!played[k]){played[k]=1;ev('play_demo',{item_id:t.pid?String(t.pid):'',item_name:t.t||'',content_type:'audio_preview',place:window.ssPlace||''});/* 16.12 place: btn-analytics.php */px('PlayDemo',{content_ids:t.pid?[String(t.pid)]:[],content_name:t.t||''},1)}}catch(e){}return o.apply(this,arguments)};S.__ssga=1;return true}
 if(!wrapSSP()){var mo=null,chk=function(){if(wrapSSP()){if(mo)mo.disconnect();mo=null}};if(window.MutationObserver){mo=new MutationObserver(chk);mo.observe(document.documentElement,{childList:true,subtree:true})}document.addEventListener('DOMContentLoaded',chk);addEventListener('load',chk)}/* 09.12: MutationObserver until the player is wrapped, then disconnect — no interval timer */
 /* add to cart: AJAX buttons + single product form */
-document.addEventListener('DOMContentLoaded',function(){if(window.jQuery)jQuery(document.body).on('added_to_cart',function(e,f,h,b){var id=b&&b.data?String(b.data('product_id')||''):'';ev('add_to_cart',{currency:CUR,items:[{item_id:id}]})});
+document.addEventListener('DOMContentLoaded',function(){if(window.jQuery)jQuery(document.body).on('added_to_cart',function(e,f,h,b){var id=b&&b.data?String(b.data('product_id')||''):'',nm=b&&b.attr?String(b.attr('aria-label')||'').replace(/^Add\s+[“"]?|[”"]?\s+to your cart.*$/g,''):'';ev('add_to_cart',{currency:CUR,items:[{item_id:id,item_name:nm}]})});/* 23.12: item_name too — the GA4 funnel «by product» saw catalog adds as (not set) */
 document.querySelectorAll('form.cart').forEach(function(f){f.addEventListener('submit',function(){ev('add_to_cart',{currency:CUR,value:VI?VI.price:undefined,items:VI?[VI]:[]})})});
 if(document.body.classList.contains('woocommerce-checkout')&&!document.body.classList.contains('woocommerce-order-received'))ev('begin_checkout',{currency:CUR})});
 /* leads: site chat / free feedback form */
@@ -7112,6 +7112,7 @@ require_once __DIR__ . '/modules/demo-level.php'; /* 16.12 owner: every demo pla
 require_once __DIR__ . '/modules/track-master.php'; /* 23.12 owner «ок»: sold file peak −1 dBTP + demo at its loudness, switched once after the robot (track-master.yml), undo ss_master_undo=<pid> */
 require_once __DIR__ . '/modules/demo-norm.php'; /* 18.12 owner «да»: the 9 old demos switch to their −9 LUFS files once (robot demo-norm.yml) */
 require_once __DIR__ . '/modules/user-audit.php'; /* 18.12 «Задачи»: read-only count of the 2 472 accounts, once → option ss_user_audit */
+require_once __DIR__ . '/modules/mail-utm.php'; /* 23.12 marketing plan p.1: UTM on site links in the site's e-mails to people (not admin, not key/one-time links) */
 require_once __DIR__ . '/modules/btn-analytics.php'; /* 16.12 owner: key button clicks → GA4 (with consent only) */
 require_once __DIR__ . '/modules/artists-mgr.php'; /* 16.12 owner: closed artists page for managers (Get heard + consent) */
 require_once __DIR__ . '/modules/wpsc-secret.php'; /* 22.11 owner: new WP Super Cache secret (old one leaked to the public repo), once */
