@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Site icon v2</title>
+<style>body{margin:0;padding:20px;background:#fff;font:14px system-ui;color:#111}
+.row{display:flex;gap:26px;align-items:flex-start;margin:0 0 18px}.row>b{width:150px;font-size:13px;flex:none}
+.tabs{display:flex;flex-direction:column;gap:6px}.tab{display:flex;align-items:center;gap:8px;height:34px;padding:0 12px;border-radius:8px 8px 0 0;width:230px;font:13px system-ui}
+.tab.l{background:#f1f3f4;color:#202124}.tab.d{background:#35363a;color:#e8eaed}.tab img{width:16px;height:16px}
+.zoom{display:flex;gap:10px;align-items:end;padding:8px;border-radius:6px}.zoom.l{background:#f1f3f4}.zoom.d{background:#202124}
+.home{border-radius:22px;padding:16px 14px;display:grid;grid-template-columns:repeat(4,60px);gap:14px 12px}.home.l{background:linear-gradient(160deg,#cfe3ff,#f6e6ff)}.home.d{background:linear-gradient(160deg,#101827,#2a1036)}
+.app{display:flex;flex-direction:column;align-items:center;gap:4px;font:11px system-ui}.home.d .app{color:#fff}.app img,.app i{width:60px;height:60px;border-radius:14px;display:block}.app i{background:#9aa3b2}.app img.c{border-radius:50%}
+h3{margin:4px 0 8px;font:800 15px system-ui}.col{display:flex;flex-direction:column;gap:8px}</style></head><body>
+<div class="row"><b>Вкладка браузера<br>светлая / тёмная</b>
+ <div class="col"><h3>Сейчас (40×40, мутная)</h3><div class="tabs"><div class="tab l"><img src="before-xfav.png">Solid Sound — Ableton templ…</div><div class="tab d"><img src="before-xfav.png">Solid Sound — Ableton templ…</div></div></div>
+ <div class="col"><h3>Новая (тот же золотой, чётко)</h3><div class="tabs"><div class="tab l"><img src="tab/32.png">Solid Sound — Ableton templ…</div><div class="tab d"><img src="tab/32.png">Solid Sound — Ableton templ…</div></div></div></div>
+<div class="row"><b>Вблизи 16 · 32 · 48</b>
+ <div class="col"><h3>Сейчас</h3><div class="zoom l"><img src="before-xfav.png" width="16"><img src="before-xfav.png" width="32"><img src="before-xfav.png" width="48"></div><div class="zoom d"><img src="before-xfav.png" width="16"><img src="before-xfav.png" width="32"><img src="before-xfav.png" width="48"></div></div>
+ <div class="col"><h3>Новая</h3><div class="zoom l"><img src="tab/16.png" width="16"><img src="tab/32.png" width="32"><img src="tab/48.png" width="48"></div><div class="zoom d"><img src="tab/16.png" width="16"><img src="tab/32.png" width="32"><img src="tab/48.png" width="48"></div></div></div>
+<div id="tiles"></div>
+<script>
+const V=[['before','Сейчас'],['t1','1 — белый'],['t2','2 — мягкий светлый'],['t3','3 — тёмный']];
+const home=(v,cls,android)=>{const s=v==='before'?'before-xfav.png':v+'/'+(android?'android-circle-192':'apple-180')+'.png';
+ return `<div class="home ${cls}">${['Mail','Maps','Music','Photos'].map(n=>`<div class="app"><i></i>${n}</div>`).join('')}<div class="app"><img class="${android?'c':''}" src="${s}" style="${v==='before'&&android?'background:#e8e8e8;border-radius:50%;padding:12px;box-sizing:border-box':''}">Solid Sound</div>${['Notes','Clock','Files'].map(n=>`<div class="app"><i></i>${n}</div>`).join('')}</div>`};
+let h='';[['Ярлык iPhone (светлые обои)','l',0],['Ярлык Android, круг (тёмные обои)','d',1]].forEach(([t,c,a])=>{h+=`<div class="row"><b>${t}</b>${V.map(([v,n])=>`<div class="col"><h3>${n}</h3>${home(v,c,a)}</div>`).join('')}</div>`});
+document.getElementById('tiles').innerHTML=h;
+</script></body></html>
