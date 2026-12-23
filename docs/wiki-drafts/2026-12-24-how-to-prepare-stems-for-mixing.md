@@ -77,6 +77,8 @@ Add a bounce of your rough mix. It shows the engineer the balance and the feelin
 5. Turn **Normalize** off.
 6. Check that nothing is on the master channel, then export.
 
+Want to practise first? Open a finished project like our [Kratos Ableton template](https://solid-sound.net/product/kratos/) and export its tracks with these settings.
+
 ## Common mistakes
 
 - **Stems that start at different points.** The engineer has to line them up by ear.
