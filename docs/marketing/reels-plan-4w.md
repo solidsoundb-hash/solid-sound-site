@@ -28,7 +28,7 @@
 **1. «Which one is louder on Spotify?» (A, ср нед. 1, ~20 с)**
 Один и тот же дроп звучит дважды: «A» и «B». Текст сверху: «Which one hits harder on Spotify?». Зритель выбирает. Затем ответ: громкий −8 LUFS Spotify приглушает до −14, и он звучит плоско; −14 сохраняет удар. Финал: «Louder ≠ better. Free mix feedback → link in bio». Ведёт на бесплатный разбор трека.
 
-**2. «Techno rumble in 30 seconds» (B, пн нед. 2, ~30 с)**
+**2. «Techno rumble kick in Ableton in 30 seconds» (B, пн нед. 2, ~30 с; название — запрос, SEO 24.12)**
 Экран Ableton, пустой проект, только кик. За 30 секунд, по шагам с таймером в углу: ревер на посыл → EQ режет всё выше 150 Гц → сайдчейн от кика → насыщение. Каждый шаг слышно. Финал: тот же кик с гулом, «Full project free → link in bio». Опора — статья вики про rumble (пост 2648) и шаблон Kratos.
 
 **3. «Why your drop feels weak — 3 mistakes» (C, пт нед. 2, ~25 с)**

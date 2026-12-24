@@ -32,11 +32,13 @@ https://solid-sound.net/en/free/?utm_source=<kvr|discord|abletonforum>&utm_mediu
 |---|---|
 | 1 | Канал владельца: переименовать старые видео Kratos/Protos («www.wemakedancemusic.com» в названии → «Solid Sound», owner-tasks) — иначе трафик уходит чужому сайту |
 | 2 | Ролики — из `docs/marketing/reels-plan-4w.md` (пн/ср/пт 8:00 Париж); один и тот же ролик — в Shorts, Instagram Reels, TikTok |
-| 3 | Название Shorts = вопрос (SEO): «Why is my techno quieter on Spotify? #shorts», «Techno rumble in 30 seconds (Ableton stock)» |
-| 4 | Описание: 1 строка пользы + ссылка `https://solid-sound.net/en/free/?utm_source=youtube&utm_medium=social&utm_campaign=shorts&utm_content=<ролик>` |
+| 3 | Название Shorts = запрос (SEO, 24.12): «How loud should a techno master be? (LUFS) #shorts», «Techno rumble kick in Ableton in 30 seconds #shorts», «Mixing vs mastering — which one do you need? #shorts», «Why is my techno quieter on Spotify? #shorts» |
+| 4 | Описание: 1 строка пользы + **первая ссылка — на статью вики по теме** (LUFS → `/en/wiki/how-loud-should-techno-master-be/`, rumble → `/en/wiki/techno-rumble-kick-ableton/`, mixing vs mastering → `/en/wiki/mixing-vs-mastering/`), вторая — `/en/free/`; обе с `?utm_source=youtube&utm_medium=social&utm_campaign=shorts&utm_content=<ролик>` (совет SEO: Google и ИИ связывают видео со страницей) |
 | 5 | Закреплённый комментарий: «Free 16-bar project from this video → link in description» |
 | 6 | Под каждым длинным видео шаблона (Kratos, Protos, Intricate…) — ссылка на товар с меткой в первой строке описания |
 Наши треки в роликах — только из наших шаблонов (права наши), чужую музыку не ставим.
+
+**Первые 3 Shorts (SEO, 24.12):** LUFS · rumble-кик · mixing vs mastering — у всех уже есть живая статья.
 
 ## 4. Связь с SEO и Копирайтером
 - SEO: каждая статья вики → 1 Shorts по той же теме (название = запрос), ссылка из описания на статью.
