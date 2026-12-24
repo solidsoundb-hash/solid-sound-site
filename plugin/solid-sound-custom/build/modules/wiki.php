@@ -256,7 +256,7 @@ function ss_wiki_auto_html( $html ) {
 		usort( $items, function ( $a, $b ) { return ( $a['st'] && $b['st'] ) ? $a['st'] - $b['st'] : 0; } );
 		$cards = '';
 		foreach ( $items as $it ) {
-			$cards .= '<a class="card wc t-' . $k . '" href="' . esc_url( $it['u'] ) . '" data-step="' . (int) $it['st'] . '"><span class="wcv"><span class="wi">' . ss_wiki_icon( $it['i'] ) . '</span></span><b>' . esc_html( $it['t'] ) . ( $it['new'] ? ' <em class="wn">' . ss_wiki_t( 'New' ) . '</em>' : '' ) . '</b>'
+			$cards .= '<a class="card wc t-' . $k . '" href="' . esc_url( $it['u'] ) . '" data-step="' . (int) $it['st'] . '"><span class="wcv"><span class="wi">' . ss_wiki_icon( 'dot' === $it['i'] && isset( ss_wiki_topics()[ $k ] ) ? ss_wiki_topics()[ $k ][1] : $it['i'] ) /* 24.12: no bare dot — topic icon */ . '</span></span><b>' . esc_html( $it['t'] ) . ( $it['new'] ? ' <em class="wn">' . ss_wiki_t( 'New' ) . '</em>' : '' ) . '</b>'
 				. ( $it['s'] ? '<span class="ws">' . esc_html( $it['s'] ) . '</span>' : '' ) . '<span class="wm">' . (int) $it['m'] . ' ' . ss_wiki_t( 'min' ) . '</span></a>'; /* 22.12 mock: «N min», no «Read →» */
 		}
 		$nav .= '<a href="#' . $k . '">' . esc_html( $t[0] ) . '</a>';
@@ -300,7 +300,7 @@ function ss_wiki_index( $html ) {
 		$n = 0;
 		foreach ( ss_wiki_auto( (int) get_queried_object_id() ) as $k => $items ) foreach ( $items as $it ) {
 			if ( empty( $it['new'] ) || $n >= 4 ) continue; $n++;
-			$new .= '<a class="wnw t-' . $k . '" href="' . esc_url( $it['u'] ) . '"><span class="wi">' . ss_wiki_icon( $it['i'] ) . '</span><span><b>' . esc_html( $it['t'] ) . '</b><em>' . (int) $it['m'] . ' ' . ss_wiki_t( 'min read' ) . '</em></span></a>';
+			$new .= '<a class="wnw t-' . $k . '" href="' . esc_url( $it['u'] ) . '"><span class="wi">' . ss_wiki_icon( 'dot' === $it['i'] && isset( ss_wiki_topics()[ $k ] ) ? ss_wiki_topics()[ $k ][1] : $it['i'] ) /* 24.12: no bare dot — topic icon */ . '</span><span><b>' . esc_html( $it['t'] ) . '</b><em>' . (int) $it['m'] . ' ' . ss_wiki_t( 'min read' ) . '</em></span></a>';
 		}
 	}
 	$path = '<div class="wsrch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'
@@ -363,6 +363,38 @@ function ss_wiki_index( $html ) {
 		. '.ssw div.grid .card .ws{grid-column:2;grid-row:2;display:block!important;-webkit-line-clamp:unset;overflow:visible;color:#93a0b4!important;font-size:14.5px!important;line-height:1.5}'
 		. '.ssw .wc .wm{grid-column:3;grid-row:1;margin:0!important;color:#93a0b4!important;font-weight:400!important;font-size:13px!important;white-space:nowrap}'
 		. '@media(max-width:640px){.ssw div.grid .card.wc{grid-template-columns:32px minmax(0,1fr);padding:12px!important;column-gap:10px}.ssw .wc .wi{width:32px!important;height:32px!important;grid-row:1/4}.ssw .wc>b{font-size:16px}.ssw .wc .wm{grid-column:2;grid-row:3}}</style>';
+	/* 24.12 Designer (owner, iPhone screenshot: «значками, адаптируй, липкое содержание, по приоритетам»): topic tabs = icon + short name
+	   in one scrolling row (full name stays in title/aria-label); «Start here» = its own line with a flag icon, steps full width; cards: icon
+	   top-left, one-line description, clock before the minutes. CSS only + markup of the tabs, no requests. Off: ?ss_wiki_d2=0 */
+	if ( ! ( isset( $_GET['ss_wiki_d2'] ) && '0' === $_GET['ss_wiki_d2'] ) ) {
+		$short = array( 'producers' => array( 'sliders', 'Ableton' ), 'mixing' => array( 'wave', 'Mixing' ), 'recording' => array( 'mic', 'Recording' ), 'promotion' => array( 'flag', 'Promotion & DJ' ) );
+		$html = preg_replace_callback( '#(<nav class="toc"[^>]*>)(.*?)(</nav>)#s', function ( $m ) use ( $short ) {
+			return $m[1] . preg_replace_callback( '#<a([^>]*href="[^"]*\#(producers|mixing|recording|promotion)"[^>]*)>(.*?)</a>#s', function ( $a ) use ( $short ) {
+				$full = trim( wp_strip_all_tags( $a[3] ) ); $sh = $short[ $a[2] ];
+				return '<a' . $a[1] . ' title="' . esc_attr( $full ) . '" aria-label="' . esc_attr( $full ) . '"><span class="ti">' . ss_wiki_icon( $sh[0] ) . '</span>' . esc_html( ss_wiki_t( $sh[1] ) ) . '</a>';
+			}, $m[2] ) . $m[3];
+		}, $html, 1 );
+		$html = str_replace( '<b class="wp-t">', '<b class="wp-t"><span class="ti">' . ss_wiki_icon( 'flag' ) . '</span>', $html );
+		$css .= '<style id="ss-wiki-d2">'
+			. '.ssw>nav.toc{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.ssw>nav.toc::-webkit-scrollbar{display:none}'
+			. '.ssw>nav.toc a{display:inline-flex!important;align-items:center;gap:7px;white-space:nowrap;height:38px;padding:0 13px!important;border-radius:6px!important}'
+			. '.ssw .ti{display:inline-flex;width:18px;height:18px;flex:none}.ssw .ti svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}'
+			. '.ssw>nav.toc a .ti{color:#F59E0B}.ssw>nav.toc a.on .ti{color:#090E17}'
+			/* «Start here»: label line + steps full width (4 on PC, 2 per row on phones) */
+			. '.ssw .wpath{display:block!important;margin:14px 0 6px!important;overflow:visible!important}'
+			. '.ssw .wpath .wp-t{display:flex!important;align-items:center;gap:8px;margin:0 0 8px!important;font:700 15px "Exo 2",Roboto,sans-serif!important;color:#e6eaf1!important}.ssw .wpath .wp-t .ti{color:#F59E0B}'
+			. '.ssw .wpath .wp-s{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px!important;overflow:visible!important}'
+			. '.ssw .wpath .st{height:auto!important;min-height:44px;padding:8px 10px!important;width:auto!important}.ssw .wpath .sx{white-space:normal;line-height:1.25}'
+			. '@media(max-width:767px){.ssw .wpath .wp-s{grid-template-columns:1fr 1fr!important;display:grid!important}.ssw .wpath .st{flex:none!important}}'
+			/* cards: icon pinned top-left, one-line description, clock icon before minutes */
+			. '.ssw .wc .wi{align-self:start!important;margin:2px 0 0!important}.ssw div.grid .card .ws{white-space:nowrap;overflow:hidden!important;text-overflow:ellipsis}'
+			. '.ssw .wc .wm{display:inline-flex!important;align-items:center;gap:5px}.ssw .wc .wm:before{content:"";width:14px;height:14px;flex:none;background:currentColor;'
+			. '-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%272%27 stroke-linecap=%27round%27%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%279%27/%3E%3Cpath d=%27M12 7v5l3 2%27/%3E%3C/svg%3E") center/contain no-repeat;'
+			. 'mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%272%27 stroke-linecap=%27round%27%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%279%27/%3E%3Cpath d=%27M12 7v5l3 2%27/%3E%3C/svg%3E") center/contain no-repeat}'
+			/* headings: one H2 size for topics */
+			. '.ssw section .sh h2{font:800 22px/1.2 "Exo 2",Roboto,sans-serif!important;margin:0!important}@media(max-width:640px){.ssw section .sh h2{font-size:19px!important}.ssw section .sh .ic{width:36px;height:36px}}'
+			. '</style>';
+	}
 	/* highlight the current topic: IntersectionObserver + rAF, no timers; no ampersands (wptexturize). 09.12: the menu sticks under the header's BOTTOM edge (admin bar for logged-in people was ignored) */
 	$js = '<script>(function(){function go(){var w=document.querySelector(".ssw"),n=w?w.querySelector(".ssw>nav.toc"):null;if(!n||!window.IntersectionObserver)return;'
 		. 'var H=document.getElementById("ssg"),hb=H?Math.max(0,Math.round(H.getBoundingClientRect().bottom)):0;w.style.setProperty("--ssw-top",hb+"px");'
@@ -491,7 +523,7 @@ function ss_wiki_article_extra( $html ) {
 	$rel = ''; $n = 0;
 	foreach ( $pool as $it ) {
 		if ( $it['u'] === $me || $n >= 3 ) continue; $n++;
-		$rel .= '<a class="wrc" href="' . esc_url( $it['u'] ) . '"><span class="wi">' . ss_wiki_icon( $it['i'] ) . '</span><b>' . esc_html( $it['t'] ) . '</b><span class="wm">' . (int) $it['m'] . ' ' . esc_html( ss_wiki_t( 'min read' ) ) . '</span></a>';
+		$rel .= '<a class="wrc" href="' . esc_url( $it['u'] ) . '"><span class="wi">' . ss_wiki_icon( 'dot' === $it['i'] ? 'book' : $it['i'] ) /* 24.12: no bare dot */ . '</span><b>' . esc_html( $it['t'] ) . '</b><span class="wm">' . (int) $it['m'] . ' ' . esc_html( ss_wiki_t( 'min read' ) ) . '</span></a>';
 	}
 	if ( $rel ) $html = preg_replace( '#</article>#', '<section class="wrel"><h2>' . esc_html( ss_wiki_t( 'Related articles' ) ) . '</h2><div class="wrg">' . $rel . '</div><p class="wall"><a href="' . esc_url( get_permalink( $post->post_parent ) ) . '">' . esc_html( ss_wiki_t( 'All wiki articles →' ) ) . '</a></p></section></article>', $html, 1 );
 	$css = '<style id="ss-wiki-art">'
