@@ -42,6 +42,11 @@ function ss_ico_set() {
 		'master'   => '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/>',                                                 /* mastering (record) */
 		'time'     => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',                                                         /* turnaround */
 		'check'    => '<path d="M20 6L9 17l-5-5"/>',
+		'mic'      => '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3M9 21h6"/>',                     /* studio / custom production */
+		'price'    => '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',                                          /* price / quote */
+		'release'  => '<path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/>',                                                         /* release / send out */
+		'info'     => '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',                                                      /* how it works */
+		'alert'    => '<path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17h.01"/>',                                                          /* what is wrong now */
 	);
 }
 /* meaning → icon name for product specs labels (any language label is mapped in English before translation) */
@@ -66,4 +71,4 @@ add_action( 'wp_footer', function () {
 	foreach ( array_keys( $GLOBALS['ss_ico_used'] ) as $n ) $o .= '<symbol id="ssi-' . $n . '" viewBox="0 0 24 24">' . $set[ $n ] . '</symbol>';
 	echo '<svg width="0" height="0" style="position:absolute" aria-hidden="true">' . $o . '</svg>';
 }, 99 );
-add_action( 'wp_head', function () { echo '<style id="ss-ico">.ssi{flex:none;display:inline-block;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}</style>'; }, 5 );
+add_action( 'wp_head', function () { if ( ! ss_ico_on() ) { echo '<style id="ss-ico">.ssi{display:none!important}</style>'; return; } echo '<style id="ss-ico">.ssi{flex:none;display:inline-block;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}</style>'; }, 5 );
