@@ -119,3 +119,4 @@
 2026-12-24 16:35:02 a31x-phones-tabs-ico-before /en/
 2026-12-24 16:46:19 a31x-phones-tabs-ico-after /en/
 2026-12-24 16:59:35 a31x-phones-tabs-compact-after /en/
+2026-12-24 17:05:58 a31x-phones-tabs-compact-fix /en/
