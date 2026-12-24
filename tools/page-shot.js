@@ -21,6 +21,10 @@ const DEV = [['pc', { viewport: { width: 1366, height: 768 }, userAgent: 'Mozill
 const A31X = /^a31x/.test(label);
 if (A31X) { const ua = DEV[1][1].userAgent; DEV.length = 0;
   DEV.push(['a31', { viewport: { width: 412, height: 780 }, isMobile: true, hasTouch: true, userAgent: ua }], ['a31lite', { viewport: { width: 412, height: 780 }, isMobile: true, hasTouch: true, userAgent: ua, ssv: 'lite' }], ['a31font', { viewport: { width: 412, height: 780 }, isMobile: true, hasTouch: true, userAgent: ua, ssv: 'font' }]); }
+/* 24.12 («Задачи»: проверить на 412×700, 390×844 iPhone, 360×740): label containing «phones» adds those three sizes */
+if (/phones/.test(label)) { const ua = 'Mozilla/5.0 (Linux; Android 12; SM-A315F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Mobile Safari/537.36 SolidSoundQA/1.0';
+  const iua = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1 SolidSoundQA/1.0';
+  DEV.push(['a31s', { viewport: { width: 412, height: 700 }, isMobile: true, hasTouch: true, userAgent: ua }], ['iphone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, userAgent: iua }], ['small', { viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true, userAgent: ua }]); }
 (async () => {
   const b = await chromium.launch({ channel: process.env.PW_CHANNEL || undefined });
   const md = ['# Страницы до/после — ' + label + ' — ' + new Date().toISOString(), '', '| Страница | Где | До действий: вес / запросов | Вес | Запросов | YouTube | Ошибки JS | Снимки |', '|---|---|---|---|---|---|---|---|'];
@@ -56,7 +60,7 @@ if (A31X) { const ua = DEV[1][1].userAgent; DEV.length = 0;
       const scripts = await p.evaluate(() => JSON.stringify([...document.scripts].map(s => s.src ? { src: s.src } : { type: s.type || '', code: s.textContent }))).catch(() => '[]');
       fs.writeFileSync(`${OUT}/${slug}_scripts.json`, scripts);
     }
-    md.push(`| ${p0} | ${dn === 'pc' ? 'ПК 1366' : (A31X ? dn + ' 412×780' : 'A31 412×700')} | ${kb0} КБ / ${n0} | ${Math.max(res, Math.round(kb / 1024))} КБ | ${n} | ${yt} | ${errs.length ? errs.join(' / ') : '—'} | [экран](${slug}.jpg) · [целиком](${slug}_full.jpg) · [тяжёлые](${slug}_top.txt) |`);
+    md.push(`| ${p0} | ${dn === 'pc' ? 'ПК 1366' : ({ a31s: '412×700', iphone: 'iPhone 390×844', small: '360×740' }[dn] || (A31X ? dn + ' 412×780' : 'A31 412×700'))} | ${kb0} КБ / ${n0} | ${Math.max(res, Math.round(kb / 1024))} КБ | ${n} | ${yt} | ${errs.length ? errs.join(' / ') : '—'} | [экран](${slug}.jpg) · [целиком](${slug}_full.jpg) · [тяжёлые](${slug}_top.txt) |`);
     await ctx.close();
   }
   md.push('', '## 👁 ИИ — что заметил на снимках (только новые/изменившиеся, кэш по хэшу)');
