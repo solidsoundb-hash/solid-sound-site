@@ -1,4 +1,4 @@
-# 🛒 Ночная покупка — 2026-12-23 16:52 UTC
+# 🛒 Ночная покупка — 2026-12-24 16:49 UTC
 
 ✅ Путь покупки работает.
 
@@ -8,23 +8,23 @@
 
 | Шаг | Время | Итог |
 |---|---|---|
-| Главная | 4.6 с | ✅  |
-| Каталог | 1.5 с | ✅ первый товар: /product/techno-christmas-synthwave/ |
-| Страница товара | 3.4 с | ✅ Techno Christmas Synthwave – Melodic Techno Royalty-Free Mus |
-| Добавить в корзину | 3.0 с | ✅ товар добавлен за 2.8 с |
-| Корзина | 5.9 с | ✅ товаров: 1, итого €24.00 |
+| Главная | 1.9 с | ✅  |
+| Каталог | 1.0 с | ✅ первый товар: /product/techno-christmas-synthwave/ |
+| Страница товара | 0.7 с | ✅ Techno Christmas Synthwave – Melodic Techno Royalty-Free Mus |
+| Добавить в корзину | 4.0 с | ✅ товар добавлен за 4.0 с ⚠️ медленно (покупатель видит паузу) |
+| Корзина | 6.1 с | ✅ товаров: 1, итого €24.00 |
 | Оформление (форма видна) | 2.4 с | ✅ есть блок оплаты, быстрые кнопки оплаты есть. Саму оплату робот не делает — проходит ли она, видно только по реальному заказу |
 
 **Samsung A31** — ✅ весь путь пройден
 
 | Шаг | Время | Итог |
 |---|---|---|
-| Главная | 2.1 с | ✅  |
-| Каталог | 1.1 с | ✅ первый товар: /product/techno-christmas-synthwave/ |
-| Страница товара | 1.8 с | ✅ Techno Christmas Synthwave – Melodic Techno Royalty-Free Mus |
-| Добавить в корзину | 2.9 с | ✅ товар добавлен за 2.8 с |
-| Корзина | 5.5 с | ✅ товаров: 1, итого €24.00 |
-| Оформление (форма видна) | 2.2 с | ✅ есть блок оплаты, быстрые кнопки оплаты есть. Саму оплату робот не делает — проходит ли она, видно только по реальному заказу |
+| Главная | 1.8 с | ✅  |
+| Каталог | 0.9 с | ✅ первый товар: /product/techno-christmas-synthwave/ |
+| Страница товара | 0.6 с | ✅ Techno Christmas Synthwave – Melodic Techno Royalty-Free Mus |
+| Добавить в корзину | 4.8 с | ✅ товар добавлен за 4.7 с ⚠️ медленно (покупатель видит паузу) |
+| Корзина | 7.2 с | ✅ товаров: 1, итого €24.00 |
+| Оформление (форма видна) | 2.8 с | ✅ есть блок оплаты, быстрые кнопки оплаты есть. Саму оплату робот не делает — проходит ли она, видно только по реальному заказу |
 
 
 ## ↩️ Отмена заказа (2 шага)
@@ -40,7 +40,7 @@
 | Товар | Аудио на странице | Видео YouTube | Итог |
 |---|---|---|---|
 | ✅ Techno Christmas Synthwave | Techno_Christmas_Synthwave-wm-norm.mp3 | — | совпадает |
-| ✅ Time Goes Fast Documentary Piano | Time-Goes-Fast-Documentary-Piano-Watermark-norm.mp3 | — | совпадает |
+| ✅ Time Goes Fast Documentary Piano | Time-Goes-Fast-Documentary-Piano-Watermark-sold.mp3 | — | совпадает |
 | ✅ Melodic Techno Presets | Solid-Sound-Presets-Melodic-Techno-Demo-norm.mp3 | «Solid Sound Presets - Melodic Techno Video» | совпадает |
 | ✅ Pitch | Pitch_128_kbps-norm.mp3 | «Pitch» | совпадает |
 | ✅ Mutualism | Mutualism_Dark_Techno_128kbps-norm.mp3 | «Mutualism   Grenor» | совпадает |
