@@ -147,37 +147,37 @@ return array(
   'id' => null
  ),
  'home-app' => array(
-  'f' => 'home-app.27273c67fb.js',
+  'f' => 'home-app.65720e9924.js',
   't' => 'js',
   'id' => null
  ),
  'home-app-de' => array(
-  'f' => 'home-app-de.355bcf4b6e.js',
+  'f' => 'home-app-de.f0f59a435c.js',
   't' => 'js',
   'id' => null
  ),
  'home-app-es' => array(
-  'f' => 'home-app-es.c4c85f6aae.js',
+  'f' => 'home-app-es.b53b2a2846.js',
   't' => 'js',
   'id' => null
  ),
  'home-app-fr' => array(
-  'f' => 'home-app-fr.ef117bc1cf.js',
+  'f' => 'home-app-fr.fc4c971f38.js',
   't' => 'js',
   'id' => null
  ),
  'home-app-it' => array(
-  'f' => 'home-app-it.49630d7134.js',
+  'f' => 'home-app-it.6d7bbf08aa.js',
   't' => 'js',
   'id' => null
  ),
  'home-app-pt' => array(
-  'f' => 'home-app-pt.cf37fef605.js',
+  'f' => 'home-app-pt.0809e6c4c4.js',
   't' => 'js',
   'id' => null
  ),
  'home-app-ua' => array(
-  'f' => 'home-app-ua.2855982d4f.js',
+  'f' => 'home-app-ua.985f7af01a.js',
   't' => 'js',
   'id' => null
  ),
