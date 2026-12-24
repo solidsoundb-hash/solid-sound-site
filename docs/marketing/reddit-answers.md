@@ -18,24 +18,24 @@ Then A/B against a reference track at the same loudness, not louder.
 ### 2. «Why is my track so much quieter than commercial tracks?»
 ```
 Two different questions hide here: loud on streaming vs loud in the club.
-Streaming normalizes to around −14 LUFS, so a −7 LUFS master just gets turned down and sounds flatter. For club play people go louder, roughly −6 to −9 LUFS short-term at the drop.
+Streaming normalizes to around −14 LUFS, so a −7 LUFS master just gets turned down and sounds flatter. For club play people go louder: roughly −9 to −6 LUFS integrated, with the drop around −6 to −5 LUFS short-term. Keep true peak at −1 dBTP.
 If yours is quiet even after a limiter, it's usually the mix: too much low-mid (200–400 Hz) or a kick with no click. Fix the balance first, then limit. Compare with a reference at equal loudness, otherwise louder always "wins".
 ```
 
 ### 3. «How do I make that rumbling techno kick?»
 ```
 Stock Ableton is enough:
-1. Send the kick to a return with a long reverb (Hybrid Reverb works great, try different IRs).
+1. Send the kick to a return with a long reverb (Hybrid Reverb in Live 11+ works great, try different IRs; plain Reverb works too).
 2. EQ Eight after the reverb: low-pass around 150 Hz, cut below ~30 Hz.
 3. Compressor on that return, sidechained to the dry kick, so the rumble ducks on every hit.
-4. A bit of Saturator or Roar on the return for grit.
+4. A bit of Saturator (or Roar in Live 12) on the return for grit.
 Different reverb lengths give a completely different groove, so tweak decay to the tempo.
-(If links are allowed here: we wrote this up step by step on our wiki — disclosure, it's our site: https://solid-sound.net/en/wiki/?utm_source=reddit&utm_medium=community&utm_campaign=answers&utm_content=rumble)
+(If links are allowed here: we wrote this up step by step on our wiki — disclosure, it's our site: https://solid-sound.net/en/wiki/techno-rumble-kick-ableton/?utm_source=reddit&utm_medium=community&utm_campaign=answers&utm_content=rumble)
 ```
 
 ### 4. «I can't finish tracks, stuck in an 8-bar loop»
 ```
-What worked for me and people I mix for:
+What worked for me and the producers I mix for:
 - Drag the loop out to 6–7 minutes first, then delete. Subtracting is easier than building.
 - Copy the arrangement of a track you love: drop it into the project, mark where things come in and out, follow the map.
 - Set a deadline and a "good enough" bar: the 10th finished track teaches more than the 1st perfect loop.
@@ -44,6 +44,9 @@ What worked for me and people I mix for:
 
 ### 5. «Are stock Ableton devices enough for techno?»
 ```
-Yes. Operator (FM kicks and metallic hats), Wavetable, Drum Buss, Glue, Roar and Hybrid Reverb cover most of a modern techno track. The limit is usually arrangement and mixing, not plugins.
+Yes. Operator (FM kicks and metallic hats), Wavetable, Drum Buss, Glue Compressor, Hybrid Reverb and Roar cover most of a modern techno track (some of these need Live Suite or a newer version: Hybrid Reverb is Live 11+, Roar is Live 12). The limit is usually arrangement and mixing, not plugins.
 A good way to learn is opening finished projects made with stock devices only and soloing tracks to see what each one does.
 ```
+
+---
+_Вычитка Копирайтера 24.12:_ №2 — громкость приведена к нашей вики (−9…−6 LUFS integrated, дроп −6…−5 short-term, −1 dBTP), раньше было «−6…−9 short-term» — противоречило статье. №3, №5 — отметил версии Live (Hybrid Reverb 11+, Roar 12), иначе владельцу на Live 10/11 ответят «у меня нет». №3 — ссылка на конкретную статью о rumble, а не на корень вики. Остальное — ок, тон живой, без рекламы.
