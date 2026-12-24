@@ -136,3 +136,12 @@
 .ssx.fit4 .ssx-t{font-size:17px}
 }
 @media (max-width:760px){.ssx.fit4 .offer{padding-top:12px}.ssx.fit4 .offer .tag{display:none}}
+
+/* 24.12 icons from the shared set (modules/icons.php): labels orange, buttons in text colour */
+.ssx .f b .ssi,.ssx .chk .ssi{width:14px;height:14px;margin-right:5px;vertical-align:-2px;color:var(--or)}.ssx .cta .ssi,.ssx .ss-cp .ssi{margin-right:6px;vertical-align:-3px}
+body.ss-wow #ss-app .ssx .card .left .f b{white-space:nowrap}body.ss-wow #ss-app .ssx .card .left:has(input[type=range])>.f.row>div>b{flex-basis:86px!important}
+@media(max-width:600px){body.ss-wow #ss-app .ssx .card .left .acts>.cta{flex:1 1 0!important;min-width:0!important;padding-left:10px!important;padding-right:10px!important;white-space:nowrap}body.ss-wow #ss-app .ssx .cta .ssi{margin-right:4px}}
+@media(max-width:400px){body.ss-wow #ss-app .ssx .card .left:has(input[type=range])>.f.row>div>b{flex-basis:76px!important}body.ss-wow #ss-app .ssx .card .left .f b .ssi{margin-right:3px}}
+@media(max-width:380px){body.ss-wow #ss-app .ssx .card .left .acts>.cta .ssi{display:none}}
+@media(max-width:380px){body.ss-wow #ss-app .ssx .card .left:has(input[type=range])>.f.row>div>b{flex-basis:68px!important}body.ss-wow #ss-app .ssx .card .left .f b .ssi{width:12px;height:12px;margin-right:2px}}
+@media(max-width:380px){body.ss-wow #ss-app .ssx .card .left .rng{gap:8px!important}body.ss-wow #ss-app .ssx .card .left .rng>input[type=range]{flex:1 1 0!important;min-width:60px!important;width:auto!important}}

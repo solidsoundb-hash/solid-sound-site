@@ -67,4 +67,6 @@ add_action( 'wp_footer', function () {
 	if ( ! ss_home_is_app_page() ) return;
 	$app = '' !== ss_home_lang() ? 'home-app-' . ss_home_lang() : 'home-app';
 	foreach ( array( 'react', 'react-dom', 'home-js', $app, 'home-ai' ) as $n ) ss_asset( $n, 'defer' );
+	/* 24.12 (owner: «А вот здесь слабо было иконки тоже сделать?») the «What are you working on?» tabs use <use href="#ssi-…"> from the shared set (modules/icons.php): print these symbols in the page sprite */
+	if ( function_exists( 'ss_ico_on' ) && ss_ico_on() ) foreach ( array( 'genre', 'bpm', 'key', 'daw', 'plug', 'template', 'preset', 'mic', 'mix', 'master', 'price', 'release', 'download', 'play', 'music', 'send', 'check', 'alert', 'info', 'time', 'audio' ) as $n ) $GLOBALS['ss_ico_used'][ $n ] = 1;
 }, 20 );
