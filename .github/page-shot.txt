@@ -110,3 +110,4 @@
 2026-12-23 23:52:07 cat-seo-before /en/music/ /en/presets/ /en/templates/
 2026-12-23 23:58:38 cat-seo-after /en/music/ /en/presets/ /en/templates/
 2026-12-24 13:17:51 tabs-before /en/
+2026-12-24 13:24:59 tabs-after /en/ /en/all-products/
