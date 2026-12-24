@@ -34,5 +34,17 @@
   "title": "Питание, вес и физическая активность во время химиотерапии рака толстой кишки",
   "query": "(TITLE:\"colorectal\" OR TITLE:\"colon cancer\") AND chemotherapy AND (TITLE:\"nutrition\" OR TITLE:\"nutritional\" OR TITLE:\"exercise\" OR TITLE:\"sarcopenia\")",
   "added": "2026-12-24"
+ },
+ {
+  "id": "platelets",
+  "title": "Снижение тромбоцитов на химиотерапии с оксалиплатином: причины и что с этим делают",
+  "query": "(TITLE:\"thrombocytopenia\" OR TITLE:\"splenomegaly\" OR TITLE:\"sinusoidal obstruction\") AND TITLE_ABS:\"oxaliplatin\"",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "cea",
+  "title": "Как по РЭА (CEA) судить, действует ли лечение метастатического рака толстой кишки?",
+  "query": "(TITLE:\"colorectal\" OR TITLE:\"colon cancer\") AND metastatic AND (TITLE:\"carcinoembryonic\" OR TITLE:\"CEA\") AND (TITLE_ABS:\"response\" OR TITLE_ABS:\"kinetics\" OR TITLE_ABS:\"flare\")",
+  "added": "2026-12-24"
  }
 ]
