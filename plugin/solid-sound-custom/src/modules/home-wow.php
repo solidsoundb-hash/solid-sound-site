@@ -15,7 +15,7 @@ function ss_wow_on() {
 }
 
 function ss_wow_items() {
-	$c = get_transient( 'ss_wow_items2' );
+	$c = get_transient( 'ss_wow_items3' );
 	if ( is_array( $c ) ) return $c;
 	$keys = function_exists( 'ss_ap_keys' ) ? ss_ap_keys() : array();
 	$val  = function ( $k, $pid ) use ( $keys ) {
@@ -40,12 +40,13 @@ function ss_wow_items() {
 			'g' => is_wp_error( $g ) ? '' : strtolower( implode( '|', $g ) ),
 			'b' => (int) preg_replace( '/\D.*/', '', $val( 'bpm', $p->ID ) ), 'k' => $val( 'key', $p->ID ),
 			'f' => is_wp_error( $f ) ? '' : implode( '|', $f ),
+			'pr' => (float) ( ( $wp = function_exists( 'wc_get_product' ) ? wc_get_product( $p->ID ) : null ) ? $wp->get_price( 'edit' ) : 0 ), /* 24.12 owner: match card shows «from €24» — base price, the visitor's currency via ssMoney() */
 		);
 	}
-	set_transient( 'ss_wow_items2', $out, HOUR_IN_SECONDS );
+	set_transient( 'ss_wow_items3', $out, HOUR_IN_SECONDS );
 	return $out;
 }
-add_action( 'save_post_product', function () { delete_transient( 'ss_wow_items2' ); } );
+add_action( 'save_post_product', function () { delete_transient( 'ss_wow_items3' ); } );
 
 add_action( 'wp_footer', function () {
 	if ( ! function_exists( 'ss_home_is_app_page' ) || ! ss_home_is_app_page() || ! ss_wow_on() ) return;
@@ -153,7 +154,7 @@ body.ss-wow .ssx.ss-hold .tasks button.on:after{animation-play-state:paused}
 @media(min-width:601px) and (max-width:1024px){.ssw-hero .slg{font-size:44px!important}.ssw-row a{width:120px;height:120px}}
 .ssw-match{display:flex;align-items:center;gap:10px;margin:12px 0 0;padding:9px 10px;border-radius:12px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.28);cursor:pointer;text-align:left}
 .ssw-match .cv{display:flex;flex:none}.ssw-match .cv img{width:38px;height:38px;border-radius:8px;object-fit:cover;border:2px solid #0b1020;margin-left:-10px;background:#1b2338}.ssw-match .cv img:first-child{margin-left:0}
-.ssw-match b{display:block;color:#fff;font:700 14.5px "Exo 2",sans-serif}.ssw-match small{color:#a3b1c6;font:400 12.5px Roboto,sans-serif}.ssw-mi{white-space:nowrap;margin-right:6px}.ssw-mi .ssi{color:#F59E0B;margin-right:3px;vertical-align:-2px}
+.ssw-match b{display:block;color:#fff;font:700 14.5px "Exo 2",sans-serif}.ssw-match small{color:#a3b1c6;font:400 12.5px Roboto,sans-serif}.ssw-mi{white-space:nowrap;margin-right:6px}.ssw-match small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ssw-pr{color:#F59E0B;font-weight:700}.ssw-mi .ssi{color:#F59E0B;margin-right:3px;vertical-align:-2px}
 /* owner 16.11 «Адаптируй нормально» (fast deploy ok): phones — compact hero so the assistant and its button stay on the first screen */
 @media(max-width:600px){
  .ssw-hero{padding:12px 6px 10px}
@@ -675,7 +676,7 @@ body.ss-wow #ss-app .ssx .ssw-rel .ri:not(.on){color:#8F9BB1}
 var PRC=<?php echo wp_json_encode( function_exists( 'ss_pe_slider' ) ? ss_pe_slider() : array( 'mix' => 39, 'bundle' => 59, 'master' => 25, 'rework' => 109, 'live' => 39 ) ); ?>;
 var W=<?php echo wp_json_encode( $items ); ?>,H1=<?php echo wp_json_encode( sprintf( esc_html( $h1 ), '<span>Solid Sound</span>' ) ); ?>;
 var WHY=<?php $wi = function_exists( 'ss_why_items' ) ? ss_why_items() : array(); $wo = array(); foreach ( array( 'For producers & DJs', 'For creators who sell', 'Learn & connect' ) as $g ) { if ( empty( $wi[ $g ] ) ) continue; $wo[] = array( esc_html( $g ), array_map( function ( $x ) { $x[3] = esc_url( $x[3] ); return array_map( 'esc_html', $x ); }, $wi[ $g ] ) ); } echo wp_json_encode( $wo ); ?>,WHYU=<?php echo wp_json_encode( esc_url( home_url( '/en/why-solid-sound/' ) ) ); ?>;
-var TR=<?php echo wp_json_encode( array( 'lcr' => ss_home_t( 'Learn · Create · Release' ), 'cl' => ss_home_t( 'Closest to your choice' ), 'one' => ss_home_t( ' template matches' ), 'many' => ss_home_t( ' templates match' ), 'tap' => ss_home_t( ' — tap to listen' ) ) ); ?>;
+var TR=<?php echo wp_json_encode( array( 'lcr' => ss_home_t( 'Learn · Create · Release' ), 'cl' => ss_home_t( 'Closest to your choice' ), 'one' => ss_home_t( ' template matches' ), 'many' => ss_home_t( ' templates match' ), 'tap' => ss_home_t( ' — tap to listen' ), 'from' => ss_home_t( 'from' ), 'free' => ss_home_t( 'Free' ) ) ); ?>;
 function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function track(x){return {pid:String(x.p),src:x.s,t:x.t,a:'Solid Sound',i:x.i,u:x.u}}
 function play(x,a){if(x.s&&window.SSP){var q=W.filter(function(y){return y.s}).map(track);try{SSP.play(track(x),q,null);if(a){var o=document.querySelector('.ssw-row a.pl');if(o)o.classList.remove('pl');a.classList.add('pl')}return true}catch(e){}}return false}
@@ -707,7 +708,7 @@ function match(ssx){var card=[].filter.call(ssx.querySelectorAll('.card .left'),
  function pick(){var fs=card.querySelectorAll('.f');var g=(fs[0]&&fs[0].querySelector('.chips .on')||{}).textContent||'';var bi=card.querySelector('input[type=number]');var b=+(bi&&(bi.value||bi.getAttribute('data-v')))||0;var kc=null;[].forEach.call(card.querySelectorAll('.f.row>div'),function(d){var l=d.querySelector('b');if(!kc&&l&&/^\s*(key|тональн|tonart|tonali|clave|tom\b)/i.test(l.textContent))kc=d.querySelector('.chips')});if(!kc)kc=card.querySelectorAll('.f.row .chips')[0]; /* by its label, not by position (owner 19.11 moved Key) */var k=(kc&&kc.querySelector('.on')||{}).textContent||'';return {g:g.trim().toLowerCase(),b:b,k:k.trim()}}
  function run(){var s=pick(),ok=W.filter(function(x){return (!s.g||x.g.split('|').indexOf(s.g)>-1)&&(!s.b||!x.b||Math.abs(x.b-s.b)<=6)&&(!s.k||s.k==='Any'||!x.k||x.k.toLowerCase().indexOf(s.k.toLowerCase())===0)});
   var close=!ok.length;var list=close?W.filter(function(x){return !s.g||x.g.split('|').indexOf(s.g)>-1}):ok;if(!list.length)list=W;var top=list.slice(0,3);
-  var h='<span class="cv">'+top.map(function(x,i){return '<span class="mx" data-k="'+i+'" role="button" tabindex="0" title="'+esc(x.t)+'" aria-label="Play '+esc(x.t)+'"><img src="'+esc(x.i)+'" alt="" width="38" height="38"><i aria-hidden="true"></i></span>'}).join('')+'</span><span><b>'+(close?TR.cl:ok.length+(ok.length===1?TR.one:TR.many))+'</b><small>'+[s.g&&['genre',s.g.replace(/\b\w/g,function(c){return c.toUpperCase()})],s.b&&['bpm',s.b+' BPM'],s.k&&['key',s.k]].filter(Boolean).map(function(x){return '<span class="ssw-mi"><svg class="ssi" width="14" height="14" aria-hidden="true"><use href="#ssi-'+x[0]+'"></use></svg>'+esc(x[1])+'</span>'}).join(' ')+'</small>'+(function(){var ad=[].map.call(card.querySelectorAll('.chips.addon .on'),function(x){return x.textContent.trim()});return ad.length?'<span class="adds">'+ad.map(function(x){return '<em>+ '+esc(x)+'</em>'}).join('')+'</span>':''})()+'</span>';
+  var h='<span class="cv">'+top.map(function(x,i){return '<span class="mx" data-k="'+i+'" role="button" tabindex="0" title="'+esc(x.t)+'" aria-label="Play '+esc(x.t)+'"><img src="'+esc(x.i)+'" alt="" width="38" height="38"><i aria-hidden="true"></i></span>'}).join('')+'</span><span><b>'+(close?TR.cl:ok.length+(ok.length===1?TR.one:TR.many))+'</b><small>'+(function(){var n=list.map(function(x){return x.t});var t=n.length>2?n.slice(0,2).join(', ')+' +'+(n.length-2):n.join(' · ');var ps=list.map(function(x){return +x.pr||0});var mn=ps.length?Math.min.apply(null,ps):0;var pr=mn>0?TR.from+' '+(window.ssMoney?window.ssMoney(mn):'€'+Math.ceil(mn)):(ps.length?TR.free:'');return '<span class="ssw-nm">'+esc(t)+'</span>'+(pr?' <span class="ssw-pr">— '+esc(pr)+'</span>':'')})()+'</small>'+(function(){var ad=[].map.call(card.querySelectorAll('.chips.addon .on'),function(x){return x.textContent.trim()});return ad.length?'<span class="adds">'+ad.map(function(x){return '<em>+ '+esc(x)+'</em>'}).join('')+'</span>':''})()+'</span>';
   if(h!==last){last=h;box.innerHTML=h}box._x=top[0];box._top=top}
  function later(){requestAnimationFrame(run)}card.addEventListener('click',later);card.addEventListener('input',later);card.addEventListener('change',later);
  /* (owner 19.11) each cover plays its own template in the main player; the rest of the card plays the first one */
