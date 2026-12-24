@@ -207,12 +207,12 @@ return array(
   'id' => null
  ),
  'theme-player-css' => array(
-  'f' => 'theme-player-css.c92097ccdc.css',
+  'f' => 'theme-player-css.cf567cb2c6.css',
   't' => 'css',
   'id' => null
  ),
  'theme-player-js' => array(
-  'f' => 'theme-player-js.3b1bd73830.js',
+  'f' => 'theme-player-js.50844f9266.js',
   't' => 'js',
   'id' => null
  ),

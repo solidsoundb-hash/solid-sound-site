@@ -254,7 +254,9 @@ var Bar={el:null,wave:null,
     b.querySelector('.ssp-close').addEventListener('click',close);
     this.vol();
   },
-  show:function(){this.build();this.el.classList.add('is-open');document.body.classList.add('ssp-open')},
+  show:function(){this.build();this.el.classList.add('is-open');document.body.classList.add('ssp-open');this.dock()},
+  /* 24.12 (owner: «щель убери») sit exactly on top of the bottom bar: its real height (incl. iOS safe area), re-measured only when the bar resizes */
+  dock:function(){var el=this.el;if(!el)return;var set=this._ds||(this._ds=function(){var bar=document.getElementById('ssg-bar'),h=bar&&getComputedStyle(bar).display!=='none'?bar.offsetHeight:0;if(h)el.style.setProperty('bottom',h+'px','important');else el.style.removeProperty('bottom')});set();if(this._dk)return;this._dk=1;var bar=document.getElementById('ssg-bar');if(bar&&window.ResizeObserver)new ResizeObserver(set).observe(bar);window.addEventListener('resize',function(){requestAnimationFrame(set)})},
   hide:function(){if(!this.el)return;this.el.classList.remove('is-open');document.body.classList.remove('ssp-open')},
   render:function(){
     if(!this.el||!P.cur)return;var t=P.cur,b=this.el;
