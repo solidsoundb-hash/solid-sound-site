@@ -74,7 +74,7 @@ function ss_ns_render() {
 	}
 	wp_reset_postdata();
 	if ( ! $s ) return '';
-	$n = count( $s ); ob_start(); ?>
+	$n = count( $s ); $ssn_ic = function_exists( 'ss_ico_on' ) && ss_ico_on(); ob_start(); ?>
 <div class="ssn" id="ssn" aria-roledescription="carousel" aria-label="What’s new">
 	<div class="ssn-hd"><h2 class="ssh-h2">What’s new</h2><div class="ssn-nav"><span class="ssn-n">1 / <?php echo (int) $n; ?></span><button type="button" class="ssn-pv" aria-label="Previous product">‹</button><button type="button" class="ssn-nx" aria-label="Next product">›</button></div></div>
 	<div class="ssn-tr">
@@ -82,14 +82,16 @@ function ss_ns_render() {
 		<article class="ssn-s" aria-roledescription="slide" aria-label="<?php echo esc_attr( ( $i + 1 ) . ' of ' . $n . ': ' . $r['t'] ); ?>" data-pid="<?php echo (int) $r['id']; ?>"<?php if ( $r['mp3'] ) : ?> data-src="<?php echo esc_url( $r['mp3'] ); ?>" data-t="<?php echo esc_attr( $r['t'] ); ?>" data-i="<?php echo esc_url( $r['th'] ); ?>" data-u="<?php echo esc_url( $r['u'] ); ?>"<?php endif; ?>>
 			<a class="ssn-cov<?php echo $r['yt'] ? ' has-yt' : ''; ?>" href="<?php echo esc_url( $r['yt'] ? 'https://www.youtube.com/watch?v=' . $r['yt'] : $r['u'] ); ?>"<?php if ( $r['yt'] ) : ?> data-yt="<?php echo esc_attr( $r['yt'] ); ?>" aria-label="Watch the video: <?php echo esc_attr( $r['t'] ); ?>"<?php else : ?> tabindex="-1"<?php endif; ?>><img src="<?php echo esc_url( $r['img'] ); ?>" alt="<?php echo esc_attr( $r['t'] ); ?>" width="560" height="560" decoding="async" <?php echo 0 === $i ? 'fetchpriority="high"' : 'loading="lazy"'; ?>></a>
 			<div class="ssn-b">
-				<div class="ssn-top"><em class="ssn-new">New</em><?php if ( $r['fl'] ) : ?><span class="ssn-fmt ssn-fmt-<?php echo esc_attr( $r['fmt'] ); ?>"><?php echo esc_html( $r['fl'] ); ?></span><?php endif; ?><?php if ( $r['age'] ) : ?><span class="ssn-age">added <?php echo esc_html( $r['age'] ); ?> ago</span><?php endif; ?></div>
+				<div class="ssn-top"><em class="ssn-new">New</em><?php if ( $r['fl'] ) : ?><span class="ssn-fmt ssn-fmt-<?php echo esc_attr( $r['fmt'] ); ?>"><?php if ( $ssn_ic ) echo ss_ico( array( 'templates' => 'template', 'presets' => 'preset', 'music' => 'music', 'sample-packs' => 'audio' )[ $r['fmt'] ] ?? 'file' ); echo esc_html( $r['fl'] ); ?></span><?php endif; ?><?php if ( $r['age'] ) : ?><span class="ssn-age">added <?php echo esc_html( $r['age'] ); ?> ago</span><?php endif; ?></div>
 				<h3 class="ssn-t"><a href="<?php echo esc_url( $r['u'] ); ?>"><?php echo esc_html( $r['t'] ); ?></a></h3>
 				<?php if ( $r['chips'] ) : ?><div class="ssn-ch"><?php foreach ( $r['chips'] as $c ) echo '<span>' . esc_html( $c ) . '</span>'; ?></div><?php endif; ?>
 				<?php if ( $r['d'] ) : ?><p class="ssn-d"><?php echo esc_html( $r['d'] ); ?></p><?php endif; ?>
 				<?php /* 24.12 (owner, iPhone screenshot: «адаптируй слайдер под A31 и другие телефоны») phones: one short line instead of the table */
-				$ssn_mini = array_filter( array( $r['chips'][0] ?? '', ! empty( $r['sp']['BPM'] ) ? preg_replace( '/\s*bpm$/i', '', $r['sp']['BPM'] ) . ' BPM' : '', $r['sp']['Key'] ?? '', $r['sp']['Length'] ?? ( $r['sp']['Synth'] ?? '' ) ) );
-				if ( $ssn_mini ) echo '<p class="ssn-mini">' . esc_html( implode( ' · ', $ssn_mini ) ) . '</p>'; ?>
-				<?php if ( $r['sp'] ) : ?><dl class="ssn-sp"><?php foreach ( $r['sp'] as $k => $v ) echo '<div><dt>' . esc_html( $k ) . '</dt><dd>' . esc_html( $v ) . '</dd></div>'; ?></dl><?php endif; ?>
+				$ssn_mini = array_filter( array( 'genre' => $r['chips'][0] ?? '', 'bpm' => ! empty( $r['sp']['BPM'] ) ? preg_replace( '/\s*bpm$/i', '', $r['sp']['BPM'] ) . ' BPM' : '', 'key' => $r['sp']['Key'] ?? '', ( isset( $r['sp']['Length'] ) ? 'len' : 'preset' ) => $r['sp']['Length'] ?? ( $r['sp']['Synth'] ?? '' ) ) );
+				/* 24.12 icons (owner via «Задачи»): one meaning = one icon, modules/icons.php; undo: option ss_icons_off */
+				if ( $ssn_mini ) { if ( $ssn_ic ) { echo '<p class="ssn-mini ssn-mi">'; foreach ( $ssn_mini as $mk => $mv ) echo '<span>' . ss_ico( $mk ) . esc_html( $mv ) . '</span>'; echo '</p>'; } else echo '<p class="ssn-mini">' . esc_html( implode( ' · ', $ssn_mini ) ) . '</p>'; } ?>
+				<?php if ( $r['sp'] ) : ?><dl class="ssn-sp"><?php foreach ( $r['sp'] as $k => $v ) { $ssn_k = $ssn_ic ? ss_ico_for_label( $k ) : ''; echo '<div><dt>' . ( $ssn_k ? ss_ico( $ssn_k ) : '' ) . esc_html( $k ) . '</dt><dd>' . esc_html( $v ) . '</dd></div>'; } ?></dl><?php endif; ?>
+				<?php if ( $ssn_ic && $r['buy'] ) echo '<p class="ssn-pk"><span>' . ss_ico( 'license' ) . 'Royalty-free</span><span>' . ss_ico( 'download' ) . 'Instant download</span></p>'; ?>
 				<?php if ( $r['mp3'] ) : ?><div class="ssn-wv"><audio class="wp-audio-shortcode" preload="none" src="<?php echo esc_url( $r['mp3'] ); ?>"></audio></div><?php endif; ?>
 				<div class="ssn-f">
 					<button type="button" class="ss-like ssn-lk" data-pid="<?php echo (int) $r['id']; ?>" aria-label="Like" title="Like"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg><span data-likes="<?php echo (int) $r['id']; ?>"><?php echo $r['lk'] ? (int) $r['lk'] : ''; ?></span></button>
@@ -128,12 +130,14 @@ function ss_ns_render() {
 .ssn-dots{display:flex;justify-content:center;gap:6px;margin-top:10px}.ssn-dots button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:rgba(255,255,255,.22);cursor:pointer;transition:width .3s,background .3s}.ssn-dots button[aria-selected=true]{width:24px;background:#E09900}
 @media(max-width:1100px){.ssn{max-width:none}}
 @media(max-width:700px){.ssn-s{grid-template-columns:108px minmax(0,1fr);gap:10px 12px;padding:12px}.ssn-b{display:contents}.ssn-cov{grid-column:1;grid-row:1/3}.ssn-top{grid-column:2;grid-row:1;align-self:end}.ssn-t{grid-column:2;grid-row:2;align-self:start;font-size:19px!important}
-.ssn-ch,.ssn-d,.ssn-sp,.ssn-wv,.ssn-f{grid-column:1/-1}.ssn-sp{grid-template-columns:1fr 1fr;padding:8px 0!important}.ssn-sp dd{font-size:13.5px}.ssn-ch span{font-size:12px;padding:4px 8px}.ssn-d{font-size:14px!important;-webkit-line-clamp:2;max-height:3.1em}.ssn-pr{font-size:20px}.ssn-f{gap:8px}.ssn-f button,.ssn-f a{height:40px;padding:0 14px;font-size:14px!important}.ssn-more{display:none!important}.ssn-n{display:none}.ssn-nav button{width:36px;height:36px}.ssn-age{display:none}}
+.ssn-ch,.ssn-d,.ssn-sp,.ssn-pk,.ssn-wv,.ssn-f{grid-column:1/-1}.ssn-sp{grid-template-columns:1fr 1fr;padding:8px 0!important}.ssn-sp dd{font-size:13.5px}.ssn-ch span{font-size:12px;padding:4px 8px}.ssn-d{font-size:14px!important;-webkit-line-clamp:2;max-height:3.1em}.ssn-pr{font-size:20px}.ssn-f{gap:8px}.ssn-f button,.ssn-f a{height:40px;padding:0 14px;font-size:14px!important}.ssn-more{display:none!important}.ssn-n{display:none}.ssn-nav button{width:36px;height:36px}.ssn-age{display:none}}
 /* 24.12 owner («адаптируй слайдер всех продуктов под A31 и другие телефоны»): on phones the whole card fits above the bottom bar —
    smaller cover with the title (2 lines) and badges next to it, 2-line description, ONE line «genre · BPM · key · length» instead of the
    table and chips (they are on the product page), the player right away. Desktop unchanged. Cards keep one height (flex row stretch). */
 .ssn-mini{display:none}
-@media(max-width:600px){.ssn-s{grid-template-columns:84px minmax(0,1fr)!important;gap:8px 12px!important;padding:12px!important}
+.ssn-fmt .ssi,.ssn-sp dt .ssi{margin-right:5px}.ssn-fmt .ssi{width:13px;height:13px;vertical-align:-2px}.ssn-sp dt .ssi{color:#E09900;width:14px;height:14px;vertical-align:-2px}.ssn-mi .ssi{color:#E09900;margin-right:4px}.ssn-mi span{margin-right:10px}
+.ssn-pk{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0!important;color:#CBD5E1;font:600 13px Roboto,sans-serif}.ssn-pk span{display:inline-flex;align-items:center;gap:5px}.ssn-pk .ssi{color:#34D399}
+@media(max-width:600px){.ssn-pk{grid-column:1/-1;font-size:12px}.ssn-s{grid-template-columns:84px minmax(0,1fr)!important;gap:8px 12px!important;padding:12px!important}
 .ssn-cov{grid-row:1/3!important}.ssn-top{gap:6px!important}.ssn-new,.ssn-fmt{font-size:10.5px!important;padding:3px 7px!important}
 .ssn-t{font-size:17px!important;line-height:1.2!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ssn-ch,.ssn-sp{display:none!important}
