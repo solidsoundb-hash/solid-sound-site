@@ -59,5 +59,5 @@ function ss_icx_services( $h ) {
 	foreach ( $trust as $t => $i ) $h = str_replace( '<li>' . $t, '<li>' . ss_icx( $i, 'pr-i' ) . substr( $t, strlen( '✓ ' ) ), $h );
 	$h = str_replace( '<h2>Questions <em>', '<h2>' . ss_icx( 'help', 'pr-i' ) . 'Questions <em>', $h );
 	$h = str_replace( '<h2>How it <em>', '<h2>' . ss_icx( 'check', 'pr-i' ) . 'How it <em>', $h );
-	return '<style>.pr .pr-i{width:1em;height:1em;margin-right:.4em;color:var(--or,#f5a400);vertical-align:-.12em}.pr-tabs .pr-i{width:15px;height:15px}.pr-trust .pr-i{width:16px;height:16px;margin-right:6px}html.ss-lite .pr .pr-i{transition:none}</style>' . $h;
+	return '<style>.pr .pr-i{width:1em;height:1em;margin-right:.4em;color:var(--or,#f5a400);vertical-align:-.12em}.pr-tabs .pr-i{width:15px;height:15px}.pr-tabs a[aria-selected="true"] .pr-i,.pr-tabs a.on .pr-i,.pr-tabs a:hover .pr-i{color:currentColor}.pr-trust .pr-i{width:16px;height:16px;margin-right:6px}html.ss-lite .pr .pr-i{transition:none}</style>' . $h;
 }
