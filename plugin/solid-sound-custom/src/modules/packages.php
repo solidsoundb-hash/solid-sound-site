@@ -197,6 +197,7 @@ add_filter( 'the_content', function ( $c ) {
 	$new = include __DIR__ . '/services-prices-html.php';
 	if ( is_string( $new ) && $new && function_exists( 'ss_pe_table' ) ) $new = ss_pe_table( $new ); /* prices follow demand */
 	if ( is_string( $new ) && $new ) $new = ss_pk_proof( $new ); /* before/after + client words under the tables */
+	if ( is_string( $new ) && $new && function_exists( 'ss_icx_services' ) ) $new = ss_icx_services( $new ); /* icons (owner 24.12) */
 	if ( is_string( $new ) && $new ) $c = preg_replace( '#\[us_html\].*?\[/us_html\]#s', '[us_html]' . base64_encode( rawurlencode( $new ) ) . '[/us_html]', $c, 1 );
 	$css = ss_pk_css() . '.sspk.top{padding-bottom:0}.sspk.top .trust{margin-top:0}';
 	$trust = '<div class="sspk top"><ul class="trust"><li>50 / 50 payment</li><li>100 % copyright yours</li><li>Timed comments on every demo</li><li>Project files in your DAW</li><li>Free mastering demo</li><li>Loyal clients keep their prices</li></ul></div>';
