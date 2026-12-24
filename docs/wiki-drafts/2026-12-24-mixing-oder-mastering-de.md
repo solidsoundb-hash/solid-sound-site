@@ -89,7 +89,7 @@ Unsicher? Schick deinen Track zum [kostenlosen Demo-Feedback](https://solid-soun
 | Effekte | Effekte behalten, die zum Sound gehören; Summenbearbeitung aus | Summenbearbeitung, die dir gefällt, darf bleiben; kein Lautheits-Limiter |
 | Notizen | Tempo, Tonart, 1–2 Referenztracks, was dir gefällt und was stört | 1–2 Referenztracks, wo der Track erscheint (Streaming, Vinyl, Club) |
 
-Bei Solid Sound startet Mixing ab 69 €, Mastering ab 35 € und Mix + Master ab 99 €. Alle Preise findest du auf [Leistungen und Preise](https://solid-sound.net/de/services-prices/), deinen Preis rechnest du im [Studio-Rechner](https://solid-sound.net/de/studio-calculator/) aus. Wie viel Mastering auf dem Markt kostet, liest du in [Was kostet Mastering 2026?](https://solid-sound.net/de/wiki-de/was-kostet-mastering/) [link после публикации].
+Bei Solid Sound startet Mixing ab 69 €, Mastering ab 35 € und Mix + Master ab 99 €. Jedes Mixing-Paket enthält bereits ein Stereo-Mastering. Mix + Master ab 99 € ergänzt Stem-Mastering, Streaming- und Club-Master. Alle Preise findest du auf [Leistungen und Preise](https://solid-sound.net/de/services-prices/), deinen Preis rechnest du im [Studio-Rechner](https://solid-sound.net/de/studio-calculator/) aus. Wie viel Mastering auf dem Markt kostet, liest du in [Was kostet Mastering 2026?](https://solid-sound.net/de/wiki-de/was-kostet-mastering/) [link после публикации].
 
 ## Häufige Fragen
 
