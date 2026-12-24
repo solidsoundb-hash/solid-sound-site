@@ -116,3 +116,4 @@
 2026-12-24 13:40:34 a31x-phones-ssn-after /en/all-products/
 2026-12-24 13:51:34 icons-before /en/all-products/ /product/pitch/ /product/time-goes-fast-documentary-piano/
 2026-12-24 14:00:20 icons-after /en/all-products/ /product/pitch/ /product/time-goes-fast-documentary-piano/
+2026-12-24 16:35:02 a31x-phones-tabs-ico-before /en/
