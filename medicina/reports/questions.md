@@ -1,6 +1,6 @@
 # Ответы на вопросы по здоровью
 
-Проверено 2026-12-24. Вопросов: 6.
+Проверено 2026-12-24. Вопросов: 8.
 
 Сводку пишет ИИ по аннотациям статей. Вывод без источника или с числом, которого нет в источнике, отбрасывается. Ошибки в смысле всё равно возможны: важное сверять со статьёй и врачом.
 
@@ -114,3 +114,39 @@
 8. [Effectiveness of exercise interventions in patients with colorectal cancer during adjuvant chemotherapy: a systematic review and meta-analysis.](https://europepmc.org/article/MED/41860634) — метаанализ, 2026-03-20
 9. [Examining the feasibility and preliminary effects of resistance exercise training and creatine supplementation in individuals treated for colorectal cancer.](https://europepmc.org/article/MED/42455839) — рандомизированное, 2026-07-15
 10. [Patient-Reported Quality of Life and Fatigue After a Theory-of-Planned-Behavior-Informed Multicomponent Exercise Intervention During Systemic Treatment for Colorectal Cancer: A Secondary Analysis of a Randomized Trial.](https://europepmc.org/article/MED/43028790) — рандомизированное, 2026-11-04
+
+## Снижение тромбоцитов на химиотерапии с оксалиплатином: причины и что с этим делают
+
+Найдено работ: 50
+
+
+Источники:
+
+1. [Romiplostim versus Placebo for Chemotherapy-Induced Thrombocytopenia.](https://europepmc.org/article/MED/41812193) — фаза 3, 2026-03-01
+2. [Burden of illness of non-hematopoietic stem cell transplant-related hepatic sinusoidal obstruction syndrome: A systematic review](https://europepmc.org/article/AGR/IND608694416) — систематический обзор, 2024-10-01
+3. [Burden of illness of non-hematopoietic stem cell transplant-related hepatic sinusoidal obstruction syndrome: A systematic review.](https://europepmc.org/article/MED/39640784) — систематический обзор, 2024-08-31
+4. [PD-1/PD-L1 inhibitor-induced immune thrombocytopenia: A pharmacovigilance study and systematic review.](https://europepmc.org/article/MED/38359661) — систематический обзор, 2024-02-14
+5. [Comparison of Thrombocytopenia and Splenomegaly in Locally Advanced Rectal Cancer Patients Receiving Total Neoadjuvant Therapy With and Without Immunotherapy.](https://europepmc.org/article/MED/42576445) — наблюдательное или другое, 2026-08-01
+6. [Early-onset severe sinusoidal obstruction syndrome following adjuvant CAPOX: clinicoradiological diagnosis and favourable outcome after treatment with defibrotide.](https://europepmc.org/article/MED/42549748) — наблюдательное или другое, 2026-08-04
+7. [Investigating Genetic Risk to Oxaliplatin-Induced Sinusoidal Obstruction Syndrome in Colorectal Cancer Through Routinely Available Next-Generation Sequencing Data.](https://europepmc.org/article/MED/41786212) — наблюдательное или другое, 2026-03-03
+8. [Berberine Attenuates Hepatic Sinusoidal Obstruction Syndrome by Inhibiting Endothelial-mediated Neutrophil Recruitment and Activation.](https://europepmc.org/article/MED/42724008) — наблюдательное или другое, 2026-07-20
+9. [Clinical characteristics, treatment, and outcomes of Oxaliplatin-induced immune thrombocytopenia.](https://europepmc.org/article/MED/42220484) — наблюдательное или другое, 2026-05-14
+10. [Oxaliplatin versus irinotecan as first-line therapy in metastatic colorectal cancer with prior adjuvant treatment: a retrospective study on efficacy, sequential therapy, and the impact of thrombocytopenia.](https://europepmc.org/article/MED/41333219) — наблюдательное или другое, 2025-11-17
+
+## Как по РЭА (CEA) судить, действует ли лечение метастатического рака толстой кишки?
+
+Найдено работ: 24
+
+
+Источники:
+
+1. [Exploring Early Kinetic Profiles of CEA, ctDNA and cfDNA in Patients With RAS-/BRAF-Mutated Metastatic Colorectal Cancer.](https://europepmc.org/article/MED/39743478) — фаза 3, 2024-12-03
+2. [Meta-analysis of the prognostic value of serum carcinoembryonic antigen in patients with colorectal cancer liver metastases after hepatectomy.](https://europepmc.org/article/MED/37997904) — метаанализ, 2023-11-13
+3. [Significance of CEA Dynamics and Systemic Inflammatory Markers in HER2-Positive Metastatic Colorectal Cancer Patients Undergoing First-Line Chemotherapy: A Real-World Cohort Study.](https://europepmc.org/article/MED/41597386) — наблюдательное или другое, 2026-01-02
+4. [Beyond individual markers: Prognostic value of the combined CEA/PNI score in metastatic colorectal cancer as a predictor of survival.](https://europepmc.org/article/MED/42008520) — наблюдательное или другое, 2026-04-20
+5. [Novel tumor marker index combining carcinoembryonic antigen and carbohydrate antigen 19-9: New prognostic factor for metastatic colorectal cancer.](https://europepmc.org/article/MED/40487947) — наблюдательное или другое, 2025-05-01
+6. [Carcinoembryonic antigen kinetics predict response to first-line treatment in metastatic colorectal cancer: Analysis from PRODIGE 9 trial.](https://europepmc.org/article/MED/36725401) — наблюдательное или другое, 2023-01-31
+7. [Gamma-Glutamyl Transferase Plus Carcinoembryonic Antigen Ratio Index: A Promising Biomarker Associated with Treatment Response to Neoadjuvant Chemotherapy for Patients with Colorectal Cancer Liver Metastases.](https://europepmc.org/article/MED/39996917) — наблюдательное или другое, 2025-02-18
+8. [Statistical Modeling of Relations Between PET/CT Parameters and CEA in Recurrent and Metastatic Colorectal Cancer.](https://europepmc.org/article/MED/37711491) — наблюдательное или другое, 2023-06-01
+9. [CEA dynamics for predicting response after anti-EGFR monoclonal antibody treatment in metastatic colorectal cancer.](https://europepmc.org/article/MED/37185297) — наблюдательное или другое, 2023-04-25
+10. [Preclinical efficacy of a HER2 synNotch/CEA-CAR combinatorial immunotherapy against colorectal cancer with HER2 amplification.](https://europepmc.org/article/MED/38894542) — наблюдательное или другое, 2024-06-17
