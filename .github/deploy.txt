@@ -572,3 +572,4 @@
 2026-12-23 Иконка: целый кончик — очищенный оригинал без подрезки (fav-clean.png, ss-fav-32.png). Откат: опция ss_icon_old=1.
 2026-12-24 SEO: title/description /en/templates/ /en/presets/ /en/music/ под запросы (dark/melodic techno, calm/cinematic/uplifting); тексты Копирайтера в каталоги (music by mood + FAQ, presets, dark techno); словарь умного поиска. Откат: revert 1500f0de 385e6110 42005964
 2026-12-24 Языки, шаг 1: IT и PT убраны из hreflang/переключателя/карты сайта, /it/ /pt/ → 301 на EN (записи целы). Откат: wp_update_option ss_lang_itpt_off=1
+2026-12-24 Языки, шаг 2: DE — 14 основных страниц, FR/ES — только магазин; остальные страницы этих языков → 301 на EN, hreflang/переключатель без них. Откат: wp_update_option ss_lang_step2_off=1
