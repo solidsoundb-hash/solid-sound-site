@@ -382,7 +382,7 @@ body.ssp-open .w-toplink{bottom:90px!important}
 @media(max-width:767px){
   html body .ssp{display:grid;grid-template-columns:40px minmax(0,1fr) auto auto auto auto;grid-template-rows:22px 44px;grid-template-areas:"wv wv wv wv wv wv" "cv mt lk ct q x";column-gap:8px;row-gap:2px;align-content:start;align-items:center;height:72px;padding:2px 8px 0 10px;left:0;right:0;border-radius:0;border-bottom:1px solid rgba(255,255,255,.22)} /* owner 24.12 «раздели»: 1 px line between player and bottom bar */
   html body .ssp-mprog{display:none}
-  html body .ssp-wv{grid-area:wv;display:flex;align-items:center;gap:6px;min-width:0;height:22px;margin:0 -8px 0 -10px;padding:0 8px 0 10px;border-bottom:1px solid rgba(255,255,255,.16)} /* owner 24.12: wave strip separated by a line */
+  html body .ssp-wv{grid-area:wv;display:flex;align-items:center;gap:6px;min-width:0;height:22px}
   html body .ssp-wave{height:20px;touch-action:none}
   html body .ssp-cur,html body .ssp-dur{font-size:10px;min-width:26px}
   html body .ssp-cover{grid-area:cv;width:40px;height:40px;flex-basis:40px}
