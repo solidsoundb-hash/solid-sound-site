@@ -112,3 +112,4 @@
 2026-12-24 13:17:51 tabs-before /en/
 2026-12-24 13:24:59 tabs-after /en/ /en/all-products/
 2026-12-24 13:30:06 a31x-ssn-before /en/all-products/
+2026-12-24 13:30:37 a31x-phones-ssn-before /en/all-products/
