@@ -377,23 +377,22 @@ body.ssp-open .w-toplink{bottom:90px!important}
 .w-grid.layout_195 .ss-price-hidden{display:none!important}
 /* 23.11 QA: on phones the sort list is 16 px — iPhone does not zoom the page when it is tapped */
 @media(max-width:760px){.w-order select,.sstb .w-order select{font-size:16px!important}}
-/* 24.12 (owner: «плеер сделай такой же, как и на ПК, с волноформой»; «раздели эту полосу») phones: cover · title over the waveform · controls,
-   64 px, flush on the bottom bar (dock() in player.js) with a 1 px divider line, full width, no rounding */
+/* 24.12 (owner: «щель убери, а волноформу сверху сделай») phones: the waveform is a full-width strip on top of the player
+   (instead of the thin 3 px line), the row under it = cover · title · controls; 72 px; the player sits flush on the bottom bar */
 @media(max-width:767px){
-  html body .ssp{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto auto auto;grid-template-rows:20px 26px;grid-template-areas:"cv mt lk ct q x" "cv wv wv ct q x";column-gap:8px;row-gap:2px;align-content:center;align-items:center;height:64px;padding:0 8px 0 10px;left:0;right:0;border-radius:0;border-bottom:1px solid rgba(255,255,255,.12)}
+  html body .ssp{display:grid;grid-template-columns:40px minmax(0,1fr) auto auto auto auto;grid-template-rows:22px 44px;grid-template-areas:"wv wv wv wv wv wv" "cv mt lk ct q x";column-gap:8px;row-gap:2px;align-content:start;align-items:center;height:72px;padding:2px 8px 0 10px;left:0;right:0;border-radius:0;border-bottom:1px solid rgba(255,255,255,.12)} /* owner 24.12 «раздели»: 1 px line between player and bottom bar */
   html body .ssp-mprog{display:none}
-  html body .ssp-cover{grid-area:cv;align-self:center}
-  html body .ssp-meta{grid-area:mt;min-width:0;align-self:end}
-  html body .ssp-author{display:none}
-  html body .ssp-title{font-size:13px;line-height:18px}
-  html body .ssp-like-slot{grid-area:lk;align-self:end}
-  html body .ssp-like-slot .ss-like{font-size:11px;padding:0 4px;height:20px}
-  html body .ssp-wv{grid-area:wv;display:flex;gap:6px;min-width:0;height:26px}
-  html body .ssp-wave{height:24px;touch-action:none}
+  html body .ssp-wv{grid-area:wv;display:flex;align-items:center;gap:6px;min-width:0;height:22px}
+  html body .ssp-wave{height:20px;touch-action:none}
   html body .ssp-cur,html body .ssp-dur{font-size:10px;min-width:26px}
+  html body .ssp-cover{grid-area:cv;width:40px;height:40px;flex-basis:40px}
+  html body .ssp-meta{grid-area:mt;min-width:0}
+  html body .ssp-title{font-size:13.5px}
+  html body .ssp-author{font-size:11px}
+  html body .ssp-like-slot{grid-area:lk}
   html body .ssp-ctrl{grid-area:ct}
   html body .ssp-q{grid-area:q}
   html body .ssp-close{grid-area:x}
   html body .ssp-vol{display:none}
 }
-@media(max-width:400px){html body .ssp{grid-template-columns:40px minmax(0,1fr) auto auto auto auto;column-gap:6px}html body .ssp-cover{width:40px;height:40px;flex-basis:40px}html body .ssp-dur{display:none}}
+@media(max-width:400px){html body .ssp{column-gap:6px}}
