@@ -86,6 +86,9 @@ function ss_ns_render() {
 				<h3 class="ssn-t"><a href="<?php echo esc_url( $r['u'] ); ?>"><?php echo esc_html( $r['t'] ); ?></a></h3>
 				<?php if ( $r['chips'] ) : ?><div class="ssn-ch"><?php foreach ( $r['chips'] as $c ) echo '<span>' . esc_html( $c ) . '</span>'; ?></div><?php endif; ?>
 				<?php if ( $r['d'] ) : ?><p class="ssn-d"><?php echo esc_html( $r['d'] ); ?></p><?php endif; ?>
+				<?php /* 24.12 (owner, iPhone screenshot: «адаптируй слайдер под A31 и другие телефоны») phones: one short line instead of the table */
+				$ssn_mini = array_filter( array( $r['chips'][0] ?? '', ! empty( $r['sp']['BPM'] ) ? preg_replace( '/\s*bpm$/i', '', $r['sp']['BPM'] ) . ' BPM' : '', $r['sp']['Key'] ?? '', $r['sp']['Length'] ?? ( $r['sp']['Synth'] ?? '' ) ) );
+				if ( $ssn_mini ) echo '<p class="ssn-mini">' . esc_html( implode( ' · ', $ssn_mini ) ) . '</p>'; ?>
 				<?php if ( $r['sp'] ) : ?><dl class="ssn-sp"><?php foreach ( $r['sp'] as $k => $v ) echo '<div><dt>' . esc_html( $k ) . '</dt><dd>' . esc_html( $v ) . '</dd></div>'; ?></dl><?php endif; ?>
 				<?php if ( $r['mp3'] ) : ?><div class="ssn-wv"><audio class="wp-audio-shortcode" preload="none" src="<?php echo esc_url( $r['mp3'] ); ?>"></audio></div><?php endif; ?>
 				<div class="ssn-f">
@@ -126,6 +129,17 @@ function ss_ns_render() {
 @media(max-width:1100px){.ssn{max-width:none}}
 @media(max-width:700px){.ssn-s{grid-template-columns:108px minmax(0,1fr);gap:10px 12px;padding:12px}.ssn-b{display:contents}.ssn-cov{grid-column:1;grid-row:1/3}.ssn-top{grid-column:2;grid-row:1;align-self:end}.ssn-t{grid-column:2;grid-row:2;align-self:start;font-size:19px!important}
 .ssn-ch,.ssn-d,.ssn-sp,.ssn-wv,.ssn-f{grid-column:1/-1}.ssn-sp{grid-template-columns:1fr 1fr;padding:8px 0!important}.ssn-sp dd{font-size:13.5px}.ssn-ch span{font-size:12px;padding:4px 8px}.ssn-d{font-size:14px!important;-webkit-line-clamp:2;max-height:3.1em}.ssn-pr{font-size:20px}.ssn-f{gap:8px}.ssn-f button,.ssn-f a{height:40px;padding:0 14px;font-size:14px!important}.ssn-more{display:none!important}.ssn-n{display:none}.ssn-nav button{width:36px;height:36px}.ssn-age{display:none}}
+/* 24.12 owner («адаптируй слайдер всех продуктов под A31 и другие телефоны»): on phones the whole card fits above the bottom bar —
+   smaller cover with the title (2 lines) and badges next to it, 2-line description, ONE line «genre · BPM · key · length» instead of the
+   table and chips (they are on the product page), the player right away. Desktop unchanged. Cards keep one height (flex row stretch). */
+.ssn-mini{display:none}
+@media(max-width:600px){.ssn-s{grid-template-columns:84px minmax(0,1fr)!important;gap:8px 12px!important;padding:12px!important}
+.ssn-cov{grid-row:1/3!important}.ssn-top{gap:6px!important}.ssn-new,.ssn-fmt{font-size:10.5px!important;padding:3px 7px!important}
+.ssn-t{font-size:17px!important;line-height:1.2!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ssn-ch,.ssn-sp{display:none!important}
+.ssn-d{font-size:13.5px!important;line-height:1.45!important;-webkit-line-clamp:2!important;max-height:2.9em!important;min-height:2.9em}
+.ssn-mini{display:block;grid-column:1/-1;margin:0!important;color:#E2DCD4;font:600 13px/1.3 Roboto,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ssn-wv{min-height:44px}.ssn-f{margin-top:0!important}}
 html.ss-lite .ssn-tr{scroll-behavior:auto}html.ss-lite .ssn-cov img{transition:none}
 /* 22.12 (owner's screenshot 19.12, Тестировщик's CSS): the player row stays one row whatever other CSS says */
 .ssn-wv .ssw{display:flex!important;align-items:center!important;gap:10px}.ssn-wv .ssw-add{flex:0 0 30px!important;width:30px!important;height:30px!important;padding:0!important}.ssn-wv .ssw-cur,.ssn-wv .ssw-dur{flex:0 0 auto!important;display:inline!important}.ssn-wv .ssw-wave{flex:1 1 auto!important;min-width:0}
