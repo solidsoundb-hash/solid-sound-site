@@ -409,7 +409,7 @@ body.ss-wow #ss-app .ssx .card .left .acts .ss-cp{flex:1 1 auto;align-self:cente
 body.ss-wow #ss-app .ssx .card .left .acts .ss-cp b{color:#F59E0B;font-weight:700}body.ss-wow #ss-app .ssx .card .left .acts .ss-cp:hover b{text-decoration:underline}
 @media(max-width:600px){body.ss-wow #ss-app .ssx .card .left .acts .ss-cp{flex-basis:100%;order:5;text-align:center;font-size:13px}}
 /* Finishing: the description box on the right (replaces the before/after box) */
-body.ss-wow #ss-app .ssx .ssw-match.ssw-desc{cursor:default;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;text-align:left!important;gap:6px!important;aspect-ratio:auto!important;padding:18px!important}
+body.ss-wow #ss-app .ssx .ssw-match.ssw-desc:empty{display:none!important}body.ss-wow #ss-app .ssx .ssw-match.ssw-desc{cursor:default;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;text-align:left!important;gap:6px!important;aspect-ratio:auto!important;padding:18px!important}
 body.ss-wow #ss-app .ssx .ssw-desc b{color:#fff;font:800 19px/1.25 "Exo 2",sans-serif}body.ss-wow #ss-app .ssx .ssw-desc .pp{color:#F59E0B;font:700 15px "Exo 2",sans-serif}
 body.ss-wow #ss-app .ssx .ssw-desc p{margin:4px 0 0;color:#CBD5E1;font:400 14px/1.5 Roboto,sans-serif}
 body.ss-wow #ss-app .ssx .ssw-desc ul{margin:6px 0 0;padding:0;list-style:none}body.ss-wow #ss-app .ssx .ssw-desc li{position:relative;padding-left:18px;margin:3px 0;color:#94A3B8;font:400 13px Roboto,sans-serif}body.ss-wow #ss-app .ssx .ssw-desc li:before{content:"✓";position:absolute;left:0;color:#34D399;font-weight:800}body.ss-wow #ss-app .ssx .ssw-desc .pay{margin-top:6px;color:#94A3B8;font:400 12.5px/1.4 Roboto,sans-serif}
@@ -751,11 +751,11 @@ function sides(ssx){var L=ssx.querySelectorAll('.card .left'),AB=window.SS_AB||[
    'mastering':['Mixed, needs a master?','from €'+PRC.master+' · 24–48 h','A loud, clean master for Spotify, Beatport and clubs.'],
    'live video call':['Want to work live?','€'+PRC.live+' / 60 min','An engineer works on your track together with you, live.']};
   var box=document.createElement('div');box.className='ssw-match ssw-desc';if(acts)left.insertBefore(box,acts);else left.appendChild(box);
-  if(acts){var ex=document.createElement('a');ex.className='cta g';ex.href='#examples';ex.textContent='Hear examples';var g=acts.querySelector('a.cta.g');if(g)acts.replaceChild(ex,g);else acts.appendChild(ex);
+  if(acts){var ex=document.createElement('a');ex.className='cta g';ex.href='#examples';ex.innerHTML='<svg class="ssi" width="16" height="16" aria-hidden="true"><use href="#ssi-play"></use></svg>Hear examples';var g=acts.querySelector('a.cta.g');if(g)acts.replaceChild(ex,g);else acts.appendChild(ex);
    ex.addEventListener('click',function(e){var t=document.getElementById('examples');if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}})}
   var last='';function run(){var c=left.querySelector('.chips.one .on'),k=c?c.textContent.trim().toLowerCase():'',d=D[k];if(!d||k===last)return;last=k;
    box.innerHTML='<b>'+esc(d[0])+'</b><span class="pp">'+esc(d[1])+'</span><p>'+esc(d[2])+'</p>'+(/^Free/.test(d[1])?'':'<small class="pay">Pay 50 % to start, the rest when you love it.</small>')}
-  left.addEventListener('click',function(){requestAnimationFrame(run)});run()})(L[2]);
+  left.addEventListener('click',function(){requestAnimationFrame(run)});run()})(L[1]);
  /* Releasing (owner 19.11: «кнопки должны нажиматься, квадратик справа показывает, что клиент выбрал») */
  (function(left){if(!left||left.querySelector('.ssw-match'))return;var f=left.querySelector('.f .chips');if(!f)return;var acts=left.querySelector('.acts');
   var IC={'mix':'M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0','master':'M12 3v18M5 8l7-5 7 5','stem':'M3 12h3l3-8 4 16 3-8h5','instr':'M9 18V5l11-2v13','call':'M15 10l5-3v10l-5-3zM3 7h12v10H3z','meta':'M4 4h10l6 6v10H4zM8 13h8M8 17h5'};
@@ -775,7 +775,7 @@ function sides(ssx){var L=ssx.querySelectorAll('.card .left'),AB=window.SS_AB||[
    box.innerHTML='<b>Your set pack</b><small>'+(n?esc(n)+' tracks · ':'')+sel.length+' of '+all.length+' selected · price in 1 minute</small><span class="rl">'+all.map(function(x){var o=x.classList.contains('on');return '<span class="ri'+(o?' on':'')+'">'+ic(x.textContent)+'<em>'+esc(x.textContent)+'</em><i aria-hidden="true">'+(o?'✓':'+')+'</i></span>'}).join('')+'</span>';
    var a=left.querySelector('.acts a.cta');if(a){var u=a.href.split('#')[0].split('?')[0];a.href=u+'?set='+encodeURIComponent(n)+'&inc='+encodeURIComponent(sel.map(function(x){return x.textContent.trim()}).join(','))}}
   box.addEventListener('click',function(e){var r=e.target.closest&&e.target.closest('.ri');if(!r)return;var t=r.querySelector('em').textContent;[].forEach.call(need.querySelectorAll('span'),function(x){if(x.textContent===t)x.classList.toggle('on')});run()});
-  left.addEventListener('click',function(){requestAnimationFrame(run)});run()})(L[4]);
+  left.addEventListener('click',function(){requestAnimationFrame(run)});run()})(L[3]);
  /* Video & ads: our work for picture — opens the video */
  /* Video & ads (owner 19.11: «на основе вопроса — зачем это клиенту»): where it goes + what's wrong -> "Your fix", the loudness
     we deliver at, and two of our videos */
@@ -791,15 +791,15 @@ function sides(ssx){var L=ssx.querySelectorAll('.card .left'),AB=window.SS_AB||[
    box._v=vids;
    var a=left.querySelector('.acts a.cta');if(a){var u=a.href.split('#')[0].replace(/([?&])(for|fix)=[^&]*/g,'').replace(/[?&]$/,'');a.href=u+(u.indexOf('?')>-1?'&':'?')+'for='+encodeURIComponent(w)+'&fix='+encodeURIComponent(sel.join(','))}}
   box.addEventListener('click',function(e){var r=e.target.closest&&e.target.closest('.ri[data-p]');if(r){var t=r.getAttribute('data-p');[].forEach.call(pain.querySelectorAll('span'),function(x){if(x.textContent.trim()===t)x.classList.toggle('on')});run();return}var m=e.target.closest&&e.target.closest('.mx');if(!m)return;var x=box._v&&box._v[+m.getAttribute('data-k')];if(!x)return;var id=String(x.yt).split('/').pop().split('?')[0];if(window.ssYtOpen)ssYtOpen(id,x.title);else window.open('https://www.youtube.com/watch?v='+id,'_blank','noopener')});
-  left.addEventListener('click',function(){requestAnimationFrame(run)});run()})(L[5]);
+  left.addEventListener('click',function(){requestAnimationFrame(run)});run()})(L[4]);
  /* Get help: one answer open at a time */
- (function(left){if(!left)return;left.addEventListener('toggle',function(e){var d=e.target;if(!d.open||d.tagName!=='DETAILS')return;[].forEach.call(left.querySelectorAll('details[open]'),function(x){if(x!==d)x.open=false})},true)})(L[0]);
+ (function(left){if(!left)return;left.addEventListener('toggle',function(e){var d=e.target;if(!d.open||d.tagName!=='DETAILS')return;[].forEach.call(left.querySelectorAll('details[open]'),function(x){if(x!==d)x.open=false})},true)})(L[0]); /* 24.12: cards = Writing 0 · Finishing 1 · Release 2 · DJ set 3 · Video 4 · Just starting 5 · More 6 (the Free card is gone since 24.12 — indices shifted by one) */;
  /* More: "Preparing a live set" now has its own tab (DJ set) — go there instead of the price list */
- (function(left){if(!left)return;[].forEach.call(left.querySelectorAll('a'),function(a){if(!/live set/i.test(a.textContent))return;a.addEventListener('click',function(e){var b=[].filter.call(ssx.querySelectorAll('.tasks button'),function(x){return /DJ set/i.test(x.textContent)})[0];if(!b)return;e.preventDefault();b.click();try{ssx.scrollIntoView({behavior:'smooth',block:'start'})}catch(x){}})})})(L[6]);
+ (function(left){if(!left)return;[].forEach.call(left.querySelectorAll('a'),function(a){if(!/live set/i.test(a.textContent))return;a.addEventListener('click',function(e){var b=[].filter.call(ssx.querySelectorAll('.tasks button'),function(x){return /DJ set/i.test(x.textContent)})[0];if(!b)return;e.preventDefault();b.click();try{ssx.scrollIntoView({behavior:'smooth',block:'start'})}catch(x){}})})})(L[5]);
  /* "Before / after" in the Video card -> the Examples section, its video tab (owner 19.11) */
  (function(left){var a=left&&[].filter.call(left.querySelectorAll('.acts a'),function(x){return /before/i.test(x.textContent)})[0];if(!a)return;
   a.addEventListener('click',function(e){var ex=document.getElementById('examples');if(!ex)return;e.preventDefault();ex.scrollIntoView({behavior:'smooth',block:'start'});
-   setTimeout(function(){var t=[].filter.call(ex.querySelectorAll('button,[role=tab]'),function(x){return /video/i.test(x.textContent)})[0];if(t)t.click()},450)})})(L[5]);
+   setTimeout(function(){var t=[].filter.call(ex.querySelectorAll('button,[role=tab]'),function(x){return /video/i.test(x.textContent)})[0];if(t)t.click()},450)})})(L[4]);
 }
 /* (owner 19.11 «наши преимущества красиво — только самые основные») the Client dashboard section becomes "why us":
    4 advantages with icons above the revision player (the player illustrates the first one) */
