@@ -29,8 +29,9 @@ const pages = [['home','/en/'],['catalog','/en/all-products/'],['product','/prod
         return {over,wide,icons:ic.length,mixed,missing};
       });
       let play='';
-      if (pn==='product') { try { const btn=p.locator('.ssw-btn:visible').first(); const before=await btn.innerHTML(); await btn.click({timeout:5000}); await p.waitForTimeout(2500);
-        play = (await btn.innerHTML())!==before ? 'играет (кнопка → пауза)' : 'НЕ ИГРАЕТ (кнопка не сменилась)';   // sound goes via Web Audio, not <audio> } catch(e){ play='кнопка: '+e.message.slice(0,50); } }
+      if (pn==='product') { try { const btn=p.locator('.ssw-btn:visible').first(); const st8=()=>p.evaluate(()=>document.body.className+'|'+[...document.querySelectorAll('.ssw,.ssw *')].map(e=>e.className.baseVal??e.className).join(',')+'|'+document.querySelectorAll('[class*=mini],[class*=dock],[id*=mini]').length);
+        const before=await st8(); await btn.click({timeout:5000}); await p.waitForTimeout(2500);
+        play = (await st8())!==before ? 'играет (плеер сменил состояние)' : 'НЕ ИГРАЕТ (ничего не сменилось) — смотри снимок'; /* sound goes via Web Audio, not <audio> */ } catch(e){ play='кнопка: '+e.message.slice(0,50); } }
       await p.screenshot({path:`${out}/${pn}-${sn}.png`});
       res.push([sn,pn,st,ms,info.over,info.wide.join(' '),info.icons,info.missing,info.mixed.join(' '),play,errs.slice(0,2).join(' | ')]);
       console.log(res.at(-1).join(' ¦ '));
