@@ -29,7 +29,7 @@ function ss_vp_url( $slug, $path ) {
 	if ( ! ss_vp_is_page() ) return null;
 	$home = untrailingslashit( get_option( 'home' ) );
 	if ( 'en' === $slug ) return $home . ( 0 === strpos( $path, '/studio-calculator' ) ? '' : '/en' ) . $path; /* the calculator's English address has no /en/ */
-	if ( in_array( $slug, ss_vp_langs(), true ) ) return $home . '/' . $slug . $path;
+	if ( in_array( $slug, ss_vp_langs(), true ) ) return ( function_exists( 'ss_ls2_vp_ok' ) && ! ss_ls2_vp_ok( $slug, $path ) ) ? false : $home . '/' . $slug . $path; /* 24.12 language scheme step 2 */
 	return false; /* 15.12: no copy in this language → not offered (was the language's home page) */
 }
 function ss_vp_dict( $l ) {
@@ -68,7 +68,7 @@ add_action( 'wp_head', function () {
 	$home = untrailingslashit( get_option( 'home' ) ); $p = ss_vp_path();
 	$loc = array( 'de' => 'de', 'fr' => 'fr', 'es' => 'es', 'ua' => 'uk', 'it' => 'it', 'pt' => 'pt' );
 	echo '<link rel="alternate" hreflang="en" href="' . esc_url( $home . '/en' . $p ) . "\" />\n";
-	foreach ( ss_vp_dict_langs() as $l ) echo '<link rel="alternate" hreflang="' . esc_attr( $loc[ $l ] ?? $l ) . '" href="' . esc_url( $home . '/' . $l . $p ) . "\" />\n";
+	foreach ( ss_vp_dict_langs() as $l ) { if ( function_exists( 'ss_ls2_vp_ok' ) && ! ss_ls2_vp_ok( $l, $p ) ) continue; echo '<link rel="alternate" hreflang="' . esc_attr( $loc[ $l ] ?? $l ) . '" href="' . esc_url( $home . '/' . $l . $p ) . "\" />\n"; }
 	echo '<link rel="alternate" hreflang="x-default" href="' . esc_url( $home . '/en' . $p ) . "\" />\n";
 }, 2 );
 function ss_vp_canonical() { return untrailingslashit( get_option( 'home' ) ) . '/' . ( ss_vp_dict( ss_vp_lang() ) ? ss_vp_lang() : 'en' ) . ss_vp_path(); } /* no dictionary yet → the English page is the original */
