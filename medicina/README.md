@@ -4,7 +4,10 @@
 
 - `bot.py articles` — научные статьи (Europe PMC, включая PubMed), 4 раза в сутки → `reports/articles.md`
 - `bot.py trials` — клинические исследования с открытым набором (ClinicalTrials.gov), раз в сутки → `reports/trials.md`
+- `bot.py questions` — вопросы из `questions.json`: робот ищет лучшие работы, бесплатный ИИ (Cloudflare) пишет сводку по-русски, выводы без источника или с чужими числами отбрасываются → `reports/questions.md`
 - `data/` — накопленная база, руками не править
+
+Новый вопрос: добавить запись в `questions.json` — только общая формулировка, без сведений о человеке; `query` — запрос Europe PMC.
 
 Запуск вручную: Actions → «Медицина» → Run workflow. Выключить: там же → Disable workflow.
 

@@ -1,0 +1,38 @@
+[
+ {
+  "id": "after-response",
+  "title": "Опухоль уменьшилась на первой линии химиотерапии при IV стадии: продолжать, перейти на поддерживающую терапию или сделать паузу?",
+  "query": "(TITLE:\"colorectal\" OR TITLE:\"colon cancer\") AND metastatic AND (TITLE:\"maintenance\" OR TITLE:\"treatment holiday\" OR TITLE:\"de-escalation\" OR TITLE:\"intermittent\")",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "liver-peritoneum",
+  "title": "Метастазы и в печени, и на брюшине: кому помогает операция?",
+  "query": "(TITLE:\"colorectal\" OR TITLE:\"colon cancer\") AND TITLE:\"peritoneal\" AND TITLE:\"liver\" AND (cytoreductive OR hepatectomy OR resection)",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "conversion",
+  "title": "Много метастазов в печени: когда химиотерапия делает операцию возможной?",
+  "query": "(TITLE:\"colorectal\" OR TITLE:\"colon cancer\") AND TITLE:\"liver\" AND (TITLE:\"conversion\" OR TITLE:\"initially unresectable\")",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "biomarkers",
+  "title": "Какие молекулярные анализы нужны при метастатическом раке толстой кишки и как они меняют лечение?",
+  "query": "(TITLE:\"colorectal\" OR TITLE:\"colon cancer\") AND metastatic AND (TITLE:\"biomarker\" OR TITLE:\"biomarkers\" OR TITLE:\"molecular testing\" OR TITLE:\"precision\")",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "narrowing",
+  "title": "Опухоль сужает кишку: стент, стома или операция и как не пропустить непроходимость?",
+  "query": "(TITLE:\"colorectal\" OR TITLE:\"colon cancer\") AND (TITLE:\"stent\" OR TITLE:\"obstruction\" OR TITLE:\"obstructing\")",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "nutrition",
+  "title": "Питание, вес и физическая активность во время химиотерапии рака толстой кишки",
+  "query": "(TITLE:\"colorectal\" OR TITLE:\"colon cancer\") AND chemotherapy AND (TITLE:\"nutrition\" OR TITLE:\"nutritional\" OR TITLE:\"exercise\" OR TITLE:\"sarcopenia\")",
+  "added": "2026-12-24"
+ }
+]

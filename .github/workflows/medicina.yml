@@ -7,7 +7,7 @@ on:
     - cron: "37 1,7,13,19 * * *"
   push:
     branches: [main, claude/gracious-ride-cl7jnp]
-    paths: ["medicina/bot.py", ".github/workflows/medicina.yml"]
+    paths: ["medicina/bot.py", "medicina/questions.json", ".github/workflows/medicina.yml"]
 permissions:
   contents: write
 concurrency: medicina
@@ -27,6 +27,14 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = schedule ] && grep -q "Обновлено $(date -u +%F)" medicina/reports/trials.md 2>/dev/null; then echo "сегодня уже было"; exit 0; fi
           python3 medicina/bot.py trials
+      - name: Вопросы и ИИ-сводка
+        id: questions
+        continue-on-error: true
+        env:
+          AI_MAX: "6"
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: python3 medicina/bot.py questions
       - name: Сохранить
         run: |
           git config user.name medicina-robot && git config user.email actions@users.noreply.github.com
@@ -36,5 +44,5 @@ jobs:
           for i in 1 2 3 4; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep 5; done
           exit 1
       - name: Итог
-        if: steps.articles.outcome == 'failure' || steps.trials.outcome == 'failure'
+        if: steps.articles.outcome == 'failure' || steps.trials.outcome == 'failure' || steps.questions.outcome == 'failure'
         run: echo "Одна из баз не ответила, см. шаги выше" && exit 1
