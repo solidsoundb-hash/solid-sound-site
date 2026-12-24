@@ -15,7 +15,7 @@ function ss_wow_on() {
 }
 
 function ss_wow_items() {
-	$c = get_transient( 'ss_wow_items3' );
+	$c = get_transient( 'ss_wow_items4' );
 	if ( is_array( $c ) ) return $c;
 	$keys = function_exists( 'ss_ap_keys' ) ? ss_ap_keys() : array();
 	$val  = function ( $k, $pid ) use ( $keys ) {
@@ -40,13 +40,14 @@ function ss_wow_items() {
 			'g' => is_wp_error( $g ) ? '' : strtolower( implode( '|', $g ) ),
 			'b' => (int) preg_replace( '/\D.*/', '', $val( 'bpm', $p->ID ) ), 'k' => $val( 'key', $p->ID ),
 			'f' => is_wp_error( $f ) ? '' : implode( '|', $f ),
+			'w' => $mp3 && basename( (string) parse_url( $mp3, PHP_URL_PATH ) ) === (string) get_post_meta( $p->ID, '_ss_peaks_src', true ) ? (string) get_post_meta( $p->ID, '_ss_peaks', true ) : '', 'd' => (float) get_post_meta( $p->ID, '_ss_dur', true ), /* 24.12 stored waveform → the bottom player draws it on phones with no extra download */
 			'pr' => (float) ( ( $wp = function_exists( 'wc_get_product' ) ? wc_get_product( $p->ID ) : null ) ? $wp->get_price( 'edit' ) : 0 ), /* 24.12 owner: match card shows «from €24» — base price, the visitor's currency via ssMoney() */
 		);
 	}
-	set_transient( 'ss_wow_items3', $out, HOUR_IN_SECONDS );
+	set_transient( 'ss_wow_items4', $out, HOUR_IN_SECONDS );
 	return $out;
 }
-add_action( 'save_post_product', function () { delete_transient( 'ss_wow_items3' ); } );
+add_action( 'save_post_product', function () { delete_transient( 'ss_wow_items4' ); } );
 
 add_action( 'wp_footer', function () {
 	if ( ! function_exists( 'ss_home_is_app_page' ) || ! ss_home_is_app_page() || ! ss_wow_on() ) return;
@@ -678,7 +679,7 @@ var W=<?php echo wp_json_encode( $items ); ?>,H1=<?php echo wp_json_encode( spri
 var WHY=<?php $wi = function_exists( 'ss_why_items' ) ? ss_why_items() : array(); $wo = array(); foreach ( array( 'For producers & DJs', 'For creators who sell', 'Learn & connect' ) as $g ) { if ( empty( $wi[ $g ] ) ) continue; $wo[] = array( esc_html( $g ), array_map( function ( $x ) { $x[3] = esc_url( $x[3] ); return array_map( 'esc_html', $x ); }, $wi[ $g ] ) ); } echo wp_json_encode( $wo ); ?>,WHYU=<?php echo wp_json_encode( esc_url( home_url( '/en/why-solid-sound/' ) ) ); ?>;
 var TR=<?php echo wp_json_encode( array( 'lcr' => ss_home_t( 'Learn · Create · Release' ), 'cl' => ss_home_t( 'Closest to your choice' ), 'one' => ss_home_t( ' template matches' ), 'many' => ss_home_t( ' templates match' ), 'tap' => ss_home_t( ' — tap to listen' ), 'from' => ss_home_t( 'from' ), 'free' => ss_home_t( 'Free' ) ) ); ?>;
 function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function track(x){return {pid:String(x.p),src:x.s,t:x.t,a:'Solid Sound',i:x.i,u:x.u}}
+function track(x){return {pid:String(x.p),src:x.s,t:x.t,a:'Solid Sound',i:x.i,u:x.u,w:x.w||'',d:+x.d||0}}
 function play(x,a){if(x.s&&window.SSP){var q=W.filter(function(y){return y.s}).map(track);try{SSP.play(track(x),q,null);if(a){var o=document.querySelector('.ssw-row a.pl');if(o)o.classList.remove('pl');a.classList.add('pl')}return true}catch(e){}}return false}
 function build(ssx){if(document.querySelector('.ssw-hero'))return;document.body.classList.add('ss-wow');
  var hero=document.createElement('div');hero.className='ssw-hero';hero.innerHTML='<p class="slg" role="heading" aria-level="2">'+H1+'</p><span class="k"><i></i>'+TR.lcr+'</span>';/* owner 16.11: slogan first, then the pill */

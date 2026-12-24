@@ -55,6 +55,12 @@ function Wave(host,opt){
   var self=this;
   if(window.ResizeObserver){this.ro=new ResizeObserver(function(){self.draw()});this.ro.observe(host)}
   host.addEventListener('click',function(e){var r=host.getBoundingClientRect();if(!r.width)return;var x=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));self.onSeek&&self.onSeek(x)});
+  /* 24.12 phones: drag a finger along the wave = seek (owner: «свайп по ней — тоже»); listeners only on the wave itself */
+  var drag=false,at=function(e){var r=host.getBoundingClientRect();return r.width?Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)):-1};
+  host.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')return;drag=true;try{host.setPointerCapture(e.pointerId)}catch(x){}});
+  host.addEventListener('pointermove',function(e){if(!drag)return;var x=at(e);if(x>=0){self.p=-1;self.setProgress(x)}});
+  host.addEventListener('pointerup',function(e){if(!drag)return;drag=false;var x=at(e);if(x>=0&&self.onSeek)self.onSeek(x)});
+  host.addEventListener('pointercancel',function(){drag=false});
   this.draw();
 }
 Wave.prototype.setPeaks=function(p){this.peaks=p;this.draw()};
@@ -258,7 +264,8 @@ var Bar={el:null,wave:null,
     b.querySelector('.ssp-author').textContent=t.a||'';
     var slot=b.querySelector('.ssp-like-slot');slot.innerHTML='';if(t.pid&&RT.p[t.pid])slot.appendChild(likeBtn(t.pid));
     var pk=peaksOf(t);this.wave.setPeaks(pk);
-    if(!pk)computePeaks(t,function(p){if(P.cur&&fileOf(P.cur.src)===fileOf(t.src))Bar.wave.setPeaks(p);refreshCardPeaks(t)});
+    /* 24.12 phones / ss-lite: only stored peaks — never download the MP3 a second time to draw the wave (traffic, weak CPU) */
+    if(!pk&&!(window.matchMedia&&matchMedia('(max-width:767px)').matches)&&!document.documentElement.classList.contains('ss-lite'))computePeaks(t,function(p){if(P.cur&&fileOf(P.cur.src)===fileOf(t.src))Bar.wave.setPeaks(p);refreshCardPeaks(t)});
     b.querySelector('.ssp-dur').textContent=fmt(durOf());
     b.querySelector('.ssp-qn').textContent=P.queue.length;
     b.querySelector('.ssp-prev').disabled=false;b.querySelector('.ssp-next').disabled=!hasNext();
