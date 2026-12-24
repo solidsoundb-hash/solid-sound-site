@@ -1,65 +1,156 @@
 {
  "now": {
-  "at": "2026-12-19 08:16 UTC",
+  "at": "2026-12-24 01:21 UTC",
   "open": 45,
-  "once": 24,
+  "once": 26,
   "printKB": 0.6,
-  "unusedKB": null,
-  "pages": 0,
+  "unusedKB": 15852,
+  "pages": 9,
   "deadPhp": 3,
   "deadJs": 0,
-  "css": 42,
-  "buildKB": 4775
+  "css": 41,
+  "buildKB": 4814
  },
  "top": [
   {
-   "kind": "Сервер: по таймеру на запросе посетителя",
-   "gain": "запись в базу ×1, обход папки ×1, чтение файла / проверка файла ×3",
-   "score": 42,
-   "where": "plugin/solid-sound-custom/src/modules/light-load.php:159 (init)",
-   "todo": "по таймеру: раз в сутки/час один посетитель ждёт эту работу — перенести в WP-Cron ночью или удалить, если диагностика больше не нужна"
+   "kind": "JS не используется",
+   "gain": "−835.9 КБ на страницу (1 стр., a31)",
+   "score": 1253.85,
+   "where": "js.stripe.com/v3/",
+   "todo": "грузить только на страницах, где нужен, или по действию (клик/прокрутка), остальное — defer"
   },
   {
-   "kind": "setInterval",
-   "gain": "7 мест",
-   "score": 21,
-   "where": "см. раздел «Код» ниже",
-   "todo": "заменить на MutationObserver + requestAnimationFrame (правило проекта)"
+   "kind": "JS не используется",
+   "gain": "−277.3 КБ на страницу (9 стр., a31)",
+   "score": 1247.8500000000001,
+   "where": "www.googletagmanager.com/gtag/js",
+   "todo": "грузить только на страницах, где нужен, или по действию (клик/прокрутка), остальное — defer"
   },
   {
-   "kind": "Старые одноразовые миграции",
-   "gain": "24 шт., 38 КБ PHP на каждом запросе",
-   "score": 18.89306640625,
-   "where": "plugin/solid-sound-custom/src/modules/prof.php:13, plugin/solid-sound-custom/src/modules/user-audit.php:12, plugin/solid-sound-custom/src/modules/dl-private.php:42, plugin/solid-sound-custom/src/modules/speed-diet.php:15, plugin/solid-sound-custom/src/modules/speed-opts.php:15 …",
-   "todo": "после проверки флага в базе — убрать из сборки (оставить только откат, если нужен)"
+   "kind": "CSS не используется",
+   "gain": "−403.3 КБ на страницу (6 стр., a31)",
+   "score": 987.8792132644556,
+   "where": "/…/themes/Impreza/css/A.style.min.css,qver=8.7.pagespeed.cf.BEABbXGU5z.css → тема Impreza (чужой код — только отключать/откладывать)",
+   "todo": "разделить: общий минимум + стили страницы; неиспользуемые правила убрать"
   },
   {
-   "kind": "Мёртвые модули",
-   "gain": "4 файлов",
-   "score": 16,
-   "where": "см. раздел «Код» ниже",
-   "todo": "удалить из src и сборки"
+   "kind": "CSS не используется",
+   "gain": "−405.5 КБ на страницу (3 стр., a31)",
+   "score": 702.3466024691797,
+   "where": "/…/themes/Impreza/css/style.min.css → тема Impreza (чужой код — только отключать/откладывать)",
+   "todo": "разделить: общий минимум + стили страницы; неиспользуемые правила убрать"
   },
   {
-   "kind": "Выключено навсегда",
-   "gain": "4.9 КБ кода",
-   "score": 6,
-   "where": "plugin/solid-sound-custom/src/custom.php:4379",
-   "todo": "удалить блок из src (функция отключена «return;»)"
+   "kind": "CSS не используется",
+   "gain": "−479.1 КБ на страницу (2 стр., a31)",
+   "score": 677.54971773295,
+   "where": "/…/plugins/js_composer/assets/css/A.js_composer.min.css,qver=6.8.0.pagespeed.cf.CLZNN8Egfy.css → плагин js_composer (чужой код — только отключать/откладывать)",
+   "todo": "разделить: общий минимум + стили страницы; неиспользуемые правила убрать"
   },
   {
-   "kind": "Мёртвые CSS-классы",
-   "gain": "42 классов",
-   "score": 4.2,
-   "where": "см. раздел «Код» ниже",
-   "todo": "проверить, что чужой код их не ставит, и убрать правила"
+   "kind": "JS не используется",
+   "gain": "−141.2 КБ на страницу (6 стр., a31)",
+   "score": 518.801927521477,
+   "where": "/…/themes/Impreza/js/us.core.min.js,qver=8.7.pagespeed.ce.ACVwiv8arX.js → тема Impreza (чужой код — только отключать/откладывать)",
+   "todo": "грузить только на страницах, где нужен, или по действию (клик/прокрутка), остальное — defer"
   },
   {
-   "kind": "Вставка в каждую страницу",
-   "gain": "~0.6 КБ HTML",
-   "score": 0.6259765625,
-   "where": "plugin/solid-sound-custom/src/custom.php:758 (wp_head)",
-   "todo": "печатать только на нужных страницах или вынести в файл с кешем"
+   "kind": "CSS не используется",
+   "gain": "−472.8 КБ на страницу (1 стр., a31)",
+   "score": 472.8,
+   "where": "/…/plugins/js_composer/assets/css/js_composer.min.css → плагин js_composer (чужой код — только отключать/откладывать)",
+   "todo": "разделить: общий минимум + стили страницы; неиспользуемые правила убрать"
+  },
+  {
+   "kind": "JS не используется",
+   "gain": "−140.2 КБ на страницу (3 стр., a31)",
+   "score": 364.2502848317348,
+   "where": "/…/themes/Impreza/js/us.core.min.js → тема Impreza (чужой код — только отключать/откладывать)",
+   "todo": "грузить только на страницах, где нужен, или по действию (клик/прокрутка), остальное — defer"
+  },
+  {
+   "kind": "JS не используется",
+   "gain": "−213.2 КБ на страницу (1 стр., a31)",
+   "score": 319.79999999999995,
+   "where": "accounts.google.com/gsi/client",
+   "todo": "грузить только на страницах, где нужен, или по действию (клик/прокрутка), остальное — defer"
+  },
+  {
+   "kind": "CSS не используется",
+   "gain": "−249.7 КБ на страницу (1 стр., a31)",
+   "score": 249.7,
+   "where": "/…/plugins/wpforo/themes/classic/style.css → плагин wpforo (чужой код — только отключать/откладывать)",
+   "todo": "разделить: общий минимум + стили страницы; неиспользуемые правила убрать"
+  },
+  {
+   "kind": "JS не используется",
+   "gain": "−112.5 КБ на страницу (2 стр., a31)",
+   "score": 238.64853865045978,
+   "where": "/wp-includes/js/dist/vendor/react-dom.min.js",
+   "todo": "грузить только на страницах, где нужен, или по действию (клик/прокрутка), остальное — defer"
+  },
+  {
+   "kind": "JS не используется",
+   "gain": "−65 КБ на страницу (3 стр., a31)",
+   "score": 168.87495373796554,
+   "where": "/…/plugins/wc-frontend-manager/assets/js/min/wcfm-script-core.js → плагин wc-frontend-manager (чужой код — только отключать/откладывать)",
+   "todo": "грузить только на страницах, где нужен, или по действию (клик/прокрутка), остальное — defer"
+  },
+  {
+   "kind": "JS не используется",
+   "gain": "−42.5 КБ на страницу (6 стр., a31)",
+   "score": 156.1549711024276,
+   "where": "/wp-includes/js/jquery/jquery.min.js,qver=3.7.1.pagespeed.ce.gm63foawKr.js",
+   "todo": "грузить только на страницах, где нужен, или по действию (клик/прокрутка), остальное — defer"
+  },
+  {
+   "kind": "CSS не используется",
+   "gain": "−48.1 КБ на страницу (6 стр., a31)",
+   "score": 117.82045662787085,
+   "where": "/…/themes/Impreza/common/css/plugins/woocommerce.min.css,qver=8.7.pagespeed.ce.e6hJQfE9DE.css → тема Impreza (чужой код — только отключать/откладывать)",
+   "todo": "разделить: общий минимум + стили страницы; неиспользуемые правила убрать"
+  },
+  {
+   "kind": "JS не используется",
+   "gain": "−25.9 КБ на страницу (9 стр., a31)",
+   "score": 116.54999999999998,
+   "where": "cdn.jsdelivr.net/npm/meta-capi-param-builder-clientjs@1.3.2/dist/clientParamBuilder.bundle.js",
+   "todo": "грузить только на страницах, где нужен, или по действию (клик/прокрутка), остальное — defer"
+  },
+  {
+   "kind": "Шрифты",
+   "gain": "774 КБ, 14 файлов",
+   "score": 77.4,
+   "where": "/…/themes/Impreza/fonts/fa-regular-400.woff2, /…/themes/Impreza/fonts/fa-solid-900.woff2, /…/plugins/wpforo/assets/css/font-awesome/webfonts/fa-brands-400.woff2, /…/themes/Impreza/fonts/fa-brands-400.woff2",
+   "todo": "оставить 2 начертания, woff2, font-display:swap, subset латиницы"
+  },
+  {
+   "kind": "Тяжёлая картинка",
+   "gain": "452 КБ",
+   "score": 56.5,
+   "where": "/…/uploads/64d92b5c939ce.png (/product/techno-christmas-synthwave/, a31)",
+   "todo": "уменьшить до ~0px, WebP/AVIF"
+  },
+  {
+   "kind": "Блокирует отрисовку",
+   "gain": "12 стр.",
+   "score": 27.712812921102035,
+   "where": "fonts.googleapis.com/css2",
+   "todo": "критичное — в <head>, остальное — media=\"print\" onload / по требованию"
+  },
+  {
+   "kind": "Блокирует отрисовку",
+   "gain": "9 стр.",
+   "score": 24,
+   "where": "fonts.googleapis.com/css",
+   "todo": "критичное — в <head>, остальное — media=\"print\" onload / по требованию"
+  },
+  {
+   "kind": "Тяжёлая картинка",
+   "gain": "173 КБ, файл 108px при показе 108px",
+   "score": 21.625,
+   "where": "/…/uploads/x619e28af-c8e8-4029-a58d-54ac6f895007-600x600.png.pagespeed.ic.LMmsGBSIj3.png (/en/all-products/, a31)",
+   "todo": "WebP/AVIF"
   }
  ]
 }
