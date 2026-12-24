@@ -3429,6 +3429,8 @@ if ( ! defined( 'SS_PD3' ) ) {
 		return isset( $T[ $k ][ $l ] ) ? $T[ $k ][ $l ] : $k;
 	}
 	function ss_pd3_ic( $n ) {
+		/* 24.12: one icon system for the whole site (modules/icons.php) — same meaning, same icon as the sliders */
+		if ( function_exists( 'ss_ico' ) && ! get_option( 'ss_icons_off' ) ) { $map = array( 'preset' => 'preset', 'layers' => 'layers', 'tpl' => 'template', 'plug' => 'plug', 'pc' => 'os', 'audio' => 'audio', 'midi' => 'midi', 'send' => 'send', 'key' => 'key', 'bpm' => 'bpm', 'len' => 'len', 'size' => 'size', 'genre' => 'genre', 'file' => 'file', 'mood' => 'mood', 'tag' => 'tag', 'license' => 'license', 'folder' => 'folder', 'daw' => 'daw' ); return str_replace( 'width="16" height="16"', 'width="18" height="18"', ss_ico( $map[ $n ] ?? 'file' ) ); }
 		$p = array(
 			'tpl'   => '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
 			'plug'  => '<path d="M9 3v5M15 3v5M7 8h10v3a5 5 0 01-10 0zM12 16v5"/>',
@@ -3474,7 +3476,7 @@ if ( ! defined( 'SS_PD3' ) ) {
 		global $product; if ( ! $product ) return; $id = $product->get_id(); $fmt = ss_pd_format( $id ); $cells = array();
 		if ( in_array( $fmt, array( 'templates', 'presets' ), true ) ) {
 			$v = wp_list_pluck( ss_pd_terms( $id, 'product-version' ), 'name' ); natsort( $v );
-			if ( $v && 'templates' === $fmt ) $cells[] = array( 'tpl', ss_pd3_t( 'tpl' ), reset( $v ) . ' (' . ss_pd_t( 'orlater' ) . ')' );
+			if ( $v && 'templates' === $fmt ) $cells[] = array( 'daw', ss_pd3_t( 'tpl' ), reset( $v ) . ' (' . ss_pd_t( 'orlater' ) . ')' );
 			$pl = ss_pd_plugins( $id );
 			$cells[] = array( 'plug', ss_pd_t( 'plugins' ), ( ss_pd_native( $id ) || ! $pl ) ? 'No external plugins' : implode( ', ', $pl ) );
 			$cells[] = array( 'pc', ss_pd_t( 'os' ), 'PC & Mac' );
@@ -3482,7 +3484,7 @@ if ( ! defined( 'SS_PD3' ) ) {
 			$g = wp_list_pluck( ss_pd_terms( $id, 'product-genre' ), 'name' ); if ( $g ) $cells[] = array( 'genre', ss_pd_t( 'genre' ), implode( ', ', $g ) );
 			$cells[] = array( 'pc', ss_pd_t( 'os' ), ss_pd3_t( 'any' ) );
 		}
-		$ic = array( 'audio' => 'audio', 'midi' => 'midi', 'send' => 'send', 'return' => 'send', 'key' => 'key', 'bpm' => 'bpm', 'length' => 'len', 'size' => 'size' );
+		$ic = array( 'audio' => 'audio', 'midi' => 'midi', 'send' => 'send', 'return' => 'send', 'key' => 'key', 'bpm' => 'bpm', 'length' => 'len', 'size' => 'size', 'mood' => 'mood', 'tag' => 'tag', 'licen' => 'license', 'genre' => 'genre', 'categor' => 'folder' );
 		foreach ( $product->get_attributes() as $a ) {
 			if ( ! $a->get_visible() ) continue;
 			$val = $a->is_taxonomy() ? implode( ', ', wc_get_product_terms( $id, $a->get_name(), array( 'fields' => 'names' ) ) ) : implode( ', ', $a->get_options() );
@@ -3504,12 +3506,12 @@ if ( ! defined( 'SS_PD3' ) ) {
 				if ( preg_match( '/compat|platform|\bos\b|system/', $kl ) ) continue;
 				if ( preg_match( '/plugin|synth|required/', $kl ) ) { foreach ( $cells as $ci => $cc ) if ( 'plug' === $cc[0] ) $cells[ $ci ][2] = $sv; continue; }
 				if ( preg_match( '/size|розмір/u', $kl ) ) { $cells[] = array( 'size', ss_pd3_t( 'l_size' ), $sv ); continue; }
-				if ( preg_match( '/number|count|кільк/u', $kl ) ) { $cells[] = array( 'tpl', isset( $sd['num'][ $sl ] ) ? $sd['num'][ $sl ] : $sd['num']['en'], $sv ); continue; }
+				if ( preg_match( '/number|count|кільк/u', $kl ) ) { $cells[] = array( 'layers', isset( $sd['num'][ $sl ] ) ? $sd['num'][ $sl ] : $sd['num']['en'], $sv ); continue; }
 				if ( preg_match( '/pack|format|формат/u', $kl ) ) { $cells[] = array( 'file', isset( $sd['fmt'][ $sl ] ) ? $sd['fmt'][ $sl ] : $sd['fmt']['en'], $sv ); continue; }
 				$cells[] = array( 'file', $sx[0], $sv );
 			}
 		}
-		echo '<section class="ss-card ss-specs3"><div class="ss-card-h"><h2>' . esc_html( ss_pd3_t( 'specs' ) ) . '</h2><a class="ss-rf" href="' . esc_url( home_url( '/license/' ) ) . '">' . esc_html( ss_pd3_t( 'royalty' ) ) . '</a></div><div class="ss-spec-row">';
+		echo '<section class="ss-card ss-specs3"><div class="ss-card-h"><h2>' . esc_html( ss_pd3_t( 'specs' ) ) . '</h2><a class="ss-rf" href="' . esc_url( home_url( '/license/' ) ) . '">' . ( function_exists( 'ss_ico' ) && ! get_option( 'ss_icons_off' ) ? ss_ico( 'license' ) . ' ' : '' ) . esc_html( ss_pd3_t( 'royalty' ) ) . '</a></div><div class="ss-spec-row">';
 		foreach ( $cells as $c ) echo '<div class="ss-spec"><span class="ss-spec-l">' . ss_pd3_ic( $c[0] ) . esc_html( $c[1] ) . '</span><span class="ss-spec-v">' . esc_html( $c[2] ) . '</span></div>';
 		echo '</div></section>';
 	}, 2 );
@@ -4005,7 +4007,7 @@ if ( ! function_exists( 'ss_h3_t' ) ) {
 	</div>
 </div></section>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&display=swap" media="print" onload="this.media='all'">
-<?php ss_asset('js-l4876'); ?>
+<?php ss_asset('js-l4878'); ?>
 <?php ss_asset('ssh-css'); ?>
 <?php ss_asset('ssh-js'); ?>
 <?php
@@ -4698,7 +4700,7 @@ if ( ! function_exists( 'ss_fb_t' ) ) {
 		<div class="ssfb-wide ssfb-msg" role="status" aria-live="polite"></div>
 	</form>
 </div></section>
-<?php ss_asset('css-l5965'); ?>
+<?php ss_asset('css-l5967'); ?>
 <script>
 (function(){var root=document.getElementById('ss-fb');if(!root||root.dataset.on)return;root.dataset.on=1;var f=root.querySelector('form'),msg=f.querySelector('.ssfb-msg'),t0=Date.now();
 var T=<?php echo wp_json_encode( array( 'ok' => $T['ok'], 'err' => $T['err'], 'fail' => $T['fail'] ) ); ?>;
@@ -5278,7 +5280,7 @@ if ( ! function_exists( 'ss_free_follow_html' ) ) {
 <div class="ssfw"><div class="ssfw-t"><b><?php echo esc_html( $t[0] ); ?></b><span><?php echo esc_html( $t[1] ); ?></span></div><div class="ssfw-b">
 <a class="ssfw-ig" href="<?php echo esc_url( $ig ); ?>" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><?php echo esc_html( $t[2] ); ?></a>
 <a class="ssfw-yt" href="<?php echo esc_url( $yt ); ?>" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none"/></svg><?php echo esc_html( $t[3] ); ?></a></div></div>
-<?php ss_asset('css-l6582'); ?>
+<?php ss_asset('css-l6584'); ?>
 		<?php
 		return ob_get_clean();
 	}
@@ -5746,6 +5748,7 @@ add_filter( 'woocommerce_login_redirect', 'ss_after_auth_redirect', 20, 2 );
 add_filter( 'woocommerce_registration_redirect', function ( $redirect ) { return ss_after_auth_redirect( $redirect, wp_get_current_user() ); }, 20 );
 
 /* Modules (separate files) */
+require_once __DIR__ . '/modules/icons.php'; /* 24.12 owner: one icon system for the whole site (ss_ico) */
 require_once __DIR__ . '/modules/memlog.php'; /* 19.12 «Задачи»: log of heavy requests (≥128 MB / ≥8 s) to find the host's memory spikes; off: ss_memlog_off */
 require_once __DIR__ . '/modules/account.php';
 require_once __DIR__ . '/modules/home.php';
