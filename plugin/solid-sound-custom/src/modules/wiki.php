@@ -403,7 +403,7 @@ function ss_wiki_index( $html ) {
 			/* topic bar on top of the wiki box: PC — top edge of the card; phones — full width right under the header, one 44 px row */
 			. '.ssw>nav.toc:first-child{margin:-36px 0 18px!important;border-radius:30px 30px 0 0;padding:10px 24px!important}'
 			/* phones (owner: «отступы большие… с A31 чтобы нормально выглядело»): no outer card, 12 px side margins, tighter blocks */
-			. '@media(max-width:600px){.l-section:has(.ssw){padding:0 12px 20px!important}.ssw{border:0!important;background:none!important;border-radius:0!important;padding:0 0 20px!important;box-shadow:none!important}'
+			. '@media(max-width:600px){.l-section:has(.ssw){padding:0 12px 20px!important}html body div.ssw{border:0!important;background:none!important;border-radius:0!important;padding:0 0 20px!important;box-shadow:none!important}' /* html body: the wiki page has its own .ssw{padding…!important} later in the content */
 			. '.ssw>nav.toc:first-child{margin:0 -12px 10px!important;border-radius:0;padding:6px 12px!important;min-height:44px;box-sizing:border-box;align-items:center}.ssw>nav.toc a{height:32px}'
 			. '.ssw .hero{padding:0 0 10px!important;margin:0 0 10px!important}.ssw .hero .kick{font-size:11px;margin-bottom:2px}.ssw .hero h1{font-size:24px!important;padding-top:2px!important;margin-bottom:4px!important}'
 			. '.ssw .hero .lead{font-size:15px!important;line-height:1.45!important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}'
