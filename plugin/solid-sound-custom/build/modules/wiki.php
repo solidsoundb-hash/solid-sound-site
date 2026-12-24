@@ -317,6 +317,13 @@ function ss_wiki_index( $html ) {
 	   The menu leaves .hero so it can stick for the whole page; links stay plain <a> in HTML (SEO). Off: ?ss_wiki_nav=0 */
 	$nav_b = ! ( isset( $_GET['ss_wiki_nav'] ) && '0' === $_GET['ss_wiki_nav'] );
 	if ( $nav_b ) $html = preg_replace( '#(<nav class="toc"[^>]*>.*?</nav>)\s*</div>#s', '</div>$1' . $path, $html, 1, $moved );
+	/* 24.12 owner: «оно липкое, но изначально выглядит нелепо — сразу приклей»: the topic bar is the FIRST thing in the wiki box,
+	   right under the site header from the start (not in the middle under the intro). Off: ?ss_wiki_d2=0 */
+	if ( ! empty( $moved ) && ! ( isset( $_GET['ss_wiki_d2'] ) && '0' === $_GET['ss_wiki_d2'] ) && preg_match( '#<nav class="toc"[^>]*>.*?</nav>#s', $html, $nm ) ) {
+		$tmp = str_replace( $nm[0], '', $html );
+		$tmp = preg_replace( '#(<div class="ssw"[^>]*>)#', '$1' . $nm[0], $tmp, 1, $top );
+		if ( $top ) $html = $tmp;
+	}
 	if ( empty( $moved ) ) { $nav_b = false; $html = preg_replace( '#(</nav>\s*</div>)#', '$1' . $path, $html, 1 ); }
 	$css = '<style id="ss-wiki-home">.ssw .wc{display:flex;flex-direction:column;gap:8px}.ssw .wc .wi,.ssw .st .wi{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:10px;background:rgba(224,153,0,.12);border:1px solid rgba(224,153,0,.3);color:#e09900}'
 		. '.ssw .wc .ws{color:#bdb8b1;font-size:14.5px;line-height:1.4}.ssw .wc .wm{margin-top:auto;color:#e09900;font-weight:700;font-size:14px}'
@@ -393,6 +400,16 @@ function ss_wiki_index( $html ) {
 			. 'mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23000%27 stroke-width=%272%27 stroke-linecap=%27round%27%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%279%27/%3E%3Cpath d=%27M12 7v5l3 2%27/%3E%3C/svg%3E") center/contain no-repeat}'
 			/* headings: one H2 size for topics */
 			. '.ssw section .sh h2{font:800 22px/1.2 "Exo 2",Roboto,sans-serif!important;margin:0!important}@media(max-width:640px){.ssw section .sh h2{font-size:19px!important}.ssw section .sh .ic{width:36px;height:36px}}'
+			/* topic bar on top of the wiki box: PC — top edge of the card; phones — full width right under the header, one 44 px row */
+			. '.ssw>nav.toc:first-child{margin:-36px 0 18px!important;border-radius:30px 30px 0 0;padding:10px 24px!important}'
+			/* phones (owner: «отступы большие… с A31 чтобы нормально выглядело»): no outer card, 12 px side margins, tighter blocks */
+			. '@media(max-width:600px){.l-section:has(.ssw){padding:0 12px 20px!important}.ssw{border:0!important;background:none!important;border-radius:0!important;padding:0 0 20px!important;box-shadow:none!important}'
+			. '.ssw>nav.toc:first-child{margin:0 -12px 10px!important;border-radius:0;padding:6px 12px!important;min-height:44px;box-sizing:border-box;align-items:center}.ssw>nav.toc a{height:32px}'
+			. '.ssw .hero{padding:0 0 10px!important;margin:0 0 10px!important}.ssw .hero .kick{font-size:11px;margin-bottom:2px}.ssw .hero h1{font-size:24px!important;padding-top:2px!important;margin-bottom:4px!important}'
+			. '.ssw .hero .lead{font-size:15px!important;line-height:1.45!important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}'
+			. '.ssw .wsrch{margin-top:10px!important}.ssw .wsrch input{height:42px}.ssw .wpath{margin:10px 0 4px!important}.ssw section{margin-bottom:16px!important;padding-top:4px}'
+			. '.ssw section .sh{margin-bottom:6px}.ssw section .cd{font-size:14px!important;line-height:1.45;margin:0 0 8px!important}.ssw section .soon{padding:10px 12px!important;margin:0 0 10px!important;font-size:14px}'
+			. '.ssw div.grid .card.wc{padding:12px!important}}'
 			. '</style>';
 	}
 	/* highlight the current topic: IntersectionObserver + rAF, no timers; no ampersands (wptexturize). 09.12: the menu sticks under the header's BOTTOM edge (admin bar for logged-in people was ignored) */
