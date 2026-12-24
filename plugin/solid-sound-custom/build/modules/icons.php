@@ -19,7 +19,7 @@ function ss_ico_set() {
 		'mood'     => '<path d="M3 12h4l2-5 4 10 2-5h6"/>',                                                                              /* pulse */
 		'music'    => '<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',              /* note: format «music» */
 		'template' => '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18M7 12h5M7 16h9M15 12h2"/>',                     /* DAW window: format «template» */
-		'preset'   => '<circle cx="12" cy="13" r="7"/><path d="M12 13l3-4"/><path d="M12 3v1.5M4.5 6l1 1M19.5 6l-1 1"/>',               /* synth knob: format «preset» */
+		'preset'   => '<path d="M6.3 18.7a8 8 0 1111.4 0"/><circle cx="12" cy="13" r="4"/><path d="M12 13l2-2.5"/>',               /* synth knob: format «preset» */
 		'daw'      => '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 13v4M12 11v6M15 14v3"/>',                            /* project file (Ableton / DAW) */
 		'plug'     => '<path d="M9 3v5M15 3v5M7 8h10v3a5 5 0 01-10 0zM12 16v5"/>',                                                      /* plugins */
 		'os'       => '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',                                   /* works on (computer) */
