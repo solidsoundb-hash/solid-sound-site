@@ -447,7 +447,7 @@ html body .w-grid.layout_195.type_grid .w-grid-item .usg_vwrapper_7::before{-web
   html body .ssp .ssp-info{grid-area:in;width:32px;height:32px;margin:0}
   html body .ssp-like-slot{grid-area:lk;display:flex}html body .ssp-like-slot .ss-like{width:32px;height:32px;padding:0;justify-content:center}html body .ssp-like-slot .ss-like span{display:none}
   html body .ssp-q .ssp-b{width:32px;height:32px}
-  html body .ssp-ctrl{gap:2px}html body .ssp .ssp-play{width:46px;height:46px;background:#e09900!important;color:#111!important;border-radius:50%!important}html body .ssp .ssp-play svg{width:24px;height:24px}html body .ssp .ssp-next{width:34px;height:34px}
+  html body .ssp-ctrl{gap:2px}html body .ssp .ssp-play{width:46px;height:46px}html body .ssp .ssp-play svg{width:30px;height:30px}html body .ssp .ssp-next{width:34px;height:34px}
   html body .ssp .ssp-close{width:28px;height:28px;margin-left:6px;opacity:.75}
 }
 @media(max-width:370px){html body .ssp .ssp-q{display:none}html body .ssp{grid-template-areas:"wv wv wv wv wv wv wv" "cv mt in lk ct ct x"!important}html body .ssp-like-slot{display:flex!important}}
