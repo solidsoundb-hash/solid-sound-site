@@ -59,9 +59,9 @@ function ss_ls2_page_ok( $lang ) { /* Polylang pages (wiki articles, forum, abou
 	if ( is_front_page() || is_home() ) return true;
 	if ( function_exists( 'is_woocommerce' ) && ( is_woocommerce() || is_cart() || is_checkout() || is_account_page() ) ) return true;
 	if ( is_singular( 'product' ) || is_tax() ) return true;
-	if ( 'de' === $lang && is_page() ) {
+	if ( 'de' === $lang && is_singular() ) { /* checked DE wiki articles (25.12 + mixing-vs-mastering 2718, how-loud-should-techno-master-be 2665 — copywriter, owner: publish checked articles) */
 		$id = (int) get_queried_object_id(); $en = function_exists( 'pll_get_post' ) ? (int) pll_get_post( $id, 'en' ) : $id;
-		if ( $en && 'how-much-does-mixing-and-mastering-cost' === get_post_field( 'post_name', $en ) ) return true;
+		if ( $en && in_array( get_post_field( 'post_name', $en ), array( 'how-much-does-mixing-and-mastering-cost', 'mixing-vs-mastering', 'how-loud-should-techno-master-be' ), true ) ) return true;
 	}
 	return ! is_singular() && ! is_page(); /* archives etc. stay */
 }
