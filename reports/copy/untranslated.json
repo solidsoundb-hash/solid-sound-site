@@ -1,6 +1,28 @@
 {
  "de": [
   {
+   "text": "Product page",
+   "pages": [
+    "/refund_returns/",
+    "/services-prices/",
+    "/all-products/",
+    "/product/pitch/",
+    "/free/",
+    "/sell/",
+    "/faq/",
+    "/studio-calculator/?s=mixing",
+    "/cart/",
+    "/my-account/",
+    "/terms/",
+    "/license/",
+    "/creator-terms/"
+   ],
+   "where": [
+    "aria-label",
+    "title"
+   ]
+  },
+  {
    "text": "Pitch – techno Ableton Live template cover",
    "pages": [
     "/all-products/",
@@ -2970,6 +2992,28 @@
   }
  ],
  "fr": [
+  {
+   "text": "Product page",
+   "pages": [
+    "/refund_returns/",
+    "/services-prices/",
+    "/all-products/",
+    "/product/pitch/",
+    "/free/",
+    "/sell/",
+    "/faq/",
+    "/studio-calculator/?s=mixing",
+    "/cart/",
+    "/my-account/",
+    "/terms/",
+    "/license/",
+    "/creator-terms/"
+   ],
+   "where": [
+    "aria-label",
+    "title"
+   ]
+  },
   {
    "text": "All products",
    "pages": [
@@ -9669,6 +9713,28 @@
   }
  ],
  "es": [
+  {
+   "text": "Product page",
+   "pages": [
+    "/refund_returns/",
+    "/services-prices/",
+    "/all-products/",
+    "/product/pitch/",
+    "/free/",
+    "/sell/",
+    "/faq/",
+    "/studio-calculator/?s=mixing",
+    "/cart/",
+    "/my-account/",
+    "/terms/",
+    "/license/",
+    "/creator-terms/"
+   ],
+   "where": [
+    "aria-label",
+    "title"
+   ]
+  },
   {
    "text": "All products",
    "pages": [

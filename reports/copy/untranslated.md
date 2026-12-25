@@ -1,53 +1,54 @@
-# Непереведённые строки — 2026-12-24 19:45 UTC
+# Непереведённые строки — 2026-12-25 19:32 UTC
 
-Робот «Копирайтера» (только чтение): 3 яз. × 13 стр., 5 мин. Строка считается английской, если (1) в ней ≥ 3 слов и английские служебные слова (the, your, you, for…) явно перевешивают слова языка страницы, или (2) она слово в слово как на /en/ и в ней есть обычное слово со строчной буквы или номер раздела. Шум убирается через `reports/copy/memory.json` → `noise`.
+Робот «Копирайтера» (только чтение): 3 яз. × 13 стр., 4 мин. Строка считается английской, если (1) в ней ≥ 3 слов и английские служебные слова (the, your, you, for…) явно перевешивают слова языка страницы, или (2) она слово в слово как на /en/ и в ней есть обычное слово со строчной буквы или номер раздела. Шум убирается через `reports/copy/memory.json` → `noise`.
 
 | Язык | Страница | Код | Куда пришли | Англ. строк |
 |---|---|---|---|---|
-| de | /de/refund_returns/ | 200 | — | 1 |
-| de | /de/services-prices/ | 200 | — | 13 |
-| de | /de/all-products/ | 200 | — | 92 |
-| de | /de/product/pitch/ | 200 | — | 10 |
-| de | /de/free/ | 200 | — | 0 |
-| de | /de/sell/ | 200 | /en/sell/ | 212 |
-| de | /de/faq/ | 200 | — | 40 |
-| de | /de/studio-calculator/?s=mixing | 200 | — | 4 |
-| de | /de/cart/ | 200 | — | 0 |
-| de | /de/my-account/ | 200 | — | 2 |
-| de | /de/terms/ | 200 | — | 0 |
-| de | /de/license/ | 200 | — | 0 |
-| de | /de/creator-terms/ | 200 | /en/creator-terms/ | 157 |
-| fr | /fr/refund_returns/ | 200 | /en/refund_returns/ | 131 |
-| fr | /fr/services-prices/ | 200 | /en/services-prices/ | 585 |
-| fr | /fr/all-products/ | 200 | — | 92 |
-| fr | /fr/product/pitch/ | 200 | — | 10 |
-| fr | /fr/free/ | 200 | /en/free/ | 168 |
-| fr | /fr/sell/ | 200 | /en/sell/ | 212 |
-| fr | /fr/faq/ | 200 | /en/faq/ | 153 |
-| fr | /fr/studio-calculator/?s=mixing | 200 | — | 4 |
-| fr | /fr/cart/ | 200 | — | 0 |
-| fr | /fr/my-account/ | 200 | — | 2 |
-| fr | /fr/terms/ | 200 | /en/terms/ | 144 |
-| fr | /fr/license/ | 200 | /en/license/ | 170 |
-| fr | /fr/creator-terms/ | 200 | /en/creator-terms/ | 156 |
-| es | /es/refund_returns/ | 200 | /en/refund_returns/ | 131 |
-| es | /es/services-prices/ | 200 | /en/services-prices/ | 585 |
-| es | /es/all-products/ | 200 | — | 92 |
-| es | /es/product/pitch/ | 200 | — | 9 |
-| es | /es/free/ | 200 | /en/free/ | 168 |
-| es | /es/sell/ | 200 | /en/sell/ | 212 |
-| es | /es/faq/ | 200 | /en/faq/ | 153 |
-| es | /es/studio-calculator/?s=mixing | 200 | — | 4 |
-| es | /es/cart/ | 200 | — | 0 |
-| es | /es/my-account/ | 200 | — | 2 |
-| es | /es/terms/ | 200 | /en/terms/ | 144 |
-| es | /es/license/ | 200 | /en/license/ | 172 |
-| es | /es/creator-terms/ | 200 | /en/creator-terms/ | 157 |
+| de | /de/refund_returns/ | 200 | — | 3 |
+| de | /de/services-prices/ | 200 | — | 15 |
+| de | /de/all-products/ | 200 | — | 94 |
+| de | /de/product/pitch/ | 200 | — | 12 |
+| de | /de/free/ | 200 | — | 2 |
+| de | /de/sell/ | 200 | /en/sell/ | 214 |
+| de | /de/faq/ | 200 | — | 42 |
+| de | /de/studio-calculator/?s=mixing | 200 | — | 6 |
+| de | /de/cart/ | 200 | — | 2 |
+| de | /de/my-account/ | 200 | — | 4 |
+| de | /de/terms/ | 200 | — | 2 |
+| de | /de/license/ | 200 | — | 2 |
+| de | /de/creator-terms/ | 200 | /en/creator-terms/ | 159 |
+| fr | /fr/refund_returns/ | 200 | /en/refund_returns/ | 133 |
+| fr | /fr/services-prices/ | 200 | /en/services-prices/ | 587 |
+| fr | /fr/all-products/ | 200 | — | 94 |
+| fr | /fr/product/pitch/ | 200 | — | 12 |
+| fr | /fr/free/ | 200 | /en/free/ | 170 |
+| fr | /fr/sell/ | 200 | /en/sell/ | 214 |
+| fr | /fr/faq/ | 200 | /en/faq/ | 155 |
+| fr | /fr/studio-calculator/?s=mixing | 200 | — | 6 |
+| fr | /fr/cart/ | 200 | — | 2 |
+| fr | /fr/my-account/ | 200 | — | 4 |
+| fr | /fr/terms/ | 200 | /en/terms/ | 146 |
+| fr | /fr/license/ | 200 | /en/license/ | 172 |
+| fr | /fr/creator-terms/ | 200 | /en/creator-terms/ | 158 |
+| es | /es/refund_returns/ | 200 | /en/refund_returns/ | 133 |
+| es | /es/services-prices/ | 200 | /en/services-prices/ | 587 |
+| es | /es/all-products/ | 200 | — | 94 |
+| es | /es/product/pitch/ | 200 | — | 11 |
+| es | /es/free/ | 200 | /en/free/ | 170 |
+| es | /es/sell/ | 200 | /en/sell/ | 214 |
+| es | /es/faq/ | 200 | /en/faq/ | 155 |
+| es | /es/studio-calculator/?s=mixing | 200 | — | 6 |
+| es | /es/cart/ | 200 | — | 2 |
+| es | /es/my-account/ | 200 | — | 4 |
+| es | /es/terms/ | 200 | /en/terms/ | 146 |
+| es | /es/license/ | 200 | /en/license/ | 174 |
+| es | /es/creator-terms/ | 200 | /en/creator-terms/ | 159 |
 
-## DE — 347 уникальных строк
+## DE — 348 уникальных строк
 
 | Строка | Где | Страницы |
 |---|---|---|
+| Product page | aria-label, title | /refund_returns/ /services-prices/ /all-products/ /product/pitch/ /free/ /sell/ /faq/ /studio-calculator/?s=mixing /cart/ /my-account/ /terms/ /license/ /creator-terms/ |
 | Pitch – techno Ableton Live template cover | alt | /all-products/ /product/pitch/ |
 | Mutualism – dark techno Ableton Live template cover | alt | /all-products/ /product/pitch/ |
 | Intricate – dark techno Ableton Live 11 template cover | alt | /all-products/ /product/pitch/ |
@@ -396,10 +397,11 @@
 | contact us | текст | /creator-terms/ |
 | Terms for producers selling on Solid Sound: what you can sell, product checks, pricing, licensing and payouts. | description | /creator-terms/ |
 
-## FR — 746 уникальных строк
+## FR — 747 уникальных строк
 
 | Строка | Где | Страницы |
 |---|---|---|
+| Product page | aria-label, title | /refund_returns/ /services-prices/ /all-products/ /product/pitch/ /free/ /sell/ /faq/ /studio-calculator/?s=mixing /cart/ /my-account/ /terms/ /license/ /creator-terms/ |
 | All products | скрыт | /refund_returns/ /services-prices/ /free/ /sell/ /faq/ /terms/ /license/ /creator-terms/ |
 | Get your set heard | скрыт | /refund_returns/ /services-prices/ /free/ /sell/ /faq/ /terms/ /license/ /creator-terms/ |
 | How it works | скрыт | /refund_returns/ /services-prices/ /free/ /sell/ /faq/ /terms/ /license/ /creator-terms/ |
@@ -1147,10 +1149,11 @@
 | contact us | текст | /creator-terms/ |
 | Terms for producers selling on Solid Sound: what you can sell, product checks, pricing, licensing and payouts. | description | /creator-terms/ |
 
-## ES — 748 уникальных строк
+## ES — 749 уникальных строк
 
 | Строка | Где | Страницы |
 |---|---|---|
+| Product page | aria-label, title | /refund_returns/ /services-prices/ /all-products/ /product/pitch/ /free/ /sell/ /faq/ /studio-calculator/?s=mixing /cart/ /my-account/ /terms/ /license/ /creator-terms/ |
 | All products | скрыт | /refund_returns/ /services-prices/ /free/ /sell/ /faq/ /terms/ /license/ /creator-terms/ |
 | Get your set heard | скрыт | /refund_returns/ /services-prices/ /free/ /sell/ /faq/ /terms/ /license/ /creator-terms/ |
 | How it works | скрыт | /refund_returns/ /services-prices/ /free/ /sell/ /faq/ /terms/ /license/ /creator-terms/ |
