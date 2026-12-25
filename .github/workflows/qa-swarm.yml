@@ -142,7 +142,7 @@ jobs:
         run: |
           gh api repos/${{ github.repository }}/contents/.github/scripts/lane.sh -H 'Accept: application/vnd.github.raw' > "$RUNNER_TEMP/lane.sh" && bash "$RUNNER_TEMP/lane.sh"
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         continue-on-error: true
         with: { name: "${{ matrix.src }}", path: "qa/sw/${{ matrix.src }}" }
       - name: Local vision model (Ollama)
@@ -211,7 +211,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm i --no-save playwright@1.49.1
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with: { path: qa/sw }
       - name: One report from all robots
         env: { QA_MODE: full, QA_OUT: qa/latest, QA_STARTED: "${{ needs.go.outputs.t0 }}" }
