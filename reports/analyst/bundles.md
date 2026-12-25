@@ -1,4 +1,4 @@
-# Бандлы конкурентов — 2026-12-18 19:57 UTC (run)
+# Бандлы конкурентов — 2026-12-25 20:46 UTC (run)
 
 Публичные каталоги. «Скидка к частям» = 1 − цена бандла / сумма цен найденных частей (если части нашлись в описании).
 
@@ -52,10 +52,11 @@
 | [Serum Presets Collection Vol. 2](https://productionmusiclive.com/products/serum-presets-collection-vol-2) | пресеты | $298 | — | 4 | $150.9 | — | melodic techno, tech house, progressive house |
 | [Serum Presets Bundle](https://productionmusiclive.com/products/serum-preset-bundle) | пресеты | $294 | $274 (−null%) | ? | — | — | house, techno |
 
-## Cymatics — бандлов 61 из 1000 товаров
+## Cymatics — бандлов 62 из 1000 товаров
 
 | Бандл | Что | Цена | Было | Частей | Сумма частей | Скидка к частям | Жанры |
 |---|---|---|---|---|---|---|---|
+| [2027 Hitmaker Collection - 30GB Version](https://cymatics.fm/products/2027-hitmaker-collection-30gb) | сэмплы/паки | $67 | — | ? | — | — | — |
 | [Ultimate Serum Collection](https://cymatics.fm/products/ultimate-serum-collection) | пресеты | $400 | — | ? | — | — | — |
 | [BLACK - Serum Collection Bundle](https://cymatics.fm/products/black-serum-collection-bundle) | пресеты | $67 | $180 (−63%) | ? | — | — | — |
 | [BLACK - Hip Hop Serum Collection](https://cymatics.fm/products/black-hip-hop-collection) | пресеты | $30 | — | ? | — | — | hip hop |
@@ -80,7 +81,6 @@
 | [Mystery Collection 2026](https://cymatics.fm/products/mystery-collection-2026) | сэмплы/паки | $9 | — | ? | — | — | — |
 | [Generations - 1980s Collection](https://cymatics.fm/products/generations-1980s-collection) | сэмплы/паки | $25 | $30 (−17%) | ? | — | — | — |
 | [2026 Artist Collection - Bonus Edition](https://cymatics.fm/products/2026-artist-collection-bonus-edition) | сэмплы/паки | $25 | $567 (−96%) | ? | — | — | — |
-| [2026 Artist Collection](https://cymatics.fm/products/2026-artist-collection) | сэмплы/паки | $10 | $317 (−97%) | ? | — | — | — |
 
 ## Zenhiser — бандлов 3 из 719 товаров
 
@@ -90,7 +90,7 @@
 | [Psy FX Vault](https://zenhiser.com/products/psytrance-psy-fx-vault) | сэмплы/паки | $35 | — | ? | — | — | trance |
 | [80s Mega Kicks](https://zenhiser.com/products/80s-mega-kick-drums) | сэмплы/паки | $19 | — | ? | — | — | — |
 
-## Black Octopus — бандлов 104 из 388 товаров
+## Black Octopus — бандлов 104 из 385 товаров
 
 | Бандл | Что | Цена | Было | Частей | Сумма частей | Скидка к частям | Жанры |
 |---|---|---|---|---|---|---|---|
@@ -102,7 +102,6 @@
 | [Mega Ambient Bundle](https://blackoctopus-sound.com/product/mega-ambient-bundle/) | сэмплы/паки | $568 | — | 20 | — | — | ambient |
 | [Black Octopus Mega Holiday Bundle 2022](https://blackoctopus-sound.com/product/black-octopus-mega-holiday-bundle-2022/) | пресеты | $510.2 | — | 1 | — | — | — |
 | [Arturia FX Collection 6 Pro](https://blackoctopus-sound.com/product/arturia-fx-collection-6-pro/) | сэмплы/паки | $499 | — | ? | — | — | lo-fi, ambient |
-| [Polyverse Everything Bundle Deal](https://blackoctopus-sound.com/product/polyverse-everything-bundle/) | сэмплы/паки | $499 | — | ? | — | — | cinematic |
 | [GForce Analog Series Bundle V2](https://blackoctopus-sound.com/product/gforce-heritage-synth-bundle/) | пресеты | $479 | $679 (−29%) | ? | — | — | techno |
 | [Baby Audio Complete Bundle](https://blackoctopus-sound.com/product/baby-audio-complete-bundle/) | сэмплы/паки | $399 | — | 1 | — | — | — |
 | [The Lions Den Ultimate Bass Music Bundle](https://blackoctopus-sound.com/product/the-lions-den-ultimate-bass-music-bundle-2/) | пресеты | $385.5 | — | ? | — | — | dubstep |
@@ -119,6 +118,7 @@
 | [MPC Spectral Compressor & X-Echo bundle](https://blackoctopus-sound.com/product/mpc-spectral-compressor-x-echo-bundle/) | сэмплы/паки | $289.99 | — | ? | — | — | — |
 | [Moogerfooger Complete Bundle](https://blackoctopus-sound.com/product/moogerfooger-complete-bundle/) | пресеты | $279 | — | ? | — | — | — |
 | [Drum Monster Holiday Bundle 2025](https://blackoctopus-sound.com/product/drum-monster-holiday-bundle-2025/) | пресеты | $271.54 | — | ? | — | — | techno |
+| [Drum Monster Bundle – Bedroom Producers Blog](https://blackoctopus-sound.com/product/drum-monster-bundle-bpb/) | сэмплы/паки | $271.54 | — | ? | — | — | techno |
 
 ## ADSR Sounds
 
@@ -128,7 +128,7 @@
 
 ❌ HTTP 400
 
-## Бандлы house / techno (76) — от дешёвых к дорогим
+## Бандлы house / techno (78) — от дешёвых к дорогим
 
 | Магазин | Бандл | Что | Цена | Скидка | Частей | Жанры |
 |---|---|---|---|---|---|---|
@@ -139,10 +139,12 @@
 | Black Octopus | [Moblack Records Presents Afro House Collection 2](https://blackoctopus-sound.com/product/moblack-records-presents-afro-house-collection-2/) | сэмплы/паки | $9.97 | −50% | ? | afro house |
 | Black Octopus | [Stephane Deschezeaux Rare Funk Collection](https://blackoctopus-sound.com/product/stephane-deschezeaux-rare-funk-collection/) | сэмплы/паки | $9.97 | −50% | ? | deep house |
 | Black Octopus | [MoBlack Records Presents Afro House Collection](https://blackoctopus-sound.com/product/moblack-records-presents-afro-house-collection/) | сэмплы/паки | $11.47 | −50% | ? | afro house |
+| Black Octopus | [Chop Shop Samples – Techno Bundle – 8 packs for $15](https://blackoctopus-sound.com/product/chop-shop-samples-techno-bundle-8-packs-for-25/) | сэмплы/паки | $15 | −91% | 8 | techno |
+| Black Octopus | [Chop Shop Samples – Tech House Bundle – 8 packs for $15](https://blackoctopus-sound.com/product/chop-shop-samples-tech-house-bundle-8-packs-for-25/) | сэмплы/паки | $15 | −91% | 8 | tech house |
 | Production Music Live | [Tropical House Pack - 6 Templates & 2 Preset Packs + MIDIs (45% off)](https://productionmusiclive.com/products/tropical-house-pack-4-templates-2-preset-packs) | шаблоны/проекты | $29 | −45% | 6 | house |
 | Black Octopus | [Deep Tech Bundle 2](https://blackoctopus-sound.com/product/deep-tech-bundle-2/) | сэмплы/паки | $29.9 | — | ? | tech house |
 | Black Octopus | [Nova – Melodic Techno – Bundle](https://blackoctopus-sound.com/product/nova-melodic-techno-bundle/) | сэмплы/паки | $29.95 | — | 3 | melodic techno |
-| Black Octopus | [Top Loops Mega Bundle](https://blackoctopus-sound.com/product/top-loops-mega-bundle/) | сэмплы/паки | $30 | — | ? | tech house, techno, minimal |
+| Black Octopus | [3000 Top Loops Bundle For $30](https://blackoctopus-sound.com/product/top-loops-mega-bundle/) | сэмплы/паки | $30 | — | ? | tech house, techno, minimal |
 | Black Octopus | [Neon Nightmares – Dark Synthwave – Bundle](https://blackoctopus-sound.com/product/neon-nightmares-dark-synthwave-bundle/) | сэмплы/паки | $34.95 | — | 3 | techno |
 | Zenhiser | [The Drum Vault](https://zenhiser.com/products/the-drum-samples-vault) | сэмплы/паки | $35 | — | ? | deep house, progressive house |
 | Production Music Live | [Ibiza Deep Pack - 7 Templates & Massive Preset Pack + MIDI + Drum Samples](https://productionmusiclive.com/products/ibiza-deep-pack-7-templates-massive-preset-pack-midi) | шаблоны/проекты | $37 | — | 7 | deep house |
@@ -170,15 +172,13 @@
 | Production Music Live | [Complete Afro House Start to Finish Academy](https://productionmusiclive.com/products/complete-afro-house-start-to-finish-academy) | шаблоны/проекты | $194 | — | ? | afro house |
 | Production Music Live | [Complete Tech House Start to Finish Academy](https://productionmusiclive.com/products/complete-tech-house-academy-to-finish-academy) | шаблоны/проекты | $194 | — | ? | tech house |
 | Production Music Live | [Complete Techno Start to Finish Academy](https://productionmusiclive.com/products/complete-techno-start-to-finish-academy) | шаблоны/проекты | $194 | — | ? | techno |
-| Production Music Live | [Complete Melodic Techno Start to Finish Academy Vol.2](https://productionmusiclive.com/products/complete-melodic-techno-start-to-finish-academy-vol-2) | шаблоны/проекты | $194 | — | ? | melodic techno |
-| Production Music Live | [Complete Melodic Techno Start to Finish Academy](https://productionmusiclive.com/products/complete-melodic-techno-start-to-finish-academy) | шаблоны/проекты | $194 | — | ? | melodic techno |
 
 ## Итог
 
-- Бандлов всего: 249, из них шаблонов/проектов: 49.
+- Бандлов всего: 250, из них шаблонов/проектов: 49.
 - Цена бандла шаблонов: медиана $194, частей в бандле: медиана 2, цена за 1 шаблон в бандле: медиана $65.67.
 - Скидка к сумме частей (где посчитать удалось): медиана −44% (бандлов с расчётом: 6).
 - Скидка к «было» / заявленная в названии: медиана −50%; в house/techno: −50%, цена бандла house/techno: медиана $194.
-- Жанры бандлов: techno 25 · melodic techno 23 · house 20 · trap 16 · ambient 11 · melodic house 9 · edm 8 · dubstep 8 · tech house 7 · afro house 7
+- Жанры бандлов: techno 26 · melodic techno 23 · house 20 · trap 16 · ambient 10 · melodic house 9 · tech house 8 · edm 8 · afro house 7 · dubstep 7
 
 _Запросов: 19._

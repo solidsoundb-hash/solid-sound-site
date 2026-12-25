@@ -1,5 +1,5 @@
 {
- "date": "2026-12-18",
+ "date": "2026-12-25",
  "shops": [
   {
    "name": "Scraps Audio",
@@ -1455,6 +1455,21 @@
    "bundles": [
     {
      "shop": "Cymatics",
+     "title": "2027 Hitmaker Collection - 30GB Version",
+     "url": "https://cymatics.fm/products/2027-hitmaker-collection-30gb",
+     "price": 67,
+     "was": null,
+     "created": "2026-12-19",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": null,
+     "genres": [],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Cymatics",
      "title": "Ultimate Serum Collection",
      "url": "https://cymatics.fm/products/ultimate-serum-collection",
      "price": 400,
@@ -2450,7 +2465,7 @@
   },
   {
    "name": "Black Octopus",
-   "catalog": 388,
+   "catalog": 385,
    "bundles": [
     {
      "shop": "Black Octopus",
@@ -2585,23 +2600,6 @@
      "genres": [
       "lo-fi",
       "ambient"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Polyverse Everything Bundle Deal",
-     "url": "https://blackoctopus-sound.com/product/polyverse-everything-bundle/",
-     "price": 499,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "cinematic"
      ],
      "kind": "сэмплы/паки"
     },
@@ -2946,23 +2944,6 @@
     },
     {
      "shop": "Black Octopus",
-     "title": "Ultimate Riddim & Dubstep Bundle",
-     "url": "https://blackoctopus-sound.com/product/ultimate-riddim-dubstep-bundle/",
-     "price": 249,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "dubstep"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "Black Octopus",
      "title": "Mega Guitar Bundle",
      "url": "https://blackoctopus-sound.com/product/mega-guitar-bundle/",
      "price": 220.6,
@@ -3125,23 +3106,6 @@
      "offWas": null,
      "genres": [],
      "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Downtempo & Chillout Bundle",
-     "url": "https://blackoctopus-sound.com/product/downtempo-chillout-bundle/",
-     "price": 199,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "ambient"
-     ],
-     "kind": "пресеты"
     },
     {
      "shop": "Black Octopus",
@@ -3777,7 +3741,7 @@
     },
     {
      "shop": "Black Octopus",
-     "title": "Top Loops Mega Bundle",
+     "title": "3000 Top Loops Bundle For $30",
      "url": "https://blackoctopus-sound.com/product/top-loops-mega-bundle/",
      "price": 30,
      "was": null,
@@ -3792,6 +3756,21 @@
       "techno",
       "minimal"
      ],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Samples Choice – Christmas Mega Bundle",
+     "url": "https://blackoctopus-sound.com/product/samples-choice-christmas-mega-bundle/",
+     "price": 30,
+     "was": 571.74,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": 95,
+     "genres": [],
      "kind": "сэмплы/паки"
     },
     {
@@ -3940,6 +3919,40 @@
      "offWas": 90,
      "genres": [],
      "kind": "пресеты"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Chop Shop Samples – Techno Bundle – 8 packs for $15",
+     "url": "https://blackoctopus-sound.com/product/chop-shop-samples-techno-bundle-8-packs-for-25/",
+     "price": 15,
+     "was": 159.6,
+     "created": "",
+     "items": 8,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": 91,
+     "genres": [
+      "techno"
+     ],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Chop Shop Samples – Tech House Bundle – 8 packs for $15",
+     "url": "https://blackoctopus-sound.com/product/chop-shop-samples-tech-house-bundle-8-packs-for-25/",
+     "price": 15,
+     "was": 159.6,
+     "created": "",
+     "items": 8,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": 91,
+     "genres": [
+      "tech house"
+     ],
+     "kind": "сэмплы/паки"
     },
     {
      "shop": "Black Octopus",
@@ -4219,7 +4232,7 @@
   }
  ],
  "summary": {
-  "bundles": 249,
+  "bundles": 250,
   "templateBundles": 49,
   "medPrice": 194,
   "medItems": 2,
