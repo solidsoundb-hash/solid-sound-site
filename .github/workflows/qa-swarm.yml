@@ -35,7 +35,7 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           gh api repos/${{ github.repository }}/contents/.github/scripts/lane.sh -H 'Accept: application/vnd.github.raw' > "$RUNNER_TEMP/lane.sh" && bash "$RUNNER_TEMP/lane.sh"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: c
         run: |
           R=1
@@ -60,7 +60,7 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           gh api repos/${{ github.repository }}/contents/.github/scripts/lane.sh -H 'Accept: application/vnd.github.raw' > "$RUNNER_TEMP/lane.sh" && bash "$RUNNER_TEMP/lane.sh"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm i --no-save playwright@1.49.1
@@ -98,7 +98,7 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           gh api repos/${{ github.repository }}/contents/.github/scripts/lane.sh -H 'Accept: application/vnd.github.raw' > "$RUNNER_TEMP/lane.sh" && bash "$RUNNER_TEMP/lane.sh"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm i --no-save playwright@1.49.1
@@ -141,7 +141,7 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           gh api repos/${{ github.repository }}/contents/.github/scripts/lane.sh -H 'Accept: application/vnd.github.raw' > "$RUNNER_TEMP/lane.sh" && bash "$RUNNER_TEMP/lane.sh"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/download-artifact@v4
         continue-on-error: true
         with: { name: "${{ matrix.src }}", path: "qa/sw/${{ matrix.src }}" }
@@ -179,7 +179,7 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           gh api repos/${{ github.repository }}/contents/.github/scripts/lane.sh -H 'Accept: application/vnd.github.raw' > "$RUNNER_TEMP/lane.sh" && bash "$RUNNER_TEMP/lane.sh"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { ref: main }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
@@ -206,7 +206,7 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           gh api repos/${{ github.repository }}/contents/.github/scripts/lane.sh -H 'Accept: application/vnd.github.raw' > "$RUNNER_TEMP/lane.sh" && bash "$RUNNER_TEMP/lane.sh"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { ref: main }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
