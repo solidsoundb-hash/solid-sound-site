@@ -42,6 +42,7 @@ function ss_ico_set() {
 		'master'   => '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/>',                                                 /* mastering (record) */
 		'time'     => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',                                                         /* turnaround */
 		'check'    => '<path d="M20 6L9 17l-5-5"/>',
+		'help'     => '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 015 0c0 1.7-2.5 2-2.5 4M12 17h.01"/>',                       /* FAQ */
 		'mic'      => '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3M9 21h6"/>',                     /* studio / custom production */
 		'price'    => '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',                                          /* price / quote */
 		'release'  => '<path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/>',                                                         /* release / send out */

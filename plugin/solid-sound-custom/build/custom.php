@@ -5749,6 +5749,7 @@ add_filter( 'woocommerce_registration_redirect', function ( $redirect ) { return
 
 /* Modules (separate files) */
 require_once __DIR__ . '/modules/icons.php'; /* 24.12 owner: one icon system for the whole site (ss_ico) */
+require_once __DIR__ . '/modules/product-toc.php'; /* 25.12 owner: compact product page on phones + «contents» chips */
 require_once __DIR__ . '/modules/one-sound.php'; /* 24.12 owner: only one sound at a time across all players */
 require_once __DIR__ . '/modules/icons-zone.php'; /* 24.12 «Задачи»: icons part 2 — services, Free, Get Heard, Sell, wiki, footer (ss_icx) */
 require_once __DIR__ . '/modules/memlog.php'; /* 19.12 «Задачи»: log of heavy requests (≥128 MB / ≥8 s) to find the host's memory spikes; off: ss_memlog_off */
