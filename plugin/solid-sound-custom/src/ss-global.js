@@ -285,11 +285,13 @@ function cartPaint(n){
   if(bl){ var bc=bl.querySelector('.g-barcnt'); if(!bc && n>0){ bc=D.createElement('span'); bc.className='g-barcnt'; bl.appendChild(bc); } if(bc){ bc.textContent=n>0?String(n):''; bc.style.display=n>0?'':'none'; } }
   try{ localStorage.setItem('ss_cart_n', String(n)); }catch(e){}
 }
-var cartBusy=false;
+var cartBusy=false, cartAgain=false;
 function cartCount(){
   /* if WooCommerce prints a count somewhere, use it; otherwise ask the cart (Store API) — the theme has no cart badge of its own */
   var q=D.querySelector('.l-header .w-cart-quantity, .cart-contents-count, .widget_shopping_cart_content .count');
-  if(q){ var m=(q.textContent||'').match(/\d+/); cartPaint(m?+m[0]:0); return; }
+  /* 25.12 (tester: on /cart/ the badge dropped to 0 and stayed 0 on other pages) the cart page counts its own form (ajax-cart.php) */
+  if(D.body && (D.body.classList.contains('woocommerce-cart') || D.body.classList.contains('woocommerce-checkout'))) return;
+  if(q){ var m=(q.textContent||'').match(/\d+/); if(m && +m[0]>0){ cartPaint(+m[0]); return; } }
   /* (08.12.2026, 508 / CPU limit) ask the server only when WooCommerce says the cart changed: no cart cookie = empty cart,
      same cart hash as last time = the saved count is right. Before: one Store API request on EVERY page view of every guest. */
   var ck=D.cookie, has=/(?:^|;\s*)woocommerce_items_in_cart=1/.test(ck), hm=ck.match(/(?:^|;\s*)woocommerce_cart_hash=([^;]*)/), h=hm?hm[1]:'', cached=null, ch=null;
@@ -297,13 +299,14 @@ function cartCount(){
   if(!has){ cartPaint(0); try{ localStorage.setItem('ss_cart_n','0'); localStorage.setItem('ss_cart_h',''); }catch(e){} return; }
   if(cached!=null) cartPaint(+cached||0);
   if(cached!=null && ch===h) return;
-  if(cartBusy || !window.fetch) return; cartBusy=true; window.__ssCartF=1;
+  /* 25.12 (tester: a second add from the catalogue did not change the badge) a change while a read is running is not lost — read again after it */
+  if(cartBusy){ cartAgain=true; return; } if(!window.fetch) return; cartBusy=true; window.__ssCartF=1;
   fetch(S+'/wp-json/wc/store/v1/cart',{credentials:'include',headers:{'Accept':'application/json'}})
     .then(function(r){ return r.ok ? r.json() : null; })
-    .then(function(j){ cartBusy=false; if(j && typeof j.items_count==='number'){ cartPaint(j.items_count); try{ localStorage.setItem('ss_cart_h',h); }catch(e){} } })
-    .catch(function(){ cartBusy=false; });
+    .then(function(j){ cartBusy=false; if(j && typeof j.items_count==='number'){ cartPaint(j.items_count); try{ localStorage.setItem('ss_cart_h',h); }catch(e){} } if(cartAgain){ cartAgain=false; cartCount(); } })
+    .catch(function(){ cartBusy=false; if(cartAgain){ cartAgain=false; cartCount(); } });
 }
-if(window.jQuery) window.jQuery(document.body).on('added_to_cart removed_from_cart wc_fragments_refreshed wc_fragments_loaded',function(){ cartBusy=false; cartCount(); });
+if(window.jQuery) window.jQuery(document.body).on('added_to_cart removed_from_cart wc_fragments_refreshed wc_fragments_loaded',function(){ cartCount(); });
 /* (13.11.2026, QA bot) accessibility & SEO polish on every theme page */
 function ssA11y(){
   /* inputs without an accessible name borrow their placeholder (so the label doesn't vanish when typing) */

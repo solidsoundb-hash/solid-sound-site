@@ -461,10 +461,13 @@ document.addEventListener('change',function(e){ var r=e.target; if(r.type!=='num
   function getNonce(){ return fetch(S+'/wp-json/wc/store/v1/cart',{credentials:'include',cache:'no-store',headers:{'Accept':'application/json'}}).then(function(r){ nonce=r.headers.get('Nonce')||r.headers.get('X-WC-Store-API-Nonce')||nonce; return r.json(); }); }
   function addItem(pid){ return fetch(S+'/wp-json/wc/store/v1/cart/add-item',{method:'POST',credentials:'include',cache:'no-store',headers:{'Content-Type':'application/json','Accept':'application/json','Nonce':nonce||''},body:JSON.stringify({id:+pid,quantity:1})}).then(function(r){ var nn=r.headers.get('Nonce'); if(nn) nonce=nn; return r.json(); }); }
   function inCartAlready(j,pid){ return !!(j&&j.items&&j.items.some(function(it){ return String(it.id)===String(pid); })); }
-  window.ssRealAdd=function(pid,ok,wantMix){
-    if(adding) return; adding=true;
+  /* 25.12 (tester: a second «Add to cart» while the first was still running was silently dropped) adds go one after another in a queue */
+  var Q=Promise.resolve();
+  window.ssRealAdd=function(pid,ok,wantMix){ var b=document.querySelector('#ss-app .ss-realadd[data-pid="'+pid+'"]'); if(b){ b.disabled=true; b.setAttribute('aria-busy','true'); } Q=Q.then(function(){ return new Promise(function(res){ addOne(pid,function(n,m){ if(b){ b.disabled=false; b.removeAttribute('aria-busy'); } ok(n,m); res(); },wantMix,function(){ if(b){ b.disabled=false; b.removeAttribute('aria-busy'); } res(); }); }); }); };
+  function addOne(pid,ok,wantMix,onFail){
+    adding=true;
     var done=function(j){ adding=false; save(j); ok(j.items_count, ids(j)); if(wantMix){ var cu=S+'/studio-calculator/?s=mixing'; setTimeout(function(){ if(!(window.sspGo&&window.sspGo(cu))) location.href=cu; },300); } };
-    var fail=function(){ adding=false; var b=document.querySelector('#ss-app .ss-realadd[data-pid="'+pid+'"]'); if(b){ var t=b.textContent; b.textContent='Not added — tap again'; setTimeout(function(){ b.textContent=t; },2500); } };
+    var fail=function(){ adding=false; if(onFail) onFail(); var b=document.querySelector('#ss-app .ss-realadd[data-pid="'+pid+'"]'); if(b){ var t=b.textContent; b.textContent='Not added — tap again'; setTimeout(function(){ b.textContent=t; },2500); } };
     (nonce?Promise.resolve(null):getNonce()).then(function(cart){ if(cart&&inCartAlready(cart,pid)) return cart; return addItem(pid); }).then(function(j){
       if(j&&j.items) return done(j);
       /* a refused nonce (session changed) — read the cart again and retry once */
