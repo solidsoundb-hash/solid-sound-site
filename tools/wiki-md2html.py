@@ -14,7 +14,7 @@ BASE = {'en': '/en/wiki/', 'ua': '/ua/wiki-ua/', 'de': '/de/wiki-de/'}[lang]
 URL = 'https://solid-sound.net' + BASE + slug + '/'
 SHORT = {'en': 'Short answer:', 'ua': 'Коротко:', 'de': 'Kurze Antwort:'}[lang]
 FAQ_H = re.compile(r'^## (FAQ|Häufige Fragen|Часті питання|Поширені питання)\s*$', re.M)
-SRC_P = re.compile(r'^(Sources|Quellen|Джерела):', re.M)
+SRC_P = re.compile(r'^(?:---\s*$|\**(Sources|Quellen|Джерела)\b[^:\n]*:)', re.M)  # источники: строка Sources:/Quellen… или блок после ---
 
 raw = open(src, encoding='utf-8').read()
 head = re.search(r'<!--(.*?)-->', raw, re.S).group(1)
@@ -30,7 +30,7 @@ body = re.sub(r'^# .+\n', '', body, count=1, flags=re.M).strip()
 srcline = ''
 m = SRC_P.search(body)
 if m:
-    srcline = body[m.start():].strip()
+    srcline = re.sub(r'^---\s*', '', body[m.start():]).strip()
     body = body[:m.start()].strip()
 
 # FAQ
@@ -124,8 +124,7 @@ if faq:
         f'<details><summary>{html.escape(q)}</summary>{conv(a)}</details>' for q, a in faq)
 src_html = ''
 if srcline:
-    s = conv(srcline)
-    src_html = s.replace('<p>', '<p class="src">', 1)
+    src_html = '\n'.join(conv(l).strip().replace('<p>', '<p class="src">', 1) for l in srcline.split('\n') if l.strip())
 
 style = re.search(r'<style>.*?</style>', open('site-content/wiki-mixing-vs-mastering/draft-en.html', encoding='utf-8').read(), re.S).group(0)
 art = (f'<article class="ssa">\n<span class="kick">{html.escape(kick)}</span>\n<h1>{html.escape(h1)}</h1>\n'
