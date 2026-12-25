@@ -6,3 +6,10 @@ live/wp-content/wp-cache-config.php
 live/**/wp-config*.php
 tmp/
 reports/ai/cache.json
+# 25.12 tester round: working files of tools/tester/night.js / round.sh (only reports/tester/round/ and docs/bugs/ are kept)
+reports/tester/night-bugs.json
+reports/tester/new-bugs-sync.txt
+reports/tester/fuse-sync.txt
+reports/tester/round-out.txt
+reports/tester/round-sound.txt
+reports/tester/acc.html

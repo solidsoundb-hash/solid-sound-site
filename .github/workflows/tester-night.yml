@@ -5,14 +5,13 @@
 #  scrollY stays 0 after load and after reload; then tools/tester/one-sound.js FAST=1 (two sounds at once).
 # Light (~70 page views), at night, one at a time through the site lane. Report: reports/tester/night.md + night-bugs.txt →
 # Daily digest puts «нашли N багов: …» into reports/daily-digest.md and one line into docs/SYNC.md every morning.
-# Manual run: Actions → Night tester → Run workflow (PARTS=cart,look,scroll).
+# 25.12 (owner: testing round the clock, light): NO schedule any more — tester-round.yml does the same in small hourly portions.
+# Manual full pass (e.g. after a big release, at night): Actions → Night tester → Run workflow (PARTS=cart,look,scroll).
 name: Night tester
 on:
   workflow_dispatch:
     inputs:
       parts: { description: "cart,look,scroll", default: "cart,look,scroll" }
-  schedule:
-    - cron: "17 22 * * *"   # 23:17 Paris; GitHub may start it hours later — lane.sh sends a daytime start to tomorrow night (lane-retry.yml)
 permissions:
   contents: write
   actions: write

@@ -1,0 +1,60 @@
+# ROUND-THE-CLOCK LIGHT TESTING (owner 25.12.2026 via «Задачи»: «тестирование сайта пускай будет круглосуточно… чтобы не грузило проц сервера и оперативку»).
+# Every hour ONE small portion (tools/tester/round.sh): 17 h — one guest page from the page cache (no PHP) on iPhone + A31 with the player open
+# + scroll; 6× a day — one short cart scenario on one screen (PHP); 03 UTC — guest account page + «one sound». Schedule: docs/team/tester.md.
+# Before: tools/tester/fuse.sh (sick / slow > 3 s / CPU > 60 of 100 → all site robots pause until night, line in SYNC);
+# another site robot running → this hour is skipped (never two at once). New bugs → docs/bugs/ (status «ждёт решения владельца») + line in SYNC.
+name: Tester round
+on:
+  workflow_dispatch:
+    inputs:
+      hour: { description: "UTC hour to imitate (0–23), empty = now", default: "" }
+  schedule:
+    - cron: "23 * * * *"
+permissions:
+  contents: write
+  actions: read
+concurrency: { group: tester-round, cancel-in-progress: false }
+jobs:
+  round:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env: { PW_CHANNEL: chrome, GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - name: Fuse + nobody else on the site
+        id: gate
+        run: |
+          set +e; bash tools/tester/fuse.sh; c=$?; set -e
+          if [ $c -ne 0 ]; then echo "go=0" >> $GITHUB_OUTPUT; exit 0; fi
+          P=$(grep -oP "^P='\K[^']+" .github/scripts/lane.sh)
+          busy=$(gh api "repos/${{ github.repository }}/actions/runs?status=in_progress&per_page=50" --jq ".workflow_runs[]|select(.path|test(\"/($P)\\\\.yml$\"))|select(.id != ${{ github.run_id }})|.name" | head -1)
+          if [ -n "$busy" ]; then echo "another site robot is running ($busy) — skipping this hour"; echo "go=0" >> $GITHUB_OUTPUT; else echo "go=1" >> $GITHUB_OUTPUT; fi
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.go == '1'
+        with: { node-version: 22 }
+      - run: npm i --no-save playwright@1.49.1
+        if: steps.gate.outputs.go == '1'
+      - name: One portion
+        if: steps.gate.outputs.go == '1'
+        run: FORCE_HOUR="${{ github.event.inputs.hour }}" bash tools/tester/round.sh | tee -a $GITHUB_STEP_SUMMARY
+      - name: Save (log, bugs, SYNC lines) — re-applied on top of the newest main, so SYNC never conflicts
+        if: always()
+        run: |
+          git config user.name "tester-round"; git config user.email "actions@users.noreply.github.com"
+          T=$RUNNER_TEMP/keep; mkdir -p $T; cp -r reports/tester/round docs/bugs $T/ 2>/dev/null || true; cp reports/tester/fuse.txt $T/ 2>/dev/null || true
+          touch reports/tester/new-bugs-sync.txt reports/tester/fuse-sync.txt; cat reports/tester/fuse-sync.txt reports/tester/new-bugs-sync.txt > $T/sync.txt
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            mkdir -p reports/tester docs/bugs; cp -r $T/round reports/tester/ 2>/dev/null || true; cp -r $T/bugs/. docs/bugs/ 2>/dev/null || true; [ -f $T/fuse.txt ] && cp $T/fuse.txt reports/tester/fuse.txt
+            if [ -s $T/sync.txt ]; then python3 -c "import sys;p='docs/SYNC.md';s=open(p).read();k='## Сделано\n';i=s.index(k)+len(k);open(p,'w').write(s[:i]+open(sys.argv[1]).read()+s[i:])" $T/sync.txt; fi
+            git add reports/tester/round docs/bugs docs/SYNC.md reports/tester/fuse.txt 2>/dev/null || true
+            git diff --cached --quiet && { echo "nothing to save"; exit 0; }
+            git commit -qm "tester round $(date -u +%FT%H:%MZ)" && git push -q origin HEAD:main && { echo saved; exit 0; }
+            sleep $((i*7))
+          done; exit 1
+      - name: Site check after the robot (only when it touched PHP — cart / account hours)
+        if: steps.gate.outputs.go == '1'
+        run: |
+          H=$((10#${{ github.event.inputs.hour || '99' }})); [ $H = 99 ] && H=$((10#$(date -u +%H)))
+          if [ $((H % 4)) -eq 2 ] || [ $H -eq 3 ]; then sleep 60; for u in /en/ /en/all-products/ /product/kratos/ /en/cart/ /en/my-account/ /robots.txt; do echo "$(curl -s -A 'Mozilla/5.0 (compatible; SolidSound-robot)' -o /dev/null -w '%{http_code} %{time_total}s' -m 30 https://solid-sound.net$u) $u"; sleep 2; done | tee -a $GITHUB_STEP_SUMMARY; fi

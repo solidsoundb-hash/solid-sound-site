@@ -15,7 +15,7 @@ fs.mkdirSync(OUT + '/night', { recursive: true });
 const V = { ip: [390, 844, true, 'iPhone 390×844'], a31: [412, 780, true, 'A31 412×780'], pc: [1366, 768, false, 'ПК 1366'] };
 const UA = m => (m ? 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1' : 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0 Safari/537.36') + ' SolidSound-robot';
 const bugs = [], ok = [], notes = [];
-const bug = (vn, where, what, steps) => { bugs.push({ vn, where, what, steps }); console.log(`❌ ${V[vn][3]} · ${where}: ${what}`); };
+let lastShot = ''; const bug = (vn, where, what, steps, shot) => { bugs.push({ vn, where, what, steps, shot: shot || lastShot }); console.log(`❌ ${V[vn][3]} · ${where}: ${what}`); };
 const good = s => { ok.push(s); console.log('✅ ' + s); };
 const W = ms => new Promise(r => setTimeout(r, ms));
 async function ctx(b, vn) { const [w, h, m] = V[vn]; return b.newContext({ viewport: { width: w, height: h }, isMobile: m, hasTouch: m, userAgent: UA(m) }); }
@@ -58,6 +58,7 @@ async function cart(b, vn) {
       const after = await k.e.evaluate(x => x.isConnected ? x.textContent.trim().replace(/\s+/g, ' ').slice(0, 30) : '(кнопка заменена)').catch(() => '(страница сменилась)');
       const t = await truth(p); const nm = k.pid ? await nameOf(p, k.pid) : '?';
       const added = k.pid ? t.ids.includes(k.pid) : t.n > t0.n;
+      if (!added) { lastShot = `${OUT}/night/${vn}-add-${where.replace(/[^a-zа-я]+/gi, '_').slice(0, 30)}.png`; await p.screenshot({ path: lastShot }); }
       if (!added) bug(vn, where, `нажал «${before}» у «${nm}» → кнопка «${after}», ответ сервера [${resp.join(',') || 'нет'}], а в корзине его НЕТ`, `чистые куки → ${u} → «${before}» у «${nm}» → открыть /en/cart/`);
       else if (/in cart|added|✓/i.test(before)) bug(vn, where, `«${nm}» до нажатия уже подписан «${before}»`, `чистые куки → ${u}`);
       else good(`${label}: ${where} — «${nm}» добавлен (кнопка «${after}»)`);
@@ -74,7 +75,7 @@ async function cart(b, vn) {
   try {
     const t = await truth(p); await go(p, '/en/cart/', 1500);
     const page = await p.evaluate(() => [...document.querySelectorAll('.cart_item td.product-name, .wc-block-cart-item__product .wc-block-components-product-name')].map(td => (td.querySelector('a') || td).textContent.trim()));
-    await p.screenshot({ path: `${OUT}/night/${vn}-cart.png` });
+    lastShot = `${OUT}/night/${vn}-cart.png`; await p.screenshot({ path: lastShot });
     const same = JSON.stringify(page.slice().sort()) === JSON.stringify(t.names.slice().sort());
     if (!same) bug(vn, '/en/cart/', `на странице [${page.join(', ')}], а в корзине сервера [${t.names.join(', ')}]`, 'добавить товары как выше → открыть /en/cart/');
     else good(`${label}: /en/cart/ = корзина сервера (${t.n} шт, €${t.total / 100})`);
@@ -116,7 +117,7 @@ async function cart(b, vn) {
     const btn = q.locator('#ss-app .ss-realadd:visible'); if (await btn.count() >= 2) {
       const ids = await btn.evaluateAll(a => a.slice(0, 2).map(x => +x.dataset.pid));
       await press(q, btn.nth(0)); await q.waitForTimeout(700); await press(q, btn.nth(1)); await q.waitForTimeout(6000);
-      const t = await truth(q); const nm = await Promise.all(ids.map(id => nameOf(q, id)));
+      lastShot = `${OUT}/night/${vn}-two-adds.png`; await q.screenshot({ path: lastShot }); const t = await truth(q); const nm = await Promise.all(ids.map(id => nameOf(q, id)));
       const lab = await q.evaluate(() => [...document.querySelectorAll('#ss-app .ss-realadd, #ss-app a, #ss-app button')].filter(e => /in cart/i.test(e.textContent)).length);
       const miss = ids.filter(id => !t.ids.includes(id)).map(id => nm[ids.indexOf(id)]);
       if (miss.length) bug(vn, 'главная, два «Add to cart» подряд', `нажал у «${nm[0]}», через 0,7 с у «${nm[1]}» → «In cart» у ${lab}, а в корзине нет: ${miss.join(', ')}`, `чистые куки → /en/ → «Add to cart» у «${nm[0]}» → сразу у «${nm[1]}» → /en/cart/`);
@@ -125,13 +126,14 @@ async function cart(b, vn) {
   } catch (e) { notes.push(`${label}: два подряд — ${String(e.message).slice(0, 120)}`); }
 }
 
-const LOOK = ['/en/', '/en/all-products/', '/product/kratos/', '/en/cart/', '/en/wiki/'];
+const LOOK = process.env.PAGES ? process.env.PAGES.split(',') : ['/en/', '/en/all-products/', '/product/kratos/', '/en/cart/', '/en/wiki/'];
 async function look(b, vn) {
   const c = await ctx(b, vn), p = await c.newPage(); const label = V[vn][3];
-  // a product in the cart, so /cart/ is not empty
-  try { await go(p, '/product/kratos/'); const k = p.locator('form.cart .single_add_to_cart_button'); if (await k.count()) { await press(p, k.first()); await p.waitForTimeout(3000); } } catch { }
-  for (const u of LOOK) {
+  // guest pages come from the page cache (no PHP); a cart cookie would bypass it — so a product goes into the cart only right before /cart/, which is looked at last
+  const pages = LOOK.filter(u => u !== '/en/cart/').concat(LOOK.includes('/en/cart/') ? ['/en/cart/'] : []);
+  for (const u of pages) {
     try {
+      if (u === '/en/cart/') { try { await go(p, '/product/kratos/'); const k = p.locator('form.cart .single_add_to_cart_button'); if (await k.count()) { await press(p, k.first()); await p.waitForTimeout(3000); } } catch { } }
       await go(p, u, 2000);
       // open the bottom player: first visible ▶ on the page, else start the last track via the API
       let opened = await p.evaluate(() => document.body.classList.contains('ssp-open'));
@@ -155,6 +157,7 @@ async function look(b, vn) {
         const fx = []; if (pv) for (const e of document.querySelectorAll('body *')) { const cs = getComputedStyle(e); if (cs.position !== 'fixed' || e === pl || pl.contains(e) || e.contains(pl) || e === bar || (bar && (bar.contains(e) || e.contains(bar)))) continue; const r = R(e); if (r.width < 40 || r.height < 20 || cs.visibility === 'hidden' || +cs.opacity === 0) continue; if (r.top < pv.bottom - 2 && r.bottom > pv.top + 2 && r.left < pv.right && r.right > pv.left) fx.push(`${nm(e)} ${Math.round(r.top)}…${Math.round(r.bottom)}`); }
         return { sw, iw, out, pv: pv && [pv.top, pv.bottom], bv: bv && [bv.top, bv.bottom], cards, fx, ih: innerHeight };
       });
+      lastShot = `${OUT}/night/${vn}-${u.replace(/\W+/g, '_')}.png`; await p.screenshot({ path: lastShot });
       if (r.sw > r.iw + 1) bug(vn, u, `страница шире экрана: ${r.sw} px при ${r.iw}${r.out.length ? ' — ' + r.out.slice(0, 3).join('; ') : ''}`, `${label} → ${u}, прокрутить вбок`);
       else if (r.out.length) bug(vn, u, `вылезает за экран: ${r.out.slice(0, 3).join('; ')}`, `${label} → ${u}`);
       if (r.pv && r.bv) { const gap = Math.round(r.bv[0] - r.pv[1]); if (gap > 1) bug(vn, u, `щель ${gap} px между нижним плеером и нижней панелью`, `${label} → ${u} → ▶ трек`); if (gap < -1) bug(vn, u, `нижний плеер заезжает на нижнюю панель на ${-gap} px`, `${label} → ${u} → ▶ трек`); }
@@ -183,10 +186,11 @@ async function scroll(b, vn) {
     try {
       await p.goto(S + u, { waitUntil: 'domcontentloaded', timeout: 45000 }); let mx = 0, at = '';
       let prev = 0; for (const t of [500, 1000, 2000, 3500, 5000]) { await p.waitForTimeout(t - prev); prev = t; const y = await p.evaluate(() => scrollY); if (y > mx) { mx = y; at = (t / 1000) + ' с'; } }
+      lastShot = `${OUT}/night/${vn}-scroll-${u.replace(/\W+/g, '_')}.png`; if (mx > 2) await p.screenshot({ path: lastShot });
       if (mx > 2) bug(vn, u, `страница сама уехала вниз на ${mx} px через ${at} после открытия`, `${label} → открыть ${u}, ничего не трогать`);
       await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(300); await p.reload({ waitUntil: 'load' }); let my = 0;
       for (let i = 0; i < 5; i++) { await p.waitForTimeout(1000); my = Math.max(my, await p.evaluate(() => scrollY)); }
-      if (my > 2) bug(vn, u, `после обновления страница прыгнула вниз на ${my} px (была наверху)`, `${label} → ${u} → обновить страницу`);
+      if (my > 2) { await p.screenshot({ path: lastShot }); } if (my > 2) bug(vn, u, `после обновления страница прыгнула вниз на ${my} px (была наверху)`, `${label} → ${u} → обновить страницу`);
       if (mx <= 2 && my <= 2) good(`${label} ${u}: после загрузки и обновления остаётся наверху`);
     } catch (e) { notes.push(`${label} ${u}: прокрутка — ${String(e.message).slice(0, 100)}`); }
   }
@@ -196,8 +200,8 @@ async function scroll(b, vn) {
 (async () => {
   const b = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {}); const t0 = Date.now();
   if (PARTS.includes('cart')) for (const vn of (process.env.CART_VN || 'ip,a31,pc').split(',')) await cart(b, vn);
-  if (PARTS.includes('look')) for (const vn of ['ip', 'a31']) await look(b, vn);
-  if (PARTS.includes('scroll')) for (const vn of ['ip', 'pc']) await scroll(b, vn);
+  if (PARTS.includes('look')) for (const vn of (process.env.LOOK_VN || 'ip,a31').split(',')) await look(b, vn);
+  if (PARTS.includes('scroll')) for (const vn of (process.env.SCROLL_VN || 'ip,pc').split(',')) await scroll(b, vn);
   await b.close();
   // the same bug on several screens = one line
   const grp = new Map(); for (const x of bugs) { const k = x.where + '|' + x.what.replace(/\d+ px/g, 'N px'); if (!grp.has(k)) grp.set(k, { ...x, on: [] }); grp.get(k).on.push(V[x.vn][3]); }
@@ -207,6 +211,7 @@ async function scroll(b, vn) {
   if (notes.length) { md.push('## ⚠️ Не проверено / робот споткнулся'); notes.forEach(n => md.push('- ' + n)); md.push(''); }
   md.push('## ✅ Работает'); ok.forEach(o => md.push('- ' + o)); md.push('', 'Снимки: reports/tester/night/. Робот: tools/tester/night.js (+ tools/tester/one-sound.js FAST=1 — «один звук»).');
   fs.writeFileSync(OUT + '/night.md', md.join('\n') + '\n');
+  fs.writeFileSync(OUT + '/night-bugs.json', JSON.stringify(G.map(x => ({ key: (x.where + '|' + x.what.replace(/\d+([.,]\d+)?/g, 'N').replace(/«[^»]*»/g, '«…»')).slice(0, 160), where: x.where, what: x.what, steps: x.steps, on: x.on, shot: x.shot })), null, 1));
   fs.writeFileSync(OUT + '/night-bugs.txt', `${d}\t${G.length}\t` + G.map(x => `${x.where}: ${x.what} (${x.on.join(', ')})`).join(' ‖ ') + '\n');
   console.log(`\nНашли ${G.length} багов, заметок ${notes.length}, ок ${ok.length}`);
 })();

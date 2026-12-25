@@ -12,13 +12,16 @@
 # Costs no site CPU while waiting (one robots.txt hit per minute).
 # 22.12: the hosting guard (adm.tools, since 19.12) answers 429 to «curl/…», «HeadlessChrome», «python-requests» user agents — always send ours.
 R="$GITHUB_REPOSITORY"; ME="$GITHUB_RUN_ID"
-P='authors-check|optimize|bundle-watch|buy-night|click-all|client-scout|content-bot|content-watch|creator-audit|design-watch|genre-watch|home-look|ig-watch|intel|legal-weekly|main-robot|pain-watch|persona|qa-swarm|question-watch|reels-bot|reviews|seo-weekly|sitebots|speed|stats-daily|support-morning|untranslated|wiki-voice|wiki-questions|tester-night'
+P='authors-check|optimize|bundle-watch|buy-night|click-all|client-scout|content-bot|content-watch|creator-audit|design-watch|genre-watch|home-look|ig-watch|intel|legal-weekly|main-robot|pain-watch|persona|qa-swarm|question-watch|reels-bot|reviews|seo-weekly|sitebots|speed|stats-daily|support-morning|untranslated|wiki-voice|wiki-questions|tester-night|tester-round'
 LIGHT='stats-daily|support-morning|daily-digest'
 NIGHT='optimize|seo-weekly|qa-swarm|wiki-voice|main-robot|wiki-questions|tester-night'
 WF=$(basename "${GITHUB_WORKFLOW_REF%%@*}" .yml)
 mine=$(gh api "repos/$R/actions/runs/$ME" --jq .run_started_at)
 step_aside() { echo "$1 — robot steps aside; lane-retry.yml runs it again at night"; gh run cancel "$ME" -R "$R"; sleep 120; exit 1; }
 H=$(date -u +%H)
+# 25.12 (owner via «Задачи»): FUSE — reports/tester/fuse.txt «pause-until <unix>» (site sick / slow / CPU > 60 of 100, tools/tester/fuse.sh) → every site robot sits still
+FU=$(gh api "repos/$R/contents/reports/tester/fuse.txt" -H 'Accept: application/vnd.github.raw' 2>/dev/null | awk '/^pause-until/{print $2}' | tail -1)
+if [ -n "$FU" ] && [ "$(date -u +%s)" -lt "$FU" ]; then step_aside "fuse: all site robots paused until $(date -u -d @$FU +%H:%M) UTC (reports/tester/fuse.txt)"; fi
 if [[ "$WF" =~ ^($NIGHT)$ ]] && [ "$H" -ge 5 ] && [ "$H" -lt 21 ]; then step_aside "night robot started by GitHub at $H:xx UTC (daytime)"; fi
 if [[ "$WF" =~ ^($LIGHT)$ ]]; then MAX=${LANE_MAX:-100}; else MAX=${LANE_MAX:-12}; fi
 busy=0
