@@ -55,7 +55,8 @@ function ss_wiki_pick( $id, $text ) {
 		'room' => 'home', 'acoustic' => 'home', 'mix' => 'sliders', 'eq' => 'sliders', 'compress' => 'sliders', 'master' => 'sliders',
 		'sound' => 'wave', 'step' => 'bolt', 'quick' => 'bolt', 'learn' => 'book', 'guide' => 'book' );
 	foreach ( $words as $w => $ic ) if ( false !== mb_strpos( $t, $w ) ) return $ic;
-	return 'dot';
+	/* 24.12: no bare dot any more — numbered fixes/steps get a tick, anything else a book */
+	return preg_match( '#^\s*(fix|step|rule|tip|mistake)\s*\d#u', $t ) ? 'check' : 'book';
 }
 
 /* icon for one checklist item: by meaning (owner 13.11.2026: icons, not identical ticks) */
@@ -577,6 +578,39 @@ function ss_wiki_article_extra( $html ) {
 		. 'if(!au){au=new Audio();au.preload="none";au.addEventListener("play",paint);au.addEventListener("pause",paint)}if(ab===b){if(au.paused)au.play();else au.pause();return}ab=b;au.src=b.getAttribute("data-src");au.play()});'
 		. 'document.addEventListener("ssp:state",paint)})()</script>' : '';
 	if ( $listen ) $js .= ss_wiki_readalong_js();
+	/* 24.12 Designer (owner: «липкое содержание»): sticky «Contents» in every wiki article, built in the browser from the article's own
+	   H2 ids (no server work). Phones: one 44 px bar right under the header — «Contents · current section», tap = list. PC with room on the
+	   right: the same list as a sticky column next to the text. Current section lit by IntersectionObserver, no timers. Off: ?ss_wiki_toc=0 */
+	if ( ! ( isset( $_GET['ss_wiki_toc'] ) && '0' === $_GET['ss_wiki_toc'] ) ) {
+		$css .= '<style id="ss-wiki-toc">.sswt{position:sticky;top:var(--sswt-top,0px);z-index:45;margin:0 0 14px;background:#090E17;border-bottom:1px solid #1A2540;font-family:"Exo 2",Roboto,sans-serif}'
+			. '.sswt>button{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0 14px;border:0;background:none;color:#e6eaf1;font:700 14px "Exo 2",Roboto,sans-serif;text-align:left;cursor:pointer}'
+			. '.sswt>button svg{flex:none;width:18px;height:18px;fill:none;stroke:#F59E0B;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}'
+			. '.sswt>button .cur{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#93a0b4;font-weight:600}.sswt>button .ch{transition:transform .15s}.sswt.open>button .ch{transform:rotate(180deg)}'
+			. '.sswt ol{display:none;margin:0;padding:4px 0 10px;list-style:none;max-height:60vh;overflow:auto;counter-reset:t}.sswt.open ol{display:block}'
+			. '.sswt li a{display:block;padding:9px 14px 9px 40px;color:#cbd3df;text-decoration:none;font:600 14.5px/1.35 "Exo 2",Roboto,sans-serif;position:relative}'
+			. '.sswt li a:before{counter-increment:t;content:counter(t);position:absolute;left:14px;top:9px;width:18px;text-align:right;color:#64748B;font-size:12.5px}'
+			. '.sswt li a.on{color:#F59E0B}.sswt li a.on:before{color:#F59E0B}'
+			. '.sswt.side{width:240px!important}@media(max-width:600px){article.ssa h1{font-size:26px!important;line-height:1.2!important}}'
+			. 'article.ssa h2[id]{scroll-margin-top:calc(var(--sswt-top,0px) + 60px)}'
+			/* PC with room on the right: fixed column next to the article, list always open */
+			. '.sswt.side{position:fixed;margin:0;width:240px;border:1px solid #1A2540;border-radius:8px;background:#0d121d}.sswt.side>button{pointer-events:none}.sswt.side>button .ch,.sswt.side>button .cur{display:none}.sswt.side ol{display:block;max-height:calc(100vh - var(--sswt-top,0px) - 90px)}'
+			. 'html.ss-lite .sswt>button .ch{transition:none}</style>';
+		$js .= '<script>(function(){var A=document.querySelector("article.ssa");if(!A||!window.IntersectionObserver)return;'
+			. 'var H=[].slice.call(A.querySelectorAll("h2[id]")).filter(function(h){return h.offsetParent&&h.textContent.trim()});if(H.length<3)return;'
+			. 'var B=document.createElement("nav");B.className="sswt";B.setAttribute("aria-label","Contents");'
+			. 'B.innerHTML="<button type=button aria-expanded=false><svg viewBox=\"0 0 24 24\"><path d=\"M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01\"/></svg>Contents<span class=cur></span><svg class=ch viewBox=\"0 0 24 24\"><path d=\"M6 9l6 6 6-6\"/></svg></button><ol></ol>";'
+			. 'var O=B.querySelector("ol"),btn=B.querySelector("button"),cur=B.querySelector(".cur"),L=[];'
+			. 'H.forEach(function(h){var li=document.createElement("li"),a=document.createElement("a");a.href="#"+h.id;a.textContent=h.textContent.trim();li.appendChild(a);O.appendChild(li);L.push(a)});'
+			. 'A.insertBefore(B,A.firstChild);'
+			. 'btn.addEventListener("click",function(){var o=B.classList.toggle("open");btn.setAttribute("aria-expanded",o)});'
+			. 'O.addEventListener("click",function(e){if(e.target.closest("a")&&!B.classList.contains("side")){B.classList.remove("open");btn.setAttribute("aria-expanded",false)}});'
+			. 'var raf=0;function place(){raf=0;var G=document.getElementById("ssg"),t=G?Math.max(0,Math.round(G.getBoundingClientRect().bottom)):0;document.documentElement.style.setProperty("--sswt-top",t+"px");'
+			. 'var T=A.querySelector("p.lead")||H[0],r=T.getBoundingClientRect(),room=innerWidth-r.right;if(innerWidth>=1200&&room>=280){B.classList.add("side");B.style.width="";B.style.marginLeft="";B.style.marginTop="";delete B.dataset.g;B.style.left=Math.round(r.right+24)+"px";B.style.top=(t+16)+"px"}else{B.classList.remove("side");B.style.left="";B.style.top="";B.style.marginLeft="0";B.style.width=innerWidth+"px";B.style.marginLeft=(-Math.round(B.getBoundingClientRect().left))+"px";B.style.marginRight="0";if(!B.dataset.g){B.style.marginTop="0";var g=Math.round(B.getBoundingClientRect().top+scrollY-t);if(g>0&&g<140)B.style.marginTop=(-g)+"px";B.dataset.g=1}}}'
+			. 'function later(){if(!raf)raf=requestAnimationFrame(place)}addEventListener("resize",later);addEventListener("load",later);later();'
+			. 'var vis={};var io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id]=e.isIntersecting});var on=null;'
+			. 'for(var i=0;i<H.length;i++){if(H[i].getBoundingClientRect().top<innerHeight*.3)on=i}L.forEach(function(a,i){a.classList.toggle("on",i===on)});cur.textContent=on===null?"":"· "+L[on].textContent},{rootMargin:"0px 0px -60% 0px"});'
+			. 'H.forEach(function(h){io.observe(h)});addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(function(){raf=0;var on=null;for(var i=0;i<H.length;i++){if(H[i].getBoundingClientRect().top<innerHeight*.3)on=i}L.forEach(function(a,i){a.classList.toggle("on",i===on)});cur.textContent=on===null?"":"· "+L[on].textContent})},{passive:true})})()</script>';
+	}
 	return $css . $html . $js;
 }
 /* 10.12.2026 read-along (owner: like ElevenReader / Speechify): «▶ Listen from here» plays from the section on screen, «📖 Back to text» scrolls
