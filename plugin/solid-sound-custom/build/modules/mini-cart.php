@@ -33,40 +33,58 @@ add_action( 'wp_footer', function () {
 .ss-fvn{position:absolute;top:-4px;right:-8px;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:#F59E0B;color:#111;font:700 11px/18px Roboto,sans-serif;text-align:center}
 @media(max-width:700px),(hover:none){.ss-dd{left:8px!important;right:8px;top:auto!important;bottom:76px;width:auto;max-width:none}.ss-dd:before{display:none}}
 </style>
+<style id="ss-cd-css">
+/* 25.12 cart drawer (owner: «когда я жму на корзину — это был ajax»): right 380px on desktop, full screen on phones */
+#ss-mc.ss-cd{position:fixed;top:0!important;right:0;bottom:0!important;left:auto!important;width:380px;max-width:100vw;border-radius:0;transform:translateX(100%);opacity:1;pointer-events:none;transition:transform .22s ease;display:flex;flex-direction:column;z-index:100002}
+#ss-mc.ss-cd.on{transform:none;pointer-events:auto}#ss-mc.ss-cd:before{display:none}
+#ss-mc.ss-cd .hd{display:flex;align-items:center;justify-content:space-between;padding:14px 12px 10px 16px;border-bottom:1px solid rgba(255,255,255,.08);font:700 17px "Exo 2",sans-serif;color:#fff}
+#ss-mc.ss-cd .hd small{color:#94A3B8;font:500 13px Roboto,sans-serif;margin-left:8px}#ss-mc.ss-cd .cl{width:40px;height:40px;border:0;border-radius:10px;background:rgba(255,255,255,.06);color:#fff;font:400 24px/1 sans-serif;cursor:pointer}
+#ss-mc.ss-cd .bd{flex:1 1 auto;overflow-y:auto;padding:6px 8px}#ss-mc.ss-cd ul{max-height:none;padding:0!important}
+#ss-mc.ss-cd .ft{border-top:1px solid rgba(255,255,255,.08);padding:0 0 calc(10px + env(safe-area-inset-bottom))}#ss-mc.ss-cd .t{margin:0 16px}
+.ss-cd-sk li{pointer-events:none}.ss-cd-sk i{display:block;height:12px;border-radius:6px;background:rgba(255,255,255,.08);margin:6px 0}.ss-cd-sk b{display:block;width:56px;height:56px;border-radius:8px;background:rgba(255,255,255,.08)}
+#ss-cd-bg{position:fixed;inset:0;z-index:100001;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .2s}#ss-cd-bg.on{opacity:1;pointer-events:auto}
+@media(max-width:600px){#ss-mc.ss-cd{width:100vw;left:0!important}}
+html.ss-lite #ss-mc.ss-cd,html.ss-lite #ss-cd-bg{transition:none}
+@media(prefers-reduced-motion:reduce){#ss-mc.ss-cd,#ss-cd-bg{transition:none}}
+</style>
 <script id="ss-mc-js">(function(){
-if(!window.matchMedia||!matchMedia('(hover:hover) and (pointer:fine)').matches||!window.fetch)return;
+/* 25.12 (owner: «Переходит очень долго… когда я жму на корзину — это был ajax») a tap on any cart link opens the cart drawer:
+   one Store API read only on that tap (skeleton until it answers), × remove via Store API, totals and badge update at once.
+   Nothing is loaded in advance (the old hover prefetch is gone). Ctrl/⌘-click or long-press still opens the cart page. */
+if(!window.fetch)return;
 var API=<?php echo wp_json_encode( $api ); ?>,CART=<?php echo wp_json_encode( wc_get_cart_url() ); ?>,CO=<?php echo wp_json_encode( wc_get_checkout_url() ); ?>,SHOP=<?php echo wp_json_encode( $all ? get_permalink( $all ) : home_url( '/all-products/' ) ); ?>;
-var P,nonce='',hideT,anchor,busy;
+var P,BG,nonce='',busy,C=null,lastFocus;
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function dec(s){var d=document.createElement('textarea');d.innerHTML=String(s||'').replace(/<[^>]+>/g,'');return d.value}
 function money(v,c){var m=+(c.currency_minor_unit||2),n=(+v)/Math.pow(10,m),s=n%1?n.toFixed(m):String(Math.round(n));return (c.currency_prefix||'')+s+(c.currency_suffix||'')}
-function panel(){if(P)return P;P=document.createElement('div');P.id='ss-mc';P.className='ss-dd';P.setAttribute('role','dialog');P.setAttribute('aria-label','Cart');document.body.appendChild(P);
- P.addEventListener('mouseenter',function(){clearTimeout(hideT)});P.addEventListener('mouseleave',hide);
- P.addEventListener('click',function(e){var x=e.target.closest('.x');if(!x)return;e.preventDefault();remove(x.closest('li'))});return P}
-function place(){if(!anchor||!P)return;var r=anchor.getBoundingClientRect(),w=P.offsetWidth||380,left=Math.min(innerWidth-w-12,Math.max(12,r.right-w+20));P.style.top=(r.bottom+10)+'px';P.style.left=left+'px';P.style.setProperty('--ar',Math.max(16,Math.min(w-28,r.left+r.width/2-left-6))+'px')}
-var C=null;function cnt(){try{return +localStorage.getItem('ss_cart_n')||0}catch(e){return 0}}
-function load(){return fetch(API,{credentials:'include',headers:{Accept:'application/json'}}).then(function(r){nonce=r.headers.get('Nonce')||r.headers.get('X-WC-Store-API-Nonce')||nonce;return r.json()}).then(function(c){C=c;return c})}
-function paint(c){C=c;if(!P)return;var items=(c.items||[]),n=c.items_count||0;if(window.ssCartPaint)ssCartPaint(n);
- if(!items.length){P.innerHTML='<div class="e">Your cart is empty.<br><a href="'+esc(SHOP)+'">Browse products</a></div>';place();return}
- var h='<div class="h">Cart <small>'+n+(n===1?' item':' items')+'</small></div><ul>';
+function save(c){try{var n=c.items_count||0,hm=document.cookie.match(/(?:^|;\s*)woocommerce_cart_hash=([^;]*)/);localStorage.setItem('ss_cart_n',String(n));localStorage.setItem('ss_cart_h',hm?hm[1]:'');sessionStorage.removeItem('ss_cart_ids')}catch(e){}if(window.ssCartPaint)ssCartPaint(c.items_count||0);if(window.ssCartInit)setTimeout(window.ssCartInit,0)}
+function panel(){if(P)return P;BG=document.createElement('div');BG.id='ss-cd-bg';document.body.appendChild(BG);P=document.createElement('div');P.id='ss-mc';P.className='ss-dd ss-cd';P.setAttribute('role','dialog');P.setAttribute('aria-modal','true');P.setAttribute('aria-label','Cart');P.tabIndex=-1;document.body.appendChild(P);
+ BG.addEventListener('click',close);
+ P.addEventListener('click',function(e){if(e.target.closest('.cl')){close();return}var x=e.target.closest('.x');if(x){e.preventDefault();remove(x.closest('li'))}});
+ var sx=0,sy=0;P.addEventListener('touchstart',function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});P.addEventListener('touchend',function(e){var t=e.changedTouches[0];if(t.clientX-sx>80&&Math.abs(t.clientY-sy)<60)close()},{passive:true});
+ return P}
+function head(n){return '<div class="hd"><span>Cart'+(n!=null?'<small>'+n+(n===1?' item':' items')+'</small>':'')+'</span><button type="button" class="cl" aria-label="Close cart">×</button></div>'}
+function skel(){P.innerHTML=head(null)+'<div class="bd ss-cd-sk"><ul><li><b></b><div><i style="width:80%"></i><i style="width:40%"></i></div></li><li><b></b><div><i style="width:70%"></i><i style="width:35%"></i></div></li></ul></div>'}
+function paint(c){C=c;if(!P)return;var items=(c.items||[]),n=c.items_count||0;save(c);
+ if(!items.length){P.innerHTML=head(0)+'<div class="bd"><div class="e">Your cart is empty.<br><a href="'+esc(SHOP)+'">Browse products</a></div></div>';return}
+ var h=head(n)+'<div class="bd"><ul>';
  items.forEach(function(it){var pr=it.prices||{},img=(it.images&&it.images[0])?(it.images[0].thumbnail||it.images[0].src):'',reg=+pr.regular_price,now=+pr.price;
-  h+='<li data-k="'+esc(it.key)+'">'+(img?'<img src="'+esc(img)+'" alt="" width="56" height="56" loading="lazy">':'<img alt="">')+'<div><a class="n" href="'+esc(it.permalink)+'">'+esc(dec(it.name))+'</a>'+(it.quantity>1?'<span class="q">× '+it.quantity+'</span>':'')+'</div><span class="p">'+(reg>now?'<del>'+money(reg*it.quantity,pr)+'</del>':'')+money(now*it.quantity,pr)+'</span><button type="button" class="x" aria-label="Remove '+esc(dec(it.name))+'" title="Remove">×</button></li>'});
- var t=c.totals||{};h+='</ul><div class="t"><span>Total</span><b>'+money(t.total_price,t)+'</b></div><div class="f"><a class="v" href="'+esc(CART)+'">View cart</a><a class="c" href="'+esc(CO)+'">Checkout</a></div>';
- P.innerHTML=h;place()}
+  h+='<li data-k="'+esc(it.key)+'">'+(img?'<img src="'+esc(img)+'" alt="" width="56" height="56" loading="lazy">':'<img alt="">')+'<div><a class="n" href="'+esc(it.permalink)+'">'+esc(dec(it.name))+'</a>'+(it.quantity>1?'<span class="q">× '+it.quantity+'</span>':'')+'</div><span class="p">'+(reg>now?'<del>'+money(reg*it.quantity,pr)+'</del>':'')+money(now*it.quantity,pr)+'</span><button type="button" class="x" aria-label="Remove '+esc(dec(it.name))+'">×</button></li>'});
+ var t=c.totals||{};h+='</ul></div><div class="ft"><div class="t"><span>Total</span><b>'+money(t.total_price,t)+'</b></div><div class="f"><a class="v" href="'+esc(CART)+'">View cart</a><a class="c" href="'+esc(CO)+'">Checkout</a></div></div>';
+ P.innerHTML=h}
+function load(){return fetch(API,{credentials:'include',cache:'no-store',headers:{Accept:'application/json'}}).then(function(r){nonce=r.headers.get('Nonce')||r.headers.get('X-WC-Store-API-Nonce')||nonce;return r.json()})}
 function remove(li){if(!li||busy)return;busy=1;li.classList.add('out');
- fetch(API+'/remove-item',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json',Accept:'application/json',Nonce:nonce},body:JSON.stringify({key:li.getAttribute('data-k')})})
- .then(function(r){nonce=r.headers.get('Nonce')||nonce;return r.json()}).then(function(c){busy=0;if(c&&c.items)paint(c);else return load().then(paint);if(window.jQuery)jQuery(document.body).trigger('wc_fragment_refresh')})
+ fetch(API+'/remove-item',{method:'POST',credentials:'include',cache:'no-store',headers:{'Content-Type':'application/json',Accept:'application/json',Nonce:nonce},body:JSON.stringify({key:li.getAttribute('data-k')})})
+ .then(function(r){nonce=r.headers.get('Nonce')||nonce;return r.json()}).then(function(c){busy=0;if(c&&c.items){paint(c);return}return load().then(function(c2){if(c2&&c2.items)paint(c2)})})
  .catch(function(){busy=0;li.classList.remove('out')})}
-function show(a){clearTimeout(hideT);anchor=a;panel();document.querySelectorAll('.ss-dd.on').forEach(function(o){if(o!==P)o.classList.remove('on')});if(!P.classList.contains('on')){if(C)paint(C);else if(!cnt())paint({items:[],items_count:0});else{P.innerHTML='<div class="ld">Loading…</div>';place()}P.classList.add('on');load().then(paint).catch(function(){if(!C)location.href=CART})}else place()}
-/* ready before the hover: fetch once after the page settles (only when the cart is not empty) */
-function pre(){if(cnt()>0)setTimeout(function(){if(!C)load().catch(function(){})},1200)}if(document.readyState==='complete')pre();else addEventListener('load',pre);
-function hide(){clearTimeout(hideT);hideT=setTimeout(function(){if(P)P.classList.remove('on')},160)}
-function cartLink(t){var it=t.closest?t.closest('#ssg .g-r-it,.l-header .w-cart'):null;if(!it)return null;if(it.closest('#ss-mc'))return null;if(it.classList.contains('g-r-it')&&!it.classList.contains('g-r-cart')){var l=it.querySelector('.g-l');if(!/cart/i.test(l?l.textContent:''))return null}return it}
-document.addEventListener('mouseover',function(e){var a=cartLink(e.target);if(a)show(a)});
-document.addEventListener('mouseout',function(e){var a=cartLink(e.target);if(!a)return;var to=e.relatedTarget;if(to&&(a.contains(to)||(P&&P.contains(to))))return;hide()});
-addEventListener('scroll',function(){if(P&&P.classList.contains('on'))place()},{passive:true});addEventListener('resize',function(){if(P)place()});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&P)P.classList.remove('on')});
-if(window.jQuery)jQuery(document.body).on('added_to_cart removed_from_cart',function(){C=null;load().then(paint).catch(function(){})});
+function open(){panel();lastFocus=document.activeElement;document.querySelectorAll('.ss-dd.on').forEach(function(o){if(o!==P)o.classList.remove('on')});
+ if(!/(?:^|;\s*)woocommerce_items_in_cart=1/.test(document.cookie))paint({items:[],items_count:0});else{if(C)paint(C);else skel();load().then(function(c){if(c&&c.items)paint(c);else location.href=CART}).catch(function(){location.href=CART})}
+ BG.classList.add('on');P.classList.add('on');document.documentElement.style.overflow='hidden';setTimeout(function(){try{P.focus({preventScroll:true})}catch(e){}},30)}
+function close(){if(!P)return;P.classList.remove('on');BG.classList.remove('on');document.documentElement.style.overflow='';if(lastFocus&&lastFocus.focus)try{lastFocus.focus({preventScroll:true})}catch(e){}}
+function isCart(a){if(!a||a.closest('#ss-mc'))return false;var h=a.getAttribute('href')||'';if(!h||h.charAt(0)==='#')return false;try{var u=new URL(h,location.href);return u.origin===location.origin&&/\/cart\/?$/.test(u.pathname)&&!u.search}catch(e){return false}}
+window.addEventListener('click',function(e){if(e.defaultPrevented||e.button>0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target.closest&&e.target.closest('a[href]');if(!isCart(a))return;e.preventDefault();e.stopImmediatePropagation();open()},true);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&P&&P.classList.contains('on'))close()});
+if(window.jQuery)jQuery(document.body).on('added_to_cart removed_from_cart',function(){C=null});
 })();</script>
 <script id="ss-fv-js">(function(){
 if(!window.fetch)return;var API=<?php echo wp_json_encode( home_url( '/wp-json/wc/store/v1' ) ); ?>,AJ=<?php echo wp_json_encode( admin_url( 'admin-ajax.php' ) ); ?>,ACC=<?php echo wp_json_encode( is_user_logged_in() && function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) . '#favourites' : '' ); ?>,SHOP=<?php echo wp_json_encode( $all ? get_permalink( $all ) : home_url( '/all-products/' ) ); ?>;

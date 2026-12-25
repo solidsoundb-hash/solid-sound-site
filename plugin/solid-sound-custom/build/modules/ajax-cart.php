@@ -85,7 +85,7 @@ body.woocommerce-cart .ss-cc{top:8px;bottom:auto!important}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.woocommerce-cart-form a.remove');if(!a)return;var tr=a.closest('tr');if(tr)tr.classList.add('ss-removing')},true);
 /* 25.12: the count comes from the updated cart form itself (no extra Store API read after every change; one debounced paint) */
 var syT=0;function sync(){clearTimeout(syT);syT=setTimeout(function(){var f=document.querySelector('.woocommerce-cart-form'),n=0;if(f){[].forEach.call(f.querySelectorAll('tr.cart_item'),function(tr){var q=tr.querySelector('input.qty');n+=q?(+q.value||1):1})}try{localStorage.setItem('ss_cart_n',String(n));var hm=document.cookie.match(/(?:^|;\s*)woocommerce_cart_hash=([^;]*)/);localStorage.setItem('ss_cart_h',hm?hm[1]:'')}catch(x){}if(window.ssCartPaint)ssCartPaint(n)},120)}
-if(window.jQuery)jQuery(document.body).on('updated_cart_totals removed_from_cart updated_wc_div',sync);
+if(window.jQuery)jQuery(document.body).on('updated_cart_totals removed_from_cart updated_wc_div',sync);sync();
 /* «Have a coupon?» link (phones: the coupon box is folded; CSS shows the link only ≤600px) */
 var CPN=<?php echo wp_json_encode( __( 'Have a coupon?', 'woocommerce' ) ); ?>;
 function cpn(){var td=document.querySelector('.woocommerce-cart-form td.actions');if(!td||!td.querySelector('.coupon')||td.querySelector('.ss-cpn-link'))return;
