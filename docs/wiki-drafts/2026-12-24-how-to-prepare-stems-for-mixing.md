@@ -8,6 +8,7 @@ Title (≤60): How to Prepare Stems for Mixing: 8-Step Checklist
 Description (≤155): Prepare stems for mixing the right way: export from bar 1, WAV 24-bit, no clipping, clear names, dry and wet versions, notes and references. Ableton steps.
 Карточка: «Prepare stems for mixing» / «An 8-step checklist before you send.»
 Числа с [check] — сверить перед публикацией (Тестировщик или владелец).
+Сверка [check] 25.12: All Individual Tracks, одинаковая длина — мануал Ableton; 44.1/48 кГц и «ниже 0 dBFS» — общеизвестно, пометки сняты; «15–30 стемов» — источника нет, убрано.
 -->
 
 # How to Prepare Stems for Mixing: 8-Step Checklist
@@ -40,7 +41,7 @@ Every stem should start at the very beginning of the song and end at the same po
 
 ### 5. Choose the right format
 
-- **WAV, 24-bit**, at the same sample rate as your project (often 44.1 or 48 kHz [check]).
+- **WAV, 24-bit**, at the same sample rate as your project (often 44.1 or 48 kHz).
 - No MP3: compressed files lose detail the mix needs.
 - No normalising on export: it changes the balance between stems.
 
@@ -48,7 +49,7 @@ Mono sources such as a kick, bass or vocal can be exported in mono; stereo sourc
 
 ### 6. Check levels: no clipping
 
-No stem should clip. If a channel hits 0 dBFS, turn it down and export again. There's no need to make stems loud; peaks well below 0 dBFS are fine [check].
+No stem should clip. If a channel hits 0 dBFS, turn it down and export again. There's no need to make stems loud; peaks well below 0 dBFS are fine.
 
 Turn off everything on the master channel: limiter, compressor, EQ, saturation. The engineer needs the raw balance, not your master chain.
 
@@ -72,7 +73,7 @@ Add a bounce of your rough mix. It shows the engineer the balance and the feelin
 
 1. Select the whole song in Arrangement View, from bar 1 to the end, plus a bar or two for tails.
 2. Open **File → Export Audio/Video**.
-3. Under **Rendered Track**, choose **All Individual Tracks** [check].
+3. Under **Rendered Track**, choose **All Individual Tracks**. Live exports every track as a separate file, all of the same length.
 4. Set **File Type** to WAV, **Bit Depth** to 24, and **Sample Rate** to your project's rate.
 5. Turn **Normalize** off.
 6. Check that nothing is on the master channel, then export.
@@ -100,7 +101,9 @@ Multitracks are every single track of your project exported separately. Stems ar
 Keep effects that define the sound, like distortion on a bass or a filter sweep. Leave out mix processing such as bus compression and master limiting. Export reverb and delay returns as their own stems, or send dry and wet versions of key parts, so the engineer can choose.
 
 **How many stems should I send for mixing?**
-As many as the track needs to be mixed properly. For a techno track that is often 15–30 [check]; a song with a band can have more. Keep the kick, bass and lead vocal on their own stems, and group parts that are always treated together, like a stack of backing vocals.
+As many as the track needs to be mixed properly. For a techno track, export the tracks of your project and group only parts that are always treated together. Keep the kick, bass and lead vocal on their own stems, and group parts that are always treated together, like a stack of backing vocals.
 
 **What sample rate and bit depth should stems be?**
 WAV at 24-bit, at the same sample rate as your project. Don't convert the sample rate before you export and don't normalise the files. A higher sample rate than your project won't improve the sound, and MP3 or other compressed files lose detail the mix needs.
+
+Sources: [Ableton manual: Managing Files and Sets (Export Audio/Video)](https://www.ableton.com/en/manual/managing-files-and-sets/) · [Ableton Help: importing and exporting stems](https://help.ableton.com/hc/en-us/articles/360000843404)

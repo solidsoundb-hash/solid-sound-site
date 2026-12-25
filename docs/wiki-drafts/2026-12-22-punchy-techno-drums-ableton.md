@@ -10,6 +10,7 @@ Title (≤60): How to Make Techno Drums Punchy in Ableton: 6 Fixes
 Description (≤155): Make techno drums punch in Ableton with stock devices: Drum Buss, compressor attack, parallel compression, EQ space and saturation. Settings in 6 steps.
 Карточка: «Punchy techno drums in Ableton» / «6 fixes with stock devices, from attack to space.»
 Числа с [check] — сверить в Ableton перед публикацией (Тестировщик или владелец).
+Сверка [check] 25.12 (Копирайтер): attack/ratio/GR и параллельная компрессия — подтверждены (NI, Unison, Slate); −6 dBFS кика, 45–60 Гц Boom, «fast attack» в параллели, 300–500/100–150 Гц — источника нет, цифры убраны/заменены (диапазон Boom 30–90 Гц — Cycling '74, хеты ~300 Гц — iZotope).
 -->
 
 # How to Make Techno Drums Punchy in Ableton: 6 Fixes
@@ -22,7 +23,7 @@ Below are six fixes in the order we use them in our own techno projects.
 
 ### 1. Start with the right samples and levels
 
-No processing saves a dull sample. Techno kick punch starts with the sample: pick a kick with a clear click at the start and a short, controlled tail. Then set levels before you touch any effect: kick peaking around −6 dBFS [check] on its own channel, hats and percussion clearly below it.
+No processing saves a dull sample. Techno kick punch starts with the sample: pick a kick with a clear click at the start and a short, controlled tail. Then set levels before you touch any effect: kick peaking well below 0 dBFS on its own channel, hats and percussion clearly below it.
 
 Turn the master down rather than pushing every channel up. Punch needs headroom. If the master limiter is already working hard, every hit gets flattened before you hear it.
 
@@ -31,9 +32,9 @@ Turn the master down rather than pushing every channel up. Punch needs headroom.
 The most common mistake is a compressor with a very fast attack on the drums. It catches the start of the hit and squashes exactly the part that makes it punch.
 
 For drum bus compression, put Ableton's Glue Compressor on the drum group:
-- Attack: 10 or 30 ms [check], so the first hit passes before the compressor reacts.
+- Attack: 10 or 30 ms, so the first hit passes before the compressor reacts.
 - Release: Auto, or set it so the needle recovers before the next kick.
-- Ratio: 2:1 or 4:1, with 2–4 dB of gain reduction [check].
+- Ratio: 2:1 or 4:1, with 2–4 dB of gain reduction.
 
 You should hear the hits get a sharper front edge. If the drums start to pump in a way you don't want, shorten the release.
 
@@ -41,20 +42,20 @@ You should hear the hits get a sharper front edge. If the drums start to pump in
 
 Drum Buss is built for this job. On the drum group:
 - **Transients**: push it up for more attack on hats and snares; pull it down if they get spiky.
-- **Boom**: adds a tuned low resonance under the kick. Set the frequency to the kick's fundamental, often between 45 and 60 Hz in techno [check], and keep the amount low.
+- **Boom**: adds a tuned low resonance under the kick. Set the frequency to the kick's fundamental (the control runs from 30 to 90 Hz; Force To Note snaps it to the nearest note), and keep the amount low.
 - **Drive** and **Crunch**: a little saturation makes drums sound louder at the same peak level.
 
 If the bypassed version sounds just as punchy, only quieter, back the settings off.
 
 ### 4. Parallel compression for weight
 
-Send the drums to a return track with a hard Compressor: high ratio, fast attack, 10 dB or more of gain reduction [check]. On its own it sounds flat and loud. Blend it in quietly under the dry drums.
+Send the drums to a return track with a hard Compressor: high ratio and 10 dB or more of gain reduction. On its own it sounds flat and loud. Blend it in quietly under the dry drums.
 
 The dry signal keeps the transients, the return adds body and sustain.
 
 ### 5. Make space with EQ
 
-Punch is also about what isn't there. On every track except the kick and bass, add EQ Eight with a high-pass filter. Hats and percussion can often go from 300–500 Hz upward [check]; pads and synths from 100–150 Hz [check].
+Punch is also about what isn't there. On every track except the kick and bass, add EQ Eight with a high-pass filter. Hats and percussion can often go from around 300 Hz upward. For pads and synths, start low and sweep the filter up until the sound gets thin, then back off a little.
 
 If the kick still disappears, find where the bass and kick overlap and duck the bass with sidechain compression from the kick. Our guide on [compression and sidechain](https://solid-sound.net/en/wiki/compression-sidechain-explained/) shows the settings step by step.
 
@@ -89,3 +90,5 @@ No. Glue Compressor, Compressor, Drum Buss, Saturator and EQ Eight cover everyth
 
 **How loud should my kick be compared to the rest of the drums?**
 In techno the kick is usually the loudest element in the mix, and hats and percussion sit clearly below it. There's no fixed number: check it against a reference track you like, at the same loudness. Our guide on [how loud a techno master should be](https://solid-sound.net/en/wiki/how-loud-should-techno-master-be/) explains how to match levels with LUFS.
+
+Sources: [Native Instruments: glue compressor settings](https://blog.native-instruments.com/glue-compressor/) · [Unison: drum bus compression](https://unison.audio/drum-bus-compression/) · [Cycling '74: Drum Buss parameters](https://docs.cycling74.com/reference/abl.device.drumbuss~) · [Slate Digital: parallel compression](https://slatedigital.com/parallel-compression-explained/) · [iZotope: how to mix hi-hats](https://www.izotope.com/en/learn/how-to-mix-hi-hats)

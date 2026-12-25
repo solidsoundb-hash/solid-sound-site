@@ -10,6 +10,7 @@ Title (≤60): How to Make Vocals Sit in the Mix: 7 Steps That Work
 Description (≤155): Vocals buried or sitting on top of the beat? Fix them in 7 steps: clean-up, EQ, two-stage compression, de-essing, space and automation. Settings included.
 Карточка: «Make vocals sit in the mix» / «7 steps from clean-up to automation.»
 Числа с [check] — сверить перед публикацией (Тестировщик или владелец).
+Сверка [check] 25.12: −12…−6 dBFS, HPF 80–120, 2–5 кГц, 5–9 кГц, pre-delay 20–40 — подтверждены. 200–500 → 200–350 Гц (источники); последовательная компрессия → 2–3 дБ на каждом (iZotope/др.), ratio 2:1 у второго убран (источники дают 4:1–8:1).
 -->
 
 # How to Make Vocals Sit in the Mix: 7 Steps That Work
@@ -22,27 +23,27 @@ These vocal mixing tips follow the order we use in the studio.
 
 ### 1. Start with a clean recording
 
-Processing can't remove room echo or a clipped take. Record dry, at a safe level, with peaks around −12 to −6 dBFS [check]. Our guide to [recording clean vocals at home](https://solid-sound.net/en/wiki/record-clean-vocals-at-home/) covers mic distance and position.
+Processing can't remove room echo or a clipped take. Record dry, at a safe level, with peaks around −12 to −6 dBFS. Our guide to [recording clean vocals at home](https://solid-sound.net/en/wiki/record-clean-vocals-at-home/) covers mic distance and position.
 
 Then clean up: cut breaths you don't want, remove noise between phrases and fix any pops before you add a single effect.
 
 ### 2. High-pass and cut what clashes
 
-On the vocal, add an EQ with a high-pass filter. For most voices you can start around 80–120 Hz [check] and raise it until the voice gets thin, then back off a little.
+On the vocal, add an EQ with a high-pass filter. For most voices you can start around 80–120 Hz and raise it until the voice gets thin, then back off a little.
 
-Next, look for problem areas instead of boosting. Boxy or muddy voices often have too much energy around 200–500 Hz [check]; a harsh voice may need a narrow cut around 2–5 kHz [check]. Cut a few dB, listen in the mix, not solo.
+Next, look for problem areas instead of boosting. Boxy or muddy voices often have too much energy around 200–350 Hz; a harsh voice may need a narrow cut around 2–5 kHz. Cut a few dB, listen in the mix, not solo.
 
 ### 3. Compress in two stages
 
 One compressor working hard makes a vocal sound squashed. Two gentle ones keep it natural:
-- **First compressor**: catches the loud peaks. Fast attack, ratio around 4:1, 3–6 dB of gain reduction on the loudest words [check].
-- **Second compressor**: smooths the overall level. Slower attack, ratio around 2:1, 1–3 dB of gain reduction most of the time [check].
+- **First compressor**: catches the loud peaks. Fast attack, ratio around 4:1, 2–3 dB of gain reduction on the loudest words.
+- **Second compressor**: smooths the overall level. Slower attack, a steady 2–3 dB of gain reduction most of the time.
 
 The goal is a vocal that never jumps out and never disappears. Our guide on [compression](https://solid-sound.net/en/wiki/compression-sidechain-explained/) explains attack and release in detail.
 
 ### 4. Tame the "s" sounds
 
-Compression and bright EQ make "s", "sh" and "t" sounds sharper. A de-esser turns down only that range, often somewhere between 5 and 9 kHz [check]. Set it so the "s" sounds are softer but still clear; too much and the singer sounds like they have a lisp.
+Compression and bright EQ make "s", "sh" and "t" sounds sharper. A de-esser turns down only that range, often somewhere between 5 and 9 kHz. Set it so the "s" sounds are softer but still clear; too much and the singer sounds like they have a lisp.
 
 ### 5. Make room in the beat
 
@@ -50,7 +51,7 @@ If the vocal is still buried, the problem is often the music, not the voice. Syn
 
 ### 6. Add space without pushing it back
 
-Put reverb and delay on return tracks, not on the vocal channel. A short pre-delay, around 20–40 ms [check], keeps the words clear before the reverb tail starts. Cut the low end and some top end on the return so the reverb doesn't cloud the mix.
+Put reverb and delay on return tracks, not on the vocal channel. A short pre-delay, around 20–40 ms, keeps the words clear before the reverb tail starts. Cut the low end and some top end on the return so the reverb doesn't cloud the mix.
 
 A tempo-synced delay, quiet and filtered, often gives more depth than a bigger reverb. Our guide to [reverb, width and depth](https://solid-sound.net/en/wiki/reverb-width-stereo-depth/) shows the settings.
 
@@ -83,3 +84,5 @@ A common order is clean-up, EQ cuts, first compressor, de-esser, second compress
 
 **How loud should vocals be in a mix?**
 There's no fixed number. In pop and vocal-led music the vocal is usually the loudest part; in electronic music it often sits closer to the beat. Listen at a low volume: you should still understand the words. Compare with a reference track in your genre at the same loudness.
+
+Sources: [Ask.Audio: mistakes when recording vocals](https://ask.audio/articles/6-mistakes-to-avoid-when-recording-vocals) · [iZotope: how to EQ vocals](https://www.izotope.com/en/learn/how-to-eq-vocals) · [LANDR: how to EQ vocals](https://blog.landr.com/how-to-eq-vocals) · [iZotope: serial compression](https://www.izotope.com/en/learn/serial-compression) · [Gearnews: reverb pre-delay](https://www.gearnews.com/reverb-pre-delay-techniques-studio/)

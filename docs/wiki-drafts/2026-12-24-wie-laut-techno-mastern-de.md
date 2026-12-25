@@ -9,11 +9,12 @@ Description (≤155): Wie laut sollte ein Techno-Master sein? LUFS-Ziele für Sp
 Цена студии — с /de/services-prices/ (проверено 24.12): Mastering ab 35 €. Только «ab».
 Ссылки проверены 24.12 (200): /de/free/, /product/intricate/, /product/kratos/, /de/free-demo-feedback/, /de/services-prices/, /de/studio-calculator/.
 Ссылку на /de/wiki-de/mixing-oder-mastering/ ставить после публикации той статьи (помечено).
+Сверка [check] 25.12: Spotify −14 LUFS / −1 dBTP — официальная справка; YouTube ~−14 — Production Advice; Apple ~−16 — Production Expert/iZotope; клуб −9…−6 — iZotope (коммерческие ~−8), Future Music (−9 старт), инженеры (−6). Tidal из короткого ответа убран (не проверял); «дроп −6…−5 short-term» — без источника, убран.
 -->
 
 # Wie laut Techno mastern? LUFS für Streaming und Club
 
-**Kurze Antwort:** Für Streaming peilst du etwa −14 LUFS integriert an; Spotify, YouTube und Tidal regeln lautere Tracks ohnehin auf diesen Wert herunter. Für Club und DJ-Sets liegen Techno-Master meist bei −9 bis −6 LUFS integriert [check]. Der True Peak bleibt bei −1 dBTP oder darunter.
+**Kurze Antwort:** Für Streaming peilst du etwa −14 LUFS integriert an; Spotify und YouTube regeln lautere Tracks ohnehin auf diesen Wert herunter. Für Club und DJ-Sets liegen Techno-Master meist bei −9 bis −6 LUFS integriert. Der True Peak bleibt bei −1 dBTP oder darunter.
 
 „Wie laut ist 0 dB?“, „Wie mache ich meine Tracks lauter?“, „Ist ein Kompressor auf der Summe falsch?“ Diese Fragen hören unsere Mastering-Engineers jede Woche. Hier sind die Antworten – mit Werten, die du direkt übernehmen kannst.
 
@@ -21,10 +22,10 @@ Description (≤155): Wie laut sollte ein Techno-Master sein? LUFS-Ziele für Sp
 
 | Wo | Integrierte Lautheit | True Peak | Was passiert |
 |---|---|---|---|
-| Spotify | −14 LUFS (Standard) [check] | −1 dBTP | Lautere Tracks werden leiser gedreht |
-| YouTube | ca. −14 LUFS [check] | −1 dBTP | Lautere Tracks werden leiser gedreht |
-| Apple Music | ca. −16 LUFS (Sound Check) [check] | −1 dBTP | Normalisiert, wenn Sound Check an ist |
-| Club, DJ-Sets, Beatport | −9 bis −6 LUFS [check] | −1 dBTP | Keine Normalisierung: lauter spielt lauter |
+| Spotify | −14 LUFS (Standard) | −1 dBTP | Lautere Tracks werden leiser gedreht |
+| YouTube | ca. −14 LUFS | −1 dBTP | Lautere Tracks werden leiser gedreht |
+| Apple Music | ca. −16 LUFS (Sound Check) | −1 dBTP | Normalisiert, wenn Sound Check an ist |
+| Club, DJ-Sets, Beatport | −9 bis −6 LUFS | −1 dBTP | Keine Normalisierung: lauter spielt lauter |
 
 0 dBFS ist die digitale Obergrenze, kein Ziel: Darüber geht nichts. LUFS misst, wie laut sich ein Track über die Zeit *anfühlt* – genau das interessiert Streaming-Dienste und deine Ohren.
 
@@ -40,7 +41,7 @@ Setz ein Lautheitsmessgerät als letztes Plugin auf die Summe. Der kostenlose Yo
 
 ### Schritt 2: Ein Ziel, eine Version
 
-Entscheide, wo der Track hauptsächlich laufen wird. Nur Spotify? Dann reichen etwa −14 bis −10 LUFS, denn lauter wird nur leiser gedreht. DJ-Promos und Beatport? Etwa −9 bis −6 LUFS, im Drop etwa −6 bis −5 LUFS short-term [check]. Viele Techno-Labels liefern einen lauten Club-Master und lassen die Streaming-Dienste herunterregeln. Das passt, solange der Master auch laut noch offen klingt.
+Entscheide, wo der Track hauptsächlich laufen wird. Nur Spotify? Dann reichen etwa −14 bis −10 LUFS, denn lauter wird nur leiser gedreht. DJ-Promos und Beatport? Etwa −9 bis −6 LUFS. Viele Techno-Labels liefern einen lauten Club-Master und lassen die Streaming-Dienste herunterregeln. Das passt, solange der Master auch laut noch offen klingt.
 
 ## Lauter werden, ohne die Kick zu zerdrücken
 
@@ -93,7 +94,7 @@ Du hörst nicht, was deine Lautheit bremst? Schick deinen Track zum [kostenlosen
 
 ### Auf wie viel LUFS sollte ich Techno mastern?
 
-Etwa −14 LUFS integriert, wenn der Track vor allem gestreamt wird, und etwa −9 bis −6 LUFS für Club und DJ-Sets [check]. Den True Peak hältst du bei −1 dBTP oder darunter. Viele Labels liefern einen lauten Club-Master und überlassen das Herunterregeln den Streaming-Diensten. Wichtig ist nur, dass der Master auch laut noch offen klingt.
+Etwa −14 LUFS integriert, wenn der Track vor allem gestreamt wird, und etwa −9 bis −6 LUFS für Club und DJ-Sets. Den True Peak hältst du bei −1 dBTP oder darunter. Viele Labels liefern einen lauten Club-Master und überlassen das Herunterregeln den Streaming-Diensten. Wichtig ist nur, dass der Master auch laut noch offen klingt.
 
 ### Ist −14 LUFS zu leise für Techno?
 
@@ -106,3 +107,5 @@ dBFS zeigt den Spitzenpegel des Signals, mit 0 dBFS als digitaler Obergrenze. LU
 ### Sollte ich einen Kompressor auf der Summe nutzen?
 
 Sanfte Kompression ist in Ordnung: Ratio etwa 2:1, langsame Attack, 1–2 dB Gain Reduction. Brauchst du mehr, reparier zuerst den Mix. Starke Summenkompression versteckt Balance-Probleme und nimmt dem Limiter im Mastering den Platz, den er für saubere Lautheit braucht. Achte beim Einstellen vor allem auf die Kick.
+
+Quellen: [Spotify for Artists: Lautheitsnormalisierung](https://support.spotify.com/artists/article/loudness-normalization/) · [Production Advice: YouTube „Stats for nerds“](https://productionadvice.co.uk/stats-for-nerds/) · [Production Expert: Apple Music −16 LUFS](https://www.production-expert.com/production-expert-1/apple-choose-16lufs-loudness-level-for-apple-music-heres-why) · [iZotope: LUFS-Analyse von Dance-Tracks](https://www.izotope.com/en/learn/dance-electronic-analysis) (alle auf Englisch)

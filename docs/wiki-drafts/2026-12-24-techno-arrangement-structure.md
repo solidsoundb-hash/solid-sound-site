@@ -7,17 +7,18 @@
 Title (≤60): Techno Arrangement Structure: Bar-by-Bar Track Map
 Description (≤155): Techno arrangement structure bar by bar: intro, build, groove, breakdown, drop and outro, how long a techno track is, and how to keep a loop moving.
 Числа-ориентиры помечены [check].
+Сверка [check] 25.12: 125–135 → ~125–140 BPM (Mixgraph медиана 133, audio.com 125–140); длина 6–8 мин — по нашим шаблонам; брейкдаун 16–32 и интро 16/32 — подтверждены (MusicRadar и др.), «64» убрано; фразы по 8/16 — подтверждено.
 -->
 
 # Techno Arrangement Structure: Bar-by-Bar Track Map
 
-**Short answer:** A typical techno track runs 6–8 minutes at 125–135 BPM [check] and is built in 8-, 16- and 32-bar blocks: a 32-bar DJ-friendly intro, a build, a main groove, a breakdown without the kick, a drop and a 32-bar outro. Change one element every 8 or 16 bars.
+**Short answer:** A typical techno track runs 6–8 minutes at about 125–140 BPM and is built in 8-, 16- and 32-bar blocks: a 32-bar DJ-friendly intro, a build, a main groove, a breakdown without the kick, a drop and a 32-bar outro. Change one element every 8 or 16 bars.
 
 Most unfinished techno tracks are one good 16-bar loop. The fix is not more sounds but a plan: what comes in, what drops out and when. Here is the map we use, with bar counts you can copy into Ableton.
 
 ## How long is a techno track?
 
-Club techno is usually 6–8 minutes long [check]. DJs need long intros and outros to mix, and the genre needs time for small changes to build up. Shorter edits of 3–4 minutes work for streaming and radio.
+Club techno is usually 6–8 minutes long; our own techno templates run from 6:06 to 7:34. DJs need long intros and outros to mix, and the genre needs time for small changes to build up. Shorter edits of 3–4 minutes work for streaming and radio.
 
 Bars are easier to think in than minutes. At 128 BPM one bar of 4/4 lasts 1.875 seconds, so 32 bars take exactly one minute. An 8-minute track at 128 BPM is exactly 256 bars: eight 32-bar sections, like the map below.
 
@@ -46,7 +47,7 @@ Bring in the bass, then the percussion, then the hook, one at a time. Once every
 
 ### Breakdown: take the kick away
 
-Remove the kick and often the bass. Let the pads, the hook or a vocal play alone, and build tension in the last 8 bars with a riser, a snare roll or a filter opening. A breakdown of 16–32 bars is common [check]; much longer and the floor loses energy.
+Remove the kick and often the bass. Let the pads, the hook or a vocal play alone, and build tension in the last 8 bars with a riser, a snare roll or a filter opening. A breakdown of 16–32 bars is common; much longer and the floor loses energy.
 
 ### Drop and outro: pay off, then wind down
 
@@ -66,7 +67,7 @@ All run on stock Ableton devices. When the arrangement is done, check your maste
 
 ### How many bars is a techno intro?
 
-Usually 32 bars, sometimes 16 or 64 [check]. At 128 BPM, 32 bars last one minute: enough for a DJ to blend your track with the last one. Keep the intro to drums and light percussion, and leave the bass and the main hook for later, so two tracks don't clash during the mix.
+Usually 16 or 32 bars. At 128 BPM, 32 bars last one minute: enough for a DJ to blend your track with the last one. Keep the intro to drums and light percussion, and leave the bass and the main hook for later, so two tracks don't clash during the mix.
 
 ### How do I turn a techno loop into a full track?
 
@@ -78,4 +79,6 @@ No. Many hypnotic and minimal techno tracks have no real breakdown and change on
 
 ### How often should something change in a techno track?
 
-Every 8 or 16 bars is a good rule [check]. The change can be small: a new hat pattern, a filter moving, a percussion part dropping out. Listeners and DJs feel the phrases even if they don't count them, so put bigger changes like the breakdown and drop on 32-bar boundaries.
+Every 8 or 16 bars is a good rule. The change can be small: a new hat pattern, a filter moving, a percussion part dropping out. Listeners and DJs feel the phrases even if they don't count them, so put bigger changes like the breakdown and drop on 32-bar boundaries.
+
+Sources: [Mixgraph: techno BPM](https://www.mixgraph.io/bpm-for/techno) · [audio.com: BPM by genre](https://audio.com/blog/bpm-by-genre) · [MusicRadar: intros for club tracks](https://www.musicradar.com/how-to/how-to-create-the-perfect-intro-for-your-club-track) · [MusicRadar: song arrangement template](https://musicradar.com/news/song-arrangement-template-explained)
