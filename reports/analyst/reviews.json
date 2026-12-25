@@ -1,1307 +1,835 @@
 {
- "date": "2026-12-18",
+ "date": "2026-12-25",
  "mode": "run",
  "shops": [
   {
    "name": "Black Octopus",
    "reviews": [
     {
-     "product": "Vorm – Techno",
+     "product": "Sultry Stutter House",
      "rating": 5,
-     "date": "2026-12-18",
+     "date": "2026-12-25",
      "verified": true,
-     "gist": "Deep & focused dark techno pack, very well rounded for all techno styles!",
+     "gist": "Literally everything and the kitchen sink when it comes to making charged stutter house. One shots,bass chords etc. No brainer if you want some sauce for your next song.",
      "themes": []
     },
     {
-     "product": "Cyborg Onslaught by Paradigm Theorem",
+     "product": "Ghostatic – No Turning Back – (The Sample Pack)",
      "rating": 5,
-     "date": "2026-12-18",
+     "date": "2026-12-25",
      "verified": true,
-     "gist": "A great collection for anyone into heavy bass music. The drums, synth sounds and robotic vocal elements offer plenty of interesting material for creative productions. I particularly like the darker, glitchy character. Definitely a solid…",
-     "themes": [
-      "звук/качество"
-     ]
-    },
-    {
-     "product": "Hip Hop Strings",
-     "rating": 5,
-     "date": "2026-12-18",
-     "verified": true,
-     "gist": "Great musical string phrases - not just for Hip Hop.",
-     "themes": []
-    },
-    {
-     "product": "Foley Chillstep by Imaginate Sound",
-     "rating": 5,
-     "date": "2026-12-18",
-     "verified": true,
-     "gist": "Beautiful and versitile collection of atmospheric musical goodness.",
-     "themes": []
-    },
-    {
-     "product": "Funk Guitars by Basement Freaks",
-     "rating": 5,
-     "date": "2026-12-18",
-     "verified": true,
-     "gist": "Funkalistic - perfect for lounge grooves and so much more.",
-     "themes": []
-    },
-    {
-     "product": "Hypertension – Bass House & G-House",
-     "rating": 5,
-     "date": "2026-12-18",
-     "verified": true,
-     "gist": "The bass is thick and clear sound. It's quite wet, and also great for inspiration.",
-     "themes": [
-      "звук/качество",
-      "быстро/готовый трек"
-     ]
-    },
-    {
-     "product": "Psytrance Evolution 2",
-     "rating": 5,
-     "date": "2026-12-18",
-     "verified": true,
-     "gist": "There's anything in here to keep you going.",
-     "themes": []
-    },
-    {
-     "product": "Divine Vocal Lullabies by KV Balakrishnan",
-     "rating": 5,
-     "date": "2026-12-18",
-     "verified": true,
-     "gist": "A warm, ethnic-style voice. Nice",
-     "themes": []
-    },
-    {
-     "product": "Psytrance Evolution",
-     "rating": 5,
-     "date": "2026-12-18",
-     "verified": true,
-     "gist": "There's anything in here to get you started.",
-     "themes": []
-    },
-    {
-     "product": "Funk Master Tools by Basement Freaks",
-     "rating": 5,
-     "date": "2026-12-18",
-     "verified": true,
-     "gist": "Funky dunky oldschool sounds - awesome!",
-     "themes": [
-      "звук/качество"
-     ]
-    },
-    {
-     "product": "Melodic Deep House by Bound to Divide",
-     "rating": 5,
-     "date": "2026-12-17",
-     "verified": true,
-     "gist": "Great",
-     "themes": []
-    },
-    {
-     "product": "Hypertension – Bass House & G-House",
-     "rating": 5,
-     "date": "2026-12-17",
-     "verified": true,
-     "gist": "Awesome",
-     "themes": []
-    },
-    {
-     "product": "1 GB of Free Samples From Black Octopus Sound",
-     "rating": 5,
-     "date": "2026-12-17",
-     "verified": true,
-     "gist": "Good",
-     "themes": []
-    },
-    {
-     "product": "1GB of Free Samples From Black Octopus Sound",
-     "rating": 5,
-     "date": "2026-12-17",
-     "verified": true,
-     "gist": "Nice",
-     "themes": []
-    },
-    {
-     "product": "Hyperbits + Black Octopus Sound Collaboration FREE Pack",
-     "rating": 5,
-     "date": "2026-12-17",
-     "verified": true,
-     "gist": "Love",
-     "themes": []
-    },
-    {
-     "product": "Free 1GB of Black Octopus Samples",
-     "rating": 5,
-     "date": "2026-12-17",
-     "verified": true,
-     "gist": "Nice",
-     "themes": []
-    },
-    {
-     "product": "Event Horizon for John Bowen Solaris",
-     "rating": 5,
-     "date": "2026-12-17",
-     "verified": true,
-     "gist": "Yeah",
-     "themes": []
-    },
-    {
-     "product": "Macrosurfing – 200 Serum Wavetables by Psymbionic",
-     "rating": 5,
-     "date": "2026-12-17",
-     "verified": true,
-     "gist": "Amazing",
-     "themes": []
-    },
-    {
-     "product": "Magnetic Mag x Black Octopus Sound – Elements of House – FREE PACK",
-     "rating": 5,
-     "date": "2026-12-17",
-     "verified": true,
-     "gist": "Nice",
-     "themes": []
-    },
-    {
-     "product": "Free Indian Instrument Samples",
-     "rating": 5,
-     "date": "2026-12-17",
-     "verified": true,
-     "gist": "Nice",
-     "themes": []
-    },
-    {
-     "product": "Miss Me – Dreamy Lofi",
-     "rating": 5,
-     "date": "2026-12-17",
-     "verified": true,
-     "gist": "Simple, warm and fuzzy sounds. Every loop sound seems to have a one shot available: lots of flexibility. Good tool kit, I recommend this for your lofi needs.",
-     "themes": [
-      "звук/качество"
-     ]
-    },
-    {
-     "product": "Heartbroken Vocals by Robbie Hutton",
-     "rating": 5,
-     "date": "2026-12-17",
-     "verified": true,
-     "gist": "Glad to own these. I think I like his other packs a bit more than this one, it's still very good though. I mainly like listening for some musical inspiration. Good for the collection.",
+     "gist": "There are inspirations for you to tried different style of music, Ghostatic deliver on that!",
      "themes": [
       "быстро/готовый трек"
      ]
     },
     {
-     "product": "Transcending Vocals by Robbie Hutton",
+     "product": "Ultimate Future Bass Bangers",
      "rating": 5,
-     "date": "2026-12-17",
+     "date": "2026-12-25",
      "verified": true,
-     "gist": "For male vocals, Robbie offers some of the best out there. These vocals really are applicable to multiple genres and styles A lot of fantastic stuff to work with here. I highly recommend this pack.",
+     "gist": "My favorites are the synths; it is ear candy",
      "themes": []
     },
     {
-     "product": "Hip Hop Gold",
+     "product": "UK Rap Vocals by Futuretone",
+     "rating": 5,
+     "date": "2026-12-25",
+     "verified": true,
+     "gist": "It is really good for bass, drum n bass music",
+     "themes": []
+    },
+    {
+     "product": "Shook Synth Funk II",
+     "rating": 1,
+     "date": "2026-12-25",
+     "verified": true,
+     "gist": "The 76 kicks, 36 claps, 110 snares... they are huge numbers right, but there's actually like 6 kick, 4 claps, 13 snares. They just put different tuning and envelope of the same sample. It's incredibly lazy. Thank god I only paid 2 bucks…",
+     "themes": []
+    },
+    {
+     "product": "Jilted – Ultimate Trap Toolkit",
+     "rating": 5,
+     "date": "2026-12-25",
+     "verified": true,
+     "gist": "Great Trap bundle",
+     "themes": []
+    },
+    {
+     "product": "Jovani Occomy Vocal Sessions",
+     "rating": 5,
+     "date": "2026-12-25",
+     "verified": true,
+     "gist": "Nice vocals",
+     "themes": []
+    },
+    {
+     "product": "Selektor – Berlin Techno",
      "rating": 4,
-     "date": "2026-12-17",
+     "date": "2026-12-25",
      "verified": true,
-     "gist": "Classic jazz- and funk-infused horns, pianos, saxophones, and punchy boom-bap drums that give beats instant golden-era warmth without cluttering your midrange. Having isolated orchestral one-shots, MIDI sequences, and vinyl crackles…",
+     "gist": "Decent Techno samples",
+     "themes": [
+      "midi/stems"
+     ]
+    },
+    {
+     "product": "Skylounge – Lofi Chill Trap",
+     "rating": 4,
+     "date": "2026-12-25",
+     "verified": true,
+     "gist": "Pretty good Trap sampler",
+     "themes": []
+    },
+    {
+     "product": "Skylounge – Lofi Chill Trap",
+     "rating": 2,
+     "date": "2026-12-24",
+     "verified": true,
+     "gist": "Five demo tracks, with the stems/one shots/MIDI for those tracks. That's all you get. A very limited collection.",
+     "themes": [
+      "midi/stems"
+     ]
+    },
+    {
+     "product": "Urban Vocals",
+     "rating": 4,
+     "date": "2026-12-24",
+     "verified": true,
+     "gist": "glad I found this, love this style",
+     "themes": []
+    },
+    {
+     "product": "UK Hip Hop, Grime, & Trap Vocals",
+     "rating": 4,
+     "date": "2026-12-24",
+     "verified": true,
+     "gist": "This will be fun to work with",
+     "themes": []
+    },
+    {
+     "product": "Gerald – Low End EP Sample Pack",
+     "rating": 4,
+     "date": "2026-12-24",
+     "verified": true,
+     "gist": "great content, worth it",
+     "themes": [
+      "цена/выгода"
+     ]
+    },
+    {
+     "product": "Gerald – Low End EP Sample Pack",
+     "rating": 4,
+     "date": "2026-12-24",
+     "verified": true,
+     "gist": "awesome pack, lots of ideas came out of this",
+     "themes": []
+    },
+    {
+     "product": "Gritty Glitch Hop Vol 1",
+     "rating": 4,
+     "date": "2026-12-24",
+     "verified": true,
+     "gist": "This made my brain bleed",
+     "themes": []
+    },
+    {
+     "product": "Infektion – Drum & Bass and Neurofunk",
+     "rating": 4,
+     "date": "2026-12-24",
+     "verified": true,
+     "gist": "I mean, you should know its good by who made it",
+     "themes": []
+    },
+    {
+     "product": "Odyssey – Organic Trap",
+     "rating": 4,
+     "date": "2026-12-24",
+     "verified": true,
+     "gist": "I really like this sample pack. It has lots of quality stuff",
+     "themes": [
+      "звук/качество"
+     ]
+    },
+    {
+     "product": "Oldschool Dubstep Inferno by Futuretone",
+     "rating": 4,
+     "date": "2026-12-24",
+     "verified": true,
+     "gist": "hella samples up in this MF. Nice quality",
      "themes": [
       "звук/качество",
       "midi/stems"
      ]
     },
     {
-     "product": "Heartbroken Vocals by Robbie Hutton",
+     "product": "Hyperbits + Black Octopus Sound Collaboration FREE Pack",
      "rating": 5,
-     "date": "2026-12-17",
+     "date": "2026-12-24",
      "verified": true,
-     "gist": "Expressive, live-recorded hooks, heartfelt verses, and rich harmonies that sit right up front in pop, melodic house, or future bass mixes without harshness. Having both dry and wet versions alongside vocal one-shots makes it easy to…",
+     "gist": "nice pack",
+     "themes": []
+    },
+    {
+     "product": "Free 1GB of Black Octopus Samples",
+     "rating": 5,
+     "date": "2026-12-24",
+     "verified": true,
+     "gist": "very nice",
+     "themes": []
+    },
+    {
+     "product": "Free Indian Instrument Samples",
+     "rating": 5,
+     "date": "2026-12-24",
+     "verified": true,
+     "gist": "Great",
+     "themes": []
+    },
+    {
+     "product": "Magnetic Mag x Black Octopus Sound – Elements of House – FREE PACK",
+     "rating": 5,
+     "date": "2026-12-24",
+     "verified": true,
+     "gist": "nice house",
+     "themes": []
+    },
+    {
+     "product": "Macrosurfing – 200 Serum Wavetables by Psymbionic",
+     "rating": 5,
+     "date": "2026-12-24",
+     "verified": true,
+     "gist": "Gods wavetable",
+     "themes": []
+    },
+    {
+     "product": "Event Horizon for John Bowen Solaris",
+     "rating": 5,
+     "date": "2026-12-24",
+     "verified": true,
+     "gist": "Love presets",
      "themes": [
+      "midi/stems"
+     ]
+    },
+    {
+     "product": "Selektor – Berlin Techno",
+     "rating": 5,
+     "date": "2026-12-24",
+     "verified": true,
+     "gist": "sounds ranging from 120-130 BPM",
+     "themes": [
+      "звук/качество"
+     ]
+    },
+    {
+     "product": "Spaghetti Trumpet by Basement Freaks",
+     "rating": 5,
+     "date": "2026-12-24",
+     "verified": true,
+     "gist": "Having live-recorded trumpet licks, punchy brass stabs, and soulful horn loops delivered in both dry and wet versions makes it effortless to inject real acoustic bite into funk, disco, glitch-hop, and trap productions. Because Basement…",
+     "themes": [
+      "звук/качество",
       "файлы/версия/проблемы"
      ]
     },
     {
-     "product": "Madface – Faces of Drum & Bass",
-     "rating": 5,
-     "date": "2026-12-17",
-     "verified": true,
-     "gist": "Energetic DnB drum loops, sparkling percussion, and deep rolling basslines that cut cleanly through a dense mix without crowding your low end. Having isolated drum hits and bass one-shots alongside the loops makes it easy to chop up…",
-     "themes": [
-      "звук/качество"
-     ]
-    },
-    {
-     "product": "Miss Me – Dreamy Lofi",
+     "product": "Jilted – Ultimate Trap Toolkit",
      "rating": 4,
-     "date": "2026-12-17",
+     "date": "2026-12-24",
      "verified": true,
-     "gist": "Cozy dusty drums, vintage pads, crackling plucks, and snug bells built for laid-back afternoon beats without cluttering your midrange. Having analog synth one-shots and hand-recorded foley textures alongside the loops makes it easy to…",
+     "gist": "Pulling the stem-separated drum grooves, sweeping sub-bass shots, and haunting melodic loops into a hardware sampler or clip launcher lets a solo performer bring heavy, nocturnal trap energy onto the stage. You can trigger sinister…",
      "themes": []
     },
     {
-     "product": "Halftime DNB Vol 1 by Blackwarp",
+     "product": "Jovani Occomy Vocal Sessions",
      "rating": 5,
-     "date": "2026-12-17",
+     "date": "2026-12-24",
      "verified": true,
-     "gist": "Dark, heavyweight halftime drums, harsh processed bass loops, and raw synth textures built to hit hard in slow-burning bass mixes without turning your low end to mud. Having isolated top loops, percussion stems, and cracking one-shots…",
+     "gist": "Having soulful lead verses, soaring choruses, stacked vocal harmonies, ad-libs, and ambient vocal atmospheres delivered in both dry and wet stems makes it effortless to build emotive future bass, melodic house, and pop records around…",
      "themes": [
-      "быстро/готовый трек",
       "midi/stems"
      ]
     },
     {
-     "product": "Mediterraneo Percussion by Basement Freaks",
-     "rating": 5,
-     "date": "2026-12-17",
-     "verified": true,
-     "gist": "Crisp, live-recorded cajon, bongos, congas, blocks, shakers, and cowbells that instantly bring sun-soaked, organic pocket to house, breaks, or hip-hop drums without muddying up your mix. Having dedicated fills, combination loops, and…",
-     "themes": []
-    },
-    {
-     "product": "Midnight Breeze – Lo-Fi Piano",
+     "product": "Stratosphere by Elliot Berger",
      "rating": 4,
-     "date": "2026-12-17",
+     "date": "2026-12-24",
      "verified": true,
-     "gist": "Warm, fuzzy lo-fi piano melodies and mellow chord progressions that tuck right behind dusty hip-hop drums or ambient pads without clogging up your midrange. Having isolated piano phrasing makes it easy to chop, pitch-shift, or resample…",
+     "gist": "Loading these expansive synth atmospheres, tactile foley loops, and haunting vocal one-shots onto your sampler decks is a smooth way to craft cinematic, late-night transitions across future garage, liquid drum and bass, or deep…",
      "themes": []
     },
     {
-     "product": "Ambient & Chill Starter Deck",
+     "product": "Synth Funk by Basement Freaks",
      "rating": 5,
-     "date": "2026-12-17",
+     "date": "2026-12-24",
      "verified": true,
-     "gist": "Of course, Foley is also excellent, but this pack has also good FX sound.",
+     "gist": "Having bendy synth bass loops, blazing brass hits, rich jazz chords, and vocoded vocal hooks crafted by Basement Freaks makes it effortless to blend seventies and eighties boogie attitude with modern low-end punch. Because the pack…",
      "themes": [
       "звук/качество"
      ]
     },
     {
-     "product": "Yoru – Dusty Lofi Hiphop",
+     "product": "Skylounge – Lofi Chill Trap",
      "rating": 5,
-     "date": "2026-12-17",
+     "date": "2026-12-24",
      "verified": true,
-     "gist": "Warm, analog-saturated lo-fi drums paired with live guitars and floating pads that give late-night beats instant dust and harmonic grit without burying your mix. Having melodic and drum one-shots alongside the loops makes it easy to…",
-     "themes": []
-    },
-    {
-     "product": "Mystical Indian Percussion by KV Balakrishnan",
-     "rating": 5,
-     "date": "2026-12-17",
-     "verified": true,
-     "gist": "Good",
-     "themes": []
-    },
-    {
-     "product": "Hyper Techno Essentials by Blamers & Cyborgs",
-     "rating": 5,
-     "date": "2026-12-17",
-     "verified": true,
-     "gist": "bangin beats and sound at 150-155 BPM",
+     "gist": "Having euphoric chord progressions, warm keys, lush synth pads, and deep sub-bass stems paired with matching MIDI files makes it effortless to blend dusty lo-fi warmth with crisp chill trap bounce. Because the pack breaks every song…",
      "themes": [
-      "звук/качество"
+      "midi/stems"
      ]
     },
     {
-     "product": "Haunted Cinematic Soundscapes",
+     "product": "Space Funk Guitars",
      "rating": 5,
-     "date": "2026-12-17",
+     "date": "2026-12-24",
      "verified": true,
-     "gist": "Eerie evolving atmospheres, deep drones, and booming impacts paired with ominous bass pulses and robotic vocal phrases that add instant cinematic tension without cluttering your midrange. Having isolated risers, sweeps, glitches, and…",
-     "themes": []
-    },
-    {
-     "product": "Heavy Duty Jump Up Vol. 3",
-     "rating": 4,
-     "date": "2026-12-17",
-     "verified": true,
-     "gist": "In-your-face bouncing bass riffs, grinding subs, and rolling jump-up drums that cut straight through a busy rave mix without turning your low end to mush. Having macroed Xfer Serum presets alongside the loops and vocal hype FX makes it…",
+     "gist": "Having live electric guitar riffs organized across Afrobeat, Dream Funk, and Organic Funk styles alongside full mix stems and ensemble layers makes it effortless to inject real human pocket into nu-disco, house, or hip-hop tracks.…",
      "themes": [
       "звук/качество",
       "midi/stems"
      ]
     },
     {
-     "product": "High Maintenance – Dancefloor Drum & Bass",
+     "product": "Shook Synth Funk II",
      "rating": 5,
-     "date": "2026-12-17",
+     "date": "2026-12-24",
      "verified": true,
-     "gist": "Solid toolkit if you want that polished, high-energy dancefloor drum & bass sound that flips between uplifting melodies and driving weight without spending hours layering snares or automating bass movement from scratch. The snappy drum…",
+     "gist": "Pulling the rubbery analog bass loops, punchy vintage drum one-shots, and lush synth chords into a hardware sampler or clip launcher lets a solo performer bring rich, cosmic synth-funk onto the stage. You can trigger warm Polymoog chord…",
      "themes": [
-      "звук/качество",
+      "звук/качество"
+     ]
+    },
+    {
+     "product": "Jump Up All Stars by The Lion’s Den",
+     "rating": 4,
+     "date": "2026-12-24",
+     "verified": true,
+     "gist": "Dropping Jump Up All Stars by The Lion's Den into a house session is a wicked secret weapon for injecting raw, underground rave pressure into a four-on-the-floor groove. Instead of relying on polite, predictable house plucks, you can…",
+     "themes": []
+    },
+    {
+     "product": "Just Organic Shakers 2",
+     "rating": 4,
+     "date": "2026-12-24",
+     "verified": true,
+     "gist": "Loading Just Organic Shakers Volume Two into the Teenage Engineering KO Two expands your handheld percussion bank with wider textural contrast—spanning airy, delicate shakers to loud, grainy, transient-heavy grooves. Having those…",
+     "themes": []
+    },
+    {
+     "product": "Just Organic Shakers",
+     "rating": 5,
+     "date": "2026-12-24",
+     "verified": true,
+     "gist": "Dropping Just Organic Shakers Volume One into the Teenage Engineering KO Two via the web sample tool gives your hardware beats immediate organic warmth without hogging precious internal storage. Because this first volume focuses on…",
+     "themes": []
+    },
+    {
+     "product": "Slap House Delight by Futuretone",
+     "rating": 4,
+     "date": "2026-12-24",
+     "verified": true,
+     "gist": "Loading these snappy snare buildups, crisp percussion tops, and bouncy vocal phrases onto your sampler decks is a killer way to keep peak-time energy surging across slap house, Brazilian bass, and future house transitions. Firing off a…",
+     "themes": [
       "быстро/готовый трек"
      ]
     },
     {
-     "product": "Melodic Deep House by Bound to Divide",
+     "product": "Free 1GB of Black Octopus Samples",
      "rating": 5,
-     "date": "2026-12-17",
+     "date": "2026-12-24",
      "verified": true,
-     "gist": "Crisp deep house drums, warm bass loops, and lush music loops that sit naturally in a groovy, melodic mix without muddying up your low mids. Having matching MIDI files and Serum presets alongside the construction kits makes it easy to…",
+     "gist": "Nice",
+     "themes": []
+    },
+    {
+     "product": "Free Indian Instrument Samples",
+     "rating": 5,
+     "date": "2026-12-24",
+     "verified": true,
+     "gist": "Good",
+     "themes": []
+    },
+    {
+     "product": "Magnetic Mag x Black Octopus Sound – Elements of House – FREE PACK",
+     "rating": 5,
+     "date": "2026-12-24",
+     "verified": true,
+     "gist": "Nice",
+     "themes": []
+    },
+    {
+     "product": "Macrosurfing – 200 Serum Wavetables by Psymbionic",
+     "rating": 5,
+     "date": "2026-12-24",
+     "verified": true,
+     "gist": "fireee",
      "themes": [
-      "звук/качество",
-      "midi/stems"
+      "звук/качество"
      ]
     },
     {
-     "product": "Hyper Techno Essentials by Blamers & Cyborgs",
+     "product": "Event Horizon for John Bowen Solaris",
      "rating": 5,
-     "date": "2026-12-17",
+     "date": "2026-12-24",
      "verified": true,
-     "gist": "High-octane peak-time techno kicks, driving basslines, and aggressive synth stabs engineered to cut cleanly through massive warehouse systems without low-end mud. Having matching MIDI files alongside the loops makes it easy to swap in…",
+     "gist": "Good",
+     "themes": []
+    },
+    {
+     "product": "Urban Vocals",
+     "rating": 5,
+     "date": "2026-12-24",
+     "verified": true,
+     "gist": "Cool rap vocal",
+     "themes": []
+    },
+    {
+     "product": "Ultimate Future Bass Bangers",
+     "rating": 5,
+     "date": "2026-12-24",
+     "verified": true,
+     "gist": "Lucky for get this with decent price.",
+     "themes": [
+      "цена/выгода"
+     ]
+    },
+    {
+     "product": "Iconic Future Bass",
+     "rating": 5,
+     "date": "2026-12-24",
+     "verified": true,
+     "gist": "Exactly iconic",
+     "themes": []
+    },
+    {
+     "product": "Spaghetti Trumpet by Basement Freaks",
+     "rating": 5,
+     "date": "2026-12-24",
+     "verified": true,
+     "gist": "Very awesome trumpet runs for when you need that noodly flavor!",
+     "themes": []
+    },
+    {
+     "product": "Selektor – Berlin Techno",
+     "rating": 5,
+     "date": "2026-12-24",
+     "verified": true,
+     "gist": "Very awesome bread & butter techno sounds & drums, great starters!",
+     "themes": [
+      "звук/качество"
+     ]
+    },
+    {
+     "product": "Old School Techstep",
+     "rating": 4,
+     "date": "2026-12-24",
+     "verified": true,
+     "gist": "lots of good sounds",
+     "themes": [
+      "звук/качество"
+     ]
+    },
+    {
+     "product": "Organic Disco By Basement Freaks",
+     "rating": 4,
+     "date": "2026-12-24",
+     "verified": true,
+     "gist": "some good sounds my library was lacking",
+     "themes": [
+      "звук/качество"
+     ]
+    },
+    {
+     "product": "Infektion – Drum & Bass and Neurofunk",
+     "rating": 5,
+     "date": "2026-12-24",
+     "verified": true,
+     "gist": "great neuro drum pack",
+     "themes": []
+    },
+    {
+     "product": "OB-6 Bass Soundscapes",
+     "rating": 5,
+     "date": "2026-12-24",
+     "verified": true,
+     "gist": "Great basses - evolving textures. Great base layers.",
+     "themes": []
+    },
+    {
+     "product": "Organic Techno Vibrations by Futuretone",
+     "rating": 5,
+     "date": "2026-12-24",
+     "verified": true,
+     "gist": "Awesome for a psy break. Great toolkit.",
+     "themes": []
+    },
+    {
+     "product": "Oldschool Dubstep Inferno by Futuretone",
+     "rating": 5,
+     "date": "2026-12-24",
+     "verified": true,
+     "gist": "It's pretty layed back and jet pushy. Let's wobble.",
+     "themes": []
+    },
+    {
+     "product": "Illusion – Melodic Techno",
+     "rating": 5,
+     "date": "2026-12-24",
+     "verified": true,
+     "gist": "Just an awesome pack. There is so many good stuff in here - an instant inspiration. Please more of this!",
      "themes": [
       "быстро/готовый трек",
-      "midi/stems"
+      "просят ещё такого"
      ]
     },
     {
-     "product": "Haunted Cinematic Soundscapes",
+     "product": "Ilkay Sencan’s Secret LAB Vol.1",
      "rating": 5,
-     "date": "2026-12-17",
+     "date": "2026-12-24",
      "verified": true,
-     "gist": "cool pack sounds at 100-150 BPM",
+     "gist": "A heater for the dancefloor.",
+     "themes": []
+    },
+    {
+     "product": "Orgasmic Glitch Hop 2 – Mustard Tiger Edition",
+     "rating": 5,
+     "date": "2026-12-24",
+     "verified": true,
+     "gist": "This pack is crazy! Lively, great sounding, glitchy overflow. I love it!",
      "themes": [
       "звук/качество"
      ]
     },
     {
-     "product": "Tech House Worx",
+     "product": "Odyssey Synthwave",
      "rating": 5,
-     "date": "2026-12-17",
+     "date": "2026-12-24",
      "verified": true,
-     "gist": "Nice sounding pack, crisp and punchy samples.",
-     "themes": [
-      "звук/качество",
-      "midi/stems"
-     ]
-    },
-    {
-     "product": "Progressive Dimensions",
-     "rating": 5,
-     "date": "2026-12-17",
-     "verified": true,
-     "gist": "Very inspiring sample pack, new tracks in work!",
+     "gist": "Let's go back to the 80's - with style.",
      "themes": []
     },
     {
-     "product": "Tebra Signature Sounds Vol 1",
+     "product": "Organic Keys",
      "rating": 5,
-     "date": "2026-12-17",
+     "date": "2026-12-24",
      "verified": true,
-     "gist": "I must say, listening through this sample pack made me smile. Some unique ideas were recorded, really special in a positive way.",
+     "gist": "Premium melodic atmospheres and chilled layers.",
      "themes": []
     },
     {
-     "product": "Katty Heath Vocal Sample Pack Produced by Dennis Sheperd",
+     "product": "UKG Volume 1 by Blackwarp",
      "rating": 5,
-     "date": "2026-12-17",
+     "date": "2026-12-24",
      "verified": true,
-     "gist": "Mostly for melodic music styles like trance, very good sound quality. Tasty!",
+     "gist": "Great sounds - and a lot of it. Awesome basses and drums.",
      "themes": [
       "звук/качество"
      ]
     },
     {
-     "product": "Hyper Techno Essentials by Blamers & Cyborgs",
-     "rating": 5,
-     "date": "2026-12-17",
-     "verified": true,
-     "gist": "Great",
-     "themes": []
-    },
-    {
-     "product": "Madface – Faces of Drum & Bass",
-     "rating": 5,
-     "date": "2026-12-17",
-     "verified": true,
-     "gist": "Great",
-     "themes": []
-    },
-    {
-     "product": "1 GB of Free Samples From Black Octopus Sound",
-     "rating": 5,
-     "date": "2026-12-17",
-     "verified": true,
-     "gist": "Nice",
-     "themes": []
-    },
-    {
-     "product": "1GB of Free Samples From Black Octopus Sound",
-     "rating": 5,
-     "date": "2026-12-17",
-     "verified": true,
-     "gist": "Nice",
-     "themes": []
-    },
-    {
-     "product": "Free 1GB of Black Octopus Samples",
-     "rating": 5,
-     "date": "2026-12-17",
-     "verified": true,
-     "gist": "Good",
-     "themes": []
-    },
-    {
-     "product": "Hyperbits + Black Octopus Sound Collaboration FREE Pack",
-     "rating": 5,
-     "date": "2026-12-17",
-     "verified": true,
-     "gist": "Fantastic",
-     "themes": []
-    },
-    {
-     "product": "Event Horizon for John Bowen Solaris",
-     "rating": 5,
-     "date": "2026-12-17",
-     "verified": true,
-     "gist": "Cool",
-     "themes": []
-    },
-    {
-     "product": "Macrosurfing – 200 Serum Wavetables by Psymbionic",
-     "rating": 5,
-     "date": "2026-12-17",
-     "verified": true,
-     "gist": "Cool",
-     "themes": []
-    },
-    {
-     "product": "Magnetic Mag x Black Octopus Sound – Elements of House – FREE PACK",
-     "rating": 5,
-     "date": "2026-12-17",
-     "verified": true,
-     "gist": "great",
-     "themes": []
-    },
-    {
-     "product": "Free Indian Instrument Samples",
-     "rating": 5,
-     "date": "2026-12-17",
-     "verified": true,
-     "gist": "Cool",
-     "themes": []
-    },
-    {
-     "product": "Mediterraneo Percussion by Basement Freaks",
-     "rating": 5,
-     "date": "2026-12-17",
-     "verified": true,
-     "gist": "Really nicely engineered perc sounds & the loops are fantastic for catching a groove!!!",
-     "themes": [
-      "звук/качество"
-     ]
-    },
-    {
-     "product": "Hypertension – Bass House & G-House",
-     "rating": 5,
-     "date": "2026-12-17",
-     "verified": true,
-     "gist": "Well rounded bass & excellent dynamics in the perc samples too!",
-     "themes": [
-      "midi/stems"
-     ]
-    },
-    {
-     "product": "Hip Hop Strings",
-     "rating": 5,
-     "date": "2026-12-17",
-     "verified": true,
-     "gist": "Great set in the hip hop tempo range to get you loops started!",
-     "themes": []
-    },
-    {
-     "product": "Mirrors – Dark Ambient & Cinematic",
-     "rating": 5,
-     "date": "2026-12-17",
-     "verified": true,
-     "gist": "Well rounded sound design creating a sense of tension & moodiness!",
-     "themes": [
-      "звук/качество"
-     ]
-    },
-    {
-     "product": "Madface – Faces of Drum & Bass",
-     "rating": 5,
-     "date": "2026-12-17",
-     "verified": true,
-     "gist": "Great stuff if you're into dnb & want upfront sounds all around!",
-     "themes": [
-      "звук/качество"
-     ]
-    },
-    {
-     "product": "Breathtaking Future Bass By Elliot Berger",
-     "rating": 5,
-     "date": "2026-12-17",
-     "verified": true,
-     "gist": "really help me a lot",
-     "themes": []
-    },
-    {
-     "product": "Euro Dance Dynamite Vol 1",
-     "rating": 5,
-     "date": "2026-12-17",
-     "verified": true,
-     "gist": "this is exatctly what I'm looking for.",
-     "themes": []
-    },
-    {
-     "product": "Televisor – Nu Disco Dynamite 2",
-     "rating": 5,
-     "date": "2026-12-17",
-     "verified": true,
-     "gist": "Love the retro vibe,use on my new tracks.",
-     "themes": []
-    },
-    {
-     "product": "High Maintenance – Dancefloor Drum & Bass",
+     "product": "UWU Gamer Girl Vocals",
      "rating": 4,
-     "date": "2026-12-17",
+     "date": "2026-12-24",
      "verified": true,
-     "gist": "Pretty good DnB sampler",
+     "gist": "There is some really nice rhythmic stuff.",
      "themes": []
     },
     {
-     "product": "Madface – Faces of Drum & Bass",
+     "product": "UK Rap Vocals by Futuretone",
      "rating": 5,
-     "date": "2026-12-17",
+     "date": "2026-12-24",
      "verified": true,
-     "gist": "Quality Drum & Bass samples",
-     "themes": [
-      "звук/качество",
-      "midi/stems"
-     ]
-    },
-    {
-     "product": "Miss Me – Dreamy Lofi",
-     "rating": 4,
-     "date": "2026-12-17",
-     "verified": true,
-     "gist": "Some pretty good lofi melody samples in here",
-     "themes": [
-      "midi/stems"
-     ]
-    },
-    {
-     "product": "Halftime DNB Vol 1 by Blackwarp",
-     "rating": 5,
-     "date": "2026-12-17",
-     "verified": true,
-     "gist": "Lots of great stuff here",
+     "gist": "Pro rap vocals. Awesome for D&B!",
      "themes": []
     },
     {
-     "product": "Psystyle – Psytrance Vs. Rawstyle",
+     "product": "Ghostatic – No Turning Back – (The Sample Pack)",
      "rating": 5,
-     "date": "2026-12-17",
+     "date": "2026-12-24",
      "verified": true,
-     "gist": "This pack contains a lot of intense, aggressive material. I think it's highly useful for a wide range of purposes—not just for those looking to produce trance music. It's really good.",
+     "gist": "Darkish, emotional pack with some smash guitars. Nice",
      "themes": []
     },
     {
-     "product": "Ambient Selection by AK & Tim Schaufert",
+     "product": "Gracie Van Brunt presents Chimera",
      "rating": 5,
-     "date": "2026-12-17",
+     "date": "2026-12-24",
      "verified": true,
-     "gist": "This sound is very gentle and very beautiful.it evokes a sense of nostalgia. There is a vast number of sound sources. It's excellent.",
-     "themes": [
-      "звук/качество"
-     ]
-    },
-    {
-     "product": "Mirrors – Dark Ambient & Cinematic",
-     "rating": 4,
-     "date": "2026-12-17",
-     "verified": true,
-     "gist": "A really versatile pack with plenty of interesting sounds for darker and more cinematic tracks. I like the variety of melodic elements, textures and rhythmic material. Perfect for adding depth and a different atmosphere to electronic…",
-     "themes": [
-      "звук/качество"
-     ]
-    },
-    {
-     "product": "High Maintenance – Dancefloor Drum & Bass",
-     "rating": 5,
-     "date": "2026-12-17",
-     "verified": true,
-     "gist": "A really enjoyable collection with a nice mix of melodic elements and harder sounds. The overall quality is impressive, and there's plenty of material to work with for different styles of Drum & Bass. Definitely a great addition to the…",
-     "themes": [
-      "звук/качество"
-     ]
-    },
-    {
-     "product": "Hyper Techno Essentials by Blamers & Cyborgs",
-     "rating": 4,
-     "date": "2026-12-17",
-     "verified": true,
-     "gist": "A really strong collection for modern techno productions. Great sounds, plenty of energy and lots of possibilities for building powerful grooves and driving arrangements. Definitely a worthwhile addition to the sample library.",
-     "themes": [
-      "звук/качество",
-      "цена/выгода"
-     ]
-    },
-    {
-     "product": "Pandora – Cory Friesenhan Vocal Sessions Vol 3",
-     "rating": 4,
-     "date": "2026-12-16",
-     "verified": true,
-     "gist": "perfect new stuff! great ,) thanks much for updates",
+     "gist": "Good voice, good pack.",
      "themes": []
     },
     {
-     "product": "Pandora – Cory Friesenhan Vocal Sessions Vol 3",
+     "product": "G-House Grooves Vol 1",
      "rating": 5,
-     "date": "2026-12-16",
+     "date": "2026-12-24",
      "verified": true,
-     "gist": "Amazing",
+     "gist": "Good pack",
      "themes": []
     },
     {
-     "product": "Forbidden Future House",
+     "product": "Dreamy House Vol. 1",
      "rating": 5,
-     "date": "2026-12-16",
+     "date": "2026-12-24",
      "verified": true,
-     "gist": "Nice",
+     "gist": "Good pack",
      "themes": []
     },
     {
-     "product": "1 GB of Free Samples From Black Octopus Sound",
+     "product": "Slice of Infinity – Techno Percussion and FX",
      "rating": 5,
-     "date": "2026-12-16",
+     "date": "2026-12-24",
      "verified": true,
-     "gist": "Nice",
-     "themes": []
-    },
-    {
-     "product": "1GB of Free Samples From Black Octopus Sound",
-     "rating": 5,
-     "date": "2026-12-16",
-     "verified": true,
-     "gist": "NIce",
-     "themes": []
-    },
-    {
-     "product": "Free 1GB of Black Octopus Samples",
-     "rating": 5,
-     "date": "2026-12-16",
-     "verified": true,
-     "gist": "Amazing",
-     "themes": []
-    },
-    {
-     "product": "Hyperbits + Black Octopus Sound Collaboration FREE Pack",
-     "rating": 5,
-     "date": "2026-12-16",
-     "verified": true,
-     "gist": "Nice",
-     "themes": []
-    },
-    {
-     "product": "Event Horizon for John Bowen Solaris",
-     "rating": 5,
-     "date": "2026-12-16",
-     "verified": true,
-     "gist": "Nice",
-     "themes": []
-    },
-    {
-     "product": "Macrosurfing – 200 Serum Wavetables by Psymbionic",
-     "rating": 5,
-     "date": "2026-12-16",
-     "verified": true,
-     "gist": "Great",
-     "themes": []
-    },
-    {
-     "product": "Magnetic Mag x Black Octopus Sound – Elements of House – FREE PACK",
-     "rating": 5,
-     "date": "2026-12-16",
-     "verified": true,
-     "gist": "NIce",
-     "themes": []
-    },
-    {
-     "product": "Free Indian Instrument Samples",
-     "rating": 5,
-     "date": "2026-12-16",
-     "verified": true,
-     "gist": "Nice",
-     "themes": []
-    },
-    {
-     "product": "Funk Master Tools by Basement Freaks",
-     "rating": 4,
-     "date": "2026-12-16",
-     "verified": true,
-     "gist": "Live-played wah guitars, slapped bass grooves, talkbox hooks, and bluesy harmonica riffs tracked through real hardware stompboxes and analog preamps for instant grit. Having mapped Battery drum kits alongside the guitar one-shots and…",
-     "themes": []
-    },
-    {
-     "product": "Funk Guitars by Basement Freaks",
-     "rating": 5,
-     "date": "2026-12-16",
-     "verified": true,
-     "gist": "Crisp, live-recorded disco and funk guitar loops with warm vintage tone that drop right over house, nu-disco, or hip-hop grooves without eating up your midrange. Having isolated guitar one-shots alongside the music loops and percussion…",
-     "themes": []
-    },
-    {
-     "product": "Psystyle – Psytrance Vs. Rawstyle",
-     "rating": 5,
-     "date": "2026-12-16",
-     "verified": true,
-     "gist": "Aggressive rawstyle and psy kicks, distorted screeches, and rolling basslines that hit hard without turning your low end into mud. Having Xfer Serum presets alongside the drum, synth, and vocal one-shots makes it easy to twist up custom…",
-     "themes": [
-      "midi/stems"
-     ]
-    },
-    {
-     "product": "Foley Chillstep by Imaginate Sound",
-     "rating": 5,
-     "date": "2026-12-16",
-     "verified": true,
-     "gist": "Crisp foley percussion, dreamy pads, and deep resonant bass loops that sit right inside a laid-back chillstep or ambient mix without crowding your low mids. Having kick-and-snare stems separated from the shaker, hat, and percussion…",
-     "themes": [
-      "звук/качество",
-      "midi/stems"
-     ]
-    },
-    {
-     "product": "Funky Indian Rhythms by Pandit K.V. Balakrishnan",
-     "rating": 4,
-     "date": "2026-12-16",
-     "verified": true,
-     "gist": "Crisp, live-recorded tabla, dholak, udu, and salangai bells that drop right into house, hip-hop, or organic downtempo grooves without sounding stiff or overly room-heavy. Having isolated single-instrument loops alongside the full…",
-     "themes": [
-      "звук/качество"
-     ]
-    },
-    {
-     "product": "Projections – Psytrance",
-     "rating": 4,
-     "date": "2026-12-16",
-     "verified": true,
-     "gist": "Tight, rolling psytrance drums and punchy bass stabs that lock right into a driving groove without cluttering your low end. Having Xfer Serum presets alongside the energetic synth loops and dynamic FX makes it easy to sculpt your own…",
-     "themes": [
-      "звук/качество",
-      "midi/stems"
-     ]
-    },
-    {
-     "product": "Poppa Punch Vol 1",
-     "rating": 4,
-     "date": "2026-12-16",
-     "verified": true,
-     "gist": "Clean, radio-ready pop and hip-hop drums paired with bongos, rimshots, and tambourines that give basic four-on-the-floor or trap grooves real pocket without cluttering your midrange. Having piano, synth, and bass guitar one-shots…",
-     "themes": []
-    },
-    {
-     "product": "Pulse – House & EDM Toolkit",
-     "rating": 5,
-     "date": "2026-12-16",
-     "verified": true,
-     "gist": "house sounds ranging from 120-128 BPM",
-     "themes": [
-      "звук/качество"
-     ]
-    },
-    {
-     "product": "Psytrance Evolution 2",
-     "rating": 5,
-     "date": "2026-12-16",
-     "verified": true,
-     "gist": "good followup 138-146 BPM",
-     "themes": []
-    },
-    {
-     "product": "Psytrance Evolution",
-     "rating": 5,
-     "date": "2026-12-16",
-     "verified": true,
-     "gist": "cool sounds ranging from 138-148 BPM",
-     "themes": [
-      "звук/качество"
-     ]
-    },
-    {
-     "product": "Psystyle – Psytrance Vs. Rawstyle",
-     "rating": 5,
-     "date": "2026-12-16",
-     "verified": true,
-     "gist": "hard hitting 150 BPM loops",
-     "themes": []
-    },
-    {
-     "product": "Projections – Psytrance",
-     "rating": 5,
-     "date": "2026-12-16",
-     "verified": true,
-     "gist": "cool sounds at 138 BPM",
-     "themes": [
-      "звук/качество"
-     ]
-    },
-    {
-     "product": "Berserk Trap",
-     "rating": 5,
-     "date": "2026-12-16",
-     "verified": true,
-     "gist": "very well crafted sound. useful in making hot trap",
-     "themes": [
-      "звук/качество"
-     ]
-    },
-    {
-     "product": "Pulse – House & EDM Toolkit",
-     "rating": 5,
-     "date": "2026-12-16",
-     "verified": true,
-     "gist": "Nice",
-     "themes": []
-    },
-    {
-     "product": "Projections – Psytrance",
-     "rating": 5,
-     "date": "2026-12-16",
-     "verified": true,
-     "gist": "Amazing",
-     "themes": []
-    },
-    {
-     "product": "1 GB of Free Samples From Black Octopus Sound",
-     "rating": 5,
-     "date": "2026-12-16",
-     "verified": true,
-     "gist": "Great",
-     "themes": []
-    },
-    {
-     "product": "1GB of Free Samples From Black Octopus Sound",
-     "rating": 5,
-     "date": "2026-12-16",
-     "verified": true,
-     "gist": "Nice",
-     "themes": []
-    },
-    {
-     "product": "Hyperbits + Black Octopus Sound Collaboration FREE Pack",
-     "rating": 5,
-     "date": "2026-12-16",
-     "verified": true,
-     "gist": "Great",
-     "themes": []
-    },
-    {
-     "product": "Free 1GB of Black Octopus Samples",
-     "rating": 5,
-     "date": "2026-12-16",
-     "verified": true,
-     "gist": "Nice",
-     "themes": []
-    },
-    {
-     "product": "Event Horizon for John Bowen Solaris",
-     "rating": 5,
-     "date": "2026-12-16",
-     "verified": true,
-     "gist": "Good",
-     "themes": []
-    },
-    {
-     "product": "Macrosurfing – 200 Serum Wavetables by Psymbionic",
-     "rating": 5,
-     "date": "2026-12-16",
-     "verified": true,
-     "gist": "Great",
-     "themes": []
-    },
-    {
-     "product": "Magnetic Mag x Black Octopus Sound – Elements of House – FREE PACK",
-     "rating": 5,
-     "date": "2026-12-16",
-     "verified": true,
-     "gist": "Good",
-     "themes": []
-    },
-    {
-     "product": "Free Indian Instrument Samples",
-     "rating": 5,
-     "date": "2026-12-16",
-     "verified": true,
-     "gist": "Great",
-     "themes": []
-    },
-    {
-     "product": "Techno Starter Pack",
-     "rating": 4,
-     "date": "2026-12-16",
-     "verified": true,
-     "gist": "Variety is great. Quality is mixed.",
-     "themes": [
-      "звук/качество"
-     ]
-    },
-    {
-     "product": "Deep India",
-     "rating": 4,
-     "date": "2026-12-16",
-     "verified": true,
-     "gist": "Pretty great. Especially the percs.",
-     "themes": []
-    },
-    {
-     "product": "Deep Sea Dubstep by Screamarts",
-     "rating": 4,
-     "date": "2026-12-16",
-     "verified": true,
-     "gist": "Overall quality not on par with the producers and artists mentioned tbh, but I like some of the sounds. Some are very mid.",
-     "themes": [
-      "звук/качество"
-     ]
-    },
-    {
-     "product": "Tribal & African Percussion",
-     "rating": 5,
-     "date": "2026-12-16",
-     "verified": true,
-     "gist": "Good quality, ok amount of loops",
-     "themes": [
-      "звук/качество"
-     ]
-    },
-    {
-     "product": "Funky Indian Rhythms by Pandit K.V. Balakrishnan",
-     "rating": 4,
-     "date": "2026-12-16",
-     "verified": true,
-     "gist": "Pretty good, nice variety. Not the best recordings I've heard in my life, but good quality for the price.",
-     "themes": [
-      "звук/качество",
-      "цена/выгода"
-     ]
-    },
-    {
-     "product": "Foley Chillstep by Imaginate Sound",
-     "rating": 3,
-     "date": "2026-12-16",
-     "verified": true,
-     "gist": "A really versatile collection with some lovely sounds and interesting textures. I especially like the combination of organic elements and electronic sounds. Great for chillstep, ambient and more melodic productions. Definitely a quality…",
-     "themes": [
-      "звук/качество"
-     ]
-    },
-    {
-     "product": "Fractals – Heavy Glitch Breaks",
-     "rating": 5,
-     "date": "2026-12-16",
-     "verified": true,
-     "gist": "A really interesting collection with a distinctive sound. Great for adding unusual rhythms, gritty textures and a bit of chaos to electronic productions. Plenty of creative potential beyond traditional breakbeats. Definitely worth…",
-     "themes": [
-      "звук/качество",
-      "цена/выгода"
-     ]
-    },
-    {
-     "product": "Thorns – Moody Trap Vibes",
-     "rating": 4,
-     "date": "2026-12-15",
-     "verified": true,
-     "gist": "Great guitar loops and melody loops",
-     "themes": []
-    },
-    {
-     "product": "Transmission – Nu Disco Sounds",
-     "rating": 4,
-     "date": "2026-12-15",
-     "verified": true,
-     "gist": "Lots of good Nu Disco sounds here",
-     "themes": [
-      "звук/качество"
-     ]
-    },
-    {
-     "product": "Alien Transmissions – Festival Space Bass",
-     "rating": 4,
-     "date": "2026-12-15",
-     "verified": true,
-     "gist": "Has some good sounds and presets in here",
-     "themes": [
-      "звук/качество",
-      "midi/stems"
-     ]
-    },
-    {
-     "product": "Antidote – Mainstream Trap",
-     "rating": 4,
-     "date": "2026-12-15",
-     "verified": true,
-     "gist": "Very nice Trap sampler",
+     "gist": "Great pack lots of selection",
      "themes": []
     },
     {
      "product": "Afterhours Deep House",
      "rating": 5,
-     "date": "2026-12-15",
+     "date": "2026-12-24",
      "verified": true,
-     "gist": "Lots of good stuff in here",
+     "gist": "Solid pack for this genre",
      "themes": []
     },
     {
-     "product": "Alexandra Vocal Sessions",
-     "rating": 4,
-     "date": "2026-12-15",
+     "product": "Techno Starter Pack",
+     "rating": 5,
+     "date": "2026-12-24",
      "verified": true,
-     "gist": "There are some pretty good vocals in here",
+     "gist": "Love this pack, nice variety and loads to go through. Solid !",
      "themes": []
     },
     {
-     "product": "Tarantino Bass by Basement Freaks",
+     "product": "Tasty Tech House",
      "rating": 5,
-     "date": "2026-12-15",
+     "date": "2026-12-24",
      "verified": true,
-     "gist": "Live-recorded mariachi trumpets, smoky saxophones, trombones, and surf-style guitars with raw, cinematic grit that sits right over modern house, hip-hop, or glitch-hop drums. Having wet and dry sax takes alongside bonus Kontakt patches…",
-     "themes": []
-    },
-    {
-     "product": "Ambient Selection by AK & Tim Schaufert",
-     "rating": 5,
-     "date": "2026-12-15",
-     "verified": true,
-     "gist": "Tactile, real-world foley—like coins, glass hits, doors, and kitchen percussion—paired with lush guitar atmospheres and deep drones that sit right in a downtempo mix without cluttering your low mids. Having live-recorded acoustic drum…",
-     "themes": [
-      "звук/качество"
-     ]
-    },
-    {
-     "product": "Transmission – Nu Disco Sounds",
-     "rating": 4,
-     "date": "2026-12-15",
-     "verified": true,
-     "gist": "Funky, live-recorded rhythm guitars, bright disco piano chords, and warm analog synth basses that sit right in a French house or nu-disco groove without sounding thin. Having isolated guitar and piano chord one-shots alongside the loops…",
-     "themes": [
-      "звук/качество"
-     ]
-    },
-    {
-     "product": "Tectonic Trap",
-     "rating": 5,
-     "date": "2026-12-15",
-     "verified": true,
-     "gist": "Heavy, sub-rattling 808 loops and one-shots paired with snappy trap drums that sit right in a modern beat without muddying up your low mids. Having music one-shots alongside the melodic loops makes it easy to chop up custom hooks…",
-     "themes": []
-    },
-    {
-     "product": "Airwave – Radio Pop",
-     "rating": 5,
-     "date": "2026-12-15",
-     "verified": true,
-     "gist": "Bright, polished chord loops, bouncy synth basslines, and pitched vocal chops that sit right in a modern pop mix without sounding overcrowded. Having matching MIDI files for the chord progressions makes it easy to swap in your own synth…",
-     "themes": [
-      "звук/качество",
-      "midi/stems"
-     ]
-    },
-    {
-     "product": "Alien Transmissions – Festival Space Bass",
-     "rating": 5,
-     "date": "2026-12-15",
-     "verified": true,
-     "gist": "Gnarly, FM-heavy Xfer Serum presets paired with punchy dubstep kicks and metallic snares that cut straight through dense sub-bass without clipping your master. Because it leans heavily into tweakable synth patches and crisp drum…",
-     "themes": [
-      "звук/качество",
-      "midi/stems"
-     ]
-    },
-    {
-     "product": "Ambient Atmospheres & Textures By AK",
-     "rating": 5,
-     "date": "2026-12-15",
-     "verified": true,
-     "gist": "Beautiful and crisp recordings. I love the range and diversity of sounds.",
-     "themes": [
-      "звук/качество"
-     ]
-    },
-    {
-     "product": "Ambient Field Recordings by AK",
-     "rating": 5,
-     "date": "2026-12-15",
-     "verified": true,
-     "gist": "Absolutely amazing range of textures and atmospheres. Extremely versatile and high quality recordings. Highly recommend!",
-     "themes": [
-      "звук/качество"
-     ]
-    },
-    {
-     "product": "LoFi Afternoons",
-     "rating": 5,
-     "date": "2026-12-15",
-     "verified": true,
-     "gist": "All 3 in the series are worth getting!!!",
-     "themes": [
-      "цена/выгода"
-     ]
-    },
-    {
-     "product": "Vocal Atmospheres Bundle",
-     "rating": 5,
-     "date": "2026-12-15",
-     "verified": true,
-     "gist": "Fantastic samples with a wide range of textures and atmospheres. Very versatile across many genres.",
-     "themes": [
-      "midi/stems"
-     ]
-    },
-    {
-     "product": "Mystical Indian Percussion by KV Balakrishnan",
-     "rating": 5,
-     "date": "2026-12-15",
-     "verified": true,
-     "gist": "Lots of sounds you won’t regret buying!",
-     "themes": [
-      "звук/качество"
-     ]
-    },
-    {
-     "product": "Wicked Drum Hits",
-     "rating": 5,
-     "date": "2026-12-15",
-     "verified": true,
-     "gist": "Very clean samples. Quite versatile for many genres",
-     "themes": [
-      "midi/stems"
-     ]
-    },
-    {
-     "product": "Kappadokia by Basement Freaks",
-     "rating": 5,
-     "date": "2026-12-15",
-     "verified": true,
-     "gist": "Unique sounds!",
-     "themes": [
-      "звук/качество"
-     ]
-    },
-    {
-     "product": "Antidote – Mainstream Trap",
-     "rating": 5,
-     "date": "2026-12-15",
-     "verified": true,
-     "gist": "Key-labeled 808s that range from tight and clean to heavily saturated, paired with wavy melody loops and crisp hi-hat rolls that sit right in a modern trap mix. Having vocal FX and transition hits ready to drop in makes it effortless to…",
-     "themes": []
-    },
-    {
-     "product": "Tech Blaster",
-     "rating": 5,
-     "date": "2026-12-15",
-     "verified": true,
-     "gist": "Heavy-hitting tech house kicks, dark electro-leaning basslines, and snappy claps that lock right into a peak-time club groove without low-end mud. Having Xfer Serum presets alongside the drum fills, rides, and digital FX makes it easy…",
-     "themes": [
-      "быстро/готовый трек",
-      "midi/stems"
-     ]
-    },
-    {
-     "product": "Acoustic Indie Rhythms",
-     "rating": 5,
-     "date": "2026-12-15",
-     "verified": true,
-     "gist": "Warm, expressive acoustic and electric guitar riffs paired with snappy indie drums that drop right into an arrangement without fighting your low end. Having guitar and bass one-shots alongside the loops makes it easy to program custom…",
-     "themes": []
-    },
-    {
-     "product": "Trojan Empire by Basement Freaks",
-     "rating": 4,
-     "date": "2026-12-15",
-     "verified": true,
-     "gist": "Having individual violin, guitar, and percussion one-shots alongside the full music loops and moody atmospheres also gives you plenty of freedom to build original melodies in your sampler.",
-     "themes": []
-    },
-    {
-     "product": "Tech House Hype",
-     "rating": 5,
-     "date": "2026-12-15",
-     "verified": true,
-     "gist": "Punchy tech house kicks, rolling basslines, and crisp top loops that lock right into a club groove without heavy low-end carving. Having NI Massive presets included alongside the drum fills and claps makes it easy to tweak your bass and…",
-     "themes": [
-      "звук/качество",
-      "midi/stems"
-     ]
-    },
-    {
-     "product": "Wicked Drum Hits 2",
-     "rating": 5,
-     "date": "2026-12-15",
-     "verified": true,
-     "gist": "Some useful stuff",
-     "themes": []
-    },
-    {
-     "product": "Warping Psy Trance Vol 1",
-     "rating": 5,
-     "date": "2026-12-15",
-     "verified": true,
-     "gist": "Some useful stuff",
-     "themes": []
-    },
-    {
-     "product": "Transmission – Nu Disco Sounds",
-     "rating": 5,
-     "date": "2026-12-15",
-     "verified": true,
-     "gist": "Fantastic",
-     "themes": []
-    },
-    {
-     "product": "Ambient Selection by AK & Tim Schaufert",
-     "rating": 5,
-     "date": "2026-12-15",
-     "verified": true,
-     "gist": "Awesome",
+     "gist": "Good pack",
      "themes": []
     },
     {
      "product": "Afro House Horizons",
      "rating": 5,
-     "date": "2026-12-15",
+     "date": "2026-12-24",
+     "verified": true,
+     "gist": "Good for genre",
+     "themes": []
+    },
+    {
+     "product": "Mirrors – Dark Ambient & Cinematic",
+     "rating": 5,
+     "date": "2026-12-24",
+     "verified": true,
+     "gist": "As the title says, Dark and cinematic , nice sounds here.",
+     "themes": [
+      "звук/качество"
+     ]
+    },
+    {
+     "product": "Nemesis – War of the Gods",
+     "rating": 5,
+     "date": "2026-12-24",
+     "verified": true,
+     "gist": "Strong pack with lots of variety.",
+     "themes": []
+    },
+    {
+     "product": "Grinding Bass House",
+     "rating": 5,
+     "date": "2026-12-24",
+     "verified": true,
+     "gist": "Lots of variety in this pack.",
+     "themes": []
+    },
+    {
+     "product": "Fractals – Heavy Glitch Breaks",
+     "rating": 5,
+     "date": "2026-12-24",
+     "verified": true,
+     "gist": "Inspiring pack, lots to play with.",
+     "themes": []
+    },
+    {
+     "product": "Rezonance – Melodic Techno",
+     "rating": 5,
+     "date": "2026-12-24",
+     "verified": true,
+     "gist": "Good sounds for this and similar genres",
+     "themes": [
+      "звук/качество"
+     ]
+    },
+    {
+     "product": "Innovative Hip Hop & Trap",
+     "rating": 4,
+     "date": "2026-12-23",
      "verified": true,
      "gist": "Good",
      "themes": []
     },
     {
-     "product": "1GB of Free Samples From Black Octopus Sound",
-     "rating": 5,
-     "date": "2026-12-15",
+     "product": "Iconic Future Bass",
+     "rating": 4,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Has some pretty good sounds in here",
+     "themes": [
+      "звук/качество"
+     ]
+    },
+    {
+     "product": "Insomnia Hip Hop & Trap Loop Kit",
+     "rating": 4,
+     "date": "2026-12-23",
      "verified": true,
      "gist": "Good",
+     "themes": []
+    },
+    {
+     "product": "Old School Techstep",
+     "rating": 5,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Solid old school sounds",
+     "themes": [
+      "звук/качество"
+     ]
+    },
+    {
+     "product": "Oldschool Dubstep Inferno by Futuretone",
+     "rating": 4,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Some pretty good stuff in here",
+     "themes": []
+    },
+    {
+     "product": "Odyssey – Organic Trap",
+     "rating": 5,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Great Stuff",
+     "themes": []
+    },
+    {
+     "product": "Organic Disco By Basement Freaks",
+     "rating": 4,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Loading these funky percussion loops, live drum fills, and boogie-on-down vocal shots onto your sampler decks is a killer way to inject instant Saturday-night warmth into house, funk, and nu-disco sets. Firing off a live drum fill or…",
+     "themes": []
+    },
+    {
+     "product": "Insomnia Hip Hop & Trap Loop Kit",
+     "rating": 4,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Having eerie synth bells, gritty electric piano loops, warm pads, and heavy sub-bass lines paired with individual drum stems and MIDI files makes it effortless to dial in moody, late-night trap and hip-hop beats fast. Because the pack…",
+     "themes": [
+      "быстро/готовый трек",
+      "midi/stems"
+     ]
+    },
+    {
+     "product": "Odyssey – Organic Trap",
+     "rating": 5,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Good samples",
+     "themes": [
+      "midi/stems"
+     ]
+    },
+    {
+     "product": "Innovative Hip Hop & Trap",
+     "rating": 5,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Very good",
      "themes": []
     },
     {
      "product": "1 GB of Free Samples From Black Octopus Sound",
      "rating": 5,
-     "date": "2026-12-15",
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Cool",
+     "themes": []
+    },
+    {
+     "product": "1GB of Free Samples From Black Octopus Sound",
+     "rating": 5,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Nice",
+     "themes": []
+    },
+    {
+     "product": "Iconic Future Bass",
+     "rating": 4,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "\"Having bright supersaw chord presets for Xfer Serum, snappy snare buildups, punchy sub-bass hits, and vocal chop loops all in one toolkit makes it effortless to dial in euphoric future bass and melodic trap drops fast. Because the pack…",
+     "themes": [
+      "звук/качество",
+      "быстро/готовый трек",
+      "midi/stems"
+     ]
+    },
+    {
+     "product": "Hyperbits + Black Octopus Sound Collaboration FREE Pack",
+     "rating": 5,
+     "date": "2026-12-23",
      "verified": true,
      "gist": "Good",
      "themes": []
     },
     {
-     "product": "Hyperbits + Black Octopus Sound Collaboration FREE Pack",
+     "product": "Free 1GB of Black Octopus Samples",
      "rating": 5,
-     "date": "2026-12-15",
+     "date": "2026-12-23",
      "verified": true,
-     "gist": "Nice",
+     "gist": "Great",
      "themes": []
     },
     {
-     "product": "Free 1GB of Black Octopus Samples",
+     "product": "Odyssey Synthwave",
      "rating": 5,
-     "date": "2026-12-15",
+     "date": "2026-12-23",
      "verified": true,
-     "gist": "Nice",
+     "gist": "Funky stuff",
+     "themes": []
+    },
+    {
+     "product": "Organic Techno Vibrations by Futuretone",
+     "rating": 5,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Cool stuff",
+     "themes": []
+    },
+    {
+     "product": "Free Indian Instrument Samples",
+     "rating": 5,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Samples",
+     "themes": [
+      "midi/stems"
+     ]
+    },
+    {
+     "product": "Magnetic Mag x Black Octopus Sound – Elements of House – FREE PACK",
+     "rating": 5,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Yes",
      "themes": []
     },
     {
      "product": "Event Horizon for John Bowen Solaris",
      "rating": 5,
-     "date": "2026-12-15",
+     "date": "2026-12-23",
      "verified": true,
      "gist": "Good",
      "themes": []
@@ -1309,123 +837,590 @@
     {
      "product": "Macrosurfing – 200 Serum Wavetables by Psymbionic",
      "rating": 5,
-     "date": "2026-12-15",
+     "date": "2026-12-23",
      "verified": true,
-     "gist": "Good",
+     "gist": "5/5 Stars",
      "themes": []
     },
     {
-     "product": "Free Indian Instrument Samples",
-     "rating": 5,
-     "date": "2026-12-15",
+     "product": "Odyssey Synthwave",
+     "rating": 4,
+     "date": "2026-12-23",
      "verified": true,
-     "gist": "Nice",
+     "gist": "Loading these retro drum loops, sweeping analog FX, and nostalgic pad beds onto your sampler decks is a killer way to inject midtempo eighties neon energy into indie dance, dark disco, or melodic house sets. Firing off a gated snare…",
      "themes": []
     },
     {
-     "product": "Magnetic Mag x Black Octopus Sound – Elements of House – FREE PACK",
+     "product": "Orgasmic Glitch Hop 2 – Mustard Tiger Edition",
+     "rating": 4,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Having neuro-funk bass loops, real-world field recordings, fat synth stabs, and crunchy percussion hits crafted by Mustard Tiger makes it effortless to dial in funky, off-kilter glitch hop and midtempo bass grooves. Because Volume Two…",
+     "themes": []
+    },
+    {
+     "product": "Organic Techno Vibrations by Futuretone",
+     "rating": 4,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Pulling the tactile percussion loops, dusty basslines, and emotive synth leads into a hardware sampler or clip launcher lets a solo performer bring rich, analog-feeling techno onto the stage. You can trigger organic rhythmic layers over…",
+     "themes": []
+    },
+    {
+     "product": "Event Horizon for John Bowen Solaris",
      "rating": 5,
-     "date": "2026-12-15",
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "pretty nice",
+     "themes": []
+    },
+    {
+     "product": "Infektion – Drum & Bass and Neurofunk",
+     "rating": 4,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Pulling the isolated kick-and-snare stems, modulating bass loops, and haunting atmosphere beds into a hardware sampler or clip launcher lets a solo performer bring full-throttle neurofunk power onto the stage. You can trigger rolling…",
+     "themes": [
+      "midi/stems"
+     ]
+    },
+    {
+     "product": "Organic Keys",
+     "rating": 4,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Having sensitive upright piano melodies, hand-recorded foley textures, enchanting synth loops, and laid-back chillout drum grooves in one collection makes it effortless to bring human warmth and intimacy to ambient, lo-fi, or melodic…",
+     "themes": []
+    },
+    {
+     "product": "Innovative Hip Hop & Trap",
+     "rating": 4,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Having atmospheric melodic loops, moody keys, punchy kicks, and crisp hi-hat rolls all curated in one toolkit makes it effortless to blend emotive ambient textures with modern trap bounce. Because the pack breaks out standalone…",
+     "themes": [
+      "звук/качество"
+     ]
+    },
+    {
+     "product": "Indie House Sounds",
+     "rating": 4,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Having warm acoustic instrument loops, bouncy Xfer Serum presets, MIDI chord progressions, and crisp drum one-shots in one toolkit makes it effortless to blend organic indie warmth with modern tropical and deep house grooves. Because…",
+     "themes": [
+      "midi/stems"
+     ]
+    },
+    {
+     "product": "Iconic – Chart Topping Trap",
+     "rating": 5,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Having booming sub-bass loops, crisp rolling hi-hat grooves, moody synth melodies, and punchy drum one-shots ready to drag in makes it effortless to lay down modern, radio-ready trap beats fast. Because the pack separates standalone…",
+     "themes": [
+      "звук/качество",
+      "быстро/готовый трек"
+     ]
+    },
+    {
+     "product": "Organic Elements 2",
+     "rating": 5,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Very nice",
+     "themes": []
+    },
+    {
+     "product": "OB-6 Bass Soundscapes",
+     "rating": 5,
+     "date": "2026-12-23",
      "verified": true,
      "gist": "Great",
      "themes": []
     },
     {
-     "product": "Afterhours Deep House",
+     "product": "1 GB of Free Samples From Black Octopus Sound",
      "rating": 5,
-     "date": "2026-12-15",
+     "date": "2026-12-23",
      "verified": true,
-     "gist": "another great pack by Blackwarp at 123 BPM",
+     "gist": "cool",
      "themes": []
+    },
+    {
+     "product": "1GB of Free Samples From Black Octopus Sound",
+     "rating": 5,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Good",
+     "themes": []
+    },
+    {
+     "product": "Hyperbits + Black Octopus Sound Collaboration FREE Pack",
+     "rating": 5,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Soo godd",
+     "themes": []
+    },
+    {
+     "product": "Free 1GB of Black Octopus Samples",
+     "rating": 5,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "cool",
+     "themes": []
+    },
+    {
+     "product": "Free Indian Instrument Samples",
+     "rating": 5,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "God",
+     "themes": []
+    },
+    {
+     "product": "Magnetic Mag x Black Octopus Sound – Elements of House – FREE PACK",
+     "rating": 5,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Very cool",
+     "themes": []
+    },
+    {
+     "product": "Macrosurfing – 200 Serum Wavetables by Psymbionic",
+     "rating": 5,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Fantastics",
+     "themes": []
+    },
+    {
+     "product": "Event Horizon for John Bowen Solaris",
+     "rating": 5,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Cool!!!",
+     "themes": []
+    },
+    {
+     "product": "Odyssey – Organic Trap",
+     "rating": 4,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Very organic indeed :)",
+     "themes": []
+    },
+    {
+     "product": "Batteria Campeon by Basement Freaks",
+     "rating": 5,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Great Variety of cool percussion in this pack!",
+     "themes": []
+    },
+    {
+     "product": "Oldschool Dubstep Inferno by Futuretone",
+     "rating": 5,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Heavy hitting infernal stuff!:)",
+     "themes": []
+    },
+    {
+     "product": "World Bass Moombahton by Basement Freaks",
+     "rating": 5,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Unique pack with great samples",
+     "themes": [
+      "midi/stems"
+     ]
+    },
+    {
+     "product": "Zodiac – Downtempo & Electronica",
+     "rating": 5,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Great samples for making chill music",
+     "themes": [
+      "midi/stems"
+     ]
+    },
+    {
+     "product": "La Sirena – Dreamy Reggaeton",
+     "rating": 5,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "What a cool pack to make music with!",
+     "themes": []
+    },
+    {
+     "product": "Linguistics by None Like Joshua",
+     "rating": 5,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Stunning amount of vocal content here!",
+     "themes": []
+    },
+    {
+     "product": "Lofi Heartbeats",
+     "rating": 5,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "This pack has a great sound across its samples",
+     "themes": [
+      "звук/качество",
+      "midi/stems"
+     ]
+    },
+    {
+     "product": "Lucid Dreams – Lofi & Chill",
+     "rating": 5,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "This pack has lots of lovely sounds!",
+     "themes": [
+      "звук/качество"
+     ]
+    },
+    {
+     "product": "Foley Chillstep by Imaginate Sound",
+     "rating": 5,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Love the contents of this pack! Great foley that would be at home in many genres!",
+     "themes": []
+    },
+    {
+     "product": "Dusk – Future Garage & Chillstep",
+     "rating": 5,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Excellent Samples for Future Garage!",
+     "themes": [
+      "midi/stems"
+     ]
+    },
+    {
+     "product": "Future Glow – Future Pop Vocals",
+     "rating": 5,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Top notch as always",
+     "themes": []
+    },
+    {
+     "product": "Iconic Future Bass",
+     "rating": 5,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Great creation again!",
+     "themes": []
+    },
+    {
+     "product": "Ambient Jungle Volume 2 by Blackwarp",
+     "rating": 4,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Great loops and nice oneshots. Some of the oneshots have an annoying click at the end that seems unwanted---or at least I don't like it. While that can easily be edited out, it's annoying and a waste of time.",
+     "themes": [
+      "быстро/готовый трек"
+     ]
+    },
+    {
+     "product": "Aftershock Tech House by Blackwarp",
+     "rating": 4,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Some very nice loops for chopping, timestretching, and processing. Some of the drum oneshots could use more saturation and compression but of course adding that to taste is part of the fun.",
+     "themes": [
+      "быстро/готовый трек"
+     ]
+    },
+    {
+     "product": "Organic Techno Vibrations by Futuretone",
+     "rating": 5,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "diverse pack ranging from 120-140 BPM",
+     "themes": []
+    },
+    {
+     "product": "Illusion – Melodic Techno",
+     "rating": 5,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "smaller pack ranging from 120-125 BPM",
+     "themes": []
+    },
+    {
+     "product": "Sweetshop Bass – Dubstep Presets for Serum 2",
+     "rating": 5,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Some great presets, particularly the basses and rhythmic presets. Some of the presets labeled lead actually have arp enabled. Also, one of the basses---BA Tearout my guts---says it's missing sample OSC A 07_SAWEP.wav though I'd suppose…",
+     "themes": [
+      "файлы/версия/проблемы",
+      "midi/stems"
+     ]
+    },
+    {
+     "product": "Nightcall – Festival Deep House for Serum 2",
+     "rating": 5,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "I love the basses and pads, nice use of chaos modulation in some presets, also like the clap.",
+     "themes": [
+      "midi/stems"
+     ]
+    },
+    {
+     "product": "Organic Keys",
+     "rating": 5,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Love this sample pack! It is my favorite pack for that perfect piano sound I'm looking for.",
+     "themes": [
+      "звук/качество"
+     ]
+    },
+    {
+     "product": "Zodiac – Downtempo & Electronica",
+     "rating": 4,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "good collection of sounds",
+     "themes": [
+      "звук/качество"
+     ]
+    },
+    {
+     "product": "3SIDEZ – EDM Bars and Shots Vol.1",
+     "rating": 4,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "decent variety of vocal shots",
+     "themes": []
+    },
+    {
+     "product": "Ear Candy FX Toolkit",
+     "rating": 4,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "would love to see a lot more packs like this",
+     "themes": [
+      "просят ещё такого"
+     ]
+    },
+    {
+     "product": "EVeryman Vocal Shouts and Phrases Vol 1",
+     "rating": 4,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "lots of good vocal shots",
+     "themes": []
+    },
+    {
+     "product": "Emotive Liquid DNB for Serum 2 by Imaginate",
+     "rating": 4,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "good stuff",
+     "themes": []
+    },
+    {
+     "product": "Latina House Vocals",
+     "rating": 5,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Great recorded, lots of variations. Let's make some house bangers B-)",
+     "themes": [
+      "звук/качество"
+     ]
+    },
+    {
+     "product": "OB-6 Bass Soundscapes",
+     "rating": 5,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Love Oberheims but had no idea they could get weird like these soundscapes, ncie!!!",
+     "themes": [
+      "звук/качество"
+     ]
+    },
+    {
+     "product": "Emotional 2-Step & Garage",
+     "rating": 5,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Great starters for Garage, but all samples would be good in any bass music environment!",
+     "themes": [
+      "midi/stems"
+     ]
+    },
+    {
+     "product": "Endgame – Jump-Up DnB",
+     "rating": 5,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Really digging the drums in this, very versatile!!!",
+     "themes": []
+    },
+    {
+     "product": "Ear Candy FX Toolkit",
+     "rating": 5,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Crazy good sound design with all these multipurpose fx!",
+     "themes": [
+      "звук/качество"
+     ]
+    },
+    {
+     "product": "Euphorbia for Thorn by Protoculture",
+     "rating": 5,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Thorn is a brilliant synth & these presets highlight the possibilities with it!",
+     "themes": [
+      "midi/stems"
+     ]
+    },
+    {
+     "product": "Emotive Liquid DNB for Serum 2 by Imaginate",
+     "rating": 5,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Presets are fantstic! Very well rounded for various bass & other modern stylings",
+     "themes": [
+      "midi/stems"
+     ]
+    },
+    {
+     "product": "Iconic Future Bass",
+     "rating": 5,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "This sample pack is packed with loops featuring basic phrases, and it also includes a huge number of Serum presets. It's incredibly useful.",
+     "themes": [
+      "midi/stems"
+     ]
+    },
+    {
+     "product": "Organic Techno Vibrations by Futuretone",
+     "rating": 5,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Just incredibly cool. Synth loops and Bass loops are especially cool—just super, super cool.",
+     "themes": []
+    },
+    {
+     "product": "Neon Bass by Futuretone",
+     "rating": 5,
+     "date": "2026-12-23",
+     "verified": true,
+     "gist": "Drums and Serum presets in this pack are particularly intense. I really like them. They have a cyberpunk vibe.",
+     "themes": [
+      "midi/stems"
+     ]
     }
    ],
    "themes": {
-    "звук/качество": 46,
-    "быстро/готовый трек": 6,
-    "midi/stems": 19,
-    "файлы/версия/проблемы": 1,
-    "цена/выгода": 4
+    "быстро/готовый трек": 8,
+    "midi/stems": 24,
+    "цена/выгода": 2,
+    "звук/качество": 27,
+    "файлы/версия/проблемы": 2,
+    "просят ещё такого": 2
    },
-   "low": 1,
+   "low": 2,
    "products": {
-    "Vorm – Techno": 1,
-    "Cyborg Onslaught by Paradigm Theorem": 1,
-    "Hip Hop Strings": 2,
-    "Foley Chillstep by Imaginate Sound": 3,
-    "Funk Guitars by Basement Freaks": 2,
-    "Hypertension – Bass House & G-House": 3,
-    "Psytrance Evolution 2": 2,
-    "Divine Vocal Lullabies by KV Balakrishnan": 1,
-    "Psytrance Evolution": 2,
-    "Funk Master Tools by Basement Freaks": 2,
-    "Melodic Deep House by Bound to Divide": 2,
-    "1 GB of Free Samples From Black Octopus Sound": 5,
-    "1GB of Free Samples From Black Octopus Sound": 5,
-    "Hyperbits + Black Octopus Sound Collaboration FREE Pack": 5,
-    "Free 1GB of Black Octopus Samples": 5,
+    "Sultry Stutter House": 1,
+    "Ghostatic – No Turning Back – (The Sample Pack)": 2,
+    "Ultimate Future Bass Bangers": 2,
+    "UK Rap Vocals by Futuretone": 2,
+    "Shook Synth Funk II": 2,
+    "Jilted – Ultimate Trap Toolkit": 2,
+    "Jovani Occomy Vocal Sessions": 2,
+    "Selektor – Berlin Techno": 3,
+    "Skylounge – Lofi Chill Trap": 3,
+    "Urban Vocals": 2,
+    "UK Hip Hop, Grime, & Trap Vocals": 1,
+    "Gerald – Low End EP Sample Pack": 2,
+    "Gritty Glitch Hop Vol 1": 1,
+    "Infektion – Drum & Bass and Neurofunk": 3,
+    "Odyssey – Organic Trap": 4,
+    "Oldschool Dubstep Inferno by Futuretone": 4,
+    "Hyperbits + Black Octopus Sound Collaboration FREE Pack": 3,
+    "Free 1GB of Black Octopus Samples": 4,
+    "Free Indian Instrument Samples": 4,
+    "Magnetic Mag x Black Octopus Sound – Elements of House – FREE PACK": 4,
+    "Macrosurfing – 200 Serum Wavetables by Psymbionic": 4,
     "Event Horizon for John Bowen Solaris": 5,
-    "Macrosurfing – 200 Serum Wavetables by Psymbionic": 5,
-    "Magnetic Mag x Black Octopus Sound – Elements of House – FREE PACK": 5,
-    "Free Indian Instrument Samples": 5,
-    "Miss Me – Dreamy Lofi": 3,
-    "Heartbroken Vocals by Robbie Hutton": 2,
-    "Transcending Vocals by Robbie Hutton": 1,
-    "Hip Hop Gold": 1,
-    "Madface – Faces of Drum & Bass": 4,
-    "Halftime DNB Vol 1 by Blackwarp": 2,
-    "Mediterraneo Percussion by Basement Freaks": 2,
-    "Midnight Breeze – Lo-Fi Piano": 1,
-    "Ambient & Chill Starter Deck": 1,
-    "Yoru – Dusty Lofi Hiphop": 1,
-    "Mystical Indian Percussion by KV Balakrishnan": 2,
-    "Hyper Techno Essentials by Blamers & Cyborgs": 4,
-    "Haunted Cinematic Soundscapes": 2,
-    "Heavy Duty Jump Up Vol. 3": 1,
-    "High Maintenance – Dancefloor Drum & Bass": 3,
-    "Tech House Worx": 1,
-    "Progressive Dimensions": 1,
-    "Tebra Signature Sounds Vol 1": 1,
-    "Katty Heath Vocal Sample Pack Produced by Dennis Sheperd": 1,
-    "Mirrors – Dark Ambient & Cinematic": 2,
-    "Breathtaking Future Bass By Elliot Berger": 1,
-    "Euro Dance Dynamite Vol 1": 1,
-    "Televisor – Nu Disco Dynamite 2": 1,
-    "Psystyle – Psytrance Vs. Rawstyle": 3,
-    "Ambient Selection by AK & Tim Schaufert": 3,
-    "Pandora – Cory Friesenhan Vocal Sessions Vol 3": 2,
-    "Forbidden Future House": 1,
-    "Funky Indian Rhythms by Pandit K.V. Balakrishnan": 2,
-    "Projections – Psytrance": 3,
-    "Poppa Punch Vol 1": 1,
-    "Pulse – House & EDM Toolkit": 2,
-    "Berserk Trap": 1,
+    "Spaghetti Trumpet by Basement Freaks": 2,
+    "Stratosphere by Elliot Berger": 1,
+    "Synth Funk by Basement Freaks": 1,
+    "Space Funk Guitars": 1,
+    "Jump Up All Stars by The Lion’s Den": 1,
+    "Just Organic Shakers 2": 1,
+    "Just Organic Shakers": 1,
+    "Slap House Delight by Futuretone": 1,
+    "Iconic Future Bass": 5,
+    "Old School Techstep": 2,
+    "Organic Disco By Basement Freaks": 2,
+    "OB-6 Bass Soundscapes": 3,
+    "Organic Techno Vibrations by Futuretone": 5,
+    "Illusion – Melodic Techno": 2,
+    "Ilkay Sencan’s Secret LAB Vol.1": 1,
+    "Orgasmic Glitch Hop 2 – Mustard Tiger Edition": 2,
+    "Odyssey Synthwave": 3,
+    "Organic Keys": 3,
+    "UKG Volume 1 by Blackwarp": 1,
+    "UWU Gamer Girl Vocals": 1,
+    "Gracie Van Brunt presents Chimera": 1,
+    "G-House Grooves Vol 1": 1,
+    "Dreamy House Vol. 1": 1,
+    "Slice of Infinity – Techno Percussion and FX": 1,
+    "Afterhours Deep House": 1,
     "Techno Starter Pack": 1,
-    "Deep India": 1,
-    "Deep Sea Dubstep by Screamarts": 1,
-    "Tribal & African Percussion": 1,
+    "Tasty Tech House": 1,
+    "Afro House Horizons": 1,
+    "Mirrors – Dark Ambient & Cinematic": 1,
+    "Nemesis – War of the Gods": 1,
+    "Grinding Bass House": 1,
     "Fractals – Heavy Glitch Breaks": 1,
-    "Thorns – Moody Trap Vibes": 1,
-    "Transmission – Nu Disco Sounds": 3,
-    "Alien Transmissions – Festival Space Bass": 2,
-    "Antidote – Mainstream Trap": 2,
-    "Afterhours Deep House": 2,
-    "Alexandra Vocal Sessions": 1,
-    "Tarantino Bass by Basement Freaks": 1,
-    "Tectonic Trap": 1,
-    "Airwave – Radio Pop": 1,
-    "Ambient Atmospheres & Textures By AK": 1,
-    "Ambient Field Recordings by AK": 1,
-    "LoFi Afternoons": 1,
-    "Vocal Atmospheres Bundle": 1,
-    "Wicked Drum Hits": 1,
-    "Kappadokia by Basement Freaks": 1,
-    "Tech Blaster": 1,
-    "Acoustic Indie Rhythms": 1,
-    "Trojan Empire by Basement Freaks": 1,
-    "Tech House Hype": 1,
-    "Wicked Drum Hits 2": 1,
-    "Warping Psy Trance Vol 1": 1,
-    "Afro House Horizons": 1
+    "Rezonance – Melodic Techno": 1,
+    "Innovative Hip Hop & Trap": 3,
+    "Insomnia Hip Hop & Trap Loop Kit": 2,
+    "1 GB of Free Samples From Black Octopus Sound": 2,
+    "1GB of Free Samples From Black Octopus Sound": 2,
+    "Indie House Sounds": 1,
+    "Iconic – Chart Topping Trap": 1,
+    "Organic Elements 2": 1,
+    "Batteria Campeon by Basement Freaks": 1,
+    "World Bass Moombahton by Basement Freaks": 1,
+    "Zodiac – Downtempo & Electronica": 2,
+    "La Sirena – Dreamy Reggaeton": 1,
+    "Linguistics by None Like Joshua": 1,
+    "Lofi Heartbeats": 1,
+    "Lucid Dreams – Lofi & Chill": 1,
+    "Foley Chillstep by Imaginate Sound": 1,
+    "Dusk – Future Garage & Chillstep": 1,
+    "Future Glow – Future Pop Vocals": 1,
+    "Ambient Jungle Volume 2 by Blackwarp": 1,
+    "Aftershock Tech House by Blackwarp": 1,
+    "Sweetshop Bass – Dubstep Presets for Serum 2": 1,
+    "Nightcall – Festival Deep House for Serum 2": 1,
+    "3SIDEZ – EDM Bars and Shots Vol.1": 1,
+    "Ear Candy FX Toolkit": 2,
+    "EVeryman Vocal Shouts and Phrases Vol 1": 1,
+    "Emotive Liquid DNB for Serum 2 by Imaginate": 2,
+    "Latina House Vocals": 1,
+    "Emotional 2-Step & Garage": 1,
+    "Endgame – Jump-Up DnB": 1,
+    "Euphorbia for Thorn by Protoculture": 1,
+    "Neon Bass by Futuretone": 1
    }
   }
  ]
