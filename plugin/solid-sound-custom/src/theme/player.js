@@ -234,7 +234,7 @@ var Bar={el:null,wave:null,
       '<div class="ssp-meta"><a class="ssp-title" href="#"></a><span class="ssp-author"></span></div>'+
       '<span class="ssp-like-slot"></span>'+
       '<div class="ssp-wv"><span class="ssp-cur">0:00</span><div class="ssp-wave"></div><span class="ssp-dur">0:00</span></div>'+
-      '<div class="ssp-ctrl"><button type="button" class="ssp-b ssp-prev" aria-label="Previous">'+ICON.prev+'</button><button type="button" class="ssp-b ssp-play" aria-label="Play">'+ICON.play+ICON.pause+'</button><button type="button" class="ssp-b ssp-next" aria-label="Next">'+ICON.next+'</button></div>'+
+      '<div class="ssp-ctrl"><a class="ssp-b ssp-info" href="#" aria-label="Product page" title="Product page" hidden>i</a><button type="button" class="ssp-b ssp-prev" aria-label="Previous">'+ICON.prev+'</button><button type="button" class="ssp-b ssp-play" aria-label="Play">'+ICON.play+ICON.pause+'</button><button type="button" class="ssp-b ssp-next" aria-label="Next">'+ICON.next+'</button></div>'+
       '<div class="ssp-vol"><button type="button" class="ssp-b ssp-mute" aria-label="Mute">'+ICON.vol+ICON.mute+'</button><input type="range" min="0" max="1" step="0.01" aria-label="Volume"></div>'+
       '<div class="ssp-q"><button type="button" class="ssp-b ssp-qbtn" aria-label="Queue" aria-expanded="false">'+ICON.queue+'<b class="ssp-qn">0</b></button><div class="ssp-ql" hidden><div class="ssp-qh">Up next</div><ol></ol></div></div>'+
       '<button type="button" class="ssp-b ssp-close" aria-label="Close player">'+ICON.close+'</button>';
@@ -262,6 +262,8 @@ var Bar={el:null,wave:null,
     if(!this.el||!P.cur)return;var t=P.cur,b=this.el;
     var img=b.querySelector('.ssp-cover img');if(t.i){img.src=t.i;img.style.visibility=''}else{img.removeAttribute('src');img.style.visibility='hidden'}
     var cv=b.querySelector('.ssp-cover');if(t.u){cv.href=t.u;cv.removeAttribute('aria-disabled');cv.setAttribute('aria-label','Open '+(t.t||'the product')+' page')}else{cv.removeAttribute('href');cv.setAttribute('aria-disabled','true')}
+    /* 24.12 owner: «i» → the page of the product that is playing (same link as the cover); hidden when the track has no page */
+    var inf=b.querySelector('.ssp-info');if(inf){if(t.u&&t.u!=='#'&&t.u.split('#')[0]!==location.href.split('#')[0]){inf.href=t.u;inf.hidden=false;inf.setAttribute('aria-label',(t.t||'Product')+' — product page')}else{inf.hidden=true}}
     var ti=b.querySelector('.ssp-title');ti.textContent=t.t;ti.href=t.u||'#';ti.title=t.t;
     b.querySelector('.ssp-author').textContent=t.a||'';
     var slot=b.querySelector('.ssp-like-slot');slot.innerHTML='';if(t.pid&&RT.p[t.pid])slot.appendChild(likeBtn(t.pid));
