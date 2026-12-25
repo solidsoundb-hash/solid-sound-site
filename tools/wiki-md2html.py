@@ -100,6 +100,7 @@ def step_text(t):  # шаг одной строкой: вся секция бе�
         if b.endswith(':') and (nxt.startswith('|') or not nxt):
             b = re.sub(r'(?:^|(?<=[.!?] ))[^.!?]*:$', '', b).strip()
             if not b: continue
+        b = re.sub(r'^\*\*[^*]+[.!]\*\*\s*', '', b)  # подзаголовок-абзац «**Start with…**» в шаг не берём
         out.append(plain(re.sub(r'(?m)^(?:[-*]|\d+\.) ', '', b)))
     t = ' '.join(out)
     if len(t) > 320:
