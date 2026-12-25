@@ -48,7 +48,7 @@ jobs:
             git fetch -q origin main && git reset -q --hard origin/main
             mkdir -p reports/tester docs/bugs; cp -r $T/round reports/tester/ 2>/dev/null || true; cp -r $T/bugs/. docs/bugs/ 2>/dev/null || true; [ -f $T/fuse.txt ] && cp $T/fuse.txt reports/tester/fuse.txt
             if [ -s $T/sync.txt ]; then python3 -c "import sys;p='docs/SYNC.md';s=open(p).read();k='## Сделано\n';i=s.index(k)+len(k);open(p,'w').write(s[:i]+open(sys.argv[1]).read()+s[i:])" $T/sync.txt; fi
-            git add reports/tester/round docs/bugs docs/SYNC.md reports/tester/fuse.txt 2>/dev/null || true
+            for f in reports/tester/round docs/bugs docs/SYNC.md reports/tester/fuse.txt; do [ -e "$f" ] && git add "$f"; done; true   # one missing path must not stop the others
             git diff --cached --quiet && { echo "nothing to save"; exit 0; }
             git commit -qm "tester round $(date -u +%FT%H:%MZ)" && git push -q origin HEAD:main && { echo saved; exit 0; }
             sleep $((i*7))
