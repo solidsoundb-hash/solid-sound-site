@@ -453,13 +453,14 @@ document.addEventListener('change',function(e){ var r=e.target; if(r.type!=='num
      the Store API answers with the real cart; only then the card shows «In cart» and the badge the real count.
      The real cart is synced into the app when it opens, after «back» (bfcache) and after site navigation:
      no cart cookie = empty (no request); same cart hash as the last check = saved ids (no request); otherwise one Store API read. */
-  var S='https://solid-sound.net', nonce=null, adding=false;
+  var S='https://solid-sound.net', nonce=null, adding=false; try{ nonce=sessionStorage.getItem('ss_sn')||null; }catch(e){}
+  function keepN(n){ if(n){ nonce=n; try{ sessionStorage.setItem('ss_sn',n); }catch(e){} } }
   function ids(j){ var m={}; (j&&j.items||[]).forEach(function(it){ if(it&&it.id) m[String(it.id)]=true; if(it&&it.parent) m[String(it.parent)]=true; }); return m; }
   function hash(){ var m=document.cookie.match(/(?:^|;\s*)woocommerce_cart_hash=([^;]*)/); return m?m[1]:''; }
-  function save(j){ try{ var n=j.items_count||0; localStorage.setItem('ss_cart_n',String(n)); localStorage.setItem('ss_cart_h',hash()); sessionStorage.setItem('ss_cart_ids',JSON.stringify({h:hash(),m:ids(j),n:n})); if(window.ssCartPaint) ssCartPaint(n); }catch(e){} }
+  function save(j){ if(window.ssCartKnown) ssCartKnown(j); try{ var n=j.items_count||0; localStorage.setItem('ss_cart_n',String(n)); localStorage.setItem('ss_cart_h',hash()); sessionStorage.setItem('ss_cart_ids',JSON.stringify({h:hash(),m:ids(j),n:n})); if(window.ssCartPaint) ssCartPaint(n); }catch(e){} }
   function apply(m,n){ if(window.ssCartSync) window.ssCartSync(m,n); }
-  function getNonce(){ return fetch(S+'/wp-json/wc/store/v1/cart',{credentials:'include',cache:'no-store',headers:{'Accept':'application/json'}}).then(function(r){ nonce=r.headers.get('Nonce')||r.headers.get('X-WC-Store-API-Nonce')||nonce; return r.json(); }); }
-  function addItem(pid){ return fetch(S+'/wp-json/wc/store/v1/cart/add-item',{method:'POST',credentials:'include',cache:'no-store',headers:{'Content-Type':'application/json','Accept':'application/json','Nonce':nonce||''},body:JSON.stringify({id:+pid,quantity:1})}).then(function(r){ var nn=r.headers.get('Nonce'); if(nn) nonce=nn; return r.json(); }); }
+  function getNonce(){ return fetch(S+'/wp-json/wc/store/v1/cart',{credentials:'include',cache:'no-store',headers:{'Accept':'application/json'}}).then(function(r){ keepN(r.headers.get('Nonce')||r.headers.get('X-WC-Store-API-Nonce')); return r.json(); }); }
+  function addItem(pid){ return fetch(S+'/wp-json/wc/store/v1/cart/add-item',{method:'POST',credentials:'include',cache:'no-store',headers:{'Content-Type':'application/json','Accept':'application/json','Nonce':nonce||''},body:JSON.stringify({id:+pid,quantity:1})}).then(function(r){ keepN(r.headers.get('Nonce')); return r.json(); }); }
   function inCartAlready(j,pid){ return !!(j&&j.items&&j.items.some(function(it){ return String(it.id)===String(pid); })); }
   /* 25.12 (tester: a second «Add to cart» while the first was still running was silently dropped) adds go one after another in a queue */
   var Q=Promise.resolve();

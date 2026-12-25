@@ -16,4 +16,6 @@ add_action( 'wp_head', function () {
 	/* 25.12 (owner: «когда обновляешь страницу — перекидывает вниз») on a RELOAD without #anchor the page opens at the top:
 	   the browser no longer restores the old scroll position there. Back/forward keeps its position; links with #anchor still jump. Off: ss_reload_top_off = 1 */
 	if ( ! get_option( 'ss_reload_top_off' ) ) echo '<script id="ss-reload-top">(function(){try{var n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(!n||n.type!=="reload"||location.hash||!("scrollRestoration" in history))return;history.scrollRestoration="manual";var t=function(){window.scrollTo(0,0)};t();window.addEventListener("DOMContentLoaded",t);window.addEventListener("load",function(){t();setTimeout(function(){history.scrollRestoration="auto"},0)})}catch(e){}})();</script>' . "\n";
+	/* 25.12 (owner: the cart badge ran into the orange sign-in button) the count sits inside the cart button, with a gap before sign-in */
+	echo '<style id="ss-cart-badge">#ssg .g-r-cart{margin-right:6px}#ssg .g-r-cart .g-cnt{top:3px!important;right:5px!important}#ss-app .ss-mh-cart{margin-right:6px!important}#ss-app .ss-mh-cart .ss-mh-n{top:2px!important;right:2px!important}</style>' . "\n";
 }, 1 );
