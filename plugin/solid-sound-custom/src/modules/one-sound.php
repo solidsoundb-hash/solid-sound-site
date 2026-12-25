@@ -13,4 +13,7 @@ add_action( 'wp_head', function () {
 		. 'function claim(m){if(!m||m.muted)return;if(L.indexOf(m)<0)L.push(m);for(var i=0;i<L.length;i++){var x=L[i];if(x!==m&&!x.paused){try{x.pause()}catch(e){}}}}'
 		. 'P.play=function(){claim(this);return op.apply(this,arguments)};'
 		. 'document.addEventListener("play",function(e){claim(e.target)},true);})();</script>' . "\n";
+	/* 25.12 (owner: «когда обновляешь страницу — перекидывает вниз») on a RELOAD without #anchor the page opens at the top:
+	   the browser no longer restores the old scroll position there. Back/forward keeps its position; links with #anchor still jump. Off: ss_reload_top_off = 1 */
+	if ( ! get_option( 'ss_reload_top_off' ) ) echo '<script id="ss-reload-top">(function(){try{var n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(!n||n.type!=="reload"||location.hash||!("scrollRestoration" in history))return;history.scrollRestoration="manual";var t=function(){window.scrollTo(0,0)};t();window.addEventListener("DOMContentLoaded",t);window.addEventListener("load",function(){t();setTimeout(function(){history.scrollRestoration="auto"},0)})}catch(e){}})();</script>' . "\n";
 }, 1 );
