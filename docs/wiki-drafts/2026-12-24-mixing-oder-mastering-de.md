@@ -8,7 +8,7 @@ Description (≤155): Mixing oder Mastering? Der Unterschied einfach erklärt: w
 Цены студии — с /de/services-prices/ (проверено 24.12): Mixing ab 69 €, Mastering ab 35 €, Mix+Master ab 99 €; в каждый пакет сведения входит Stereo Mastering Pro. Только «ab» — цены меняет автоцена.
 Ссылки проверены 24.12 (200): /de/services-prices/, /de/studio-calculator/, /de/free-demo-feedback/, EN 2665 /en/wiki/how-loud-should-techno-master-be/.
 Ссылку на /de/wiki-de/was-kostet-mastering/ ставить только после публикации той статьи (сейчас её нет — в тексте пометка [link после публикации]).
-Чисел с [check] мало: −6 dBFS и 24-bit — стандартные советы, как в EN 2718.
+SEO 25.12: −6 dBFS и 24 бита — наши требования к файлам (как в EN 2718 и на /services-prices/: WAV 24-bit), не рыночная цифра — оставлены без [check].
 -->
 
 # Mixing oder Mastering? Was dein Track wirklich braucht
