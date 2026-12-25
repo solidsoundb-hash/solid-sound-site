@@ -147,37 +147,37 @@ return array(
   'id' => null
  ),
  'home-app' => array(
-  'f' => 'home-app.af70756a43.js',
+  'f' => 'home-app.dff9321cfa.js',
   't' => 'js',
   'id' => null
  ),
  'home-app-de' => array(
-  'f' => 'home-app-de.693dbc66fa.js',
+  'f' => 'home-app-de.2d53ed66fa.js',
   't' => 'js',
   'id' => null
  ),
  'home-app-es' => array(
-  'f' => 'home-app-es.ac8a24a3bf.js',
+  'f' => 'home-app-es.218cbb2205.js',
   't' => 'js',
   'id' => null
  ),
  'home-app-fr' => array(
-  'f' => 'home-app-fr.77115bc59a.js',
+  'f' => 'home-app-fr.cfbfe9ac62.js',
   't' => 'js',
   'id' => null
  ),
  'home-app-it' => array(
-  'f' => 'home-app-it.31b5ed57ff.js',
+  'f' => 'home-app-it.852d266e6c.js',
   't' => 'js',
   'id' => null
  ),
  'home-app-pt' => array(
-  'f' => 'home-app-pt.15ee20f858.js',
+  'f' => 'home-app-pt.ded0cfdd2b.js',
   't' => 'js',
   'id' => null
  ),
  'home-app-ua' => array(
-  'f' => 'home-app-ua.be9c98d8d9.js',
+  'f' => 'home-app-ua.dbee6ab713.js',
   't' => 'js',
   'id' => null
  ),
@@ -217,7 +217,7 @@ return array(
   'id' => null
  ),
  'home-js' => array(
-  'f' => 'home-js.3f223e88d8.js',
+  'f' => 'home-js.fc6624dc7a.js',
   't' => 'js',
   'id' => null
  ),
