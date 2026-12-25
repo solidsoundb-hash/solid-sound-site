@@ -88,7 +88,7 @@ Lauter klingt für ein paar Sekunden immer „besser“, also trau dem nicht. La
 
 Wie lauter Techno trotzdem punchy bleibt, siehst du in fertigen Projekten: Im [Intricate-Template](https://solid-sound.net/product/intricate/) oder im [Kratos-Template](https://solid-sound.net/product/kratos/) für Ableton sind Kick, Bassbereich und Summenbearbeitung offen einsehbar.
 
-Du hörst nicht, was deine Lautheit bremst? Schick deinen Track zum [kostenlosen Demo-Feedback](https://solid-sound.net/de/free-demo-feedback/). Oder lass es machen: Mastering bei Solid Sound startet ab 35 €, alle Preise auf [Leistungen und Preise](https://solid-sound.net/de/services-prices/), deinen Preis im [Studio-Rechner](https://solid-sound.net/de/studio-calculator/?s=mastering). Ob dein Track zuerst ein Mixing braucht, erklärt [Mixing oder Mastering?](https://solid-sound.net/de/wiki-de/mixing-oder-mastering/) [link после публикации].
+Du hörst nicht, was deine Lautheit bremst? Schick deinen Track zum [kostenlosen Demo-Feedback](https://solid-sound.net/de/free-demo-feedback/). Oder lass es machen: Mastering bei Solid Sound startet ab 35 €, alle Preise auf [Leistungen und Preise](https://solid-sound.net/de/services-prices/), deinen Preis im [Studio-Rechner](https://solid-sound.net/de/studio-calculator/?s=mastering). Ob dein Track zuerst ein Mixing braucht, erklärt [Mixing oder Mastering?](https://solid-sound.net/de/wiki-de/mixing-oder-mastering/).
 
 ## Häufige Fragen
 

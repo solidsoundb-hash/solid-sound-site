@@ -1,0 +1,134 @@
+<style>
+.ssa{max-width:820px;margin:0 auto;padding:24px 16px 56px;font-size:17.5px;line-height:1.75;color:#e6e2dc}
+.ssa h1{font-size:clamp(30px,4.4vw,44px);line-height:1.15;margin:8px 0 14px;color:#fff}
+.ssa h2{font-size:clamp(24px,3vw,31px);line-height:1.25;margin:52px 0 14px;color:#fff;scroll-margin-top:90px}
+.ssa h3{font-size:20px;margin:30px 0 8px;color:#fff}
+.ssa p,.ssa ul,.ssa ol{margin:0 0 18px}
+.ssa a{color:#e09900;text-decoration:underline;text-underline-offset:3px}
+.ssa a:hover{color:#f5ad12}
+.ssa strong{color:#fff}
+.ssa .kick{display:inline-block;padding:4px 12px;border:1px solid rgba(224,153,0,.5);border-radius:999px;color:#e09900;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.ssa .lead{font-size:19.5px;color:#cfcac4}
+.ssa figure{margin:28px 0}
+.ssa figure img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.08)}
+.ssa figcaption{margin-top:8px;font-size:14px;color:#9b9690;text-align:center}
+.ssa .box{padding:18px 22px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);margin:26px 0}
+.ssa .box.or{background:rgba(224,153,0,.08);border-color:rgba(224,153,0,.4)}
+.ssa .box h3{margin-top:0}
+.ssa .box ul,.ssa .box ol{margin-bottom:0}
+.ssa .toc ol{margin:0;padding-left:22px}
+.ssa .toc li{margin:3px 0}
+.ssa .check{list-style:none;padding:0}
+.ssa .check li{position:relative;padding:10px 12px 10px 44px;margin:8px 0;border-radius:10px;background:rgba(255,255,255,.04)}
+.ssa .check li:before{content:"\2713";position:absolute;left:14px;top:9px;width:20px;height:20px;border-radius:5px;background:#e09900;color:#111;font-weight:800;font-size:14px;line-height:20px;text-align:center}
+.ssa .fix{width:100%;border-collapse:collapse;margin:8px 0 22px;font-size:15.5px;line-height:1.5}
+.ssa .fix th,.ssa .fix td{color:#e6e2dc;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.09);text-align:left;vertical-align:top}
+.ssa .fix th{color:#fff !important;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.ssa .fix td:first-child{color:#fff !important;font-weight:700}
+.ssa .cta{padding:18px 22px;border-radius:14px;background:#1c1a18;border:1px solid rgba(224,153,0,.4);margin:26px 0}
+.ssa .cta b{display:block;color:#fff;margin-bottom:6px}
+.ssa .cta a{display:inline-block;margin-top:10px;padding:10px 18px;border-radius:10px;background:#e09900;color:#111;font-weight:700;text-decoration:none}
+.ssa details{border:1px solid rgba(255,255,255,.09);border-radius:12px;background:#1c1a18;margin:10px 0}
+.ssa summary{cursor:pointer;padding:14px 18px;font-weight:700;color:#fff}
+.ssa details p{padding:0 18px 4px;color:#cfcac4}
+.ssa .src{font-size:13.5px;color:#9b9690}
+.ssa code{background:rgba(255,255,255,.07);padding:1px 6px;border-radius:6px;font-size:.92em}
+.ssa pre{white-space:pre-wrap;background:#1c1a18;border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:16px 18px;font-size:15px;line-height:1.6;color:#e6e2dc}
+@media(max-width:700px){.ssa{font-size:16.5px}.ssa .fix{font-size:14.5px}.ssa .fix th,.ssa .fix td{padding:8px 6px}}
+</style>
+<article class="ssa">
+<span class="kick">Solid Wiki · Mastering</span>
+<h1>Wie laut Techno mastern? LUFS für Streaming und Club</h1>
+<div class="box or"><b>Kurze Antwort:</b> Für Streaming peilst du etwa −14 LUFS integriert an; Spotify und YouTube regeln lautere Tracks ohnehin auf diesen Wert herunter. Für Club und DJ-Sets liegen Techno-Master meist bei −9 bis −6 LUFS integriert. Der True Peak bleibt bei −1 dBTP oder darunter.</div>
+<p>„Wie laut ist 0 dB?“, „Wie mache ich meine Tracks lauter?“, „Ist ein Kompressor auf der Summe falsch?“ Diese Fragen hören unsere Mastering-Engineers jede Woche. Hier sind die Antworten – mit Werten, die du direkt übernehmen kannst.</p>
+<h2>Lautheitsziele: Streaming oder Club</h2>
+<table class="fix">
+<thead>
+<tr>
+<th>Wo</th>
+<th>Integrierte Lautheit</th>
+<th>True Peak</th>
+<th>Was passiert</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spotify</td>
+<td>−14 LUFS (Standard)</td>
+<td>−1 dBTP</td>
+<td>Lautere Tracks werden leiser gedreht</td>
+</tr>
+<tr>
+<td>YouTube</td>
+<td>ca. −14 LUFS</td>
+<td>−1 dBTP</td>
+<td>Lautere Tracks werden leiser gedreht</td>
+</tr>
+<tr>
+<td>Apple Music</td>
+<td>ca. −16 LUFS (Sound Check)</td>
+<td>−1 dBTP</td>
+<td>Normalisiert, wenn Sound Check an ist</td>
+</tr>
+<tr>
+<td>Club, DJ-Sets, Beatport</td>
+<td>−9 bis −6 LUFS</td>
+<td>−1 dBTP</td>
+<td>Keine Normalisierung: lauter spielt lauter</td>
+</tr>
+</tbody>
+</table>
+<p>0 dBFS ist die digitale Obergrenze, kein Ziel: Darüber geht nichts. LUFS misst, wie laut sich ein Track über die Zeit <em>anfühlt</em> – genau das interessiert Streaming-Dienste und deine Ohren.</p>
+<h2>Messen und ein Ziel wählen</h2>
+<h3>Schritt 1: Erst messen, dann anfassen</h3>
+<p>Setz ein Lautheitsmessgerät als letztes Plugin auf die Summe. Der kostenlose Youlean Loudness Meter läuft in jeder DAW, auch in Ableton. Spiel den ganzen Track oder zumindest den lautesten Drop ab und lies drei Werte ab:</p>
+<ul>
+<li><strong>Integrated LUFS</strong> – der ganze Track;</li>
+<li><strong>Short-term LUFS</strong> – die lautesten 3 Sekunden, also der Drop;</li>
+<li><strong>True Peak</strong> in dBTP.</li>
+</ul>
+<h3>Schritt 2: Ein Ziel, eine Version</h3>
+<p>Entscheide, wo der Track hauptsächlich laufen wird. Nur Spotify? Dann reichen etwa −14 bis −10 LUFS, denn lauter wird nur leiser gedreht. DJ-Promos und Beatport? Etwa −9 bis −6 LUFS. Viele Techno-Labels liefern einen lauten Club-Master und lassen die Streaming-Dienste herunterregeln. Das passt, solange der Master auch laut noch offen klingt.</p>
+<h2>Lauter werden, ohne die Kick zu zerdrücken</h2>
+<h3>Schritt 3: Headroom im Mix lassen</h3>
+<p>Lautheit beginnt im Mix, nicht am Limiter. Wenn die Summe schon 0 dB trifft, bringt jeder weitere Schritt Verzerrung. Zieh den Mix herunter, bis die Spitzen deutlich unter der Grenze liegen, und prüf zuerst Kick und Bass: Sie fressen die meiste Energie.</p>
+<ul>
+<li>Spitzen auf der Summe bei −6 bis −3 dBFS;</li>
+<li>kein Limiter beim Mischen;</li>
+<li>Kick und Bass unter ca. 120 Hz in Mono.</li>
+</ul>
+<h3>Schritt 4: Sanft mit Bus-Kompression verkleben</h3>
+<p>Ist ein Kompressor auf der Summe falsch? Nein, wenn er sanft arbeitet. Ein langsamer, leichter Kompressor hält den Track zusammen und entlastet den Limiter. Siehst du mehr als 2–3 dB Gain Reduction, reparier lieber den Mix.</p>
+<ul>
+<li>Glue Compressor oder Compressor: Ratio 2:1;</li>
+<li>Attack 10–30 ms (lässt die Kick durch);</li>
+<li>Release auf Auto oder 100–300 ms;</li>
+<li>1–2 dB Gain Reduction.</li>
+</ul>
+<h3>Schritt 5: Auf das Ziel limitieren</h3>
+<p>Der Limiter kommt ans Ende, direkt vor das Messgerät. Stell die Ceiling ein und erhöhe den Input, bis die integrierte Lautheit dein Ziel erreicht. Hör auf die Kick: Wird ihr Punch kleiner, bist du zu weit gegangen.</p>
+<ul>
+<li>Ceiling −1 dB, True-Peak-Modus an, wenn dein Limiter ihn hat;</li>
+<li>bis ca. 3–4 dB Gain Reduction auf den lautesten Schlägen;</li>
+<li>Lookahead an für saubere Transienten.</li>
+</ul>
+<p>Du kommst nicht auf −7 LUFS, ohne dass die Kick platt wird? Dann ist der Mix für diesen Pegel noch nicht bereit. Zurück zu Schritt 3: Ein aufgeräumter Bassbereich bringt oft 2–3 dB saubere Lautheit.</p>
+<p>Zum Vergleichen: Im <a href="/de/free/?utm_source=wiki&amp;utm_medium=article&amp;utm_campaign=wie-laut-techno-mastern&amp;utm_content=inline">kostenlosen Producer-Pack</a> steckt ein Techno-Projekt mit Messgerät, Bus-Kompressor und Limiter auf der Summe. Öffne es und vergleiche die Einstellungen mit deinem Track.</p>
+<h2>Vergleichen und typische Fehler</h2>
+<h3>Schritt 6: Bei gleicher Lautstärke vergleichen</h3>
+<p>Lauter klingt für ein paar Sekunden immer „besser“, also trau dem nicht. Lade einen veröffentlichten Techno-Track, den du magst, dreh den lauteren leiser, bis beide den gleichen LUFS-Wert zeigen, und vergleiche dann Punch, Bass und Breite. Genau das hört später jemand auf Spotify. Hör auf Monitoren, Kopfhörern und dem Handy.</p>
+<p><strong>3 typische Fehler:</strong></p>
+<ol>
+<li><strong>−5 LUFS mit einem unfertigen Mix jagen.</strong> Der Limiter macht die Kick platt, und der Track klingt kleiner statt größer.</li>
+<li><strong>Lautheit am Peak-Meter beurteilen.</strong> Spitzen sagen nichts darüber, wie laut sich ein Track anfühlt. Lies LUFS.</li>
+<li><strong>True Peak ignorieren.</strong> Ein Master bei 0 dB kann nach der Umwandlung in MP3 oder AAC clippen. Halte −1 dBTP.</li>
+</ol>
+<p>Wie lauter Techno trotzdem punchy bleibt, siehst du in fertigen Projekten: Im <a href="/product/intricate/?utm_source=wiki&amp;utm_medium=article&amp;utm_campaign=wie-laut-techno-mastern&amp;utm_content=inline">Intricate-Template</a> oder im <a href="/product/kratos/?utm_source=wiki&amp;utm_medium=article&amp;utm_campaign=wie-laut-techno-mastern&amp;utm_content=inline">Kratos-Template</a> für Ableton sind Kick, Bassbereich und Summenbearbeitung offen einsehbar.</p>
+<p>Du hörst nicht, was deine Lautheit bremst? Schick deinen Track zum <a href="/de/free-demo-feedback/?utm_source=wiki&amp;utm_medium=article&amp;utm_campaign=wie-laut-techno-mastern&amp;utm_content=inline">kostenlosen Demo-Feedback</a>. Oder lass es machen: Mastering bei Solid Sound startet ab 35 €, alle Preise auf <a href="/de/services-prices/?utm_source=wiki&amp;utm_medium=article&amp;utm_campaign=wie-laut-techno-mastern&amp;utm_content=inline">Leistungen und Preise</a>, deinen Preis im <a href="/de/studio-calculator/?s=mastering&amp;utm_source=wiki&amp;utm_medium=article&amp;utm_campaign=wie-laut-techno-mastern&amp;utm_content=inline">Studio-Rechner</a>. Ob dein Track zuerst ein Mixing braucht, erklärt <a href="/de/wiki-de/mixing-oder-mastering/">Mixing oder Mastering?</a>.</p>
+<h2 id="faq">Häufige Fragen</h2>
+<details><summary>Auf wie viel LUFS sollte ich Techno mastern?</summary><p>Etwa −14 LUFS integriert, wenn der Track vor allem gestreamt wird, und etwa −9 bis −6 LUFS für Club und DJ-Sets. Den True Peak hältst du bei −1 dBTP oder darunter. Viele Labels liefern einen lauten Club-Master und überlassen das Herunterregeln den Streaming-Diensten. Wichtig ist nur, dass der Master auch laut noch offen klingt.</p></details>
+<details><summary>Ist −14 LUFS zu leise für Techno?</summary><p>Auf Spotify und YouTube nicht: Lautere Master werden dort ohnehin auf etwa −14 LUFS heruntergeregelt. In einem DJ-Set ohne Normalisierung klingt der Track aber leiser als andere Tracks. Deshalb sind Club-Master meist lauter, solange die Kick dabei ihren Punch behält. Entscheide also zuerst, wo dein Track hauptsächlich laufen wird.</p></details>
+<details><summary>Was ist der Unterschied zwischen dB und LUFS?</summary><p>dBFS zeigt den Spitzenpegel des Signals, mit 0 dBFS als digitaler Obergrenze. LUFS misst die wahrgenommene Lautheit über die Zeit. Diesen Wert nutzen Streaming-Plattformen für die Normalisierung. Zwei Tracks mit gleichem Peak können also sehr unterschiedlich laut klingen. Für dein Lautheitsziel zählt deshalb immer der LUFS-Wert, nicht der Peak.</p></details>
+<details><summary>Sollte ich einen Kompressor auf der Summe nutzen?</summary><p>Sanfte Kompression ist in Ordnung: Ratio etwa 2:1, langsame Attack, 1–2 dB Gain Reduction. Brauchst du mehr, reparier zuerst den Mix. Starke Summenkompression versteckt Balance-Probleme und nimmt dem Limiter im Mastering den Platz, den er für saubere Lautheit braucht. Achte beim Einstellen vor allem auf die Kick.</p></details>
+<p class="src">Quellen: <a href="https://support.spotify.com/artists/article/loudness-normalization/" rel="nofollow noopener">Spotify for Artists: Lautheitsnormalisierung</a> · <a href="https://productionadvice.co.uk/stats-for-nerds/" rel="nofollow noopener">Production Advice: YouTube „Stats for nerds“</a> · <a href="https://www.production-expert.com/production-expert-1/apple-choose-16lufs-loudness-level-for-apple-music-heres-why" rel="nofollow noopener">Production Expert: Apple Music −16 LUFS</a> · <a href="https://www.izotope.com/en/learn/dance-electronic-analysis" rel="nofollow noopener">iZotope: LUFS-Analyse von Dance-Tracks</a> (alle auf Englisch)</p>
+</article><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Wie laut Techno mastern? LUFS für Streaming und Club", "author": {"@type": "Organization", "name": "Solid Sound", "url": "https://solid-sound.net/"}, "publisher": {"@type": "Organization", "name": "Solid Sound"}, "inLanguage": "de", "description": "Wie laut sollte ein Techno-Master sein? LUFS-Ziele für Spotify, YouTube und Club, Schritt für Schritt messen und limitieren – ohne die Kick zu zerdrücken.", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "mainEntityOfPage": "https://solid-sound.net/de/wiki-de/wie-laut-techno-mastern/"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Auf wie viel LUFS sollte ich Techno mastern?", "acceptedAnswer": {"@type": "Answer", "text": "Etwa −14 LUFS integriert, wenn der Track vor allem gestreamt wird, und etwa −9 bis −6 LUFS für Club und DJ-Sets. Den True Peak hältst du bei −1 dBTP oder darunter. Viele Labels liefern einen lauten Club-Master und überlassen das Herunterregeln den Streaming-Diensten. Wichtig ist nur, dass der Master auch laut noch offen klingt."}}, {"@type": "Question", "name": "Ist −14 LUFS zu leise für Techno?", "acceptedAnswer": {"@type": "Answer", "text": "Auf Spotify und YouTube nicht: Lautere Master werden dort ohnehin auf etwa −14 LUFS heruntergeregelt. In einem DJ-Set ohne Normalisierung klingt der Track aber leiser als andere Tracks. Deshalb sind Club-Master meist lauter, solange die Kick dabei ihren Punch behält. Entscheide also zuerst, wo dein Track hauptsächlich laufen wird."}}, {"@type": "Question", "name": "Was ist der Unterschied zwischen dB und LUFS?", "acceptedAnswer": {"@type": "Answer", "text": "dBFS zeigt den Spitzenpegel des Signals, mit 0 dBFS als digitaler Obergrenze. LUFS misst die wahrgenommene Lautheit über die Zeit. Diesen Wert nutzen Streaming-Plattformen für die Normalisierung. Zwei Tracks mit gleichem Peak können also sehr unterschiedlich laut klingen. Für dein Lautheitsziel zählt deshalb immer der LUFS-Wert, nicht der Peak."}}, {"@type": "Question", "name": "Sollte ich einen Kompressor auf der Summe nutzen?", "acceptedAnswer": {"@type": "Answer", "text": "Sanfte Kompression ist in Ordnung: Ratio etwa 2:1, langsame Attack, 1–2 dB Gain Reduction. Brauchst du mehr, reparier zuerst den Mix. Starke Summenkompression versteckt Balance-Probleme und nimmt dem Limiter im Mastering den Platz, den er für saubere Lautheit braucht. Achte beim Einstellen vor allem auf die Kick."}}]}, {"@type": "HowTo", "name": "Wie laut Techno mastern? LUFS für Streaming und Club", "step": [{"@type": "HowToStep", "name": "Erst messen, dann anfassen", "text": "Setz ein Lautheitsmessgerät als letztes Plugin auf die Summe. Der kostenlose Youlean Loudness Meter läuft in jeder DAW, auch in Ableton."}, {"@type": "HowToStep", "name": "Ein Ziel, eine Version", "text": "Entscheide, wo der Track hauptsächlich laufen wird. Nur Spotify? Dann reichen etwa −14 bis −10 LUFS, denn lauter wird nur leiser gedreht. DJ-Promos und Beatport? Etwa −9 bis −6 LUFS. Viele Techno-Labels liefern einen lauten Club-Master und lassen die Streaming-Dienste herunterregeln."}, {"@type": "HowToStep", "name": "Headroom im Mix lassen", "text": "Lautheit beginnt im Mix, nicht am Limiter. Wenn die Summe schon 0 dB trifft, bringt jeder weitere Schritt Verzerrung. Zieh den Mix herunter, bis die Spitzen deutlich unter der Grenze liegen, und prüf zuerst Kick und Bass: Sie fressen die meiste Energie."}, {"@type": "HowToStep", "name": "Sanft mit Bus-Kompression verkleben", "text": "Ist ein Kompressor auf der Summe falsch? Nein, wenn er sanft arbeitet. Ein langsamer, leichter Kompressor hält den Track zusammen und entlastet den Limiter. Siehst du mehr als 2–3 dB Gain Reduction, reparier lieber den Mix."}, {"@type": "HowToStep", "name": "Auf das Ziel limitieren", "text": "Der Limiter kommt ans Ende, direkt vor das Messgerät. Stell die Ceiling ein und erhöhe den Input, bis die integrierte Lautheit dein Ziel erreicht. Hör auf die Kick: Wird ihr Punch kleiner, bist du zu weit gegangen. Ceiling −1 dB, True-Peak-Modus an, wenn dein Limiter ihn hat; bis ca."}, {"@type": "HowToStep", "name": "Bei gleicher Lautstärke vergleichen", "text": "Lauter klingt für ein paar Sekunden immer „besser“, also trau dem nicht. Lade einen veröffentlichten Techno-Track, den du magst, dreh den lauteren leiser, bis beide den gleichen LUFS-Wert zeigen, und vergleiche dann Punch, Bass und Breite. Genau das hört später jemand auf Spotify."}]}]}</script>
