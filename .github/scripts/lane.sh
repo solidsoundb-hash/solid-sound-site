@@ -12,9 +12,9 @@
 # Costs no site CPU while waiting (one robots.txt hit per minute).
 # 22.12: the hosting guard (adm.tools, since 19.12) answers 429 to «curl/…», «HeadlessChrome», «python-requests» user agents — always send ours.
 R="$GITHUB_REPOSITORY"; ME="$GITHUB_RUN_ID"
-P='authors-check|optimize|bundle-watch|buy-night|click-all|client-scout|content-bot|content-watch|creator-audit|design-watch|genre-watch|home-look|ig-watch|intel|legal-weekly|main-robot|pain-watch|persona|qa-swarm|question-watch|reels-bot|reviews|seo-weekly|sitebots|speed|stats-daily|support-morning|untranslated|wiki-voice|wiki-questions'
+P='authors-check|optimize|bundle-watch|buy-night|click-all|client-scout|content-bot|content-watch|creator-audit|design-watch|genre-watch|home-look|ig-watch|intel|legal-weekly|main-robot|pain-watch|persona|qa-swarm|question-watch|reels-bot|reviews|seo-weekly|sitebots|speed|stats-daily|support-morning|untranslated|wiki-voice|wiki-questions|tester-night'
 LIGHT='stats-daily|support-morning|daily-digest'
-NIGHT='optimize|seo-weekly|qa-swarm|wiki-voice|main-robot|wiki-questions'
+NIGHT='optimize|seo-weekly|qa-swarm|wiki-voice|main-robot|wiki-questions|tester-night'
 WF=$(basename "${GITHUB_WORKFLOW_REF%%@*}" .yml)
 mine=$(gh api "repos/$R/actions/runs/$ME" --jq .run_started_at)
 step_aside() { echo "$1 — robot steps aside; lane-retry.yml runs it again at night"; gh run cancel "$ME" -R "$R"; sleep 120; exit 1; }

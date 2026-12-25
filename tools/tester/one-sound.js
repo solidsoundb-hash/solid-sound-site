@@ -26,7 +26,7 @@ const S=process.env.FAST?[
  ['G товар: ▶ мини-плеер, ⏸ нижний, ▶ мини-плеер, ⏸ мини-плеер', '/product/kratos/', [['.ssw-btn'],['.ssp-play'],['.ssw-btn'],['.ssw-btn']]],
  ['H главная: ▶ What\'s new / мини-плеер 1, ▶ мини-плеер 2, ▶ мини-плеер 3', '/en/', [['.ssw-btn',0],['.ssw-btn',1],['.ssw-btn',2]]],
 ];
-(async()=>{const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});
+(async()=>{const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required'],...(process.env.PW_CHANNEL?{channel:process.env.PW_CHANNEL}:{})});
  const [w,h,m]=V; const c=await b.newContext({viewport:{width:w,height:h},isMobile:m,hasTouch:m,userAgent:(m?'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0 Safari/537.36')+' SolidSound-robot'});
  await c.addInitScript({content:fs.readFileSync(__dirname+'/one-sound-hook.js','utf8')});
  for(const [name,u,steps] of S){const p=await c.newPage();await p.goto('https://solid-sound.net'+u,{waitUntil:'load',timeout:45000});await p.waitForTimeout(1200);

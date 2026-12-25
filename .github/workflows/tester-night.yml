@@ -1,0 +1,66 @@
+# NIGHT TESTER (25.12.2026, «Задачи» → Тестировщик, after the owner: «Роботы вообще что делают, где их отчёты, у нас куча багов!»).
+# Walks what clients really do, not just «does the page answer»: tools/tester/night.js —
+#  cart from every place + two quick adds + /cart/ vs server vs badge vs «In cart» + remove/reload/back + checkout opens (never pays);
+#  iPhone 390 / A31 412 with the bottom player OPEN (coordinates: wider than screen, gap/overlap player↔bar, page end hidden, cards falling apart);
+#  scrollY stays 0 after load and after reload; then tools/tester/one-sound.js FAST=1 (two sounds at once).
+# Light (~70 page views), at night, one at a time through the site lane. Report: reports/tester/night.md + night-bugs.txt →
+# Daily digest puts «нашли N багов: …» into reports/daily-digest.md and one line into docs/SYNC.md every morning.
+# Manual run: Actions → Night tester → Run workflow (PARTS=cart,look,scroll).
+name: Night tester
+on:
+  workflow_dispatch:
+    inputs:
+      parts: { description: "cart,look,scroll", default: "cart,look,scroll" }
+  schedule:
+    - cron: "17 22 * * *"   # 23:17 Paris; GitHub may start it hours later — lane.sh sends a daytime start to tomorrow night (lane-retry.yml)
+permissions:
+  contents: write
+  actions: write
+concurrency: { group: tester-night, cancel-in-progress: false }
+jobs:
+  night:
+    runs-on: ubuntu-latest
+    env: { PW_CHANNEL: chrome }
+    timeout-minutes: 45
+    steps:
+      - name: Site lane (one robot at a time, only while the site is healthy; night only)
+        if: github.event_name == 'schedule'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh api repos/${{ github.repository }}/contents/.github/scripts/lane.sh -H 'Accept: application/vnd.github.raw' > "$RUNNER_TEMP/lane.sh" && bash "$RUNNER_TEMP/lane.sh"
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i --no-save playwright@1.49.1
+      - name: Cart · phones with player · scroll
+        env: { PARTS: "${{ github.event.inputs.parts || 'cart,look,scroll' }}" }
+        run: |
+          set +e; node tools/tester/night.js reports/tester 2>&1 | grep -v '^\[agent' | tee out.txt; set -e
+          cat reports/tester/night.md >> $GITHUB_STEP_SUMMARY || true
+      - name: One sound (FAST, iPhone) — more than one sound at once = bug
+        continue-on-error: true
+        run: |
+          FAST=1 timeout 600 node tools/tester/one-sound.js ip > sound.txt 2>&1 || true
+          cat sound.txt
+          python3 - <<'PY'
+          import re,io
+          s=open('sound.txt').read(); bad=[]; cur=''
+          for l in s.splitlines():
+              if not l.startswith(' '): cur=l.strip(); continue
+              m=re.search(r'⇒ (\d+) звук',l)
+              if m and int(m.group(1))>1: bad.append(f"{cur}: {l.strip()[:120]}")
+          md=open('reports/tester/night.md').read(); bt=open('reports/tester/night-bugs.txt').read().rstrip('\n').split('\t')
+          if bad:
+              add='\n## ❌ Два звука одновременно (one-sound FAST, iPhone)\n'+'\n'.join('- '+b for b in bad[:5])+'\n'
+              bt[1]=str(int(bt[1])+1); bt[2]=(bt[2]+' ‖ ' if bt[2] else '')+f'два звука одновременно: {bad[0][:90]}'
+          else: add='\n- ✅ «Один звук»: 7 быстрых сценариев на iPhone — никогда больше одного звука.\n' if 'звук' in s else '\n- ⚠️ «Один звук» не прошёл (см. лог запуска).\n'
+          open('reports/tester/night.md','w').write(md+add); open('reports/tester/night-bugs.txt','w').write('\t'.join(bt)+'\n')
+          PY
+      - name: Save report
+        if: always()
+        run: BOT_NAME=night-tester bash .github/save.sh "night tester $(date -u +%FT%TZ)" reports/tester/night.md reports/tester/night-bugs.txt reports/tester/night
+      - name: Site check after the robot (CLAUDE.md «проверяй после себя»)
+        if: always()
+        run: |
+          sleep 90; for u in /en/ /en/all-products/ /product/kratos/ /en/cart/ /en/my-account/ /robots.txt; do echo "$(curl -s -A 'Mozilla/5.0 (compatible; SolidSound-robot)' -o /dev/null -w '%{http_code}' -m 30 https://solid-sound.net$u) $u"; sleep 2; done | tee -a $GITHUB_STEP_SUMMARY

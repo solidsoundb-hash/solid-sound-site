@@ -46,6 +46,12 @@ jobs:
               head -n 8 reports/authors/placements.md | tail -n 5 | grep -v '^$' | head -n 3
               grep '^| \[' reports/authors/placements.md | grep '❌'
             fi
+            # 25.12 («Задачи»): night tester — «нашли N багов: …» with steps, every morning for the owner
+            if [ -f reports/tester/night-bugs.txt ]; then
+              d=$(cut -f1 reports/tester/night-bugs.txt); n=$(cut -f2 reports/tester/night-bugs.txt)
+              age=$(( ( $(date -u +%s) - $(date -u -d "$d" +%s 2>/dev/null || echo 0) ) / 86400 ))
+              if [ "$age" -le 1 ]; then echo; echo "## 🧪 Ночной тестировщик ($d): нашли $n багов"; echo; grep -E '^[0-9]+\. |^- ❌|^## ❌ Два' reports/tester/night.md | head -n 12; echo "Подробно и шаги: reports/tester/night.md"; fi
+            fi
             # 19.12: weekly Optimizer (tools/optimize/optimize.js) — one line while the report is fresh (≤ 8 days)
             if [ -f reports/optimize/digest.txt ]; then
               d=$(cut -c1-10 reports/optimize/digest.txt); age=$(( ( $(date -u +%s) - $(date -u -d "$d" +%s 2>/dev/null || echo 0) ) / 86400 ))
@@ -56,6 +62,12 @@ jobs:
       - name: Save
         run: |
           git config user.name "daily-digest"; git config user.email "actions@users.noreply.github.com"
+          # 25.12: one line into docs/SYNC.md «Сделано» (fresh night-tester result only, once a day)
+          if [ -f reports/tester/night-bugs.txt ]; then d=$(cut -f1 reports/tester/night-bugs.txt); n=$(cut -f2 reports/tester/night-bugs.txt); b=$(cut -f3 reports/tester/night-bugs.txt | cut -c1-600)
+            age=$(( ( $(date -u +%s) - $(date -u -d "$d" +%s 2>/dev/null || echo 0) ) / 86400 ))
+            if [ "$age" -le 1 ] && ! grep -q "Ночной тестировщик $d" docs/SYNC.md; then
+              L="- $(date -u +%d.%m) 🤖 Ночной тестировщик $d: нашли $n багов${b:+: $b}. Шаги — reports/tester/night.md"
+              python3 -c "import sys;p='docs/SYNC.md';s=open(p).read();k='## Сделано\n';i=s.index(k)+len(k);open(p,'w').write(s[:i]+sys.argv[1]+'\n'+s[i:])" "$L"; git add docs/SYNC.md; fi; fi
           git add reports/daily-digest.md
           git diff --cached --quiet && exit 0
           git commit -qm "Daily digest $(date -u +%F)"
