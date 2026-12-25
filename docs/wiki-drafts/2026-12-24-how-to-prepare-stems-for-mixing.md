@@ -101,7 +101,7 @@ Multitracks are every single track of your project exported separately. Stems ar
 Keep effects that define the sound, like distortion on a bass or a filter sweep. Leave out mix processing such as bus compression and master limiting. Export reverb and delay returns as their own stems, or send dry and wet versions of key parts, so the engineer can choose.
 
 **How many stems should I send for mixing?**
-As many as the track needs to be mixed properly. For a techno track, export the tracks of your project and group only parts that are always treated together. Keep the kick, bass and lead vocal on their own stems, and group parts that are always treated together, like a stack of backing vocals.
+As many as the track needs to be mixed properly. For a techno track, export each track of your project as its own file. Keep the kick, bass and lead vocal on their own stems, and group parts that are always treated together, like a stack of backing vocals.
 
 **What sample rate and bit depth should stems be?**
 WAV at 24-bit, at the same sample rate as your project. Don't convert the sample rate before you export and don't normalise the files. A higher sample rate than your project won't improve the sound, and MP3 or other compressed files lose detail the mix needs.

@@ -63,6 +63,7 @@ def conv(t):
 def plain(t):
     t = re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', t)
     t = re.sub(r'\*\*?([^*]+)\*\*?', r'\1', t)
+    t = re.sub(r'`([^`]+)`', r'\1', t)
     return re.sub(r'\s+', ' ', t).strip()
 
 COMMERCIAL = re.compile(r'^/(?:[a-z]{2}/)?(product/|free/|free-demo-feedback/|services-prices/|studio-calculator/|all-products/)')
@@ -90,11 +91,25 @@ short_plain = plain(first)
 
 main_html = conv(rest)
 main_html = main_html.replace('<table>', '<table class="fix">')
-def step_text(t):  # весь шаг одной строкой, до ~320 знаков по границе предложения
-    t = plain(re.sub(r'(?m)^\|.*$', '', re.sub(r'(?m)^[-*] ', '', t)))
-    if len(t) <= 320: return t
-    cut = t[:320]; i = max(cut.rfind('. '), cut.rfind('! '), cut.rfind('? '))
-    return cut[:i+1] if i > 80 else cut.rsplit(' ', 1)[0] + '…'
+def step_text(t):  # шаг одной строкой: вся секция без таблиц, не длиннее ~320 знаков
+    blocks = [b.strip() for b in re.split(r'\n\s*\n', t.strip()) if b.strip()]
+    out = []
+    for i, b in enumerate(blocks):
+        if b.startswith('|'): continue
+        nxt = blocks[i+1] if i+1 < len(blocks) else ''
+        if b.endswith(':') and (nxt.startswith('|') or not nxt):
+            b = re.sub(r'(?:^|(?<=[.!?] ))[^.!?]*:$', '', b).strip()
+            if not b: continue
+        out.append(plain(re.sub(r'(?m)^(?:[-*]|\d+\.) ', '', b)))
+    t = ' '.join(out)
+    if len(t) > 320:
+        cut = t[:320]; i = max(cut.rfind('. '), cut.rfind('! '), cut.rfind('? '))
+        t = cut[:i+1] if i > 80 else cut.rsplit(' ', 1)[0] + '…'
+    while True:  # не заканчивать вопросом или подводкой с двоеточием
+        m = re.search(r'(?<=[.!]) [^.!?]*[?:]$', t)
+        if not m or m.start() < 80: break
+        t = t[:m.start()]
+    return t
 # HowTo steps: H3 that look like steps
 steps = []
 for mm in re.finditer(r'^### ([^\n]+)\n+(.+?)(?=\n#{2,3} |\Z)', rest, re.M | re.S):
