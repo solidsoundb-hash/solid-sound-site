@@ -232,9 +232,9 @@ var Bar={el:null,wave:null,
     b.innerHTML='<div class="ssp-mprog"><i></i></div>'+
       '<a class="ssp-cover" href="#" aria-label="Open the product page"><img alt="" width="52" height="52"></a>'+
       '<div class="ssp-meta"><a class="ssp-title" href="#"></a><span class="ssp-author"></span></div>'+
-      '<span class="ssp-like-slot"></span>'+
+      '<a class="ssp-b ssp-info" href="#" aria-label="Product page" title="Product page" hidden>i</a><span class="ssp-like-slot"></span>'+
       '<div class="ssp-wv"><span class="ssp-cur">0:00</span><div class="ssp-wave"></div><span class="ssp-dur">0:00</span></div>'+
-      '<div class="ssp-ctrl"><a class="ssp-b ssp-info" href="#" aria-label="Product page" title="Product page" hidden>i</a><button type="button" class="ssp-b ssp-prev" aria-label="Previous">'+ICON.prev+'</button><button type="button" class="ssp-b ssp-play" aria-label="Play">'+ICON.play+ICON.pause+'</button><button type="button" class="ssp-b ssp-next" aria-label="Next">'+ICON.next+'</button></div>'+
+      '<div class="ssp-ctrl"><button type="button" class="ssp-b ssp-prev" aria-label="Previous">'+ICON.prev+'</button><button type="button" class="ssp-b ssp-play" aria-label="Play">'+ICON.play+ICON.pause+'</button><button type="button" class="ssp-b ssp-next" aria-label="Next">'+ICON.next+'</button></div>'+
       '<div class="ssp-vol"><button type="button" class="ssp-b ssp-mute" aria-label="Mute">'+ICON.vol+ICON.mute+'</button><input type="range" min="0" max="1" step="0.01" aria-label="Volume"></div>'+
       '<div class="ssp-q"><button type="button" class="ssp-b ssp-qbtn" aria-label="Queue" aria-expanded="false">'+ICON.queue+'<b class="ssp-qn">0</b></button><div class="ssp-ql" hidden><div class="ssp-qh">Up next</div><ol></ol></div></div>'+
       '<button type="button" class="ssp-b ssp-close" aria-label="Close player">'+ICON.close+'</button>';
