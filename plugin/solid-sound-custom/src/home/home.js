@@ -449,22 +449,35 @@ document.addEventListener('change',function(e){ var r=e.target; if(r.type!=='num
    (it used to only change the on-screen state). If "add mixing" is ticked, we send them to the studio calculator to order
    the service (mixing is not a shop product — it is quoted in the calculator). */
 (function(){
+  /* 25.12 (owner: «Корзина должна быть ajax, я добавил продукт, а его нету в корзине»): one add path for the home cards —
+     the Store API answers with the real cart; only then the card shows «In cart» and the badge the real count.
+     The real cart is synced into the app when it opens, after «back» (bfcache) and after site navigation:
+     no cart cookie = empty (no request); same cart hash as the last check = saved ids (no request); otherwise one Store API read. */
   var S='https://solid-sound.net', nonce=null, adding=false;
-  function getNonce(){ return fetch(S+'/wp-json/wc/store/v1/cart',{credentials:'include',headers:{'Accept':'application/json'}}).then(function(r){ nonce=r.headers.get('Nonce')||r.headers.get('X-WC-Store-API-Nonce')||nonce; return r.json(); }); }
-  function badge(j){ try{ if(j&&typeof j.items_count==='number'){ localStorage.setItem('ss_cart_n',String(j.items_count)); if(window.ssCartPaint) ssCartPaint(j.items_count); } }catch(e){} }
-  function addItem(pid){ return fetch(S+'/wp-json/wc/store/v1/cart/add-item',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json','Accept':'application/json','Nonce':nonce||''},body:JSON.stringify({id:+pid,quantity:1})}).then(function(r){ return r.json(); }); }
-  document.addEventListener('click',function(e){
-    var btn=e.target.closest && e.target.closest('#ss-app .ss-realadd'); if(!btn) return;
-    var pid=btn.getAttribute('data-pid'); if(!pid) return;
-    var card=btn.closest('article'), mixBox=card&&card.querySelector('input[type=checkbox]:checked'); var wantMix=!!mixBox;
+  function ids(j){ var m={}; (j&&j.items||[]).forEach(function(it){ if(it&&it.id) m[String(it.id)]=true; if(it&&it.parent) m[String(it.parent)]=true; }); return m; }
+  function hash(){ var m=document.cookie.match(/(?:^|;\s*)woocommerce_cart_hash=([^;]*)/); return m?m[1]:''; }
+  function save(j){ try{ var n=j.items_count||0; localStorage.setItem('ss_cart_n',String(n)); localStorage.setItem('ss_cart_h',hash()); sessionStorage.setItem('ss_cart_ids',JSON.stringify({h:hash(),m:ids(j),n:n})); if(window.ssCartPaint) ssCartPaint(n); }catch(e){} }
+  function apply(m,n){ if(window.ssCartSync) window.ssCartSync(m,n); }
+  function getNonce(){ return fetch(S+'/wp-json/wc/store/v1/cart',{credentials:'include',cache:'no-store',headers:{'Accept':'application/json'}}).then(function(r){ nonce=r.headers.get('Nonce')||r.headers.get('X-WC-Store-API-Nonce')||nonce; return r.json(); }); }
+  function addItem(pid){ return fetch(S+'/wp-json/wc/store/v1/cart/add-item',{method:'POST',credentials:'include',cache:'no-store',headers:{'Content-Type':'application/json','Accept':'application/json','Nonce':nonce||''},body:JSON.stringify({id:+pid,quantity:1})}).then(function(r){ var nn=r.headers.get('Nonce'); if(nn) nonce=nn; return r.json(); }); }
+  function inCartAlready(j,pid){ return !!(j&&j.items&&j.items.some(function(it){ return String(it.id)===String(pid); })); }
+  window.ssRealAdd=function(pid,ok,wantMix){
     if(adding) return; adding=true;
-    (nonce?Promise.resolve():getNonce()).then(function(){ return addItem(pid); }).then(function(j){
-      adding=false;
-      if(j&&j.items_count!=null){ badge(j); }
-      else if(j&&j.code){ /* nonce expired: refresh once and retry */ return getNonce().then(function(){ return addItem(pid); }).then(badge); }
-      if(wantMix){ var cu=S+'/studio-calculator/?s=mixing'; setTimeout(function(){ if(!(window.sspGo&&window.sspGo(cu))) location.href=cu; },300); }
-    }).catch(function(){ adding=false; });
-  },true);
+    var done=function(j){ adding=false; save(j); ok(j.items_count, ids(j)); if(wantMix){ var cu=S+'/studio-calculator/?s=mixing'; setTimeout(function(){ if(!(window.sspGo&&window.sspGo(cu))) location.href=cu; },300); } };
+    var fail=function(){ adding=false; var b=document.querySelector('#ss-app .ss-realadd[data-pid="'+pid+'"]'); if(b){ var t=b.textContent; b.textContent='Not added — tap again'; setTimeout(function(){ b.textContent=t; },2500); } };
+    (nonce?Promise.resolve(null):getNonce()).then(function(cart){ if(cart&&inCartAlready(cart,pid)) return cart; return addItem(pid); }).then(function(j){
+      if(j&&j.items) return done(j);
+      /* a refused nonce (session changed) — read the cart again and retry once */
+      return getNonce().then(function(cart){ return inCartAlready(cart,pid)?cart:addItem(pid); }).then(function(j2){ if(j2&&j2.items) done(j2); else fail(); });
+    }).catch(fail);
+  };
+  window.ssCartInit=function(){
+    if(!/(?:^|;\s*)woocommerce_items_in_cart=1/.test(document.cookie)){ apply({},0); try{ sessionStorage.removeItem('ss_cart_ids'); }catch(e){} return; }
+    try{ var c=JSON.parse(sessionStorage.getItem('ss_cart_ids')||'null'); if(c&&c.h&&c.h===hash()){ apply(c.m,c.n); return; } }catch(e){}
+    fetch(S+'/wp-json/wc/store/v1/cart',{credentials:'include',cache:'no-store',headers:{'Accept':'application/json'}}).then(function(r){ return r.ok?r.json():null; }).then(function(j){ if(j&&j.items){ save(j); apply(ids(j),j.items_count||0); } }).catch(function(){});
+  };
+  addEventListener('pageshow',function(e){ if(e.persisted) window.ssCartInit(); });
+  document.addEventListener('ssp:navigated',function(){ setTimeout(window.ssCartInit,50); });
 })();
 
 /* (13.11.2026 owner: cart in the top-right on phones) on the home app, show the cart in the header (next to Sign in)

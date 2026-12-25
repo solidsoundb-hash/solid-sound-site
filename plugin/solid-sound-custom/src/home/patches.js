@@ -62,6 +62,14 @@ module.exports = function (a, window) {
     /* (13.11.2026 owner: real purchases, services too) home "Add to cart" must really add the product; mark the button + card with the product id */
     a[0]=a[0].split('<article style="{{p.cardStyle}}">').join('<article data-pid="{{p.pid}}" style="{{p.cardStyle}}">');
     if (a[0].split("onClick=\"{{p.add}}\" style=\"width: 100%; min-height: 44px").length !== 2) throw new Error('home: add-to-cart button not found');
+    /* 25.12 (owner: «я добавил продукт, а его нету в корзине») «In cart» only after the server really added it (window.ssRealAdd),
+       keyed by the product id; the real cart is synced into the app on open / back / site navigation (window.ssCartSync, home.js) */
+    var ADD_OLD = "inCart: !!(s.inCart || {})[c.id], notInCart: !(s.inCart || {})[c.id],\n        add: function () { var ic2 = Object.assign({}, s.inCart || {}); ic2[c.id] = true; self.setState({ cart: s.cart + (mix ? 2 : 1), inCart: ic2 }); },";
+    if (a[0].split(ADD_OLD).length !== 2) throw new Error('home: cart add function not found');
+    a[0]=a[0].split(ADD_OLD).join("inCart: !!(s.inCart || {})[c.pid || c.id], notInCart: !(s.inCart || {})[c.pid || c.id],\n        add: function () { var k = c.pid || c.id, go = function (n, ids) { var ic2 = ids || Object.assign({}, self.state.inCart || {}); ic2[k] = true; self.setState({ cart: typeof n === 'number' ? n : self.state.cart + 1, inCart: ic2 }); }; if (window.ssRealAdd && c.pid) window.ssRealAdd(c.pid, go, mix); else go(); },");
+    var DM = "componentDidMount() {\n    var self = this;";
+    if (a[0].split(DM).length !== 2) throw new Error('home: componentDidMount not found');
+    a[0]=a[0].split(DM).join(DM + "\n    window.ssCartSync = function (ids, n) { self.setState({ inCart: ids || {}, cart: n || 0 }); }; if (window.ssCartInit) setTimeout(window.ssCartInit, 0);");
     a[0]=a[0].split('<button type="button" onClick="{{p.add}}" style="width: 100%; min-height: 44px').join('<button type="button" class="ss-realadd" data-pid="{{p.pid}}" onClick="{{p.add}}" style="width: 100%; min-height: 44px');
     /* perf 10.11: no fixed background repaint, countdown re-render once a minute instead of every second */
     a[0]=a[0].split("background-attachment: fixed; position: relative").join("position: relative").split("self.setState({ tick: Date.now() }); }, 1000").join("self.setState({ tick: Date.now() }); }, 60000").split("p(m) + 'm ' + p(sec) + 's'").join("p(m) + 'm'");
