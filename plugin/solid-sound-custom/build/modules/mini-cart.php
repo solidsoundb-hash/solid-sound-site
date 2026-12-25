@@ -45,6 +45,7 @@ add_action( 'wp_footer', function () {
 #ss-cd-bg{position:fixed;inset:0;z-index:100001;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .2s}#ss-cd-bg.on{opacity:1;pointer-events:auto}
 @media(max-width:600px){#ss-mc.ss-cd{width:100vw;left:0!important}}
 html.ss-lite #ss-mc.ss-cd,html.ss-lite #ss-cd-bg{transition:none}
+html:has(#ss-mc.ss-cd.on) #ssb,html:has(#ss-mc.ss-cd.on) .ss-cc{display:none!important}
 @media(prefers-reduced-motion:reduce){#ss-mc.ss-cd,#ss-cd-bg{transition:none}}
 </style>
 <script id="ss-mc-js">(function(){
