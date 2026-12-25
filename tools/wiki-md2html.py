@@ -104,7 +104,9 @@ def step_text(t):  # шаг одной строкой: вся секция бе�
         out.append(plain(re.sub(r'(?m)^(?:[-*]|\d+\.) ', '', b)))
     t = ' '.join(out)
     if len(t) > 320:
-        cut = t[:320]; i = max(cut.rfind('. '), cut.rfind('! '), cut.rfind('? '))
+        cut = t[:320]  # граница предложения, но не после сокращений (ca., z. B., e.g.)
+        ends = [m.end() - 1 for m in re.finditer(r'(?<!\bca)(?<!\bz)(?<!\bB)(?<!\bg)(?<!\bi\.e)(?<!\bvs)(?<!\busw)[.!?] ', cut)]
+        i = ends[-1] - 1 if ends else -1
         t = cut[:i+1] if i > 80 else cut.rsplit(' ', 1)[0] + '…'
     while True:  # не заканчивать вопросом или подводкой с двоеточием
         m = re.search(r'(?<=[.!]) [^.!?]*[?:]$', t)
