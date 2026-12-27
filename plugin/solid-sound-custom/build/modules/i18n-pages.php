@@ -71,7 +71,7 @@ add_action( 'wp_head', function () {
 	$home = untrailingslashit( get_option( 'home' ) ); $p = ss_vp_path();
 	$loc = array( 'de' => 'de', 'fr' => 'fr', 'es' => 'es', 'ua' => 'uk', 'it' => 'it', 'pt' => 'pt' );
 	echo '<link rel="alternate" hreflang="en" href="' . esc_url( $home . '/en' . $p ) . "\" />\n";
-	foreach ( ss_vp_dict_langs() as $l ) { if ( function_exists( 'ss_ls2_vp_ok' ) && ! ss_ls2_vp_ok( $l, $p ) ) continue; echo '<link rel="alternate" hreflang="' . esc_attr( $loc[ $l ] ?? $l ) . '" href="' . esc_url( $home . '/' . $l . $p ) . "\" />\n"; }
+	foreach ( ss_vp_dict_langs() as $l ) { if ( ! ss_vp_lang_ok( $l, $p ) || ( function_exists( 'ss_ls2_vp_ok' ) && ! ss_ls2_vp_ok( $l, $p ) ) ) continue; echo '<link rel="alternate" hreflang="' . esc_attr( $loc[ $l ] ?? $l ) . '" href="' . esc_url( $home . '/' . $l . $p ) . "\" />\n"; }
 	echo '<link rel="alternate" hreflang="x-default" href="' . esc_url( $home . '/en' . $p ) . "\" />\n";
 }, 2 );
 function ss_vp_canonical() { return untrailingslashit( get_option( 'home' ) ) . '/' . ( ss_vp_dict( ss_vp_lang() ) ? ss_vp_lang() : 'en' ) . ss_vp_path(); } /* no dictionary yet → the English page is the original */
