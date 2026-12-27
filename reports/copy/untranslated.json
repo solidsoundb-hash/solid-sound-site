@@ -3351,22 +3351,6 @@
    ]
   },
   {
-   "text": "No products in the cart.",
-   "pages": [
-    "/refund_returns/",
-    "/services-prices/",
-    "/free/",
-    "/sell/",
-    "/faq/",
-    "/terms/",
-    "/license/",
-    "/creator-terms/"
-   ],
-   "where": [
-    "скрыт"
-   ]
-  },
-  {
    "text": "sign-in",
    "pages": [
     "/refund_returns/",
@@ -4284,6 +4268,21 @@
    ],
    "where": [
     "aria-label"
+   ]
+  },
+  {
+   "text": "No products in the cart.",
+   "pages": [
+    "/refund_returns/",
+    "/services-prices/",
+    "/sell/",
+    "/faq/",
+    "/terms/",
+    "/license/",
+    "/creator-terms/"
+   ],
+   "where": [
+    "скрыт"
    ]
   },
   {

@@ -1,4 +1,4 @@
-# Непереведённые строки — 2026-12-26 18:41 UTC
+# Непереведённые строки — 2026-12-27 18:41 UTC
 
 Робот «Копирайтера» (только чтение): 3 яз. × 13 стр., 5 мин. Строка считается английской, если (1) в ней ≥ 3 слов и английские служебные слова (the, your, you, for…) явно перевешивают слова языка страницы, или (2) она слово в слово как на /en/ и в ней есть обычное слово со строчной буквы или номер раздела. Шум убирается через `reports/copy/memory.json` → `noise`.
 
@@ -21,7 +21,7 @@
 | fr | /fr/services-prices/ | 200 | /en/services-prices/ | 587 |
 | fr | /fr/all-products/ | 200 | — | 94 |
 | fr | /fr/product/pitch/ | 200 | — | 12 |
-| fr | /fr/free/ | 200 | /en/free/ | 170 |
+| fr | /fr/free/ | 200 | /en/free/ | 169 |
 | fr | /fr/sell/ | 200 | /en/sell/ | 214 |
 | fr | /fr/faq/ | 200 | /en/faq/ | 155 |
 | fr | /fr/studio-calculator/?s=mixing | 200 | — | 6 |
@@ -423,7 +423,6 @@
 | Create account | скрыт | /refund_returns/ /services-prices/ /free/ /sell/ /faq/ /terms/ /license/ /creator-terms/ |
 | Become a vendor | скрыт | /refund_returns/ /services-prices/ /free/ /sell/ /faq/ /terms/ /license/ /creator-terms/ |
 | has been added to your cart. | скрыт | /refund_returns/ /services-prices/ /free/ /sell/ /faq/ /terms/ /license/ /creator-terms/ |
-| No products in the cart. | скрыт | /refund_returns/ /services-prices/ /free/ /sell/ /faq/ /terms/ /license/ /creator-terms/ |
 | sign-in | скрыт | /refund_returns/ /services-prices/ /free/ /sell/ /faq/ /terms/ /license/ /creator-terms/ |
 | Welcome back | скрыт | /refund_returns/ /services-prices/ /free/ /sell/ /faq/ /terms/ /license/ /creator-terms/ |
 | Log in to your downloads, orders and favourites. | скрыт | /refund_returns/ /services-prices/ /free/ /sell/ /faq/ /terms/ /license/ /creator-terms/ |
@@ -482,6 +481,7 @@
 | Audio player | aria-label | /refund_returns/ /services-prices/ /free/ /sell/ /faq/ /terms/ /license/ /creator-terms/ |
 | Open the product page | aria-label | /refund_returns/ /services-prices/ /free/ /sell/ /faq/ /terms/ /license/ /creator-terms/ |
 | Close player | aria-label | /refund_returns/ /services-prices/ /free/ /sell/ /faq/ /terms/ /license/ /creator-terms/ |
+| No products in the cart. | скрыт | /refund_returns/ /services-prices/ /sell/ /faq/ /terms/ /license/ /creator-terms/ |
 | Last updated: 1 November 2026 | текст | /refund_returns/ /terms/ |
 | form. We confirm receipt by e-mail right away. | текст | /refund_returns/ /terms/ |
 | Pitch – techno Ableton Live template cover | alt | /all-products/ /product/pitch/ |
