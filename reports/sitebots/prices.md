@@ -1,9 +1,10 @@
 ## 💶 Цены: одна цена везде
 
-Товаров: **8**, со скидкой в магазине: **0**, с расхождениями: **0**.
+Товаров: **9**, со скидкой в магазине: **0**, с расхождениями: **0**.
 
 | Товар | Обычная | Магазин | Google | На странице | Что не так |
 |---|---|---|---|---|---|
+| [Techno Christmas Synthwave](https://solid-sound.net/product/techno-christmas-synthwave/) | 24 | 24 | 24 | 24 | ✅ |
 | [Time Goes Fast Documentary Piano](https://solid-sound.net/product/time-goes-fast-documentary-piano/) | 15 | 15 | 15 | 15 | ✅ |
 | [Melodic Techno Presets](https://solid-sound.net/product/melodic-techno-presets/) | 9 | 9 | 9 | 9 | ✅ |
 | [Pitch](https://solid-sound.net/product/pitch/) | 24 | 24 | 24 | 24 | ✅ |
