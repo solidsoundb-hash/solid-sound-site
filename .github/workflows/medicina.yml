@@ -1,0 +1,50 @@
+# «Медицина» (24.12.2026): поиск по открытым научным базам. К сайту не обращается, процессор хостинга не тратит.
+# Результат: medicina/reports/. Личных данных здесь нет и быть не должно (репозиторий публичный).
+name: Медицина
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "37 1,7,13,19 * * *"
+  push:
+    branches: [main, claude/gracious-ride-cl7jnp]
+    paths: ["medicina/*.py", "medicina/questions.json", ".github/workflows/medicina.yml"]
+permissions:
+  contents: write
+concurrency: medicina
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Экзамен
+        run: python3 medicina/exam.py
+      - name: Статьи
+        id: articles
+        continue-on-error: true
+        run: python3 medicina/bot.py articles
+      - name: Клинические исследования (раз в сутки)
+        id: trials
+        continue-on-error: true
+        run: |
+          if [ "${{ github.event_name }}" = schedule ] && grep -q "Обновлено $(date -u +%F)" medicina/reports/trials.md 2>/dev/null; then echo "сегодня уже было"; exit 0; fi
+          python3 medicina/bot.py trials
+      - name: Вопросы и ИИ-сводка
+        id: questions
+        continue-on-error: true
+        env:
+          AI_MAX: "6"
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: python3 medicina/bot.py questions
+      - name: Сохранить
+        run: |
+          git config user.name medicina-robot && git config user.email actions@users.noreply.github.com
+          git add medicina/reports medicina/data
+          git diff --cached --quiet && exit 0
+          git commit -qm "medicina: отчёт $(date -u +%F)"
+          for i in 1 2 3 4; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep 5; done
+          exit 1
+      - name: Итог
+        if: steps.articles.outcome == 'failure' || steps.trials.outcome == 'failure' || steps.questions.outcome == 'failure'
+        run: echo "Одна из баз не ответила, см. шаги выше" && exit 1
