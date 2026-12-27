@@ -1,14 +1,16 @@
 # Статьи: метастатический рак толстой кишки
 
-Обновлено 2026-12-24. В базе 3966 статей с 2023 года, новых за 7 дней: 0, из них сильных: 0.
+Обновлено 2026-12-27. В базе 3976 статей с 2023 года, новых за 7 дней: 10, из них сильных: 2.
 
 Сортировка автоматическая, по типу публикации и цитатам. Это не медицинский совет: выводы проверяет врач.
 
 ## Новое, сильные доказательства
 
-Пока ничего.
+- **рекомендации** · 2026-12-04 · [Evolving Management of Early-Stage dMMR/MSI-H Colon Cancer: Canadian Consensus Recommendations.](https://europepmc.org/article/MED/43234729) — Clinical colorectal cancer, цитат: 0
+- **фаза 3** · 2026-12-01 · [(Fruquintinib versus regorafenib in the treatment of metastatic colorectal cancer: a matching-adjusted indirect comparison).](https://europepmc.org/article/MED/43235684) — Zhonghua zhong liu za zhi (Chinese journal of oncology), цитат: 0
+  > MAIC analysis indicates that, for patients with previously treated mCRC, fruquintinib is superior to regorafenib in PFS with statistically significant difference, and a numerical advantage is observed in OS.
 
-## Рекомендации — 88
+## Рекомендации — 89
 
 - **рекомендации** · 2024-06-01 · [Colon Cancer, Version 3.2024, NCCN Clinical Practice Guidelines in Oncology.](https://europepmc.org/article/MED/38862008) — Journal of the National Comprehensive Cancer Network : JNCCN, цитат: 427
 - **рекомендации** · 2026-04-14 · [Metastatic colorectal cancer: ESMO Clinical Practice Guideline for diagnosis, treatment and follow-up.](https://europepmc.org/article/MED/41990853) — Annals of oncology : official journal of the European Society for Medical Oncology, цитат: 71
@@ -21,14 +23,15 @@
 - **рекомендации** · 2024-02-28 · [ESR Essentials: Imaging in colorectal cancer-practice recommendations by ESGAR.](https://europepmc.org/article/MED/38418627) — European radiology, цитат: 27
 - **рекомендации** · 2023-11-13 · [SAGES/AHPBA guidelines for the use of microwave and radiofrequency liver ablation for the surgical treatment of hepatocellular carcinoma or colorectal liver metastases less than 5 cm.](https://europepmc.org/article/MED/37957297) — Surgical endoscopy, цитат: 22
   > Given the weak evidence, these guidelines provide modest guidance regarding liver ablative therapies for HCC and CRLM. Liver ablation is just one component of a multimodal approach and its use is currently limited to a highly selected population. The quality of the existing data is very low and the…
+- **рекомендации** · 2023-03-11 · [European expert panel consensus on the clinical management of BRAF V600E -mutant metastatic colorectal cancer.](https://europepmc.org/article/MED/36931147) — Cancer treatment reviews, цитат: 22
 - **рекомендации** · 2024-11-05 · [Imaging of peritoneal metastases of ovarian and colorectal cancer: joint recommendations of ESGAR, ESUR, PSOGI, and EANM.](https://europepmc.org/article/MED/39499302) — European radiology, цитат: 21
   > These expert consensus statements aim to guide appropriate indications, acquisition, interpretation, and reporting of imaging for operability assessment, treatment response monitoring, and follow-up of peritoneal metastases in ovarian and colorectal cancer patients. Key points Question Staging peri…
-- **рекомендации** · 2023-03-11 · [European expert panel consensus on the clinical management of BRAF V600E -mutant metastatic colorectal cancer.](https://europepmc.org/article/MED/36931147) — Cancer treatment reviews, цитат: 21
 - **рекомендации** · 2023-07-13 · [The multi-societal European consensus on the terminology, diagnosis and management of patients with synchronous colorectal cancer and liver metastases: an E-AHPBA consensus in partnership with ESSO, ESCP, ESGAR, and CIRSE.](https://europepmc.org/article/MED/37471055) — HPB : the official journal of the International Hepato Pancreato Biliary Association, цитат: 20
   > The recommendations of this contemporary consensus provide information of practical value to clinicians managing patients with synchronous colorectal cancer and liver metastases.
-- **рекомендации** · 2023-01-01 · [(China guideline for diagnosis and comprehensive treatment of colorectal liver metastases (version 2023)).](https://europepmc.org/article/MED/36649994) — Zhonghua wei chang wai ke za zhi = Chinese journal of gastrointestinal surgery, цитат: 15
+- **рекомендации** · 2024-02-20 · [Non-metastatic colon cancer: French Intergroup Clinical Practice Guidelines for diagnosis, treatments, and follow-up (TNCD, SNFGE, FFCD, GERCOR, UNICANCER, SFCD, SFED, SFRO, ACHBT, SFP, AFEF, and SFR).](https://europepmc.org/article/MED/38383162) — Digestive and liver disease : official journal of the Italian Society of Gastroenterology and the Italian Association for the Study of the Liver, цитат: 17
+  > French guidelines for non-metastatic CC management help to offer the best personalized therapeutic strategy in daily clinical practice. Each individual case must be discussed within a multidisciplinary tumor board and then the treatment option decided with the patient.
 
-## Первая линия и поддерживающая терапия — 543
+## Первая линия и поддерживающая терапия — 544
 
 - **рекомендации** · 2024-04-01 · [(Chinese expert consensus on maintenance treatment with anti-EGFR monoclonal antibody for RAS wild-type metastatic colorectal cancer (2024 edition)).](https://europepmc.org/article/MED/38644236) — Zhonghua wei chang wai ke za zhi = Chinese journal of gastrointestinal surgery, цитат: 1
 - **фаза 3** · 2023-04-01 · [Panitumumab vs Bevacizumab Added to Standard First-line Chemotherapy and Overall Survival Among Patients With RAS Wild-type, Left-Sided Metastatic Colorectal Cancer: A Randomized Clinical Trial.](https://europepmc.org/article/MED/37071094) — JAMA, цитат: 266
@@ -77,7 +80,7 @@
 - **рандомизированное** · 2023-09-05 · [Maintenance Therapy With Cetuximab After FOLFIRI Plus Cetuximab for RAS Wild-Type Metastatic Colorectal Cancer: A Phase 2 Randomized Clinical Trial.](https://europepmc.org/article/MED/37721754) — JAMA network open, цитат: 20
   > The randomized clinical trial did not meet its primary end point but suggests clinically meaningful PFS and OS benefits associated with cetuximab maintenance therapy. However, maintenance cetuximab or treatment breaks after first-line combination FOLFIRI-cetuximab therapy seems inappropriate for pa…
 
-## Мутации KRAS — 188
+## Мутации KRAS — 190
 
 - **фаза 3** · 2023-10-22 · [Sotorasib plus Panitumumab in Refractory Colorectal Cancer with Mutated KRAS G12C.](https://europepmc.org/article/MED/37870968) — The New England journal of medicine, цитат: 392
   > In this phase 3 trial of a KRAS G12C inhibitor plus an EGFR inhibitor in patients with chemorefractory metastatic colorectal cancer, both doses of sotorasib in combination with panitumumab resulted in longer progression-free survival than standard treatment. Toxic effects were as expected for eithe…
@@ -90,7 +93,7 @@
   > In this MAIC analysis, soto960+pani demonstrated statistically significant improvement in response rates and OS in patients with chemorefractory KRAS G12C-mutated mCRC.
 - **рандомизированное** · 2023-03-02 · [Codon-specific KRAS mutations predict survival benefit of trifluridine/tipiracil in metastatic colorectal cancer.](https://europepmc.org/article/MED/36864254) — Nature medicine, цитат: 79
 - **метаанализ** · 2025-04-25 · [Prognostic significance of KRAS, NRAS, BRAF, and PIK3CA mutations in stage II/III colorectal cancer: A retrospective study and meta-analysis.](https://europepmc.org/article/MED/40279317) — PloS one, цитат: 19
-- **рандомизированное** · 2025-12-01 · [Glecirasib with or without cetuximab in previously treated locally advanced or metastatic colorectal cancer with KRAS G12C mutation (JAB-21822-1002 and JAB-21822-1007): two open-label, non-randomised phase 1/2 trials.](https://europepmc.org/article/MED/41344351) — The lancet. Gastroenterology & hepatology, цитат: 4
+- **рандомизированное** · 2025-12-01 · [Glecirasib with or without cetuximab in previously treated locally advanced or metastatic colorectal cancer with KRAS G12C mutation (JAB-21822-1002 and JAB-21822-1007): two open-label, non-randomised phase 1/2 trials.](https://europepmc.org/article/MED/41344351) — The lancet. Gastroenterology & hepatology, цитат: 6
   > Glecirasib monotherapy and its combination with cetuximab represent potential treatment options for patients with advanced, refractory colorectal cancer harbouring KRAS G12C mutations. The promising efficacy and safety support further exploration of glecirasib-based combinations in earlier lines of…
 - **метаанализ** · 2025-04-22 · [KRAS G12C inhibitors as monotherapy or in combination for metastatic colorectal cancer: A proportion and comparative meta-analysis of efficacy and toxicity from phase I-II-III trials.](https://europepmc.org/article/MED/40274247) — Critical reviews in oncology/hematology, цитат: 3
   > This analysis suggests that KRAS-G12C inhibitors in combination with anti-EGFR agents may provide a doubled ORR and 1.5-month PFS benefit compared to monotherapy in previously treated mCRC patients, but with a doubled grade 3-4 TRAEs, including skin toxicities, paronychia, and hypomagnesemia. Treat…
@@ -102,7 +105,7 @@
 
 ## BRAF V600E — 477
 
-- **рекомендации** · 2023-03-11 · [European expert panel consensus on the clinical management of BRAF V600E -mutant metastatic colorectal cancer.](https://europepmc.org/article/MED/36931147) — Cancer treatment reviews, цитат: 21
+- **рекомендации** · 2023-03-11 · [European expert panel consensus on the clinical management of BRAF V600E -mutant metastatic colorectal cancer.](https://europepmc.org/article/MED/36931147) — Cancer treatment reviews, цитат: 22
 - **рекомендации** · 2024-10-25 · [Expert consensus on the optimal management of BRAF V600E -mutant metastatic colorectal cancer in the Asia-Pacific region.](https://europepmc.org/article/MED/39456063) — Asia-Pacific journal of clinical oncology, цитат: 4
 - **фаза 3** · 2025-01-25 · [Encorafenib, cetuximab and chemotherapy in BRAF-mutant colorectal cancer: a randomized phase 3 trial.](https://europepmc.org/article/MED/39863775) — Nature medicine, цитат: 99
 - **фаза 3** · 2024-09-23 · [Molecular profiling of BRAF-V600E-mutant metastatic colorectal cancer in the phase 3 BEACON CRC trial.](https://europepmc.org/article/MED/39313594) — Nature medicine, цитат: 89
@@ -120,12 +123,13 @@
 - **фаза 3** · 2024-12-03 · [Exploring Early Kinetic Profiles of CEA, ctDNA and cfDNA in Patients With RAS-/BRAF-Mutated Metastatic Colorectal Cancer.](https://europepmc.org/article/MED/39743478) — Clinical colorectal cancer, цитат: 2
   > Early dynamics of ctDNA during first-line oxaliplatin-based chemotherapy hold prognostic value, supporting the idea of prospectively validating a ctDNA-RECIST framework in the early care pathway of mCRC patients. Trial registration ClinicalTrials.gov, NCT00145314.
 
-## MSI-H и иммунотерапия — 585
+## MSI-H и иммунотерапия — 588
 
 - **рекомендации** · 2024-06-24 · [SEOM-GEMCAD-TTD clinical guidelines for the adjuvant treatment of colon cancer (2023).](https://europepmc.org/article/MED/38914755) — Clinical & translational oncology : official publication of the Federation of Spanish Oncology Societies and of the National Cancer Institute of Mexico, цитат: 9
 - **рекомендации** · 2024-02-27 · [Delphi consensus for the third-line treatment of metastatic colorectal cancer.](https://europepmc.org/article/MED/38411748) — Clinical & translational oncology : official publication of the Federation of Spanish Oncology Societies and of the National Cancer Institute of Mexico, цитат: 2
   > The experts agreed with most of the proposed items on 3L treatment of mCRC, prioritizing therapeutic options that increase survival and preserve QoL, while facilitating the possibility that patients can continue to be treated later.
 - **рекомендации** · 2025-08-01 · [(Guideline for diagnosis and comprehensive treatment of colorectal liver metastases (version 2025)).](https://europepmc.org/article/MED/40850827) — Zhonghua wei chang wai ke za zhi = Chinese journal of gastrointestinal surgery, цитат: 1
+- **рекомендации** · 2026-12-04 · [Evolving Management of Early-Stage dMMR/MSI-H Colon Cancer: Canadian Consensus Recommendations.](https://europepmc.org/article/MED/43234729) — Clinical colorectal cancer, цитат: 0
 - **рекомендации** · 2026-06-11 · [Immunotherapy and surgical decision-making in Lynch syndrome-associated colorectal cancer: Implications for personalized management and guideline revision.](https://europepmc.org/article/MED/42288005) — European journal of surgical oncology : the journal of the European Society of Surgical Oncology and the British Association of Surgical Oncology, цитат: 0
 - **фаза 3** · 2024-11-01 · [Nivolumab plus Ipilimumab in Microsatellite-Instability-High Metastatic Colorectal Cancer.](https://europepmc.org/article/MED/39602630) — The New England journal of medicine, цитат: 290
   > Progression-free survival was longer with nivolumab plus ipilimumab than with chemotherapy among patients who had not previously received systemic treatment for MSI-H or dMMR metastatic colorectal cancer. (Funded by Bristol Myers Squibb and Ono Pharmaceutical; CheckMate 8HW ClinicalTrials.gov numbe…
@@ -140,10 +144,8 @@
 - **фаза 3** · 2024-04-03 · [XELOX (capecitabine plus oxaliplatin) plus bevacizumab (anti-VEGF-A antibody) with or without adoptive cell immunotherapy in the treatment of patients with previously untreated metastatic colorectal cancer: a multicenter, open-label, randomized, controlled, phase 3 trial.](https://europepmc.org/article/MED/38565886) — Signal transduction and targeted therapy, цитат: 41
 - **фаза 3** · 2024-03-21 · [A multicenter study evaluating efficacy of immune checkpoint inhibitors in advanced non-colorectal digestive cancers with microsatellite instability.](https://europepmc.org/article/MED/38537314) — European journal of cancer (Oxford, England : 1990), цитат: 12
   > In the absence of randomized trials, our study highlights the superior efficacy of ICI compared with standard-of-care therapy in patients with unresectable or metastatic dMMR/MSI-H non-colorectal digestive cancer, regardless of tumor type, with acceptable toxicity.
-- **фаза 3** · 2023-10-11 · [Cost-effectiveness analysis of pembrolizumab versus chemotherapy as first-line treatment for mismatch-repair-deficient (dMMR) or microsatellite-instability-high (MSI-H) advanced or metastatic colorectal cancer from the perspective of the Chinese health-care system.](https://europepmc.org/article/MED/37821934) — BMC health services research, цитат: 12
-  > Pembrolizumab is a cost-effective first-line treatment for dMMR/MSI-H advanced or metastatic CRC patients in China, especially considering the PAP.
 
-## HER2 — 124
+## HER2 — 125
 
 - **фаза 3** · 2024-03-08 · [HER2 Gene Expression Levels Are Predictive and Prognostic in Patients With Metastatic Colorectal Cancer Enrolled in CALGB/SWOG 80405.](https://europepmc.org/article/MED/38457761) — Journal of clinical oncology : official journal of the American Society of Clinical Oncology, цитат: 20
   > HER2 gene expression was prognostic and predictive in CALGB/SWOG 80405. HER2 tumor expression may inform treatment selection for patients with low HER2 favoring bevacizumab- versus cetuximab-based therapies.
@@ -157,16 +159,16 @@
   > While this study could not account for all confounding factors, in patients with RAS WT mCRC who received anti-EGFR therapy, HER2 overexpression/amplification was associated with worse PFS and ORR and may therefore predict poorer outcomes. HER2 testing is important to inform treatment decisions and…
 - **метаанализ** · 2024-01-01 · [Systematic literature review and meta-analysis of HER2 amplification, overexpression, and positivity in colorectal cancer.](https://europepmc.org/article/MED/37815820) — JNCI cancer spectrum, цитат: 21
   > This meta-analysis provides an estimate of HER2+ CRC and confirms enrichment of HER2 in microsatellite stable, left-sided, RAS wild-type CRC tumors. Our work is important given the recently described clinical efficacy of HER2-targeted therapies in HER2+ CRC and informs strategies for incorporation …
-- **рандомизированное** · 2026-01-12 · [Tucatinib plus trastuzumab for chemotherapy-refractory, HER2 + , RAS wild-type metastatic colorectal cancer (MOUNTAINEER): final analysis.](https://europepmc.org/article/MED/41526345) — Nature communications, цитат: 13
-- **метаанализ** · 2023-09-07 · [A Meta-Analysis to Assess the Efficacy of HER2-Targeted Treatment Regimens in HER2-Positive Metastatic Colorectal Cancer (mCRC).](https://europepmc.org/article/MED/37754515) — Current oncology (Toronto, Ont.), цитат: 13
+- **рандомизированное** · 2026-01-12 · [Tucatinib plus trastuzumab for chemotherapy-refractory, HER2 + , RAS wild-type metastatic colorectal cancer (MOUNTAINEER): final analysis.](https://europepmc.org/article/MED/41526345) — Nature communications, цитат: 17
+- **метаанализ** · 2023-09-07 · [A Meta-Analysis to Assess the Efficacy of HER2-Targeted Treatment Regimens in HER2-Positive Metastatic Colorectal Cancer (mCRC).](https://europepmc.org/article/MED/37754515) — Current oncology (Toronto, Ont.), цитат: 14
 - **рандомизированное** · 2025-01-06 · [Trastuzumab Plus Pertuzumab Versus Cetuximab Plus Irinotecan in Patients With RAS/BRAF Wild-Type, HER2-Positive, Metastatic Colorectal Cancer (S1613): A Randomized Phase II Trial.](https://europepmc.org/article/MED/39761503) — Journal of clinical oncology : official journal of the American Society of Clinical Oncology, цитат: 9
   > TP appears to be a safe and effective cytotoxic chemotherapy-free option for patients with RAS/BRAF -WT, HER2-positive mCRC. Higher levels of HER2 amplification were associated with greater degree of clinical benefit from TP vis-à-vis CETIRI.
 - **метаанализ** · 2023-01-07 · [Efficacy and safety of HER2-targeted therapy in patients with colorectal cancer: What should we expect from a meta-analysis?](https://europepmc.org/article/MED/36627051) — Clinics and research in hepatology and gastroenterology, цитат: 2
   > HER2-targeted therapy was confirmed as a promising treatment for colorectal cancer, warranting further high-quality clinical randomized controlled trials to verify.
 - **систематический обзор** · 2023-05-04 · [A systematic review of clinical trials of treatment regimens in HER2-amplified metastatic colorectal cancer.](https://europepmc.org/article/MED/37127555) — Expert review of anticancer therapy, цитат: 4
-- **ранняя фаза** · 2024-11-25 · [HER2-related biomarkers predict clinical outcomes with trastuzumab deruxtecan treatment in patients with HER2-expressing metastatic colorectal cancer: biomarker analyses of DESTINY-CRC01.](https://europepmc.org/article/MED/39587050) — Nature communications, цитат: 26
+- **ранняя фаза** · 2024-11-25 · [HER2-related biomarkers predict clinical outcomes with trastuzumab deruxtecan treatment in patients with HER2-expressing metastatic colorectal cancer: biomarker analyses of DESTINY-CRC01.](https://europepmc.org/article/MED/39587050) — Nature communications, цитат: 42
 
-## Метастазы в печени: операция, абляция, HAI, трансплантация — 662
+## Метастазы в печени: операция, абляция, HAI, трансплантация — 663
 
 - **рекомендации** · 2023-11-13 · [SAGES/AHPBA guidelines for the use of microwave and radiofrequency liver ablation for the surgical treatment of hepatocellular carcinoma or colorectal liver metastases less than 5 cm.](https://europepmc.org/article/MED/37957297) — Surgical endoscopy, цитат: 22
   > Given the weak evidence, these guidelines provide modest guidance regarding liver ablative therapies for HCC and CRLM. Liver ablation is just one component of a multimodal approach and its use is currently limited to a highly selected population. The quality of the existing data is very low and the…
@@ -191,7 +193,7 @@
 - **метаанализ** · 2023-08-08 · [Clinical outcomes of parenchymal-sparing versus anatomic resection for colorectal liver metastases: a systematic review and meta-analysis.](https://europepmc.org/article/MED/37553574) — World journal of surgical oncology, цитат: 15
   > Considering relatively acceptable heterogeneity, PSR had better perioperative outcomes without compromising oncological long-term outcomes. However, these findings must be carefully interpreted, requiring more supporting evidence. Trial registration PROSPERO registration number: CRD42023445332.
 
-## Метастазы на брюшине: CRS, HIPEC, PIPAC — 574
+## Метастазы на брюшине: CRS, HIPEC, PIPAC — 575
 
 - **рекомендации** · 2023-11-08 · [2022 Peritoneal Surface Oncology Group International Consensus on HIPEC Regimens for Peritoneal Malignancies: Colorectal Cancer.](https://europepmc.org/article/MED/37940803) — Annals of surgical oncology, цитат: 42
   > Based on the available evidence, despite the negative results of PRODIGE 7, HIPEC could be conditionally recommended to patients with PM-CRC after CRS. While more preclinical and clinical data are eagerly awaited to harmonize the procedure further, the MMC-based Dutch protocol remains the preferred…
@@ -215,7 +217,7 @@
 - **рекомендации** · 2023-01-10 · [Consensus statement and clinical pathway for the management of colon cancer with peritoneal metastases in the state of Delaware.](https://europepmc.org/article/MED/36682944) — Surgical oncology, цитат: 1
   > The current pathway represents a comprehensive, team effort that should improve the outcome of patients with Colon Cancer with peritoneal metastases in the state of Delaware by having multidisciplinary discussions at the time of diagnosis, selecting the best order of sequence of currently available…
 
-## Сужение кишки: стент, стома, операция — 259
+## Сужение кишки: стент, стома, операция — 260
 
 - **рекомендации** · 2024-11-19 · [Danish guidelines for treating acute colonic obstruction caused by colorectal cancer-a review.](https://europepmc.org/article/MED/39628919) — Frontiers in surgery, цитат: 5
 - **фаза 3** · 2025-09-01 · [Covered versus uncovered endoluminal stenting in the acute management of obstructing colorectal cancer in the palliative setting: randomized clinical trial (CReST2).](https://europepmc.org/article/MED/40966674) — The British journal of surgery, цитат: 2
@@ -240,7 +242,7 @@
   > PTR plus chemotherapy may be associated with improved survival in asymptomatic CRC patients with unresectable metastases. However, PTR did not provide a significant survival benefit in the subgroup of RCTs. Additionally, PTR did not result in a significantly increased risk of chemotherapy-related t…
 - **метаанализ** · 2025-05-18 · [Impact of laparoscopic and open surgery on stoma formation and postoperative outcomes in elderly patients with obstructive colorectal cancer following self-expandable metallic stent placement: a systematic review and meta-analysis.](https://europepmc.org/article/MED/40383840) — Updates in surgery, цитат: 4
 
-## Вторая линия и дальше — 504
+## Вторая линия и дальше — 507
 
 - **рекомендации** · 2024-02-27 · [Delphi consensus for the third-line treatment of metastatic colorectal cancer.](https://europepmc.org/article/MED/38411748) — Clinical & translational oncology : official publication of the Federation of Spanish Oncology Societies and of the National Cancer Institute of Mexico, цитат: 2
   > The experts agreed with most of the proposed items on 3L treatment of mCRC, prioritizing therapeutic options that increase survival and preserve QoL, while facilitating the possibility that patients can continue to be treated later.
@@ -260,11 +262,11 @@
   > Fruquintinib + BSC demonstrated a predictable and manageable safety profile in pretreated patients with mCRC and is a novel oral treatment option that prolongs survival and enriches the continuum of care in this population.
 - **фаза 3** · 2023-01-27 · [Safety and efficacy of trifluridine/tipiracil in previously treated metastatic colorectal cancer: final results from the phase IIIb single-arm PRECONNECT study by duration of therapy.](https://europepmc.org/article/MED/36707808) — BMC cancer, цитат: 11
   > No new safety concerns for FTD/TPI were identified and PFS increased with DoT. These data provide confidence for the use of FTD/TPI, including the use of multiple cycles, in routine practice. Trial registration EudraCT Number: 2016-002311-18; registered 19/09/2016. https://clinicaltrials.gov/ct2/sh…
+- **фаза 3** · 2025-01-29 · [Health-related quality of life associated with fruquintinib in patients with metastatic colorectal cancer: Results from the FRESCO-2 study.](https://europepmc.org/article/MED/39952149) — European journal of cancer (Oxford, England : 1990), цитат: 8
+  > Fruquintinib delayed TTD of ECOG PS and did not negatively impact HRQoL versus placebo.
 - **фаза 3** · 2025-02-21 · [Quality-adjusted survival in patients with metastatic colorectal cancer treated with fruquintinib plus best supportive care: results from FRESCO-2.](https://europepmc.org/article/MED/39985889) — ESMO open, цитат: 5
   > Fruquintinib provides a clinically meaningful quality-adjusted survival benefit versus placebo in refractory mCRC.
 - **фаза 3** · 2025-02-19 · [Population Pharmacokinetics of Fruquintinib, a Selective Oral Inhibitor of VEGFR -1, -2, and -3, in Patients with Refractory Metastatic Colorectal Cancer.](https://europepmc.org/article/MED/39969131) — Journal of clinical pharmacology, цитат: 5
-- **фаза 3** · 2025-01-29 · [Health-related quality of life associated with fruquintinib in patients with metastatic colorectal cancer: Results from the FRESCO-2 study.](https://europepmc.org/article/MED/39952149) — European journal of cancer (Oxford, England : 1990), цитат: 5
-  > Fruquintinib delayed TTD of ECOG PS and did not negatively impact HRQoL versus placebo.
 
 ## ctDNA: контроль по крови — 229
 
@@ -289,13 +291,13 @@
   > LBx-based CGP might guide the appropriate use of anti-EGFR drug rechallenge or of other therapeutically actionable gene alterations in refractory mCRC.
 - **рандомизированное** · 2024-12-04 · [Evaluation of circulating tumor DNA as a prognostic and predictive biomarker in BRAF V600E mutated colorectal cancer-results from the FIRE-4.5 study.](https://europepmc.org/article/MED/39630848) — Molecular oncology, цитат: 11
 
-## Переносимость, питание, качество жизни — 274
+## Переносимость, питание, качество жизни — 275
 
 - **фаза 3** · 2025-06-01 · [Structured Exercise after Adjuvant Chemotherapy for Colon Cancer.](https://europepmc.org/article/MED/40450658) — The New England journal of medicine, цитат: 315
   > A 3-year structured exercise program initiated soon after adjuvant chemotherapy for colon cancer resulted in significantly longer disease-free survival and findings consistent with longer overall survival. (Funded by the Canadian Cancer Society and others; CHALLENGE ClinicalTrials.gov number, NCT00…
 - **фаза 3** · 2025-08-11 · [Health-related quality of life in patients with KRAS G12C -mutated chemorefractory metastatic colorectal cancer treated with sotorasib plus panitumumab or standard of care (CodeBreaK 300): results from a phase 3, randomised clinical trial.](https://europepmc.org/article/MED/40812325) — The Lancet. Oncology, цитат: 13
   > Along with improved clinical outcomes, these analyses suggest that sotorasib plus panitumumab could represent a valuable new treatment in patients with KRAS G12C -mutated chemorefractory metastatic colorectal cancer. Funding Amgen.
-- **фаза 3** · 2025-01-29 · [Health-related quality of life associated with fruquintinib in patients with metastatic colorectal cancer: Results from the FRESCO-2 study.](https://europepmc.org/article/MED/39952149) — European journal of cancer (Oxford, England : 1990), цитат: 5
+- **фаза 3** · 2025-01-29 · [Health-related quality of life associated with fruquintinib in patients with metastatic colorectal cancer: Results from the FRESCO-2 study.](https://europepmc.org/article/MED/39952149) — European journal of cancer (Oxford, England : 1990), цитат: 8
   > Fruquintinib delayed TTD of ECOG PS and did not negatively impact HRQoL versus placebo.
 - **фаза 3** · 2024-08-01 · [Optimal patient selection for yttrium-90 glass plus chemotherapy in the treatment of colorectal liver metastases: additional quality of life, efficacy, and safety analyses from the EPOCH study.](https://europepmc.org/article/MED/38985849) — The oncologist, цитат: 5
   > Careful patient selection, including consideration of the prognostic factors ECOG, baseline CEA, and KRAS status, sets outcome expectations in patients with colorectal liver metastases suitable for TARE/Chemo as second-line treatment (Trial Registry Number: NCT01483027).

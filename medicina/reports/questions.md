@@ -1,6 +1,6 @@
 # Ответы на вопросы по здоровью
 
-Проверено 2026-12-24. Вопросов: 8.
+Проверено 2026-12-27. Вопросов: 8.
 
 Сводку пишет ИИ по аннотациям статей. Вывод без источника или с числом, которого нет в источнике, отбрасывается. Ошибки в смысле всё равно возможны: важное сверять со статьёй и врачом.
 
@@ -63,7 +63,7 @@
 
 ## Какие молекулярные анализы нужны при метастатическом раке толстой кишки и как они меняют лечение?
 
-Найдено работ: 1031
+Найдено работ: 1032
 
 
 Источники:
@@ -76,12 +76,12 @@
 6. [RNA-Binding Motif Protein 3: A Candidate Biomarker in Colon Cancer.](https://europepmc.org/article/MED/43169137) — наблюдательное или другое, 2026-12-02
 7. [Colorectal Cancer Biomarkers: The Expanding Landscape.](https://europepmc.org/article/MED/43027336) — обзор, 2026-10-30
 8. [Determination of Exploratory Metastasis Biomarkers in Cancer of Unknown Primary Using Metastatic Colon Cancer as a Model: RNA Sequencing Bioinformatics Analysis.](https://europepmc.org/article/MED/42939596) — наблюдательное или другое, 2026-10-14
-9. [MiR-31 as a predictive biomarker of cetuximab efficacy in metastatic colorectal cancer patients: systematic review.](https://europepmc.org/article/MED/42315817) — систематический обзор, 2026-06-18
-10. [The role of biomarkers in understanding and targeting adaptive resistance in metastatic colorectal cancer.](https://europepmc.org/article/MED/43032917) — обзор, 2026-11-14
+9. [The role of biomarkers in understanding and targeting adaptive resistance in metastatic colorectal cancer.](https://europepmc.org/article/MED/43032917) — обзор, 2026-11-14
+10. [MiR-31 as a predictive biomarker of cetuximab efficacy in metastatic colorectal cancer patients: systematic review.](https://europepmc.org/article/MED/42315817) — систематический обзор, 2026-06-18
 
 ## Опухоль сужает кишку: стент, стома или операция и как не пропустить непроходимость?
 
-Найдено работ: 270
+Найдено работ: 271
 
 
 Источники:
