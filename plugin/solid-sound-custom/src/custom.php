@@ -3104,7 +3104,7 @@ if ( ! function_exists( 'ss_lang_url' ) ) {
 	/* (22.11 «Копирайтер») pages without a Polylang copy, served on /<lang>/<slug>/ = the English page translated on the server
 	   (modules/i18n-pages.php). Only languages that already have a dictionary — the rest keep going to English. */
 	if ( isset( $_SERVER['REQUEST_URI'] ) && function_exists( 'ss_vp_langs' ) && preg_match( '#^/(' . implode( '|', ss_vp_langs() ) . ')(/(?:' . ss_vp_slugs() . ')(?:/|\?|$).*)$#', $_SERVER['REQUEST_URI'], $ssm ) ) {
-		$GLOBALS['ss_vp'] = $ssm[1];
+		if ( ! function_exists( 'ss_vp_lang_ok' ) || ss_vp_lang_ok( $ssm[1], $ssm[2] ) ) $GLOBALS['ss_vp'] = $ssm[1]; /* 28.12 IT / PT: catalogue only */
 	}
 	if ( isset( $_SERVER['REQUEST_URI'] ) && ( $GLOBALS['ss_vp'] || preg_match( '#^/(ua|de|fr|pt|es|it)(/(?:product|product-category|product-tag|shop|cart|checkout|my-account)(?:/|\?|$).*)$#', $_SERVER['REQUEST_URI'], $ssm ) ) ) {
 		$GLOBALS['ss_forced_lang'] = $ssm[1];

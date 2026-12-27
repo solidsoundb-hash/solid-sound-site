@@ -16,7 +16,10 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 /* (15.12 owner: «переводы глючат — кликаешь, перекидывает на другую страницу»; new texts only EN + UA) ua is served like de/fr/es:
    with its dictionary when there is one, else the English page under /ua/ with a small «🇬🇧 English version» note (no SEO duplicate:
    canonical → English, no hreflang). Languages that are not here (it, pt) are simply not offered on these pages — never the home page. */
-function ss_vp_langs() { return array( 'de', 'fr', 'es', 'ua' ); }
+function ss_vp_langs() { return array( 'de', 'fr', 'es', 'ua', 'it', 'pt' ); } /* 28.12: + it, pt (owner 27.12: 7 languages, purchase path translated; Copywriter's dictionaries) */
+/* 28.12: IT / PT dictionaries cover the purchase path only — of the dictionary pages they get just the catalogue (no half-English copies of
+   services / FAQ / legal pages under /it/ and /pt/); products, cart, checkout and account work in every language anyway */
+function ss_vp_lang_ok( $l, $path ) { return ! in_array( $l, array( 'it', 'pt' ), true ) || (bool) preg_match( '#^/(all-products|cart|checkout|my-account)(/|\?|$)#', (string) $path ); }
 /* languages that really have a dictionary (hreflang / canonical only for these) */
 function ss_vp_dict_langs() { return array_values( array_filter( ss_vp_langs(), function ( $l ) { return (bool) ss_vp_dict( $l ); } ) ); }
 function ss_vp_slugs() { return 'all-products|services-prices|studio-calculator|services-calculator|mastering-album-calculator|free|sell|faq|why-solid-sound|get-heard|free-demo-feedback|terms|refund_returns|license|privacy-policy|legal-notice|about|creator-terms'; }
@@ -29,7 +32,7 @@ function ss_vp_url( $slug, $path ) {
 	if ( ! ss_vp_is_page() ) return null;
 	$home = untrailingslashit( get_option( 'home' ) );
 	if ( 'en' === $slug ) return $home . ( 0 === strpos( $path, '/studio-calculator' ) ? '' : '/en' ) . $path; /* the calculator's English address has no /en/ */
-	if ( in_array( $slug, ss_vp_langs(), true ) ) return ( function_exists( 'ss_ls2_vp_ok' ) && ! ss_ls2_vp_ok( $slug, $path ) ) ? false : $home . '/' . $slug . $path; /* 24.12 language scheme step 2 */
+	if ( in_array( $slug, ss_vp_langs(), true ) && ss_vp_lang_ok( $slug, $path ) ) return ( function_exists( 'ss_ls2_vp_ok' ) && ! ss_ls2_vp_ok( $slug, $path ) ) ? false : $home . '/' . $slug . $path; /* 24.12 language scheme step 2 */
 	return false; /* 15.12: no copy in this language → not offered (was the language's home page) */
 }
 function ss_vp_dict( $l ) {
@@ -190,12 +193,13 @@ function ss_lang_item_url( $l ) {
 		if ( is_singular( 'product' ) || ( function_exists( 'is_product_taxonomy' ) && is_product_taxonomy() ) || ( function_exists( 'is_shop' ) && is_shop() ) ) return ss_lang_url( $slug );
 		/* dictionary pages and cart / checkout / account: only the languages served there */
 		if ( 'en' !== $slug && ! in_array( $slug, ss_vp_langs(), true ) ) return null;
+		if ( ! ss_vp_lang_ok( $slug, ss_vp_path() ) ) return null;
 		if ( function_exists( 'is_wcfm_page' ) && is_wcfm_page() && ! in_array( $slug, array( 'en', 'ua' ), true ) ) return null; /* 16.12 cabinet: EN / UA */
 		$u = ss_lang_url( $slug );
 		return $u ? $u : null;
 	}
 	if ( empty( $l['no_translation'] ) || is_front_page() ) return $l['url'];
-	if ( ss_vp_en_page() && in_array( $slug, ss_vp_langs(), true ) ) return untrailingslashit( get_option( 'home' ) ) . '/' . $slug . ss_vp_path();
+	if ( ss_vp_en_page() && in_array( $slug, ss_vp_langs(), true ) && ss_vp_lang_ok( $slug, ss_vp_path() ) ) return untrailingslashit( get_option( 'home' ) ) . '/' . $slug . ss_vp_path();
 	return null;
 }
 /* the same rule for Polylang's own switcher (null = the language is hidden) */
