@@ -69,6 +69,18 @@ if (require.main !== module) { module.exports = { isProduct, isCart, isCheckout,
   L.push('## 7 чистых дней', `- ⚠ дни ${DIRTY.join(', ')} — «грязные» (внешний краулер), в итог не входят`, `- люди (засчитанные визиты): **${ch('people')}**; страниц: ${ch('v')}; сырых загрузок: ${T('rawV')}; событий «в корзину»: ${T('add')}`,
     `- воронка: товар ${T('prod')} → корзина ${T('cart')} → оформление ${T('co')} → «спасибо» ${T('thx')}; заказов ${T('orders')}, оплачено ${T('paid')} на ${Math.round(clean.slice(0, 7).reduce((n, r) => n + r.sum, 0) * 100) / 100} ${data.currency}`,
     `- с телефона: ${T('phone')} из ${T('s')} сессий`, '');
+  // 27.12 (owner: «добавим много языков… потом выявим самые маловостребованные и откажемся»): demand by page language —
+  // counted from the page paths already collected (/de/…, /it/…), nothing new on the server. Products without a prefix = EN shop.
+  {
+    const LG = (p) => { const m = String(p).match(/^\/([a-z]{2}(?:-[a-z]{2})?)\//i); return m ? m[1].toLowerCase() : (/^\/product\//.test(p) ? 'en (товары без префикса)' : (p === '/' ? 'en (главная /)' : 'прочее')); };
+    const per = (rs) => { const o = {}; for (const r of rs) for (const [pp, v] of Object.entries((data.days[r.d] || {}).p || {})) { const k = LG(pp); o[k] = (o[k] || 0) + v; } return o; };
+    const a = per(clean.slice(0, 7)), b = per(clean.slice(7, 14)), m30 = per(clean.slice(0, 30));
+    const keys = Object.keys(m30).sort((x, y) => (m30[y] || 0) - (m30[x] || 0));
+    const bl = {}; for (const r of clean.slice(0, 30)) for (const [k, v] of Object.entries((data.days[r.d] || {}).l || {})) bl[k] = (bl[k] || 0) + v;
+    L.push('## Языки страниц (просмотры людей)', '| Язык | 7 дней | прошлые 7 | 30 дней |', '|---|---|---|---|');
+    for (const k of keys) L.push(`| ${k} | ${a[k] || 0} | ${b[k] || 0} | ${m30[k] || 0} |`);
+    L.push('', `Язык браузера посетителей (30 дней): ${top(bl, 12) || '—'}`, '_Через 1–2 месяца языки с почти нулевыми просмотрами — кандидаты на отключение (решает владелец)._', '');
+  }
   L.push('## По дням (UTC)', '| День | Люди | Роботы | Страниц | Сырые загрузки | В корзину | Товар | Корзина | Оформл. | Заказы (оплач.) | Сумма | Источники | Страны |', '|---|---|---|---|---|---|---|---|---|---|---|---|---|');
   for (const r of rows) L.push(`| ${r.d}${r.dirty ? ' ⚠' : ''} | ${r.people} | ${r.bots} | ${r.v} | ${r.rawV || '—'}${r.rawCtry ? ` (${r.rawCtry}; тел. ${r.rawPhone})` : ''} | ${r.add} | ${r.prod} | ${r.cart} | ${r.co} | ${r.orders} (${r.paid}) | ${r.sum} | ${r.src} | ${r.ctry} |`);
   L.push('', '_С 27.11 05:02 UTC визит засчитывается только после действия человека (касание, клавиша, прокрутка, 8 с на виду); «сырые загрузки» — все открытия страниц до действий; наши роботы не пишутся вообще. ⚠ = «грязный» день. «Роботы» = старая метка часового пояса UTC (до 25.11). Страница «Товар» — просмотры /product/…; корзина/оформление — просмотры этих страниц. Заказы — из WooCommerce._');
