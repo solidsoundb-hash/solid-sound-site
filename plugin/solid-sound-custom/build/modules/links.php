@@ -1,6 +1,6 @@
 <?php
 /* 29.12 designer, task from «Задачи» (owner: «переделать ссылку с Инсты — свой Taplink»):
-   /links/ — the «link in bio» page. One light page: no site header/footer, no theme CSS/JS,
+   /en/links/ (the address in the Instagram profile; /links/ and /link/ already redirect here) — the «link in bio» page, redone in place of the old WP page. One light page: no site header/footer, no theme CSS/JS,
    HTML built once and kept in a transient (cleared when a product is saved), browser/CDN cache 10 min.
    0 extra requests per visitor: the demo audio loads only when the ▶ button is pressed.
    Every link carries utm_source/utm_medium from the visit (default instagram/bio) + utm_content=<button>.
@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 
 function ss_links_route() {
 	$p = trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ), '/' );
-	return (bool) preg_match( '#^links$#', $p );
+	return (bool) preg_match( '#^en/links$#', $p );
 }
 
 function ss_links_ico( $n ) {
@@ -110,8 +110,8 @@ add_action( 'template_redirect', function () {
 	$icon = function_exists( 'get_site_icon_url' ) ? get_site_icon_url( 32 ) : '';
 	echo '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
 		. '<title>' . esc_html( $t ) . '</title><meta name="description" content="' . esc_attr( $d ) . '">'
-		. '<link rel="canonical" href="' . esc_url( home_url( '/links/' ) ) . '"><meta name="theme-color" content="#0b1222">'
-		. '<meta property="og:title" content="' . esc_attr( $t ) . '"><meta property="og:description" content="' . esc_attr( $d ) . '"><meta property="og:url" content="' . esc_url( home_url( '/links/' ) ) . '">'
+		. '<link rel="canonical" href="' . esc_url( home_url( '/en/links/' ) ) . '"><meta name="theme-color" content="#0b1222">'
+		. '<meta property="og:title" content="' . esc_attr( $t ) . '"><meta property="og:description" content="' . esc_attr( $d ) . '"><meta property="og:url" content="' . esc_url( home_url( '/en/links/' ) ) . '">'
 		. ( $icon ? '<link rel="icon" href="' . esc_url( $icon ) . '">' : '' )
 		. '<style>' . ss_links_css() . '</style></head><body>' . $body . '<script>' . ss_links_js() . '</script></body></html>';
 	exit;
