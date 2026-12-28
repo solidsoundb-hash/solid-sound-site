@@ -1,0 +1,92 @@
+<?php
+/**
+ * /en/links/ (page 1058) — «ссылка в профиле» для соцсетей, свой Taplink (владелец 28.12.2026: «посадочная страница-хаб, которую я вставляю в соцсетях»).
+ * Отдельная лёгкая страница без шапки/подвала темы: логотип, крупные кнопки со значками, последний релиз, соцсети.
+ * Каждая кнопка несёт UTM (utm_content = кнопка), источник берётся из адреса страницы (?utm_source=instagram|tiktok|youtube…), по умолчанию «social».
+ * Кэшируется WP Super Cache (одна копия на адрес); на посетителя — только наш маячок статистики после действия человека. Откат: опция ss_links_hub_off = 1.
+ */
+if ( ! defined( 'ABSPATH' ) ) exit;
+
+add_action( 'template_redirect', function () {
+	if ( get_option( 'ss_links_hub_off' ) || ! is_page( 1058 ) ) return;
+	$src = isset( $_GET['utm_source'] ) ? sanitize_key( $_GET['utm_source'] ) : 'social';
+	$med = isset( $_GET['utm_medium'] ) ? sanitize_key( $_GET['utm_medium'] ) : 'bio';
+	$u = function ( $path, $key ) use ( $src, $med ) {
+		$url = ( 0 === strpos( $path, 'http' ) ) ? $path : home_url( $path );
+		$sep = ( false === strpos( $url, '?' ) ) ? '?' : '&';
+		$hash = '';
+		if ( false !== ( $p = strpos( $url, '#' ) ) ) { $hash = substr( $url, $p ); $url = substr( $url, 0, $p ); $sep = ( false === strpos( $url, '?' ) ) ? '?' : '&'; }
+		return esc_url( $url . $sep . 'utm_source=' . rawurlencode( $src ) . '&utm_medium=' . rawurlencode( $med ) . '&utm_campaign=links&utm_content=' . rawurlencode( $key ) . $hash );
+	};
+	$ico = function ( $n ) {
+		$set = array();
+		if ( function_exists( 'ss_ico_set' ) ) $set = ss_ico_set();
+		if ( function_exists( 'ss_icx_set' ) ) $set = array_merge( $set, ss_icx_set() );
+		$set['calc'] = '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M16 11v4"/>';
+		$p = isset( $set[ $n ] ) ? $set[ $n ] : '<circle cx="12" cy="12" r="9"/>';
+		return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $p . '</svg>';
+	};
+	/* 28.12 владелец: «покажи всё сразу, сгруппируй: чат, форум, услуги, товары, примеры». Сверху — бесплатный разбор (главный крючок), дальше группы плиток 2 в ряд. */
+	$hot = array( 'ear', 'Free track feedback', 'An engineer tells you what to fix first', '/en/free-demo-feedback/', 'feedback' );
+	$groups = array(
+		'Services' => array(
+			array( 'mix', 'Mixing & Mastering', 'from 35 €', '/en/services-prices/', 'services' ),
+			array( 'calc', 'Price calculator', 'Your price in 30 s', '/studio-calculator/?s=mixing', 'calc' ),
+			array( 'master', 'Album mastering', 'EP / album price', '/studio-calculator/?s=mastering', 'album' ),
+			array( 'mic', 'Get your set heard', 'For DJs', '/en/get-heard/', 'get-heard' ),
+		),
+		'Shop' => array(
+			array( 'template', 'Ableton templates', 'Royalty-free', '/templates', 'templates' ),
+			array( 'preset', 'Presets', 'Serum, Vital…', '/presets', 'presets' ),
+			array( 'music', 'Music', 'Tracks to license', '/music', 'music' ),
+			array( 'gift', 'Free packs', 'Download free', '/en/free/', 'free' ),
+		),
+		'Examples' => array(
+			array( 'ear', 'Before / after', 'Hear our mixes', '/en/#examples', 'examples' ),
+			array( 'star', 'Reviews', 'What artists say', '/en/#reviews', 'reviews' ),
+		),
+		'Community' => array(
+			array( 'chat', 'Chat with us', 'We reply fast', '/en/contacts/', 'chat' ),
+			array( 'users', 'Forum', 'Ask producers', '/en/forum/', 'forum' ),
+			array( 'book', 'Solid Wiki', 'Short guides', '/en/wiki/', 'wiki' ),
+			array( 'info', 'About us', 'Who we are', '/en/about/', 'about' ),
+		),
+	);
+	$rel = '';
+	if ( function_exists( 'wc_get_products' ) ) {
+		$ps = wc_get_products( array( 'limit' => 1, 'status' => 'publish', 'orderby' => 'date', 'order' => 'DESC' ) );
+		if ( $ps ) {
+			$pr = $ps[0]; $img = wp_get_attachment_image_url( $pr->get_image_id(), 'woocommerce_thumbnail' );
+			$rel = '<a class="rel" href="' . $u( get_permalink( $pr->get_id() ), 'latest' ) . '">' . ( $img ? '<img src="' . esc_url( $img ) . '" alt="" width="64" height="64" loading="lazy">' : '' )
+				. '<span><small>Latest release</small><b>' . esc_html( $pr->get_name() ) . '</b></span><i>' . $ico( 'play' ) . '</i></a>';
+		}
+	}
+	$soc = array( 'Instagram' => 'https://www.instagram.com/solid.sound.studio', 'YouTube' => 'https://www.youtube.com/channel/UCeU2yrebmva2mZE4cME4-pg', 'TikTok' => 'https://www.tiktok.com/@solid.sound.studio', 'Facebook' => 'https://www.facebook.com/SolidSoundStudio1' );
+	nocache_headers(); header_remove( 'Cache-Control' ); header( 'Content-Type: text/html; charset=utf-8' );
+	$ajax = esc_url( admin_url( 'admin-ajax.php' ) );
+	?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Solid Sound — links</title><meta name="description" content="Solid Sound: free track feedback, mixing & mastering, Ableton templates & presets, free packs, Get your set heard.">
+<link rel="canonical" href="<?php echo esc_url( home_url( '/en/links/' ) ); ?>"><link rel="icon" href="<?php echo esc_url( content_url( '/uploads/ss-fav-32.png' ) ); ?>" sizes="32x32">
+<meta property="og:title" content="Solid Sound"><meta property="og:description" content="Free track feedback · Mixing & Mastering · Ableton templates"><meta name="theme-color" content="#0b1020">
+<style>*{box-sizing:border-box}html,body{margin:0}body{min-height:100vh;background:radial-gradient(120% 70% at 50% -10%,#1e2a5a 0%,#0b1020 55%,#07090f 100%);color:#e8ecf4;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;justify-content:center;padding:28px 16px calc(24px + env(safe-area-inset-bottom))}
+.w{width:100%;max-width:440px}.hd{text-align:center;margin-bottom:16px}.hd svg{width:84px;height:auto;display:block;margin:0 auto 10px}.hd h1{margin:0;font-size:22px;letter-spacing:.3px}.hd p{margin:6px 0 0;color:#9aa6bd;font-size:13.5px}
+a{color:inherit;text-decoration:none}.b{display:flex;align-items:center;gap:14px;padding:14px 16px;margin:0 0 10px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);transition:transform .15s,border-color .15s,background .15s}
+.b:active{transform:scale(.98)}.b:hover{border-color:rgba(245,164,0,.55);background:rgba(245,164,0,.07)}.b .i{flex:none;display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:11px;background:rgba(245,164,0,.13);color:#f5a400}
+.b b{display:block;font-size:16px}.b small{display:block;color:#9aa6bd;font-size:12.5px;margin-top:2px}.b.hot{background:linear-gradient(135deg,#f5a400,#e08a00);border-color:transparent;color:#111}.b.hot .i{background:rgba(0,0,0,.14);color:#111}.b.hot small{color:#3a2a00}
+.rel{display:flex;align-items:center;gap:12px;padding:10px;margin:0 0 4px;border-radius:14px;background:rgba(255,255,255,.04);border:1px dashed rgba(245,164,0,.45)}.rel img{width:64px;height:64px;border-radius:10px;object-fit:cover}.rel span{flex:1;min-width:0}.rel small{color:#f5a400;font-size:11.5px;text-transform:uppercase;letter-spacing:.8px}.rel b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rel i{color:#f5a400;display:flex}
+h2{margin:18px 2px 8px;font-size:11.5px;letter-spacing:1.2px;text-transform:uppercase;color:#f5a400;font-weight:700}.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.t{display:flex;flex-direction:column;gap:2px;padding:11px 12px;border-radius:13px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);min-width:0}.t:active{transform:scale(.98)}.t:hover{border-color:rgba(245,164,0,.55)}
+.t .i{display:flex;width:32px;height:32px;border-radius:9px;align-items:center;justify-content:center;background:rgba(245,164,0,.13);color:#f5a400;margin-bottom:5px}.t .i svg{width:18px;height:18px}.t b{font-size:14px;line-height:1.2}.t small{color:#9aa6bd;font-size:11.5px}
+@media (max-width:360px){.t b{font-size:13px}}
+.so{display:flex;justify-content:center;gap:14px;margin:20px 0 8px}.so a{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);font-size:12px;font-weight:700;color:#cfd6e4}
+.ft{text-align:center;color:#6b7690;font-size:12px;margin-top:10px}.ft a{color:#9aa6bd;text-decoration:underline}html.lite .b{transition:none}@media (prefers-reduced-motion:reduce){.b{transition:none}}</style></head>
+<body><main class="w"><header class="hd"><svg viewBox="0 0 341 230" role="img" aria-label="Solid Sound"><path fill="#F59E0B" fill-rule="evenodd" d="M169 2L168 225L170 226L339 120L340 113L338 111L172 2ZM201 60L287 113L287 117L287 121L284 123L200 172L199 164L199 62ZM153 3L140 3L130 19L127 21L120 15L110 10L92 2L83 1L55 2L48 4L34 11L26 18L16 28L11 39L7 53L6 76L12 94L18 104L26 112L34 118L45 123L66 130L109 141L120 146L128 154L132 162L133 181L130 188L126 196L120 203L110 209L104 211L91 213L70 211L62 208L52 202L46 198L37 188L26 170L17 147L4 146L2 148L2 224L4 226L15 226L27 210L30 207L50 219L67 225L100 226L109 225L129 217L141 208L152 197L158 185L163 170L163 139L156 123L148 114L140 108L126 100L102 92L68 84L53 79L46 74L40 66L36 59L35 46L36 38L41 30L47 24L54 20L62 16L72 14L88 16L104 24L110 28L120 38L129 53L138 74L140 78L152 79L153 78Z"/></svg><h1>Solid Sound</h1><p>Ableton templates · Mixing &amp; Mastering · Get your set heard</p></header>
+<?php echo '<a class="b hot" href="' . $u( $hot[3], $hot[4] ) . '"><span class="i">' . $ico( $hot[0] ) . '</span><span><b>' . esc_html( $hot[1] ) . '</b><small>' . esc_html( $hot[2] ) . '</small></span></a>';
+echo $rel;
+foreach ( $groups as $gt => $items ) { echo '<h2>' . esc_html( $gt ) . '</h2><div class="g">'; foreach ( $items as $b ) echo '<a class="t" href="' . $u( $b[3], $b[4] ) . '"><span class="i">' . $ico( $b[0] ) . '</span><b>' . esc_html( $b[1] ) . '</b><small>' . esc_html( $b[2] ) . '</small></a>'; echo '</div>'; } ?>
+<nav class="so" aria-label="Social"><?php foreach ( $soc as $n => $l ) echo '<a href="' . esc_url( $l ) . '" target="_blank" rel="noopener" aria-label="' . esc_attr( $n ) . '">' . esc_html( substr( $n, 0, 2 ) ) . '</a>'; ?></nav>
+<p class="ft">© <?php echo esc_html( gmdate( 'Y' ) ); ?> Solid Sound · <a href="<?php echo $u( '/en/', 'home' ); ?>">solid-sound.net</a></p></main>
+<script>(function(){if(navigator.webdriver||!navigator.sendBeacon)return;var D=document,H=0;function go(){if(H)return;H=1;try{var q=new URLSearchParams(location.search),f=new FormData(),U=navigator.userAgent;f.append("action","ss_hit");f.append("p",location.pathname);f.append("n",sessionStorage.getItem("ssS")?"0":"1");sessionStorage.setItem("ssS","1");f.append("r",D.referrer||"");f.append("u",q.get("utm_source")||"");f.append("m",/Mobi|Android|iPhone/.test(U)?"1":"0");f.append("lg",navigator.language||"");f.append("tz",(Intl.DateTimeFormat().resolvedOptions().timeZone)||"");var ap=/Instagram/.test(U)?"Instagram":/FBAN|FBAV|FB_IAB/.test(U)?"Facebook":/musical_ly|TikTok|Bytedance/.test(U)?"TikTok":/Telegram/.test(U)?"Telegram":"";if(ap)f.append("ap",ap);navigator.sendBeacon("<?php echo $ajax; ?>",f)}catch(e){}}
+["pointerdown","touchstart","keydown","scroll"].forEach(function(e){addEventListener(e,go,{once:true,passive:true})});setTimeout(function(){if(D.visibilityState==="visible")go()},8000)})();</script></body></html><?php
+	exit;
+}, 1 );
