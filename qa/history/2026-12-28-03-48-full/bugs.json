@@ -1,0 +1,1977 @@
+{
+ "mode": "full",
+ "date": "2026-12-28T03:48:26.914Z",
+ "stats": {
+  "pages": 130,
+  "clicks": 1259,
+  "sounds": 106,
+  "links": 1648,
+  "blockedRequests": 89,
+  "eyesTiles": 0,
+  "eyesPages": 0,
+  "audioFiles": 36,
+  "plusChecks": 106,
+  "robots": 23
+ },
+ "bugs": [
+  {
+   "sev": "major",
+   "type": "kb-a11y-dup-id",
+   "title": "Одинаковые id у разных элементов (висит 16 проверок подряд)",
+   "steps": [
+    "Открыть https://solid-sound.net/en/all-products/ (компьютер)",
+    "Где: templates"
+   ],
+   "expected": "Уникальные id.",
+   "actual": "Почему важно: Кнопки, якоря и подписи полей начинают работать не с тем элементом.",
+   "sig": "kb|kb-a11y-dup-id|Одинаковые id у разных элементов",
+   "where": [
+    "/en/all-products/",
+    "/en/music/",
+    "/en/free-demo-feedback/",
+    "/en/sell/",
+    "/en/templates/",
+    "/en/presets/",
+    "/en/my-account/",
+    "/en/my-account/edit-account/"
+   ],
+   "devices": [
+    "компьютер",
+    "телефон",
+    "Samsung A31"
+   ],
+   "shot": "shots/10_005.jpg",
+   "streak": 16,
+   "isNew": false
+  },
+  {
+   "sev": "major",
+   "type": "kb-mob-tap",
+   "title": "Кнопки/ссылки слишком маленькие для пальца (висит 16 проверок подряд)",
+   "steps": [
+    "Открыть https://solid-sound.net/en/all-products/ (телефон)",
+    "Где: button «Product 1» 24×8; button «Product 2» 8×8; button «Product 3» 8×8; button «Product 4» 8×8; button «Product 5» 8×8"
+   ],
+   "expected": "Увеличить зону нажатия (padding).",
+   "actual": "Почему важно: Промахиваются и жмут соседнюю кнопку. Норма — 44×44 px (Apple), 48 px (Google).",
+   "sig": "kb|kb-mob-tap|Кнопки/ссылки слишком маленькие для пальца",
+   "where": [
+    "/en/all-products/",
+    "/en/music/",
+    "/en/forum/",
+    "/en/wiki/record-clean-vocals-at-home/",
+    "/en/templates/",
+    "/en/presets/",
+    "/forum/",
+    "/en/my-account/"
+   ],
+   "devices": [
+    "телефон",
+    "Samsung A31"
+   ],
+   "shot": "shots/10_007.jpg",
+   "streak": 16,
+   "isNew": false
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«Why is my rumble muddy?» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/techno-rumble-kick-ableton/",
+    "Нажать «Why is my rumble muddy?»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в ol",
+   "sig": "covered|/en/wiki/techno-rumble-kick-ableton/|Why is my rumble muddy?",
+   "where": [
+    "/en/wiki/techno-rumble-kick-ableton/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/10_010.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "clickerr",
+   "title": "После нажатия «video-box» — ошибка в коде",
+   "steps": [
+    "Открыть https://solid-sound.net/en/free-demo-feedback/",
+    "Нажать «video-box»"
+   ],
+   "expected": "Без ошибок",
+   "actual": "The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22",
+   "sig": "clickerr|The play() request was interrupted by a call to pause(). URL",
+   "where": [
+    "/en/free-demo-feedback/"
+   ],
+   "devices": [
+    "компьютер"
+   ],
+   "shot": "shots/12_007.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«Step 1» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/record-clean-vocals-at-home/",
+    "Нажать «Step 1»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в a.on",
+   "sig": "covered|/en/wiki/record-clean-vocals-at-home/|Step 1",
+   "where": [
+    "/en/wiki/record-clean-vocals-at-home/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/12_010.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«Step 2» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/record-clean-vocals-at-home/",
+    "Нажать «Step 2»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в a.on",
+   "sig": "covered|/en/wiki/record-clean-vocals-at-home/|Step 2",
+   "where": [
+    "/en/wiki/record-clean-vocals-at-home/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/12_011.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«Step 3» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/record-clean-vocals-at-home/",
+    "Нажать «Step 3»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в a.on",
+   "sig": "covered|/en/wiki/record-clean-vocals-at-home/|Step 3",
+   "where": [
+    "/en/wiki/record-clean-vocals-at-home/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/12_012.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«Step 5» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/record-clean-vocals-at-home/",
+    "Нажать «Step 5»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в a.on",
+   "sig": "covered|/en/wiki/record-clean-vocals-at-home/|Step 5",
+   "where": [
+    "/en/wiki/record-clean-vocals-at-home/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/12_013.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«Step 6» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/record-clean-vocals-at-home/",
+    "Нажать «Step 6»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в a.on",
+   "sig": "covered|/en/wiki/record-clean-vocals-at-home/|Step 6",
+   "where": [
+    "/en/wiki/record-clean-vocals-at-home/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/12_014.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«How do I stop popping sounds on my vocals?» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/record-clean-vocals-at-home/",
+    "Нажать «How do I stop popping sounds on my vocals?»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в a",
+   "sig": "covered|/en/wiki/record-clean-vocals-at-home/|How do I stop popping sounds on my vocals?",
+   "where": [
+    "/en/wiki/record-clean-vocals-at-home/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/12_015.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«Wrong label» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/why-labels-ignore-your-techno-demo/",
+    "Нажать «Wrong label»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в ol",
+   "sig": "covered|/en/wiki/why-labels-ignore-your-techno-demo/|Wrong label",
+   "where": [
+    "/en/wiki/why-labels-ignore-your-techno-demo/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/12_017.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«Unfinished mix» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/why-labels-ignore-your-techno-demo/",
+    "Нажать «Unfinished mix»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в ol",
+   "sig": "covered|/en/wiki/why-labels-ignore-your-techno-demo/|Unfinished mix",
+   "where": [
+    "/en/wiki/why-labels-ignore-your-techno-demo/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/12_018.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«Messy submission» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/why-labels-ignore-your-techno-demo/",
+    "Нажать «Messy submission»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в ol",
+   "sig": "covered|/en/wiki/why-labels-ignore-your-techno-demo/|Messy submission",
+   "where": [
+    "/en/wiki/why-labels-ignore-your-techno-demo/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/12_019.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«Email template» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/why-labels-ignore-your-techno-demo/",
+    "Нажать «Email template»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в ol",
+   "sig": "covered|/en/wiki/why-labels-ignore-your-techno-demo/|Email template",
+   "where": [
+    "/en/wiki/why-labels-ignore-your-techno-demo/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/12_020.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«Checklist» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/why-labels-ignore-your-techno-demo/",
+    "Нажать «Checklist»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в ol",
+   "sig": "covered|/en/wiki/why-labels-ignore-your-techno-demo/|Checklist",
+   "where": [
+    "/en/wiki/why-labels-ignore-your-techno-demo/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/12_021.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«FAQ» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/why-labels-ignore-your-techno-demo/",
+    "Нажать «FAQ»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в ol",
+   "sig": "covered|/en/wiki/why-labels-ignore-your-techno-demo/|FAQ",
+   "where": [
+    "/en/wiki/why-labels-ignore-your-techno-demo/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/12_022.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«How long should I wait before following up?» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/why-labels-ignore-your-techno-demo/",
+    "Нажать «How long should I wait before following up?»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в a",
+   "sig": "covered|/en/wiki/why-labels-ignore-your-techno-demo/|How long should I wait before following up?",
+   "where": [
+    "/en/wiki/why-labels-ignore-your-techno-demo/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/12_023.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«Mixing vs mastering at a glance» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/mixing-vs-mastering/",
+    "Нажать «Mixing vs mastering at a glance»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в a",
+   "sig": "covered|/en/wiki/mixing-vs-mastering/|Mixing vs mastering at a glance",
+   "where": [
+    "/en/wiki/mixing-vs-mastering/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/13_004.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«What mastering does» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/mixing-vs-mastering/",
+    "Нажать «What mastering does»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в ol",
+   "sig": "covered|/en/wiki/mixing-vs-mastering/|What mastering does",
+   "where": [
+    "/en/wiki/mixing-vs-mastering/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/13_005.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«3 common mistakes» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/mixing-vs-mastering/",
+    "Нажать «3 common mistakes»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в ol",
+   "sig": "covered|/en/wiki/mixing-vs-mastering/|3 common mistakes",
+   "where": [
+    "/en/wiki/mixing-vs-mastering/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/13_006.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«Why Ableton crackles» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/ableton-cpu-latency-routing/",
+    "Нажать «Why Ableton crackles»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в a",
+   "sig": "covered|/en/wiki/ableton-cpu-latency-routing/|Why Ableton crackles",
+   "where": [
+    "/en/wiki/ableton-cpu-latency-routing/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/14_007.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«9 fixes, from quick to deep» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/ableton-cpu-latency-routing/",
+    "Нажать «9 fixes, from quick to deep»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в a",
+   "sig": "covered|/en/wiki/ableton-cpu-latency-routing/|9 fixes, from quick to deep",
+   "where": [
+    "/en/wiki/ableton-cpu-latency-routing/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/14_008.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«FAQ» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/ableton-cpu-latency-routing/",
+    "Нажать «FAQ»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в a.on",
+   "sig": "covered|/en/wiki/ableton-cpu-latency-routing/|FAQ",
+   "where": [
+    "/en/wiki/ableton-cpu-latency-routing/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/14_009.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«What buffer size should I use in Ableton?» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/ableton-cpu-latency-routing/",
+    "Нажать «What buffer size should I use in Ableton?»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в a",
+   "sig": "covered|/en/wiki/ableton-cpu-latency-routing/|What buffer size should I use in Ableton?",
+   "where": [
+    "/en/wiki/ableton-cpu-latency-routing/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/14_010.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«Is ASIO4ALL good enough?» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/ableton-cpu-latency-routing/",
+    "Нажать «Is ASIO4ALL good enough?»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в ol",
+   "sig": "covered|/en/wiki/ableton-cpu-latency-routing/|Is ASIO4ALL good enough?",
+   "where": [
+    "/en/wiki/ableton-cpu-latency-routing/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/14_011.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«How a balanced cable works (in plain words)» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/balanced-vs-unbalanced-cables/",
+    "Нажать «How a balanced cable works (in plain words)»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в a",
+   "sig": "covered|/en/wiki/balanced-vs-unbalanced-cables/|How a balanced cable works (in plain words)",
+   "where": [
+    "/en/wiki/balanced-vs-unbalanced-cables/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/15_004.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«XLR, TRS, TS, RCA: what each one is» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/balanced-vs-unbalanced-cables/",
+    "Нажать «XLR, TRS, TS, RCA: what each one is»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в ol",
+   "sig": "covered|/en/wiki/balanced-vs-unbalanced-cables/|XLR, TRS, TS, RCA: what each one is",
+   "where": [
+    "/en/wiki/balanced-vs-unbalanced-cables/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/15_005.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«Which cable goes where in a vocal studio» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/balanced-vs-unbalanced-cables/",
+    "Нажать «Which cable goes where in a vocal studio»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в ol",
+   "sig": "covered|/en/wiki/balanced-vs-unbalanced-cables/|Which cable goes where in a vocal studio",
+   "where": [
+    "/en/wiki/balanced-vs-unbalanced-cables/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/15_006.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«How long can a cable be?» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/balanced-vs-unbalanced-cables/",
+    "Нажать «How long can a cable be?»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в ol",
+   "sig": "covered|/en/wiki/balanced-vs-unbalanced-cables/|How long can a cable be?",
+   "where": [
+    "/en/wiki/balanced-vs-unbalanced-cables/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/15_007.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«Does cable quality matter?» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/balanced-vs-unbalanced-cables/",
+    "Нажать «Does cable quality matter?»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в ol",
+   "sig": "covered|/en/wiki/balanced-vs-unbalanced-cables/|Does cable quality matter?",
+   "where": [
+    "/en/wiki/balanced-vs-unbalanced-cables/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/15_008.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«Hum and ground loops: how to find and fix them» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/balanced-vs-unbalanced-cables/",
+    "Нажать «Hum and ground loops: how to find and fix them»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в ol",
+   "sig": "covered|/en/wiki/balanced-vs-unbalanced-cables/|Hum and ground loops: how to find and fix them",
+   "where": [
+    "/en/wiki/balanced-vs-unbalanced-cables/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/15_009.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«Cable care: keep them alive» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/balanced-vs-unbalanced-cables/",
+    "Нажать «Cable care: keep them alive»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в ol",
+   "sig": "covered|/en/wiki/balanced-vs-unbalanced-cables/|Cable care: keep them alive",
+   "where": [
+    "/en/wiki/balanced-vs-unbalanced-cables/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/15_010.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«Cable checklist before you press REC» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/balanced-vs-unbalanced-cables/",
+    "Нажать «Cable checklist before you press REC»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в ol",
+   "sig": "covered|/en/wiki/balanced-vs-unbalanced-cables/|Cable checklist before you press REC",
+   "where": [
+    "/en/wiki/balanced-vs-unbalanced-cables/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/15_011.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«FAQ» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/balanced-vs-unbalanced-cables/",
+    "Нажать «FAQ»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в ol",
+   "sig": "covered|/en/wiki/balanced-vs-unbalanced-cables/|FAQ",
+   "where": [
+    "/en/wiki/balanced-vs-unbalanced-cables/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/15_012.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«What is the difference between balanced and unbalanced cable» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/balanced-vs-unbalanced-cables/",
+    "Нажать «What is the difference between balanced and unbalanced cable»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в a",
+   "sig": "covered|/en/wiki/balanced-vs-unbalanced-cables/|What is the difference between balanced and unbalanced cable",
+   "where": [
+    "/en/wiki/balanced-vs-unbalanced-cables/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/15_013.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«Can you recreate any sound?» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/how-to-recreate-a-sound-synth/",
+    "Нажать «Can you recreate any sound?»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в a",
+   "sig": "covered|/en/wiki/how-to-recreate-a-sound-synth/|Can you recreate any sound?",
+   "where": [
+    "/en/wiki/how-to-recreate-a-sound-synth/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/15_015.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«The 5-step method» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/how-to-recreate-a-sound-synth/",
+    "Нажать «The 5-step method»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в a",
+   "sig": "covered|/en/wiki/how-to-recreate-a-sound-synth/|The 5-step method",
+   "where": [
+    "/en/wiki/how-to-recreate-a-sound-synth/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/15_016.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«Why synth MIDI sounds fake» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/how-to-recreate-a-sound-synth/",
+    "Нажать «Why synth MIDI sounds fake»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в a",
+   "sig": "covered|/en/wiki/how-to-recreate-a-sound-synth/|Why synth MIDI sounds fake",
+   "where": [
+    "/en/wiki/how-to-recreate-a-sound-synth/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/15_017.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«FAQ» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/how-to-recreate-a-sound-synth/",
+    "Нажать «FAQ»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в a.on",
+   "sig": "covered|/en/wiki/how-to-recreate-a-sound-synth/|FAQ",
+   "where": [
+    "/en/wiki/how-to-recreate-a-sound-synth/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/15_018.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«Can you recreate any sound on a synth?» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/how-to-recreate-a-sound-synth/",
+    "Нажать «Can you recreate any sound on a synth?»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в a",
+   "sig": "covered|/en/wiki/how-to-recreate-a-sound-synth/|Can you recreate any sound on a synth?",
+   "where": [
+    "/en/wiki/how-to-recreate-a-sound-synth/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/15_019.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«What an audio interface actually does» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/audio-interface-for-vocals/",
+    "Нажать «What an audio interface actually does»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в a",
+   "sig": "covered|/en/wiki/audio-interface-for-vocals/|What an audio interface actually does",
+   "where": [
+    "/en/wiki/audio-interface-for-vocals/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/16_008.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«Preamps: clean gain is what you are buying» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/audio-interface-for-vocals/",
+    "Нажать «Preamps: clean gain is what you are buying»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в ol",
+   "sig": "covered|/en/wiki/audio-interface-for-vocals/|Preamps: clean gain is what you are buying",
+   "where": [
+    "/en/wiki/audio-interface-for-vocals/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/16_009.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«Direct monitoring and latency» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/audio-interface-for-vocals/",
+    "Нажать «Direct monitoring and latency»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в ol",
+   "sig": "covered|/en/wiki/audio-interface-for-vocals/|Direct monitoring and latency",
+   "where": [
+    "/en/wiki/audio-interface-for-vocals/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/16_010.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«Sample rate and bit depth» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/audio-interface-for-vocals/",
+    "Нажать «Sample rate and bit depth»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в ol",
+   "sig": "covered|/en/wiki/audio-interface-for-vocals/|Sample rate and bit depth",
+   "where": [
+    "/en/wiki/audio-interface-for-vocals/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/16_011.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«Drivers and USB tips» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/audio-interface-for-vocals/",
+    "Нажать «Drivers and USB tips»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в ol",
+   "sig": "covered|/en/wiki/audio-interface-for-vocals/|Drivers and USB tips",
+   "where": [
+    "/en/wiki/audio-interface-for-vocals/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/16_012.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«Respected interfaces, from first to rack» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/audio-interface-for-vocals/",
+    "Нажать «Respected interfaces, from first to rack»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в ol",
+   "sig": "covered|/en/wiki/audio-interface-for-vocals/|Respected interfaces, from first to rack",
+   "where": [
+    "/en/wiki/audio-interface-for-vocals/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/16_013.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«Interface checklist before you press REC» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/audio-interface-for-vocals/",
+    "Нажать «Interface checklist before you press REC»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в ol",
+   "sig": "covered|/en/wiki/audio-interface-for-vocals/|Interface checklist before you press REC",
+   "where": [
+    "/en/wiki/audio-interface-for-vocals/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/16_014.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«FAQ» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/audio-interface-for-vocals/",
+    "Нажать «FAQ»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в ol",
+   "sig": "covered|/en/wiki/audio-interface-for-vocals/|FAQ",
+   "where": [
+    "/en/wiki/audio-interface-for-vocals/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/16_015.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«Do I need 48V phantom power?» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/audio-interface-for-vocals/",
+    "Нажать «Do I need 48V phantom power?»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в a",
+   "sig": "covered|/en/wiki/audio-interface-for-vocals/|Do I need 48V phantom power?",
+   "where": [
+    "/en/wiki/audio-interface-for-vocals/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/16_016.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«How the ear hears distance» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/reverb-width-stereo-depth/",
+    "Нажать «How the ear hears distance»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в a",
+   "sig": "covered|/en/wiki/reverb-width-stereo-depth/|How the ear hears distance",
+   "where": [
+    "/en/wiki/reverb-width-stereo-depth/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/16_017.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«6 steps to a 3D mix» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/reverb-width-stereo-depth/",
+    "Нажать «6 steps to a 3D mix»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в a",
+   "sig": "covered|/en/wiki/reverb-width-stereo-depth/|6 steps to a 3D mix",
+   "where": [
+    "/en/wiki/reverb-width-stereo-depth/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/16_018.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«4 common mistakes» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/reverb-width-stereo-depth/",
+    "Нажать «4 common mistakes»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в a",
+   "sig": "covered|/en/wiki/reverb-width-stereo-depth/|4 common mistakes",
+   "where": [
+    "/en/wiki/reverb-width-stereo-depth/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/16_019.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«FAQ» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/reverb-width-stereo-depth/",
+    "Нажать «FAQ»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в a.on",
+   "sig": "covered|/en/wiki/reverb-width-stereo-depth/|FAQ",
+   "where": [
+    "/en/wiki/reverb-width-stereo-depth/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/16_020.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«How do I make a sound appear more distant?» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/reverb-width-stereo-depth/",
+    "Нажать «How do I make a sound appear more distant?»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в a",
+   "sig": "covered|/en/wiki/reverb-width-stereo-depth/|How do I make a sound appear more distant?",
+   "where": [
+    "/en/wiki/reverb-width-stereo-depth/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/16_021.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«Should bass be in mono?» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/reverb-width-stereo-depth/",
+    "Нажать «Should bass be in mono?»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в ol",
+   "sig": "covered|/en/wiki/reverb-width-stereo-depth/|Should bass be in mono?",
+   "where": [
+    "/en/wiki/reverb-width-stereo-depth/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/16_022.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«Closed-back vs open-back» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/closed-back-headphones-for-recording/",
+    "Нажать «Closed-back vs open-back»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в a",
+   "sig": "covered|/en/wiki/closed-back-headphones-for-recording/|Closed-back vs open-back",
+   "where": [
+    "/en/wiki/closed-back-headphones-for-recording/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/17_008.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«Studio standards you can trust» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/closed-back-headphones-for-recording/",
+    "Нажать «Studio standards you can trust»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в a",
+   "sig": "covered|/en/wiki/closed-back-headphones-for-recording/|Studio standards you can trust",
+   "where": [
+    "/en/wiki/closed-back-headphones-for-recording/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/17_009.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«Fit, pads and comfort» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/closed-back-headphones-for-recording/",
+    "Нажать «Fit, pads and comfort»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в a",
+   "sig": "covered|/en/wiki/closed-back-headphones-for-recording/|Fit, pads and comfort",
+   "where": [
+    "/en/wiki/closed-back-headphones-for-recording/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/17_010.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«Level, click track and the headphone mix» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/closed-back-headphones-for-recording/",
+    "Нажать «Level, click track and the headphone mix»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в a",
+   "sig": "covered|/en/wiki/closed-back-headphones-for-recording/|Level, click track and the headphone mix",
+   "where": [
+    "/en/wiki/closed-back-headphones-for-recording/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/17_011.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«The one-ear trick, and its risk» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/closed-back-headphones-for-recording/",
+    "Нажать «The one-ear trick, and its risk»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в a",
+   "sig": "covered|/en/wiki/closed-back-headphones-for-recording/|The one-ear trick, and its risk",
+   "where": [
+    "/en/wiki/closed-back-headphones-for-recording/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/17_012.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«Impedance and the headphone output» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/closed-back-headphones-for-recording/",
+    "Нажать «Impedance and the headphone output»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в a",
+   "sig": "covered|/en/wiki/closed-back-headphones-for-recording/|Impedance and the headphone output",
+   "where": [
+    "/en/wiki/closed-back-headphones-for-recording/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/17_013.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«Headphone checklist before you press REC» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/closed-back-headphones-for-recording/",
+    "Нажать «Headphone checklist before you press REC»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в a",
+   "sig": "covered|/en/wiki/closed-back-headphones-for-recording/|Headphone checklist before you press REC",
+   "where": [
+    "/en/wiki/closed-back-headphones-for-recording/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/17_014.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«FAQ» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/closed-back-headphones-for-recording/",
+    "Нажать «FAQ»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в a",
+   "sig": "covered|/en/wiki/closed-back-headphones-for-recording/|FAQ",
+   "where": [
+    "/en/wiki/closed-back-headphones-for-recording/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/17_015.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«Do headphone impedance and ohms matter?» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/closed-back-headphones-for-recording/",
+    "Нажать «Do headphone impedance and ohms matter?»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в a",
+   "sig": "covered|/en/wiki/closed-back-headphones-for-recording/|Do headphone impedance and ohms matter?",
+   "where": [
+    "/en/wiki/closed-back-headphones-for-recording/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/17_016.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«What is sidechain compression?» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/compression-sidechain-explained/",
+    "Нажать «What is sidechain compression?»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в ol",
+   "sig": "covered|/en/wiki/compression-sidechain-explained/|What is sidechain compression?",
+   "where": [
+    "/en/wiki/compression-sidechain-explained/"
+   ],
+   "devices": [
+    "компьютер",
+    "телефон"
+   ],
+   "shot": "shots/17_018.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«What attack and release should I use?» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/compression-sidechain-explained/",
+    "Нажать «What attack and release should I use?»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в ol",
+   "sig": "covered|/en/wiki/compression-sidechain-explained/|What attack and release should I use?",
+   "where": [
+    "/en/wiki/compression-sidechain-explained/"
+   ],
+   "devices": [
+    "компьютер"
+   ],
+   "shot": "shots/17_019.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«Listen · 5 min» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/compression-sidechain-explained/",
+    "Нажать «Listen · 5 min»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в a",
+   "sig": "covered|/en/wiki/compression-sidechain-explained/|Listen · 5 min",
+   "where": [
+    "/en/wiki/compression-sidechain-explained/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/17_020.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "covered",
+   "title": "«How is compression different from volume or normalization?» нельзя нажать — сверху лежит другой элемент",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/compression-sidechain-explained/",
+    "Нажать «How is compression different from volume or normalization?»"
+   ],
+   "expected": "Кнопка нажимается",
+   "actual": "Клик попадает в a",
+   "sig": "covered|/en/wiki/compression-sidechain-explained/|How is compression different from volume or normalization?",
+   "where": [
+    "/en/wiki/compression-sidechain-explained/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/17_021.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "kb-perf-blocking-js",
+   "title": "↩ вернулся после исправления: Скрипты в <head> без defer/async — тормозят показ страницы",
+   "steps": [
+    "Открыть https://solid-sound.net/en/my-account/edit-account/ (компьютер)",
+    "Где: https://solid-sound.net/wp-includes/js/zxcvbn-async.min.js; https://solid-sound.net/wp-includes/js/dist/hooks.min.js; https://solid-sound.net/wp-includes/js/dist/i18n.min.js; https://solid-sound.net/wp-admin/js/password-strength-meter.min.js"
+   ],
+   "expected": "defer (правило проекта в CLAUDE.md).",
+   "actual": "Почему важно: Браузер ждёт скачивания скрипта, страница белая.",
+   "sig": "kb|kb-perf-blocking-js|Скрипты в <head> без defer/async — тормозят показ страницы",
+   "where": [
+    "/en/my-account/edit-account/"
+   ],
+   "devices": [
+    "компьютер",
+    "телефон"
+   ],
+   "shot": "shots/19_003.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "ears-start",
+   "title": "↩ вернулся после исправления: Превью «01-Before.mp3» начинается с тишины (4.4 с)",
+   "steps": [
+    "Открыть https://solid-sound.net/en/all-products/",
+    "Нажать ▶ у трека «01-Before.mp3»"
+   ],
+   "expected": "Музыка с первой секунды — покупатель слушает 2–3 секунды",
+   "actual": "Первые 4.4 с тишина",
+   "sig": "ears-start|01-Before.mp3",
+   "where": [
+    "/en/all-products/"
+   ],
+   "devices": [
+    "звук"
+   ],
+   "shot": "",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "plus-js",
+   "sig": "plus-js|webkit|ResizeObserver loop completed with undelivered not",
+   "title": "↩ вернулся после исправления: Ошибка скрипта в Safari iPhone: «ResizeObserver loop completed with undelivered notifications.»",
+   "steps": [
+    "Открыть https://solid-sound.net/en/ (Safari iPhone)"
+   ],
+   "expected": "Без ошибок скриптов",
+   "actual": "ResizeObserver loop completed with undelivered notifications.",
+   "where": [
+    "/en/"
+   ],
+   "devices": [
+    "Safari iPhone"
+   ],
+   "shot": "shots/21_001_webkit_en_.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "plus-js",
+   "sig": "plus-js|firefox|[JavaScript Error: \"Cookie “_fbp” has been rejecte",
+   "title": "↩ вернулся после исправления: Ошибка скрипта в Firefox ПК: «[JavaScript Error: \"Cookie “_fbp” has been rejected for invalid domain»",
+   "steps": [
+    "Открыть https://solid-sound.net/en/ (Firefox ПК)"
+   ],
+   "expected": "Без ошибок скриптов",
+   "actual": "[JavaScript Error: \"Cookie “_fbp” has been rejected for invalid domain.\" {file: \"https://solid-sound.net/en/\" line: 0}]",
+   "where": [
+    "/en/"
+   ],
+   "devices": [
+    "Firefox ПК"
+   ],
+   "shot": "shots/21_012_firefox_en_.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "plus-focus-ring",
+   "sig": "plus-ring|/en/",
+   "title": "↩ вернулся после исправления: Не видно, где фокус клавиатуры (нет рамки)",
+   "steps": [
+    "Открыть https://solid-sound.net/en/",
+    "Нажимать Tab"
+   ],
+   "expected": "У кнопки в фокусе видна рамка",
+   "actual": "input «»; input «BPM»; input «on»",
+   "where": [
+    "/en/"
+   ],
+   "devices": [
+    "Клавиатура"
+   ],
+   "shot": "shots/22_001_keys_en_.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "plus-focus-hidden",
+   "sig": "plus-fh|/en/all-products/",
+   "title": "↩ вернулся после исправления: Tab попадает на невидимые элементы",
+   "steps": [
+    "Открыть https://solid-sound.net/en/all-products/",
+    "Нажимать Tab"
+   ],
+   "expected": "Фокус только на видимых кнопках",
+   "actual": "a «Time Goes Fast Documentary Pia»; a «Melodic Techno Presets»",
+   "where": [
+    "/en/all-products/"
+   ],
+   "devices": [
+    "Клавиатура"
+   ],
+   "shot": "shots/22_002_keys_en_all_products_.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "plus-focus-ring",
+   "sig": "plus-ring|/en/studio-calculator/",
+   "title": "↩ вернулся после исправления: Не видно, где фокус клавиатуры (нет рамки)",
+   "steps": [
+    "Открыть https://solid-sound.net/en/studio-calculator/",
+    "Нажимать Tab"
+   ],
+   "expected": "У кнопки в фокусе видна рамка",
+   "actual": "input «»; input «12»; input «on»",
+   "where": [
+    "/en/studio-calculator/"
+   ],
+   "devices": [
+    "Клавиатура"
+   ],
+   "shot": "shots/22_005_keys_en_studio_calculator_.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "major",
+   "type": "plus-visual",
+   "sig": "plus-vis|phone_product_infinity.png",
+   "title": "↩ вернулся после исправления: Страница сильно изменилась со вчера (телефон) — так задумано?",
+   "steps": [
+    "Открыть https://solid-sound.net/product/infinity/"
+   ],
+   "expected": "Изменения только те, что делали",
+   "actual": "Изменилось 23% картинки, высота 0% (слева вчера, справа сегодня)",
+   "where": [
+    "/product/infinity/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/23_002_visual_phone_product_infinity.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "minor",
+   "type": "kb-mob-font",
+   "title": "Слишком мелкий текст на телефоне (меньше 12 px)",
+   "steps": [
+    "Открыть https://solid-sound.net/en/all-products/ (телефон)",
+    "Где: span.ssp-cur «0:02» 10px; span.ssp-dur «5:21» 10px"
+   ],
+   "expected": "Минимум 12–13 px для подписей, 15–16 для текста.",
+   "actual": "Почему важно: Нечитаемо без увеличения.",
+   "sig": "kb|kb-mob-font|Слишком мелкий текст на телефоне (меньше 12 px)",
+   "where": [
+    "/en/all-products/",
+    "/en/music/",
+    "/en/data-deletion/",
+    "/en/sitemap/",
+    "/en/wiki/techno-rumble-kick-ableton/",
+    "/studio-calculator/",
+    "/product/pitch/",
+    "/en/get-heard/",
+    "/product/melodic-techno-presets/",
+    "/en/wiki/how-much-do-djs-get-paid/",
+    "/en/wiki/why-labels-ignore-your-techno-demo/",
+    "/en/why-solid-sound/",
+    "/product/time-goes-fast-documentary-piano/",
+    "/en/prices/",
+    "/en/wiki/mixing-vs-mastering/",
+    "/product/protos/",
+    "/product/techno-christmas-synthwave/",
+    "/en/wiki/ableton-cpu-latency-routing/",
+    "/product/kratos/",
+    "/en/about/",
+    "/en/wiki/how-to-recreate-a-sound-synth/",
+    "/product/infinity/",
+    "/en/creator-terms/",
+    "/en/wiki/audio-interface-for-vocals/",
+    "/en/cancel-order/",
+    "/en/wiki/reverb-width-stereo-depth/",
+    "/product/intricate/",
+    "/en/free/",
+    "/en/wiki/closed-back-headphones-for-recording/",
+    "/en/wiki/how-much-does-mixing-and-mastering-cost/",
+    "/en/wiki/compression-sidechain-explained/",
+    "/product/mutualism/",
+    "/ua/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/10_008.jpg",
+   "streak": 3,
+   "isNew": false
+  },
+  {
+   "sev": "minor",
+   "type": "style-pill",
+   "title": "Кнопка «Play demo» круглая («таблетка»), а не в стиле сайта",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/techno-rumble-kick-ableton/",
+    "Найти кнопку «Play demo»"
+   ],
+   "expected": "Прямоугольная кнопка со скруглёнными углами 8–12px, как остальные кнопки сайта",
+   "actual": "Углы скруглены полностью (радиус 999px при высоте 44px)",
+   "sig": "pill|Play demo",
+   "where": [
+    "/en/wiki/techno-rumble-kick-ableton/",
+    "/en/wiki/how-loud-should-techno-master-be/",
+    "/en/wiki/record-clean-vocals-at-home/",
+    "/en/wiki/how-much-do-djs-get-paid/",
+    "/en/wiki/why-labels-ignore-your-techno-demo/",
+    "/en/wiki/how-to-promote-yourself-as-a-dj/",
+    "/en/wiki/mixing-vs-mastering/",
+    "/en/wiki/how-to-get-booked-as-a-dj/",
+    "/en/wiki/ableton-cpu-latency-routing/",
+    "/en/wiki/balanced-vs-unbalanced-cables/",
+    "/en/wiki/how-to-recreate-a-sound-synth/",
+    "/en/wiki/audio-interface-for-vocals/",
+    "/en/wiki/reverb-width-stereo-depth/",
+    "/en/wiki/closed-back-headphones-for-recording/",
+    "/en/wiki/how-much-does-mixing-and-mastering-cost/",
+    "/en/wiki/compression-sidechain-explained/"
+   ],
+   "devices": [
+    "компьютер",
+    "телефон"
+   ],
+   "shot": "shots/10_009.jpg",
+   "streak": 3,
+   "isNew": false
+  },
+  {
+   "sev": "minor",
+   "type": "kb-perf-img-dims",
+   "title": "Картинки без размеров — страница «прыгает» при загрузке",
+   "steps": [
+    "Открыть https://solid-sound.net/product/pitch/ (компьютер)",
+    "Где: hqdefault.jpg"
+   ],
+   "expected": "width/height или aspect-ratio.",
+   "actual": "Почему важно: Пока грузится картинка, текст и кнопки съезжают — промахи, плохая оценка Google (CLS).",
+   "sig": "kb|kb-perf-img-dims|Картинки без размеров — страница «прыгает» при загрузке",
+   "where": [
+    "/product/pitch/",
+    "/product/melodic-techno-presets/",
+    "/product/time-goes-fast-documentary-piano/",
+    "/product/protos/",
+    "/product/kratos/",
+    "/product/infinity/",
+    "/product/intricate/",
+    "/product/mutualism/"
+   ],
+   "devices": [
+    "компьютер",
+    "телефон"
+   ],
+   "shot": "shots/10_011.jpg",
+   "streak": 3,
+   "isNew": false
+  },
+  {
+   "sev": "minor",
+   "type": "kb-a11y-contrast",
+   "title": "Текст плохо читается: слишком бледный на фоне",
+   "steps": [
+    "Открыть https://solid-sound.net/en/free-demo-feedback/ (компьютер)",
+    "Где: a.btn «GET A FREE DEMO FEEDBACK» 1.2:1"
+   ],
+   "expected": "Контраст не ниже 4.5:1 (мелкий текст).",
+   "actual": "Почему важно: На телефоне на улице такой текст не видно.",
+   "sig": "kb|kb-a11y-contrast|Текст плохо читается: слишком бледный на фоне",
+   "where": [
+    "/en/free-demo-feedback/"
+   ],
+   "devices": [
+    "компьютер",
+    "телефон"
+   ],
+   "shot": "shots/12_004.jpg",
+   "streak": 3,
+   "isNew": false
+  },
+  {
+   "sev": "minor",
+   "type": "style-pill",
+   "title": "Кнопка «Listen · 5 min» круглая («таблетка»), а не в стиле сайта",
+   "steps": [
+    "Открыть https://solid-sound.net/en/wiki/compression-sidechain-explained/",
+    "Найти кнопку «Listen · 5 min»"
+   ],
+   "expected": "Прямоугольная кнопка со скруглёнными углами 8–12px, как остальные кнопки сайта",
+   "actual": "Углы скруглены полностью (радиус 999px при высоте 47px)",
+   "sig": "pill|Listen · 5 min",
+   "where": [
+    "/en/wiki/compression-sidechain-explained/"
+   ],
+   "devices": [
+    "компьютер",
+    "телефон"
+   ],
+   "shot": "shots/17_017.jpg",
+   "streak": 3,
+   "isNew": false
+  },
+  {
+   "sev": "minor",
+   "type": "kb-perf-img-heavy",
+   "title": "Очень тяжёлая картинка (больше 400 КБ)",
+   "steps": [
+    "Открыть https://solid-sound.net/product/melodic-techno-presets/ (компьютер)",
+    "Где: https://solid-sound.net/wp-content/uploads/x64d92b5c939ce.png.pagespeed.ic.LNls-UyLeC.png 405 КБ"
+   ],
+   "expected": "WebP/AVIF, сжать, нужный размер.",
+   "actual": "Почему важно: На мобильном интернете страница грузится секунды; Google ставит ниже.",
+   "sig": "kb|kb-perf-img-heavy|Очень тяжёлая картинка (больше 400 КБ)",
+   "where": [
+    "/product/melodic-techno-presets/",
+    "/product/time-goes-fast-documentary-piano/",
+    "/product/techno-christmas-synthwave/"
+   ],
+   "devices": [
+    "компьютер",
+    "телефон"
+   ],
+   "shot": "shots/11_008.jpg",
+   "streak": 2,
+   "isNew": false
+  },
+  {
+   "sev": "minor",
+   "type": "kb-a11y-img-alt",
+   "title": "Картинки без подписи (alt)",
+   "steps": [
+    "Открыть https://solid-sound.net/product/melodic-techno-presets/ (компьютер)",
+    "Где: x64d92b5c939ce.png.pagespeed.ic.LNls-UyLeC.png"
+   ],
+   "expected": "alt с названием товара/смыслом.",
+   "actual": "Почему важно: Google Картинки не понимают картинку; незрячий покупатель слышит «изображение».",
+   "sig": "kb|kb-a11y-img-alt|Картинки без подписи (alt)",
+   "where": [
+    "/product/melodic-techno-presets/",
+    "/product/time-goes-fast-documentary-piano/"
+   ],
+   "devices": [
+    "компьютер",
+    "телефон"
+   ],
+   "shot": "shots/11_007.jpg",
+   "streak": 2,
+   "isNew": false
+  },
+  {
+   "sev": "minor",
+   "type": "kb-perf-img-oversize",
+   "title": "Картинка загружается намного больше, чем показывается",
+   "steps": [
+    "Открыть https://solid-sound.net/en/free-demo-feedback/ (компьютер)",
+    "Где: P1_3.jpg 1080px → 218px"
+   ],
+   "expected": "srcset / миниатюра нужного размера.",
+   "actual": "Почему важно: Лишние мегабайты на каждой загрузке.",
+   "sig": "kb|kb-perf-img-oversize|Картинка загружается намного больше, чем показывается",
+   "where": [
+    "/en/free-demo-feedback/"
+   ],
+   "devices": [
+    "компьютер"
+   ],
+   "shot": "shots/12_006.jpg",
+   "streak": 2,
+   "isNew": false
+  },
+  {
+   "sev": "minor",
+   "type": "kb-mob-input-zoom",
+   "title": "Поле ввода с шрифтом меньше 16 px — iPhone сам увеличивает страницу",
+   "steps": [
+    "Открыть https://solid-sound.net/en/ (телефон)",
+    "Где: input «BPM» 14px"
+   ],
+   "expected": "font-size: 16px у полей ввода на телефоне.",
+   "actual": "Почему важно: При нажатии на поле страница «прыгает» и съезжает — раздражает на оформлении заказа.",
+   "sig": "kb|kb-mob-input-zoom|Поле ввода с шрифтом меньше 16 px — iPhone сам увеличивает страницу",
+   "where": [
+    "/en/",
+    "/ua/",
+    "/de/",
+    "/fr/",
+    "/pt/",
+    "/es/",
+    "/it/"
+   ],
+   "devices": [
+    "телефон",
+    "Samsung A31"
+   ],
+   "shot": "shots/10_002.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "check",
+   "type": "kb-perf-weight",
+   "title": "Страница весит больше 3 МБ",
+   "steps": [
+    "Открыть https://solid-sound.net/product/mutualism/ (компьютер)"
+   ],
+   "expected": "Смотреть, что самое тяжёлое.",
+   "actual": "Скачано 4.6 МБ. Почему важно: На 3G/4G в дороге — долго и дорого.",
+   "sig": "kb|kb-perf-weight|Страница весит больше 3 МБ",
+   "where": [
+    "/product/mutualism/",
+    "/en/my-account/edit-account/"
+   ],
+   "devices": [
+    "компьютер",
+    "телефон"
+   ],
+   "shot": "shots/17_023.jpg",
+   "streak": 4,
+   "isNew": false
+  },
+  {
+   "sev": "check",
+   "type": "style-odd",
+   "title": "Кнопка «SEND MY SET →» скруглена не так, как остальные",
+   "steps": [
+    "Открыть https://solid-sound.net/en/get-heard/"
+   ],
+   "expected": "Скругление углов 8–12px",
+   "actual": "Радиус 5px",
+   "sig": "odd|SEND MY SET →",
+   "where": [
+    "/en/get-heard/"
+   ],
+   "devices": [
+    "компьютер",
+    "телефон"
+   ],
+   "shot": "shots/11_004.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "check",
+   "type": "plus-visual",
+   "sig": "plus-vis|pc_en_faq.png",
+   "title": "Страница сильно изменилась со вчера (компьютер) — так задумано?",
+   "steps": [
+    "Открыть https://solid-sound.net/en/faq/"
+   ],
+   "expected": "Изменения только те, что делали",
+   "actual": "Изменилось 7% картинки, высота 85% (слева вчера, справа сегодня)",
+   "where": [
+    "/en/faq/"
+   ],
+   "devices": [
+    "компьютер"
+   ],
+   "shot": "shots/23_001_visual_pc_en_faq.jpg",
+   "streak": 1,
+   "isNew": true
+  },
+  {
+   "sev": "check",
+   "type": "plus-visual",
+   "sig": "plus-vis|phone_en_faq.png",
+   "title": "Страница сильно изменилась со вчера (телефон) — так задумано?",
+   "steps": [
+    "Открыть https://solid-sound.net/en/faq/"
+   ],
+   "expected": "Изменения только те, что делали",
+   "actual": "Изменилось 10% картинки, высота 56% (слева вчера, справа сегодня)",
+   "where": [
+    "/en/faq/"
+   ],
+   "devices": [
+    "телефон"
+   ],
+   "shot": "shots/23_003_visual_phone_en_faq.jpg",
+   "streak": 1,
+   "isNew": true
+  }
+ ],
+ "notChecked": [
+  "Ссылки, на которые хостинг не дал ответа (лимит, не битые): /en/wiki/how-much-does-mixing-and-mastering-cost/",
+  "Сценарий «Корзина» прервался: page.$: Execution context was destroyed, most likely because of a navigation"
+ ],
+ "l10nSkipped": 24
+}

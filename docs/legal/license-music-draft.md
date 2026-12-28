@@ -4,7 +4,7 @@
 
 **Куда:** страница 385 (/en/license/). Новый блок вставить **после** блока «What you cannot do with Solid Sound templates…» и **перед** «Licensing FAQ». Старые пункты и цены не трогать. Стиль такой же, как на странице: h3 / h5 / ul / p.
 
-**Перед выкладкой проверить одно условие (Копирайтер или Разработчик спрашивает «Задачи»/владельца):** треки не зарегистрированы в Content ID через дистрибьютора (DistroKid, CD Baby, Believe и т. п.). Если какой-то трек зарегистрирован — либо снять его из Content ID, либо убрать фразу «We don't register these tracks in Content ID» и оставить только абзац «If you get a claim».
+**Обновлено 28.12: фраза «We don't register these tracks in Content ID» убрана — ответ владельца больше не нужен, можно выкладывать.** Прежнее условие (для истории): **Перед выкладкой проверить одно условие (Копирайтер или Разработчик спрашивает «Задачи»/владельца):** треки не зарегистрированы в Content ID через дистрибьютора (DistroKid, CD Baby, Believe и т. п.). Если какой-то трек зарегистрирован — либо снять его из Content ID, либо убрать фразу «We don't register these tracks in Content ID» и оставить только абзац «If you get a claim».
 Если трек на сайте загрузил другой автор (не Solid Sound), этот раздел к нему применим, только если автор согласился на такие же условия (Creator Terms). Иначе у такого товара должна быть своя лицензия.
 
 ---
@@ -37,7 +37,7 @@ Pay once, use the track in your projects forever. No royalties, no yearly fees, 
 
 ##### YouTube and Content ID
 
-We don't register these tracks in Content ID, so normally you won't get a claim. If you do get a claim on a video that uses a track you bought from us, write to us with the video link and your order number. We'll help release the claim, usually within 2 working days. Your license stays valid even if a claim appears.
+Our tracks are made for use in videos. If you get a Content ID claim on a video that uses a track you bought from us, write to us with the video link and your order number. We'll help you release the claim. Your license stays valid even if a claim appears.
 
 ##### Who the license belongs to
 

@@ -7051,6 +7051,7 @@ add_filter( 'woocommerce_registration_redirect', function ( $redirect ) { return
 
 /* Modules (separate files) */
 require_once __DIR__ . '/modules/icons.php'; /* 24.12 owner: one icon system for the whole site (ss_ico) */
+require_once __DIR__ . '/modules/solid-crm.php'; /* 28.12 owner: protected contacts base (admins only) */
 require_once __DIR__ . '/modules/product-toc.php'; /* 25.12 owner: compact product page on phones + «contents» chips */
 require_once __DIR__ . '/modules/one-sound.php'; /* 24.12 owner: only one sound at a time across all players */
 require_once __DIR__ . '/modules/icons-zone.php'; /* 24.12 «Задачи»: icons part 2 — services, Free, Get Heard, Sell, wiki, footer (ss_icx) */
