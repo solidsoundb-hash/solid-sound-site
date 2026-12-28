@@ -397,7 +397,26 @@ return json_decode( <<<'SSIT'
 "@start:Before or after — ": "Prima o dopo — ",
 "@start:Message from ": "Messaggio da ",
 "@yourname": "@tuonome",
-"@start:Enjoyed it? Say thanks to ": "Ti è piaciuto? Ringrazia "
+"@start:Enjoyed it? Say thanks to ": "Ti è piaciuto? Ringrazia ",
+"Perfect for": "Ideale per",
+"Videos, documentaries and storytelling": "Video, documentari e storytelling",
+"Ads, presentations and business projects": "Pubblicità, presentazioni e progetti aziendali",
+"YouTube, podcasts and social media": "YouTube, podcast e social",
+"Full-length track": "Traccia completa",
+"Add it to your project": "Aggiungila al tuo progetto",
+"What you get": "Cosa ricevi",
+"Ready-to-use presets for Serum": "Preset pronti all’uso per Serum",
+"Designed for Melodic Techno": "Pensati per la melodic techno",
+"Fully editable sounds — make them your own": "Suoni completamente modificabili — rendili tuoi",
+"Preset files for Serum": "File di preset per Serum",
+"Drop into your tracks": "Mettili nelle tue tracce",
+"Load a preset and get a finished, mix-ready sound in seconds.": "Carica un preset e in pochi secondi hai un suono finito, pronto per il mix.",
+"Learn sound design": "Impara il sound design",
+"See how each sound is built: oscillators, filters, modulation and effects.": "Guarda come è costruito ogni suono: oscillatori, filtri, modulazioni ed effetti.",
+"Make it your own": "Rendili tuoi",
+"Tweak the presets and save them as your signature sounds.": "Modifica i preset e salvali come i tuoi suoni personali.",
+"Load the presets and start creating": "Carica i preset e inizia a creare",
+"No reviews yet!": "Ancora nessuna recensione!"
 }
 SSIT
 , true );

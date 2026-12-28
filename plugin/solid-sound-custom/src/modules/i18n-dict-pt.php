@@ -397,7 +397,8 @@ return json_decode( <<<'SSPT'
 "@start:Before or after — ": "Antes ou depois — ",
 "@start:Message from ": "Mensagem de ",
 "@yourname": "@oseunome",
-"@start:Enjoyed it? Say thanks to ": "Gostou? Agradeça a "
+"@start:Enjoyed it? Say thanks to ": "Gostou? Agradeça a ",
+"No reviews yet!": "Ainda não há avaliações!"
 }
 SSPT
 , true );
