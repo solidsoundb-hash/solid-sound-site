@@ -1,3 +1,5 @@
 2026-12-09 4 гайда (cpu-latency, recreate-sound, reverb-width, compression-sidechain)
 
 2026-12-24 каталоги music/presets/templates (новые тексты и заголовки), get-heard в карте сайта
+
+2026-12-29 9 новых статей вики (drums EN/UA, vocals, stems, melodic, arrangement, DE Mastering, DE Mixing oder Mastering, DE LUFS)
