@@ -96,6 +96,15 @@ function ss_stats_hit() {
 	$inc = function ( &$arr, $k, $cap ) { if ( ! isset( $arr[ $k ] ) && count( $arr ) >= $cap ) $k = '(other)'; $arr[ $k ] = ( isset( $arr[ $k ] ) ? $arr[ $k ] : 0 ) + 1; };
 	$d['v']++;
 	$inc( $d['p'], $path, 80 );
+	/* 28.12 (owner «да»): device fields from the same beacon — nothing personal, no fingerprint; in-app browser funnel per page view */
+	$ap = $s( 'ap', 12 );
+	if ( in_array( $ap, array( 'Instagram', 'Facebook', 'TikTok', 'Telegram', 'WhatsApp' ), true ) ) {
+		$st = preg_match( '#order-received#', $path ) ? 'thanks' : ( preg_match( '#/checkout/?$#', $path ) ? 'checkout' : ( preg_match( '#/cart/?$#', $path ) ? 'cart' : ( preg_match( '#/product/#', $path ) ? 'product' : 'other' ) ) );
+		if ( ! isset( $d['af'] ) || ! is_array( $d['af'] ) ) $d['af'] = array();
+		if ( ! isset( $d['af'][ $ap ] ) ) $d['af'][ $ap ] = array();
+		$d['af'][ $ap ][ $st ] = ( $d['af'][ $ap ][ $st ] ?? 0 ) + 1;
+		if ( $new ) $d['af'][ $ap ]['sessions'] = ( $d['af'][ $ap ]['sessions'] ?? 0 ) + 1;
+	}
 	if ( $new ) {
 		$d['s']++;
 		$inc( $d['c'], ss_stats_tz_country( $s( 'tz', 60 ) ), 60 );
@@ -104,6 +113,11 @@ function ss_stats_hit() {
 		$inc( $d['r'], $ref, 40 );
 		$inc( $d['m'], '1' === $s( 'm', 1 ) ? 'phone' : 'computer', 3 );
 		$inc( $d['l'], strtolower( substr( $s( 'lg', 10 ), 0, 2 ) ) ?: '?', 30 );
+		$dv = explode( '|', $s( 'dv', 120 ) );
+		if ( 7 === count( $dv ) ) {
+			if ( ! isset( $d['dv'] ) || ! is_array( $d['dv'] ) ) $d['dv'] = array();
+			foreach ( array( 'os', 'br', 'app', 'type', 'screen', 'orient', 'mode' ) as $i => $k ) { if ( ! isset( $d['dv'][ $k ] ) ) $d['dv'][ $k ] = array(); $inc( $d['dv'][ $k ], mb_substr( preg_replace( '/[^A-Za-z0-9 +<\-]/', '', $dv[ $i ] ), 0, 20 ) ?: '?', 25 ); }
+		}
 	}
 	$all[ $day ] = $d;
 	if ( count( $all ) > 120 ) { ksort( $all ); $all = array_slice( $all, -120, null, true ); }
@@ -116,7 +130,10 @@ add_action( 'wp_footer', function () {
 	if ( is_admin() || get_option( 'ss_stats_off' ) || current_user_can( 'manage_options' ) ) return;
 	$u = esc_url( admin_url( 'admin-ajax.php' ) );
 	echo '<script>(function(){if(navigator.webdriver||!navigator.sendBeacon||/HeadlessChrome/.test(navigator.userAgent))return;function go(){try{var s=sessionStorage,n=s.getItem("ssS")?"0":"1";s.setItem("ssS","1");'
-		. 'var q=new URLSearchParams(location.search),f=new FormData();f.append("action","ss_hit");f.append("p",location.pathname);f.append("n",n);f.append("tz",(Intl.DateTimeFormat().resolvedOptions().timeZone)||"");'
+		. 'var q=new URLSearchParams(location.search),f=new FormData();f.append("action","ss_hit");f.append("p",location.pathname);f.append("n",n);var U=navigator.userAgent,ap=/Instagram/.test(U)?"Instagram":/FBAN|FBAV|FB_IAB/.test(U)?"Facebook":/musical_ly|TikTok|Bytedance/.test(U)?"TikTok":/Telegram/.test(U)?"Telegram":/WhatsApp/.test(U)?"WhatsApp":"";if(ap)f.append("ap",ap);'
+		. 'if(n==="1"){var M=function(r){var m=U.match(r);return m?(m[1]||m[2]||""):null},os=/iPhone|iPad|iPod/.test(U)?"iOS "+(M(/OS (\\d+)_/)||""):/Android/.test(U)?"Android "+(M(/Android (\\d+)/)||""):/Windows/.test(U)?"Windows":/Mac OS X/.test(U)?(navigator.maxTouchPoints>1?"iPadOS":"macOS"):/Linux/.test(U)?"Linux":"other",v,br=(v=M(/SamsungBrowser\\/(\\d+)/))!==null?"Samsung "+v:(v=M(/Edg[A-Za-z]*\\/(\\d+)/))!==null?"Edge "+v:(v=M(/Firefox\\/(\\d+)|FxiOS\\/(\\d+)/))!==null?"Firefox "+v:(v=M(/CriOS\\/(\\d+)|Chrome\\/(\\d+)/))!==null?"Chrome "+v:(v=M(/Version\\/(\\d+)[^ ]* (?:Mobile\\/\\S+ )?Safari/))!==null?"Safari "+v:"other",w=innerWidth,ty=/iPad|Tablet/.test(U)||(/Android/.test(U)&&!/Mobile/.test(U))||(os==="iPadOS")?"tablet":/Mobi|iPhone|Android/.test(U)?"phone":"computer",sc=w<400?"<400":w<768?"400-767":w<1024?"768-1023":w<1440?"1024-1439":"1440+",D=document.documentElement;'
+		. 'f.append("dv",[os,br,ap||"-",ty,sc,w>innerHeight?"landscape":"portrait",(D.classList.contains("ss-lite")?"lite":"full")+(matchMedia("(prefers-reduced-motion: reduce)").matches?"+reduced":"")].join("|"))}'
+		. 'f.append("tz",(Intl.DateTimeFormat().resolvedOptions().timeZone)||"");'
 		. 'if(n==="1"){f.append("r",document.referrer||"");f.append("u",q.get("utm_source")||"");'
 		. 'f.append("m",/Mobi|Android|iPhone/.test(navigator.userAgent)?"1":"0");f.append("lg",navigator.language||"")}navigator.sendBeacon("' . $u . '",f)}catch(e){}}'
 		/* 27.11: raw load now; the counted visit only after a human sign (see the header) */

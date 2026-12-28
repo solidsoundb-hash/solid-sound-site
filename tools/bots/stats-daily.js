@@ -81,6 +81,22 @@ if (require.main !== module) { module.exports = { isProduct, isCart, isCheckout,
     for (const k of keys) L.push(`| ${k} | ${a[k] || 0} | ${b[k] || 0} | ${m30[k] || 0} |`);
     L.push('', `Язык браузера посетителей (30 дней): ${top(bl, 12) || '—'}`, '_Через 1–2 месяца языки с почти нулевыми просмотрами — кандидаты на отключение (решает владелец)._', '');
   }
+  // 28.12 (owner «да»): devices from the same visit beacon (OS, browser, in-app browser, type, screen width, orientation, lite/reduced) —
+  // 7 clean days; and the funnel product → cart → checkout → thanks inside in-app browsers (Instagram, Facebook, TikTok, Telegram, WhatsApp).
+  {
+    const wk = clean.slice(0, 7); const F = { os: 'ОС', br: 'Браузер', app: 'Встроенный браузер', type: 'Тип', screen: 'Ширина экрана', orient: 'Ориентация', mode: 'Режим (lite / reduced motion)' };
+    const agg = (k) => { const o = {}; for (const r of wk) for (const [v, n] of Object.entries((((data.days[r.d] || {}).dv) || {})[k] || {})) o[v] = (o[v] || 0) + n; return o; };
+    const any = Object.keys(F).some(k => Object.keys(agg(k)).length);
+    L.push('## Устройства (7 чистых дней, сессии людей)');
+    if (!any) L.push('_Данных пока нет — поля добавлены 28.12, появятся со следующих визитов._', '');
+    else { for (const [k, t] of Object.entries(F)) { const o = agg(k), tot = Object.values(o).reduce((a, b) => a + b, 0); L.push(`- **${t}**: ${Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([v, n]) => `${v} ${n} (${tot ? Math.round(n / tot * 100) : 0} %)`).join(', ') || '—'}`); } L.push(''); }
+    const af = {}; for (const r of wk) for (const [ap, o] of Object.entries(((data.days[r.d] || {}).af) || {})) { af[ap] = af[ap] || {}; for (const [st, n] of Object.entries(o)) af[ap][st] = (af[ap][st] || 0) + n; }
+    L.push('## Воронка во встроенных браузерах (7 дней, просмотры страниц)', '| Приложение | Сессии | Товар | Корзина | Оформление | «Спасибо» |', '|---|---|---|---|---|---|');
+    const aps = Object.keys(af).sort((x, y) => (af[y].sessions || 0) - (af[x].sessions || 0));
+    if (!aps.length) L.push('| — | 0 | 0 | 0 | 0 | 0 |');
+    for (const ap of aps) { const o = af[ap]; L.push(`| ${ap} | ${o.sessions || 0} | ${o.product || 0} | ${o.cart || 0} | ${o.checkout || 0} | ${o.thanks || 0} |`); }
+    L.push(`| все посетители | ${T('s')} | ${T('prod')} | ${T('cart')} | ${T('co')} | ${T('thx')} |`, '');
+  }
   L.push('## По дням (UTC)', '| День | Люди | Роботы | Страниц | Сырые загрузки | В корзину | Товар | Корзина | Оформл. | Заказы (оплач.) | Сумма | Источники | Страны |', '|---|---|---|---|---|---|---|---|---|---|---|---|---|');
   for (const r of rows) L.push(`| ${r.d}${r.dirty ? ' ⚠' : ''} | ${r.people} | ${r.bots} | ${r.v} | ${r.rawV || '—'}${r.rawCtry ? ` (${r.rawCtry}; тел. ${r.rawPhone})` : ''} | ${r.add} | ${r.prod} | ${r.cart} | ${r.co} | ${r.orders} (${r.paid}) | ${r.sum} | ${r.src} | ${r.ctry} |`);
   L.push('', '_С 27.11 05:02 UTC визит засчитывается только после действия человека (касание, клавиша, прокрутка, 8 с на виду); «сырые загрузки» — все открытия страниц до действий; наши роботы не пишутся вообще. ⚠ = «грязный» день. «Роботы» = старая метка часового пояса UTC (до 25.11). Страница «Товар» — просмотры /product/…; корзина/оформление — просмотры этих страниц. Заказы — из WooCommerce._');
