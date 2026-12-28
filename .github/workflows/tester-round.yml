@@ -20,7 +20,7 @@ permissions:
 concurrency: { group: tester-round, cancel-in-progress: false }
 jobs:
   round:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # ubuntu-latest = 26.04 since 12.2026: Playwright 1.49 cannot install WebKit/Firefox libraries there
     timeout-minutes: 25
     env: { PW_CHANNEL: chrome, GH_TOKEN: "${{ github.token }}" }
     steps:
@@ -43,9 +43,7 @@ jobs:
       - name: WebKit + Firefox for the device profiles (tools/tester/devices.js)
         if: steps.gate.outputs.go == '1'
         run: |
-          sudo apt-get update -qq || true
-          npx playwright install-deps webkit firefox > $RUNNER_TEMP/deps.log 2>&1 || { echo "deps: some packages failed"; tail -5 $RUNNER_TEMP/deps.log; }
-          npx playwright install webkit firefox 2>&1 | tail -2
+          npx playwright install --with-deps webkit firefox > $RUNNER_TEMP/pw.log 2>&1 || { echo "browsers: install failed"; tail -5 $RUNNER_TEMP/pw.log; }
       - name: One portion
         if: steps.gate.outputs.go == '1'
         env: { DEVICE: "${{ github.event.inputs.device }}", CART: "${{ github.event.inputs.cart == 'true' && '1' || '' }}" }
