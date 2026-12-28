@@ -8,8 +8,12 @@ on:
   workflow_dispatch:
     inputs:
       hour: { description: "UTC hour to imitate (0–23), empty = now", default: "" }
+      device: { description: "one device profile instead (tools/tester/devices.js list), e.g. ig-ios", default: "" }
+      cart: { description: "with device: cart scenario (PHP) instead of guest pages", type: boolean, default: false }
   schedule:
+    # GitHub drops many hourly scheduled runs (25–27.12 only ~4 of 24 started) → two chances an hour; the second one skips if the hour is done
     - cron: "23 * * * *"
+    - cron: "51 * * * *"
 permissions:
   contents: write
   actions: read
@@ -27,6 +31,7 @@ jobs:
         run: |
           set +e; bash tools/tester/fuse.sh; c=$?; set -e
           if [ $c -ne 0 ]; then echo "go=0" >> $GITHUB_OUTPUT; exit 0; fi
+          if [ "${{ github.event_name }}" = schedule ] && grep -q "^- $(date -u +%H):" reports/tester/round/$(date -u +%F).md 2>/dev/null; then echo "this hour's portion is done"; echo "go=0" >> $GITHUB_OUTPUT; exit 0; fi
           P=$(grep -oP "^P='\K[^']+" .github/scripts/lane.sh)
           busy=$(gh api "repos/${{ github.repository }}/actions/runs?status=in_progress&per_page=50" --jq ".workflow_runs[]|select(.path|test(\"/($P)\\\\.yml$\"))|select(.id != ${{ github.run_id }})|.name" | head -1)
           if [ -n "$busy" ]; then echo "another site robot is running ($busy) — skipping this hour"; echo "go=0" >> $GITHUB_OUTPUT; else echo "go=1" >> $GITHUB_OUTPUT; fi
@@ -37,6 +42,7 @@ jobs:
         if: steps.gate.outputs.go == '1'
       - name: One portion
         if: steps.gate.outputs.go == '1'
+        env: { DEVICE: "${{ github.event.inputs.device }}", CART: "${{ github.event.inputs.cart == 'true' && '1' || '' }}" }
         run: FORCE_HOUR="${{ github.event.inputs.hour }}" bash tools/tester/round.sh | tee -a $GITHUB_STEP_SUMMARY
       - name: Save (log, bugs, SYNC lines) — re-applied on top of the newest main, so SYNC never conflicts
         if: always()
@@ -57,4 +63,4 @@ jobs:
         if: steps.gate.outputs.go == '1'
         run: |
           H=$((10#${{ github.event.inputs.hour || '99' }})); [ $H = 99 ] && H=$((10#$(date -u +%H)))
-          if [ $((H % 4)) -eq 2 ] || [ $H -eq 3 ]; then sleep 60; for u in /en/ /en/all-products/ /product/kratos/ /en/cart/ /en/my-account/ /robots.txt; do echo "$(curl -s -A 'Mozilla/5.0 (compatible; SolidSound-robot)' -o /dev/null -w '%{http_code} %{time_total}s' -m 30 https://solid-sound.net$u) $u"; sleep 2; done | tee -a $GITHUB_STEP_SUMMARY; fi
+          if [ $((H % 4)) -eq 2 ] || [ $H -eq 3 ] || [ "${{ github.event.inputs.cart }}" = true ]; then sleep 60; for u in /en/ /en/all-products/ /product/kratos/ /en/cart/ /en/my-account/ /robots.txt; do echo "$(curl -s -A 'Mozilla/5.0 (compatible; SolidSound-robot)' -o /dev/null -w '%{http_code} %{time_total}s' -m 30 https://solid-sound.net$u) $u"; sleep 2; done | tee -a $GITHUB_STEP_SUMMARY; fi
