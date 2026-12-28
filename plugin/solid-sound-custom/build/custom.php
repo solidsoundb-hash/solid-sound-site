@@ -5813,6 +5813,7 @@ require_once __DIR__ . '/modules/ajax-cart.php';
 require_once __DIR__ . '/modules/forum-help.php';
 require_once __DIR__ . '/modules/free-hub.php';
 require_once __DIR__ . '/modules/get-heard.php'; /* 19.11 owner: «Get heard» + «Why Solid Sound» */
+require_once __DIR__ . '/modules/links.php'; /* 29.12 «Задачи»/owner: /links/ — own «link in bio» page for Instagram */
 require_once __DIR__ . '/modules/demo-level.php'; /* 16.12 owner: every demo plays at the same loudness (−9 LUFS) in the site players */
 require_once __DIR__ . '/modules/track-master.php'; /* 23.12 owner «ок»: sold file peak −1 dBTP + demo at its loudness, switched once after the robot (track-master.yml), undo ss_master_undo=<pid> */
 require_once __DIR__ . '/modules/demo-norm.php'; /* 18.12 owner «да»: the 9 old demos switch to their −9 LUFS files once (robot demo-norm.yml) */
