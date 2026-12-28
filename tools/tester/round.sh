@@ -52,3 +52,4 @@ fi
 n=$(python3 -c "import json;print(len(json.load(open('$OUT/night-bugs.json'))))" 2>/dev/null || echo "?")
 note "$what → багов: $n$(grep -hE '^(❌|⚠️)' $OUT/round-out.txt 2>/dev/null | head -3 | sed 's/^/; /' | tr -d '\n' | python3 -c 'import sys;print(sys.stdin.read()[:400],end="")')"
 node tools/tester/file-bugs.js $OUT/night-bugs.json || true
+grep -hE '^(✅|❌|⚠️)' $OUT/round-out.txt 2>/dev/null | head -40   # details → Actions summary
