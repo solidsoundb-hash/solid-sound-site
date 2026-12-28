@@ -46,5 +46,59 @@
   "title": "Как по РЭА (CEA) судить, действует ли лечение метастатического рака толстой кишки?",
   "query": "(TITLE:\"colorectal\" OR TITLE:\"colon cancer\") AND metastatic AND (TITLE:\"carcinoembryonic\" OR TITLE:\"CEA\") AND (TITLE_ABS:\"response\" OR TITLE_ABS:\"kinetics\" OR TITLE_ABS:\"flare\")",
   "added": "2026-12-24"
+ },
+ {
+  "id": "stoma",
+  "title": "Стома без непроходимости при IV стадии рака толстой кишки: когда она нужна?",
+  "query": "(TITLE:\"colorectal\" OR TITLE:\"colon\") AND (TITLE:\"stoma\" OR TITLE:\"primary tumor resection\" OR TITLE:\"primary tumour resection\" OR TITLE:\"obstructing\") AND (TITLE_ABS:\"stage IV\" OR TITLE_ABS:\"metastatic\")",
+  "added": "2026-12-28"
+ },
+ {
+  "id": "serous-maintenance",
+  "title": "Серозный рак брюшины: поддерживающее лечение бевацизумабом и ингибиторами PARP, роль BRCA и HRD",
+  "query": "(TITLE:\"primary peritoneal\" OR TITLE:\"ovarian cancer\" OR TITLE:\"ovarian carcinoma\" OR TITLE:\"tubo-ovarian\") AND TITLE:\"maintenance\" AND (TITLE_ABS:\"bevacizumab\" OR TITLE_ABS:\"olaparib\" OR TITLE_ABS:\"niraparib\")",
+  "added": "2026-12-28"
+ },
+ {
+  "id": "serous-resistant",
+  "title": "Серозный рак брюшины и яичников, устойчивый к платине: новые варианты лечения",
+  "query": "(TITLE:\"primary peritoneal\" OR TITLE:\"ovarian cancer\" OR TITLE:\"ovarian carcinoma\" OR TITLE:\"tubo-ovarian\") AND TITLE:\"platinum-resistant\" AND (TITLE_ABS:\"mirvetuximab\" OR TITLE_ABS:\"pembrolizumab\" OR TITLE_ABS:\"relacorilant\" OR TITLE_ABS:\"antibody-drug\")",
+  "added": "2026-12-28"
+ },
+ {
+  "id": "bevacizumab-safety",
+  "title": "Бевацизумаб: давление, белок в моче, тромбозы, прободение кишки. Что контролировать?",
+  "query": "TITLE:\"bevacizumab\" AND (TITLE:\"hypertension\" OR TITLE:\"proteinuria\" OR TITLE:\"perforation\" OR TITLE:\"thromboembolism\" OR TITLE:\"adverse\")",
+  "added": "2026-12-28"
+ },
+ {
+  "id": "hp-treatment",
+  "title": "Хеликобактер пилори: какая схема лечения лучше и сколько дней?",
+  "query": "TITLE:\"Helicobacter pylori\" AND (TITLE:\"quadruple\" OR TITLE:\"eradication\" OR TITLE:\"guideline\" OR TITLE:\"vonoprazan\")",
+  "added": "2026-12-28"
+ },
+ {
+  "id": "hp-cancer",
+  "title": "Хеликобактер пилори: снижает ли лечение риск рака желудка и кому нужна гастроскопия?",
+  "query": "TITLE:\"Helicobacter pylori\" AND TITLE:\"gastric cancer\" AND (TITLE:\"eradication\" OR TITLE:\"prevention\" OR TITLE:\"screening\")",
+  "added": "2026-12-28"
+ },
+ {
+  "id": "endometrioma-choice",
+  "title": "Эндометриоидная киста яичника: наблюдать, лечить гормонами или оперировать?",
+  "query": "(TITLE:\"endometrioma\" OR TITLE:\"endometriomas\") AND (TITLE:\"management\" OR TITLE:\"dienogest\" OR TITLE:\"surgery\" OR TITLE:\"cystectomy\" OR TITLE:\"recurrence\")",
+  "added": "2026-12-28"
+ },
+ {
+  "id": "endometrioma-fertility",
+  "title": "Эндометриоидная киста: запас яичников (АМГ), беременность и ЭКО",
+  "query": "(TITLE:\"endometrioma\" OR TITLE:\"endometriomas\") AND (TITLE_ABS:\"ovarian reserve\" OR TITLE_ABS:\"AMH\" OR TITLE:\"fertility\" OR TITLE:\"IVF\")",
+  "added": "2026-12-28"
+ },
+ {
+  "id": "endometrioma-cancer",
+  "title": "Эндометриоидная киста: риск озлокачествления и тревожные признаки на УЗИ",
+  "query": "(TITLE:\"endometrioma\" OR TITLE:\"endometriosis\") AND (TITLE:\"malignant\" OR TITLE:\"ovarian cancer\" OR TITLE:\"cancer risk\")",
+  "added": "2026-12-28"
  }
 ]

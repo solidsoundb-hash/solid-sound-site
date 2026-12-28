@@ -30,6 +30,7 @@ NEAR = {"Ukraine": "Украина", "France": "Франция", "Poland": "По
         "Hungary": "Венгрия", "Czechia": "Чехия", "Austria": "Австрия", "Italy": "Италия", "Spain": "Испания", "Belgium": "Бельгия",
         "Netherlands": "Нидерланды", "Switzerland": "Швейцария"}
 MARKERS = {"KRAS/RAS": r"\bK?RAS\b", "BRAF": r"\bBRAF\b", "MSI/dMMR": r"\b(MSI|dMMR|MSS|pMMR|microsatellite)", "HER2": r"\b(HER-?2|ERBB2)\b",
+           "BRCA/HRD": r"\b(BRCA|HRD|homologous recombination)", "FRα": r"folate receptor|\bFR.?alpha|FOLR1", "PD-L1": r"PD-?L1",
            "печень": r"\b(liver|hepatic)\b", "брюшина": r"\b(periton|HIPEC|PIPAC)"}
 
 
@@ -63,6 +64,7 @@ def grade(title, types):
     if "preprint" in t: return 0, "препринт"
     if any(x in t for x in ("letter", "comment", "editorial", "case report")) or "case report" in title: return 0, "мнение или случай"
     if "protocol" in t or "protocol" in title: return 0, "протокол, результатов нет"
+    if re.search(r"indirect comparison|cost.effective|economic evaluation|post hoc|erratum", title): return 1, "вторичный анализ"
     if "guideline" in t or re.search(r"guidelines?\b|consensus(?! molecular| subtype)", title): return 6, "рекомендации"
     if "phase iii" in t or re.search(r"phase (3|iii)\b", title): return 5, "фаза 3"
     if "meta-analysis" in t or "meta-analysis" in title: return 4, "метаанализ"
@@ -133,11 +135,25 @@ def articles():
     return errors
 
 
+TRIAL_SETS = [  # заголовок, условие, уточнение, файл данных, отчёт
+    ("метастатический рак толстой кишки", "colorectal cancer OR colon cancer", "metastatic OR metastases OR metastasis OR advanced OR peritoneal OR unresectable", "trials.json", "trials.md"),
+    ("серозный рак брюшины, яичников и труб", "primary peritoneal carcinoma OR ovarian cancer OR fallopian tube cancer", "serous OR epithelial OR platinum OR recurrent OR advanced", "trials-serous.json", "trials-serous.md"),
+]
+
+
 def trials():
-    old, db, token = load("trials.json"), {}, None
+    failed = []
+    for args in TRIAL_SETS:
+        try: trial_set(*args)
+        except Exception as ex: failed.append(args[0]); print(f"::warning::{args[0]}: {ex}")
+    if failed: sys.exit(f"не загрузилось: {failed}")
+
+
+def trial_set(title, cond, term, data, report):
+    old, db, token = load(data), {}, None
     first = not old
     while True:
-        p = {"query.cond": "colorectal cancer OR colon cancer", "query.term": "metastatic OR metastases OR metastasis OR advanced OR peritoneal OR unresectable",
+        p = {"query.cond": cond, "query.term": term,
              "filter.overallStatus": "RECRUITING,NOT_YET_RECRUITING", "pageSize": 200}
         if token: p["pageToken"] = token
         r = get("https://clinicaltrials.gov/api/v2/studies?" + urllib.parse.urlencode(p))
@@ -154,8 +170,8 @@ def trials():
         token = r.get("nextPageToken")
         if not token: break
         time.sleep(1)
-    if not db: sys.exit("ClinicalTrials.gov вернул пустой ответ")
-    save("trials.json", db)
+    if not db: raise RuntimeError("ClinicalTrials.gov вернул пустой ответ")
+    save(data, db)
 
     def row(i, x):
         return (f'- **фаза {"/".join(x["ph"]) or "не указана"}** · [{x["t"]}](https://clinicaltrials.gov/study/{i}) ({i})\n'
@@ -165,7 +181,7 @@ def trials():
     border = str(TODAY - dt.timedelta(days=NEW_DAYS))
     new = sorted(((i, x) for i, x in treat.items() if x["seen"] != "base" and x["seen"] >= border), key=rank, reverse=True)
     gone = sorted(set(old) - set(db))
-    o = [f"# Клинические исследования с открытым набором", f"\nОбновлено {TODAY}. Найдено {len(db)}, из них с вмешательством: {len(treat)}. Новых за {NEW_DAYS} дней: {len(new)}.",
+    o = [f"# Клинические исследования с открытым набором: {title}", f"\nОбновлено {TODAY}. Найдено {len(db)}, из них с вмешательством: {len(treat)}. Новых за {NEW_DAYS} дней: {len(new)}.",
          "\nУпоминание маркера не значит, что он нужен для участия: он может быть и причиной отказа. Подходит ли человек, решает центр исследования.\n",
          "| Страна | Исследований |\n|---|---|"]
     by = {c: sorted(((i, x) for i, x in treat.items() if c in x["co"]), key=rank, reverse=True) for c in NEAR}
@@ -174,8 +190,8 @@ def trials():
     for c, v in by.items():
         if v: o += [f"\n## {NEAR[c]} — {len(v)}\n"] + [row(*z) for z in v[:60 if c in ("Ukraine", "France") else 15]]
     if gone: o.append(f"\nС прошлого запуска набор закрыт: {', '.join(gone[:40])}")
-    (ROOT / "reports" / "trials.md").write_text("\n".join(o) + "\n")
-    print(f"trials: {len(db)}, treat {len(treat)}, new {len(new)}, " + ", ".join(f"{c} {len(v)}" for c, v in by.items()))
+    (ROOT / "reports" / report).write_text("\n".join(o) + "\n")
+    print(f"{report}: {len(db)}, treat {len(treat)}, new {len(new)}, " + ", ".join(f"{c} {len(v)}" for c, v in by.items()))
 
 
 # ---------- вопросы из чата + ИИ ----------
