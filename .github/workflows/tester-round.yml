@@ -40,6 +40,9 @@ jobs:
         with: { node-version: 22 }
       - run: npm i --no-save playwright@1.49.1
         if: steps.gate.outputs.go == '1'
+      - name: WebKit + Firefox for the device profiles (tools/tester/devices.js)
+        if: steps.gate.outputs.go == '1'
+        run: npx playwright install --with-deps webkit firefox 2>&1 | tail -3
       - name: One portion
         if: steps.gate.outputs.go == '1'
         env: { DEVICE: "${{ github.event.inputs.device }}", CART: "${{ github.event.inputs.cart == 'true' && '1' || '' }}" }

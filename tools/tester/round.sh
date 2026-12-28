@@ -18,7 +18,7 @@ echo '[]' > $OUT/night-bugs.json
 GUEST_DEV=(ig-ios fb-ios ig-and tt-ios fb-and tg-ios tt-and tg-and ipad-p land-ios ig-ios ipad-l sam fb-ios ipadpro-p ff-pc land-a31 wk-pc ipadpro-l slow-a31 a11y-pc a11y-ip)
 CART_DEV=(ig-ios ig-and fb-ios fb-and tt-ios tt-and tg-ios tg-and sam wk-pc ff-pc ipad-p)
 dev() {  # $1 profile, $2 = cart|guest
-  rm -f "$OUT/devices.md"; e=$(node tools/tester/devices.js engine $1); [ -n "${CI:-}" ] && [ "$e" != chromium ] && npx playwright install --with-deps $e > /dev/null 2>&1
+  rm -f "$OUT/devices.md"   # WebKit/Firefox are installed by the workflow
   if [ "$2" = cart ]; then CART=1 node tools/tester/devices.js $1 $OUT > $OUT/round-out.txt 2>&1; what="корзина на устройстве: $1"; else node tools/tester/devices.js $1 $OUT > $OUT/round-out.txt 2>&1; what="устройство: $1 (главная, каталог, товар)"; fi
   what="$what — $(grep -m1 '^# ' $OUT/devices.md 2>/dev/null | sed 's/^# Устройства · //; s/ · 20.*//')"; }
 if [ -n "${DEVICE:-}" ]; then dev "$DEVICE" "$([ -n "${CART:-}" ] && echo cart || echo guest)"
