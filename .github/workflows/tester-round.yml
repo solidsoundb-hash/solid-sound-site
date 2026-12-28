@@ -42,7 +42,10 @@ jobs:
         if: steps.gate.outputs.go == '1'
       - name: WebKit + Firefox for the device profiles (tools/tester/devices.js)
         if: steps.gate.outputs.go == '1'
-        run: npx playwright install --with-deps webkit firefox 2>&1 | tail -3
+        run: |
+          sudo apt-get update -qq || true
+          npx playwright install-deps webkit firefox > $RUNNER_TEMP/deps.log 2>&1 || { echo "deps: some packages failed"; tail -5 $RUNNER_TEMP/deps.log; }
+          npx playwright install webkit firefox 2>&1 | tail -2
       - name: One portion
         if: steps.gate.outputs.go == '1'
         env: { DEVICE: "${{ github.event.inputs.device }}", CART: "${{ github.event.inputs.cart == 'true' && '1' || '' }}" }
