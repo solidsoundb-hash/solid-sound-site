@@ -30,7 +30,7 @@ Stock Ableton is enough:
 3. Compressor on that return, sidechained to the dry kick, so the rumble ducks on every hit.
 4. A bit of Saturator (or Roar in Live 12) on the return for grit.
 Different reverb lengths give a completely different groove, so tweak decay to the tempo.
-(If links are allowed here: we wrote this up step by step on our wiki — disclosure, it's our site: https://solid-sound.net/en/wiki/techno-rumble-kick-ableton/?utm_source=reddit&utm_medium=community&utm_campaign=answers&utm_content=rumble)
+(If links are allowed here: we wrote this up step by step on our wiki — disclosure, it's our site: https://solid-sound.net/en/wiki/techno-rumble-kick-ableton/?utm_source=reddit&utm_medium=comment&utm_campaign=ableton&utm_content=rumble)
 ```
 
 ### 4. «I can't finish tracks, stuck in an 8-bar loop»

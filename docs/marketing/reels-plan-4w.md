@@ -21,7 +21,7 @@
 | 2 (4–8.01) | B · Techno rumble in 30 seconds | A · Muddy mix vs fixed: cut at 250 Hz | C · Why your drop feels weak — 3 mistakes |
 | 3 (11–15.01) | D · Inside Intricate: FM kick & hats | B · Acid line in 30 seconds (Ableton stock) | A · Mono vs stereo bass: the club test |
 | 4 (18–22.01) | C · Why labels say "not ready" — 3 mistakes | D · Infinity: mute one track, the groove dies | B · Melodic techno pad in 30 seconds + Serum preset |
-Ссылка в профиле: `/en/free/?utm_source=<instagram|tiktok|youtube>&utm_medium=social&utm_campaign=reels_w<N>&utm_content=<формат+день>`.
+Ссылка в профиле: `/en/free/?utm_source=<instagram|tiktok>&utm_medium=reel&utm_campaign=<тема-ролика>` (YouTube: `utm_source=youtube&utm_medium=video`); профиль — `utm_medium=bio` (таблица `docs/marketing/utm-links.md`)`.
 
 ## Экспликации первых трёх новых (на выбор владельцу; 5–7 строк, без картинок)
 

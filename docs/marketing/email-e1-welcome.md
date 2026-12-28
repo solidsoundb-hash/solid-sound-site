@@ -12,7 +12,7 @@
 Hey {{ contact.FIRSTNAME | default : "there" }},
 
 Thanks for grabbing the Solid Sound Starter Pack. Your download is here:
-**[Download the pack →](https://solid-sound.net/en/free/?utm_source=brevo&utm_medium=email&utm_campaign=e1_welcome&utm_content=download)**
+**[Download the pack →](https://solid-sound.net/en/free/)**
 
 Inside: a full Ableton techno project (stock devices only) and Serum presets.
 
@@ -23,7 +23,7 @@ Inside: a full Ableton techno project (stock devices only) and Serum presets.
 
 **Want honest notes on your own track?**
 Send us a WIP and our engineers will tell you what's holding the mix back. The first feedback is free.
-**[Get free feedback →](https://solid-sound.net/en/free-demo-feedback/?utm_source=brevo&utm_medium=email&utm_campaign=e1_welcome&utm_content=feedback)**
+**[Get free feedback →](https://solid-sound.net/en/free-demo-feedback/)**
 
 Happy producing,
 The Solid Sound team
@@ -33,3 +33,5 @@ _You're getting this because you downloaded our free pack. [Unsubscribe]({{ unsu
 ---
 
 Проверить перед отправкой: ссылка «Download» реально отдаёт пакет (или ведёт туда, где он скачивается); подпись — «команда», без имени владельца (правило 17.11); тест себе через Brevo.
+
+_Ссылки в письме — без ручных меток: их ставят сами mail-utm / brevo-utm (`docs/marketing/utm-links.md`, 28.12)._

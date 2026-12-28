@@ -3,11 +3,11 @@
 Публикует владелец (`docs/owner-decisions.md` п.5). Выбрать ОДИН вариант по состоянию оплаты утром 30.11.
 
 ## Вариант А — если оплату включили
-1. **C1 «last day»** (Instagram/TikTok, 15:00 CET) — текст в `docs/marketing/calendar-6w-2026-11-28.md` (раздел «Тексты», C1). Ссылка: `https://solid-sound.net/en/free/?utm_source=instagram&utm_medium=social&utm_campaign=black_month_2026&utm_content=c1_lastday`
+1. **C1 «last day»** (Instagram/TikTok, 15:00 CET) — текст в `docs/marketing/calendar-6w-2026-11-28.md` (раздел «Тексты», C1). Ссылка: `https://solid-sound.net/en/free/?utm_source=instagram&utm_medium=reel&utm_campaign=black-month-2026&utm_content=c1_lastday`
 2. **Только если владелец продлит −50 % до 6.12 (п.15)** — 1.12 пост C2 «extended until Dec 6» (там же). Не продлил — C2 не публикуем.
 
 ## Вариант Б — если оплата выключена (без акции, без «купи»)
-Опора: статья вики «How Much Does Mixing and Mastering Cost in 2026? Real Prices» (пост 2640) — https://solid-sound.net/en/wiki/how-much-does-mixing-and-mastering-cost/
+Опора: статья вики «How Much Does Mixing and Mastering Cost in 2026? Real Prices» (пост 2640) — `/en/wiki/how-much-does-mixing-and-mastering-cost/`
 
 ### Б1 — Reddit (r/WeAreTheMusicMakers или r/musicproduction — только если правила разрешают ссылку на свою статью; иначе текст без ссылки и ссылка в ответ на вопрос в комментариях)
 **Title:**
@@ -30,12 +30,12 @@ What actually moves the price:
 
 Biggest money-waster I see: paying for mastering to fix a bad mix. Mastering can't rebalance a muddy kick and bass.
 
-Full breakdown with budgets for a single / EP / album: https://solid-sound.net/en/wiki/how-much-does-mixing-and-mastering-cost/?utm_source=reddit&utm_medium=community&utm_campaign=wiki_prices&utm_content=b1
+Full breakdown with budgets for a single / EP / album: https://solid-sound.net/en/wiki/how-much-does-mixing-and-mastering-cost/?utm_source=reddit&utm_medium=comment&utm_campaign=wearethemusicmakers&utm_content=b1
 ```
 
 ### Б2 — Instagram карусель (5 слайдов)
 Слайды: 1) «What does mixing & mastering cost in 2026?» 2) таблица 4 уровня (из статьи) 3) «3 things that change the price» 4) «Don't pay mastering to fix a mix» 5) «Free Ableton starter pack → link in bio».
-Ссылка в профиле: `https://solid-sound.net/en/free/?utm_source=instagram&utm_medium=social&utm_campaign=wiki_prices&utm_content=b2`
+Ссылка в профиле: `https://solid-sound.net/en/free/?utm_source=instagram&utm_medium=reel&utm_campaign=mixing-mastering-cost&utm_content=b2`
 **Подпись:**
 ```
 Is your mixing quote fair? 💸 Here's what mixing and mastering cost in 2026 — from $10 AI masters to $1,500+ name engineers.
@@ -46,7 +46,7 @@ Full guide on our wiki + a free Ableton starter pack — link in bio.
 
 ### Б3 — Discord / KVR (раздел «Tips/Resources»)
 ```
-Put together the 2026 price ranges for mixing and mastering (AI → budget → indie pro → name engineer), what changes the price and how to budget an EP: https://solid-sound.net/en/wiki/how-much-does-mixing-and-mastering-cost/?utm_source=discord&utm_medium=community&utm_campaign=wiki_prices&utm_content=b3
+Put together the 2026 price ranges for mixing and mastering (AI → budget → indie pro → name engineer), what changes the price and how to budget an EP: https://solid-sound.net/en/wiki/how-much-does-mixing-and-mastering-cost/?utm_source=forum&utm_medium=post&utm_campaign=discord&utm_content=b3
 ```
 
 Примечание для «Копирайтера»: в статье есть фраза «I'm a mixing and mastering engineer» — от первого лица. По правилу владельца (17.11, «про меня ничего не нужно») лучше «Our engineers hear this every week…». Посты выше написаны без личного «я, инженер».

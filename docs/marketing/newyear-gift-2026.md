@@ -23,9 +23,9 @@
 
 **Письмо (тема / прехедер):** `Your New Year techno project is here 🎁` / `16 bars of Kratos — open it, solo the kick, steal the rumble.`
 > Hey there,
-> Here's your free 16-bar slice of Kratos: [Download →](https://solid-sound.net/en/free/?utm_source=brevo&utm_medium=email&utm_campaign=newyear_gift&utm_content=download)
+> Here's your free 16-bar slice of Kratos: [Download →](https://solid-sound.net/en/free/)
 > Try this first: solo the kick and the rumble return — see how the reverb is low-passed around 150 Hz and ducked by the kick. <!-- Копирайтер: сверить с готовым ZIP (п.1), что в срезе так и есть; иначе заменить на то, что реально видно -->
-> Want the full track? The complete Kratos template (6:46, 34 MIDI tracks) is here: [See Kratos →](https://solid-sound.net/product/kratos/?utm_source=brevo&utm_medium=email&utm_campaign=newyear_gift&utm_content=kratos) Checkout opens in January — you'll hear from us first. <!-- Копирайтер: Kratos уже есть в магазине (/product/kratos/ 200), «coming in January» было неверно. Если оплата до января выключена — добавить: «Checkout opens in January — you'll hear from us first.» -->
+> Want the full track? The complete Kratos template (6:46, 34 MIDI tracks) is here: [See Kratos →](https://solid-sound.net/product/kratos/) Checkout opens in January — you'll hear from us first. <!-- Копирайтер: Kratos уже есть в магазине (/product/kratos/ 200), «coming in January» было неверно. Если оплата до января выключена — добавить: «Checkout opens in January — you'll hear from us first.» -->
 > Happy New Year,
 > The Solid Sound team
 > _You're getting this because you asked for the free project. [Unsubscribe]({{ unsubscribe }})_
@@ -33,4 +33,6 @@
 **Пост (Instagram/TikTok/Reddit-free-раздел), публикует владелец:**
 > New Year gift 🎁 A free 16-bar slice of our Kratos techno project — stock Ableton devices only (Live 10+), plus 4 Serum presets. Free until Jan 6. Link in bio.
 > _Для Reddit вместо «Link in bio» — ссылка прямо в посте, с пометкой «our site», и только там, где правила сабреддита разрешают._
-> Ссылка: `https://solid-sound.net/en/free/?utm_source=<instagram|tiktok|reddit>&utm_medium=social&utm_campaign=newyear_gift`
+> Ссылка: `https://solid-sound.net/en/free/?utm_source=instagram&utm_medium=reel&utm_campaign=new-year-gift` (TikTok: `utm_source=tiktok&utm_medium=reel`; Reddit: `utm_source=reddit&utm_medium=comment&utm_campaign=<сабреддит>`)`
+
+_Ссылки в письме — без ручных меток: их ставят сами mail-utm / brevo-utm (`docs/marketing/utm-links.md`, 28.12)._
