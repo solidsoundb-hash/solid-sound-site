@@ -1,14 +1,12 @@
 # Статьи: метастатический рак толстой кишки
 
-Обновлено 2026-12-27. В базе 3976 статей с 2023 года, новых за 7 дней: 10, из них сильных: 2.
+Обновлено 2026-12-28. В базе 3976 статей с 2023 года, новых за 7 дней: 10, из них сильных: 1.
 
 Сортировка автоматическая, по типу публикации и цитатам. Это не медицинский совет: выводы проверяет врач.
 
 ## Новое, сильные доказательства
 
 - **рекомендации** · 2026-12-04 · [Evolving Management of Early-Stage dMMR/MSI-H Colon Cancer: Canadian Consensus Recommendations.](https://europepmc.org/article/MED/43234729) — Clinical colorectal cancer, цитат: 0
-- **фаза 3** · 2026-12-01 · [(Fruquintinib versus regorafenib in the treatment of metastatic colorectal cancer: a matching-adjusted indirect comparison).](https://europepmc.org/article/MED/43235684) — Zhonghua zhong liu za zhi (Chinese journal of oncology), цитат: 0
-  > MAIC analysis indicates that, for patients with previously treated mCRC, fruquintinib is superior to regorafenib in PFS with statistically significant difference, and a numerical advantage is observed in OS.
 
 ## Рекомендации — 89
 
@@ -39,8 +37,6 @@
 - **фаза 3** · 2023-06-14 · [First-line systemic treatment strategies in patients with initially unresectable colorectal cancer liver metastases (CAIRO5): an open-label, multicentre, randomised, controlled, phase 3 study from the Dutch Colorectal Cancer Group.](https://europepmc.org/article/MED/37329889) — The Lancet. Oncology, цитат: 140
   > In patients with initially unresectable colorectal cancer liver metastases, FOLFOXIRI-bevacizumab was the preferred treatment in patients with a right-sided or RAS or BRAF V600E mutated primary tumour. In patients with a left-sided and RAS and BRAF V600E wild-type tumour, the addition of panitumuma…
 - **фаза 3** · 2024-04-03 · [XELOX (capecitabine plus oxaliplatin) plus bevacizumab (anti-VEGF-A antibody) with or without adoptive cell immunotherapy in the treatment of patients with previously untreated metastatic colorectal cancer: a multicenter, open-label, randomized, controlled, phase 3 trial.](https://europepmc.org/article/MED/38565886) — Signal transduction and targeted therapy, цитат: 41
-- **фаза 3** · 2025-01-01 · [First-Line Systemic Treatment for Initially Unresectable Colorectal Liver Metastases: Post Hoc Analysis of the CAIRO5 Randomized Clinical Trial.](https://europepmc.org/article/MED/39570583) — JAMA oncology, цитат: 35
-  > These results support using FOLFOX/FOLFIRI-bevacizumab for patients with initially unresectable CRLM irrespective of RAS/BRAFV600E status and tumor sidedness. Patients with complete local liver treatment with salvage local treatment in case of early recurrence had the longest OS. ACT might be consi…
 - **фаза 3** · 2024-12-16 · [Addition of SHR-1701 to first-line capecitabine and oxaliplatin (XELOX) plus bevacizumab for unresectable metastatic colorectal cancer.](https://europepmc.org/article/MED/39676137) — Signal transduction and targeted therapy, цитат: 24
 - **фаза 3** · 2023-07-01 · [Bevacizumab in Combination With Oxaliplatin-Based Chemotherapy As First-Line Therapy in Metastatic Colorectal Cancer: A Randomized Phase III Study.](https://europepmc.org/article/MED/37459755) — Journal of clinical oncology : official journal of the American Society of Clinical Oncology, цитат: 23
   > The addition of bevacizumab to oxaliplatin-based chemotherapy significantly improved PFS in this first-line trial in patients with MCRC. Overall survival differences did not reach statistical significance, and response rate was not improved by the addition of bevacizumab. Treatment continuation unt…
@@ -50,10 +46,10 @@
   > No benefit of adding OX to FP + BEV as first-line treatment was demonstrated in older patients with MCRC. FP + BEV is recommended for this population.
 - **фаза 3** · 2024-06-12 · [First-line serplulimab in metastatic colorectal cancer: Phase 2 results of a randomized, double-blind, phase 2/3 trial.](https://europepmc.org/article/MED/38870931) — Med (New York, N.Y.), цитат: 16
   > Serplulimab plus HLX04 and XELOX exhibits promising efficacy and is safe and tolerable in patients with treatment-naive mCRC. Funding This work was funded by Shanghai Henlius Biotech, Inc.
-- **фаза 3** · 2024-03-11 · [Impact of KRAS G12 mutations on survival with trifluridine/tipiracil plus bevacizumab in patients with refractory metastatic colorectal cancer: post hoc analysis of the phase III SUNLIGHT trial.](https://europepmc.org/article/MED/38471240) — ESMO open, цитат: 16
-  > The presence of a KRAS G12 mutation had no detrimental effect on OS among patients treated in SUNLIGHT. The benefit of FTD/TPI plus bevacizumab over FTD/TPI alone was confirmed independently of KRAS G12 status.
 - **фаза 3** · 2024-01-05 · [Fluorouracil, Leucovorin, and Irinotecan Plus Cetuximab Versus Cetuximab as Maintenance Therapy in First-Line Therapy for RAS and BRAF Wild-Type Metastatic Colorectal Cancer: Phase III ERMES Study.](https://europepmc.org/article/MED/38181312) — Journal of clinical oncology : official journal of the American Society of Clinical Oncology, цитат: 16
   > The ERMES study did not demonstrate noninferiority of maintenance with Cet alone. Despite a more favorable safety profile, maintenance with single-agent Cet after induction with FOLFIRI/Cet cannot be recommended for all patients but could represent an option in selected cases.
+- **фаза 3** · 2025-05-07 · [First-line treatment of anti-EGFR monoclonal antibody cetuximab β plus FOLFIRI versus FOLFIRI alone in Chinese patients with RAS/BRAF wild-type metastatic colorectal cancer: a randomized, phase 3 trial.](https://europepmc.org/article/MED/40328753) — Signal transduction and targeted therapy, цитат: 12
+- **фаза 3** · 2026-01-08 · [Upfront Modified FOLFOXIRI Plus Panitumumab for RAS/BRAF Wild-Type Metastatic Colorectal Cancer: Final Results of the Phase III TRIPLETE Study.](https://europepmc.org/article/MED/41505697) — Journal of clinical oncology : official journal of the American Society of Clinical Oncology, цитат: 9
 
 ## RAS без мутаций, анти-EGFR, опухоль слева — 147
 
@@ -61,10 +57,6 @@
   > Among patients with RAS wild-type metastatic colorectal cancer, adding panitumumab, compared with bevacizumab, to standard first-line chemotherapy significantly improved overall survival in those with left-sided tumors and in the overall population. Trial registration ClinicalTrials.gov Identifier:…
 - **фаза 3** · 2023-06-14 · [First-line systemic treatment strategies in patients with initially unresectable colorectal cancer liver metastases (CAIRO5): an open-label, multicentre, randomised, controlled, phase 3 study from the Dutch Colorectal Cancer Group.](https://europepmc.org/article/MED/37329889) — The Lancet. Oncology, цитат: 140
   > In patients with initially unresectable colorectal cancer liver metastases, FOLFOXIRI-bevacizumab was the preferred treatment in patients with a right-sided or RAS or BRAF V600E mutated primary tumour. In patients with a left-sided and RAS and BRAF V600E wild-type tumour, the addition of panitumuma…
-- **фаза 3** · 2025-01-01 · [First-Line Systemic Treatment for Initially Unresectable Colorectal Liver Metastases: Post Hoc Analysis of the CAIRO5 Randomized Clinical Trial.](https://europepmc.org/article/MED/39570583) — JAMA oncology, цитат: 35
-  > These results support using FOLFOX/FOLFIRI-bevacizumab for patients with initially unresectable CRLM irrespective of RAS/BRAFV600E status and tumor sidedness. Patients with complete local liver treatment with salvage local treatment in case of early recurrence had the longest OS. ACT might be consi…
-- **фаза 3** · 2025-03-25 · [FOLFIRI with cetuximab or bevacizumab in RAS wild-type metastatic colorectal cancer: Refining first-line treatment selection by combining clinical parameters: A post hoc analysis of the randomized open-label phase III trial FIRE-3/AIO KRK0306.](https://europepmc.org/article/MED/40179821) — European journal of cancer (Oxford, England : 1990), цитат: 6
-  > Incorporating PTS and LLD status might improve selection of targeted first-line treatment in RAS-WT mCRC patients. FOLFIRI/Cet appears to be particularly beneficial for LC/non-LLD patients with mitigated benefit in patients with LC/LLD. In contrast, FOLFIRI/Bev is significantly favoured over FOLFIR…
 - **фаза 3** · 2025-11-22 · [Impact of sex on efficacy and safety of 1st-line treatment with FOLFIRI plus cetuximab or bevacizumab in RAS/BRAF wildtype metastatic colorectal cancer - A subgroup analysis of the FIRE-3 (AIO KRK-0306) trial.](https://europepmc.org/article/MED/41319450) — European journal of cancer (Oxford, England : 1990), цитат: 3
   > The exploratory analysis of FIRE-3 suggests that the efficacy of cetuximab combined with FOLFIRI in RAS wild-type mCRC is related to sex and primary tumor sidedness. The results support the inclusion of patient sex into the design of future trials.
 - **фаза 3** · 2025-06-07 · [A140 plus mFOLFOX6 compared with cetuximab plus mFOLFOX6 for first-line RAS wild-type metastatic colorectal cancer: A randomized clinical trial.](https://europepmc.org/article/MED/40737898) — European journal of cancer (Oxford, England : 1990), цитат: 1
@@ -79,18 +71,18 @@
 - **рандомизированное** · 2024-11-25 · [Modified FOLFOXIRI plus cetuximab versus bevacizumab in RAS wild-type metastatic colorectal cancer: a randomized phase II DEEPER trial.](https://europepmc.org/article/MED/39587053) — Nature communications, цитат: 20
 - **рандомизированное** · 2023-09-05 · [Maintenance Therapy With Cetuximab After FOLFIRI Plus Cetuximab for RAS Wild-Type Metastatic Colorectal Cancer: A Phase 2 Randomized Clinical Trial.](https://europepmc.org/article/MED/37721754) — JAMA network open, цитат: 20
   > The randomized clinical trial did not meet its primary end point but suggests clinically meaningful PFS and OS benefits associated with cetuximab maintenance therapy. However, maintenance cetuximab or treatment breaks after first-line combination FOLFIRI-cetuximab therapy seems inappropriate for pa…
+- **рандомизированное** · 2023-06-19 · [Optimal maintenance strategy following FOLFOX plus anti-EGFR induction therapy in patients with RAS wild type metastatic colorectal cancer: An individual patient data pooled analysis of randomised clinical trials.](https://europepmc.org/article/MED/37441940) — European journal of cancer (Oxford, England : 1990), цитат: 16
+  > This pooled analysis including four randomised phase II supports the use of 5-FU/LV plus anti-EGFR as the preferred maintenance regimen. Data provide rational for a more individualised maintenance treatment approach based on tumour and patients features.
+- **рандомизированное** · 2023-05-01 · [NPY Methylated ctDNA is a Promising Biomarker for Treatment Response Monitoring in Metastatic Colorectal Cancer.](https://europepmc.org/article/MED/36716292) — Clinical cancer research : an official journal of the American Association for Cancer Research, цитат: 14
+  > The results of this study confirm that baseline methylated ctDNA is a prognostic marker and indicate that NPY methylation is a promising marker for response monitoring in patients with mCRC.
 
 ## Мутации KRAS — 190
 
 - **фаза 3** · 2023-10-22 · [Sotorasib plus Panitumumab in Refractory Colorectal Cancer with Mutated KRAS G12C.](https://europepmc.org/article/MED/37870968) — The New England journal of medicine, цитат: 392
   > In this phase 3 trial of a KRAS G12C inhibitor plus an EGFR inhibitor in patients with chemorefractory metastatic colorectal cancer, both doses of sotorasib in combination with panitumumab resulted in longer progression-free survival than standard treatment. Toxic effects were as expected for eithe…
 - **фаза 3** · 2025-04-11 · [Overall Survival Analysis of the Phase III CodeBreaK 300 Study of Sotorasib Plus Panitumumab Versus Investigator's Choice in Chemorefractory KRAS G12C Colorectal Cancer.](https://europepmc.org/article/MED/40215429) — Journal of clinical oncology : official journal of the American Society of Clinical Oncology, цитат: 54
-- **фаза 3** · 2024-03-11 · [Impact of KRAS G12 mutations on survival with trifluridine/tipiracil plus bevacizumab in patients with refractory metastatic colorectal cancer: post hoc analysis of the phase III SUNLIGHT trial.](https://europepmc.org/article/MED/38471240) — ESMO open, цитат: 16
-  > The presence of a KRAS G12 mutation had no detrimental effect on OS among patients treated in SUNLIGHT. The benefit of FTD/TPI plus bevacizumab over FTD/TPI alone was confirmed independently of KRAS G12 status.
 - **фаза 3** · 2025-08-11 · [Health-related quality of life in patients with KRAS G12C -mutated chemorefractory metastatic colorectal cancer treated with sotorasib plus panitumumab or standard of care (CodeBreaK 300): results from a phase 3, randomised clinical trial.](https://europepmc.org/article/MED/40812325) — The Lancet. Oncology, цитат: 13
   > Along with improved clinical outcomes, these analyses suggest that sotorasib plus panitumumab could represent a valuable new treatment in patients with KRAS G12C -mutated chemorefractory metastatic colorectal cancer. Funding Amgen.
-- **фаза 3** · 2026-04-23 · [Matching-Adjusted Indirect Comparison of Sotorasib Plus Panitumumab Versus Trifluridine/Tipiracil Plus Bevacizumab in Chemorefractory Metastatic Colorectal Cancer.](https://europepmc.org/article/MED/42173791) — Clinical colorectal cancer, цитат: 1
-  > In this MAIC analysis, soto960+pani demonstrated statistically significant improvement in response rates and OS in patients with chemorefractory KRAS G12C-mutated mCRC.
 - **рандомизированное** · 2023-03-02 · [Codon-specific KRAS mutations predict survival benefit of trifluridine/tipiracil in metastatic colorectal cancer.](https://europepmc.org/article/MED/36864254) — Nature medicine, цитат: 79
 - **метаанализ** · 2025-04-25 · [Prognostic significance of KRAS, NRAS, BRAF, and PIK3CA mutations in stage II/III colorectal cancer: A retrospective study and meta-analysis.](https://europepmc.org/article/MED/40279317) — PloS one, цитат: 19
 - **рандомизированное** · 2025-12-01 · [Glecirasib with or without cetuximab in previously treated locally advanced or metastatic colorectal cancer with KRAS G12C mutation (JAB-21822-1002 and JAB-21822-1007): two open-label, non-randomised phase 1/2 trials.](https://europepmc.org/article/MED/41344351) — The lancet. Gastroenterology & hepatology, цитат: 6
@@ -102,6 +94,10 @@
 - **рандомизированное** · 2025-06-27 · [Final Results of ERBIMOX: A Randomized Phase II Study of Modified FOLFOX7 With or Without Cetuximab as First-Line Treatment for KRAS Wild-type Metastatic Colorectal Cancer.](https://europepmc.org/article/MED/40571867) — Journal of gastrointestinal cancer, цитат: 1
   > In treatment-naïve KRAS wild-type mCRC, adding cetuximab to mFOLFOX7 resulted in numerically higher ORR than mFOLFOX alone, but no statistically significant differences in ORR, PFS or OS; probably because of the premature stop due to poor recruitment. The safety profile was as expected, with few di…
 - **метаанализ** · 2026-10-31 · [Comparative efficacy of fruquintinib, regorafenib or TAS-102 in patients with KRAS-mutant metastatic colorectal cancer: a systematic review and network meta-analysis](https://europepmc.org/article/PMC/PMC13719336) — Frontiers in oncology, цитат: 0
+- **метаанализ** · 2026-10-16 · [Comparative efficacy of fruquintinib, regorafenib or TAS-102 in patients with KRAS-mutant metastatic colorectal cancer: a systematic review and network meta-analysis.](https://europepmc.org/article/MED/42964049) — Frontiers in oncology, цитат: 0
+  > Fruquintinib and TAS-102 plus bevacizumab are effective later-line options for mCRC. In patients with KRAS-mutant CRC, fruquintinib may be a reasonable option, but available indirect evidence does not establish its superiority over TAS-102 or regorafenib. These findings provide a trial-level, KRAS-…
+- **рандомизированное** · 2026-09-01 · [Ifebemtinib plus garsorasib in previously treated metastatic colorectal cancer with KRAS G12C mutation: a multicentre, randomised, phase 1b/2 trial.](https://europepmc.org/article/MED/42636835) — The Lancet. Oncology, цитат: 0
+  > The combination of ifebemtinib and garsorasib showed promising anticancer activity and manageable safety profile in previously treated patients with KRAS G12C -mutated metastatic colorectal cancer. Although the improvement in response rate did not reach statistical significance in the randomised st…
 
 ## BRAF V600E — 477
 
@@ -256,8 +252,6 @@
   > Fruquintinib treatment resulted in a significant and clinically meaningful benefit in overall survival compared with placebo in patients with refractory metastatic colorectal cancer. These data support the use of fruquintinib as a global treatment option for patients with refractory metastatic colo…
 - **фаза 3** · 2025-10-20 · [Zanzalintinib plus atezolizumab versus regorafenib in refractory colorectal cancer (STELLAR-303): a randomised, open-label, phase 3 trial.](https://europepmc.org/article/MED/41130252) — Lancet (London, England), цитат: 47
   > STELLAR-303 is the first phase 3 trial to show a significant improvement in overall survival with an immunotherapy-based regimen, zanzalintinib-atezolizumab, in patients with relapsed or refractory metastatic colorectal cancer that is not MSI-H or dMMR. This combination represents a chemotherapy-fr…
-- **фаза 3** · 2024-03-11 · [Impact of KRAS G12 mutations on survival with trifluridine/tipiracil plus bevacizumab in patients with refractory metastatic colorectal cancer: post hoc analysis of the phase III SUNLIGHT trial.](https://europepmc.org/article/MED/38471240) — ESMO open, цитат: 16
-  > The presence of a KRAS G12 mutation had no detrimental effect on OS among patients treated in SUNLIGHT. The benefit of FTD/TPI plus bevacizumab over FTD/TPI alone was confirmed independently of KRAS G12 status.
 - **фаза 3** · 2025-03-01 · [Fruquintinib versus placebo in patients with refractory metastatic colorectal cancer: safety analysis of FRESCO-2.](https://europepmc.org/article/MED/40163688) — The oncologist, цитат: 15
   > Fruquintinib + BSC demonstrated a predictable and manageable safety profile in pretreated patients with mCRC and is a novel oral treatment option that prolongs survival and enriches the continuum of care in this population.
 - **фаза 3** · 2023-01-27 · [Safety and efficacy of trifluridine/tipiracil in previously treated metastatic colorectal cancer: final results from the phase IIIb single-arm PRECONNECT study by duration of therapy.](https://europepmc.org/article/MED/36707808) — BMC cancer, цитат: 11
@@ -267,6 +261,8 @@
 - **фаза 3** · 2025-02-21 · [Quality-adjusted survival in patients with metastatic colorectal cancer treated with fruquintinib plus best supportive care: results from FRESCO-2.](https://europepmc.org/article/MED/39985889) — ESMO open, цитат: 5
   > Fruquintinib provides a clinically meaningful quality-adjusted survival benefit versus placebo in refractory mCRC.
 - **фаза 3** · 2025-02-19 · [Population Pharmacokinetics of Fruquintinib, a Selective Oral Inhibitor of VEGFR -1, -2, and -3, in Patients with Refractory Metastatic Colorectal Cancer.](https://europepmc.org/article/MED/39969131) — Journal of clinical pharmacology, цитат: 5
+- **фаза 3** · 2025-09-01 · [Efficacy and safety of fruquintinib in patients with refractory metastatic colorectal cancer: a FRESCO-2 subgroup analysis of patients enrolled in Japan.](https://europepmc.org/article/MED/40888992) — International journal of clinical oncology, цитат: 4
+  > Fruquintinib improved OS and PFS versus placebo in FRESCO-2 patients enrolled in Japan and demonstrated a manageable safety profile. Results from the Japan subgroup were consistent with the global FRESCO-2 population, thus supporting fruquintinib as a novel treatment option for patients in Japan wi…
 
 ## ctDNA: контроль по крови — 229
 
