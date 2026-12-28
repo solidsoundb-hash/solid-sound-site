@@ -3,7 +3,7 @@
 Отдельный раздел, к сайту Solid Sound не относится: ничего не читает с сайта и не выкладывает на него.
 
 - `bot.py articles` — научные статьи (Europe PMC, включая PubMed), 4 раза в сутки → `reports/articles.md`
-- `bot.py trials` — клинические исследования с открытым набором (ClinicalTrials.gov), раз в сутки → `reports/trials.md`
+- `bot.py trials` — клинические исследования с открытым набором (ClinicalTrials.gov), раз в сутки → `reports/trials.md` (толстая кишка), `reports/trials-serous.md` (брюшина и яичники)
 - `bot.py questions` — вопросы из `questions.json`: робот ищет лучшие работы, бесплатный ИИ (Cloudflare) пишет сводку по-русски, выводы без источника или с чужими числами отбрасываются → `reports/questions.md`
 - `data/` — накопленная база, руками не править
 

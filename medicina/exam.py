@@ -12,6 +12,8 @@ GRADES = [  # заголовок, типы, ожидаемая сила
     ("Panitumumab vs Bevacizumab: A Randomized Clinical Trial", ["Clinical Trial, Phase III"], 5),
     ("Study protocol for a randomised phase 3 trial", J, 0),
     ("RETRACTED: something", ["Retracted Publication"], -1),
+    ("Fruquintinib versus regorafenib: a matching-adjusted indirect comparison", ["Clinical Trial, Phase III"], 1),  # 27.12: принял за фазу 3
+    ("Economic evaluation alongside the PAOLA-1 trial: cost-effectiveness", ["Randomized Controlled Trial"], 1),
     ("A case report of stage IV colon cancer", ["Case Reports"], 0),
 ]
 for t, ty, want in GRADES:

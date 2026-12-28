@@ -1,6 +1,6 @@
 # Ответы на вопросы по здоровью
 
-Проверено 2026-12-27. Вопросов: 8.
+Проверено 2026-12-28. Вопросов: 17.
 
 Сводку пишет ИИ по аннотациям статей. Вывод без источника или с числом, которого нет в источнике, отбрасывается. Ошибки в смысле всё равно возможны: важное сверять со статьёй и врачом.
 
@@ -50,16 +50,16 @@
 
 Источники:
 
-1. [One-stage versus two-stage surgery for initially unresectable colorectal cancer liver metastases: post hoc analysis of the CAIRO5 trial.](https://europepmc.org/article/MED/41189486) — фаза 3, 2025-10-01
-2. [First-Line Systemic Treatment for Initially Unresectable Colorectal Liver Metastases: Post Hoc Analysis of the CAIRO5 Randomized Clinical Trial.](https://europepmc.org/article/MED/39570583) — фаза 3, 2025-01-01
-3. [Integrated Evaluation of Survival, Surgical Conversion, and Toxicity for Induction Therapy in Initially Unresectable Colorectal Liver Metastases: An Individual Patient Data Network Meta-analysis.](https://europepmc.org/article/MED/42463606) — метаанализ, 2026-07-16
-4. [(Ex vivo liver resection with autotransplantation for initially unresectable colorectal liver metastases: a systematic review).](https://europepmc.org/article/MED/42342420) — систематический обзор, 2026-06-01
-5. [First-line systemic treatment strategies in patients with initially unresectable colorectal cancer liver metastases (CAIRO5): an open-label, multicentre, randomised, controlled, phase 3 study from the Dutch Colorectal Cancer Group.](https://europepmc.org/article/MED/37329889) — фаза 3, 2023-06-14
-6. [Conversion strategies in RAS wild-type colorectal liver metastases: a systematic review and meta-analysis of first-line trials comparing regimens with anti-epidermal growth factor receptor inhibitors versus bevacizumab.](https://europepmc.org/article/MED/42562243) — метаанализ, 2026-08-06
-7. [Cetuximab plus FOLFOXIRI versus cetuximab plus FOLFOX as conversion regimen in RAS/BRAF wild-type patients with initially unresectable colorectal liver metastases (TRICE trial): A randomized controlled trial.](https://europepmc.org/article/MED/38728364) — рандомизированное, 2024-05-10
-8. [Effect of unplanned conversion to open surgery on resection margins and postoperative complications in minimally-invasive resection of colorectal liver metastases: A systematic review and meta-analysis with meta-regression.](https://europepmc.org/article/MED/41198575) — метаанализ, 2025-11-07
-9. [Two stage hepatectomy (TSH) versus ALPPS for initially unresectable colorectal liver metastases: A systematic review and meta-analysis.](https://europepmc.org/article/MED/36424260) — метаанализ, 2022-11-09
-10. [Chemotherapy (doublet or triplet) plus targeted therapy by RAS status as conversion therapy in colorectal cancer patients with initially unresectable liver-only metastases. The UNICANCER PRODIGE-14 randomised clinical trial.](https://europepmc.org/article/MED/34992255) — рандомизированное, 2022-01-06
+1. [Integrated Evaluation of Survival, Surgical Conversion, and Toxicity for Induction Therapy in Initially Unresectable Colorectal Liver Metastases: An Individual Patient Data Network Meta-analysis.](https://europepmc.org/article/MED/42463606) — метаанализ, 2026-07-16
+2. [(Ex vivo liver resection with autotransplantation for initially unresectable colorectal liver metastases: a systematic review).](https://europepmc.org/article/MED/42342420) — систематический обзор, 2026-06-01
+3. [First-line systemic treatment strategies in patients with initially unresectable colorectal cancer liver metastases (CAIRO5): an open-label, multicentre, randomised, controlled, phase 3 study from the Dutch Colorectal Cancer Group.](https://europepmc.org/article/MED/37329889) — фаза 3, 2023-06-14
+4. [Conversion strategies in RAS wild-type colorectal liver metastases: a systematic review and meta-analysis of first-line trials comparing regimens with anti-epidermal growth factor receptor inhibitors versus bevacizumab.](https://europepmc.org/article/MED/42562243) — метаанализ, 2026-08-06
+5. [Cetuximab plus FOLFOXIRI versus cetuximab plus FOLFOX as conversion regimen in RAS/BRAF wild-type patients with initially unresectable colorectal liver metastases (TRICE trial): A randomized controlled trial.](https://europepmc.org/article/MED/38728364) — рандомизированное, 2024-05-10
+6. [Effect of unplanned conversion to open surgery on resection margins and postoperative complications in minimally-invasive resection of colorectal liver metastases: A systematic review and meta-analysis with meta-regression.](https://europepmc.org/article/MED/41198575) — метаанализ, 2025-11-07
+7. [Two stage hepatectomy (TSH) versus ALPPS for initially unresectable colorectal liver metastases: A systematic review and meta-analysis.](https://europepmc.org/article/MED/36424260) — метаанализ, 2022-11-09
+8. [Chemotherapy (doublet or triplet) plus targeted therapy by RAS status as conversion therapy in colorectal cancer patients with initially unresectable liver-only metastases. The UNICANCER PRODIGE-14 randomised clinical trial.](https://europepmc.org/article/MED/34992255) — рандомизированное, 2022-01-06
+9. [mFOLFOXIRI with or without bevacizumab for conversion therapy of RAS/BRAF/PIK3CA mutant unresectable colorectal liver metastases: the FORBES non-randomized phase II trial.](https://europepmc.org/article/MED/35280386) — рандомизированное, 2022-02-01
+10. [Impact of RAS mutation status on early progression in patients with initially unresectable colorectal liver metastases undergoing conversion therapy: a retrospective analysis.](https://europepmc.org/article/MED/42459976) — наблюдательное или другое, 2026-07-01
 
 ## Какие молекулярные анализы нужны при метастатическом раке толстой кишки и как они меняют лечение?
 
@@ -70,14 +70,14 @@
 
 1. [Japanese Society of Medical Oncology Clinical Guidelines: Molecular Testing for Colorectal Cancer Treatment, 6th Edition.](https://europepmc.org/article/MED/43108526) — рекомендации, 2026-11-29
 2. [Mesenchymal circulating tumor cells (mCTCs) as a biomarker for distant metastasis in colorectal cancer: A systematic review and meta-analysis.](https://europepmc.org/article/MED/43205327) — метаанализ, 2026-12-17
-3. [Cost-Effectiveness of Recent Biomarker-Guided Targeted Therapies and Immunotherapies in Metastatic Colorectal Cancer: A Systematic Review.](https://europepmc.org/article/MED/43106414) — систематический обзор, 2026-11-28
-4. [Comparative efficacy of first-line panitumumab versus bevacizumab in RAS wild-type metastatic colorectal cancer with or without HER2 amplification: insights from the phase III PARADIGM trial biomarker analysis.](https://europepmc.org/article/MED/43149490) — фаза 3, 2026-12-07
-5. [Colorectal cancer liver metastasis: From niche formation to precision therapy.](https://europepmc.org/article/MED/43126309) — обзор, 2026-12-02
-6. [RNA-Binding Motif Protein 3: A Candidate Biomarker in Colon Cancer.](https://europepmc.org/article/MED/43169137) — наблюдательное или другое, 2026-12-02
-7. [Colorectal Cancer Biomarkers: The Expanding Landscape.](https://europepmc.org/article/MED/43027336) — обзор, 2026-10-30
-8. [Determination of Exploratory Metastasis Biomarkers in Cancer of Unknown Primary Using Metastatic Colon Cancer as a Model: RNA Sequencing Bioinformatics Analysis.](https://europepmc.org/article/MED/42939596) — наблюдательное или другое, 2026-10-14
-9. [The role of biomarkers in understanding and targeting adaptive resistance in metastatic colorectal cancer.](https://europepmc.org/article/MED/43032917) — обзор, 2026-11-14
-10. [MiR-31 as a predictive biomarker of cetuximab efficacy in metastatic colorectal cancer patients: systematic review.](https://europepmc.org/article/MED/42315817) — систематический обзор, 2026-06-18
+3. [Comparative efficacy of first-line panitumumab versus bevacizumab in RAS wild-type metastatic colorectal cancer with or without HER2 amplification: insights from the phase III PARADIGM trial biomarker analysis.](https://europepmc.org/article/MED/43149490) — фаза 3, 2026-12-07
+4. [Colorectal cancer liver metastasis: From niche formation to precision therapy.](https://europepmc.org/article/MED/43126309) — обзор, 2026-12-02
+5. [RNA-Binding Motif Protein 3: A Candidate Biomarker in Colon Cancer.](https://europepmc.org/article/MED/43169137) — наблюдательное или другое, 2026-12-02
+6. [Colorectal Cancer Biomarkers: The Expanding Landscape.](https://europepmc.org/article/MED/43027336) — обзор, 2026-10-30
+7. [Determination of Exploratory Metastasis Biomarkers in Cancer of Unknown Primary Using Metastatic Colon Cancer as a Model: RNA Sequencing Bioinformatics Analysis.](https://europepmc.org/article/MED/42939596) — наблюдательное или другое, 2026-10-14
+8. [The role of biomarkers in understanding and targeting adaptive resistance in metastatic colorectal cancer.](https://europepmc.org/article/MED/43032917) — обзор, 2026-11-14
+9. [MiR-31 as a predictive biomarker of cetuximab efficacy in metastatic colorectal cancer patients: systematic review.](https://europepmc.org/article/MED/42315817) — систематический обзор, 2026-06-18
+10. [Telmisartan Repurposing Targets Novel Biomarkers for Precision Colorectal Cancer Therapy.](https://europepmc.org/article/MED/42654148) — наблюдательное или другое, 2026-08-20
 
 ## Опухоль сужает кишку: стент, стома или операция и как не пропустить непроходимость?
 
@@ -150,3 +150,165 @@
 8. [Statistical Modeling of Relations Between PET/CT Parameters and CEA in Recurrent and Metastatic Colorectal Cancer.](https://europepmc.org/article/MED/37711491) — наблюдательное или другое, 2023-06-01
 9. [CEA dynamics for predicting response after anti-EGFR monoclonal antibody treatment in metastatic colorectal cancer.](https://europepmc.org/article/MED/37185297) — наблюдательное или другое, 2023-04-25
 10. [Preclinical efficacy of a HER2 synNotch/CEA-CAR combinatorial immunotherapy against colorectal cancer with HER2 amplification.](https://europepmc.org/article/MED/38894542) — наблюдательное или другое, 2024-06-17
+
+## Стома без непроходимости при IV стадии рака толстой кишки: когда она нужна?
+
+Найдено работ: 69
+
+
+Источники:
+
+1. [Three-Year Follow-up of the Randomized Trial Comparing Open Versus Laparoscopic Surgery for Primary Tumor Resection in Patients With Noncurable Stage IV Colon Cancer (JCOG1107).](https://europepmc.org/article/MED/42461618) — фаза 3, 2026-09-23
+2. [Primary Tumor Resection in Patients With Unresectable Metastatic Colorectal Cancer: A Systematic Review and Meta-Analysis.](https://europepmc.org/article/MED/42395138) — метаанализ, 2026-01-16
+3. [Primary Tumor Resection Before Systemic Therapy in Patients With Colon Cancer and Unresectable Metastases: Combined Results of the SYNCHRONOUS and CCRe-IV Trials.](https://europepmc.org/article/MED/38412408) — рандомизированное, 2024-02-27
+4. [Primary tumor resection for asymptomatic colorectal cancer patients with synchronous unresectable metastases: a meta-analysis of randomized controlled trials and case-matched studies.](https://europepmc.org/article/MED/39105876) — метаанализ, 2024-08-06
+5. [Incidence and outcomes of metachronous peritoneal metastasis in the setting of obstructing colon cancer: a systematic review.](https://europepmc.org/article/MED/42335798) — систематический обзор, 2026-06-16
+6. [The role of upfront primary tumor resection in asymptomatic patients with unresectable stage IV colorectal cancer: A systematic review and meta-analysis.](https://europepmc.org/article/MED/36684350) — метаанализ, 2023-01-06
+7. [Role of Up-Front Primary Tumor Resection and Tumor Sidedness in the Survival of Synchronous Metastatic Colon Cancer Patients.](https://europepmc.org/article/MED/34320508) — фаза 3, 2021-07-28
+8. [Primary Tumor Resection Plus Chemotherapy Versus Chemotherapy Alone for Colorectal Cancer Patients With Asymptomatic, Synchronous Unresectable Metastases (JCOG1007; iPACS): A Randomized Clinical Trial.](https://europepmc.org/article/MED/33560877) — фаза 3, 2021-02-09
+9. [Upfront primary tumor resection versus upfront systemic therapy for metastatic colorectal cancer: a systematic review and meta-analysis.](https://europepmc.org/article/MED/37405554) — метаанализ, 2023-07-05
+10. [Sixty-Day Mortality of Patients With Metastatic Colorectal Cancer Randomized to Systemic Treatment vs Primary Tumor Resection Followed by Systemic Treatment: The CAIRO4 Phase 3 Randomized Clinical Trial.](https://europepmc.org/article/MED/34613339) — фаза 3, 2021-12-01
+
+## Серозный рак брюшины: поддерживающее лечение бевацизумабом и ингибиторами PARP, роль BRCA и HRD
+
+Найдено работ: 236
+
+
+Источники:
+
+1. [Health-related quality of life in patients with newly diagnosed advanced ovarian cancer receiving maintenance olaparib plus bevacizumab (PAOLA-1/ENGOT-ov25).](https://europepmc.org/article/MED/42033030) — фаза 3, 2026-10-01
+2. [Durvalumab with carboplatin/paclitaxel and bevacizumab followed by durvalumab and bevacizumab with or without olaparib maintenance in newly diagnosed non-BRCA-mutated advanced ovarian cancer.](https://europepmc.org/article/MED/41380962) — фаза 3, 2025-12-09
+3. [Chemotherapy with or without pembrolizumab followed by maintenance pembrolizumab with or without olaparib as first-line treatment of patients with advanced BRCA non-mutated epithelial ovarian cancer (ENGOT-OV43/GOG-3036/KEYLYNK-001): a randomised, double-blind, placebo-controlled, phase 3 trial.](https://europepmc.org/article/MED/42705254) — фаза 3, 2026-09-07
+4. [Safety and quality of life with maintenance olaparib plus bevacizumab in older patients with ovarian cancer: subgroup analysis of PAOLA‑1/ENGOT-ov25.](https://europepmc.org/article/MED/39673779) — фаза 3, 2025-07-01
+5. [Geneva Homologous Recombination Deficiency Test Is Predictive of Survival Benefit From Olaparib and Bevacizumab Maintenance in Ovarian Cancer.](https://europepmc.org/article/MED/40601896) — фаза 3, 2025-07-02
+6. [Mutational Signature-Based Biomarker for Phase II Trial of Olaparib Maintenance in Advanced High-Grade Ovarian Cancer.](https://europepmc.org/article/MED/42178168) — рандомизированное, 2026-05-24
+7. [Adverse event profile following maintenance olaparib in patients with BRCA-mutated platinum-sensitive relapsed serous ovarian cancer in the phase III SOLO2 trial.](https://europepmc.org/article/MED/41861615) — фаза 3, 2026-03-02
+8. [Olaparib maintenance versus placebo or standard of care in ovarian cancer: a biomarker-driven systematic review and meta-analysis of randomized trials.](https://europepmc.org/article/MED/42550402) — метаанализ, 2026-08-04
+9. [Updated patient-reported outcomes and the effect of disease progression on health-related quality of life in the PRIMA/ENGOT-OV26/GOG-3012 trial of niraparib first-line maintenance therapy in patients with newly diagnosed advanced ovarian cancer.](https://europepmc.org/article/MED/42385609) — фаза 3, 2026-07-01
+10. [Overall survival and long-term safety of olaparib maintenance in patients with platinum-sensitive relapsed ovarian cancer: final analyses of phase III L-MOCA trial.](https://europepmc.org/article/MED/42186031) — фаза 3, 2026-05-25
+
+## Серозный рак брюшины и яичников, устойчивый к платине: новые варианты лечения
+
+Найдено работ: 83
+
+
+Источники:
+
+1. [Overall survival with relacorilant and nab-paclitaxel in patients with platinum-resistant ovarian cancer (ROSELLA): a phase 3 randomised controlled trial.](https://europepmc.org/article/MED/41974149) — фаза 3, 2026-04-10
+2. [Relacorilant and nab-paclitaxel in patients with platinum-resistant ovarian cancer (ROSELLA): an open-label, randomised, controlled, phase 3 trial.](https://europepmc.org/article/MED/40473448) — фаза 3, 2025-06-02
+3. [Pembrolizumab plus weekly paclitaxel in platinum-resistant recurrent ovarian cancer (ENGOT-ov65/KEYNOTE-B96): a multicentre, randomised, double-blind, phase 3 study.](https://europepmc.org/article/MED/41974150) — фаза 3, 2026-04-10
+4. [Mirvetuximab Soravtansine in FRα-Positive, Platinum-Resistant Ovarian Cancer.](https://europepmc.org/article/MED/38055253) — фаза 3, 2023-12-01
+5. [Patient-reported outcomes from the MIRASOL trial evaluating mirvetuximab soravtansine versus chemotherapy in patients with folate receptor α-positive, platinum-resistant ovarian cancer: a randomised, open-label, phase 3 trial.](https://europepmc.org/article/MED/40179908) — фаза 3, 2025-04-01
+6. [Immune checkpoint inhibitor-based combination therapy for platinum-resistant or platinum-refractory recurrent ovarian cancer: a systematic review and meta-analysis of prospective trials.](https://europepmc.org/article/MED/42718730) — метаанализ, 2026-08-26
+7. [Can we learn from failures? A systematic review of phase III trials in platinum-resistant ovarian cancer.](https://europepmc.org/article/MED/39878268) — фаза 3, 2024-12-17
+8. [Pembrolizumab and epigenetic modification with azacitidine reshapes the tumor microenvironment of platinum-resistant epithelial ovarian cancer: a phase 2 non-randomized clinical trial.](https://europepmc.org/article/MED/41652014) — рандомизированное, 2026-02-06
+9. [Phase III, randomized trial of mirvetuximab soravtansine versus chemotherapy in patients with platinum-resistant ovarian cancer: primary analysis of FORWARD I.](https://europepmc.org/article/MED/33667670) — фаза 3, 2021-03-02
+10. [Comparison of target agent treatment strategies for platinum-resistant recurrent ovarian cancer: A Bayesian network meta-analysis.](https://europepmc.org/article/MED/38788019) — метаанализ, 2024-05-01
+
+## Бевацизумаб: давление, белок в моче, тромбозы, прободение кишки. Что контролировать?
+
+Найдено работ: 139
+
+
+Источники:
+
+1. [Beyond side effects: treatment-related adverse events are associated with improved survival outcomes in HCC patients on atezolizumab-bevacizumab therapy.](https://europepmc.org/article/MED/42393592) — фаза 3, 2026-07-02
+2. [A Prospective Comparison of Azilsartan and Amlodipine for Bevacizumab-induced Hypertension and Proteinuria in Colorectal Cancer.](https://europepmc.org/article/MED/41482380) — рандомизированное, 2026-01-01
+3. [Risk of urinary adverse effects of bevacizumab therapy in patients with ovarian cancer: a systematic review and meta-analysis.](https://europepmc.org/article/MED/41496682) — метаанализ, 2025-12-01
+4. [The Adverse Effects and Use of Bevacizumab in Patients with Glioblastoma: A Systematic Review and Meta-Analysis.](https://europepmc.org/article/MED/40573192) — метаанализ, 2025-05-25
+5. [Association between increased proteinuria induced by Bevacizumab, Ramucirumab, and Aflibercept and the risk of renal impairment and failure: a systematic review and meta-analysis.](https://europepmc.org/article/MED/40616772) — метаанализ, 2025-07-05
+6. [Risks of hypertension and thromboembolism in patients receiving bevacizumab with chemotherapy for colorectal cancer: A systematic review and meta-analysis.](https://europepmc.org/article/MED/38069531) — метаанализ, 2023-12-08
+7. [Drug-induced hypertension is associated with improved survival in glioblastoma patients treated with bevacizumab: evidence from a time-to-event meta-analysis and meta-regression.](https://europepmc.org/article/MED/41622339) — метаанализ, 2026-02-02
+8. [Bevacizumab-induced hypertension and proteinuria: a genome-wide study of more than 1000 patients.](https://europepmc.org/article/MED/34616010) — фаза 3, 2021-10-06
+9. [The effect of Bevacizumab treatment on the incidence of hypertension in patients with ovarian cancer: a systematic review and meta-analysis.](https://europepmc.org/article/MED/39930904) — метаанализ, 2025-02-11
+10. [Impact of Bevacizumab Being Skipped due to Adverse Events of Special Interest for Bevacizumab in Patients with Unresectable Hepatocellular Carcinoma Treated with Atezolizumab plus Bevacizumab: An Exploratory Analysis of the Phase III IMbrave150 Study.](https://europepmc.org/article/MED/39114762) — фаза 3, 2023-11-28
+
+## Хеликобактер пилори: какая схема лечения лучше и сколько дней?
+
+Найдено работ: 1292
+
+
+Источники:
+
+1. [Family-Based Helicobacter pylori Screening and Eradication: Evidence and Guidelines.](https://europepmc.org/article/MED/43181273) — рекомендации, 2026-12-04
+2. [(Practical problems in the management of Helicobacter pylori-infection beyond the guideline).](https://europepmc.org/article/MED/43192560) — рекомендации, 2026-12-15
+3. [Vonoprazan-based dual and quadruple therapy with varying duration for Helicobacter pylori eradication: A multicenter, randomised controlled trial.](https://europepmc.org/article/MED/42537821) — рандомизированное, 2026-08-01
+4. [Eradication of Helicobacter pylori With Vonoprazan-Amoxicillin Dual Therapy as an Alternative for Bismuth-Based Quadruple Therapy: A Systematic Review and Noninferiority Meta-Analysis.](https://europepmc.org/article/MED/42433201) — метаанализ, 2026-07-11
+5. [Efficacy and Safety of Vonoprazan-Based Dual, Triple, and Quadruple Therapies for Helicobacter pylori Eradication: A Randomized Controlled Trial.](https://europepmc.org/article/MED/41781325) — рандомизированное, 2026-03-01
+6. [Efficacy and safety of vonoprazan-amoxicillin dual therapy versus bismuth-containing quadruple therapy or a PPI-based regimen (dual or quadruple) for patients with Helicobacter pylori infection: A systematic review and meta-analysis.](https://europepmc.org/article/MED/43159022) — метаанализ, 2026-12-09
+7. [Keverprazan-Amoxicillin Versus Vonoprazan-Amoxicillin Dual Therapy for Initial Helicobacter pylori Eradication: A Prospective, Multicenter, Randomized Controlled Trial.](https://europepmc.org/article/MED/43145772) — рандомизированное, 2026-11-01
+8. [Doxycycline plus vonoprazan for Helicobacter pylori eradication: A multicenter randomized noninferiority trial.](https://europepmc.org/article/MED/43178501) — рандомизированное, 2026-10-12
+9. [Efficacy and Safety of Vonoprazan-Tetracycline Dual Therapy Versus Bismuth-Containing Quadruple Therapy for Helicobacter pylori Eradication: A Systematic Review and Meta-analysis.](https://europepmc.org/article/MED/42668261) — метаанализ, 2026-08-29
+10. [Adjunctive probiotics may reduce adverse events during vonoprazan-based Helicobacter pylori eradication: a systematic review and meta-analysis.](https://europepmc.org/article/MED/42973601) — метаанализ, 2026-10-19
+
+## Хеликобактер пилори: снижает ли лечение риск рака желудка и кому нужна гастроскопия?
+
+Найдено работ: 148
+
+
+Источники:
+
+1. [Screening and eradication of Helicobacter pylori f or gastric cancer prevention: Taipei Global Consensus II.](https://europepmc.org/article/MED/40912906) — рекомендации, 2025-10-08
+2. [Eradication of Helicobacter pylori in the Primary Prevention of Gastric Cancer: A Systematic Review and Meta-Analysis.](https://europepmc.org/article/MED/41769464) — метаанализ, 2026-01-27
+3. [From histological recovery to residual gastric cancer risk after Helicobacter pylori eradication: a multi-database bibliometric and clinical decision-domain analysis.](https://europepmc.org/article/MED/42845987) — систематический обзор, 2026-09-23
+4. [Gastric cancer prevention by community eradication of Helicobacter pylori: a cluster-randomized controlled trial.](https://europepmc.org/article/MED/39079993) — рандомизированное, 2024-07-30
+5. [Screening for Helicobacter pylori to Prevent Gastric Cancer: A Pragmatic Randomized Clinical Trial.](https://europepmc.org/article/MED/39348147) — рандомизированное, 2024-11-01
+6. [The Disease Burden of Helicobacter pylori Beyond Gastric Cancer: Quantifying the Forgotten Potential Benefits of Mass Eradication.](https://europepmc.org/article/MED/41236450) — систематический обзор, 2025-11-14
+7. [Planning the De-escalation of Population-Based Gastric Cancer Screening in Japan in the Post- Helicobacter pylori Era.](https://europepmc.org/article/MED/42960714) — систематический обзор, 2026-01-01
+8. [Effect of Helicobacter pylori eradication on gastric cancer risk in patients with intestinal metaplasia or dysplasia: a meta-analysis of randomized controlled trials.](https://europepmc.org/article/MED/40143868) — метаанализ, 2025-03-12
+9. [Endoscopic risk factors to inform early detection of gastric cancer after Helicobacter pylori eradication: Meta-analysis and systematic review.](https://europepmc.org/article/MED/40017510) — метаанализ, 2025-02-26
+10. [Gastric Cancer: Global Epidemiology, Risk Factors, Helicobacter pylori Eradication, and Risk-Based Screening.](https://europepmc.org/article/MED/43030673) — обзор, 2026-11-02
+
+## Эндометриоидная киста яичника: наблюдать, лечить гормонами или оперировать?
+
+Найдено работ: 150
+
+
+Источники:
+
+1. [Balancing ovarian preservation and recurrence risk: A systematic review and meta-analysis of cystectomy versus ablative methods in endometrioma management.](https://europepmc.org/article/MED/42424709) — метаанализ, 2026-07-06
+2. [INTEGRATED MANAGEMENT OF OVARIAN ENDOMETRIOMAS: PRE- AND POST-SURGICAL USE OF DIENOGEST.](https://europepmc.org/article/MED/39724904) — рандомизированное, 2024-10-01
+3. [Catheter-Directed Sclerotherapy Versus Ovarian Cystectomy for Unilateral Ovarian Endometrioma: A Pilot Randomized Controlled Trial.](https://europepmc.org/article/MED/41879728) — рандомизированное, 2026-03-25
+4. [Recurrence after surgery for endometrioma: a systematic review and meta-analyses.](https://europepmc.org/article/MED/39098538) — метаанализ, 2024-08-05
+5. [The Impact of Laparoscopic Cystectomy for Ovarian Endometrioma on Anti-Müllerian Hormone Levels: A Systematic Review and Meta-Analysis.](https://europepmc.org/article/MED/40179834) — метаанализ, 2025-04-03
+6. [Impact of Ablation Versus Cystectomy for Endometrioma on Ovarian Reserve, Recurrence, and Pregnancy: An Updated Meta-Analysis.](https://europepmc.org/article/MED/38509401) — метаанализ, 2024-03-20
+7. [Ovario-protective effect of intra-ovarian injection of platelet rich plasma (PRP) after laparoscopic cystectomy of ovarian endometrioma: a randomized control trial.](https://europepmc.org/article/MED/41035078) — рандомизированное, 2025-10-01
+8. [Ultrasound-guided ethanol sclerotherapy versus laparoscopic surgery for endometriomas: a randomized clinical trial in a real-world setting.](https://europepmc.org/article/MED/41186685) — рандомизированное, 2025-11-04
+9. [Ethanol sclerotherapy for management of endometriomas: an overview of systematic reviews.](https://europepmc.org/article/MED/41341130) — систематический обзор, 2025-11-18
+10. [Systematic Review and Meta-Analysis: Impact of Various Hemostasis Methods on Ovarian Reserve Function in Laparoscopic Cystectomy for Ovarian Endometriomas.](https://europepmc.org/article/MED/38064608) — метаанализ, 2024-08-01
+
+## Эндометриоидная киста: запас яичников (АМГ), беременность и ЭКО
+
+Найдено работ: 191
+
+
+Источники:
+
+1. [Impact of vasopressin-assisted laparoscopic endometrioma excision on ovarian reserve: a randomized controlled trial.](https://europepmc.org/article/MED/42890533) — рандомизированное, 2026-10-02
+2. [Does endometrioma diameter impact serum anti-Müllerian hormone levels? A systematic review and meta-analysis.](https://europepmc.org/article/MED/42333302) — метаанализ, 2026-05-22
+3. [Comparative effect of different surgical treatments for ovarian endometrioma on anti-Müllerian hormone levels: a systematic review and network meta-analysis.](https://europepmc.org/article/MED/42164538) — метаанализ, 2026-03-01
+4. [Catheter-Directed Sclerotherapy Versus Ovarian Cystectomy for Unilateral Ovarian Endometrioma: A Pilot Randomized Controlled Trial.](https://europepmc.org/article/MED/41879728) — рандомизированное, 2026-03-25
+5. [Balancing ovarian preservation and recurrence risk: A systematic review and meta-analysis of cystectomy versus ablative methods in endometrioma management.](https://europepmc.org/article/MED/42424709) — метаанализ, 2026-07-06
+6. [Optimal Laparoscopic Surgical Technique for Preserving Fertility and Ovarian Reserve in Patients With Endometrioma: A Systematic Review and Bayesian Network Meta-Analysis of Randomized Controlled Trials.](https://europepmc.org/article/MED/41587722) — метаанализ, 2026-01-24
+7. [Ovarian reserve and IVF outcomes after ethanol ovarian sclerotherapy in women with endometrioma: a systematic review and meta-analysis.](https://europepmc.org/article/MED/40440796) — метаанализ, 2025-02-16
+8. [IVF outcomes after transvaginal sclerotherapy for ovarian endometrioma: a systematic review and meta-analysis.](https://europepmc.org/article/MED/42914618) — метаанализ, 2026-10-14
+9. [Potential damage to ovarian reserve from laparoscopic electrocoagulation in endometriomas and benign ovarian cysts: a systematic review and meta-analysis.](https://europepmc.org/article/MED/39145875) — метаанализ, 2024-08-15
+10. [Interventions for women with endometrioma prior to assisted reproductive technology.](https://europepmc.org/article/MED/43042747) — метаанализ, 2026-11-17
+
+## Эндометриоидная киста: риск озлокачествления и тревожные признаки на УЗИ
+
+Найдено работ: 174
+
+
+Источники:
+
+1. [Serum Interleukin-6 Levels in Endometriosis and Endometriosis-Associated Ovarian Cancer: A Systematic Review and Meta-Analysis Demonstrating a Biological Gradient.](https://europepmc.org/article/MED/42323960) — метаанализ, 2026-06-21
+2. [Endometriosis and ovarian cancer risk.](https://europepmc.org/article/MED/42119308) — систематический обзор, 2026-05-12
+3. [Risk, Prevalence and Survival Outcomes of Ovarian Cancer in Women With Endometriosis: The Endocancer Systematic Review and Meta-Analysis.](https://europepmc.org/article/MED/42102910) — метаанализ, 2026-05-06
+4. [MicroRNA Expression Profile in Endometriosis and Endometriosis-Associated Ovarian Cancer-Systematic Review.](https://europepmc.org/article/MED/41744816) — систематический обзор, 2026-02-20
+5. [Genetics of endometriosis-associated ovarian cancer: A systematic review.](https://europepmc.org/article/MED/41903853) — систематический обзор, 2026-03-26
+6. [TCGA molecular subtypes in endometriosis-associated ovarian cancer: a systematic review and meta-analysis.](https://europepmc.org/article/MED/41220042) — метаанализ, 2025-11-11
+7. [Endometriosis and Ovarian Cancer: Insights from NHANES and Mendelian Randomization Analysis.](https://europepmc.org/article/MED/40550987) — рандомизированное, 2025-06-23
+8. [Menopause and Endometriosis - Symptoms and Risk of Malignant Transformation: A Systematic Review of the Literature.](https://europepmc.org/article/MED/42480844) — систематический обзор, 2026-07-21
+9. [Anatomic subtype-specific causal effects of endometriosis on ovarian cancer: a two-sample Mendelian randomization study.](https://europepmc.org/article/MED/40802078) — рандомизированное, 2025-08-13
+10. [Histologic Subtypes in Endometriosis-Associated Ovarian Cancer and Ovarian Cancer Arising in Endometriosis: A Systematic Review and Meta-Analysis.](https://europepmc.org/article/MED/38438776) — метаанализ, 2024-03-04
