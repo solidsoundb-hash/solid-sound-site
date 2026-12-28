@@ -95,6 +95,16 @@ function ss_crm_socials( $s ) { /* split a free «socials» text into instagram 
 /* one source post → contact data */
 function ss_crm_from( $p ) {
 	$id = $p->ID; $m = function ( $k ) use ( $id ) { return (string) get_post_meta( $id, $k, true ); };
+	/* 28.12 (Задачи): bot junk (random-letter names / texts, the Tor wave of 28.11–02.12) never enters the CRM — form-guard.php decides */
+	/* 28.12: the real «Free track feedback» form (custom.php ss_fb) saves to ss_chat with ss_kind=feedback; other chats stay out */
+	if ( 'ss_chat' === $p->post_type && 'feedback' !== $m( 'ss_kind' ) ) return null;
+	if ( function_exists( 'ss_fg_lead_spam' ) && ss_fg_lead_spam( 'ss_set' === $p->post_type ? $p->post_title : ( in_array( $p->post_type, array( 'ss_lead', 'ss_chat' ), true ) ? $m( 'ss_name' ) : $m( '_ss_name' ) ), 'ss_chat' === $p->post_type ? $m( 'ss_link' ) : $p->post_content ) ) return null;
+	if ( 'ss_chat' === $p->post_type ) {
+		$ms = get_post_meta( $id, 'ss_msgs', true ); $first = ( is_array( $ms ) && $ms ) ? (string) ( $ms[0]['t'] ?? '' ) : '';
+		$g = preg_match( '~^Genre:\s*(.+)$~mi', $first, $gm ) ? trim( $gm[1] ) : '';
+		return array( 'type' => 'feedback', 'name' => $m( 'ss_name' ) ?: $m( 'ss_email' ), 'email' => $m( 'ss_email' ), 'genre' => $g, 'link' => $m( 'ss_link' ), 'looking' => 'Free track feedback', 'src' => (string) wp_parse_url( $m( 'ss_page' ), PHP_URL_PATH ), 'utm' => ss_crm_utm( $m( 'ss_page' ) ), 'date' => $p->post_date, 'hist' => 'Free feedback: ' . mb_substr( preg_replace( '~^🎧 FREE FEEDBACK REQUEST\n~u', '', $first ), 0, 1200 ) );
+	}
+	if ( function_exists( 'ss_fg_junk' ) && 'ss_set' === $p->post_type && ss_fg_junk( $p->post_title ) ) return null;
 	if ( 'ss_set' === $p->post_type ) {
 		return array_merge( ss_crm_socials( $m( '_ss_social' ) ), array( 'type' => 'dj', 'name' => $p->post_title, 'genre' => $m( '_ss_genre' ), 'geo' => $m( '_ss_country' ) ?: $m( '_ss_city' ), 'link' => $m( '_ss_link' ), 'email' => $m( '_ss_email' ), 'looking' => $m( '_ss_goals' ), 'src' => '/get-heard/', 'date' => $p->post_date, 'hist' => trim( 'Get Heard: ' . $m( '_ss_link' ) . ( $m( '_ss_goals' ) ? ' · looking for: ' . $m( '_ss_goals' ) : '' ) . ( $p->post_content ? "\n" . $p->post_content : '' ) ) ) );
 	}
@@ -103,15 +113,15 @@ function ss_crm_from( $p ) {
 	}
 	if ( 'ss_req' === $p->post_type ) {
 		$f = $m( '_ss_form' ); if ( $m( '_ss_test' ) || preg_match( '~^\[TEST\]~', $p->post_title ) ) return null;
-		if ( 'Get your set heard' === $f || 'Chat' === $f ) return null; /* the same person comes from ss_set / ss_lead */
-		$type = preg_match( '~free feedback~i', $f ) ? 'feedback' : ( preg_match( '~demo~i', $f ) ? 'demo' : ( preg_match( '~studio|mix|master|album|exclusive|licen|cancel~i', $f ) ? 'custom' : 'other' ) );
+		if ( 'Get your set heard' === $f || 'Chat' === $f || 'Free feedback' === $f ) return null; /* the same person comes from ss_set / ss_lead / ss_chat */
+		$type = preg_match( '~free feedback~i', $f ) ? 'feedback' : ( ( preg_match( '~demo~i', $f ) || ( preg_match( '~master~i', $f ) && preg_match( '~\b(free\s+)?(mastering\s+)?demo\b~i', $p->post_content ) ) ) ? 'demo' : ( preg_match( '~studio|mix|master|album|exclusive|licen|cancel~i', $f ) ? 'custom' : 'other' ) );
 		return array( 'type' => $type, 'name' => $m( '_ss_name' ) ?: $m( '_ss_email' ), 'email' => $m( '_ss_email' ), 'looking' => $f, 'src' => (string) wp_parse_url( $m( '_ss_page' ), PHP_URL_PATH ), 'utm' => ss_crm_utm( $m( '_ss_page' ) ), 'date' => $p->post_date, 'hist' => $f . ': ' . mb_substr( $p->post_content, 0, 1200 ) );
 	}
 	return null;
 }
 /* new submissions: their meta is written right after wp_insert_post → copy at the end of that request */
 add_action( 'wp_insert_post', function ( $id, $p, $update ) {
-	if ( $update || get_option( 'ss_crm_off' ) || ! in_array( $p->post_type, array( 'ss_set', 'ss_req', 'ss_lead' ), true ) ) return;
+	if ( $update || get_option( 'ss_crm_off' ) || ! in_array( $p->post_type, array( 'ss_set', 'ss_req', 'ss_lead', 'ss_chat' ), true ) ) return;
 	$GLOBALS['ss_crm_q'][] = (int) $id;
 	if ( empty( $GLOBALS['ss_crm_sd'] ) ) { $GLOBALS['ss_crm_sd'] = 1; register_shutdown_function( function () {
 		foreach ( (array) ( $GLOBALS['ss_crm_q'] ?? array() ) as $sid ) { $sp = get_post( $sid ); if ( ! $sp ) continue; $d = ss_crm_from( $sp ); if ( $d ) ss_crm_merge( $d, $sp->post_type . ':' . $sid, strtok( (string) ( $d['hist'] ?? 'request' ), ':' ) ); }
@@ -287,7 +297,7 @@ add_filter( 'redirect_post_location', function ( $loc, $id ) { return 'ss_contac
 add_action( 'admin_post_ss_crm_import', function () {
 	if ( ! ss_crm_admin() || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ?? '' ) ), 'ss_crm_import' ) ) wp_die( 'No access', 403 );
 	@set_time_limit( 120 ); $n = 0;
-	foreach ( array( 'ss_set', 'ss_req', 'ss_lead' ) as $pt ) {
+	foreach ( array( 'ss_set', 'ss_req', 'ss_lead', 'ss_chat' ) as $pt ) {
 		if ( ! post_type_exists( $pt ) ) continue;
 		foreach ( get_posts( array( 'post_type' => $pt, 'post_status' => array( 'private', 'publish', 'draft', 'pending' ), 'numberposts' => 1000, 'orderby' => 'date', 'order' => 'ASC', 'suppress_filters' => true ) ) as $p ) {
 			$d = ss_crm_from( $p ); if ( ! $d ) continue; $d['status'] = 'replied'; /* old ones were answered by mail — re-open what needs work */
