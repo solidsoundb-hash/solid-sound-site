@@ -1,4 +1,4 @@
-# House / melodic techno у конкурентов — 2026-12-22 22:24 UTC (run)
+# House / melodic techno у конкурентов — 2026-12-29 22:49 UTC (run)
 
 Публичные каталоги и топы магазинов (Shopify «best-sellers», WooCommerce «по популярности»). 🆕 = появилось с прошлого запуска.
 
@@ -18,7 +18,7 @@
 
 ## Production Music Live — house/techno: 347 из 487 (шаблонов 142)
 
-## Cymatics — house/techno: 6 из 491 (шаблонов 0)
+## Cymatics — house/techno: 6 из 492 (шаблонов 0)
 
 **Новое за 30 дней:**
 - Notorious for Xfer Serum (G House) — $15 (house, 2026-12-08)
@@ -45,9 +45,43 @@
 - Legacy Machines II - Mids & High Tones — $60 (house, 2026-12-08)
 - Frazzle - Tech House — $60 (tech house, 2026-12-03)
 
-## Black Octopus
+## Black Octopus — house/techno: 79 из 299 (шаблонов 0)
 
-❌ сайт ограничил доступ (не обходим)
+**В топе магазина:**
+- #11 Magnetic Mag x Black Octopus Sound – Elements of House – FREE PACK — $0 (house)
+- #13 Free Indian Instrument Samples — $0 (deep house)
+- #28 Black Octopus Mega Vocal Bundle — $249 (house)
+- #30 Leviathan 5 – LEAKED Samples & Serum2 Presets — $0 (house)
+- #35 Vocal Atmospheres by Cory Friesenhan — $14.97 (deep house)
+- #42 Deep India — $2 (deep house)
+- #44 Tribal & African Percussion — $2 (house)
+- #45 Delicious House Drums & Loops by Bound to Divide — $9.97 (house)
+- #55 Ilkay Sencan’s Secret LAB Vol.1 — $16.95 (house)
+- #60 Zara Taylor In Pieces – Vocal Samples — $2 (progressive house)
+
+**🆕 Новое с прошлого запуска:**
+- SOR – Techno Percussion — $16.95 (techno)
+- Trident Tech — $25 (tech house)
+- Techno Starter Pack — $25 (techno)
+- Deep House Starter Deck — $25 (deep house)
+- House Starter Deck — $25 (house)
+- 3000 Top Loops Bundle For $30 — $30 (tech house)
+- Chop Shop Samples – Techno Bundle – 8 packs for $15 — $15 (techno)
+- Chop Shop Samples – Tech House Bundle – 8 packs for $15 — $15 (tech house)
+- RS – Substance Techno — $33.95 (techno)
+- SSL Smash & Thrash Bundle — $40 (house)
+
+**Последние по дате:**
+- SOR – Techno Percussion — $16.95 (techno)
+- Trident Tech — $25 (tech house)
+- Techno Starter Pack — $25 (techno)
+- Deep House Starter Deck — $25 (deep house)
+- House Starter Deck — $25 (house)
+- 3000 Top Loops Bundle For $30 — $30 (tech house)
+- Chop Shop Samples – Techno Bundle – 8 packs for $15 — $15 (techno)
+- Chop Shop Samples – Tech House Bundle – 8 packs for $15 — $15 (tech house)
+- RS – Substance Techno — $33.95 (techno)
+- SSL Smash & Thrash Bundle — $40 (house)
 
 ## ADSR Sounds
 
@@ -55,21 +89,21 @@
 
 ## Sample Tools by Cr2
 
-❌ HTTP 404
+❌ HTTP 400
 
 ## Рынок по жанрам (все магазины)
 
 | Жанр | Товаров | Из них шаблонов | Медиана цены | Медиана цены шаблона |
 |---|---|---|---|---|
-| house | 200 | 56 | $32 | $19.9 |
-| techno | 162 | 27 | $37 | $32 |
-| tech house | 143 | 64 | $20 | $15 |
-| melodic techno | 123 | 39 | $44 | $57 |
-| melodic house | 103 | 38 | $47 | $47 |
-| deep house | 93 | 26 | $35 | $14.9 |
-| progressive house | 68 | 10 | $40 | $67 |
-| afro house | 26 | 10 | $57 | $67 |
-| organic house | 17 | 1 | $47 | $67 |
+| house | 219 | 56 | $32 | $19.9 |
+| techno | 205 | 27 | $37 | $32 |
+| tech house | 151 | 64 | $20 | $15 |
+| melodic techno | 125 | 39 | $40 | $57 |
+| melodic house | 104 | 38 | $47 | $47 |
+| deep house | 96 | 26 | $35 | $14.9 |
+| progressive house | 69 | 10 | $40 | $67 |
+| afro house | 27 | 10 | $57 | $67 |
+| organic house | 18 | 1 | $47 | $67 |
 
 ## Наши шаблоны (9, из них house/techno: 8) — кандидаты в бандл
 
@@ -87,7 +121,7 @@
 | Товар | Жанр | Сейчас | Медиана рынка | Сейчас к рынку | Без скидки к рынку |
 |---|---|---|---|---|---|
 | Techno Christmas Synthwave | techno (шаблон) | €24 ≈ $25.2 | $32 | в рынке (×0.79) | — |
-| Melodic Techno Presets | melodic techno (пресеты) | €9 ≈ $9.45 | $44 | дёшево (×0.21) | — |
+| Melodic Techno Presets | melodic techno (пресеты) | €9 ≈ $9.45 | $40 | дёшево (×0.24) | — |
 | Pitch | techno (шаблон) | €24 ≈ $25.2 | $32 | в рынке (×0.79) | — |
 | Mutualism | techno (шаблон) | €24 ≈ $25.2 | $32 | в рынке (×0.79) | — |
 | Intricate | techno (шаблон) | €24 ≈ $25.2 | $32 | в рынке (×0.79) | — |
@@ -99,4 +133,4 @@ _дёшево = меньше 0.7 медианы, дорого = больше 1.3
 
 Другие жанры: Time Goes Fast Documentary Piano $15
 
-_Запросов: 23._
+_Запросов: 26._
