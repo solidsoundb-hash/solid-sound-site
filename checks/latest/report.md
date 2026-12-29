@@ -1,4 +1,4 @@
-# Site check 2026-12-28T06:13:36.045Z
+# Site check 2026-12-29T05:49:02.416Z
 
 ## guest · phone
 - /en/ → HTTP 200 · inline 288 KB · player files · [guest_phone_en.jpg](guest_phone_en.jpg)
@@ -24,14 +24,14 @@
 ## user · phone
 - logged in: true
 - /en/ → HTTP 200 · inline 324 KB · player files · [user_phone_en.jpg](user_phone_en.jpg)
-- /en/my-account/ → HTTP 200 · inline 184 KB · player files · [user_phone_en_my_account.jpg](user_phone_en_my_account.jpg)
+- /en/my-account/ → HTTP 200 · inline 183 KB · player files · [user_phone_en_my_account.jpg](user_phone_en_my_account.jpg)
 - /en/my-account/orders/ → HTTP 200 · inline 183 KB · player files · [user_phone_en_my_account_orders.jpg](user_phone_en_my_account_orders.jpg)
 - /en/my-account/edit-account/ → HTTP 200 · inline 184 KB · player files · [user_phone_en_my_account_edit_account.jpg](user_phone_en_my_account_edit_account.jpg)
 - /en/my-account/edit-address/ → HTTP 200 · inline 244 KB · player files · [user_phone_en_my_account_edit_address.jpg](user_phone_en_my_account_edit_address.jpg)
 ## user · desktop
 - logged in: true
 - /en/ → HTTP 200 · inline 324 KB · player files · [user_desktop_en.jpg](user_desktop_en.jpg)
-- /en/my-account/ → HTTP 200 · inline 184 KB · player files · [user_desktop_en_my_account.jpg](user_desktop_en_my_account.jpg)
+- /en/my-account/ → HTTP 200 · inline 183 KB · player files · [user_desktop_en_my_account.jpg](user_desktop_en_my_account.jpg)
 - /en/my-account/orders/ → HTTP 200 · inline 183 KB · player files · [user_desktop_en_my_account_orders.jpg](user_desktop_en_my_account_orders.jpg)
 - /en/my-account/edit-account/ → HTTP 200 · inline 184 KB · player files · [user_desktop_en_my_account_edit_account.jpg](user_desktop_en_my_account_edit_account.jpg)
 - /en/my-account/edit-address/ → HTTP 200 · inline 244 KB · player files · [user_desktop_en_my_account_edit_address.jpg](user_desktop_en_my_account_edit_address.jpg)
@@ -53,7 +53,7 @@
 - logged in: true
 - /en/my-account/ → HTTP 200 · inline 174 KB · player files · [admin_desktop_en_my_account.jpg](admin_desktop_en_my_account.jpg)
 - /en/store-manager/ → HTTP 200 · inline 190 KB · player files · [admin_desktop_en_store_manager.jpg](admin_desktop_en_store_manager.jpg)
-- /en/store-manager/ss-products/ → HTTP 200 · inline 202 KB · player files · [admin_desktop_en_store_manager_ss_products.jpg](admin_desktop_en_store_manager_ss_products.jpg)
+- /en/store-manager/ss-products/ → HTTP 200 · inline 201 KB · player files · [admin_desktop_en_store_manager_ss_products.jpg](admin_desktop_en_store_manager_ss_products.jpg)
 - /add-product/ → HTTP 200 · ⚠ 2 console errors · inline 409 KB · player files · [admin_desktop_add_product.jpg](admin_desktop_add_product.jpg)
     - JS: g is not defined
     - console: Permissions policy violation: unload is not allowed in this document.
