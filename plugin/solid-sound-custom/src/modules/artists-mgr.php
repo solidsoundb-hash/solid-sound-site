@@ -150,6 +150,7 @@ function ss_mgr_css() {
 		. '.ssmg-gate h1{font-size:34px}.ssmg-gate .pt{list-style:none;margin:0;padding:0;display:grid;gap:10px}.ssmg-gate .pt li{position:relative;padding-left:28px;color:#CBD5E1}'
 		. '.ssmg-gate .pt li:before{content:"";position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:50%;background:rgba(245,158,11,.15)}.ssmg-gate .pt li:after{content:"";position:absolute;left:6px;top:7px;width:6px;height:9px;border:solid #F59E0B;border-width:0 2px 2px 0;transform:rotate(45deg)}'
 		. '.ssmg .jf{background:#131B2E;border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}.ssmg .jf h2{margin:0 0 4px;font:700 22px "Exo 2",sans-serif;color:#fff}'
+		. '.ssmg .jf .ea{align-self:flex-start;font:700 12px Roboto,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#111;background:#F59E0B;border-radius:999px;padding:5px 11px}'
 		. '.ssmg .jf .r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ssmg .jf input,.ssmg .jf textarea,.ssmg .jf select{font-family:inherit;width:100%;box-sizing:border-box;background:#0B1220;border:1px solid rgba(255,255,255,.14);border-radius:10px;color:#fff;padding:11px 12px;font-size:15px;min-height:44px;margin:0}'
 		. '.ssmg .jf input:not([type=checkbox]),.ssmg .jf select{height:46px!important;line-height:1.2!important;padding-top:0!important;padding-bottom:0!important}.ssmg .jf textarea{height:72px!important;min-height:0!important}'
 		. '.ssmg .jf input:focus,.ssmg .jf textarea:focus,.ssmg .jf select:focus{outline:2px solid #F59E0B;outline-offset:1px}.ssmg .jf .ck{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#CBD5E1;cursor:pointer}'
@@ -259,7 +260,7 @@ function ss_mgr_gate_html( $n ) {
 	$o = '<div class="ssmg ssmg-gate"><div class="gh"><span class="kk">For club &amp; festival bookers</span><h1>Artists for club bookers — get access</h1>'
 		. '<p class="lead">DJs and producers our sound engineer listened to and recommends' . ( $n ? ' — <b>' . (int) $n . ' artists</b> right now' : '' ) . '. Listen to their sets and ask us for an introduction. Free access for venue managers, bookers and promoters.</p>'
 		. '<ul class="pt"><li>Hand-picked sets, sorted by genre</li><li>Listen straight on the page</li><li>One tap to request an artist — we introduce you personally</li></ul></div>'
-		. '<form id="ssmg-join" class="jf" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><h2>Get access</h2>'
+		. '<form id="ssmg-join" class="jf" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><span class="ea">Free early access</span><h2>Get access</h2><p class="sm" style="margin-top:-4px">Free for now. It may become paid later — managers who join now keep free access.</p>'
 		. ( $err ? '<div class="msg er" role="alert">Please fill in all fields and accept the privacy policy.</div>' : '' )
 		. '<input type="hidden" name="action" value="ss_mgr_join"><input type="hidden" name="el" value="0"><input type="hidden" name="m" value="' . esc_attr( $tag ) . '">'
 		. '<div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>'
