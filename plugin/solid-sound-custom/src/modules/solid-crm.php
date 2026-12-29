@@ -247,7 +247,7 @@ add_action( 'wp_ajax_ss_crm_status', function () {
 	$id = absint( $_POST['id'] ?? 0 ); $s = sanitize_key( wp_unslash( $_POST['status'] ?? '' ) );
 	if ( 'ss_contact' !== get_post_type( $id ) || ! isset( ss_crm_statuses()[ $s ] ) ) wp_send_json_error( null, 400 );
 	$old = ss_crm_get( $id, 'status' ); ss_crm_set( $id, 'status', $s ); if ( $old !== $s ) ss_crm_log( $id, 'status: ' . ( $old ?: '—' ) . ' → ' . $s );
-	wp_send_json_success( array( 'next' => ss_crm_next( $id ) ) );
+	$nx = ss_crm_next( $id ); wp_send_json_success( array( 'next' => $nx, 'next_ru' => function_exists( 'ss_tcrm_ru' ) ? ss_tcrm_ru( $nx ) : $nx ) );
 } );
 add_action( 'wp_ajax_ss_crm_show', function () {
 	if ( ! ss_crm_admin() || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_n'] ?? '' ) ), 'ss_crm_ajax' ) ) wp_send_json_error( null, 403 );

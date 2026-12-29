@@ -51,7 +51,7 @@ function ss_tcrm_render() {
 	$g = array_map( function ( $v ) { return is_string( $v ) ? sanitize_text_field( $v ) : ''; }, wp_unslash( $_GET ) );
 	$base = home_url( '/team/crm/' ); $tab = isset( ss_crm_types()[ $g['tab'] ?? '' ] ) ? $g['tab'] : '';
 	$keep = array_filter( array_intersect_key( $g, array_flip( array( 'tab', 'st', 'q', 'open', 'late' ) ) ) );
-	$c = ss_crm_counts(); $types = ss_crm_types(); $sts = ss_crm_statuses(); $today = gmdate( 'Y-m-d' );
+	$c = ss_crm_counts(); $types = ss_tcrm_types_ru(); $sts = array( 'new' => 'Новый', 'replied' => 'Ответили', 'work' => 'В работе', 'done' => 'Готово', 'na' => 'Мимо' ); $today = gmdate( 'Y-m-d' );
 	$cnt = array( '' => count( get_posts( ss_crm_query( array(), true ) ) ) );
 	foreach ( $types as $k => $l ) $cnt[ $k ] = count( get_posts( ss_crm_query( array( 'tab' => $k ), true ) ) );
 	$done = count( get_posts( ss_crm_query( array( 'st' => 'done' ), true ) ) );
@@ -64,7 +64,7 @@ function ss_tcrm_render() {
 	$ids = get_posts( $q ); $nonce = wp_create_nonce( 'ss_crm_ajax' );
 	$kl = function ( $a ) use ( $base, $tab ) { return esc_url( add_query_arg( array_merge( $tab ? array( 'tab' => $tab ) : array(), $a ), $base ) ); };
 	status_header( 200 ); header( 'Content-Type: text/html; charset=utf-8' );
-	?><!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Solid CRM</title>
+	?><!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Solid CRM</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jura:wght@400;600&family=Sora:wght@600;700&display=swap">
 <style>
 :root{--bg:#0b0b0b;--card:#141414;--line:#262626;--tx:#F4EFE8;--mut:#a8a29b;--acc:#E09900;--cta:#F59E0B;--blue:#3b82f6;--vio:#8b5cf6;--grn:#22c55e;--red:#ef4444}
@@ -116,41 +116,42 @@ h1{font:700 20px/1 Sora,sans-serif;margin:0;letter-spacing:-.3px}h1 b{color:var(
 .st button{flex:1;font:600 12.5px Jura,sans-serif;border:0;border-right:1px solid #2a2a2a;background:#0f0f0f;color:var(--mut);padding:8px 4px;min-height:36px;cursor:pointer;white-space:nowrap}.st button:last-child{border-right:0}
 .st button.on[data-s=new]{background:#1e3a8a;color:#fff}.st button.on[data-s=replied]{background:#3b2a05;color:#fde68a}.st button.on[data-s=work]{background:#4c1d95;color:#fff}.st button.on[data-s=done]{background:#14532d;color:#fff}.st button.on[data-s=na]{background:#262626;color:#d4d4d4}
 .ft{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;color:var(--mut)}.ft span{display:flex;gap:5px;align-items:center}.ft .r{color:#fca5a5;font-weight:600}.ft a{display:flex;gap:5px;align-items:center}
-@media(max-width:600px){.top{padding:10px 12px}.top form{order:3;max-width:none;flex-basis:100%}.adm{margin-left:auto}.wrap{padding:12px 12px 40px}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)!important}.go{order:2}.top{padding:10px 12px}.top form{order:3;max-width:none;flex-basis:100%}.adm{margin-left:auto}.wrap{padding:12px 12px 40px}
  .kpi{grid-template-columns:1fr 1fr;gap:8px}.k{padding:10px;gap:10px}.k .ic{width:32px;height:32px}.k b{font-size:22px}.k .d{display:none}
  .grid{grid-template-columns:1fr;gap:10px}.st button{font-size:12px;padding:8px 2px}h1{font-size:18px}}
 @media(max-width:380px){.st button[data-s=na]{display:none}}
 .k:hover,.k.on{border-color:var(--acc)}.c.saved{box-shadow:0 0 0 2px var(--grn)}.sh{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--tx)}.sh input{accent-color:var(--acc);width:17px;height:17px}.mgr{color:#a78bfa}
+.grid>*{min-width:0}.c{min-width:0;overflow:hidden}.hd .tp{max-width:38%;overflow:hidden;text-overflow:ellipsis}.st button{min-width:0;overflow:hidden;text-overflow:ellipsis}.lf,.nx span{overflow-wrap:anywhere}
 .empty{color:var(--mut);padding:40px 0;text-align:center;grid-column:1/-1}.more{display:flex;gap:8px;justify-content:center;margin-top:18px}.more a{border:1px solid #333;border-radius:8px;padding:8px 14px}
 </style></head><body>
 <header class="top"><div class="top-in"><h1>Solid <b>CRM</b></h1>
 <?php /* 29.12 owner: «всё в одном месте, и на страницу для менеджеров тоже можно перейти из CRM» */
-$go = array( array( 'Managers showcase', home_url( '/en/artists-for-managers/' ), 'M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6' ), array( 'Get heard page', home_url( '/en/get-heard/' ), 'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3' ),
-	array( 'Orders', admin_url( 'admin.php?page=wc-orders' ), 'M6 2l-2 4v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6l-2-4zM4 6h16M16 10a4 4 0 0 1-8 0' ), array( 'Site stats', admin_url( 'tools.php?page=ss-stats' ), 'M4 20V10M10 20V4M16 20v-8M22 20H2' ),
-	array( 'Brevo (mail + CRM)', 'https://app.brevo.com/', 'M4 6h16v12H4zM4 7l8 6 8-6' ),
-	array( 'Links page', home_url( '/en/links/' ), 'M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1' ), array( 'Admin table', admin_url( 'admin.php?page=ss-crm' ), 'M3 5h18v14H3zM3 10h18M9 10v9' ) );
+$go = array( array( 'Витрина для менеджеров', home_url( '/en/artists-for-managers/' ), 'M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6' ), array( 'Страница «Get heard»', home_url( '/en/get-heard/' ), 'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3' ),
+	array( 'Заказы', admin_url( 'admin.php?page=wc-orders' ), 'M6 2l-2 4v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6l-2-4zM4 6h16M16 10a4 4 0 0 1-8 0' ), array( 'Статистика сайта', admin_url( 'tools.php?page=ss-stats' ), 'M4 20V10M10 20V4M16 20v-8M22 20H2' ),
+	array( 'Brevo: рассылки', 'https://app.brevo.com/', 'M4 6h16v12H4zM4 7l8 6 8-6' ),
+	array( 'Страница ссылок', home_url( '/en/links/' ), 'M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1' ), array( 'Таблица в админке', admin_url( 'admin.php?page=ss-crm' ), 'M3 5h18v14H3zM3 10h18M9 10v9' ) );
 echo '<nav class="go">'; foreach ( $go as $x ) echo '<a href="' . esc_url( $x[1] ) . '" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="' . esc_attr( $x[2] ) . '"/></svg>' . esc_html( $x[0] ) . '</a>'; echo '</nav>'; ?>
 <form method="get" action="<?php echo esc_url( $base ); ?>"><?php if ( $tab ) echo '<input type="hidden" name="tab" value="' . esc_attr( $tab ) . '">'; ?>
-<input type="search" name="q" placeholder="Search name, e-mail, link…" value="<?php echo esc_attr( $g['q'] ?? '' ); ?>"><select name="st" onchange="this.form.submit()"><option value="">All statuses</option><?php foreach ( $sts as $k => $l ) echo '<option value="' . esc_attr( $k ) . '"' . selected( $g['st'] ?? '', $k, false ) . '>' . esc_html( $l ) . '</option>'; ?></select></form>
+<input type="search" name="q" placeholder="Поиск: имя, почта, ссылка…" value="<?php echo esc_attr( $g['q'] ?? '' ); ?>"><select name="st" onchange="this.form.submit()"><option value="">Все статусы</option><?php foreach ( $sts as $k => $l ) echo '<option value="' . esc_attr( $k ) . '"' . selected( $g['st'] ?? '', $k, false ) . '>' . esc_html( $l ) . '</option>'; ?></select></form>
 </div></header>
 <main class="wrap"><section class="kpi">
-<a class="k blue<?php echo 'new' === ( $g['st'] ?? '' ) ? ' on' : ''; ?>" href="<?php echo $kl( array( 'st' => 'new' ) ); ?>"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span><b><?php echo (int) $c['new_24h']; ?></b><small>New · 24 h</small></span></a>
-<a class="k amb<?php echo ! empty( $g['open'] ) ? ' on' : ''; ?>" href="<?php echo $kl( array( 'open' => 1 ) ); ?>"><span class="ic"><?php echo ss_tcrm_ico( 'clock' ); ?></span><span><b><?php echo (int) $c['waiting']; ?></b><small>Waiting for reply</small></span></a>
-<a class="k<?php echo $c['overdue'] ? ' red' : ''; ?><?php echo ! empty( $g['late'] ) ? ' on' : ''; ?>" href="<?php echo $kl( array( 'late' => 1 ) ); ?>"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17h.01"/></svg></span><span><b><?php echo (int) $c['overdue']; ?></b><small>Overdue</small></span></a>
-<a class="k grn<?php echo 'done' === ( $g['st'] ?? '' ) ? ' on' : ''; ?>" href="<?php echo $kl( array( 'st' => 'done' ) ); ?>"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><span><b><?php echo (int) $done; ?></b><small>Done</small></span></a>
+<a class="k blue<?php echo 'new' === ( $g['st'] ?? '' ) ? ' on' : ''; ?>" href="<?php echo $kl( array( 'st' => 'new' ) ); ?>"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span><b><?php echo (int) $c['new_24h']; ?></b><small>Новые за сутки</small></span></a>
+<a class="k amb<?php echo ! empty( $g['open'] ) ? ' on' : ''; ?>" href="<?php echo $kl( array( 'open' => 1 ) ); ?>"><span class="ic"><?php echo ss_tcrm_ico( 'clock' ); ?></span><span><b><?php echo (int) $c['waiting']; ?></b><small>Ждут ответа</small></span></a>
+<a class="k<?php echo $c['overdue'] ? ' red' : ''; ?><?php echo ! empty( $g['late'] ) ? ' on' : ''; ?>" href="<?php echo $kl( array( 'late' => 1 ) ); ?>"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17h.01"/></svg></span><span><b><?php echo (int) $c['overdue']; ?></b><small>Просрочены</small></span></a>
+<a class="k grn<?php echo 'done' === ( $g['st'] ?? '' ) ? ' on' : ''; ?>" href="<?php echo $kl( array( 'st' => 'done' ) ); ?>"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><span><b><?php echo (int) $done; ?></b><small>Готово</small></span></a>
 </section><nav class="tabs">
-<a href="<?php echo esc_url( add_query_arg( array_diff_key( $keep, array( 'tab' => 1 ) ), $base ) ); ?>"<?php echo '' === $tab ? ' class="on"' : ''; ?>>All<em><?php echo (int) $cnt['']; ?></em></a>
+<a href="<?php echo esc_url( add_query_arg( array_diff_key( $keep, array( 'tab' => 1 ) ), $base ) ); ?>"<?php echo '' === $tab ? ' class="on"' : ''; ?>>Все<em><?php echo (int) $cnt['']; ?></em></a>
 <?php foreach ( $types as $k => $l ) { if ( ! $cnt[ $k ] && in_array( $k, array( 'chat', 'other' ), true ) ) continue; echo '<a href="' . esc_url( add_query_arg( array_merge( $keep, array( 'tab' => $k ) ), $base ) ) . '"' . ( $tab === $k ? ' class="on"' : '' ) . '>' . esc_html( $l ) . '<em' . ( isset( $hot[ $k ] ) && $tab !== $k ? ' class="hot"' : '' ) . '>' . (int) $cnt[ $k ] . '</em></a>'; } ?>
 </nav><div class="grid">
 <?php
-	if ( ! $ids ) echo '<p class="empty">No contacts here yet.</p>';
+	if ( ! $ids ) echo '<p class="empty">Здесь пока никого нет.</p>';
 	$pal = array( '#F59E0B', '#60a5fa', '#a78bfa', '#34d399', '#f472b6', '#fb923c', '#22d3ee', '#facc15' );
 	foreach ( $ids as $id ) {
 		$v = function ( $k ) use ( $id ) { return ss_crm_get( $id, $k ); }; $st = $v( 'status' ) ?: 'new'; $type = $v( 'type' );
-		$name = get_the_title( $id ); $letter = mb_strtoupper( mb_substr( preg_replace( '~[^\p{L}\p{N}]~u', '', $name ) ?: '?', 0, 1 ) );
+		$name = (string) get_post_field( 'post_title', $id ); $letter = mb_strtoupper( mb_substr( preg_replace( '~[^\p{L}\p{N}]~u', '', $name ) ?: '?', 0, 1 ) );
 		$col = $pal[ abs( crc32( $name ) ) % count( $pal ) ];
 		$lk = array(); $link = strtok( $v( 'link' ), ' ' );
-		if ( $link && preg_match( '#^https?://#i', $link ) ) $lk[] = '<a class="pl" href="' . esc_url( $link ) . '" target="_blank" rel="noopener noreferrer">' . ss_tcrm_ico( 'play' ) . 'Listen</a>';
+		if ( $link && preg_match( '#^https?://#i', $link ) ) $lk[] = '<a class="pl" href="' . esc_url( $link ) . '" target="_blank" rel="noopener noreferrer">' . ss_tcrm_ico( 'play' ) . 'Слушать</a>';
 		if ( preg_match( '#^https?://#i', $v( 'instagram' ) ) ) $lk[] = '<a href="' . esc_url( $v( 'instagram' ) ) . '" target="_blank" rel="noopener noreferrer" title="Instagram">' . ss_tcrm_ico( 'ig' ) . 'Instagram</a>';
 		if ( preg_match( '#^https?://#i', $v( 'telegram' ) ) ) $lk[] = '<a href="' . esc_url( $v( 'telegram' ) ) . '" target="_blank" rel="noopener noreferrer" title="Telegram">' . ss_tcrm_ico( 'tg' ) . 'Telegram</a>';
 		foreach ( array_slice( preg_split( '/\s+/', $v( 'socials' ) ), 0, 3 ) as $w ) if ( preg_match( '#^https?://#i', $w ) ) $lk[] = '<a href="' . esc_url( $w ) . '" target="_blank" rel="noopener noreferrer">' . ss_tcrm_ico( 'link' ) . esc_html( preg_replace( '#^https?://(www\.)?([^/]+).*#', '$2', $w ) ) . '</a>';
@@ -158,20 +159,20 @@ echo '<nav class="go">'; foreach ( $go as $x ) echo '<a href="' . esc_url( $x[1]
 		$h = get_post_meta( $id, '_crm_hist', true ); $hn = is_array( $h ) ? count( $h ) : 0;
 		$set = (int) get_post_meta( $id, '_crm_set', true ); $show = '';
 		if ( 'dj' === $type && $set ) { $ok = (bool) get_post_meta( $set, '_ss_mgr_ok', true ); $on = (bool) get_post_meta( $set, '_ss_mgr_show', true ); $rq = array_filter( (array) get_post_meta( $set, '_ss_mgr_reqs', true ) );
-			$show = '<label class="sh" title="' . ( $ok ? 'Show on /artists-for-managers/' : 'The artist did not agree to be shown' ) . '"><input type="checkbox" data-set="' . $set . '"' . checked( $on, true, false ) . disabled( ! $ok, true, false ) . '> Showcase for managers</label>' . ( $rq ? '<span class="mgr">' . count( $rq ) . ' manager req.</span>' : '' ); }
+			$show = '<label class="sh" title="' . ( $ok ? 'Показать на /artists-for-managers/' : 'Артист не согласился на показ' ) . '"><input type="checkbox" data-set="' . $set . '"' . checked( $on, true, false ) . disabled( ! $ok, true, false ) . '> На витрине для менеджеров</label>' . ( $rq ? '<span class="mgr">' . count( $rq ) . ' запросов менеджеров</span>' : '' ); }
 		$late = $v( 'reply_by' ) && $v( 'reply_by' ) < $today && in_array( $st, array( 'new', 'work' ), true );
 		$days = $late ? (int) floor( ( strtotime( $today ) - strtotime( $v( 'reply_by' ) ) ) / DAY_IN_SECONDS ) : 0;
-		echo '<article class="c' . ( $late ? ' late' : '' ) . '" data-s="' . esc_attr( $st ) . '" data-id="' . (int) $id . '"><div class="hd"><span class="av" style="background:' . esc_attr( $col ) . '">' . esc_html( $letter ) . '</span><div class="nm"><b>' . esc_html( $name ) . ( 'yes' === $v( 'consent' ) ? ' <span title="Newsletter consent">✉✓</span>' : '' ) . '</b><small>' . esc_html( get_the_date( 'd M Y', $id ) ) . ( $hn > 1 ? ' · ' . $hn . ' requests' : '' ) . ( $v( 'src' ) ? ' · ' . esc_html( $v( 'src' ) ) : '' ) . '</small></div>' . ( $late ? '<span class="badge late">Overdue ' . max( 1, $days ) . ' d</span>' : ( '' === $tab ? '<span class="tp">' . esc_html( $types[ $type ] ?? $type ) . '</span>' : '' ) ) . '</div>';
+		echo '<article class="c' . ( $late ? ' late' : '' ) . '" data-s="' . esc_attr( $st ) . '" data-id="' . (int) $id . '"><div class="hd"><span class="av" style="background:' . esc_attr( $col ) . '">' . esc_html( $letter ) . '</span><div class="nm"><b>' . esc_html( $name ) . ( 'yes' === $v( 'consent' ) ? ' <span title="Согласен на рассылку">✉✓</span>' : '' ) . '</b><small>' . esc_html( get_the_date( 'd M Y', $id ) ) . ( $hn > 1 ? ' · ' . $hn . ' заявок' : '' ) . ( $v( 'src' ) ? ' · ' . esc_html( $v( 'src' ) ) : '' ) . '</small></div>' . ( $late ? '<span class="badge late">Просрочено ' . max( 1, $days ) . ' дн.</span>' : ( '' === $tab ? '<span class="tp">' . esc_html( $types[ $type ] ?? $type ) . '</span>' : '' ) ) . '</div>';
 		$meta = ( $v( 'genre' ) ? '<span>' . ss_tcrm_ico( 'genre' ) . esc_html( $v( 'genre' ) ) . '</span>' : '' ) . ( $v( 'geo' ) ? '<span>' . ss_tcrm_ico( 'pin' ) . esc_html( $v( 'geo' ) ) . '</span>' : '' ) . ( $v( 'bought' ) ? '<span>🛒 ' . esc_html( $v( 'bought' ) ) . '</span>' : '' );
 		if ( $meta ) echo '<div class="meta">' . $meta . '</div>';
 		if ( $v( 'looking' ) ) echo '<div class="lf">' . esc_html( mb_substr( $v( 'looking' ), 0, 160 ) ) . '</div>';
 		if ( $lk ) echo '<div class="lk">' . implode( '', $lk ) . '</div>';
-		$nx = ss_crm_next( $id ); if ( '—' !== $nx ) echo '<div class="nx">' . ss_tcrm_ico( 'next' ) . '<div><small>Next step</small><span>' . esc_html( $nx ) . '</span></div></div>'; echo '<div class="st">';
-		foreach ( $sts as $k => $l ) echo '<button type="button" data-s="' . esc_attr( $k ) . '"' . ( $st === $k ? ' class="on"' : '' ) . ' title="' . esc_attr( $l ) . '">' . esc_html( 'na' === $k ? 'N/A' : $l ) . '</button>';
-		echo '</div>' . ( $show ? '<div class="ft">' . $show . '</div>' : '' ) . '<div class="ft"><span' . ( $late ? ' class="r"' : '' ) . '>' . ( $v( 'reply_by' ) ? ss_tcrm_ico( 'clock' ) . ' Reply by ' . esc_html( $v( 'reply_by' ) ) : '' ) . '</span><a href="' . esc_url( get_edit_post_link( $id, 'raw' ) ) . '">' . ss_tcrm_ico( 'edit' ) . ' Edit</a></div></article>';
+		$nx = ss_crm_next( $id ); if ( '—' !== $nx ) echo '<div class="nx">' . ss_tcrm_ico( 'next' ) . '<div><small>Что сделать</small><span>' . esc_html( ss_tcrm_ru( $nx ) ) . '</span></div></div>'; echo '<div class="st">';
+		foreach ( $sts as $k => $l ) echo '<button type="button" data-s="' . esc_attr( $k ) . '"' . ( $st === $k ? ' class="on"' : '' ) . ' title="' . esc_attr( $l ) . '">' . esc_html( $l ) . '</button>';
+		echo '</div>' . ( $show ? '<div class="ft">' . $show . '</div>' : '' ) . '<div class="ft"><span' . ( $late ? ' class="r"' : '' ) . '>' . ( $v( 'reply_by' ) ? ss_tcrm_ico( 'clock' ) . ' Ответить до ' . esc_html( $v( 'reply_by' ) ) : '' ) . '</span><a href="' . esc_url( get_edit_post_link( $id, 'raw' ) ) . '">' . ss_tcrm_ico( 'edit' ) . ' Открыть</a></div></article>';
 	}
 	echo '</div>';
-	$pg = (int) ( $g['pg'] ?? 0 ); if ( count( $ids ) >= 100 || $pg ) echo '<div class="more">' . ( $pg ? '<a href="' . esc_url( add_query_arg( array_merge( $keep, array( 'pg' => $pg - 1 ) ), $base ) ) . '">← Previous</a>' : '' ) . ( count( $ids ) >= 100 ? '<a href="' . esc_url( add_query_arg( array_merge( $keep, array( 'pg' => $pg + 1 ) ), $base ) ) . '">Next 100 →</a>' : '' ) . '</div>';
+	$pg = (int) ( $g['pg'] ?? 0 ); if ( count( $ids ) >= 100 || $pg ) echo '<div class="more">' . ( $pg ? '<a href="' . esc_url( add_query_arg( array_merge( $keep, array( 'pg' => $pg - 1 ) ), $base ) ) . '">← Назад</a>' : '' ) . ( count( $ids ) >= 100 ? '<a href="' . esc_url( add_query_arg( array_merge( $keep, array( 'pg' => $pg + 1 ) ), $base ) ) . '">Ещё 100 →</a>' : '' ) . '</div>';
 	?>
 </main>
 <script>(function(){var N=<?php echo wp_json_encode( $nonce ); ?>,A=<?php echo wp_json_encode( admin_url( 'admin-ajax.php' ) ); ?>;
@@ -179,9 +180,9 @@ function post(d,ok,bad){var f=new FormData();for(var k in d)f.append(k,d[k]);f.a
 function flash(c){c.classList.add('saved');setTimeout(function(){c.classList.remove('saved')},900)}
 document.addEventListener('click',function(e){var b=e.target.closest('.st button');if(!b||b.classList.contains('on'))return;var c=b.closest('.c'),was=c.querySelector('.st .on');
  if(was)was.classList.remove('on');b.classList.add('on');
- post({action:'ss_crm_status',id:c.getAttribute('data-id'),status:b.getAttribute('data-s')},function(d){c.setAttribute('data-s',b.getAttribute('data-s'));var x=c.querySelector('.nx span');if(x)x.textContent=d.next;flash(c)},function(){b.classList.remove('on');if(was)was.classList.add('on');alert('Not saved')})});
+ post({action:'ss_crm_status',id:c.getAttribute('data-id'),status:b.getAttribute('data-s')},function(d){c.setAttribute('data-s',b.getAttribute('data-s'));var x=c.querySelector('.nx span');if(x)x.textContent=d.next_ru||d.next;flash(c)},function(){b.classList.remove('on');if(was)was.classList.add('on');alert('Не сохранилось, попробуй ещё раз')})});
 document.addEventListener('change',function(e){var s=e.target;if(!s.matches('.sh input'))return;var c=s.closest('.c');
- post({action:'ss_crm_show',set:s.getAttribute('data-set'),on:s.checked?1:0},function(){flash(c)},function(){s.checked=!s.checked;alert('Not saved')})});})();</script>
+ post({action:'ss_crm_show',set:s.getAttribute('data-set'),on:s.checked?1:0},function(){flash(c)},function(){s.checked=!s.checked;alert('Не сохранилось, попробуй ещё раз')})});})();</script>
 </body></html>
 <?php
 }
@@ -204,3 +205,38 @@ add_action( 'woocommerce_before_customer_login_form', function () {
 		. '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
 		. '<div><b style="display:block;font-size:16px">Solid CRM — team only</b><span style="opacity:.8;font-size:14px">Sign in with your admin account below. The CRM opens right after.</span></div></div>';
 } );
+
+/* 29.12 owner: «ничего не понятно» — the CRM page speaks Russian to the owner (data stays as entered) */
+function ss_tcrm_types_ru() {
+	return array( 'dj' => 'Диджеи (Get Heard)', 'feedback' => 'Разбор трека', 'demo' => 'Демо', 'custom' => 'Заказ продакшна', 'client' => 'Клиенты', 'potential' => 'Потенциальные', 'label' => 'Лейблы', 'promo' => 'Промо-агентства', 'venue' => 'Клубы и фестивали', 'chat' => 'Чат', 'other' => 'Другое' );
+}
+function ss_tcrm_ru( $t ) {
+	static $m = array(
+		'Reply with template Г (get-heard-replies) + offer set mastering, discount for new clients' => 'Ответить шаблоном Г + предложить мастеринг сета, скидка новым',
+		'Wait for «yes»; then decide: showcase for managers' => 'Ждать «да»; потом решить: на витрину для менеджеров',
+		'Show to managers / follow up' => 'Показать менеджерам / напомнить',
+		'Send the review + counter-offer: mixing / mastering' => 'Отправить разбор + предложить сведение / мастеринг',
+		'Follow up in 5 days with the offer' => 'Через 5 дней напомнить о предложении',
+		'Finish the review' => 'Доделать разбор',
+		'Listen; reply with notes + offer (mix / master / release)' => 'Послушать; ответить с замечаниями + предложение',
+		'Follow up' => 'Напомнить о себе',
+		'Reply with price and terms (50 % to start)' => 'Ответить: цена и условия (50 % вперёд)',
+		'Follow up on the quote' => 'Напомнить про расчёт цены',
+		'Do the work; deadline' => 'Сделать работу; срок',
+		'Thank; offer the next service / new templates' => 'Поблагодарить; предложить следующую услугу / новые шаблоны',
+		'Deliver the order' => 'Сдать заказ',
+		'First contact: short personal message + relevant offer' => 'Первый контакт: короткое личное сообщение + предложение',
+		'Prepare an offer' => 'Подготовить предложение',
+		'Pitch our tracks / templates' => 'Предложить наши треки / шаблоны',
+		'Follow up in a week' => 'Напомнить через неделю',
+		'Send the demo pack' => 'Отправить демо-пак',
+		'Offer cooperation (partner / cross-promo)' => 'Предложить сотрудничество (партнёрство / взаимный промо)',
+		'Agree terms' => 'Согласовать условия',
+		'Answer the manager; connect with the artist (through us)' => 'Ответить менеджеру; связать с артистом (через нас)',
+		'Confirm date / fee' => 'Подтвердить дату / гонорар',
+		'Booking in progress' => 'Идёт букинг',
+		'Answer the question; suggest the matching product / service' => 'Ответить; предложить подходящий товар / услугу',
+		'Answer' => 'Ответить', 'Reply' => 'Ответить',
+	);
+	return $m[ $t ] ?? $t;
+}
