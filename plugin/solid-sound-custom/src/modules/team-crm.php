@@ -20,6 +20,8 @@ add_action( 'init', function () {
 	if ( ! defined( 'DONOTCACHEPAGE' ) ) define( 'DONOTCACHEPAGE', true );
 	nocache_headers(); header( 'X-Robots-Tag: noindex, nofollow', true );
 	if ( get_option( 'ss_crm_off' ) || get_option( 'ss_team_crm_off' ) || ! function_exists( 'ss_crm_admin' ) || ! ss_crm_admin() ) {
+		/* 29.12 owner hit «Page not found» on his phone (not signed in there): guests go to the login and come back here; signed-in non-admins still get the usual 404 */
+		if ( ! is_user_logged_in() && ! get_option( 'ss_crm_off' ) && ! get_option( 'ss_team_crm_off' ) ) { wp_safe_redirect( wp_login_url( home_url( '/team/crm/' ) ) ); exit; }
 		/* not an admin: let WordPress answer with its usual 404 for an unknown address */
 		add_filter( 'redirect_canonical', '__return_false' );
 		return;
