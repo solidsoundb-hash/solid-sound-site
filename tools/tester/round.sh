@@ -15,8 +15,9 @@ OUT=reports/tester; mkdir -p $OUT/round; LOG=$OUT/round/$(date -u +%F).md
 note() { echo "- $(date -u +%H:%M) UTC · $*" | tee -a "$LOG"; }
 echo '[]' > $OUT/night-bugs.json
 # 27.12 devices we never checked (in-app browsers FIRST, iPad, landscape, Samsung, Firefox/Safari, Slow 4G, accessibility) — tools/tester/devices.js
-GUEST_DEV=(ig-ios fb-ios ig-and tt-ios fb-and tg-ios tt-and tg-and ipad-p land-ios ig-ios ipad-l sam fb-ios ipadpro-p ff-pc land-a31 wk-pc ipadpro-l slow-a31 a11y-pc a11y-ip)
-CART_DEV=(ig-ios ig-and fb-ios fb-and tt-ios tt-and tg-ios tg-and sam wk-pc ff-pc ipad-p)
+# 29.12 + OS matrix (Windows / macOS / Ubuntu / Android / iOS × Chromium / WebKit / Gecko) → reports/tester/os-matrix.md
+GUEST_DEV=(ig-ios win-chrome tt-ios ios18 ig-and wk-pc tt-and and13 fb-ios ff-pc tg-ios win-edge fb-and ios17 tg-and mac-ff ipad-p linux-chrome land-ios sam ipad-l linux-ff mac-chrome and14 ios-chrome ipadpro-p land-a31 ipadpro-l slow-a31 a11y-pc a11y-ip)
+CART_DEV=(ig-ios win-chrome tt-ios ios18 ig-and wk-pc tt-and and13 fb-ios ff-pc tg-ios win-edge sam linux-ff mac-ff ios17 ipad-p linux-chrome fb-and and14 tg-and mac-chrome ios-chrome)
 dev() {  # $1 profile, $2 = cart|guest
   rm -f "$OUT/devices.md"   # WebKit/Firefox are installed by the workflow
   if [ "$2" = cart ]; then CART=1 node tools/tester/devices.js $1 $OUT > $OUT/round-out.txt 2>&1; what="корзина на устройстве: $1"; else node tools/tester/devices.js $1 $OUT > $OUT/round-out.txt 2>&1; what="устройство: $1 (главная, каталог, товар)"; fi

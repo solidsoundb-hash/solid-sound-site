@@ -52,13 +52,13 @@ jobs:
         if: always()
         run: |
           git config user.name "tester-round"; git config user.email "actions@users.noreply.github.com"
-          T=$RUNNER_TEMP/keep; mkdir -p $T; cp -r reports/tester/round docs/bugs $T/ 2>/dev/null || true; cp reports/tester/fuse.txt $T/ 2>/dev/null || true
+          T=$RUNNER_TEMP/keep; mkdir -p $T; cp -r reports/tester/round docs/bugs $T/ 2>/dev/null || true; cp reports/tester/fuse.txt reports/tester/os-matrix.json reports/tester/os-matrix.md $T/ 2>/dev/null || true
           touch reports/tester/new-bugs-sync.txt reports/tester/fuse-sync.txt; cat reports/tester/fuse-sync.txt reports/tester/new-bugs-sync.txt > $T/sync.txt
           for i in 1 2 3 4 5 6; do
             git fetch -q origin main && git reset -q --hard origin/main
-            mkdir -p reports/tester docs/bugs; cp -r $T/round reports/tester/ 2>/dev/null || true; cp -r $T/bugs/. docs/bugs/ 2>/dev/null || true; [ -f $T/fuse.txt ] && cp $T/fuse.txt reports/tester/fuse.txt
+            mkdir -p reports/tester docs/bugs; cp -r $T/round reports/tester/ 2>/dev/null || true; cp -r $T/bugs/. docs/bugs/ 2>/dev/null || true; [ -f $T/fuse.txt ] && cp $T/fuse.txt reports/tester/fuse.txt; for f in os-matrix.json os-matrix.md; do [ -f $T/$f ] && cp $T/$f reports/tester/$f; done; true
             if [ -s $T/sync.txt ]; then python3 -c "import sys;p='docs/SYNC.md';s=open(p).read();k='## Сделано\n';i=s.index(k)+len(k);open(p,'w').write(s[:i]+open(sys.argv[1]).read()+s[i:])" $T/sync.txt; fi
-            for f in reports/tester/round docs/bugs docs/SYNC.md reports/tester/fuse.txt; do [ -e "$f" ] && git add "$f"; done; true   # one missing path must not stop the others
+            for f in reports/tester/round docs/bugs docs/SYNC.md reports/tester/fuse.txt reports/tester/os-matrix.json reports/tester/os-matrix.md; do [ -e "$f" ] && git add "$f"; done; true   # one missing path must not stop the others
             git diff --cached --quiet && { echo "nothing to save"; exit 0; }
             git commit -qm "tester round $(date -u +%FT%H:%MZ)" && git push -q origin HEAD:main && { echo saved; exit 0; }
             sleep $((i*7))

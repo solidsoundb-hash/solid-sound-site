@@ -433,7 +433,10 @@ function initToolbar(root){
     function onS(){
       if(!document.body.contains(hw)){window.removeEventListener('scroll',onS);return}
       var t=sstbTop();if(t!==lastTop){lastTop=t;hw.style.setProperty('--sstb-top',t+'px')}
-      hw.classList.toggle('is-stuck',window.pageYOffset>80&&hw.getBoundingClientRect().top<=t+1);
+      /* 29.12 (bug iPad landscape: the bar stayed 206 px tall) the site header is #ssg now, not the theme's .l-header — compare with
+         the bar's real sticky «top» from CSS, so the compact «stuck» look switches on again */
+      var st=parseFloat(getComputedStyle(hw).top);if(!(st>=0))st=t;
+      hw.classList.toggle('is-stuck',window.pageYOffset>80&&hw.getBoundingClientRect().top<=st+1);
     }
     window.addEventListener('scroll',onS,{passive:true});window.addEventListener('resize',onS);onS();
   });

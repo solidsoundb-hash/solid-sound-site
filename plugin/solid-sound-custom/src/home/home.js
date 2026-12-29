@@ -468,7 +468,7 @@ document.addEventListener('change',function(e){ var r=e.target; if(r.type!=='num
   function addOne(pid,ok,wantMix,onFail){
     adding=true;
     var done=function(j){ adding=false; save(j); ok(j.items_count, ids(j)); if(wantMix){ var cu=S+'/studio-calculator/?s=mixing'; setTimeout(function(){ if(!(window.sspGo&&window.sspGo(cu))) location.href=cu; },300); } };
-    var fail=function(){ adding=false; if(onFail) onFail(); var b=document.querySelector('#ss-app .ss-realadd[data-pid="'+pid+'"]'); if(b){ var t=b.textContent; b.textContent='Not added — tap again'; setTimeout(function(){ b.textContent=t; },2500); } };
+    var fail=function(){ adding=false; if(onFail) onFail(); var b=document.querySelector('#ss-app .ss-realadd[data-pid="'+pid+'"]'); if(b){ var t=b.textContent; var NA={uk:'Не додано — натисніть ще раз',de:'Nicht hinzugefügt – tippe erneut',fr:'Non ajouté — touchez à nouveau',es:'No se añadió — toca de nuevo',it:'Non aggiunto — tocca di nuovo',pt:'Não adicionado — toque novamente'},hl=(document.documentElement.lang||'en').slice(0,2).toLowerCase(); b.textContent=NA[hl==='ua'?'uk':hl]||'Not added — tap again'; setTimeout(function(){ b.textContent=t; },2500); } };
     (nonce?Promise.resolve(null):getNonce()).then(function(cart){ if(cart&&inCartAlready(cart,pid)) return cart; return addItem(pid); }).then(function(j){
       if(j&&j.items) return done(j);
       /* a refused nonce (session changed) — read the cart again and retry once */

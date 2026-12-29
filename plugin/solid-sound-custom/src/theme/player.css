@@ -451,3 +451,23 @@ html body .w-grid.layout_195.type_grid .w-grid-item .usg_vwrapper_7::before{-web
   html body .ssp .ssp-close{width:28px;height:28px;margin-left:6px;opacity:.75}
 }
 @media(max-width:370px){html body .ssp .ssp-q{display:none}html body .ssp{grid-template-areas:"wv wv wv wv wv wv wv" "cv mt in lk ct ct x"!important}html body .ssp-like-slot{display:flex!important}}
+/* 29.12 (bug «панели закрывают 36–46 % экрана», owner: «чинить») low screens — short phones (≤700 px high, in-app browsers) and
+   tablets lying down (≤800 px high): the player and the stuck filter bar get thinner, so header + filters + player + bottom bar
+   stay within a third of the screen; the waveform stays on top */
+@media(max-width:767px) and (max-height:700px){
+  html body .ssp{grid-template-rows:18px 40px!important;height:62px!important;row-gap:1px!important}
+  html body .ssp-wave{height:16px}
+  html body .ssp .ssp-cover,html body .ssp .ssp-cover img{width:34px!important;height:34px!important}
+  html body .ssp .ssp-info{width:30px;height:30px}
+  .sstb.is-stuck{padding:4px 8px!important}
+  .sstb.is-stuck .sstb-play,.sstb.is-stuck .w-order select,.sstb.is-stuck .ssf-bar .w-filter-opener{height:30px!important}
+}
+@media(min-width:768px) and (max-height:800px){
+  .sstb.is-stuck .sstb-count{display:none}
+  .sstb.is-stuck{padding:4px 10px!important;gap:6px!important}
+  html body .sstb.is-stuck>.w-search{display:none!important}
+  html body .sstb.is-stuck .sstb-play span{display:none}
+  html body .sstb.is-stuck .sstb-play{padding:0 10px}
+  html body .sstb.is-stuck .sstb-filters{order:2!important;flex:1 1 0!important}
+  html body .sstb.is-stuck>.w-order{order:3!important;flex:0 0 150px!important}
+}
