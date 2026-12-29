@@ -122,7 +122,7 @@ function init(){var f=document.getElementById('solid-sound-upload-form'),top=f&&
  /* 3D format: kept for the future (owner 16.11), hidden from creators until it gets its own fields */
  f.querySelectorAll('.ss-ap-format input[type=radio]').forEach(function(r){var l=r.closest('li')||r.closest('label');if(l&&/\b3\s?d\b/i.test(l.textContent)&&!r.checked)l.style.display='none'});
  f.querySelectorAll('.ss-ap-format option').forEach(function(o){if(/\b3\s?d\b/i.test(o.textContent)&&!o.selected)o.hidden=o.disabled=true});
- [top,f.querySelector('.ss-wm-submit button')].forEach(function(t){if(!t)return;var b=document.createElement('button');b.type='button';b.className='ss-pv-b';b.textContent='👁 Preview';b.addEventListener('click',function(){open(f)});t.parentNode.insertBefore(b,t)});return true}
+ [top,f.querySelector('.ss-wm-submit button')].forEach(function(t){if(!t)return;var b=document.createElement('button');b.type='button';b.className='ss-pv-b';b.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Preview';b.addEventListener('click',function(){open(f)});t.parentNode.insertBefore(b,t)});return true}
 if(!init()){var mo=new MutationObserver(function(){requestAnimationFrame(function(){if(init())mo.disconnect()})});mo.observe(document.documentElement,{childList:true,subtree:true});setTimeout(function(){mo.disconnect()},12000)}
 })();</script>
 	<?php
