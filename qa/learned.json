@@ -56,13 +56,19 @@
    "sig": "circle|Watch video",
    "until": "2027-01-06",
    "why": "«проверить глазами» 5 проверок подряд — робот отложил сам"
+  },
+  {
+   "sig": "kb|kb-perf-weight|Страница весит больше 3 МБ",
+   "until": "2027-01-12",
+   "why": "«проверить глазами» 5 проверок подряд — робот отложил сам"
   }
  ],
  "sleeps": {
   "circle|+": 2,
   "odd|Watch video": 2,
   "kb|kb-perf-dom|Слишком много элементов на странице (>3000)": 2,
-  "circle|Watch video": 2
+  "circle|Watch video": 2,
+  "kb|kb-perf-weight|Страница весит больше 3 МБ": 1
  },
  "fixed": {
   "link|/en/community/main-forum/ideas-suggestions/": "2026-11-30",
@@ -594,10 +600,22 @@
   "plus-ring|/en/sell/": "2026-12-14",
   "plus-vis|pc_en_sell.png": "2026-12-23",
   "plus-vis|phone_en_sell.png": "2026-12-23",
-  "clickerr|Failed to execute 'define' on 'CustomElementRegistry': the name \"wc-order-attribution-inputs\" has already been used with": "2026-12-28",
   "menutr|desktop|fr": "2026-12-28",
   "menutr|desktop|es": "2026-12-28",
-  "menutr|desktop|it": "2026-12-28"
+  "menutr|desktop|it": "2026-12-28",
+  "clickerr|The play() request was interrupted by a call to pause(). URL": "2026-12-29",
+  "kb|kb-perf-blocking-js|Скрипты в <head> без defer/async — тормозят показ страницы": "2026-12-29",
+  "ears-start|01-Before.mp3": "2026-12-29",
+  "plus-js|webkit|ResizeObserver loop completed with undelivered not": "2026-12-29",
+  "plus-js|firefox|[JavaScript Error: \"Cookie “_fbp” has been rejecte": "2026-12-29",
+  "plus-ring|/en/": "2026-12-29",
+  "plus-fh|/en/all-products/": "2026-12-29",
+  "plus-ring|/en/studio-calculator/": "2026-12-29",
+  "plus-vis|phone_product_infinity.png": "2026-12-29",
+  "kb|kb-perf-img-heavy|Очень тяжёлая картинка (больше 400 КБ)": "2026-12-29",
+  "kb|kb-a11y-img-alt|Картинки без подписи (alt)": "2026-12-29",
+  "plus-vis|pc_en_faq.png": "2026-12-29",
+  "plus-vis|phone_en_faq.png": "2026-12-29"
  },
  "must": [
   {
