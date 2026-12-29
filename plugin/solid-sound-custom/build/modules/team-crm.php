@@ -77,6 +77,7 @@ h1{font:700 20px/1 Sora,sans-serif;margin:0;letter-spacing:-.3px}h1 b{color:var(
 .top form{margin-left:auto;display:flex;gap:6px;flex:1 1 260px;max-width:440px}
 .top input,.top select{background:#0f0f0f;border:1px solid #333;border-radius:10px;color:var(--tx);padding:9px 12px;font:14px Jura,sans-serif;min-width:0}.top input{flex:1}
 .adm{color:var(--mut);font-size:12.5px}
+.go{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;order:4;flex-basis:100%}.go a{flex:none;display:flex;gap:6px;align-items:center;border:1px solid #333;border-radius:9px;padding:6px 10px;font-size:13px;color:var(--mut)}.go a:hover{border-color:var(--acc);color:var(--tx)}.go a:first-child{border-color:rgba(167,139,250,.5);color:#c4b5fd}
 .wrap{max-width:1280px;margin:0 auto;padding:16px 20px 60px}
 /* NEW: counter tiles («плашки-счётчики») — tap = filter */
 .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 14px}
@@ -123,7 +124,12 @@ h1{font:700 20px/1 Sora,sans-serif;margin:0;letter-spacing:-.3px}h1 b{color:var(
 .empty{color:var(--mut);padding:40px 0;text-align:center;grid-column:1/-1}.more{display:flex;gap:8px;justify-content:center;margin-top:18px}.more a{border:1px solid #333;border-radius:8px;padding:8px 14px}
 </style></head><body>
 <header class="top"><div class="top-in"><h1>Solid <b>CRM</b></h1>
-<a class="adm" href="<?php echo esc_url( admin_url( 'admin.php?page=ss-crm' ) ); ?>">Admin table →</a>
+<?php /* 29.12 owner: «всё в одном месте, и на страницу для менеджеров тоже можно перейти из CRM» */
+$go = array( array( 'Managers showcase', home_url( '/en/artists-for-managers/' ), 'M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6' ), array( 'Get heard page', home_url( '/en/get-heard/' ), 'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3' ),
+	array( 'Orders', admin_url( 'admin.php?page=wc-orders' ), 'M6 2l-2 4v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6l-2-4zM4 6h16M16 10a4 4 0 0 1-8 0' ), array( 'Site stats', admin_url( 'tools.php?page=ss-stats' ), 'M4 20V10M10 20V4M16 20v-8M22 20H2' ),
+	array( 'Brevo (mail + CRM)', 'https://app.brevo.com/', 'M4 6h16v12H4zM4 7l8 6 8-6' ),
+	array( 'Links page', home_url( '/en/links/' ), 'M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1' ), array( 'Admin table', admin_url( 'admin.php?page=ss-crm' ), 'M3 5h18v14H3zM3 10h18M9 10v9' ) );
+echo '<nav class="go">'; foreach ( $go as $x ) echo '<a href="' . esc_url( $x[1] ) . '" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="' . esc_attr( $x[2] ) . '"/></svg>' . esc_html( $x[0] ) . '</a>'; echo '</nav>'; ?>
 <form method="get" action="<?php echo esc_url( $base ); ?>"><?php if ( $tab ) echo '<input type="hidden" name="tab" value="' . esc_attr( $tab ) . '">'; ?>
 <input type="search" name="q" placeholder="Search name, e-mail, link…" value="<?php echo esc_attr( $g['q'] ?? '' ); ?>"><select name="st" onchange="this.form.submit()"><option value="">All statuses</option><?php foreach ( $sts as $k => $l ) echo '<option value="' . esc_attr( $k ) . '"' . selected( $g['st'] ?? '', $k, false ) . '>' . esc_html( $l ) . '</option>'; ?></select></form>
 </div></header>
