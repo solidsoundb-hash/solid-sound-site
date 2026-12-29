@@ -61,6 +61,7 @@ function ss_tcrm_render() {
 	$open = array( 'key' => '_crm_status', 'value' => array( 'new', 'work' ), 'compare' => 'IN' );
 	if ( ! empty( $g['open'] ) ) $q['meta_query'][] = $open;
 	if ( ! empty( $g['late'] ) ) { $q['meta_query'][] = $open; $q['meta_query'][] = array( 'key' => '_crm_reply_by', 'value' => $today, 'compare' => '<' ); $q['meta_query'][] = array( 'key' => '_crm_reply_by', 'value' => '', 'compare' => '!=' ); }
+	$q['numberposts'] = 500; $q['offset'] = 0; /* 29.12: all contacts of the tab on one page — filters work in the browser */
 	$ids = get_posts( $q ); $nonce = wp_create_nonce( 'ss_crm_ajax' );
 	$kl = function ( $a ) use ( $base, $tab ) { return esc_url( add_query_arg( array_merge( $tab ? array( 'tab' => $tab ) : array(), $a ), $base ) ); };
 	status_header( 200 ); header( 'Content-Type: text/html; charset=utf-8' );
@@ -124,6 +125,15 @@ h1{font:700 20px/1 Sora,sans-serif;margin:0;letter-spacing:-.3px}h1 b{color:var(
 .grid>*{min-width:0}.c{min-width:0;overflow:hidden}.hd .tp{max-width:38%;overflow:hidden;text-overflow:ellipsis}.st button{min-width:0;overflow:hidden;text-overflow:ellipsis}.lf,.nx span{overflow-wrap:anywhere}
 .brv{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 12px}.brv-go{display:flex;gap:7px;align-items:center;font:600 13.5px Jura,sans-serif;border:1px solid #0b996e;background:#0b2a20;color:#a7f3d0;border-radius:10px;padding:8px 14px;cursor:pointer;min-height:38px}.brv-go[disabled]{opacity:.5;cursor:default}.brv-m{font-size:12.5px;color:var(--mut)}
 .acc{font:600 12.5px Jura,sans-serif;border:1px solid #7f1d1d;background:#2a0f0f;color:#fca5a5;border-radius:8px;padding:6px 10px;cursor:pointer;min-height:32px}.acc.off{border-color:#14532d;background:#0b2a17;color:#86efac}
+.fb{margin:0 0 14px}.fv{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;align-items:center;padding-bottom:8px}.fv b{font-size:12px;color:var(--mut);flex:none;text-transform:uppercase;letter-spacing:.06em}
+.fv button,.fp button{flex:none;font:600 12.5px Jura,sans-serif;border:1px solid #333;background:#101010;color:var(--mut);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:32px}.fv button.on,.fp button.on{border-color:var(--acc);background:#1d1606;color:var(--tx)}
+.fr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.fbt,.frs{display:flex;gap:6px;align-items:center;font:600 13px Jura,sans-serif;border:1px solid #333;background:var(--card);color:var(--tx);border-radius:10px;padding:7px 12px;cursor:pointer;min-height:36px}.fbt em{font-style:normal;background:var(--cta);color:#000;border-radius:999px;padding:0 7px;font-size:12px}.fbt em:empty{display:none}.frs{color:#fca5a5;border-color:rgba(239,68,68,.4)}
+.fs{font-size:13px;color:var(--mut);display:flex;gap:6px;align-items:center}.fs select{background:#0f0f0f;border:1px solid #333;border-radius:10px;color:var(--tx);padding:7px 10px;font:13px Jura,sans-serif}
+.fvw{display:flex;border:1px solid #333;border-radius:10px;overflow:hidden}.fvw button{background:#0f0f0f;border:0;color:var(--mut);padding:7px 10px;cursor:pointer;min-height:36px}.fvw button.on{background:#1d1606;color:var(--cta)}.fn{font-size:13px;color:var(--mut);margin-left:auto}
+.fp{margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card);display:grid;gap:10px}.fg b{display:block;font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:0 0 6px}.fg div{display:flex;flex-wrap:wrap;gap:6px}
+.grid.list{grid-template-columns:minmax(0,1fr)!important;gap:6px}.grid.list .c{flex-direction:row;flex-wrap:wrap;align-items:center;padding:8px 12px;gap:6px 12px}.grid.list .c>*:not(.hd):not(.st){display:none}.grid.list .hd{flex:1 1 260px}.grid.list .st{flex:0 1 380px}.grid.list .av{width:32px;height:32px;font-size:14px}
+.c.hide{display:none!important}
+@media(max-width:600px){.fn{flex-basis:100%;margin:0}.grid.list .st{flex-basis:100%}}
 .empty{color:var(--mut);padding:40px 0;text-align:center;grid-column:1/-1}.more{display:flex;gap:8px;justify-content:center;margin-top:18px}.more a{border:1px solid #333;border-radius:8px;padding:8px 14px}
 </style></head><body>
 <header class="top"><div class="top-in"><h1>Solid <b>CRM</b></h1>
@@ -144,7 +154,16 @@ echo '<nav class="go">'; foreach ( $go as $x ) echo '<a href="' . esc_url( $x[1]
 </section><?php if ( function_exists( 'ss_crmb_on' ) && ss_crmb_on() ) { $bn = count( ss_crmb_ids() ); echo '<div class="brv"><button type="button" class="brv-go"' . ( $bn ? '' : ' disabled' ) . '><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg>Отправить в Brevo</button><span class="brv-m">' . (int) $bn . ' с согласием на рассылку → списки Brevo «CRM · категория»' . ( get_option( 'ss_crmb_last' ) ? ' · последний раз: ' . esc_html( (string) get_option( 'ss_crmb_last' ) ) : '' ) . '</span></div>'; } ?><nav class="tabs">
 <a href="<?php echo esc_url( add_query_arg( array_diff_key( $keep, array( 'tab' => 1 ) ), $base ) ); ?>"<?php echo '' === $tab ? ' class="on"' : ''; ?>>Все<em><?php echo (int) $cnt['']; ?></em></a>
 <?php foreach ( $types as $k => $l ) { if ( ! $cnt[ $k ] && in_array( $k, array( 'chat', 'other' ), true ) ) continue; echo '<a href="' . esc_url( add_query_arg( array_merge( $keep, array( 'tab' => $k ) ), $base ) ) . '"' . ( $tab === $k ? ' class="on"' : '' ) . '>' . esc_html( $l ) . '<em' . ( isset( $hot[ $k ] ) && $tab !== $k ? ' class="hot"' : '' ) . '>' . (int) $cnt[ $k ] . '</em></a>'; } ?>
-</nav><div class="grid">
+</nav>
+<section class="fb" id="fb">
+<div class="fv"><b>Быстро:</b><button type="button" data-v="today">Ответить сегодня</button><button type="button" data-v="week">Новые за 7 дней</button><button type="button" data-v="mail">Можно написать на почту</button><button type="button" data-v="cons">Согласны на рассылку</button><button type="button" data-v="reg">Постоянные клиенты</button><button type="button" data-v="stale">Без движения 14+ дней</button></div>
+<div class="fr"><button type="button" class="fbt" id="fopen"><svg class="i" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg>Фильтры <em id="fcnt"></em></button>
+<label class="fs">Сортировка <select id="fsort"><option value="new">Сначала новые</option><option value="old">Сначала старые</option><option value="name">По имени А→Я</option><option value="reply">По сроку ответа</option><option value="status">По статусу</option></select></label>
+<span class="fvw"><button type="button" data-w="cards" class="on" title="Карточки"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></button><button type="button" data-w="list" title="Список"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></span>
+<span class="fn" id="fnum"></span><button type="button" class="frs" id="freset" hidden>Сбросить всё</button></div>
+<div class="fp" id="fpanel" hidden></div>
+</section>
+<div class="grid">
 <?php
 	if ( ! $ids ) echo '<p class="empty">Здесь пока никого нет.</p>';
 	$pal = array( '#F59E0B', '#60a5fa', '#a78bfa', '#34d399', '#f472b6', '#fb923c', '#22d3ee', '#facc15' );
@@ -167,7 +186,9 @@ echo '<nav class="go">'; foreach ( $go as $x ) echo '<a href="' . esc_url( $x[1]
 		if ( $acc ) $show .= ( $show ? ' ' : '' ) . '<button type="button" class="acc' . ( 'off' === $acc ? ' off' : '' ) . '" data-acc="' . ( 'off' === $acc ? 'on' : 'off' ) . '">' . ( 'off' === $acc ? 'Access closed · open again' : 'Artists page access: open · Close access' ) . '</button>';
 		$late = $v( 'reply_by' ) && $v( 'reply_by' ) < $today && in_array( $st, array( 'new', 'work' ), true );
 		$days = $late ? (int) floor( ( strtotime( $today ) - strtotime( $v( 'reply_by' ) ) ) / DAY_IN_SECONDS ) : 0;
-		echo '<article class="c' . ( $late ? ' late' : '' ) . '" data-s="' . esc_attr( $st ) . '" data-id="' . (int) $id . '"><div class="hd"><span class="av" style="background:' . esc_attr( $col ) . '">' . esc_html( $letter ) . '</span><div class="nm"><b>' . esc_html( $name ) . ( 'yes' === $v( 'consent' ) ? ' <span title="Согласен на рассылку">✉✓</span>' : '' ) . '</b><small>' . esc_html( get_the_date( 'd M Y', $id ) ) . ( $hn > 1 ? ' · ' . $hn . ' заявок' : '' ) . ( $v( 'src' ) ? ' · ' . esc_html( $v( 'src' ) ) : '' ) . '</small></div>' . ( $late ? '<span class="badge late">Просрочено ' . max( 1, $days ) . ' дн.</span>' : ( '' === $tab ? '<span class="tp">' . esc_html( $types[ $type ] ?? $type ) . '</span>' : '' ) ) . '</div>';
+		$dt = (int) get_post_time( 'U', true, $id ); $fa = array( 'type' => $type, 'genre' => mb_strtolower( trim( $v( 'genre' ) ) ), 'geo' => trim( $v( 'geo' ) ), 'src' => ss_tcrm_src( $v( 'src' ) ), 'em' => is_email( $v( 'email' ) ) ? 1 : 0, 'ig' => $v( 'instagram' ) ? 1 : 0, 'tg' => ( $v( 'telegram' ) || preg_match( '/\+?\d{9,}/', $v( 'notes' ) ) ) ? 1 : 0, 'cs' => 'yes' === $v( 'consent' ) ? 1 : 0, 'dt' => $dt, 'rb' => $v( 'reply_by' ), 'nm' => mb_strtolower( $name ), 'late' => $late ? 1 : 0 );
+		$da = ''; foreach ( $fa as $fk => $fv ) $da .= ' data-' . $fk . '="' . esc_attr( (string) $fv ) . '"';
+		echo '<article class="c' . ( $late ? ' late' : '' ) . '" data-s="' . esc_attr( $st ) . '" data-id="' . (int) $id . '"' . $da . '><div class="hd"><span class="av" style="background:' . esc_attr( $col ) . '">' . esc_html( $letter ) . '</span><div class="nm"><b>' . esc_html( $name ) . ( 'yes' === $v( 'consent' ) ? ' <span title="Согласен на рассылку">✉✓</span>' : '' ) . '</b><small>' . esc_html( get_the_date( 'd M Y', $id ) ) . ( $hn > 1 ? ' · ' . $hn . ' заявок' : '' ) . ( $v( 'src' ) ? ' · ' . esc_html( $v( 'src' ) ) : '' ) . '</small></div>' . ( $late ? '<span class="badge late">Просрочено ' . max( 1, $days ) . ' дн.</span>' : ( '' === $tab ? '<span class="tp">' . esc_html( $types[ $type ] ?? $type ) . '</span>' : '' ) ) . '</div>';
 		$meta = ( $v( 'genre' ) ? '<span>' . ss_tcrm_ico( 'genre' ) . esc_html( $v( 'genre' ) ) . '</span>' : '' ) . ( $v( 'geo' ) ? '<span>' . ss_tcrm_ico( 'pin' ) . esc_html( $v( 'geo' ) ) . '</span>' : '' ) . ( $v( 'bought' ) ? '<span>🛒 ' . esc_html( $v( 'bought' ) ) . '</span>' : '' );
 		if ( $meta ) echo '<div class="meta">' . $meta . '</div>';
 		if ( $v( 'looking' ) ) echo '<div class="lf">' . esc_html( mb_substr( $v( 'looking' ), 0, 160 ) ) . '</div>';
@@ -192,6 +213,51 @@ document.addEventListener('click',function(e){var b=e.target.closest('.acc');if(
  post({action:'ss_crm_acc',id:c.getAttribute('data-id'),acc:to},function(){b.classList.toggle('off',to==='off');b.setAttribute('data-acc',to==='off'?'on':'off');b.textContent=to==='off'?'Access closed · open again':'Artists page access: open · Close access';flash(c)},function(){alert('Not saved')})});
 document.addEventListener('change',function(e){var s=e.target;if(!s.matches('.sh input'))return;var c=s.closest('.c');
  post({action:'ss_crm_show',set:s.getAttribute('data-set'),on:s.checked?1:0},function(){flash(c)},function(){s.checked=!s.checked;alert('Не сохранилось, попробуй ещё раз')})});})();</script>
+<script>(function(){var G=document.querySelector('.grid'),C=[].slice.call(G.querySelectorAll('.c')),P=document.getElementById('fpanel'),K='ss_crm_f2',now=Date.now()/1000,today=new Date().toISOString().slice(0,10);
+var L={type:<?php echo wp_json_encode( ss_tcrm_types_ru() ); ?>,s:{new:'Новый',replied:'Ответили',work:'В работе',done:'Готово',na:'Мимо'},src:{site:'С сайта',gh:'Get heard',owner:'Таблица владельца',mkt:'Маркетолог',mgr:'Менеджеры',chat:'Чат',other:'Другое'}};
+var S={f:{},v:'',sort:'new',w:'cards'};try{var o=JSON.parse(localStorage.getItem(K)||'{}');for(var k in o)S[k]=o[k]}catch(e){}
+function vals(a){var m={};C.forEach(function(c){var x=c.dataset[a];if(x)m[x]=(m[x]||0)+1});return m}
+var groups=[['s','Статус'],['type','Категория'],['genre','Жанр'],['geo','Страна / город'],['src','Откуда пришёл'],['has','Есть контакт'],['age','Добавлен']];
+function build(){var h='';groups.forEach(function(g){var m,k=g[0],opts=[];
+ if(k==='has')opts=[['em','почта'],['ig','Instagram'],['tg','Telegram / телефон'],['cs','согласие на рассылку']];
+ else if(k==='age')opts=[['7','за 7 дней'],['30','за 30 дней'],['90','за 90 дней']];
+ else{m=vals(k);opts=Object.keys(m).sort(function(a,b){return m[b]-m[a]}).slice(0,24).map(function(x){return[x,((L[k]&&L[k][x])||x)+' · '+m[x]]})}
+ if(!opts.length)return;h+='<div class="fg"><b>'+g[1]+'</b><div>'+opts.map(function(o){return'<button type="button" data-g="'+k+'" data-x="'+o[0].replace(/"/g,'&quot;')+'">'+o[1].replace(/</g,'&lt;')+'</button>'}).join('')+'</div></div>'});P.innerHTML=h}
+function on(g,x){return S.f[g]&&S.f[g].indexOf(x)>-1}
+function ok(c){var d=c.dataset;for(var g in S.f){var a=S.f[g];if(!a||!a.length)continue;
+ if(g==='has'){if(!a.every(function(x){return d[x]==='1'}))return false}
+ else if(g==='age'){if(now-(+d.dt)>(+a[a.length-1])*86400)return false}
+ else if(g==='s'){if(a.indexOf(c.getAttribute('data-s'))<0)return false}
+ else if(a.indexOf(d[g])<0)return false}
+ var st=c.getAttribute('data-s'),v=S.v;
+ if(v==='today'&&!((d.rb&&d.rb<=today&&(st==='new'||st==='work'))||st==='new'))return false;
+ if(v==='week'&&now-(+d.dt)>7*86400)return false;
+ if(v==='mail'&&d.em!=='1')return false;
+ if(v==='cons'&&d.cs!=='1')return false;
+ if(v==='reg'&&!(d.type==='client'&&st==='work'))return false;
+ if(v==='stale'&&!((st==='new'||st==='replied'||st==='work')&&now-(+d.dt)>14*86400))return false;
+ return true}
+var ord={new:0,replied:1,work:2,done:3,na:4};
+function apply(){var n=0,cnt=0;for(var g in S.f)cnt+=(S.f[g]||[]).length;
+ C.forEach(function(c){var y=ok(c);c.classList.toggle('hide',!y);if(y)n++});
+ var srt=C.slice().sort(function(a,b){var A=a.dataset,B=b.dataset;switch(S.sort){case'old':return A.dt-B.dt;case'name':return A.nm.localeCompare(B.nm);case'reply':return(A.rb||'9')<(B.rb||'9')?-1:1;case'status':return ord[a.getAttribute('data-s')]-ord[b.getAttribute('data-s')];default:return B.dt-A.dt}});
+ srt.forEach(function(c){G.appendChild(c)});
+ document.getElementById('fnum').textContent='Найдено: '+n+' из '+C.length;document.getElementById('fcnt').textContent=cnt||'';
+ document.getElementById('freset').hidden=!(cnt||S.v);G.classList.toggle('list',S.w==='list');
+ [].forEach.call(document.querySelectorAll('.fv button'),function(b){b.classList.toggle('on',b.dataset.v===S.v)});
+ [].forEach.call(P.querySelectorAll('button'),function(b){b.classList.toggle('on',on(b.dataset.g,b.dataset.x))});
+ [].forEach.call(document.querySelectorAll('.fvw button'),function(b){b.classList.toggle('on',b.dataset.w===S.w)});
+ document.getElementById('fsort').value=S.sort;try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+build();
+document.getElementById('fb').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.id==='fopen'){P.hidden=!P.hidden;return}
+ if(b.id==='freset'){S.f={};S.v='';apply();return}
+ if(b.dataset.v!==undefined){S.v=S.v===b.dataset.v?'':b.dataset.v}
+ else if(b.dataset.w){S.w=b.dataset.w}
+ else if(b.dataset.g){var g=b.dataset.g,x=b.dataset.x,a=S.f[g]||(S.f[g]=[]);if(g==='age'){S.f[g]=on(g,x)?[]:[x]}else{var i=a.indexOf(x);if(i>-1)a.splice(i,1);else a.push(x)}}
+ apply()});
+document.getElementById('fsort').addEventListener('change',function(){S.sort=this.value;apply()});
+apply();})();</script>
 </body></html>
 <?php
 }
@@ -258,3 +324,16 @@ add_action( 'wp_ajax_ss_crm_acc', function () {
 	update_post_meta( $id, '_crm_acc', $to ); if ( function_exists( 'ss_crm_log' ) ) ss_crm_log( $id, 'artists page access: ' . $to );
 	wp_send_json_success( array( 'acc' => $to ) );
 } );
+
+/* 29.12: where a contact came from, in a few plain groups for the filter */
+function ss_tcrm_src( $s ) {
+	$s = mb_strtolower( (string) $s );
+	if ( '' === $s ) return 'other';
+	if ( false !== strpos( $s, 'owner' ) ) return 'owner';
+	if ( false !== strpos( $s, 'marketer' ) ) return 'mkt';
+	if ( false !== strpos( $s, 'manager' ) ) return 'mgr';
+	if ( false !== strpos( $s, 'get-heard' ) || false !== strpos( $s, 'get heard' ) ) return 'gh';
+	if ( false !== strpos( $s, 'chat' ) ) return 'chat';
+	if ( false !== strpos( $s, '/' ) ) return 'site';
+	return 'other';
+}
