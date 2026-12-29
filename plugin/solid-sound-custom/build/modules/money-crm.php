@@ -63,6 +63,10 @@ add_action( 'wp_ajax_ss_money', function () {
 	$amt = abs( (float) str_replace( ',', '.', $g( 'amt' ) ) ); if ( 'exp' === $t ) $amt = -$amt;
 	$row = array( 'id' => strtolower( wp_generate_password( 8, false ) ), 'd' => $d, 't' => $t, 'name' => $g( 'name' ), 'svc' => $g( 'svc' ), 'client' => $g( 'client' ), 'cur' => $cur, 'amt' => $amt,
 		'who' => $g( 'who', 60 ), 'days' => (int) $g( 'days', 4 ), 'who_amt' => abs( (float) str_replace( ',', '.', $g( 'who_amt' ) ) ), 'note' => $g( 'note', 300 ) );
+	/* owner 29.12: the employee gets 50 % of the projects he does — empty share = percent of the amount (default 50) */
+	$pct = '' === $g( 'pct' ) ? 50 : max( 0, min( 100, (float) $g( 'pct' ) ) );
+	if ( 'exp' !== $t && '' !== $row['who'] && ! $row['who_amt'] ) $row['who_amt'] = round( abs( $amt ) * $pct / 100, 2 );
+	$row['pct'] = $pct;
 	$rows[] = $row; update_option( 'ss_money', $rows, false );
 	wp_send_json_success( $row );
 } );
@@ -95,10 +99,11 @@ h1{font:700 20px/1 system-ui,sans-serif;margin:0}h1 b{color:var(--acc)}.back{col
 <header class="top"><div class="top-in"><h1>Solid <b>CRM</b> · Финансы</h1><a class="back" href="<?php echo esc_url( home_url( '/team/crm/' ) ); ?>">← Клиенты</a>
 <span class="rate">Курс НБУ<?php echo $r['d'] ? ' на ' . esc_html( $r['d'] ) : ''; ?>: $ <?php echo esc_html( number_format( $r['USD'], 2, ',', ' ' ) ); ?> ₴ · € <?php echo esc_html( number_format( $r['EUR'], 2, ',', ' ' ) ); ?> ₴</span></div></header>
 <main class="wrap">
-<p class="help">Как в твоей таблице: одна строка = одна операция. Нажми «＋ Добавить операцию», выбери предоплату, оплату или расход, впиши сумму в ₴, $ или € — итоги ниже сами пересчитаются по сегодняшнему курсу. Заказчик подтягивается из базы клиентов.</p>
+<p class="help">Доходы — оплаты и предоплаты, расходы — всё, что потратили. Если указать исполнителя, ему сразу считается 50 % (долю можно поменять у операции), и это вычитается из того, что остаётся нам. Как в твоей таблице: одна строка = одна операция. Нажми «＋ Добавить операцию», выбери предоплату, оплату или расход, впиши сумму в ₴, $ или € — итоги ниже сами пересчитаются по сегодняшнему курсу. Заказчик подтягивается из базы клиентов.</p>
 <div class="bar" id="mon"><b>Месяц:</b></div>
 <div class="bar" id="cur"><b>Показывать в:</b><button type="button" data-c="EUR" class="on">€</button><button type="button" data-c="USD">$</button><button type="button" data-c="UAH">₴</button></div>
-<section class="kpi"><div class="k g"><small>Пришло (оплаты + предоплаты)</small><b id="kin">0</b></div><div class="k r"><small>Расходы</small><b id="kex">0</b></div><div class="k"><small>Исполнителям</small><b id="kwho">0</b></div><div class="k a"><small>Осталось нам</small><b id="knet">0</b></div></section>
+<p id="whob" class="help" style="margin:0 0 14px" hidden></p>
+<section class="kpi"><div class="k g"><small>Доходы (оплаты + предоплаты)</small><b id="kin">0</b></div><div class="k r"><small>Расходы</small><b id="kex">0</b></div><div class="k"><small>Сотруднику к выплате</small><b id="kwho">0</b></div><div class="k a"><small>Прибыль (доходы − расходы − сотруднику)</small><b id="knet">0</b></div></section>
 <details class="add"><summary>＋ Добавить операцию</summary><form id="af" autocomplete="off"><div class="f">
 <label>Дата<input type="date" name="d" required value="<?php echo esc_attr( current_time( 'Y-m-d' ) ); ?>"></label>
 <label>Вид<select name="t"><?php foreach ( $types as $k => $l ) echo '<option value="' . esc_attr( $k ) . '"' . selected( 'pay', $k, false ) . '>' . esc_html( $l ) . '</option>'; ?></select></label>
@@ -109,8 +114,9 @@ h1{font:700 20px/1 system-ui,sans-serif;margin:0}h1 b{color:var(--acc)}.back{col
 <label class="w2">Заказчик<input name="client" list="cls" placeholder="Начни вводить имя"></label>
 <label>Исполнитель<input name="who" list="whos" placeholder="Євген"></label>
 <label>Дней<input name="days" inputmode="numeric"></label>
-<label>Исполнителю (в той же валюте)<input name="who_amt" inputmode="decimal"></label>
-<label class="w2">Заметка<input name="note" maxlength="300"></label></div>
+<label>Доля исполнителя, %<input name="pct" inputmode="decimal" value="50"></label>
+<label>Или сумма исполнителю<input name="who_amt" inputmode="decimal" placeholder="пусто = по доле"></label>
+<label class="w2" style="grid-column:span 4">Заметка<input name="note" maxlength="300"></label></div>
 <button class="sv" type="submit">Сохранить</button> <span id="am" style="color:var(--mut);font-size:13px"></span></form></details>
 <datalist id="cls"><?php foreach ( array_keys( $cl ) as $n ) echo '<option value="' . esc_attr( $n ) . '">'; ?></datalist>
 <datalist id="svcs"><?php foreach ( array( 'Ghost', 'Mixing', 'Mastering', 'Mix + Master', 'Remake', 'Remix', 'Install Ableton 12', 'Таргет', 'Хостинг', 'Домен' ) as $n ) echo '<option value="' . esc_attr( $n ) . '">'; ?></datalist>
@@ -126,6 +132,7 @@ function months(){var m={};ROWS.forEach(function(r){m[r.d.slice(0,7)]=1});var b=
 function draw(){var L=ROWS.filter(function(r){return!mon||r.d.slice(0,7)===mon}).sort(function(a,b){return a.d<b.d?1:-1}),inn=0,ex=0,who=0;
  L.forEach(function(r){var u=uah(r.amt,r.cur);if(r.t==='exp')ex+=u;else inn+=u;who+=uah(r.who_amt,r.cur)});
  var c=function(u){return fm(u/R[cur],cur)};document.getElementById('kin').textContent=c(inn);document.getElementById('kex').textContent=c(ex);document.getElementById('kwho').textContent=c(who);document.getElementById('knet').textContent=c(inn+ex-who);
+ var per={};L.forEach(function(r){if(r.who&&+r.who_amt)per[r.who]=(per[r.who]||0)+uah(r.who_amt,r.cur)});var pk=Object.keys(per),wb=document.getElementById('whob');wb.hidden=!pk.length;wb.innerHTML=pk.map(function(k){return'<b>'+esc(k)+'</b>: к выплате '+c(per[k])}).join(' · ');
  document.getElementById('ls').innerHTML=L.map(function(r){var cl=r.client?(CL[r.client]?'<a href="'+CRM+'?q='+encodeURIComponent(r.client)+'" style="color:var(--cta)">'+esc(r.client)+'</a>':esc(r.client)):'';
   return'<div class="op '+r.t+'"><span class="dt">'+r.d.split('-').reverse().join('.')+'</span><div class="mn"><b><span class="tg">'+esc(T[r.t])+'</span>'+esc(r.svc||'')+(r.name?' · '+esc(r.name):'')+'</b><small>'+[cl,r.who?('исполнитель '+esc(r.who)+(r.days?' · '+r.days+' дн.':'')+(r.who_amt?' · '+fm(+r.who_amt,r.cur):'')):'',esc(r.note)].filter(Boolean).join(' · ')+'</small></div><div class="sm">'+fm(+r.amt,r.cur)+(r.cur!==cur?'<small>≈ '+c(uah(r.amt,r.cur))+'</small>':'')+'</div><button type="button" class="x" data-del="'+esc(r.id)+'" title="Удалить">×</button></div>'}).join('')||'<p class="empty">Операций пока нет</p>';
  [].forEach.call(document.querySelectorAll('#cur button'),function(b){b.classList.toggle('on',b.dataset.c===cur)})}
