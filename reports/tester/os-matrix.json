@@ -201,5 +201,34 @@
    "d": "29.12",
    "bug": ""
   }
+ },
+ "linux-ff": {
+  "label": "Ubuntu · Firefox",
+  "os": true,
+  "/en/": {
+   "ok": true,
+   "d": "29.12",
+   "bug": ""
+  },
+  "look": {
+   "ok": true,
+   "d": "29.12",
+   "bug": ""
+  },
+  "play": {
+   "ok": true,
+   "d": "29.12",
+   "bug": ""
+  },
+  "/en/all-products/": {
+   "ok": true,
+   "d": "29.12",
+   "bug": ""
+  },
+  "/product/kratos/": {
+   "ok": true,
+   "d": "29.12",
+   "bug": ""
+  }
  }
 }
