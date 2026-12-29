@@ -5752,6 +5752,7 @@ require_once __DIR__ . '/modules/icons.php'; /* 24.12 owner: one icon system for
 require_once __DIR__ . '/modules/solid-crm.php'; /* 28.12 owner: protected contacts base (admins only) */
 require_once __DIR__ . '/modules/crm-seed.php'; /* 29.12 one-time: 12 labels + 6 promo services (public company data) */
 require_once __DIR__ . '/modules/crm-brevo.php'; /* 29.12 owner: CRM + Brevo (consented contacts only, on an admin's button) */
+require_once __DIR__ . '/modules/money-crm.php'; /* 29.12 «Задачи»: /team/money/ — finances like the owner's sheet (₴/$/€, NBU rate once a day; admins only) */
 require_once __DIR__ . '/modules/team-crm.php'; /* 28.12 «Задачи»: the same CRM as a dark front page /team/crm/ (admins only, 404 for others) */
 require_once __DIR__ . '/modules/product-toc.php'; /* 25.12 owner: compact product page on phones + «contents» chips */
 require_once __DIR__ . '/modules/one-sound.php'; /* 24.12 owner: only one sound at a time across all players */

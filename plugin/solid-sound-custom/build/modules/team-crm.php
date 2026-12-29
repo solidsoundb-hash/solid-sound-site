@@ -148,7 +148,7 @@ h1{font:700 20px/1 Sora,sans-serif;margin:0;letter-spacing:-.3px}h1 b{color:var(
 </style></head><body>
 <header class="top"><div class="top-in"><h1>Solid <b>CRM</b></h1>
 <?php /* 29.12 owner: «всё в одном месте, и на страницу для менеджеров тоже можно перейти из CRM» */
-$go = array( array( 'Витрина для менеджеров', home_url( '/en/artists-for-managers/' ), 'M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6' ), array( 'Страница «Get heard»', home_url( '/en/get-heard/' ), 'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3' ),
+$go = array( array( 'Финансы', home_url( '/team/money/' ), 'M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6' ), array( 'Витрина для менеджеров', home_url( '/en/artists-for-managers/' ), 'M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6' ), array( 'Страница «Get heard»', home_url( '/en/get-heard/' ), 'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3' ),
 	array( 'Заказы', admin_url( 'admin.php?page=wc-orders' ), 'M6 2l-2 4v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6l-2-4zM4 6h16M16 10a4 4 0 0 1-8 0' ), array( 'Статистика сайта', admin_url( 'tools.php?page=ss-stats' ), 'M4 20V10M10 20V4M16 20v-8M22 20H2' ),
 	array( 'Brevo: рассылки', 'https://app.brevo.com/', 'M4 6h16v12H4zM4 7l8 6 8-6' ),
 	array( 'Страница ссылок', home_url( '/en/links/' ), 'M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1' ), array( 'Таблица в админке', admin_url( 'admin.php?page=ss-crm' ), 'M3 5h18v14H3zM3 10h18M9 10v9' ) );
