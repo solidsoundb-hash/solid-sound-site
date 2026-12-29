@@ -211,7 +211,7 @@ function ss_crm_page() {
 		foreach ( preg_split( '/\s+/', $v( 'socials' ) ) as $w ) if ( $w ) $soc[] = ss_crm_link( $w, esc_html( preg_replace( '#^https?://(www\.)?#', '', mb_substr( $w, 0, 28 ) ) ) );
 		$h = get_post_meta( $id, '_crm_hist', true ); $hn = is_array( $h ) ? count( $h ) : 0;
 		$set = (int) get_post_meta( $id, '_crm_set', true ); $show = '';
-		if ( 'dj' === $type && $set ) { $ok = (bool) get_post_meta( $set, '_ss_mgr_ok', true ); $on = (bool) get_post_meta( $set, '_ss_mgr_show', true ); $rq = array_filter( (array) get_post_meta( $set, '_ss_mgr_reqs', true ) );
+		if ( 'dj' === $type && $set ) { $ok = (bool) get_post_meta( $set, '_ss_mgr_ok', true ); $on = $ok && 'hide' !== get_post_meta( $set, '_ss_mgr_show', true ); $rq = array_filter( (array) get_post_meta( $set, '_ss_mgr_reqs', true ) );
 			$show = '<label class="ss-show" title="' . ( $ok ? 'Show this artist on /artists-for-managers/' : 'The artist did not agree to be shown' ) . '"><input type="checkbox" data-set="' . $set . '"' . checked( $on, true, false ) . disabled( ! $ok, true, false ) . '> showcase</label>' . ( $rq ? ' <b class="mgr">' . count( $rq ) . ' manager req.</b>' : '' ); }
 		$late = $v( 'reply_by' ) && $v( 'reply_by' ) < $today && in_array( $st, array( 'new', 'work' ), true );
 		echo '<tr data-id="' . (int) $id . '"><td data-l="Name"><b><a href="' . esc_url( get_edit_post_link( $id ) ) . '">' . esc_html( get_the_title( $id ) ) . '</a></b>' . ( 'yes' === $v( 'consent' ) ? ' <span title="May get newsletters">✉✓</span>' : '' ) . ( $hn > 1 ? ' <small>' . $hn . ' requests</small>' : '' ) . ( $v( 'bought' ) ? '<br><small>' . esc_html( $v( 'bought' ) ) . ( $v( 'amount' ) ? ' · ' . esc_html( $v( 'amount' ) ) : '' ) . '</small>' : '' ) . ( $show ? '<br>' . $show : '' ) . '</td>';
@@ -253,7 +253,7 @@ add_action( 'wp_ajax_ss_crm_show', function () {
 	if ( ! ss_crm_admin() || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_n'] ?? '' ) ), 'ss_crm_ajax' ) ) wp_send_json_error( null, 403 );
 	$set = absint( $_POST['set'] ?? 0 ); if ( 'ss_set' !== get_post_type( $set ) ) wp_send_json_error( null, 400 );
 	$ok = (bool) get_post_meta( $set, '_ss_mgr_ok', true ); $on = $ok && ! empty( $_POST['on'] );
-	update_post_meta( $set, '_ss_mgr_show', $on ? '1' : '' );
+	update_post_meta( $set, '_ss_mgr_show', $on ? '1' : 'hide' );
 	$c = get_posts( array( 'post_type' => 'ss_contact', 'post_status' => 'any', 'numberposts' => 1, 'fields' => 'ids', 'meta_key' => '_crm_set', 'meta_value' => $set, 'suppress_filters' => true ) );
 	if ( $c ) ss_crm_log( (int) $c[0], 'showcase: ' . ( $on ? 'on' : 'off' ) );
 	wp_send_json_success( array( 'on' => $on ) );

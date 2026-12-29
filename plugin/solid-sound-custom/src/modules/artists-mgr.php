@@ -3,8 +3,8 @@
  * (16.12.2026 owner via «Задачи»: «создадим страницу на сайте для таких менеджеров, я им просто эту страницу буду скидывать,
  * распределено по жанрам») A closed showcase of Get heard artists for club / festival managers and bookers.
  *  - /artists-for-managers/ (+ /en/…): noindex (meta + header), not in menus or sitemaps, never page-cached.
- *  - Only submissions where the artist ticked «show my set to partner managers» (_ss_mgr_ok) AND the owner ticked
- *    «Show on managers page» (_ss_mgr_show) in WP admin → Set submissions.
+ *  - 29.12 owner: «никаких галочек и отметок — артист должен автоматом попадать». Every submission where the artist ticked
+ *    «show my set to partner managers» (_ss_mgr_ok) and left a set link is shown automatically; _ss_mgr_show = 'hide' hides one (rare).
  *  - Card: name, photo (featured image), genre, BPM, country, 2–3 lines, set player. The player loads only when a person
  *    presses ▶ (SoundCloud / YouTube / Mixcloud embed, else the link opens in a new tab). Genre filter: JS on the page.
  *  - No artist contacts (owner: «контакты артистов через меня»): «Request this artist» → name, contact, message →
@@ -28,7 +28,7 @@ add_action( 'add_meta_boxes_ss_set', function () {
 		$v = function ( $k ) use ( $post ) { return (string) get_post_meta( $post->ID, $k, true ); };
 		wp_nonce_field( 'ss_mgr_box', 'ss_mgr_nonce' );
 		echo '<p>' . ( $ok ? '✅ The artist agreed to be shown to managers.' : '⛔ The artist did not agree — this submission cannot be shown.' ) . '</p>';
-		echo '<p><label><input type="checkbox" name="ss_mgr_show" value="1"' . checked( $v( '_ss_mgr_show' ), '1', false ) . disabled( ! $ok, true, false ) . '> <b>Show on managers page</b></label></p>';
+		echo '<p><label><input type="checkbox" name="ss_mgr_show" value="1"' . checked( 'hide' !== $v( '_ss_mgr_show' ), true, false ) . disabled( ! $ok, true, false ) . '> <b>Show on managers page</b></label></p>';
 		echo '<p><label>BPM<br><input type="number" name="ss_mgr_bpm" min="60" max="200" value="' . esc_attr( $v( '_ss_bpm' ) ) . '" style="width:90px"></label></p>';
 		echo '<p><label>Country<br><input type="text" name="ss_mgr_country" maxlength="60" value="' . esc_attr( $v( '_ss_country' ) ?: $v( '_ss_city' ) ) . '" style="width:100%"></label></p>';
 		echo '<p><label>About (2–3 lines, English)<br><textarea name="ss_mgr_about" rows="3" maxlength="300" style="width:100%">' . esc_textarea( $v( '_ss_about' ) ) . '</textarea></label></p>';
@@ -40,7 +40,7 @@ add_action( 'add_meta_boxes_ss_set', function () {
 add_action( 'save_post_ss_set', function ( $id ) {
 	if ( ! isset( $_POST['ss_mgr_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['ss_mgr_nonce'] ), 'ss_mgr_box' ) || ! current_user_can( 'edit_post', $id ) ) return;
 	$ok = (bool) get_post_meta( $id, '_ss_mgr_ok', true );
-	update_post_meta( $id, '_ss_mgr_show', $ok && ! empty( $_POST['ss_mgr_show'] ) ? '1' : '' );
+	update_post_meta( $id, '_ss_mgr_show', ! empty( $_POST['ss_mgr_show'] ) ? '1' : 'hide' );
 	$bpm = (int) ( $_POST['ss_mgr_bpm'] ?? 0 );
 	update_post_meta( $id, '_ss_bpm', $bpm >= 60 && $bpm <= 200 ? (string) $bpm : '' );
 	update_post_meta( $id, '_ss_country', mb_substr( sanitize_text_field( wp_unslash( $_POST['ss_mgr_country'] ?? '' ) ), 0, 60 ) );
@@ -49,14 +49,15 @@ add_action( 'save_post_ss_set', function ( $id ) {
 add_filter( 'manage_ss_set_posts_columns', function ( $c ) { $c['ss_mgr'] = 'Managers'; return $c; }, 20 );
 add_action( 'manage_ss_set_posts_custom_column', function ( $col, $id ) {
 	if ( 'ss_mgr' !== $col ) return;
-	echo get_post_meta( $id, '_ss_mgr_show', true ) ? '✅ shown' : ( get_post_meta( $id, '_ss_mgr_ok', true ) ? 'agreed' : '—' );
+	echo ss_mgr_shown( $id ) ? '✅ shown' : ( get_post_meta( $id, '_ss_mgr_ok', true ) ? 'agreed' : '—' );
 	$n = count( array_filter( (array) get_post_meta( $id, '_ss_mgr_reqs', true ) ) ); if ( $n ) echo ' · ' . (int) $n . ' req.';
 }, 10, 2 );
 
 /* ---------- the artists to show ---------- */
+function ss_mgr_shown( $id ) { return get_post_meta( $id, '_ss_mgr_ok', true ) && 'hide' !== get_post_meta( $id, '_ss_mgr_show', true ) && '' !== (string) get_post_meta( $id, '_ss_link', true ); }
 function ss_mgr_artists() {
 	$q = get_posts( array( 'post_type' => 'ss_set', 'post_status' => array( 'private', 'publish' ), 'numberposts' => 60, 'orderby' => 'date', 'order' => 'DESC',
-		'meta_query' => array( array( 'key' => '_ss_mgr_show', 'value' => '1' ), array( 'key' => '_ss_mgr_ok', 'value' => '1' ) ) ) );
+		'meta_query' => array( array( 'key' => '_ss_mgr_ok', 'value' => '1' ), array( 'relation' => 'OR', array( 'key' => '_ss_mgr_show', 'compare' => 'NOT EXISTS' ), array( 'key' => '_ss_mgr_show', 'value' => 'hide', 'compare' => '!=' ) ), array( 'key' => '_ss_link', 'value' => '', 'compare' => '!=' ) ) ) );
 	$out = array();
 	foreach ( $q as $p ) {
 		$m = function ( $k ) use ( $p ) { return (string) get_post_meta( $p->ID, $k, true ); };
@@ -88,7 +89,7 @@ function ss_mgr_req() {
 	$rk = 'ss_mgr_rl_' . md5( $ip );
 	if ( (int) get_transient( $rk ) >= 6 ) $go( 'err' );
 	$p = get_post( $aid );
-	if ( ! $p || 'ss_set' !== $p->post_type || ! get_post_meta( $aid, '_ss_mgr_show', true ) || ! get_post_meta( $aid, '_ss_mgr_ok', true ) ) $go( 'err' );
+	if ( ! $p || 'ss_set' !== $p->post_type || ! ss_mgr_shown( $aid ) ) $go( 'err' );
 	$name    = mb_substr( sanitize_text_field( wp_unslash( $_POST['name'] ?? '' ) ), 0, 80 );
 	$contact = mb_substr( sanitize_text_field( wp_unslash( $_POST['contact'] ?? '' ) ), 0, 120 );
 	$msg     = mb_substr( sanitize_textarea_field( wp_unslash( $_POST['msg'] ?? '' ) ), 0, 1000 );

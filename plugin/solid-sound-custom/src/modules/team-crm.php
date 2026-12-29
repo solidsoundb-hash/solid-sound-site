@@ -160,7 +160,7 @@ echo '<nav class="go">'; foreach ( $go as $x ) echo '<a href="' . esc_url( $x[1]
 		if ( is_email( $v( 'email' ) ) ) $lk[] = '<a href="mailto:' . esc_attr( $v( 'email' ) ) . '" title="' . esc_attr( $v( 'email' ) ) . '">' . ss_tcrm_ico( 'mail' ) . 'E-mail</a>';
 		$h = get_post_meta( $id, '_crm_hist', true ); $hn = is_array( $h ) ? count( $h ) : 0;
 		$set = (int) get_post_meta( $id, '_crm_set', true ); $show = '';
-		if ( 'dj' === $type && $set ) { $ok = (bool) get_post_meta( $set, '_ss_mgr_ok', true ); $on = (bool) get_post_meta( $set, '_ss_mgr_show', true ); $rq = array_filter( (array) get_post_meta( $set, '_ss_mgr_reqs', true ) );
+		if ( 'dj' === $type && $set ) { $ok = (bool) get_post_meta( $set, '_ss_mgr_ok', true ); $on = $ok && 'hide' !== get_post_meta( $set, '_ss_mgr_show', true ); $rq = array_filter( (array) get_post_meta( $set, '_ss_mgr_reqs', true ) );
 			$show = '<label class="sh" title="' . ( $ok ? 'Показать на /artists-for-managers/' : 'Артист не согласился на показ' ) . '"><input type="checkbox" data-set="' . $set . '"' . checked( $on, true, false ) . disabled( ! $ok, true, false ) . '> На витрине для менеджеров</label>' . ( $rq ? '<span class="mgr">' . count( $rq ) . ' запросов менеджеров</span>' : '' ); }
 		$late = $v( 'reply_by' ) && $v( 'reply_by' ) < $today && in_array( $st, array( 'new', 'work' ), true );
 		$days = $late ? (int) floor( ( strtotime( $today ) - strtotime( $v( 'reply_by' ) ) ) / DAY_IN_SECONDS ) : 0;
