@@ -21,7 +21,7 @@ add_action( 'init', function () {
 	nocache_headers(); header( 'X-Robots-Tag: noindex, nofollow', true );
 	if ( get_option( 'ss_crm_off' ) || get_option( 'ss_team_crm_off' ) || ! function_exists( 'ss_crm_admin' ) || ! ss_crm_admin() ) {
 		/* 29.12 owner hit «Page not found» on his phone (not signed in there): guests go to the login and come back here; signed-in non-admins still get the usual 404 */
-		if ( ! is_user_logged_in() && ! get_option( 'ss_crm_off' ) && ! get_option( 'ss_team_crm_off' ) ) { wp_safe_redirect( wp_login_url( home_url( '/team/crm/' ) ) ); exit; }
+		if ( ! is_user_logged_in() && ! get_option( 'ss_crm_off' ) && ! get_option( 'ss_team_crm_off' ) ) { wp_safe_redirect( home_url( '/en/my-account/?ss_next=crm' ) ); exit; }
 		/* not an admin: let WordPress answer with its usual 404 for an unknown address */
 		add_filter( 'redirect_canonical', '__return_false' );
 		return;
@@ -179,3 +179,22 @@ document.addEventListener('change',function(e){var s=e.target;if(!s.matches('.sh
 </body></html>
 <?php
 }
+
+/* 29.12 owner: «допили форму входа, чтобы понятно было». Guests opening /team/crm/ land on our normal sign-in (/en/my-account/?ss_next=crm):
+ * a clear line on top, and after signing in an admin goes straight to the CRM. Others sign in as usual. */
+function ss_tcrm_next() { return isset( $_GET['ss_next'] ) && 'crm' === $_GET['ss_next']; }
+add_filter( 'woocommerce_login_redirect', function ( $to, $user ) {
+	if ( ss_tcrm_next() && $user && user_can( $user, 'manage_options' ) ) return home_url( '/team/crm/' );
+	return $to;
+}, 99, 2 );
+add_action( 'template_redirect', function () {
+	if ( ! ss_tcrm_next() || ! function_exists( 'is_account_page' ) || ! is_account_page() ) return;
+	if ( ! defined( 'DONOTCACHEPAGE' ) ) define( 'DONOTCACHEPAGE', true );
+	if ( is_user_logged_in() && current_user_can( 'manage_options' ) ) { wp_safe_redirect( home_url( '/team/crm/' ) ); exit; }
+} );
+add_action( 'woocommerce_before_customer_login_form', function () {
+	if ( ! ss_tcrm_next() ) return;
+	echo '<div style="display:flex;align-items:center;gap:12px;margin:0 0 18px;padding:14px 16px;border-radius:14px;background:rgba(245,158,11,.10);border:1px solid rgba(245,158,11,.45);color:inherit">'
+		. '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
+		. '<div><b style="display:block;font-size:16px">Solid CRM — team only</b><span style="opacity:.8;font-size:14px">Sign in with your admin account below. The CRM opens right after.</span></div></div>';
+} );
