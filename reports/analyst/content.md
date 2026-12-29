@@ -1,4 +1,4 @@
-# Контент конкурентов и авторов ниши — 2026-12-23 03:52 UTC (run)
+# Контент конкурентов и авторов ниши — 2026-12-29 00:37 UTC (run)
 
 Публичные блоги (последние статьи) и YouTube (лента канала: просмотры и лайки — публичные). Тема = боль из pain-watch. Без имён людей.
 
@@ -95,24 +95,24 @@
 
 ## Sample Tools by Cr2
 
-- Блог: ❌ нет WordPress-блога (400)
+- Блог: ❌ нет WordPress-блога (404)
 
 - YouTube: ❌ ждёт ключ YOUTUBE_KEY (бесплатный, YouTube Data API; robots.txt YouTube закрывает ленты)
 
 ## Attack Magazine (автор ниши)
 
-- Блог: статей много, разобрал 8: медиана 1003 слов, картинок 17, с аудио 1, с видео 4.
+- Блог: статей много, разобрал 8: медиана 816 слов, картинок 15, с аудио 1, с видео 3.
 
 | Дата | Статья | Формат | Тема (боль) | Слов | Подзаг. | Карт. | Аудио | Видео |
 |---|---|---|---|---|---|---|---|---|
+| 2026-12-28 | [Erica Synths Razornator Competition Winners Announced](https://www.attackmagazine.com/news/erica-synths-razornator-compeition-winners-announced/) | новости/релиз/реклама | Саунд-дизайн: как сделать этот звук, синт, пресет | 491 | 4 | 16 | 0 | 0 |
+| 2026-12-26 | [Mostra Barcelona 2027 Full Line-Up Confirmed](https://www.attackmagazine.com/news/mostra-barcelona-2027-full-line-up-confirmed/) | другое | — | 788 | 6 | 15 | 0 | 0 |
+| 2026-12-23 | [spktra: “I Like Picking Apart The Things I Love”](https://www.attackmagazine.com/features/introducing/spktra-i-like-picking-apart-the-things-i-love/) | другое | — | 1028 | 17 | 14 | 0 | 1 |
 | 2026-12-17 | [u-he Tyrell Pro Enters Public Beta](https://www.attackmagazine.com/news/u-he-tyrell-pro-enters-public-beta/) | другое | — | 733 | 5 | 14 | 0 | 1 |
 | 2026-12-17 | [The Best Gear Of 2026](https://www.attackmagazine.com/reviews/the-best/the-best-gear-of-2026/) | подборка / обзор | — | 2239 | 12 | 24 | 0 | 0 |
 | 2026-12-16 | [Anabel Arroyo Announces 2027 Tour Dates Across Europe & Asia](https://www.attackmagazine.com/news/anabel-arroyo-announces-2027-tour-dates-across-europe-asia/) | новости/релиз/реклама | — | 630 | 2 | 14 | 0 | 1 |
 | 2026-12-15 | [Bassline-Ready House Organ Using Diva](https://www.attackmagazine.com/technique/synth-secrets/bassline-ready-house-organ-using-diva/) | другое | — | 1003 | 2 | 20 | 6 | 0 |
 | 2026-12-12 | [Jeff Mills, LEFTFIELD & Egyptian Lover Lead Bloc’s Return](https://www.attackmagazine.com/news/jeff-mills-leftfield-egyptian-lover-lead-blocs-return/) | другое | — | 816 | 6 | 15 | 0 | 0 |
-| 2026-12-09 | [Win An Erica Synths Razornator](https://www.attackmagazine.com/features/quizzes/win-an-erica-synths-razornator/) | другое | Саунд-дизайн: как сделать этот звук, синт, пресет | 1252 | 2 | 17 | 0 | 0 |
-| 2026-12-09 | [Ollie BC – “I Organise My Music By Different Feelings And Vibes”](https://www.attackmagazine.com/features/qa/ollie-bc/) | другое | — | 1187 | 32 | 17 | 0 | 1 |
-| 2026-12-08 | [Algoriddim’s djay Pro 6 Maps Song Structure On-Device](https://www.attackmagazine.com/news/algoriddims-djay-pro-6-maps-song-structure-on-device/) | другое | Аранжировка: структура, брейк, дроп, переходы | 909 | 6 | 16 | 0 | 1 |
 
 - YouTube: ❌ ждёт ключ YOUTUBE_KEY (бесплатный, YouTube Data API; robots.txt YouTube закрывает ленты)
 
@@ -145,15 +145,15 @@
 | Формат | Статей | Медиана слов |
 |---|---|---|
 | гайд / how-to | 16 | 2114 |
-| другое | 15 | 1003 |
+| другое | 14 | 1003 |
 | «N ошибок / советов» | 8 | 807 |
-| новости/релиз/реклама | 6 | 470 |
+| новости/релиз/реклама | 7 | 470 |
 | подборка / обзор | 4 | 2055 |
 | интервью / артист | 3 | 613 |
 | разбор трека / «как у X» | 2 | 1950 |
 | боль → решение («Stuck in…? Stop…») | 2 | 727 |
 
-**Темы (боли), о которых уже пишут и снимают:** Саунд-дизайн: как сделать этот звук, синт, пресет 10 · Ableton и DAW: роутинг, CPU, рабочий процесс 7 · Аранжировка: структура, брейк, дроп, переходы 3 · Права на сэмплы, royalty-free, лицензия 2 · Барабаны и грув: хэты, перкуссия, свинг 2 · Кик и бас мешают друг другу, сайдчейн 1 · Мастеринг сам / цепочка мастеринга 1 · Грязный низ, саб, бас гудит 1 · Мелодия и гармония: аккорды, тональность 1 · Пространство: ревер, ширина, стерео, фаза 1
+**Темы (боли), о которых уже пишут и снимают:** Саунд-дизайн: как сделать этот звук, синт, пресет 10 · Ableton и DAW: роутинг, CPU, рабочий процесс 7 · Права на сэмплы, royalty-free, лицензия 2 · Барабаны и грув: хэты, перкуссия, свинг 2 · Аранжировка: структура, брейк, дроп, переходы 2 · Кик и бас мешают друг другу, сайдчейн 1 · Мастеринг сам / цепочка мастеринга 1 · Грязный низ, саб, бас гудит 1 · Мелодия и гармония: аккорды, тональность 1 · Пространство: ревер, ширина, стерео, фаза 1
 
 _Сравнить с `reports/analyst/pains.md`: боль есть у клиентов, а контента по ней мало — это наша тема._
 

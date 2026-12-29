@@ -1,0 +1,86 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Solid CRM — mockup</title>
+<style>
+:root{--bg:#0b0b0b;--card:#141414;--line:#262626;--tx:#F4EFE8;--mut:#a8a29b;--acc:#E09900;--cta:#F59E0B;--blue:#3b82f6;--vio:#8b5cf6;--grn:#22c55e;--red:#ef4444}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 Jura,Roboto,sans-serif}a{color:inherit;text-decoration:none}
+.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:rgba(11,11,11,.94);border-bottom:1px solid var(--line);padding:12px 20px}
+.top-in{max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+h1{font:700 20px/1 Sora,sans-serif;margin:0;letter-spacing:-.3px}h1 b{color:var(--acc)}
+.top form{margin-left:auto;display:flex;gap:6px;flex:1 1 260px;max-width:440px}
+.top input,.top select{background:#0f0f0f;border:1px solid #333;border-radius:10px;color:var(--tx);padding:9px 12px;font:14px Jura,sans-serif;min-width:0}.top input{flex:1}
+.adm{color:var(--mut);font-size:12.5px}
+.wrap{max-width:1280px;margin:0 auto;padding:16px 20px 60px}
+/* NEW: counter tiles («плашки-счётчики») — tap = filter */
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 14px}
+.k{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);position:relative}
+.k .ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;flex:none}.k .ic .i{width:20px;height:20px}
+.k b{display:block;font:700 26px/1 Sora,sans-serif}.k small{color:var(--mut);font-size:12.5px}
+.k.blue .ic{background:rgba(59,130,246,.15);color:#93c5fd}.k.amb .ic{background:rgba(245,158,11,.15);color:var(--cta)}
+.k.red{border-color:rgba(239,68,68,.45);background:linear-gradient(180deg,rgba(239,68,68,.10),var(--card))}.k.red .ic{background:rgba(239,68,68,.18);color:#fca5a5}.k.red b{color:#fca5a5}
+.k.grn .ic{background:rgba(34,197,94,.15);color:#86efac}
+.k .d{position:absolute;top:10px;right:12px;font-size:11.5px;color:#86efac}
+/* tabs with count badges */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;scrollbar-width:none}
+.tabs a{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 8px 7px 14px;font-size:13.5px;color:var(--mut);display:flex;gap:8px;align-items:center}
+.tabs a em{font:700 12px/1 Sora,sans-serif;font-style:normal;min-width:22px;height:22px;padding:0 7px;border-radius:999px;display:grid;place-items:center;background:#262626;color:var(--tx)}
+.tabs a em.hot{background:var(--blue);color:#fff}
+.tabs a.on{border-color:var(--acc);color:var(--tx);background:#1d1606}.tabs a.on em{background:var(--cta);color:#000}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
+.c{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.c[data-s=replied]{border-left-color:var(--cta)}.c[data-s=work]{border-left-color:var(--vio)}.c[data-s=done]{border-left-color:var(--grn);opacity:.8}
+.c.late{border-color:rgba(239,68,68,.5);border-left-color:var(--red)}
+.hd{display:flex;gap:10px;align-items:center}.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:700 17px Sora,sans-serif;color:#000;flex:none}
+.nm{min-width:0;flex:1}.nm b{display:block;font:600 15.5px/1.25 Sora,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nm small{color:var(--mut);font-size:12px}
+.tp{font-size:11.5px;border-radius:999px;padding:3px 9px;white-space:nowrap;background:#1f1f1f;color:#d6d3d1}
+.badge{font:600 11.5px Jura,sans-serif;border-radius:6px;padding:3px 7px;white-space:nowrap}
+.badge.late{background:rgba(239,68,68,.16);color:#fca5a5}.badge.new{background:rgba(59,130,246,.18);color:#93c5fd}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--mut);font-size:13px}.meta span{display:flex;gap:5px;align-items:center}
+.lf{font-size:13.5px;color:#d6d3d1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lk{display:flex;flex-wrap:wrap;gap:6px}.lk a{display:flex;gap:6px;align-items:center;border:1px solid #333;border-radius:9px;padding:6px 10px;font-size:13px;min-height:34px}
+.lk a.pl{background:var(--cta);border-color:var(--cta);color:#000;font-weight:600}
+/* next step = the main action, highlighted */
+.nx{display:flex;gap:8px;align-items:flex-start;padding:9px 11px;border-radius:10px;background:#1d1606;border:1px solid rgba(224,153,0,.35);font-size:13.5px;color:#fde68a}.nx .i{color:var(--cta);margin-top:2px}
+.nx small{display:block;color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
+/* status = one segmented control */
+.st{display:flex;border:1px solid #333;border-radius:10px;overflow:hidden}
+.st button{flex:1;font:600 12.5px Jura,sans-serif;border:0;border-right:1px solid #2a2a2a;background:#0f0f0f;color:var(--mut);padding:8px 4px;min-height:36px;cursor:pointer;white-space:nowrap}.st button:last-child{border-right:0}
+.st button.on[data-s=new]{background:#1e3a8a;color:#fff}.st button.on[data-s=replied]{background:#3b2a05;color:#fde68a}.st button.on[data-s=work]{background:#4c1d95;color:#fff}.st button.on[data-s=done]{background:#14532d;color:#fff}.st button.on[data-s=na]{background:#262626;color:#d4d4d4}
+.ft{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;color:var(--mut)}.ft span{display:flex;gap:5px;align-items:center}.ft .r{color:#fca5a5;font-weight:600}.ft a{display:flex;gap:5px;align-items:center}
+@media(max-width:600px){.top{padding:10px 12px}.top form{order:3;max-width:none;flex-basis:100%}.adm{margin-left:auto}.wrap{padding:12px 12px 40px}
+ .kpi{grid-template-columns:1fr 1fr;gap:8px}.k{padding:10px;gap:10px}.k .ic{width:32px;height:32px}.k b{font-size:22px}.k .d{display:none}
+ .grid{grid-template-columns:1fr;gap:10px}.st button{font-size:12px;padding:8px 2px}h1{font-size:18px}}
+@media(max-width:380px){.st button[data-s=na]{display:none}}
+</style></head><body>
+<header class="top"><div class="top-in"><h1>Solid <b>CRM</b></h1><a class="adm" href="#">Admin table →</a>
+<form><input type="search" placeholder="Search name, e-mail, link…"><select><option>All statuses</option></select></form></div></header>
+<main class="wrap">
+<section class="kpi">
+<a class="k blue" href="#"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span><b>3</b><small>New · 24 h</small></span></a>
+<a class="k amb" href="#"><span class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>7</b><small>Waiting for reply</small></span></a>
+<a class="k red" href="#"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17.5v.5"/></svg></span><span><b>2</b><small>Overdue</small></span></a>
+<a class="k grn" href="#"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span><b>11</b><small>Done · 7 days</small></span><span class="d">+4</span></a>
+</section>
+<nav class="tabs"><a class="on" href="#">All<em>24</em></a><a href="#">DJ sets<em class="hot">5</em></a><a href="#">Free feedback<em>6</em></a><a href="#">Demos<em>3</em></a><a href="#">Custom orders<em>2</em></a><a href="#">Clients<em>4</em></a><a href="#">Labels<em>2</em></a><a href="#">Venues<em>2</em></a></nav>
+<div class="grid">
+<article class="c late" data-s="new"><div class="hd"><span class="av" style="background:#60a5fa">M</span><div class="nm"><b>Marco V.</b><small>26 Dec · Get heard · 2 requests</small></div><span class="badge late">Overdue 1 d</span></div>
+<div class="meta"><span><svg class="i" viewBox="0 0 24 24"><path d="M4 20V10M9 20V4M14 20v-8M19 20V7"/></svg>Melodic techno</span><span><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Milan</span></div>
+<div class="lf">Looking for club dates in Italy, 2-hour set recorded live last week.</div>
+<div class="lk"><a class="pl" href="#"><svg class="i" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></svg>Listen</a><a href="#"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>Instagram</a><a href="#"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>E-mail</a></div>
+<div class="nx"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span><small>Next step</small>Reply with template Г + offer set mastering</span></div>
+<div class="st"><button class="on" data-s="new">New</button><button data-s="replied">Replied</button><button data-s="work">In work</button><button data-s="done">Done</button><button data-s="na">N/A</button></div>
+<div class="ft"><span class="r"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Reply by 27 Dec</span><a href="#"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Edit</a></div></article>
+<article class="c" data-s="replied"><div class="hd"><span class="av" style="background:#a78bfa">A</span><div class="nm"><b>Anna K.</b><small>27 Dec · Free feedback</small></div><span class="tp">Feedback</span></div>
+<div class="meta"><span><svg class="i" viewBox="0 0 24 24"><path d="M4 20V10M9 20V4M14 20v-8M19 20V7"/></svg>Deep house</span></div>
+<div class="lf">Mix sounds muddy on small speakers, wants a second opinion before release.</div>
+<div class="lk"><a class="pl" href="#"><svg class="i" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></svg>Listen</a><a href="#"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>E-mail</a></div>
+<div class="nx"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span><small>Next step</small>Follow up in 5 days with the offer</span></div>
+<div class="st"><button data-s="new">New</button><button class="on" data-s="replied">Replied</button><button data-s="work">In work</button><button data-s="done">Done</button><button data-s="na">N/A</button></div>
+<div class="ft"><span><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Reply by 2 Jan</span><a href="#"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Edit</a></div></article>
+<article class="c" data-s="work"><div class="hd"><span class="av" style="background:#34d399">L</span><div class="nm"><b>Low Frequency Records</b><small>20 Dec · Label</small></div><span class="badge new">Hot</span></div>
+<div class="lf">Asked for the demo pack of melodic techno templates for their artists.</div>
+<div class="nx"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span><small>Next step</small>Send the demo pack</span></div>
+<div class="st"><button data-s="new">New</button><button data-s="replied">Replied</button><button class="on" data-s="work">In work</button><button data-s="done">Done</button><button data-s="na">N/A</button></div>
+<div class="ft"><span><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Reply by 4 Jan</span><a href="#"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Edit</a></div></article>
+</div></main></body></html>

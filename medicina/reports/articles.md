@@ -215,7 +215,7 @@
 
 ## Сужение кишки: стент, стома, операция — 260
 
-- **рекомендации** · 2024-11-19 · [Danish guidelines for treating acute colonic obstruction caused by colorectal cancer-a review.](https://europepmc.org/article/MED/39628919) — Frontiers in surgery, цитат: 5
+- **рекомендации** · 2024-11-19 · [Danish guidelines for treating acute colonic obstruction caused by colorectal cancer-a review.](https://europepmc.org/article/MED/39628919) — Frontiers in surgery, цитат: 6
 - **фаза 3** · 2025-09-01 · [Covered versus uncovered endoluminal stenting in the acute management of obstructing colorectal cancer in the palliative setting: randomized clinical trial (CReST2).](https://europepmc.org/article/MED/40966674) — The British journal of surgery, цитат: 2
   > There appears to be greater prolonged stent patency and less stent failure with uncovered stents. QoL is unaffected by stent design. Registration number ISRCTN54834267.
 - **фаза 3** · 2026-09-23 · [Three-Year Follow-up of the Randomized Trial Comparing Open Versus Laparoscopic Surgery for Primary Tumor Resection in Patients With Noncurable Stage IV Colon Cancer (JCOG1107).](https://europepmc.org/article/MED/42461618) — Diseases of the colon and rectum, цитат: 0

@@ -38,7 +38,7 @@
   },
   "/en/templates/": {
    "st": 200,
-   "title": "Ableton Live Templates – Royalty-Free | Solid Sound",
+   "title": "Dark Techno & Techno Ableton Templates | Solid Sound",
    "desc": "Royalty-free techno and dark techno Ableton Live templates: full projects, no external plugins, Live 10/11. Learn, remix and release your own track.",
    "canon": "/en/templates/",
    "ld": [
@@ -51,8 +51,8 @@
   },
   "/en/presets/": {
    "st": 200,
-   "title": "Serum Presets & Sound Packs | Solid Sound",
-   "desc": "Serum presets for melodic techno and more. Ready-to-use sounds by Solid Sound – instant download, royalty-free.",
+   "title": "Melodic Techno Serum Presets | Solid Sound",
+   "desc": "Melodic techno Serum presets: emotional leads, melodic layers and hooks, ready to use and fully editable. Instant download, royalty-free in your own music.",
    "canon": "/en/presets/",
    "ld": [
     "BreadcrumbList",
@@ -63,14 +63,15 @@
   },
   "/en/music/": {
    "st": 200,
-   "title": "Royalty-Free Music for Video & Business | Solid Sound",
-   "desc": "Royalty-free music for videos, documentaries and business projects. Cinematic piano and more – instant download with a clear license.",
+   "title": "Calm, Cinematic & Uplifting Music for Video | Solid Sound",
+   "desc": "Royalty-free music for videos, podcasts and business: calm, peaceful cinematic piano and upbeat, joyful tracks. Instant download with a clear license.",
    "canon": "/en/music/",
    "ld": [
     "BreadcrumbList",
-    "ItemList"
+    "ItemList",
+    "FAQPage"
    ],
-   "faq": 0,
+   "faq": 3,
    "noindex": false
   },
   "/en/services-prices/": {
@@ -248,6 +249,6 @@
   }
  },
  "site": {
-  "sitemap": 103
+  "sitemap": 111
  }
 }

@@ -36,3 +36,27 @@
 > Ссылка: `https://solid-sound.net/en/free/?utm_source=instagram&utm_medium=reel&utm_campaign=new-year-gift` (TikTok: `utm_source=tiktok&utm_medium=reel`; Reddit: `utm_source=reddit&utm_medium=comment&utm_campaign=<сабреддит>`)`
 
 _Ссылки в письме — без ручных меток: их ставят сами mail-utm / brevo-utm (`docs/marketing/utm-links.md`, 28.12)._
+
+## Запасной вариант (28.12): ZIP Kratos не пришёл — запуск со Starter Pack
+Срок уже идёт (26.12–6.01), а мини-проекта Kratos нет (нужен ПК владельца). Чтобы не терять праздники: **запускаем подарок сразу с текущим Starter Pack** (он уже на `/en/free/`: шаблон + пресеты + купон на разбор), Kratos добавим, когда будет. Меняется только текст — файл и форма те же.
+
+**Блок на /en/free/ (над формой), EN:**
+> **🎁 New Year gift: a free Ableton techno project**
+> A full techno template built with stock Ableton devices (Live 10+), Serum presets and a free mix-feedback coupon. Drop your email and it's yours. Free until January 6.
+
+**Кнопка:** `Get the free project`
+
+**Письмо (тема / прехедер):** `Your New Year techno project is here 🎁` / `A full Ableton project, Serum presets and a free mix check.`
+> Hey there,
+> Here's your free New Year starter: [Download →](https://solid-sound.net/en/free/)
+> Try this first: solo the kick and the rumble return — that's where most of the weight comes from.
+> Want honest notes on your own track? The first feedback is free: [Get free feedback →](https://solid-sound.net/en/free-demo-feedback/)
+> Happy New Year,
+> The Solid Sound team
+> _You're getting this because you asked for the free project. [Unsubscribe]({{ unsubscribe }})_
+
+**Пост (публикует владелец):**
+> New Year gift 🎁 A free Ableton techno project — stock devices only (Live 10+), plus Serum presets. Free until Jan 6. Link in bio.
+> Ссылка: `https://solid-sound.net/en/free/?utm_source=instagram&utm_medium=reel&utm_campaign=new-year-gift` (TikTok: `utm_source=tiktok&utm_medium=reel`; форумы: `utm_source=forum&utm_medium=post&utm_campaign=<форум>`)
+
+Сверить перед выкладкой: что реально лежит в Starter Pack (шаблон, сколько пресетов, купон) — текст не должен обещать больше.
