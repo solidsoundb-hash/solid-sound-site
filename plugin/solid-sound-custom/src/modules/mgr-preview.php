@@ -56,14 +56,14 @@ function ss_mgrp_take_upload() {
 	if ( empty( $_FILES['audio']['name'] ) || ! empty( $_FILES['audio']['error'] ) ) return '';
 	$name = (string) $_FILES['audio']['name']; $ext = strtolower( pathinfo( $name, PATHINFO_EXTENSION ) );
 	if ( ! in_array( $ext, array( 'mp3', 'wav', 'aif', 'aiff', 'flac', 'm4a' ), true ) ) return '';
-	if ( (int) $_FILES['audio']['size'] < 100000 ) return ''; /* not a set */
+	if ( (int) $_FILES['audio']['size'] < 100000 || (int) $_FILES['audio']['size'] > ss_mgrp_max_mb() * 1048576 ) return ''; /* not a set / over the limit */
 	$fh = @fopen( $_FILES['audio']['tmp_name'], 'rb' ); $head = $fh ? (string) fread( $fh, 12 ) : ''; if ( $fh ) fclose( $fh );
 	if ( ! preg_match( '/^(ID3|\xFF[\xE0-\xFF]|RIFF|FORM|fLaC|....ftyp)/s', $head ) ) return ''; /* audio signatures only */
 	$file = bin2hex( random_bytes( 16 ) ) . '.' . $ext; $to = ss_mgrp_dir( 'src' ) . '/' . $file;
 	if ( ! @move_uploaded_file( $_FILES['audio']['tmp_name'], $to ) ) return '';
 	@chmod( $to, 0644 ); return $file;
 }
-function ss_mgrp_max_mb() { return max( 1, (int) floor( wp_max_upload_size() / 1048576 ) ); }
+function ss_mgrp_max_mb() { return max( 1, min( 150, (int) floor( wp_max_upload_size() / 1048576 ) ) ); } /* owner: «до ~150 МБ» */
 /* the showcase «about»: no links, @handles, e-mails, phone numbers or the artist's own name */
 function ss_mgrp_clean( $text, $name ) {
 	$t = preg_replace( array( '~https?://\S+~i', '~www\.\S+~i', '~\b\S+@\S+\.\w+\b~', '~@[\w.]+~u', '~\+?\d[\d\s().-]{7,}\d~', '~\b[\w-]+\.(com|net|org|io|fm|me|de|fr|ru|ua|co|uk|es|it)\b~i' ), ' ', (string) $text );
