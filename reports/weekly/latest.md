@@ -1,4 +1,4 @@
-# Еженедельный отчёт ботов — 2026-12-23
+# Еженедельный отчёт ботов — 2026-12-29
 
 Что делать: ⚠️ и 💡 — задачи; ⏸ — бот ждёт доступа (см. `docs/bots.md`). Скорость — `speed/latest.md`, баги — `qa/latest/report.md`.
 
@@ -17,8 +17,6 @@
 | [Kratos](https://solid-sound.net/product/kratos/) | нет категории |
 | [Protos](https://solid-sound.net/product/protos/) | нет категории |
 
-🆕 Новые товары за неделю: [Techno Christmas Synthwave](https://solid-sound.net/product/techno-christmas-synthwave/) — повод для письма подписчикам и поста в соцсетях.
-
 
 ## 🕵️ Конкуренты: что изменилось за неделю
 
@@ -29,24 +27,22 @@
   - товары без изменений
   - главная: акционные слова — sale, bundle, 40% off, 30% off, 50% off, cyber monday, free download
 - **Cymatics**: товаров 250, цены 1–497 (медиана 27), со скидкой 29
-  - 🆕 новые: [MAP - Music Accelerator Program - Payment Plan](https://cymatics.fm/products/map-music-accelerator-program-payment-plan) (197), [MAP - Music Accelerator Program](https://cymatics.fm/products/map-music-accelerator-program) (497), [2027 Hitmaker Collection - 30GB Version](https://cymatics.fm/products/2027-hitmaker-collection-30gb) (67), [2027 Hitmaker Collection - 10GB Version](https://cymatics.fm/products/2027-hitmaker-collection-10gb) (0), [PULSE (Pick One Plugin)](https://cymatics.fm/products/pulse-pick-one) (0), [CRT (Pick One Plugin)](https://cymatics.fm/products/crt-pick-one) (0), [VOXITY (Pick One Plugin)](https://cymatics.fm/products/voxity-pick-one) (0), [QUAKE (Pick One Plugin)](https://cymatics.fm/products/quake-pick-one) (0) и ещё 22
-  - убрали: 30
+  - товары без изменений
   - главная: акционные слова — free download, bundle
 - **Abletunes**
   - главная: акционные слова — holiday, sale
 - **Black Octopus Sound**
-  - главная: акционные слова — bundle, sale, christmas, holiday
+  - главная: акционные слова — sale, bundle
 - **Sample Tools by Cr2**
   - главная: акционные слова — free samples, sale, bundle, 70% off, 80% off, 50% off, 75% off, christmas
 - **WeMakeDanceMusic**
-  - главная: акционные слова — sale, xmas, 45% off, 50% off, bundle
+  - главная: акционные слова — sale, 50% off, bundle, 25% off · 🆕 появилось: 25% off
 
 _Для решения: если конкуренты массово снижают цены или запускают акцию — подумать о своей акции или бандле. Выжимка ИИ — когда будет ключ (tools/ai)._
 
 ## 📅 Акции и поводы на ближайшие 5 недель
 
-- **26.12** — Boxing Day / итоги года — распродажа остатков (через 3 дн.)
-- **01.01** — Новый год — подборки «старт года», скидка на бандлы (через 9 дн.)
+- **01.01** — Новый год — подборки «старт года», скидка на бандлы (через 3 дн.)
 
 Сейчас на сайте акция: «SALE».
 
@@ -63,8 +59,8 @@ _Для решения: если конкуренты массово снижа�
 | Amazon Pay for WooCommerce | 2.6.2 | 2.7.0 |
 | Brevo | 3.3.5 | 3.4.0 |
 | Category Order and Taxonomy Terms Order | 2.0 | 2.1 |
-| FileBird | 4.9.3 | 6.6.0 |
-| FluentSMTP | 2.4.1 | 2.5.0 |
+| FileBird | 4.9.3 | 6.6.1 |
+| FluentSMTP | 2.4.1 | 2.6.0 |
 | Google for WooCommerce | 3.9.6 | 3.14.0 |
 | Jetpack CRM | 6.8.5 | 6.8.8 |
 | Meta for WooCommerce | 3.7.8 | 3.7.10 |

@@ -41,6 +41,11 @@
     "p": 2,
     "cmp": 0
    },
+   "psytrance-template-astrix-style": {
+    "t": "Psytrance Template - Astrix Style",
+    "p": 20,
+    "cmp": 0
+   },
    "future-bass": {
     "t": "Future Bass",
     "p": 2,
@@ -49,11 +54,6 @@
    "pajane-inspired-ableton-template": {
     "t": "PAJANE inspired Ableton template",
     "p": 15,
-    "cmp": 0
-   },
-   "psytrance-template-astrix-style": {
-    "t": "Psytrance Template - Astrix Style",
-    "p": 20,
     "cmp": 0
    },
    "phonk-ableton-template-stems-midi": {
@@ -2837,10 +2837,8 @@
   "home": {
    "title": "Black Octopus Sound - Royalty free sample packs",
    "promo": [
-    "bundle",
     "sale",
-    "christmas",
-    "holiday"
+    "bundle"
    ]
   }
  },
@@ -2866,10 +2864,9 @@
    "title": "DAW Templates for Ableton, Logic, FL Studio &amp; Cubase",
    "promo": [
     "sale",
-    "xmas",
-    "45% off",
     "50% off",
-    "bundle"
+    "bundle",
+    "25% off"
    ]
   }
  }
