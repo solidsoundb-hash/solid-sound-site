@@ -1,5 +1,5 @@
 {
- "date": "2026-12-23",
+ "date": "2026-12-29",
  "sources": [
   {
    "name": "Scraps Audio",
@@ -668,7 +668,7 @@
    "name": "Sample Tools by Cr2",
    "kind": "shop",
    "blog": {
-    "error": "нет WordPress-блога (400)",
+    "error": "нет WordPress-блога (404)",
     "items": []
    },
    "youtube": {
@@ -682,6 +682,50 @@
    "blog": {
     "total": null,
     "items": [
+     {
+      "title": "Erica Synths Razornator Competition Winners Announced",
+      "url": "https://www.attackmagazine.com/news/erica-synths-razornator-compeition-winners-announced/",
+      "date": "2026-12-28",
+      "words": 491,
+      "h2": 4,
+      "img": 16,
+      "audio": 0,
+      "video": 0,
+      "lists": 1,
+      "src": "Attack Magazine",
+      "fmt": "новости/релиз/реклама",
+      "top": [
+       "synth"
+      ]
+     },
+     {
+      "title": "Mostra Barcelona 2027 Full Line-Up Confirmed",
+      "url": "https://www.attackmagazine.com/news/mostra-barcelona-2027-full-line-up-confirmed/",
+      "date": "2026-12-26",
+      "words": 788,
+      "h2": 6,
+      "img": 15,
+      "audio": 0,
+      "video": 0,
+      "lists": 3,
+      "src": "Attack Magazine",
+      "fmt": "другое",
+      "top": []
+     },
+     {
+      "title": "spktra: “I Like Picking Apart The Things I Love”",
+      "url": "https://www.attackmagazine.com/features/introducing/spktra-i-like-picking-apart-the-things-i-love/",
+      "date": "2026-12-23",
+      "words": 1028,
+      "h2": 17,
+      "img": 14,
+      "audio": 0,
+      "video": 1,
+      "lists": 0,
+      "src": "Attack Magazine",
+      "fmt": "другое",
+      "top": []
+     },
      {
       "title": "u-he Tyrell Pro Enters Public Beta",
       "url": "https://www.attackmagazine.com/news/u-he-tyrell-pro-enters-public-beta/",
@@ -751,52 +795,6 @@
       "src": "Attack Magazine",
       "fmt": "другое",
       "top": []
-     },
-     {
-      "title": "Win An Erica Synths Razornator",
-      "url": "https://www.attackmagazine.com/features/quizzes/win-an-erica-synths-razornator/",
-      "date": "2026-12-09",
-      "words": 1252,
-      "h2": 2,
-      "img": 17,
-      "audio": 0,
-      "video": 0,
-      "lists": 26,
-      "src": "Attack Magazine",
-      "fmt": "другое",
-      "top": [
-       "synth"
-      ]
-     },
-     {
-      "title": "Ollie BC – “I Organise My Music By Different Feelings And Vibes”",
-      "url": "https://www.attackmagazine.com/features/qa/ollie-bc/",
-      "date": "2026-12-09",
-      "words": 1187,
-      "h2": 32,
-      "img": 17,
-      "audio": 0,
-      "video": 1,
-      "lists": 0,
-      "src": "Attack Magazine",
-      "fmt": "другое",
-      "top": []
-     },
-     {
-      "title": "Algoriddim’s djay Pro 6 Maps Song Structure On-Device",
-      "url": "https://www.attackmagazine.com/news/algoriddims-djay-pro-6-maps-song-structure-on-device/",
-      "date": "2026-12-08",
-      "words": 909,
-      "h2": 6,
-      "img": 16,
-      "audio": 0,
-      "video": 1,
-      "lists": 3,
-      "src": "Attack Magazine",
-      "fmt": "другое",
-      "top": [
-       "arrange"
-      ]
      }
     ]
    },
