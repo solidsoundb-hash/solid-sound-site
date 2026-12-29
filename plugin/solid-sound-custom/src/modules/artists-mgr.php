@@ -10,6 +10,10 @@
  *  - No artist contacts (owner: «контакты артистов через меня»): «Request this artist» → name, contact, message →
  *    Telegram + e-mail to the owner, stored on the submission (_ss_mgr_reqs). ?m=<name> in the link the owner sends
  *    is kept with the request, so he sees which manager asked.
+ *  - 29.12 owner: «треки артистов в виде плеера без ссылок, чтобы нельзя было понять, кто артист». The card is anonymous:
+ *    «Artist #<submission id>», no name, photo, links or SoundCloud / YouTube / Mixcloud embeds; «about» is cleaned of links,
+ *    @handles, e-mails and the name (mgr-preview.php ss_mgrp_clean). Sound = our site player with a short tagged MP3 preview
+ *    made by the GitHub Action (mgr-preview.php); no preview yet → «Audio on request».
  * Off: option ss_mgr_off = 1 (the page is a normal 404).
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
@@ -54,16 +58,18 @@ add_action( 'manage_ss_set_posts_custom_column', function ( $col, $id ) {
 }, 10, 2 );
 
 /* ---------- the artists to show ---------- */
-function ss_mgr_shown( $id ) { return get_post_meta( $id, '_ss_mgr_ok', true ) && 'hide' !== get_post_meta( $id, '_ss_mgr_show', true ) && '' !== (string) get_post_meta( $id, '_ss_link', true ); }
+function ss_mgr_shown( $id ) { return get_post_meta( $id, '_ss_mgr_ok', true ) && 'hide' !== get_post_meta( $id, '_ss_mgr_show', true ) && ( '' !== (string) get_post_meta( $id, '_ss_link', true ) || '' !== (string) get_post_meta( $id, '_ss_file', true ) || '' !== (string) get_post_meta( $id, '_ss_dl', true ) ); }
 function ss_mgr_artists() {
 	$q = get_posts( array( 'post_type' => 'ss_set', 'post_status' => array( 'private', 'publish' ), 'numberposts' => 60, 'orderby' => 'date', 'order' => 'DESC',
-		'meta_query' => array( array( 'key' => '_ss_mgr_ok', 'value' => '1' ), array( 'relation' => 'OR', array( 'key' => '_ss_mgr_show', 'compare' => 'NOT EXISTS' ), array( 'key' => '_ss_mgr_show', 'value' => 'hide', 'compare' => '!=' ) ), array( 'key' => '_ss_link', 'value' => '', 'compare' => '!=' ) ) ) );
+		'meta_query' => array( array( 'key' => '_ss_mgr_ok', 'value' => '1' ), array( 'relation' => 'OR', array( 'key' => '_ss_mgr_show', 'compare' => 'NOT EXISTS' ), array( 'key' => '_ss_mgr_show', 'value' => 'hide', 'compare' => '!=' ) ), array( 'relation' => 'OR', array( 'key' => '_ss_link', 'value' => '', 'compare' => '!=' ), array( 'key' => '_ss_file', 'value' => '', 'compare' => '!=' ), array( 'key' => '_ss_dl', 'value' => '', 'compare' => '!=' ) ) ) ) );
 	$out = array();
 	foreach ( $q as $p ) {
 		$m = function ( $k ) use ( $p ) { return (string) get_post_meta( $p->ID, $k, true ); };
 		$about = $m( '_ss_about' ) ?: wp_trim_words( $p->post_content, 40, '…' );
-		$out[] = array( 'id' => $p->ID, 'name' => $p->post_title, 'genre' => $m( '_ss_genre' ), 'bpm' => $m( '_ss_bpm' ), 'country' => $m( '_ss_country' ) ?: $m( '_ss_city' ),
-			'about' => $about, 'link' => $m( '_ss_link' ), 'img' => get_the_post_thumbnail_url( $p->ID, 'medium' ) );
+		if ( function_exists( 'ss_mgrp_clean' ) ) $about = ss_mgrp_clean( $about, $p->post_title );
+		$geo = $m( '_ss_country' ) ?: $m( '_ss_city' ); $geo = trim( (string) preg_replace( '~^.*,\s*~', '', $geo ) ); /* country only — a small city can give the artist away */
+		$out[] = array( 'id' => $p->ID, 'name' => 'Artist #' . $p->ID, 'genre' => $m( '_ss_genre' ), 'bpm' => $m( '_ss_bpm' ), 'country' => $geo,
+			'about' => $about, 'prev' => function_exists( 'ss_mgrp_preview' ) ? ss_mgrp_preview( $p->ID ) : '' );
 	}
 	return $out;
 }
@@ -130,7 +136,7 @@ function ss_mgr_css() {
 		. '.ssmg .gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}'
 		. '.ssmg .ca{background:#131B2E;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}'
 		. '.ssmg .hd{display:flex;gap:12px;align-items:center}.ssmg .ph{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#0B1220;flex:none;display:flex;align-items:center;justify-content:center;font:700 24px "Exo 2",sans-serif;color:#F59E0B}'
-		. '.ssmg .nm{font:700 18px "Exo 2",sans-serif;color:#fff;margin:0}.ssmg .mt{font-size:13px;color:#94A3B8}'
+		. '.ssmg .nm{font:700 18px "Exo 2",sans-serif;color:#fff;margin:0;padding:0}.ssmg .pv{min-height:46px}.ssmg .pn{margin:-4px 0 0;font-size:12px;color:#64748B}.ssmg .na{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 12px;color:#94A3B8;font:600 14px Roboto,sans-serif}.ssmg .na i{opacity:.35}.ssmg .mt{font-size:13px;color:#94A3B8}'
 		. '.ssmg .ab{font-size:14px;line-height:1.5;color:#CBD5E1;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}'
 		. '.ssmg .pl{position:relative;border-radius:10px;background:#0B1220;min-height:46px;display:flex;align-items:center}'
 		. '.ssmg .pl button,.ssmg .pl a{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:0 12px;border:0;background:none;color:#E2E8F0;font:600 14px Roboto,sans-serif;cursor:pointer;text-decoration:none}'
@@ -148,7 +154,7 @@ function ss_mgr_css() {
 function ss_mgr_html() {
 	$a = ss_mgr_artists(); $tag = ss_mgr_tag();
 	$o = '<div class="ssmg"><h1>Artists for managers &amp; bookers</h1>'
-		. '<p class="lead">DJs and producers our sound engineer listened to and recommends. Press ▶ to hear a set. To book an artist, press «Request this artist» — we introduce you personally.</p>';
+		. '<p class="lead">DJs and producers our sound engineer listened to and recommends. Press ▶ to hear a short preview. To book an artist or hear the full set, press «Request this artist» — we introduce you personally.</p>';
 	if ( isset( $_GET['sent'] ) ) $o .= '<div class="msg ok" role="status"><b>Thank you!</b> We got your request and will get back to you soon.</div>';
 	if ( isset( $_GET['err'] ) ) $o .= '<div class="msg er" role="alert">Something went wrong — please try again or write to info@solid-sound.net.</div>';
 	if ( ! $a ) return $o . '<p class="no">New artists are coming soon.</p></div>';
@@ -157,12 +163,11 @@ function ss_mgr_html() {
 	$o .= '<div class="gr">';
 	foreach ( $a as $x ) {
 		$meta = implode( ' · ', array_filter( array( $x['genre'], $x['bpm'] ? $x['bpm'] . ' BPM' : '', $x['country'] ) ) );
-		$emb = ss_mgr_embed( $x['link'] );
 		$o .= '<article class="ca" id="a' . (int) $x['id'] . '" data-g="' . esc_attr( strtolower( $x['genre'] ) ) . '"><div class="hd">'
-			. ( $x['img'] ? '<img class="ph" src="' . esc_url( $x['img'] ) . '" alt="" loading="lazy" decoding="async" width="64" height="64">' : '<span class="ph" aria-hidden="true">' . esc_html( mb_strtoupper( mb_substr( $x['name'], 0, 1 ) ) ) . '</span>' )
-			. '<div><p class="nm">' . esc_html( $x['name'] ) . '</p><div class="mt">' . esc_html( $meta ) . '</div></div></div>'
+			. '<span class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2"/></svg></span>'
+			. '<div><h3 class="nm">' . esc_html( $x['name'] ) . '</h3><div class="mt">' . esc_html( $meta ) . '</div></div></div>'
 			. ( $x['about'] ? '<p class="ab">' . esc_html( $x['about'] ) . '</p>' : '' )
-			. '<div class="pl">' . ( $emb ? '<button type="button" data-e="' . esc_attr( $emb ) . '"><i></i>Listen to the set</button>' : '<a href="' . esc_url( $x['link'] ) . '" target="_blank" rel="noopener nofollow"><i></i>Listen to the set ↗</a>' ) . '</div>'
+			. ( $x['prev'] ? '<div class="pv"><audio class="wp-audio-shortcode" preload="none" src="' . esc_url( $x['prev'] ) . '"></audio></div><p class="pn">Preview, 2–3 min. Full set on request.</p>' : '<div class="pl"><span class="na"><i></i>Audio on request</span></div>' )
 			. '<button type="button" class="rq" data-a="' . (int) $x['id'] . '" data-n="' . esc_attr( $x['name'] ) . '">Request this artist</button></article>';
 	}
 	$o .= '</div><div class="md" id="ssmg-md" hidden role="dialog" aria-modal="true" aria-labelledby="ssmg-t"><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">'

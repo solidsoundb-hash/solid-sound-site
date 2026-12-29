@@ -55,8 +55,12 @@ function ss_gh_submit() {
 	$link   = esc_url_raw( trim( wp_unslash( $_POST['link'] ?? '' ) ) );
 	$artist = $f( 'artist', 80 );
 	if ( '' === $artist || ! is_email( $email ) ) $go( 'err', 'fields' );
-	if ( ! $link || ! preg_match( '#^https?://#i', $link ) ) $go( 'err', 'link' );
+	$dl = esc_url_raw( trim( wp_unslash( $_POST['dl'] ?? '' ) ) ); if ( $dl && ! preg_match( '#^https?://#i', $dl ) ) $dl = '';
 	if ( empty( $_POST['consent'] ) ) $go( 'err', 'consent' );
+	/* 29.12 owner: an audio file or a download link for the anonymous preview on the managers page (mgr-preview.php) */
+	$file = function_exists( 'ss_mgrp_take_upload' ) ? ss_mgrp_take_upload() : '';
+	if ( ( ! $link || ! preg_match( '#^https?://#i', $link ) ) && ! $file && ! $dl ) $go( 'err', 'link' );
+	if ( ! $link || ! preg_match( '#^https?://#i', $link ) ) $link = $dl;
 	set_transient( $rk, (int) get_transient( $rk ) + 1, HOUR_IN_SECONDS );
 	$allowed = array( 'Club gigs', 'Festivals', 'Label release', 'Feedback first' );
 	$goals = array_values( array_intersect( $allowed, array_map( 'sanitize_text_field', (array) wp_unslash( $_POST['goals'] ?? array() ) ) ) );
@@ -64,17 +68,18 @@ function ss_gh_submit() {
 		'ss_link' => $link, 'ss_email' => $email, 'ss_genre' => $f( 'genre', 60 ), 'ss_city' => $f( 'city', 80 ),
 		'ss_goals' => implode( ', ', $goals ), 'ss_social' => $f( 'social', 120 ),
 		'ss_mgr_ok' => empty( $_POST['mgr_ok'] ) ? '' : '1', /* 16.12: «show my set to partner managers and bookers» */
+		'ss_dl' => $dl, 'ss_file' => $file,
 	);
 	$note = isset( $_POST['note'] ) ? mb_substr( sanitize_textarea_field( wp_unslash( $_POST['note'] ) ), 0, 1500 ) : '';
 	$id = wp_insert_post( array( 'post_type' => 'ss_set', 'post_status' => 'private', 'post_title' => $artist, 'post_content' => $note ) );
 	if ( is_wp_error( $id ) || ! $id ) $go( 'err', 'save' );
 	foreach ( $d as $k => $v ) update_post_meta( $id, '_' . $k, $v );
-	$txt = "New set for «Get heard»\n\nArtist: {$artist}\nSet: {$link}\nGenre: {$d['ss_genre']}\nCity: {$d['ss_city']}\nLooking for: {$d['ss_goals']}\nSocials: {$d['ss_social']}\nEmail: {$email}\nManagers page: " . ( $d['ss_mgr_ok'] ? 'agreed' : 'no' ) . "\n\n{$note}\n\nAll submissions: " . admin_url( 'edit.php?post_type=ss_set' );
+	$txt = "New set for «Get heard»\n\nArtist: {$artist}\nSet: {$link}\n" . ( $file ? "Audio file: uploaded\n" : '' ) . ( $dl ? "Download: {$dl}\n" : '' ) . "Genre: {$d['ss_genre']}\nCity: {$d['ss_city']}\nLooking for: {$d['ss_goals']}\nSocials: {$d['ss_social']}\nEmail: {$email}\nManagers page: " . ( $d['ss_mgr_ok'] ? 'agreed' : 'no' ) . "\n\n{$note}\n\nAll submissions: " . admin_url( 'edit.php?post_type=ss_set' );
 	wp_mail( get_option( 'admin_email' ), 'New set: ' . $artist . ( $d['ss_genre'] ? ' (' . $d['ss_genre'] . ')' : '' ), $txt, array( 'Reply-To: ' . $email ) );
 	if ( function_exists( 'ss_tg_send' ) ) ss_tg_send( '🎧 ' . $txt );
 	/* 19.12 owner's text (docs/support/get-heard-replies.md §Г): two versions — the «show to managers» box ticked or not.
 	   The form has no title field, so the set is named by its link. */
-	$hi = "Hi {$artist},\n\nThank you for sending us your set ({$link}).\n\n"
+	$hi = "Hi {$artist},\n\nThank you for sending us your set" . ( $link ? " ({$link})" : '' ) . ".\n\n"
 		. ( $d['ss_mgr_ok']
 			? "Your set has been added to our artist list, which is reviewed by the club and festival managers and bookers we work with. If one of them is interested, we'll get in touch with you.\n\n"
 			: "We'd like to add your set to our artist list, which is reviewed by the club and festival managers and bookers we work with. Just reply \"yes\" and we'll add it.\n\n" )
@@ -139,7 +144,7 @@ function ss_gh_css() {
 		. '.ssgh form h2{margin:0 0 4px;color:#fff;font-size:22px}.ssgh form p.s{margin:0 0 6px;color:var(--mu);font-size:14.5px}'
 		. '.ssgh label.l{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);margin:12px 0 6px;font-weight:700}'
 		. '.ssgh input[type=text],.ssgh input[type=email],.ssgh input[type=url],.ssgh textarea{width:100%;height:44px;border-radius:10px;border:1px solid var(--ln);background:var(--p2);color:#fff;font:inherit;font-size:15px;padding:0 12px;margin:0}'
-		. '.ssgh textarea{height:84px;padding:10px 12px;resize:vertical}.ssgh input:focus,.ssgh textarea:focus{outline:2px solid var(--or);outline-offset:1px}'
+		. '.ssgh .file{display:block;width:100%;padding:10px 0;color:#CBD5E1;font:inherit}.ssgh .hint{display:block;font-size:12.5px;color:#94A3B8;margin:2px 0 6px}.ssgh textarea{height:84px;padding:10px 12px;resize:vertical}.ssgh input:focus,.ssgh textarea:focus{outline:2px solid var(--or);outline-offset:1px}'
 		. '.ssgh .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}'
 		. '.ssgh .chips{display:flex;flex-wrap:wrap;gap:8px}.ssgh .chips label{position:relative;cursor:pointer}.ssgh .chips input{position:absolute;opacity:0;width:1px;height:1px}'
 		. '.ssgh .chips span{display:inline-flex;align-items:center;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--ln);background:var(--p2);color:#CBD5E1;font-weight:600;font-size:14px}'
@@ -162,7 +167,7 @@ function ss_gh_css() {
 function ss_gh_html() {
 	$sent = isset( $_GET['sent'] );
 	$err  = isset( $_GET['err'] ) ? sanitize_key( $_GET['err'] ) : '';
-	$errs = array( 'fields' => 'Please add your artist name and a valid email.', 'link' => 'Please paste a full link to your set (starting with https://).',
+	$errs = array( 'fields' => 'Please add your artist name and a valid email.', 'link' => 'Please paste a full link to your set (starting with https://) or attach an audio file.',
 		'consent' => 'Please tick the box so we can share your set with venue managers.', 'rate' => 'Too many submissions from here — please try again in an hour.',
 		'save' => 'Something went wrong — please try again or write to info@solid-sound.net.' );
 	$genres = array( 'Melodic techno', 'Techno', 'Progressive house', 'Deep house', 'Afro house', 'Tech house', 'House', 'Organic house', 'Indie dance', 'Trance', 'Drum & bass', 'Other' );
@@ -174,7 +179,7 @@ function ss_gh_html() {
 		. '<div class="step"><span class="n">2</span><div><b>We listen, for real</b><span>A sound engineer listens to every set. No algorithms, no pay-to-play.</span></div></div>'
 		. '<div class="step"><span class="n">3</span><div><b>The best ones get passed on</b><span>When a set fits a venue’s sound and season, we recommend you to the people who book it. If it isn’t ready yet, we tell you what to work on.</span></div></div>'
 		. '</div><p class="note">It’s free, and we don’t promise bookings. Venues make the final call. What we can promise is an honest listen and a real introduction when your sound fits.</p></div>';
-	$o .= '<form id="ssgh-form" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">'
+	$o .= '<form id="ssgh-form" method="post" enctype="multipart/form-data" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">'
 		. '<input type="hidden" name="action" value="ss_get_heard"><input type="hidden" name="el" value="0">'
 		. '<div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>'
 		. '<h2>Submit your set</h2><p class="s">Takes 2 minutes. You’ll get a reply by email.</p>';
@@ -182,7 +187,11 @@ function ss_gh_html() {
 	if ( $err && isset( $errs[ $err ] ) ) $o .= '<div class="msg er" role="alert">' . esc_html( $errs[ $err ] ) . '</div>';
 	$o .= '<div class="row"><div><label class="l" for="gh-a">Artist name</label><input id="gh-a" type="text" name="artist" required maxlength="80" placeholder="DJ name or project" autocomplete="nickname"></div>'
 		. '<div><label class="l" for="gh-e">Email</label><input id="gh-e" type="email" name="email" required placeholder="you@example.com" autocomplete="email"></div></div>'
-		. '<label class="l" for="gh-l">Link to your set or track</label><input id="gh-l" type="url" name="link" required placeholder="https://soundcloud.com/…">'
+		. '<label class="l" for="gh-l">Link to your set or track</label><input id="gh-l" type="url" name="link" placeholder="https://soundcloud.com/…">'
+		. '<label class="l" for="gh-f">Audio file for the managers page (optional)</label><input id="gh-f" class="file" type="file" name="audio" accept=".mp3,.wav,.aif,.aiff,.flac,.m4a,audio/*">'
+		. '<span class="hint">MP3 or WAV, up to ' . ( function_exists( 'ss_mgrp_max_mb' ) ? (int) ss_mgrp_max_mb() : 8 ) . ' MB. Bigger file? Paste a download link (Dropbox, Google Drive, WeTransfer):</span>'
+		. '<input id="gh-d" type="url" name="dl" placeholder="https://www.dropbox.com/… (optional)" aria-label="Download link to your audio file">'
+		. '<span class="hint">Managers hear only a short preview with our voice tag — never your name or links. Without a file the card says «audio on request».</span>'
 		. '<div class="row"><div><label class="l" for="gh-g">Main genre</label><input id="gh-g" type="text" name="genre" list="gh-gl" maxlength="60" placeholder="Melodic techno"><datalist id="gh-gl">';
 	foreach ( $genres as $g ) $o .= '<option value="' . esc_attr( $g ) . '">';
 	$o .= '</datalist></div><div><label class="l" for="gh-c">City / country</label><input id="gh-c" type="text" name="city" maxlength="80" placeholder="Paris, France" autocomplete="address-level2"></div></div>'
@@ -204,7 +213,7 @@ function ss_gh_html() {
 	$o .= '<h3 class="sec">Questions</h3>';
 	foreach ( ss_gh_faq() as $n => $q ) $o .= '<details' . ( $n ? '' : ' open' ) . '><summary>' . $q[0] . '</summary><p>' . $q[1] . '</p></details>';
 	$o .= ''
-		. '</div><script>(function(){var f=document.getElementById("ssgh-form");if(!f)return;var t=Date.now();f.addEventListener("submit",function(){f.el.value=Math.round((Date.now()-t)/1000)})})();</script>';
+		. '</div><script>(function(){var f=document.getElementById("ssgh-form");if(!f)return;var t=Date.now();f.addEventListener("submit",function(e){var a=f.audio,l=f.link,d=f.dl;if(a&&a.files[0]&&a.files[0].size>' . ( function_exists( 'ss_mgrp_max_mb' ) ? (int) ss_mgrp_max_mb() : 8 ) * 1048576 . '){e.preventDefault();alert("The file is too big for the form. Please paste a download link instead.");a.value="";d.focus();return}if(!l.value&&!d.value&&!(a&&a.files[0])){e.preventDefault();l.focus();l.setCustomValidity("Paste a link to your set or attach a file");l.reportValidity();setTimeout(function(){l.setCustomValidity("")},2000);return}f.el.value=Math.round((Date.now()-t)/1000)})})();</script>';
 	return $o;
 }
 

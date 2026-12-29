@@ -7126,6 +7126,7 @@ require_once __DIR__ . '/modules/lang-scheme.php'; /* 23.12 owner «Схема �
 require_once __DIR__ . '/modules/user-audit.php'; /* 18.12 «Задачи»: read-only count of the 2 472 accounts, once → option ss_user_audit */
 require_once __DIR__ . '/modules/mail-utm.php'; /* 23.12 marketing plan p.1: UTM on site links in the site's e-mails to people (not admin, not key/one-time links) */
 require_once __DIR__ . '/modules/btn-analytics.php'; /* 16.12 owner: key button clicks → GA4 (with consent only) */
+require_once __DIR__ . '/modules/mgr-preview.php'; /* 29.12 owner: anonymous tagged previews for the managers page (cut by a GitHub Action) */
 require_once __DIR__ . '/modules/artists-mgr.php'; /* 16.12 owner: closed artists page for managers (Get heard + consent) */
 require_once __DIR__ . '/modules/currency.php'; /* 21.11 owner: store in EUR, each country its currency + switcher in the header */
 require_once __DIR__ . '/modules/mono-prep.php'; /* 09.12 owner: mono prep — UAH hint on /ua/, card only for our products (switch OFF) */
