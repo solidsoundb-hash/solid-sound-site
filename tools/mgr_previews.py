@@ -21,8 +21,12 @@ UA = 'Mozilla/5.0 (compatible; SolidSound-robot; previews)'
 
 
 def sh(*a, **k):
-    print('  $', ' '.join(a)[:200], flush=True)
-    return subprocess.run(a, check=True, capture_output=True, text=True, **k)
+    # artists' links never go into the log (it is kept by GitHub)
+    print('  $', re.sub(r'https?://\S+', '<link>', ' '.join(a))[:160], flush=True)
+    r = subprocess.run(a, capture_output=True, text=True, **k)
+    if r.returncode:
+        raise RuntimeError(f'{a[0]} failed: ' + re.sub(r'https?://\S+', '<link>', (r.stderr or r.stdout or '').strip().splitlines()[-1:][0] if (r.stderr or r.stdout) else ''))
+    return r
 
 
 def fetch(url, out):
@@ -34,7 +38,7 @@ def fetch(url, out):
         m = re.search(r'/d/([\w-]{20,})', url) or re.search(r'[?&]id=([\w-]{20,})', url)
         if not m:
             raise RuntimeError('google drive: no file id')
-        sh('gdown', '--quiet', '--fuzzy', 'https://drive.google.com/uc?id=' + m.group(1), '-O', out)
+        sh('gdown', '--quiet', 'https://drive.google.com/uc?id=' + m.group(1), '-O', out)
         return
     req = urllib.request.Request(url, headers={'User-Agent': UA})
     with urllib.request.urlopen(req, timeout=120) as r, open(out, 'wb') as fh:
@@ -128,7 +132,7 @@ def main():
                     except Exception: pass
                 done += 1
             except Exception as e:  # one bad link must not stop the others
-                print(f'  ! #{sid}: {e}'[:300], flush=True)
+                print(re.sub(r'https?://\S+', '<link>', f'  ! #{sid}: {e}')[:300], flush=True)
                 failed.append(sid)
             finally:
                 if os.path.exists(raw):
