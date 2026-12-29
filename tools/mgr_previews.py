@@ -38,7 +38,7 @@ def fetch(url, out):
         m = re.search(r'/d/([\w-]{20,})', url) or re.search(r'[?&]id=([\w-]{20,})', url)
         if not m:
             raise RuntimeError('google drive: no file id')
-        sh('gdown', '--quiet', '--fuzzy', 'https://drive.google.com/uc?id=' + m.group(1), '-O', out)
+        sh('gdown', '--quiet', 'https://drive.google.com/uc?id=' + m.group(1), '-O', out)
         return
     req = urllib.request.Request(url, headers={'User-Agent': UA})
     with urllib.request.urlopen(req, timeout=120) as r, open(out, 'wb') as fh:
