@@ -7,7 +7,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-add_action( 'template_redirect', function () {
+function ss_links_render() {
 	if ( get_option( 'ss_links_hub_off' ) || ! is_page( 1058 ) ) return;
 	$src = isset( $_GET['utm_source'] ) ? sanitize_key( $_GET['utm_source'] ) : 'social';
 	$med = isset( $_GET['utm_medium'] ) ? sanitize_key( $_GET['utm_medium'] ) : 'bio';
@@ -68,7 +68,7 @@ add_action( 'template_redirect', function () {
 		}
 	}
 	$soc = array( 'Instagram' => 'https://www.instagram.com/solid.sound.studio', 'YouTube' => 'https://www.youtube.com/channel/UCeU2yrebmva2mZE4cME4-pg', 'TikTok' => 'https://www.tiktok.com/@solid.sound.studio', 'Facebook' => 'https://www.facebook.com/SolidSoundStudio1' );
-	nocache_headers(); header_remove( 'Cache-Control' ); header( 'Content-Type: text/html; charset=utf-8' );
+	if ( ! empty( $GLOBALS['ss_links_alone'] ) ) { nocache_headers(); header_remove( 'Cache-Control' ); header( 'Content-Type: text/html; charset=utf-8' ); }
 	$ajax = esc_url( admin_url( 'admin-ajax.php' ) );
 	?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Solid Sound — links</title><meta name="description" content="Solid Sound: free track feedback, mixing & mastering, Ableton templates & presets, free packs, Get your set heard.">
@@ -102,5 +102,38 @@ foreach ( $groups as $gt => $items ) { echo '<h2>' . esc_html( $gt ) . '</h2><di
 <p class="ft">© <?php echo esc_html( gmdate( 'Y' ) ); ?> Solid Sound · <a href="<?php echo $u( '/en/', 'home' ); ?>">solid-sound.net</a></p></main>
 <script>(function(){if(navigator.webdriver||!navigator.sendBeacon)return;var D=document,H=0;function go(){if(H)return;H=1;try{var q=new URLSearchParams(location.search),f=new FormData(),U=navigator.userAgent;f.append("action","ss_hit");f.append("p",location.pathname);f.append("n",sessionStorage.getItem("ssS")?"0":"1");sessionStorage.setItem("ssS","1");f.append("r",D.referrer||"");f.append("u",q.get("utm_source")||"");f.append("m",/Mobi|Android|iPhone/.test(U)?"1":"0");f.append("lg",navigator.language||"");f.append("tz",(Intl.DateTimeFormat().resolvedOptions().timeZone)||"");var ap=/Instagram/.test(U)?"Instagram":/FBAN|FBAV|FB_IAB/.test(U)?"Facebook":/musical_ly|TikTok|Bytedance/.test(U)?"TikTok":/Telegram/.test(U)?"Telegram":"";if(ap)f.append("ap",ap);navigator.sendBeacon("<?php echo $ajax; ?>",f)}catch(e){}}
 ["pointerdown","touchstart","keydown","scroll"].forEach(function(e){addEventListener(e,go,{once:true,passive:true})});setTimeout(function(){if(D.visibilityState==="visible")go()},8000)})();</script></body></html><?php
-	exit;
+}
+
+
+/* 29.12 owner: «шапку нормальную тоже сюда поставь» — the page now shows inside the theme (normal site header, menu, bottom bar);
+ * our hub is the page content. Option ss_links_standalone = 1 brings back the bare standalone page. */
+add_action( 'template_redirect', function () {
+	if ( get_option( 'ss_links_hub_off' ) || ! is_page( 1058 ) ) return;
+	if ( get_option( 'ss_links_standalone' ) ) { $GLOBALS['ss_links_alone'] = 1; ss_links_render(); exit; }
+	add_filter( 'the_content', function ( $c ) {
+		if ( ! in_the_loop() || ! is_main_query() || 1058 !== get_the_ID() ) return $c;
+		return ss_links_embed();
+	}, 999 );
+	add_filter( 'body_class', function ( $b ) { $b[] = 'ss-links-page'; return $b; } );
 }, 1 );
+function ss_links_scope( $css ) {
+	$css = str_replace( array( '*{box-sizing:border-box}', 'html,body{margin:0}' ), array( '.ssl,.ssl *{box-sizing:border-box}', '' ), $css );
+	return preg_replace_callback( '/(^|[{}])\s*([^{}@]+)\{/', function ( $m ) {
+		$sel = array_map( function ( $x ) {
+			$x = trim( $x );
+			if ( 'body' === $x ) return '.ssl';
+			if ( 0 === strpos( $x, '.ssl' ) ) return $x;
+			if ( 0 === strpos( $x, 'html.lite ' ) ) return 'html.lite .ssl ' . substr( $x, 10 );
+			return '.ssl ' . $x;
+		}, explode( ',', $m[2] ) );
+		return $m[1] . implode( ',', $sel ) . '{';
+	}, $css );
+}
+function ss_links_embed() {
+	ob_start(); ss_links_render(); $h = ob_get_clean();
+	$css = preg_match( '~<style>(.*?)</style>~s', $h, $m ) ? $m[1] : '';
+	$main = preg_match( '~<main class="w">(.*?)</main>~s', $h, $m ) ? $m[1] : '';
+	$main = preg_replace( '~<header class="tb">.*?</header>~s', '', $main ); /* the theme header has the logo and the menu */
+	return '<style>' . ss_links_scope( $css ) . '.ssl{min-height:0;display:block;border-radius:18px;padding:18px 14px 20px;margin:0 auto;max-width:480px}.ssl .w{margin:0 auto}'
+		. 'body.ss-links-page .l-titlebar,body.ss-links-page .page-title,body.ss-links-page h1.entry-title{display:none}</style><div class="ssl"><div class="w">' . $main . '</div></div>';
+}
