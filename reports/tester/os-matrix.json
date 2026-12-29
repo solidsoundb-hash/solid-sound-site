@@ -259,5 +259,34 @@
    "d": "29.12",
    "bug": ""
   }
+ },
+ "and14": {
+  "label": "Android 14 · Chrome (Pixel 412×915)",
+  "os": true,
+  "/en/": {
+   "ok": true,
+   "d": "29.12",
+   "bug": ""
+  },
+  "look": {
+   "ok": true,
+   "d": "29.12",
+   "bug": ""
+  },
+  "play": {
+   "ok": true,
+   "d": "29.12",
+   "bug": ""
+  },
+  "/en/all-products/": {
+   "ok": true,
+   "d": "29.12",
+   "bug": ""
+  },
+  "/product/kratos/": {
+   "ok": true,
+   "d": "29.12",
+   "bug": ""
+  }
  }
 }
