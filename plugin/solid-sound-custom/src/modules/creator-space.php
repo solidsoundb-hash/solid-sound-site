@@ -190,7 +190,7 @@ function ss_cs_render() {
 	if ( $best ) {
 		$mx = max( 1, max( array_map( function ( $r ) { return max( $r['q'], $r['plays'] / 50 ); }, $best ) ) );
 		$h .= '<section class="p">' . $head( 'Best sellers', 'star' );
-		foreach ( $best as $r ) $h .= '<div class="tp"><b>' . esc_html( $r['name'] ) . '</b><small>' . (int) $r['q'] . ' sale' . ( 1 === $r['q'] ? '' : 's' ) . ' · ' . (int) $r['plays'] . ' plays · ' . (int) $r['likes'] . ' ♥</small><div class="bar"><i style="width:' . max( 3, round( max( $r['q'], $r['plays'] / 50 ) / $mx * 100 ) ) . '%"></i></div></div>';
+		foreach ( $best as $r ) $h .= '<div class="tp"><b>' . esc_html( $r['name'] ) . '</b><small>' . (int) $r['q'] . ' sale' . ( 1 === $r['q'] ? '' : 's' ) . ' · ' . (int) $r['plays'] . ' plays · ' . (int) $r['likes'] . ' <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px" aria-label="likes" role="img"="true"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.2 3 4.5 6.6 4.5c2.1 0 3.4 1.2 5.4 3.2 2-2 3.3-3.2 5.4-3.2 3.6 0 5.4 3.7 3.8 6.9C19 15.6 12 20 12 20z"/></svg></small><div class="bar"><i style="width:' . max( 3, round( max( $r['q'], $r['plays'] / 50 ) / $mx * 100 ) ) . '%"></i></div></div>';
 		$h .= '<p class="sub" style="margin:4px 0 0">Tip: a product with plays but few sales usually needs a stronger cover or a better MP3 preview.</p></section>';
 	}
 	/* profile strength */
