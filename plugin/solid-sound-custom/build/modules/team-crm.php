@@ -123,6 +123,7 @@ h1{font:700 20px/1 Sora,sans-serif;margin:0;letter-spacing:-.3px}h1 b{color:var(
 .k:hover,.k.on{border-color:var(--acc)}.c.saved{box-shadow:0 0 0 2px var(--grn)}.sh{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--tx)}.sh input{accent-color:var(--acc);width:17px;height:17px}.mgr{color:#a78bfa}
 .grid>*{min-width:0}.c{min-width:0;overflow:hidden}.hd .tp{max-width:38%;overflow:hidden;text-overflow:ellipsis}.st button{min-width:0;overflow:hidden;text-overflow:ellipsis}.lf,.nx span{overflow-wrap:anywhere}
 .brv{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 12px}.brv-go{display:flex;gap:7px;align-items:center;font:600 13.5px Jura,sans-serif;border:1px solid #0b996e;background:#0b2a20;color:#a7f3d0;border-radius:10px;padding:8px 14px;cursor:pointer;min-height:38px}.brv-go[disabled]{opacity:.5;cursor:default}.brv-m{font-size:12.5px;color:var(--mut)}
+.acc{font:600 12.5px Jura,sans-serif;border:1px solid #7f1d1d;background:#2a0f0f;color:#fca5a5;border-radius:8px;padding:6px 10px;cursor:pointer;min-height:32px}.acc.off{border-color:#14532d;background:#0b2a17;color:#86efac}
 .empty{color:var(--mut);padding:40px 0;text-align:center;grid-column:1/-1}.more{display:flex;gap:8px;justify-content:center;margin-top:18px}.more a{border:1px solid #333;border-radius:8px;padding:8px 14px}
 </style></head><body>
 <header class="top"><div class="top-in"><h1>Solid <b>CRM</b></h1>
@@ -162,6 +163,8 @@ echo '<nav class="go">'; foreach ( $go as $x ) echo '<a href="' . esc_url( $x[1]
 		$set = (int) get_post_meta( $id, '_crm_set', true ); $show = '';
 		if ( 'dj' === $type && $set ) { $ok = (bool) get_post_meta( $set, '_ss_mgr_ok', true ); $on = $ok && 'hide' !== get_post_meta( $set, '_ss_mgr_show', true ); $rq = array_filter( (array) get_post_meta( $set, '_ss_mgr_reqs', true ) );
 			$show = '<label class="sh" title="' . ( $ok ? 'Показать на /artists-for-managers/' : 'Артист не согласился на показ' ) . '"><input type="checkbox" data-set="' . $set . '"' . checked( $on, true, false ) . disabled( ! $ok, true, false ) . '> На витрине для менеджеров</label>' . ( $rq ? '<span class="mgr">' . count( $rq ) . ' запросов менеджеров</span>' : '' ); }
+		$acc = (string) get_post_meta( $id, '_crm_acc', true ); /* 29.12: managers' access to /artists-for-managers/ */
+		if ( $acc ) $show .= ( $show ? ' ' : '' ) . '<button type="button" class="acc' . ( 'off' === $acc ? ' off' : '' ) . '" data-acc="' . ( 'off' === $acc ? 'on' : 'off' ) . '">' . ( 'off' === $acc ? 'Access closed · open again' : 'Artists page access: open · Close access' ) . '</button>';
 		$late = $v( 'reply_by' ) && $v( 'reply_by' ) < $today && in_array( $st, array( 'new', 'work' ), true );
 		$days = $late ? (int) floor( ( strtotime( $today ) - strtotime( $v( 'reply_by' ) ) ) / DAY_IN_SECONDS ) : 0;
 		echo '<article class="c' . ( $late ? ' late' : '' ) . '" data-s="' . esc_attr( $st ) . '" data-id="' . (int) $id . '"><div class="hd"><span class="av" style="background:' . esc_attr( $col ) . '">' . esc_html( $letter ) . '</span><div class="nm"><b>' . esc_html( $name ) . ( 'yes' === $v( 'consent' ) ? ' <span title="Согласен на рассылку">✉✓</span>' : '' ) . '</b><small>' . esc_html( get_the_date( 'd M Y', $id ) ) . ( $hn > 1 ? ' · ' . $hn . ' заявок' : '' ) . ( $v( 'src' ) ? ' · ' . esc_html( $v( 'src' ) ) : '' ) . '</small></div>' . ( $late ? '<span class="badge late">Просрочено ' . max( 1, $days ) . ' дн.</span>' : ( '' === $tab ? '<span class="tp">' . esc_html( $types[ $type ] ?? $type ) . '</span>' : '' ) ) . '</div>';
@@ -185,6 +188,8 @@ document.addEventListener('click',function(e){var b=e.target.closest('.st button
  post({action:'ss_crm_status',id:c.getAttribute('data-id'),status:b.getAttribute('data-s')},function(d){c.setAttribute('data-s',b.getAttribute('data-s'));var x=c.querySelector('.nx span');if(x)x.textContent=d.next_ru||d.next;flash(c)},function(){b.classList.remove('on');if(was)was.classList.add('on');alert('Не сохранилось, попробуй ещё раз')})});
 var bg=document.querySelector('.brv-go');if(bg)bg.addEventListener('click',function(){var m=document.querySelector('.brv-m'),t={in:0,unsub:0,err:0};bg.disabled=true;
  (function step(off){post({action:'ss_crm_brevo',off:off},function(d){for(var k in t)t[k]+=d.n[k]||0;m.textContent='Brevo: '+d.next+' / '+d.total+' · в списках '+t.in+' · отписались '+t.unsub+(t.err?' · ошибок '+t.err:'');if(!d.done)step(d.next);else{m.textContent+=' · готово';bg.disabled=false}},function(){m.textContent='Brevo: не отправилось — попробуй ещё раз';bg.disabled=false})})(0)});
+document.addEventListener('click',function(e){var b=e.target.closest('.acc');if(!b)return;var c=b.closest('.c'),to=b.getAttribute('data-acc');if(to==='off'&&!confirm('Close this manager\'s access to the artists page?'))return;
+ post({action:'ss_crm_acc',id:c.getAttribute('data-id'),acc:to},function(){b.classList.toggle('off',to==='off');b.setAttribute('data-acc',to==='off'?'on':'off');b.textContent=to==='off'?'Access closed · open again':'Artists page access: open · Close access';flash(c)},function(){alert('Not saved')})});
 document.addEventListener('change',function(e){var s=e.target;if(!s.matches('.sh input'))return;var c=s.closest('.c');
  post({action:'ss_crm_show',set:s.getAttribute('data-set'),on:s.checked?1:0},function(){flash(c)},function(){s.checked=!s.checked;alert('Не сохранилось, попробуй ещё раз')})});})();</script>
 </body></html>
@@ -244,3 +249,12 @@ function ss_tcrm_ru( $t ) {
 	);
 	return $m[ $t ] ?? $t;
 }
+
+/* 29.12: close / reopen a manager's access to /artists-for-managers/ (the cookie and the e-mailed link stop working at once) */
+add_action( 'wp_ajax_ss_crm_acc', function () {
+	if ( ! function_exists( 'ss_crm_admin' ) || ! ss_crm_admin() || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_n'] ?? '' ) ), 'ss_crm_ajax' ) ) wp_send_json_error( null, 403 );
+	$id = absint( $_POST['id'] ?? 0 ); $to = 'off' === ( $_POST['acc'] ?? '' ) ? 'off' : 'on';
+	if ( 'ss_contact' !== get_post_type( $id ) || ! get_post_meta( $id, '_crm_acc_tok', true ) ) wp_send_json_error( null, 400 );
+	update_post_meta( $id, '_crm_acc', $to ); if ( function_exists( 'ss_crm_log' ) ) ss_crm_log( $id, 'artists page access: ' . $to );
+	wp_send_json_success( array( 'acc' => $to ) );
+} );
