@@ -63,7 +63,7 @@
 
 ## Какие молекулярные анализы нужны при метастатическом раке толстой кишки и как они меняют лечение?
 
-Найдено работ: 1032
+Найдено работ: 1035
 
 
 Источники:
@@ -76,8 +76,8 @@
 6. [Colorectal Cancer Biomarkers: The Expanding Landscape.](https://europepmc.org/article/MED/43027336) — обзор, 2026-10-30
 7. [Determination of Exploratory Metastasis Biomarkers in Cancer of Unknown Primary Using Metastatic Colon Cancer as a Model: RNA Sequencing Bioinformatics Analysis.](https://europepmc.org/article/MED/42939596) — наблюдательное или другое, 2026-10-14
 8. [The role of biomarkers in understanding and targeting adaptive resistance in metastatic colorectal cancer.](https://europepmc.org/article/MED/43032917) — обзор, 2026-11-14
-9. [MiR-31 as a predictive biomarker of cetuximab efficacy in metastatic colorectal cancer patients: systematic review.](https://europepmc.org/article/MED/42315817) — систематический обзор, 2026-06-18
-10. [Telmisartan Repurposing Targets Novel Biomarkers for Precision Colorectal Cancer Therapy.](https://europepmc.org/article/MED/42654148) — наблюдательное или другое, 2026-08-20
+9. [Telmisartan Repurposing Targets Novel Biomarkers for Precision Colorectal Cancer Therapy.](https://europepmc.org/article/MED/42654148) — наблюдательное или другое, 2026-08-20
+10. [CLDN18.2 in colorectal mucinous adenocarcinoma: a lineage-associated biomarker and emerging translational target.](https://europepmc.org/article/MED/42991091) — обзор, 2026-10-22
 
 ## Опухоль сужает кишку: стент, стома или операция и как не пропустить непроходимость?
 
@@ -99,7 +99,7 @@
 
 ## Питание, вес и физическая активность во время химиотерапии рака толстой кишки
 
-Найдено работ: 309
+Найдено работ: 311
 
 
 Источники:
@@ -107,8 +107,8 @@
 1. [Effects of a structured exercise program on motivational outcomes in patients with colon cancer.](https://europepmc.org/article/MED/41609410) — фаза 3, 2026-06-01
 2. [Structured Exercise Program After Adjuvant Chemotherapy for Colon Cancer: A Cost-Utility Analysis of the CHALLENGE Trial.](https://europepmc.org/article/MED/42218651) — фаза 3, 2026-05-31
 3. [Application of Intelligent Digital Monitoring for Colorectal Cancer Nutrition: Systematic Review and Meta-Analysis.](https://europepmc.org/article/MED/43108516) — метаанализ, 2026-11-26
-4. [Impact of oral nutritional supplements on chemotherapy tolerance and overall survival in postoperative colorectal cancer patients undergoing chemotherapy.](https://europepmc.org/article/MED/42521230) — рандомизированное, 2026-08-01
-5. [Structured Exercise after Adjuvant Chemotherapy for Colon Cancer.](https://europepmc.org/article/MED/40450658) — фаза 3, 2025-06-01
+4. [Structured Exercise after Adjuvant Chemotherapy for Colon Cancer.](https://europepmc.org/article/MED/40450658) — фаза 3, 2025-06-01
+5. [Impact of oral nutritional supplements on chemotherapy tolerance and overall survival in postoperative colorectal cancer patients undergoing chemotherapy.](https://europepmc.org/article/MED/42521230) — рандомизированное, 2026-08-01
 6. [Optimal Exercise Dose for Improving Multidimensional Health Outcomes in Colorectal Cancer Patients: A Systematic Review, Meta-Analysis and Meta-Regression.](https://europepmc.org/article/MED/42969067) — метаанализ, 2026-11-01
 7. [The effect of exercise during adjuvant chemotherapy on outcomes in patients with colorectal cancer: A systematic review.](https://europepmc.org/article/MED/42976593) — систематический обзор, 2026-11-03
 8. [Effectiveness of exercise interventions in patients with colorectal cancer during adjuvant chemotherapy: a systematic review and meta-analysis.](https://europepmc.org/article/MED/41860634) — метаанализ, 2026-03-20

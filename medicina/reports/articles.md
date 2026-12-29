@@ -1,6 +1,6 @@
 # Статьи: метастатический рак толстой кишки
 
-Обновлено 2026-12-29. В базе 3981 статей с 2023 года, новых за 7 дней: 15, из них сильных: 3.
+Обновлено 2026-12-29. В базе 3982 статей с 2023 года, новых за 7 дней: 16, из них сильных: 3.
 
 Сортировка автоматическая, по типу публикации и цитатам. Это не медицинский совет: выводы проверяет врач.
 
@@ -121,7 +121,7 @@
 - **фаза 3** · 2024-12-03 · [Exploring Early Kinetic Profiles of CEA, ctDNA and cfDNA in Patients With RAS-/BRAF-Mutated Metastatic Colorectal Cancer.](https://europepmc.org/article/MED/39743478) — Clinical colorectal cancer, цитат: 2
   > Early dynamics of ctDNA during first-line oxaliplatin-based chemotherapy hold prognostic value, supporting the idea of prospectively validating a ctDNA-RECIST framework in the early care pathway of mCRC patients. Trial registration ClinicalTrials.gov, NCT00145314.
 
-## MSI-H и иммунотерапия — 588
+## MSI-H и иммунотерапия — 589
 
 - **рекомендации** · 2024-06-24 · [SEOM-GEMCAD-TTD clinical guidelines for the adjuvant treatment of colon cancer (2023).](https://europepmc.org/article/MED/38914755) — Clinical & translational oncology : official publication of the Federation of Spanish Oncology Societies and of the National Cancer Institute of Mexico, цитат: 9
 - **рекомендации** · 2024-02-27 · [Delphi consensus for the third-line treatment of metastatic colorectal cancer.](https://europepmc.org/article/MED/38411748) — Clinical & translational oncology : official publication of the Federation of Spanish Oncology Societies and of the National Cancer Institute of Mexico, цитат: 2
@@ -291,7 +291,7 @@
 
 ## Переносимость, питание, качество жизни — 276
 
-- **фаза 3** · 2025-06-01 · [Structured Exercise after Adjuvant Chemotherapy for Colon Cancer.](https://europepmc.org/article/MED/40450658) — The New England journal of medicine, цитат: 315
+- **фаза 3** · 2025-06-01 · [Structured Exercise after Adjuvant Chemotherapy for Colon Cancer.](https://europepmc.org/article/MED/40450658) — The New England journal of medicine, цитат: 353
   > A 3-year structured exercise program initiated soon after adjuvant chemotherapy for colon cancer resulted in significantly longer disease-free survival and findings consistent with longer overall survival. (Funded by the Canadian Cancer Society and others; CHALLENGE ClinicalTrials.gov number, NCT00…
 - **фаза 3** · 2025-08-11 · [Health-related quality of life in patients with KRAS G12C -mutated chemorefractory metastatic colorectal cancer treated with sotorasib plus panitumumab or standard of care (CodeBreaK 300): results from a phase 3, randomised clinical trial.](https://europepmc.org/article/MED/40812325) — The Lancet. Oncology, цитат: 13
   > Along with improved clinical outcomes, these analyses suggest that sotorasib plus panitumumab could represent a valuable new treatment in patients with KRAS G12C -mutated chemorefractory metastatic colorectal cancer. Funding Amgen.
@@ -299,9 +299,9 @@
   > Fruquintinib delayed TTD of ECOG PS and did not negatively impact HRQoL versus placebo.
 - **фаза 3** · 2024-08-01 · [Optimal patient selection for yttrium-90 glass plus chemotherapy in the treatment of colorectal liver metastases: additional quality of life, efficacy, and safety analyses from the EPOCH study.](https://europepmc.org/article/MED/38985849) — The oncologist, цитат: 5
   > Careful patient selection, including consideration of the prognostic factors ECOG, baseline CEA, and KRAS status, sets outcome expectations in patients with colorectal liver metastases suitable for TARE/Chemo as second-line treatment (Trial Registry Number: NCT01483027).
-- **фаза 3** · 2026-07-09 · [PROSPER: a phase III trial of lecithinized superoxide dismutase to prevent oxaliplatin-induced peripheral neuropathy in patients with colorectal cancer.](https://europepmc.org/article/MED/42583153) — ESMO gastrointestinal oncology, цитат: 2
-- **фаза 3** · 2026-05-31 · [Structured Exercise Program After Adjuvant Chemotherapy for Colon Cancer: A Cost-Utility Analysis of the CHALLENGE Trial.](https://europepmc.org/article/MED/42218651) — Journal of clinical oncology : official journal of the American Society of Clinical Oncology, цитат: 2
+- **фаза 3** · 2026-05-31 · [Structured Exercise Program After Adjuvant Chemotherapy for Colon Cancer: A Cost-Utility Analysis of the CHALLENGE Trial.](https://europepmc.org/article/MED/42218651) — Journal of clinical oncology : official journal of the American Society of Clinical Oncology, цитат: 4
   > The SEP was less costly and more effective than HEM. This study can inform payers and health systems with implementation of SEPs in routine care.
+- **фаза 3** · 2026-07-09 · [PROSPER: a phase III trial of lecithinized superoxide dismutase to prevent oxaliplatin-induced peripheral neuropathy in patients with colorectal cancer.](https://europepmc.org/article/MED/42583153) — ESMO gastrointestinal oncology, цитат: 2
 - **фаза 3** · 2025-09-01 · [Covered versus uncovered endoluminal stenting in the acute management of obstructing colorectal cancer in the palliative setting: randomized clinical trial (CReST2).](https://europepmc.org/article/MED/40966674) — The British journal of surgery, цитат: 2
   > There appears to be greater prolonged stent patency and less stent failure with uncovered stents. QoL is unaffected by stent design. Registration number ISRCTN54834267.
 - **фаза 3** · 2024-12-11 · [Impact of Treatment With Trifluridine/Tipiracil in Combination With Bevacizumab on Health-Related Quality of Life and Performance Status in Refractory Metastatic Colorectal Cancer: An Analysis of the Phase III SUNLIGHT Trial.](https://europepmc.org/article/MED/39818468) — Clinical colorectal cancer, цитат: 2
