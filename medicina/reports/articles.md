@@ -1,12 +1,14 @@
 # Статьи: метастатический рак толстой кишки
 
-Обновлено 2026-12-28. В базе 3976 статей с 2023 года, новых за 7 дней: 10, из них сильных: 1.
+Обновлено 2026-12-29. В базе 3981 статей с 2023 года, новых за 7 дней: 15, из них сильных: 3.
 
 Сортировка автоматическая, по типу публикации и цитатам. Это не медицинский совет: выводы проверяет врач.
 
 ## Новое, сильные доказательства
 
 - **рекомендации** · 2026-12-04 · [Evolving Management of Early-Stage dMMR/MSI-H Colon Cancer: Canadian Consensus Recommendations.](https://europepmc.org/article/MED/43234729) — Clinical colorectal cancer, цитат: 0
+- **метаанализ** · 2026-12-16 · [Baseline neutrophil-to-lymphocyte ratio and chemotherapy-induced neutropenia as prognostic factors in trifluridine/tipiracil-treated metastatic colorectal cancer: a systematic review and meta-analysis.](https://europepmc.org/article/MED/43249146) — ESMO gastrointestinal oncology, цитат: 0
+- **метаанализ** · 2026-12-11 · [Efficacy and safety of acupuncture for the prevention and treatment of chemotherapy-induced peripheral neuropathy in colorectal cancer: a systematic review and meta-analysis.](https://europepmc.org/article/MED/43246748) — Frontiers in oncology, цитат: 0
 
 ## Рекомендации — 89
 
@@ -99,7 +101,7 @@
 - **рандомизированное** · 2026-09-01 · [Ifebemtinib plus garsorasib in previously treated metastatic colorectal cancer with KRAS G12C mutation: a multicentre, randomised, phase 1b/2 trial.](https://europepmc.org/article/MED/42636835) — The Lancet. Oncology, цитат: 0
   > The combination of ifebemtinib and garsorasib showed promising anticancer activity and manageable safety profile in previously treated patients with KRAS G12C -mutated metastatic colorectal cancer. Although the improvement in response rate did not reach statistical significance in the randomised st…
 
-## BRAF V600E — 477
+## BRAF V600E — 478
 
 - **рекомендации** · 2023-03-11 · [European expert panel consensus on the clinical management of BRAF V600E -mutant metastatic colorectal cancer.](https://europepmc.org/article/MED/36931147) — Cancer treatment reviews, цитат: 22
 - **рекомендации** · 2024-10-25 · [Expert consensus on the optimal management of BRAF V600E -mutant metastatic colorectal cancer in the Asia-Pacific region.](https://europepmc.org/article/MED/39456063) — Asia-Pacific journal of clinical oncology, цитат: 4
@@ -164,7 +166,7 @@
 - **систематический обзор** · 2023-05-04 · [A systematic review of clinical trials of treatment regimens in HER2-amplified metastatic colorectal cancer.](https://europepmc.org/article/MED/37127555) — Expert review of anticancer therapy, цитат: 4
 - **ранняя фаза** · 2024-11-25 · [HER2-related biomarkers predict clinical outcomes with trastuzumab deruxtecan treatment in patients with HER2-expressing metastatic colorectal cancer: biomarker analyses of DESTINY-CRC01.](https://europepmc.org/article/MED/39587050) — Nature communications, цитат: 42
 
-## Метастазы в печени: операция, абляция, HAI, трансплантация — 663
+## Метастазы в печени: операция, абляция, HAI, трансплантация — 665
 
 - **рекомендации** · 2023-11-13 · [SAGES/AHPBA guidelines for the use of microwave and radiofrequency liver ablation for the surgical treatment of hepatocellular carcinoma or colorectal liver metastases less than 5 cm.](https://europepmc.org/article/MED/37957297) — Surgical endoscopy, цитат: 22
   > Given the weak evidence, these guidelines provide modest guidance regarding liver ablative therapies for HCC and CRLM. Liver ablation is just one component of a multimodal approach and its use is currently limited to a highly selected population. The quality of the existing data is very low and the…
@@ -238,7 +240,7 @@
   > PTR plus chemotherapy may be associated with improved survival in asymptomatic CRC patients with unresectable metastases. However, PTR did not provide a significant survival benefit in the subgroup of RCTs. Additionally, PTR did not result in a significantly increased risk of chemotherapy-related t…
 - **метаанализ** · 2025-05-18 · [Impact of laparoscopic and open surgery on stoma formation and postoperative outcomes in elderly patients with obstructive colorectal cancer following self-expandable metallic stent placement: a systematic review and meta-analysis.](https://europepmc.org/article/MED/40383840) — Updates in surgery, цитат: 4
 
-## Вторая линия и дальше — 507
+## Вторая линия и дальше — 509
 
 - **рекомендации** · 2024-02-27 · [Delphi consensus for the third-line treatment of metastatic colorectal cancer.](https://europepmc.org/article/MED/38411748) — Clinical & translational oncology : official publication of the Federation of Spanish Oncology Societies and of the National Cancer Institute of Mexico, цитат: 2
   > The experts agreed with most of the proposed items on 3L treatment of mCRC, prioritizing therapeutic options that increase survival and preserve QoL, while facilitating the possibility that patients can continue to be treated later.
@@ -287,7 +289,7 @@
   > LBx-based CGP might guide the appropriate use of anti-EGFR drug rechallenge or of other therapeutically actionable gene alterations in refractory mCRC.
 - **рандомизированное** · 2024-12-04 · [Evaluation of circulating tumor DNA as a prognostic and predictive biomarker in BRAF V600E mutated colorectal cancer-results from the FIRE-4.5 study.](https://europepmc.org/article/MED/39630848) — Molecular oncology, цитат: 11
 
-## Переносимость, питание, качество жизни — 275
+## Переносимость, питание, качество жизни — 276
 
 - **фаза 3** · 2025-06-01 · [Structured Exercise after Adjuvant Chemotherapy for Colon Cancer.](https://europepmc.org/article/MED/40450658) — The New England journal of medicine, цитат: 315
   > A 3-year structured exercise program initiated soon after adjuvant chemotherapy for colon cancer resulted in significantly longer disease-free survival and findings consistent with longer overall survival. (Funded by the Canadian Cancer Society and others; CHALLENGE ClinicalTrials.gov number, NCT00…

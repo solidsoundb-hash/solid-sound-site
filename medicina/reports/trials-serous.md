@@ -1,43 +1,48 @@
 # Клинические исследования с открытым набором: серозный рак брюшины, яичников и труб
 
-Обновлено 2026-12-28. Найдено 695, из них с вмешательством: 563. Новых за 7 дней: 0.
+Обновлено 2026-12-29. Найдено 695, из них с вмешательством: 563. Новых за 7 дней: 2.
 
 Упоминание маркера не значит, что он нужен для участия: он может быть и причиной отказа. Подходит ли человек, решает центр исследования.
 
 | Страна | Исследований |
 |---|---|
 | Украина | 1 |
-| Франция | 60 |
+| Франция | 61 |
 | Польша | 20 |
 | Германия | 27 |
 | Румыния | 3 |
 | Словакия | 1 |
-| Венгрия | 8 |
+| Венгрия | 9 |
 | Чехия | 7 |
 | Австрия | 7 |
 | Италия | 49 |
-| Испания | 66 |
+| Испания | 67 |
 | Бельгия | 25 |
 | Нидерланды | 19 |
 | Швейцария | 9 |
 
 ## Новые
 
-Пока ничего.
+- **фаза 3** · [A Trial of Trastuzumab Rezetecan Plus Bevacizumab Versus Platinum-Based Chemotherapy Plus Bevacizumab in Platinum-Sensitive Recurrent Epithelial Ovarian Cancer](https://clinicaltrials.gov/study/NCT08016216) (NCT08016216)
+  ещё не начат набор; лечение: Trastuzumab Rezetecan for Injection, Bevacizumab Injection, Platinum-based chemotherapy; упоминаются: брюшина
+- **фаза 1** · [A Study of PARG Inhibitor FORX-428 in Patients With Advanced Solid Tumors, Including Breast and Ovarian Cancer.](https://clinicaltrials.gov/study/NCT07356453) (NCT07356453)
+  идёт набор; лечение: FORX-428; упоминаются: BRCA/HRD, печень
 
 ## Украина — 1
 
 - **фаза 1/2** · [Study of TUB-040 Given With Standard Ovarian Cancer Drugs in Patients With Fast-growing Ovarian Cancer](https://clinicaltrials.gov/study/NCT07736937) (NCT07736937)
   идёт набор; лечение: TUB-040 + Carbo + BEV; упоминаются: BRCA/HRD, печень, брюшина
 
-## Франция — 60
+## Франция — 61
 
 - **фаза 3** · [A Clinical Trial of Sac-TMT in People With Non-HRD Positive Advanced Ovarian Cancer (MK-2870-021)](https://clinicaltrials.gov/study/NCT07318558) (NCT07318558)
   идёт набор; лечение: Sacituzumab tirumotecan, Bevacizumab, Rescue Medications; упоминаются: BRCA/HRD, брюшина
-- **фаза 3** · [Minimally Invasive Surgery After Neoadjuvant Chemotherapy for the Treatment of Stage IIIC-IV Ovarian, Primary Peritoneal, or Fallopian Tube Cancer, LANCE Trial](https://clinicaltrials.gov/study/NCT04575935) (NCT04575935)
-  идёт набор; лечение: Chemotherapy, Laparotomy, Minimally Invasive Surgery, Quality-of-Life Assessment, Questionnaire Administration; упоминаются: печень, брюшина
+- **фаза 3** · [A Clinical Trial of Raludotatug Deruxtecan (R-DXd) With or Without Bevacizumab in Participants With Ovarian Cancer Who Have Progressed During Treatment With PARP-inhibitors Treatment on First Line Maintenance (MK-5909-008/ENGOT-ov107/GOG-3142 / REJOICE-Ovarian05)](https://clinicaltrials.gov/study/NCT07743164) (NCT07743164)
+  идёт набор; лечение: R-DXd, Bevacizumab, Carboplatin, Paclitaxel, Gemcitabine, Pegylated liposomal doxorubicin (PLD); упоминаются: брюшина
 - **фаза 3** · [A Study to Evaluate the Efficacy and Safety of Sacituzumab Tirumotecan (MK-2870) Maintenance Treatment Versus Standard of Care in Participants With Platinum-sensitive Recurrent Ovarian Cancer (MK-2870-022/TroFuse-022/ENGOT-ov84/GOG-3103)](https://clinicaltrials.gov/study/NCT06824467) (NCT06824467)
   идёт набор; лечение: Sacituzumab tirumotecan, Bevacizumab, H1 receptor antagonist, H2 receptor antagonist, Acetaminophen (or equivalent), Dexamethasone (or equivalent); упоминаются: брюшина
+- **фаза 3** · [Minimally Invasive Surgery After Neoadjuvant Chemotherapy for the Treatment of Stage IIIC-IV Ovarian, Primary Peritoneal, or Fallopian Tube Cancer, LANCE Trial](https://clinicaltrials.gov/study/NCT04575935) (NCT04575935)
+  идёт набор; лечение: Chemotherapy, Laparotomy, Minimally Invasive Surgery, Quality-of-Life Assessment, Questionnaire Administration; упоминаются: печень, брюшина
 - **фаза 3** · [Study to Assess the Efficacy and Safety of Rina-S Plus Standard of Care Compared to Standard of Care for Maintenance Treatment of Participants With Recurrent Platinum-sensitive Ovarian Cancer After Second-line (2L) Platinum-based Doublet Chemotherapy](https://clinicaltrials.gov/study/NCT07225270) (NCT07225270)
   идёт набор; лечение: Rina-S, Bevacizumab; упоминаются: BRCA/HRD, брюшина
 - **фаза 3** · [Study of Trastuzumab Deruxtecan With Bevacizumab Versus Bevacizumab Monotherapy for First-line Maintenance in HER2-Expressing Ovarian Cancer (DESTINY-Ovarian01)](https://clinicaltrials.gov/study/NCT06819007) (NCT06819007)
@@ -56,12 +61,12 @@
   идёт набор; лечение: Carboplatin, Paclitaxel; упоминаются: печень, брюшина
 - **фаза 3** · [AZD5335 vs. Mirvetuximab Soravtansine in FRα-high and AZD5335 vs. Chemotherapy in FRα-low Platinum-resistant Ovarian Cancer](https://clinicaltrials.gov/study/NCT07218809) (NCT07218809)
   идёт набор; лечение: AZD5335, Mirvetuximab Soravtansine (MIRV), Paclitaxel, Pegylated liposomal Doxorubicin (PLD), Topotecan; упоминаются: BRCA/HRD, брюшина
+- **фаза 1/2** · [First-in-Human Study of Tersolisib (STX-478) as Monotherapy and in Combination With Other Antineoplastic Agents in Participants With Advanced Solid Tumors](https://clinicaltrials.gov/study/NCT05768139) (NCT05768139)
+  идёт набор; лечение: STX-478, Fulvestrant, Ribociclib, Palbociclib, Letrozole, Anastrozole; упоминаются: —
 - **фаза 2** · [Study of Dato-DXd as Monotherapy and in Combination With Anti-cancer Agents in Patients With Advanced Solid Tumours (TROPION-PanTumor03)](https://clinicaltrials.gov/study/NCT05489211) (NCT05489211)
   идёт набор; лечение: Datopotamab deruxtecan (Dato-DXd), Capecitabine, 5-Fluorouracil, Volrustomig, Carboplatin, Bevacizumab; упоминаются: —
 - **фаза 1/2** · [The Evaluation of PC14586 in Patients With Advanced Solid Tumors Harboring a TP53 Y220C Mutation (PYNNACLE)](https://clinicaltrials.gov/study/NCT04585750) (NCT04585750)
   идёт набор; лечение: rezatapopt, pembrolizumab; упоминаются: KRAS/RAS, PD-L1
-- **фаза 1/2** · [First-in-Human Study of Tersolisib (STX-478) as Monotherapy and in Combination With Other Antineoplastic Agents in Participants With Advanced Solid Tumors](https://clinicaltrials.gov/study/NCT05768139) (NCT05768139)
-  идёт набор; лечение: STX-478, Fulvestrant, Ribociclib, Palbociclib, Letrozole, Anastrozole; упоминаются: —
 - **фаза 2** · [A Study to Learn More About How Well Treatment With Sevabertinib (BAY 2927088) Tablets Works and How Safe it is in Participants Who Have a Solid Tumor With Mutations of the Human Epidermal Growth Factor Receptor 2 (HER2)](https://clinicaltrials.gov/study/NCT06760819) (NCT06760819)
   идёт набор; лечение: BAY2927088; упоминаются: HER2
 - **фаза 1/2** · [A Study of Tulmimetostat DZR123 (CPI-0209) in Patients With Advanced Solid Tumors and Lymphomas](https://clinicaltrials.gov/study/NCT04104776) (NCT04104776)
@@ -102,12 +107,12 @@
   идёт набор; лечение: Intraperitoneal chemotherapy during surgery; упоминаются: печень, брюшина
 - **фаза 2** · [Two Therapeutic Strategies in First-line in Patients With Epithelial Advanced Ovarian Cancer](https://clinicaltrials.gov/study/NCT03025477) (NCT03025477)
   идёт набор; лечение: CC0 - Carboplatin (IV) - Paclitaxel (IV), CC0 - Cisplatin (IP) - Epirubicin (IV), CC>0 - Carboplatin (IV)- Paclitaxel (IV), CC>0 - Cisplatin (IP/IV)- Epirubicin (IV); упоминаются: брюшина
-- **фаза 1** · [Study of STP938 (Dencatistat) in Advanced Solid Tumours](https://clinicaltrials.gov/study/NCT06297525) (NCT06297525)
-  идёт набор; лечение: STP938; упоминаются: печень
-- **фаза 1** · [A Study of LY4052031 in Participants With Advanced or Metastatic Urothelial Cancer or Other Solid Tumors](https://clinicaltrials.gov/study/NCT06465069) (NCT06465069)
-  идёт набор; лечение: LY4052031, Pembrolizumab; упоминаются: —
 - **фаза 1** · [A Study of Azenosertib (ZN-c3) in Patients With Ovarian Cancer](https://clinicaltrials.gov/study/NCT04516447) (NCT04516447)
   идёт набор; лечение: Azenosertib, Carboplatin, Pegylated liposomal doxorubicin, Paclitaxel, Gemcitabine, Bevacizumab; упоминаются: брюшина
+- **фаза 1** · [A Study of LY4052031 in Participants With Advanced or Metastatic Urothelial Cancer or Other Solid Tumors](https://clinicaltrials.gov/study/NCT06465069) (NCT06465069)
+  идёт набор; лечение: LY4052031, Pembrolizumab; упоминаются: —
+- **фаза 1** · [Study of STP938 (Dencatistat) in Advanced Solid Tumours](https://clinicaltrials.gov/study/NCT06297525) (NCT06297525)
+  идёт набор; лечение: STP938; упоминаются: печень
 - **фаза 1** · [A Study of LY4336619 in Adult Participants With Advanced Solid Tumors](https://clinicaltrials.gov/study/NCT07928258) (NCT07928258)
   ещё не начат набор; лечение: LY4336619, Sofetabart Mipitecan (Sofe-M); упоминаются: —
 - **фаза 1** · [A Study to Test How Well Different Doses of BI 3820768 Are Tolerated by People With Advanced Cancer (Solid Tumours)](https://clinicaltrials.gov/study/NCT07306559) (NCT07306559)
@@ -150,15 +155,13 @@
   идёт набор; лечение: Patients treated with platinum based-chemotherapy; упоминаются: —
 - **фаза не указана** · [Development of a Cinical and Biological Database in Ovarian, Fallopian Tube and Peritoneal Cancers](https://clinicaltrials.gov/study/NCT03976999) (NCT03976999)
   идёт набор; лечение: Biological collection; упоминаются: брюшина
-- **фаза не указана** · [Predictive Value of Progastrin Titer at Diagnosis and of Progastrin Kinetics During Treatment in Cancer Patients](https://clinicaltrials.gov/study/NCT03787056) (NCT03787056)
-  идёт набор; лечение: Blood draws; упоминаются: печень
 
 ## Польша — 20
 
-- **фаза 3** · [A Clinical Trial of Raludotatug Deruxtecan (R-DXd) With or Without Bevacizumab in Participants With Ovarian Cancer Who Have Progressed During Treatment With PARP-inhibitors Treatment on First Line Maintenance (MK-5909-008/ENGOT-ov107/GOG-3142 / REJOICE-Ovarian05)](https://clinicaltrials.gov/study/NCT07743164) (NCT07743164)
-  идёт набор; лечение: R-DXd, Bevacizumab, Carboplatin, Paclitaxel, Gemcitabine, Pegylated liposomal doxorubicin (PLD); упоминаются: брюшина
 - **фаза 3** · [A Clinical Trial of Sac-TMT in People With Non-HRD Positive Advanced Ovarian Cancer (MK-2870-021)](https://clinicaltrials.gov/study/NCT07318558) (NCT07318558)
   идёт набор; лечение: Sacituzumab tirumotecan, Bevacizumab, Rescue Medications; упоминаются: BRCA/HRD, брюшина
+- **фаза 3** · [A Clinical Trial of Raludotatug Deruxtecan (R-DXd) With or Without Bevacizumab in Participants With Ovarian Cancer Who Have Progressed During Treatment With PARP-inhibitors Treatment on First Line Maintenance (MK-5909-008/ENGOT-ov107/GOG-3142 / REJOICE-Ovarian05)](https://clinicaltrials.gov/study/NCT07743164) (NCT07743164)
+  идёт набор; лечение: R-DXd, Bevacizumab, Carboplatin, Paclitaxel, Gemcitabine, Pegylated liposomal doxorubicin (PLD); упоминаются: брюшина
 - **фаза 3** · [A Study to Evaluate the Efficacy and Safety of Sacituzumab Tirumotecan (MK-2870) Maintenance Treatment Versus Standard of Care in Participants With Platinum-sensitive Recurrent Ovarian Cancer (MK-2870-022/TroFuse-022/ENGOT-ov84/GOG-3103)](https://clinicaltrials.gov/study/NCT06824467) (NCT06824467)
   идёт набор; лечение: Sacituzumab tirumotecan, Bevacizumab, H1 receptor antagonist, H2 receptor antagonist, Acetaminophen (or equivalent), Dexamethasone (or equivalent); упоминаются: брюшина
 - **фаза 3** · [Study to Assess the Efficacy and Safety of Rina-S With or Without Bevacizumab Compared to Investigator's Choice of Platinum-based Chemotherapy With or Without Bevacizumab as Second-line Treatment in Participants With Recurrent Platinum-sensitive Ovarian Cancer](https://clinicaltrials.gov/study/NCT07564141) (NCT07564141)
@@ -208,14 +211,14 @@
   идёт набор; лечение: AZD5335, Mirvetuximab Soravtansine (MIRV), Paclitaxel, Pegylated liposomal Doxorubicin (PLD), Topotecan; упоминаются: BRCA/HRD, брюшина
 - **фаза 3** · [Niraparib vs Niraparib Plus Bevacizumab in Patients With Platinum/Taxane-based Chemotherapy in Advanced Ovarian Cancer](https://clinicaltrials.gov/study/NCT05009082) (NCT05009082)
   идёт набор; лечение: Carboplatin, Paclitaxel, Bevacizumab, Niraparib; упоминаются: BRCA/HRD, печень, брюшина
-- **фаза 1/2** · [FiH Study to Investigate Safety, PK and Efficacy of the NaPi2b ADC TUB-040 in Patients With PROC or r/r Adenocarcinoma NSCLC](https://clinicaltrials.gov/study/NCT06303505) (NCT06303505)
-  идёт набор; лечение: TUB-040, Bevacizumab; упоминаются: —
-- **фаза 1/2** · [A Study of BMS-986340 as Monotherapy and as Combination Therapy in Participants With Advanced Solid Tumors](https://clinicaltrials.gov/study/NCT04895709) (NCT04895709)
-  идёт набор; лечение: BMS-986340, BMS-936558-01, Docetaxel, Pumitamig; упоминаются: —
-- **фаза 1/2** · [The Evaluation of PC14586 in Patients With Advanced Solid Tumors Harboring a TP53 Y220C Mutation (PYNNACLE)](https://clinicaltrials.gov/study/NCT04585750) (NCT04585750)
-  идёт набор; лечение: rezatapopt, pembrolizumab; упоминаются: KRAS/RAS, PD-L1
 - **фаза 1/2** · [First-in-Human Study of Tersolisib (STX-478) as Monotherapy and in Combination With Other Antineoplastic Agents in Participants With Advanced Solid Tumors](https://clinicaltrials.gov/study/NCT05768139) (NCT05768139)
   идёт набор; лечение: STX-478, Fulvestrant, Ribociclib, Palbociclib, Letrozole, Anastrozole; упоминаются: —
+- **фаза 1/2** · [FiH Study to Investigate Safety, PK and Efficacy of the NaPi2b ADC TUB-040 in Patients With PROC or r/r Adenocarcinoma NSCLC](https://clinicaltrials.gov/study/NCT06303505) (NCT06303505)
+  идёт набор; лечение: TUB-040, Bevacizumab; упоминаются: —
+- **фаза 1/2** · [The Evaluation of PC14586 in Patients With Advanced Solid Tumors Harboring a TP53 Y220C Mutation (PYNNACLE)](https://clinicaltrials.gov/study/NCT04585750) (NCT04585750)
+  идёт набор; лечение: rezatapopt, pembrolizumab; упоминаются: KRAS/RAS, PD-L1
+- **фаза 1/2** · [A Study of BMS-986340 as Monotherapy and as Combination Therapy in Participants With Advanced Solid Tumors](https://clinicaltrials.gov/study/NCT04895709) (NCT04895709)
+  идёт набор; лечение: BMS-986340, BMS-936558-01, Docetaxel, Pumitamig; упоминаются: —
 - **фаза 1/2** · [A Study to Evaluate the Efficacy and Safety of Ifinatamab Deruxtecan (I-DXd) in Subjects With Recurrent or Metastatic Solid Tumors (IDeate-PanTumor02)](https://clinicaltrials.gov/study/NCT06330064) (NCT06330064)
   идёт набор; лечение: Ifinatamab deruxtecan; упоминаются: BRAF, MSI/dMMR, HER2, PD-L1, печень, брюшина
 
@@ -233,10 +236,12 @@
 - **фаза 3** · [Torvutatug Samrotecan Plus Bevacizumab as First-line Maintenance in Non-Homologous Recombination Deficiency (Non-HRD) Positive Advanced Epithelial Ovarian Cancer](https://clinicaltrials.gov/study/NCT07851025) (NCT07851025)
   идёт набор; лечение: Torvutatug samrotecan, Bevacizumab; упоминаются: BRCA/HRD, брюшина
 
-## Венгрия — 8
+## Венгрия — 9
 
 - **фаза 3** · [A Clinical Trial of Sac-TMT in People With Non-HRD Positive Advanced Ovarian Cancer (MK-2870-021)](https://clinicaltrials.gov/study/NCT07318558) (NCT07318558)
   идёт набор; лечение: Sacituzumab tirumotecan, Bevacizumab, Rescue Medications; упоминаются: BRCA/HRD, брюшина
+- **фаза 3** · [A Clinical Trial of Raludotatug Deruxtecan (R-DXd) With or Without Bevacizumab in Participants With Ovarian Cancer Who Have Progressed During Treatment With PARP-inhibitors Treatment on First Line Maintenance (MK-5909-008/ENGOT-ov107/GOG-3142 / REJOICE-Ovarian05)](https://clinicaltrials.gov/study/NCT07743164) (NCT07743164)
+  идёт набор; лечение: R-DXd, Bevacizumab, Carboplatin, Paclitaxel, Gemcitabine, Pegylated liposomal doxorubicin (PLD); упоминаются: брюшина
 - **фаза 3** · [A Study to Evaluate the Efficacy and Safety of Sacituzumab Tirumotecan (MK-2870) Maintenance Treatment Versus Standard of Care in Participants With Platinum-sensitive Recurrent Ovarian Cancer (MK-2870-022/TroFuse-022/ENGOT-ov84/GOG-3103)](https://clinicaltrials.gov/study/NCT06824467) (NCT06824467)
   идёт набор; лечение: Sacituzumab tirumotecan, Bevacizumab, H1 receptor antagonist, H2 receptor antagonist, Acetaminophen (or equivalent), Dexamethasone (or equivalent); упоминаются: брюшина
 - **фаза 3** · [Study of Trastuzumab Deruxtecan With Bevacizumab Versus Bevacizumab Monotherapy for First-line Maintenance in HER2-Expressing Ovarian Cancer (DESTINY-Ovarian01)](https://clinicaltrials.gov/study/NCT06819007) (NCT06819007)
@@ -254,10 +259,10 @@
 
 ## Чехия — 7
 
-- **фаза 3** · [A Clinical Trial of Raludotatug Deruxtecan (R-DXd) With or Without Bevacizumab in Participants With Ovarian Cancer Who Have Progressed During Treatment With PARP-inhibitors Treatment on First Line Maintenance (MK-5909-008/ENGOT-ov107/GOG-3142 / REJOICE-Ovarian05)](https://clinicaltrials.gov/study/NCT07743164) (NCT07743164)
-  идёт набор; лечение: R-DXd, Bevacizumab, Carboplatin, Paclitaxel, Gemcitabine, Pegylated liposomal doxorubicin (PLD); упоминаются: брюшина
 - **фаза 3** · [A Clinical Trial of Sac-TMT in People With Non-HRD Positive Advanced Ovarian Cancer (MK-2870-021)](https://clinicaltrials.gov/study/NCT07318558) (NCT07318558)
   идёт набор; лечение: Sacituzumab tirumotecan, Bevacizumab, Rescue Medications; упоминаются: BRCA/HRD, брюшина
+- **фаза 3** · [A Clinical Trial of Raludotatug Deruxtecan (R-DXd) With or Without Bevacizumab in Participants With Ovarian Cancer Who Have Progressed During Treatment With PARP-inhibitors Treatment on First Line Maintenance (MK-5909-008/ENGOT-ov107/GOG-3142 / REJOICE-Ovarian05)](https://clinicaltrials.gov/study/NCT07743164) (NCT07743164)
+  идёт набор; лечение: R-DXd, Bevacizumab, Carboplatin, Paclitaxel, Gemcitabine, Pegylated liposomal doxorubicin (PLD); упоминаются: брюшина
 - **фаза 3** · [A Study to Evaluate the Efficacy and Safety of Sacituzumab Tirumotecan (MK-2870) Maintenance Treatment Versus Standard of Care in Participants With Platinum-sensitive Recurrent Ovarian Cancer (MK-2870-022/TroFuse-022/ENGOT-ov84/GOG-3103)](https://clinicaltrials.gov/study/NCT06824467) (NCT06824467)
   идёт набор; лечение: Sacituzumab tirumotecan, Bevacizumab, H1 receptor antagonist, H2 receptor antagonist, Acetaminophen (or equivalent), Dexamethasone (or equivalent); упоминаются: брюшина
 - **фаза 3** · [Study of Trastuzumab Deruxtecan With Bevacizumab Versus Bevacizumab Monotherapy for First-line Maintenance in HER2-Expressing Ovarian Cancer (DESTINY-Ovarian01)](https://clinicaltrials.gov/study/NCT06819007) (NCT06819007)
@@ -290,10 +295,10 @@
 
 - **фаза 3** · [A Clinical Trial of Sac-TMT in People With Non-HRD Positive Advanced Ovarian Cancer (MK-2870-021)](https://clinicaltrials.gov/study/NCT07318558) (NCT07318558)
   идёт набор; лечение: Sacituzumab tirumotecan, Bevacizumab, Rescue Medications; упоминаются: BRCA/HRD, брюшина
-- **фаза 3** · [Minimally Invasive Surgery After Neoadjuvant Chemotherapy for the Treatment of Stage IIIC-IV Ovarian, Primary Peritoneal, or Fallopian Tube Cancer, LANCE Trial](https://clinicaltrials.gov/study/NCT04575935) (NCT04575935)
-  идёт набор; лечение: Chemotherapy, Laparotomy, Minimally Invasive Surgery, Quality-of-Life Assessment, Questionnaire Administration; упоминаются: печень, брюшина
 - **фаза 3** · [A Study to Evaluate the Efficacy and Safety of Sacituzumab Tirumotecan (MK-2870) Maintenance Treatment Versus Standard of Care in Participants With Platinum-sensitive Recurrent Ovarian Cancer (MK-2870-022/TroFuse-022/ENGOT-ov84/GOG-3103)](https://clinicaltrials.gov/study/NCT06824467) (NCT06824467)
   идёт набор; лечение: Sacituzumab tirumotecan, Bevacizumab, H1 receptor antagonist, H2 receptor antagonist, Acetaminophen (or equivalent), Dexamethasone (or equivalent); упоминаются: брюшина
+- **фаза 3** · [Minimally Invasive Surgery After Neoadjuvant Chemotherapy for the Treatment of Stage IIIC-IV Ovarian, Primary Peritoneal, or Fallopian Tube Cancer, LANCE Trial](https://clinicaltrials.gov/study/NCT04575935) (NCT04575935)
+  идёт набор; лечение: Chemotherapy, Laparotomy, Minimally Invasive Surgery, Quality-of-Life Assessment, Questionnaire Administration; упоминаются: печень, брюшина
 - **фаза 3** · [Study to Assess the Efficacy and Safety of Rina-S Plus Standard of Care Compared to Standard of Care for Maintenance Treatment of Participants With Recurrent Platinum-sensitive Ovarian Cancer After Second-line (2L) Platinum-based Doublet Chemotherapy](https://clinicaltrials.gov/study/NCT07225270) (NCT07225270)
   идёт набор; лечение: Rina-S, Bevacizumab; упоминаются: BRCA/HRD, брюшина
 - **фаза 3** · [Study of Trastuzumab Deruxtecan With Bevacizumab Versus Bevacizumab Monotherapy for First-line Maintenance in HER2-Expressing Ovarian Cancer (DESTINY-Ovarian01)](https://clinicaltrials.gov/study/NCT06819007) (NCT06819007)
@@ -316,13 +321,15 @@
   идёт набор; лечение: Letrozole tablets, carboplatin AUC 5 and paclitaxel 175 mg/m2; упоминаются: печень, брюшина
 - **фаза 3** · [MITO 35B: Olaparib Beyond Progression Compared to Platinum Chemotherapy After Secondary Cytoreductive Surgery in Recurrent Ovarian Cancer Patients.](https://clinicaltrials.gov/study/NCT05255471) (NCT05255471)
   идёт набор; лечение: Olaparib, Chemotherapy drug; упоминаются: BRCA/HRD, печень, брюшина
-- **фаза 2** · [Study of Dato-DXd as Monotherapy and in Combination With Anti-cancer Agents in Patients With Advanced Solid Tumours (TROPION-PanTumor03)](https://clinicaltrials.gov/study/NCT05489211) (NCT05489211)
-  идёт набор; лечение: Datopotamab deruxtecan (Dato-DXd), Capecitabine, 5-Fluorouracil, Volrustomig, Carboplatin, Bevacizumab; упоминаются: —
+- **фаза 1/2** · [First-in-Human Study of Tersolisib (STX-478) as Monotherapy and in Combination With Other Antineoplastic Agents in Participants With Advanced Solid Tumors](https://clinicaltrials.gov/study/NCT05768139) (NCT05768139)
+  идёт набор; лечение: STX-478, Fulvestrant, Ribociclib, Palbociclib, Letrozole, Anastrozole; упоминаются: —
 
-## Испания — 66
+## Испания — 67
 
 - **фаза 3** · [A Clinical Trial of Sac-TMT in People With Non-HRD Positive Advanced Ovarian Cancer (MK-2870-021)](https://clinicaltrials.gov/study/NCT07318558) (NCT07318558)
   идёт набор; лечение: Sacituzumab tirumotecan, Bevacizumab, Rescue Medications; упоминаются: BRCA/HRD, брюшина
+- **фаза 3** · [A Clinical Trial of Raludotatug Deruxtecan (R-DXd) With or Without Bevacizumab in Participants With Ovarian Cancer Who Have Progressed During Treatment With PARP-inhibitors Treatment on First Line Maintenance (MK-5909-008/ENGOT-ov107/GOG-3142 / REJOICE-Ovarian05)](https://clinicaltrials.gov/study/NCT07743164) (NCT07743164)
+  идёт набор; лечение: R-DXd, Bevacizumab, Carboplatin, Paclitaxel, Gemcitabine, Pegylated liposomal doxorubicin (PLD); упоминаются: брюшина
 - **фаза 3** · [A Study to Evaluate the Efficacy and Safety of Sacituzumab Tirumotecan (MK-2870) Maintenance Treatment Versus Standard of Care in Participants With Platinum-sensitive Recurrent Ovarian Cancer (MK-2870-022/TroFuse-022/ENGOT-ov84/GOG-3103)](https://clinicaltrials.gov/study/NCT06824467) (NCT06824467)
   идёт набор; лечение: Sacituzumab tirumotecan, Bevacizumab, H1 receptor antagonist, H2 receptor antagonist, Acetaminophen (or equivalent), Dexamethasone (or equivalent); упоминаются: брюшина
 - **фаза 3** · [Study to Assess the Efficacy and Safety of Rina-S With or Without Bevacizumab Compared to Investigator's Choice of Platinum-based Chemotherapy With or Without Bevacizumab as Second-line Treatment in Participants With Recurrent Platinum-sensitive Ovarian Cancer](https://clinicaltrials.gov/study/NCT07564141) (NCT07564141)
@@ -345,12 +352,10 @@
   идёт набор; лечение: Niraparib, Niraparib + TSR-042 (Dostarlimab), Chemotherapy Drugs; упоминаются: печень
 - **фаза 3** · [AZD5335 vs. Mirvetuximab Soravtansine in FRα-high and AZD5335 vs. Chemotherapy in FRα-low Platinum-resistant Ovarian Cancer](https://clinicaltrials.gov/study/NCT07218809) (NCT07218809)
   идёт набор; лечение: AZD5335, Mirvetuximab Soravtansine (MIRV), Paclitaxel, Pegylated liposomal Doxorubicin (PLD), Topotecan; упоминаются: BRCA/HRD, брюшина
-- **фаза 1/2** · [FiH Study to Investigate Safety, PK and Efficacy of the NaPi2b ADC TUB-040 in Patients With PROC or r/r Adenocarcinoma NSCLC](https://clinicaltrials.gov/study/NCT06303505) (NCT06303505)
-  идёт набор; лечение: TUB-040, Bevacizumab; упоминаются: —
-- **фаза 1/2** · [Study of AZD9574 as Monotherapy and in Combination With Anti-cancer Agents in Participants With Advanced Solid Malignancies](https://clinicaltrials.gov/study/NCT05417594) (NCT05417594)
-  идёт набор; лечение: AZD9574, Temozolomide (TMZ), (11C)AZ1419 3391, Trastuzumab Deruxtecan (T-DXd), Datopotamab Deruxtecan (Dato-DXd); упоминаются: HER2, BRCA/HRD, брюшина
-- **фаза 2** · [Study of Dato-DXd as Monotherapy and in Combination With Anti-cancer Agents in Patients With Advanced Solid Tumours (TROPION-PanTumor03)](https://clinicaltrials.gov/study/NCT05489211) (NCT05489211)
-  идёт набор; лечение: Datopotamab deruxtecan (Dato-DXd), Capecitabine, 5-Fluorouracil, Volrustomig, Carboplatin, Bevacizumab; упоминаются: —
+- **фаза 2** · [Status of HRD That Lead to a Benefit From Olaparib in Combination With Bevacizumab (STROBE Trial)](https://clinicaltrials.gov/study/NCT06377267) (NCT06377267)
+  идёт набор; лечение: Bevacizumab, Olaparib; упоминаются: BRCA/HRD, брюшина
+- **фаза 1/2** · [First-in-Human Study of Tersolisib (STX-478) as Monotherapy and in Combination With Other Antineoplastic Agents in Participants With Advanced Solid Tumors](https://clinicaltrials.gov/study/NCT05768139) (NCT05768139)
+  идёт набор; лечение: STX-478, Fulvestrant, Ribociclib, Palbociclib, Letrozole, Anastrozole; упоминаются: —
 
 ## Бельгия — 25
 
@@ -370,10 +375,10 @@
   идёт набор; лечение: avutometinib, Defactinib, Pegylated liposomal doxorubicin, Paclitaxel, Letrozole, Anastrozole; упоминаются: KRAS/RAS, брюшина
 - **фаза 3** · [AZD5335 vs. Mirvetuximab Soravtansine in FRα-high and AZD5335 vs. Chemotherapy in FRα-low Platinum-resistant Ovarian Cancer](https://clinicaltrials.gov/study/NCT07218809) (NCT07218809)
   идёт набор; лечение: AZD5335, Mirvetuximab Soravtansine (MIRV), Paclitaxel, Pegylated liposomal Doxorubicin (PLD), Topotecan; упоминаются: BRCA/HRD, брюшина
-- **фаза 1/2** · [FiH Study to Investigate Safety, PK and Efficacy of the NaPi2b ADC TUB-040 in Patients With PROC or r/r Adenocarcinoma NSCLC](https://clinicaltrials.gov/study/NCT06303505) (NCT06303505)
-  идёт набор; лечение: TUB-040, Bevacizumab; упоминаются: —
 - **фаза 1/2** · [First-in-Human Study of Tersolisib (STX-478) as Monotherapy and in Combination With Other Antineoplastic Agents in Participants With Advanced Solid Tumors](https://clinicaltrials.gov/study/NCT05768139) (NCT05768139)
   идёт набор; лечение: STX-478, Fulvestrant, Ribociclib, Palbociclib, Letrozole, Anastrozole; упоминаются: —
+- **фаза 1/2** · [FiH Study to Investigate Safety, PK and Efficacy of the NaPi2b ADC TUB-040 in Patients With PROC or r/r Adenocarcinoma NSCLC](https://clinicaltrials.gov/study/NCT06303505) (NCT06303505)
+  идёт набор; лечение: TUB-040, Bevacizumab; упоминаются: —
 - **фаза 1/2** · [A Study to Evaluate the Efficacy and Safety of Ifinatamab Deruxtecan (I-DXd) in Subjects With Recurrent or Metastatic Solid Tumors (IDeate-PanTumor02)](https://clinicaltrials.gov/study/NCT06330064) (NCT06330064)
   идёт набор; лечение: Ifinatamab deruxtecan; упоминаются: BRAF, MSI/dMMR, HER2, PD-L1, печень, брюшина
 - **фаза 1/2** · [A Phase I/IIa Study of AZD8205 Given Alone or Combined, in Participants With Advanced/Metastatic Solid Malignancies](https://clinicaltrials.gov/study/NCT05123482) (NCT05123482)
@@ -438,3 +443,5 @@
   ещё не начат набор; лечение: Oral Clucose Tolerance Test (oGTT); упоминаются: —
 - **фаза не указана** · [Save the Ovaries - Surgical Management of Simple Ovarian Cysts in Children and Adolescents](https://clinicaltrials.gov/study/NCT06852313) (NCT06852313)
   идёт набор; лечение: Laparoscopic ovarian cyst surgery; упоминаются: —
+
+С прошлого запуска набор закрыт: NCT07286266, NCT07684612

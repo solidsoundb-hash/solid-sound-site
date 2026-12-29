@@ -1,6 +1,6 @@
 # Ответы на вопросы по здоровью
 
-Проверено 2026-12-28. Вопросов: 17.
+Проверено 2026-12-29. Вопросов: 17.
 
 Сводку пишет ИИ по аннотациям статей. Вывод без источника или с числом, которого нет в источнике, отбрасывается. Ошибки в смысле всё равно возможны: важное сверять со статьёй и врачом.
 
@@ -135,21 +135,21 @@
 
 ## Как по РЭА (CEA) судить, действует ли лечение метастатического рака толстой кишки?
 
-Найдено работ: 24
+Найдено работ: 25
 
 
 Источники:
 
 1. [Exploring Early Kinetic Profiles of CEA, ctDNA and cfDNA in Patients With RAS-/BRAF-Mutated Metastatic Colorectal Cancer.](https://europepmc.org/article/MED/39743478) — фаза 3, 2024-12-03
 2. [Meta-analysis of the prognostic value of serum carcinoembryonic antigen in patients with colorectal cancer liver metastases after hepatectomy.](https://europepmc.org/article/MED/37997904) — метаанализ, 2023-11-13
-3. [Significance of CEA Dynamics and Systemic Inflammatory Markers in HER2-Positive Metastatic Colorectal Cancer Patients Undergoing First-Line Chemotherapy: A Real-World Cohort Study.](https://europepmc.org/article/MED/41597386) — наблюдательное или другое, 2026-01-02
-4. [Beyond individual markers: Prognostic value of the combined CEA/PNI score in metastatic colorectal cancer as a predictor of survival.](https://europepmc.org/article/MED/42008520) — наблюдательное или другое, 2026-04-20
-5. [Novel tumor marker index combining carcinoembryonic antigen and carbohydrate antigen 19-9: New prognostic factor for metastatic colorectal cancer.](https://europepmc.org/article/MED/40487947) — наблюдательное или другое, 2025-05-01
-6. [Carcinoembryonic antigen kinetics predict response to first-line treatment in metastatic colorectal cancer: Analysis from PRODIGE 9 trial.](https://europepmc.org/article/MED/36725401) — наблюдательное или другое, 2023-01-31
-7. [Gamma-Glutamyl Transferase Plus Carcinoembryonic Antigen Ratio Index: A Promising Biomarker Associated with Treatment Response to Neoadjuvant Chemotherapy for Patients with Colorectal Cancer Liver Metastases.](https://europepmc.org/article/MED/39996917) — наблюдательное или другое, 2025-02-18
-8. [Statistical Modeling of Relations Between PET/CT Parameters and CEA in Recurrent and Metastatic Colorectal Cancer.](https://europepmc.org/article/MED/37711491) — наблюдательное или другое, 2023-06-01
-9. [CEA dynamics for predicting response after anti-EGFR monoclonal antibody treatment in metastatic colorectal cancer.](https://europepmc.org/article/MED/37185297) — наблюдательное или другое, 2023-04-25
-10. [Preclinical efficacy of a HER2 synNotch/CEA-CAR combinatorial immunotherapy against colorectal cancer with HER2 amplification.](https://europepmc.org/article/MED/38894542) — наблюдательное или другое, 2024-06-17
+3. [CEA-directed T-cell engagers in microsatellite-stable colorectal cancer: from target expression to patient selection.](https://europepmc.org/article/MED/43246732) — обзор, 2026-12-11
+4. [Significance of CEA Dynamics and Systemic Inflammatory Markers in HER2-Positive Metastatic Colorectal Cancer Patients Undergoing First-Line Chemotherapy: A Real-World Cohort Study.](https://europepmc.org/article/MED/41597386) — наблюдательное или другое, 2026-01-02
+5. [Beyond individual markers: Prognostic value of the combined CEA/PNI score in metastatic colorectal cancer as a predictor of survival.](https://europepmc.org/article/MED/42008520) — наблюдательное или другое, 2026-04-20
+6. [Novel tumor marker index combining carcinoembryonic antigen and carbohydrate antigen 19-9: New prognostic factor for metastatic colorectal cancer.](https://europepmc.org/article/MED/40487947) — наблюдательное или другое, 2025-05-01
+7. [Carcinoembryonic antigen kinetics predict response to first-line treatment in metastatic colorectal cancer: Analysis from PRODIGE 9 trial.](https://europepmc.org/article/MED/36725401) — наблюдательное или другое, 2023-01-31
+8. [Gamma-Glutamyl Transferase Plus Carcinoembryonic Antigen Ratio Index: A Promising Biomarker Associated with Treatment Response to Neoadjuvant Chemotherapy for Patients with Colorectal Cancer Liver Metastases.](https://europepmc.org/article/MED/39996917) — наблюдательное или другое, 2025-02-18
+9. [Statistical Modeling of Relations Between PET/CT Parameters and CEA in Recurrent and Metastatic Colorectal Cancer.](https://europepmc.org/article/MED/37711491) — наблюдательное или другое, 2023-06-01
+10. [CEA dynamics for predicting response after anti-EGFR monoclonal antibody treatment in metastatic colorectal cancer.](https://europepmc.org/article/MED/37185297) — наблюдательное или другое, 2023-04-25
 
 ## Стома без непроходимости при IV стадии рака толстой кишки: когда она нужна?
 
@@ -199,8 +199,8 @@
 3. [Pembrolizumab plus weekly paclitaxel in platinum-resistant recurrent ovarian cancer (ENGOT-ov65/KEYNOTE-B96): a multicentre, randomised, double-blind, phase 3 study.](https://europepmc.org/article/MED/41974150) — фаза 3, 2026-04-10
 4. [Mirvetuximab Soravtansine in FRα-Positive, Platinum-Resistant Ovarian Cancer.](https://europepmc.org/article/MED/38055253) — фаза 3, 2023-12-01
 5. [Patient-reported outcomes from the MIRASOL trial evaluating mirvetuximab soravtansine versus chemotherapy in patients with folate receptor α-positive, platinum-resistant ovarian cancer: a randomised, open-label, phase 3 trial.](https://europepmc.org/article/MED/40179908) — фаза 3, 2025-04-01
-6. [Immune checkpoint inhibitor-based combination therapy for platinum-resistant or platinum-refractory recurrent ovarian cancer: a systematic review and meta-analysis of prospective trials.](https://europepmc.org/article/MED/42718730) — метаанализ, 2026-08-26
-7. [Can we learn from failures? A systematic review of phase III trials in platinum-resistant ovarian cancer.](https://europepmc.org/article/MED/39878268) — фаза 3, 2024-12-17
+6. [Can we learn from failures? A systematic review of phase III trials in platinum-resistant ovarian cancer.](https://europepmc.org/article/MED/39878268) — фаза 3, 2024-12-17
+7. [Immune checkpoint inhibitor-based combination therapy for platinum-resistant or platinum-refractory recurrent ovarian cancer: a systematic review and meta-analysis of prospective trials.](https://europepmc.org/article/MED/42718730) — метаанализ, 2026-08-26
 8. [Pembrolizumab and epigenetic modification with azacitidine reshapes the tumor microenvironment of platinum-resistant epithelial ovarian cancer: a phase 2 non-randomized clinical trial.](https://europepmc.org/article/MED/41652014) — рандомизированное, 2026-02-06
 9. [Phase III, randomized trial of mirvetuximab soravtansine versus chemotherapy in patients with platinum-resistant ovarian cancer: primary analysis of FORWARD I.](https://europepmc.org/article/MED/33667670) — фаза 3, 2021-03-02
 10. [Comparison of target agent treatment strategies for platinum-resistant recurrent ovarian cancer: A Bayesian network meta-analysis.](https://europepmc.org/article/MED/38788019) — метаанализ, 2024-05-01
@@ -225,7 +225,7 @@
 
 ## Хеликобактер пилори: какая схема лечения лучше и сколько дней?
 
-Найдено работ: 1292
+Найдено работ: 1294
 
 
 Источники:
@@ -261,39 +261,39 @@
 
 ## Эндометриоидная киста яичника: наблюдать, лечить гормонами или оперировать?
 
-Найдено работ: 150
+Найдено работ: 151
 
 
 Источники:
 
 1. [Balancing ovarian preservation and recurrence risk: A systematic review and meta-analysis of cystectomy versus ablative methods in endometrioma management.](https://europepmc.org/article/MED/42424709) — метаанализ, 2026-07-06
-2. [INTEGRATED MANAGEMENT OF OVARIAN ENDOMETRIOMAS: PRE- AND POST-SURGICAL USE OF DIENOGEST.](https://europepmc.org/article/MED/39724904) — рандомизированное, 2024-10-01
-3. [Catheter-Directed Sclerotherapy Versus Ovarian Cystectomy for Unilateral Ovarian Endometrioma: A Pilot Randomized Controlled Trial.](https://europepmc.org/article/MED/41879728) — рандомизированное, 2026-03-25
-4. [Recurrence after surgery for endometrioma: a systematic review and meta-analyses.](https://europepmc.org/article/MED/39098538) — метаанализ, 2024-08-05
-5. [The Impact of Laparoscopic Cystectomy for Ovarian Endometrioma on Anti-Müllerian Hormone Levels: A Systematic Review and Meta-Analysis.](https://europepmc.org/article/MED/40179834) — метаанализ, 2025-04-03
-6. [Impact of Ablation Versus Cystectomy for Endometrioma on Ovarian Reserve, Recurrence, and Pregnancy: An Updated Meta-Analysis.](https://europepmc.org/article/MED/38509401) — метаанализ, 2024-03-20
-7. [Ovario-protective effect of intra-ovarian injection of platelet rich plasma (PRP) after laparoscopic cystectomy of ovarian endometrioma: a randomized control trial.](https://europepmc.org/article/MED/41035078) — рандомизированное, 2025-10-01
-8. [Ultrasound-guided ethanol sclerotherapy versus laparoscopic surgery for endometriomas: a randomized clinical trial in a real-world setting.](https://europepmc.org/article/MED/41186685) — рандомизированное, 2025-11-04
-9. [Ethanol sclerotherapy for management of endometriomas: an overview of systematic reviews.](https://europepmc.org/article/MED/41341130) — систематический обзор, 2025-11-18
-10. [Systematic Review and Meta-Analysis: Impact of Various Hemostasis Methods on Ovarian Reserve Function in Laparoscopic Cystectomy for Ovarian Endometriomas.](https://europepmc.org/article/MED/38064608) — метаанализ, 2024-08-01
+2. [Ovarian sclerotherapy vs surgery for the management of endometrioma: a systematic review and meta-analysis of clinical and fertility outcomes.](https://europepmc.org/article/MED/43249222) — метаанализ, 2026-11-28
+3. [INTEGRATED MANAGEMENT OF OVARIAN ENDOMETRIOMAS: PRE- AND POST-SURGICAL USE OF DIENOGEST.](https://europepmc.org/article/MED/39724904) — рандомизированное, 2024-10-01
+4. [Catheter-Directed Sclerotherapy Versus Ovarian Cystectomy for Unilateral Ovarian Endometrioma: A Pilot Randomized Controlled Trial.](https://europepmc.org/article/MED/41879728) — рандомизированное, 2026-03-25
+5. [Recurrence after surgery for endometrioma: a systematic review and meta-analyses.](https://europepmc.org/article/MED/39098538) — метаанализ, 2024-08-05
+6. [The Impact of Laparoscopic Cystectomy for Ovarian Endometrioma on Anti-Müllerian Hormone Levels: A Systematic Review and Meta-Analysis.](https://europepmc.org/article/MED/40179834) — метаанализ, 2025-04-03
+7. [Impact of Ablation Versus Cystectomy for Endometrioma on Ovarian Reserve, Recurrence, and Pregnancy: An Updated Meta-Analysis.](https://europepmc.org/article/MED/38509401) — метаанализ, 2024-03-20
+8. [Ovario-protective effect of intra-ovarian injection of platelet rich plasma (PRP) after laparoscopic cystectomy of ovarian endometrioma: a randomized control trial.](https://europepmc.org/article/MED/41035078) — рандомизированное, 2025-10-01
+9. [Ultrasound-guided ethanol sclerotherapy versus laparoscopic surgery for endometriomas: a randomized clinical trial in a real-world setting.](https://europepmc.org/article/MED/41186685) — рандомизированное, 2025-11-04
+10. [Ethanol sclerotherapy for management of endometriomas: an overview of systematic reviews.](https://europepmc.org/article/MED/41341130) — систематический обзор, 2025-11-18
 
 ## Эндометриоидная киста: запас яичников (АМГ), беременность и ЭКО
 
-Найдено работ: 191
+Найдено работ: 193
 
 
 Источники:
 
-1. [Impact of vasopressin-assisted laparoscopic endometrioma excision on ovarian reserve: a randomized controlled trial.](https://europepmc.org/article/MED/42890533) — рандомизированное, 2026-10-02
-2. [Does endometrioma diameter impact serum anti-Müllerian hormone levels? A systematic review and meta-analysis.](https://europepmc.org/article/MED/42333302) — метаанализ, 2026-05-22
-3. [Comparative effect of different surgical treatments for ovarian endometrioma on anti-Müllerian hormone levels: a systematic review and network meta-analysis.](https://europepmc.org/article/MED/42164538) — метаанализ, 2026-03-01
-4. [Catheter-Directed Sclerotherapy Versus Ovarian Cystectomy for Unilateral Ovarian Endometrioma: A Pilot Randomized Controlled Trial.](https://europepmc.org/article/MED/41879728) — рандомизированное, 2026-03-25
-5. [Balancing ovarian preservation and recurrence risk: A systematic review and meta-analysis of cystectomy versus ablative methods in endometrioma management.](https://europepmc.org/article/MED/42424709) — метаанализ, 2026-07-06
-6. [Optimal Laparoscopic Surgical Technique for Preserving Fertility and Ovarian Reserve in Patients With Endometrioma: A Systematic Review and Bayesian Network Meta-Analysis of Randomized Controlled Trials.](https://europepmc.org/article/MED/41587722) — метаанализ, 2026-01-24
-7. [Ovarian reserve and IVF outcomes after ethanol ovarian sclerotherapy in women with endometrioma: a systematic review and meta-analysis.](https://europepmc.org/article/MED/40440796) — метаанализ, 2025-02-16
-8. [IVF outcomes after transvaginal sclerotherapy for ovarian endometrioma: a systematic review and meta-analysis.](https://europepmc.org/article/MED/42914618) — метаанализ, 2026-10-14
-9. [Potential damage to ovarian reserve from laparoscopic electrocoagulation in endometriomas and benign ovarian cysts: a systematic review and meta-analysis.](https://europepmc.org/article/MED/39145875) — метаанализ, 2024-08-15
-10. [Interventions for women with endometrioma prior to assisted reproductive technology.](https://europepmc.org/article/MED/43042747) — метаанализ, 2026-11-17
+1. [Ovarian sclerotherapy vs surgery for the management of endometrioma: a systematic review and meta-analysis of clinical and fertility outcomes.](https://europepmc.org/article/MED/43249222) — метаанализ, 2026-11-28
+2. [Impact of vasopressin-assisted laparoscopic endometrioma excision on ovarian reserve: a randomized controlled trial.](https://europepmc.org/article/MED/42890533) — рандомизированное, 2026-10-02
+3. [Does endometrioma diameter impact serum anti-Müllerian hormone levels? A systematic review and meta-analysis.](https://europepmc.org/article/MED/42333302) — метаанализ, 2026-05-22
+4. [Comparative effect of different surgical treatments for ovarian endometrioma on anti-Müllerian hormone levels: a systematic review and network meta-analysis.](https://europepmc.org/article/MED/42164538) — метаанализ, 2026-03-01
+5. [Catheter-Directed Sclerotherapy Versus Ovarian Cystectomy for Unilateral Ovarian Endometrioma: A Pilot Randomized Controlled Trial.](https://europepmc.org/article/MED/41879728) — рандомизированное, 2026-03-25
+6. [Balancing ovarian preservation and recurrence risk: A systematic review and meta-analysis of cystectomy versus ablative methods in endometrioma management.](https://europepmc.org/article/MED/42424709) — метаанализ, 2026-07-06
+7. [Optimal Laparoscopic Surgical Technique for Preserving Fertility and Ovarian Reserve in Patients With Endometrioma: A Systematic Review and Bayesian Network Meta-Analysis of Randomized Controlled Trials.](https://europepmc.org/article/MED/41587722) — метаанализ, 2026-01-24
+8. [Ovarian reserve and IVF outcomes after ethanol ovarian sclerotherapy in women with endometrioma: a systematic review and meta-analysis.](https://europepmc.org/article/MED/40440796) — метаанализ, 2025-02-16
+9. [IVF outcomes after transvaginal sclerotherapy for ovarian endometrioma: a systematic review and meta-analysis.](https://europepmc.org/article/MED/42914618) — метаанализ, 2026-10-14
+10. [Potential damage to ovarian reserve from laparoscopic electrocoagulation in endometriomas and benign ovarian cysts: a systematic review and meta-analysis.](https://europepmc.org/article/MED/39145875) — метаанализ, 2024-08-15
 
 ## Эндометриоидная киста: риск озлокачествления и тревожные признаки на УЗИ
 
