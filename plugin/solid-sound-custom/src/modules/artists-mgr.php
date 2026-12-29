@@ -31,6 +31,10 @@ add_action( 'add_meta_boxes_ss_set', function () {
 		echo '<p><label><input type="checkbox" name="ss_mgr_show" value="1"' . checked( 'hide' !== $v( '_ss_mgr_show' ), true, false ) . disabled( ! $ok, true, false ) . '> <b>Show on managers page</b></label></p>';
 		echo '<p><label>BPM<br><input type="number" name="ss_mgr_bpm" min="60" max="200" value="' . esc_attr( $v( '_ss_bpm' ) ) . '" style="width:90px"></label></p>';
 		echo '<p><label>Country<br><input type="text" name="ss_mgr_country" maxlength="60" value="' . esc_attr( $v( '_ss_country' ) ?: $v( '_ss_city' ) ) . '" style="width:100%"></label></p>';
+		echo '<p><label>Type<br><select name="ss_mgr_type"><option value="">—</option>'; foreach ( array( 'DJ', 'DJ + producer', 'Live act' ) as $t ) echo '<option' . selected( $v( '_ss_type' ), $t, false ) . '>' . esc_html( $t ) . '</option>'; echo '</select></label> ';
+		echo '<label>Set, min<br><input type="number" name="ss_mgr_len" min="10" max="600" value="' . esc_attr( $v( '_ss_len' ) ) . '" style="width:80px"></label></p>';
+		echo '<p><label>Gigs<br><select name="ss_mgr_travel"><option value="">—</option>'; foreach ( array( 'Travels for gigs', 'Local only' ) as $t ) echo '<option' . selected( $v( '_ss_travel' ), $t, false ) . '>' . esc_html( $t ) . '</option>'; echo '</select></label> ';
+		echo '<label>Fee from, €<br><input type="number" name="ss_mgr_fee" min="0" max="100000" value="' . esc_attr( $v( '_ss_fee' ) ) . '" style="width:90px"></label></p>';
 		echo '<p><label>About (2–3 lines, English)<br><textarea name="ss_mgr_about" rows="3" maxlength="300" style="width:100%">' . esc_textarea( $v( '_ss_about' ) ) . '</textarea></label></p>';
 		echo '<p class="description">Photo = «Featured image» of this submission. Page: <a href="' . esc_url( home_url( '/en/artists-for-managers/' ) ) . '" target="_blank" rel="noopener">/en/artists-for-managers/</a></p>';
 		$reqs = (array) get_post_meta( $post->ID, '_ss_mgr_reqs', true );
@@ -45,7 +49,16 @@ add_action( 'save_post_ss_set', function ( $id ) {
 	update_post_meta( $id, '_ss_bpm', $bpm >= 60 && $bpm <= 200 ? (string) $bpm : '' );
 	update_post_meta( $id, '_ss_country', mb_substr( sanitize_text_field( wp_unslash( $_POST['ss_mgr_country'] ?? '' ) ), 0, 60 ) );
 	update_post_meta( $id, '_ss_about', mb_substr( sanitize_textarea_field( wp_unslash( $_POST['ss_mgr_about'] ?? '' ) ), 0, 300 ) );
+	ss_mgr_save_extra( $id, array( 'type' => $_POST['ss_mgr_type'] ?? '', 'len' => $_POST['ss_mgr_len'] ?? '', 'travel' => $_POST['ss_mgr_travel'] ?? '', 'fee' => $_POST['ss_mgr_fee'] ?? '' ) );
 } );
+/* 29.12: type / set length / travel / fee — from the Get heard form or the admin box (all optional) */
+function ss_mgr_save_extra( $id, $a ) {
+	$a = array_map( function ( $x ) { return sanitize_text_field( wp_unslash( (string) $x ) ); }, $a );
+	update_post_meta( $id, '_ss_type', in_array( $a['type'], array( 'DJ', 'DJ + producer', 'Live act' ), true ) ? $a['type'] : '' );
+	$len = (int) $a['len']; update_post_meta( $id, '_ss_len', $len >= 10 && $len <= 600 ? (string) $len : '' );
+	update_post_meta( $id, '_ss_travel', in_array( $a['travel'], array( 'Travels for gigs', 'Local only' ), true ) ? $a['travel'] : '' );
+	$fee = (int) $a['fee']; update_post_meta( $id, '_ss_fee', $fee > 0 && $fee <= 100000 ? (string) $fee : '' );
+}
 add_filter( 'manage_ss_set_posts_columns', function ( $c ) { $c['ss_mgr'] = 'Managers'; return $c; }, 20 );
 add_action( 'manage_ss_set_posts_custom_column', function ( $col, $id ) {
 	if ( 'ss_mgr' !== $col ) return;
@@ -62,10 +75,28 @@ function ss_mgr_artists() {
 	foreach ( $q as $p ) {
 		$m = function ( $k ) use ( $p ) { return (string) get_post_meta( $p->ID, $k, true ); };
 		$about = $m( '_ss_about' ) ?: wp_trim_words( $p->post_content, 40, '…' );
-		$out[] = array( 'id' => $p->ID, 'name' => $p->post_title, 'genre' => $m( '_ss_genre' ), 'bpm' => $m( '_ss_bpm' ), 'country' => $m( '_ss_country' ) ?: $m( '_ss_city' ),
-			'about' => $about, 'link' => $m( '_ss_link' ), 'img' => get_the_post_thumbnail_url( $p->ID, 'medium' ) );
+		$geo = $m( '_ss_country' ) ?: $m( '_ss_city' );
+		$out[] = array( 'id' => $p->ID, 'name' => $p->post_title, 'genre' => $m( '_ss_genre' ), 'bpm' => $m( '_ss_bpm' ), 'country' => $geo, 'region' => ss_mgr_region( $geo ),
+			'about' => $about, 'link' => $m( '_ss_link' ), 'img' => get_the_post_thumbnail_url( $p->ID, 'medium' ),
+			'type' => $m( '_ss_type' ), 'len' => $m( '_ss_len' ), 'travel' => $m( '_ss_travel' ), 'fee' => $m( '_ss_fee' ),
+			'ts' => (int) get_post_time( 'U', true, $p ), 'reqs' => count( array_filter( (array) get_post_meta( $p->ID, '_ss_mgr_reqs', true ) ) ) );
 	}
 	return $out;
+}
+/* country text → region for the filter */
+function ss_mgr_region( $g ) {
+	$g = mb_strtolower( (string) $g );
+	$R = array(
+		'Middle East' => 'saudi|jeddah|riyadh|uae|dubai|abu dhabi|qatar|doha|kuwait|bahrain|oman|israel|tel aviv|lebanon|beirut|jordan|turkey|istanbul|iraq|iran|egypt|cairo',
+		'Africa' => 'south africa|johannesburg|cape town|nigeria|lagos|kenya|nairobi|ghana|morocco|tunisia|algeria|ethiopia|tanzania|africa|louis trichardt',
+		'North America' => 'usa|united states|america|new york|los angeles|miami|chicago|canada|toronto|montreal|mexico',
+		'Latin America' => 'brazil|brasil|são paulo|sao paulo|rio de|florian|argentina|buenos aires|chile|colombia|bogot|peru|uruguay|venezuela|ecuador|costa rica|panama',
+		'Asia' => 'india|mumbai|delhi|japan|tokyo|china|korea|seoul|thailand|bangkok|vietnam|indonesia|bali|singapore|philippines|malaysia|hong kong|taiwan|kazakh',
+		'Oceania' => 'australia|sydney|melbourne|new zealand|auckland',
+		'Europe' => 'germany|munich|berlin|hamburg|france|paris|lyon|\\buk\\b|united kingdom|england|london|manchester|spain|madrid|barcelona|ibiza|italy|milan|rome|netherlands|amsterdam|belgium|brussels|portugal|lisbon|switzerland|zurich|austria|vienna|poland|warsaw|czech|prague|ukraine|kyiv|kiev|sweden|stockholm|norway|oslo|denmark|copenhagen|finland|helsinki|ireland|dublin|greece|athens|romania|bulgaria|serbia|croatia|hungary|budapest|georgia|tbilisi|estonia|latvia|lithuania|europe|bruckm',
+	);
+	foreach ( $R as $k => $re ) if ( preg_match( '~(' . $re . ')~u', $g ) ) return $k;
+	return '';
 }
 /* a set link → an embed URL (loaded only on ▶), or '' = open the link */
 function ss_mgr_embed( $u ) {
@@ -79,29 +110,37 @@ function ss_mgr_embed( $u ) {
 add_action( 'admin_post_nopriv_ss_mgr_req', 'ss_mgr_req' );
 add_action( 'admin_post_ss_mgr_req', 'ss_mgr_req' );
 function ss_mgr_req() {
-	$aid = absint( $_POST['aid'] ?? 0 );
+	/* 29.12: one request for one artist or for the manager's whole short-list (aids = "12,15,40") */
+	$ids = array_slice( array_unique( array_filter( array_map( 'absint', explode( ',', (string) ( $_POST['aids'] ?? ( $_POST['aid'] ?? '' ) ) ) ) ) ), 0, 20 );
 	$tag = isset( $_POST['m'] ) ? mb_substr( preg_replace( '/[^\p{L}\p{N} ._@-]+/u', '', wp_unslash( (string) $_POST['m'] ) ), 0, 40 ) : '';
 	$back = add_query_arg( array_filter( array( 'm' => $tag ) ), home_url( '/en/artists-for-managers/' ) );
-	$go = function ( $k ) use ( $back, $aid ) { wp_safe_redirect( add_query_arg( $k, '1', $back ) . ( $aid ? '#a' . $aid : '' ) ); exit; };
+	$go = function ( $k ) use ( $back ) { wp_safe_redirect( add_query_arg( $k, '1', $back ) ); exit; };
 	if ( get_option( 'ss_mgr_off' ) ) $go( 'err' );
 	if ( ! empty( $_POST['website'] ) || (int) ( $_POST['el'] ?? 99 ) < 3 ) $go( 'sent' ); /* bots: honeypot / faster than a human */
 	$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
 	$rk = 'ss_mgr_rl_' . md5( $ip );
 	if ( (int) get_transient( $rk ) >= 6 ) $go( 'err' );
-	$p = get_post( $aid );
-	if ( ! $p || 'ss_set' !== $p->post_type || ! ss_mgr_shown( $aid ) || ( function_exists( 'ss_mgr_has_access' ) && ! ss_mgr_has_access() ) ) $go( 'err' );
+	if ( ! $ids || ( function_exists( 'ss_mgr_has_access' ) && ! ss_mgr_has_access() ) ) $go( 'err' );
+	$ps = array(); foreach ( $ids as $aid ) { $p = get_post( $aid ); if ( $p && 'ss_set' === $p->post_type && ss_mgr_shown( $aid ) ) $ps[] = $p; }
+	if ( ! $ps ) $go( 'err' );
 	$name    = mb_substr( sanitize_text_field( wp_unslash( $_POST['name'] ?? '' ) ), 0, 80 );
 	$contact = mb_substr( sanitize_text_field( wp_unslash( $_POST['contact'] ?? '' ) ), 0, 120 );
 	$msg     = mb_substr( sanitize_textarea_field( wp_unslash( $_POST['msg'] ?? '' ) ), 0, 1000 );
 	if ( '' === $name || '' === $contact ) $go( 'err' );
 	set_transient( $rk, (int) get_transient( $rk ) + 1, HOUR_IN_SECONDS );
-	$r = (array) get_post_meta( $aid, '_ss_mgr_reqs', true ); $r = array_values( array_filter( $r ) );
-	$r[] = array( 'at' => current_time( 'Y-m-d H:i' ), 'name' => $name, 'contact' => $contact, 'msg' => $msg, 'm' => $tag );
-	update_post_meta( $aid, '_ss_mgr_reqs', array_slice( $r, -50 ) );
-	$txt = "🎟 Manager request — {$p->post_title}\n\nFrom: {$name}\nContact: {$contact}\n" . ( $tag ? "Link: ?m={$tag}\n" : "Link: (no ?m= label)\n" )
-		. ( $msg ? "\n{$msg}\n" : '' ) . "\nArtist set: " . get_post_meta( $aid, '_ss_link', true ) . "\nSubmission: " . admin_url( 'post.php?post=' . $aid . '&action=edit' );
+	$cid = function_exists( 'ss_mgr_cid' ) ? ss_mgr_cid() : 0; $GLOBALS['ss_mgr_cid'] = $cid; /* CRM: one manager, a line in each DJ's history */
+	$names = array(); $lines = array();
+	foreach ( $ps as $p ) {
+		$r = (array) get_post_meta( $p->ID, '_ss_mgr_reqs', true ); $r = array_values( array_filter( $r ) );
+		$r[] = array( 'at' => current_time( 'Y-m-d H:i' ), 'name' => $name, 'contact' => $contact, 'msg' => $msg, 'm' => $tag, 'cid' => $cid, 'n' => count( $ps ) );
+		update_post_meta( $p->ID, '_ss_mgr_reqs', array_slice( $r, -50 ) );
+		$names[] = $p->post_title; $lines[] = '• ' . $p->post_title . ' — ' . get_post_meta( $p->ID, '_ss_link', true );
+	}
+	unset( $GLOBALS['ss_mgr_cid'] );
+	$txt = '🎟 Manager request — ' . implode( ', ', $names ) . "\n\nFrom: {$name}\nContact: {$contact}\n" . ( $tag ? "Link: ?m={$tag}\n" : '' ) . ( $cid ? 'Solid CRM: ' . home_url( '/team/crm/?tab=venue' ) . "\n" : '' )
+		. ( $msg ? "\n{$msg}\n" : '' ) . "\n" . implode( "\n", $lines );
 	if ( function_exists( 'ss_tg_send' ) ) ss_tg_send( $txt );
-	wp_mail( get_option( 'admin_email' ), 'Manager request: ' . $p->post_title . ( $tag ? ' (' . $tag . ')' : '' ), $txt );
+	wp_mail( get_option( 'admin_email' ), 'Manager request: ' . implode( ', ', array_slice( $names, 0, 4 ) ) . ( count( $names ) > 4 ? ' +' . ( count( $names ) - 4 ) : '' ) . ( $tag ? ' (' . $tag . ')' : '' ), $txt );
 	$go( 'sent' );
 }
 
@@ -155,48 +194,110 @@ function ss_mgr_css() {
 		. '.ssmg .jf input:not([type=checkbox]),.ssmg .jf select{height:46px!important;line-height:1.2!important;padding-top:0!important;padding-bottom:0!important}.ssmg .jf textarea{height:72px!important;min-height:0!important}'
 		. '.ssmg .jf input:focus,.ssmg .jf textarea:focus,.ssmg .jf select:focus{outline:2px solid #F59E0B;outline-offset:1px}.ssmg .jf .ck{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#CBD5E1;cursor:pointer}'
 		. '.ssmg .jf .ck input{flex:none;width:20px;min-height:0;height:20px;margin:1px 0 0;accent-color:#F59E0B}.ssmg .jf .ck a{color:#F59E0B}.ssmg .jf .hp{position:absolute;left:-9999px}.ssmg .jf .sm{margin:0;font-size:12.5px;color:#94A3B8}'
+		/* 29.12 filters, facts, short-list */
+		. '.ssmg .i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}'
+		. '.ssmg .tb{display:flex;gap:8px;align-items:center;margin:0 0 10px;flex-wrap:wrap}.ssmg .sr{display:flex;align-items:center;gap:8px;flex:1 1 220px;min-width:0;height:40px;padding:0 12px;border:1px solid rgba(255,255,255,.14);border-radius:10px;background:rgba(255,255,255,.03);color:#94A3B8}'
+		. '.ssmg .sr input{flex:1;min-width:0;border:0!important;background:none!important;color:#fff;font:14px Roboto,sans-serif;height:38px!important;padding:0!important;margin:0;box-shadow:none!important;outline:0}'
+		. '.ssmg .fl{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:100%;padding:1px}.ssmg .fl::-webkit-scrollbar{display:none}'
+		. '.ssmg .fs{position:relative;flex:none;margin:0}.ssmg .fs select{height:40px!important;min-height:0;margin:0;padding:0 30px 0 12px!important;border:1px solid rgba(255,255,255,.14);border-radius:10px;background:rgba(255,255,255,.04)!important;color:#E2E8F0;font:500 13.5px Roboto,sans-serif;-webkit-appearance:none;appearance:none;cursor:pointer;width:auto!important}'
+		. '.ssmg .fs:after{content:"";position:absolute;right:12px;top:15px;width:6px;height:6px;border-right:2px solid #F59E0B;border-bottom:2px solid #F59E0B;transform:rotate(45deg);pointer-events:none}.ssmg .fs.on select{border-color:#F59E0B;background:rgba(245,158,11,.12)!important;color:#fff}'
+		. '.ssmg .fs option{background:#131B2E;color:#E2E8F0}.ssmg .nw{flex:none;height:40px;padding:0 12px;border:1px solid rgba(255,255,255,.14);border-radius:10px;background:rgba(255,255,255,.04);color:#E2E8F0;font:500 13.5px Roboto,sans-serif;cursor:pointer;white-space:nowrap}.ssmg .nw.on{border-color:#F59E0B;background:rgba(245,158,11,.12);color:#fff}'
+		. '.ssmg .gf{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 0 8px;padding:1px}.ssmg .gf::-webkit-scrollbar{display:none}.ssmg .gf button{flex:none;white-space:nowrap;min-height:34px}'
+		. '.ssmg .cnt{margin:0 0 10px;font-size:13px;color:#94A3B8}.ssmg .nmw{flex:1;min-width:0}.ssmg .nm{font:700 18px "Exo 2",sans-serif;color:#fff;margin:0;padding:0;line-height:1.25}'
+		. '.ssmg .bn{display:inline-block;vertical-align:2px;margin-left:4px;font:700 10.5px Roboto,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#111;background:#34D399;border-radius:5px;padding:2px 6px}'
+		. '.ssmg .lv{flex:none;width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);display:grid;place-items:center;cursor:pointer;padding:0;color:#CBD5E1}.ssmg .lv svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}'
+		. '.ssmg .lv.on{border-color:#F43F5E;color:#F43F5E;background:rgba(244,63,94,.1)}.ssmg .lv.on svg{fill:currentColor}'
+		. '.ssmg .fx{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.ssmg .fx li{display:flex;align-items:center;gap:6px;font-size:13px;color:#E2E8F0;background:#0B1220;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:5px 9px;margin:0}.ssmg .fx .i{color:#F59E0B;width:14px;height:14px}'
+		. '.ssmg .ca[hidden]{display:none}.ssmg .nf button{background:none;border:0;color:#F59E0B;font:inherit;cursor:pointer;text-decoration:underline}'
+		. '.ssmg .sl{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + var(--ssmg-b,0px));z-index:9990;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 14px;background:#1C2640;border:1px solid rgba(245,158,11,.4);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:calc(100% - 24px)}'
+		. '.ssmg .sl[hidden]{display:none}.ssmg .sl-t{display:flex;align-items:center;gap:6px;color:#fff;font:600 14px Roboto,sans-serif;white-space:nowrap}.ssmg .sl-t .i{color:#F43F5E;fill:#F43F5E}.ssmg .sl .rq{min-height:38px;padding:0 14px;white-space:nowrap;font-size:14px}'
+		. '.ssmg .sl-show,.ssmg .sl-x{min-height:38px;padding:0 10px;border:1px solid rgba(255,255,255,.14);border-radius:10px;background:none;color:#CBD5E1;font:500 13px Roboto,sans-serif;cursor:pointer}.ssmg .sl-x{font-size:18px;padding:0 10px}'
+		. '@media(max-width:767px){.ssmg{--ssmg-b:58px}.ssmg .tb{flex-wrap:nowrap;flex-direction:column;align-items:stretch}.ssmg .sr{flex:none}.ssmg .sl{left:8px;right:8px;transform:none;max-width:none}.ssmg .sl-show{display:none}.ssmg .sl .rq{flex:1}}'
+		. 'html.ss-lite .ssmg .sl{box-shadow:none}'
 		. '@media(max-width:860px){.ssmg-gate{grid-template-columns:1fr;gap:18px;padding-top:8px}.ssmg-gate h1{font-size:26px}}@media(max-width:480px){.ssmg .jf .r2{grid-template-columns:1fr}.ssmg .jf{padding:16px}}';
 }
 function ss_mgr_html() {
 	$a = ss_mgr_artists(); $tag = ss_mgr_tag();
 	if ( ! ss_mgr_has_access() ) return ss_mgr_gate_html( count( $a ) ); /* 29.12: the artists are not in the HTML for guests */
 	$o = '<div class="ssmg"><h1>Artists for managers &amp; bookers</h1>'
-		. '<p class="lead">DJs and producers our sound engineer listened to and recommends. Press ▶ to hear a set. To book an artist, press «Request this artist» — we introduce you personally.</p>';
+		. '<p class="lead">DJs and producers our sound engineer listened to and recommends. Press ▶ to hear a set, ♥ to add an artist to your list. To book, press «Request» — we introduce you personally.</p>';
 	if ( isset( $_GET['joined'] ) ) $o .= '<div class="msg ok" role="status"><b>Welcome!</b> Your access is open. We also sent you a personal link for your other devices.</div>';
 	if ( isset( $_GET['sent'] ) ) $o .= '<div class="msg ok" role="status"><b>Thank you!</b> We got your request and will get back to you soon.</div>';
 	if ( isset( $_GET['err'] ) ) $o .= '<div class="msg er" role="alert">Something went wrong — please try again or write to info@solid-sound.net.</div>';
 	if ( ! $a ) return $o . '<p class="no">New artists are coming soon.</p></div>';
-	$genres = array(); foreach ( $a as $x ) if ( $x['genre'] ) $genres[ strtolower( $x['genre'] ) ] = $x['genre'];
+	/* 29.12 owner: filters like the catalogue — all on the page, no server requests */
+	$genres = array(); $regions = array(); $types = array();
+	foreach ( $a as $x ) { if ( $x['genre'] ) $genres[ strtolower( $x['genre'] ) ] = $x['genre']; if ( $x['region'] ) $regions[ $x['region'] ] = 1; if ( $x['type'] ) $types[ $x['type'] ] = 1; }
+	$sel = function ( $k, $label, $opts ) { $h = '<label class="fs"><select data-f="' . $k . '" aria-label="' . esc_attr( $label ) . '"><option value="">' . esc_html( $label ) . '</option>'; foreach ( $opts as $v => $l ) $h .= '<option value="' . esc_attr( $v ) . '">' . esc_html( $l ) . '</option>'; return $h . '</select></label>'; };
+	$ic = function ( $d ) { return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="' . $d . '"/></svg>'; };
+	$o .= '<div class="tb"><label class="sr">' . $ic( 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4' ) . '<input type="search" data-f="q" placeholder="Search name or city" aria-label="Search"></label><div class="fl">'
+		. $sel( 'bpm', 'BPM', array( '0-119' => '< 120', '120-125' => '120–125', '125-130' => '125–130', '130-135' => '130–135', '135-999' => '135+' ) )
+		. ( $regions ? $sel( 'r', 'Region', array_combine( array_keys( $regions ), array_keys( $regions ) ) ) : '' )
+		. ( $types ? $sel( 't', 'Type', array_combine( array_keys( $types ), array_keys( $types ) ) ) : '' )
+		. $sel( 'len', 'Set length', array( '0-59' => '< 1 h', '60-90' => '1–1.5 h', '91-120' => '1.5–2 h', '121-999' => '2 h +' ) )
+		. '<button type="button" class="nw" data-f="new" aria-pressed="false">New this week</button>'
+		. $sel( 'sort', 'Sort: newest', array( 'bpm' => 'Sort: BPM', 'reqs' => 'Sort: most requested' ) ) . '</div></div>';
 	if ( count( $genres ) > 1 ) { $o .= '<div class="gf" role="group" aria-label="Genre"><button type="button" class="on" data-g="">All</button>'; foreach ( $genres as $k => $g ) $o .= '<button type="button" data-g="' . esc_attr( $k ) . '">' . esc_html( $g ) . '</button>'; $o .= '</div>'; }
-	$o .= '<div class="gr">';
+	$o .= '<p class="cnt" aria-live="polite"></p><div class="gr">';
+	$week = time() - 7 * DAY_IN_SECONDS;
 	foreach ( $a as $x ) {
-		$meta = implode( ' · ', array_filter( array( $x['genre'], $x['bpm'] ? $x['bpm'] . ' BPM' : '', $x['country'] ) ) );
-		$emb = ss_mgr_embed( $x['link'] );
-		$o .= '<article class="ca" id="a' . (int) $x['id'] . '" data-g="' . esc_attr( strtolower( $x['genre'] ) ) . '"><div class="hd">'
+		$emb = ss_mgr_embed( $x['link'] ); $new = $x['ts'] >= $week;
+		$facts = array_filter( array(
+			$x['genre'] ? array( 'M4 20V10M9 20V4M14 20v-8M19 20V7', $x['genre'] ) : null,
+			$x['bpm'] ? array( 'M8.5 21h7L13 4h-2zM12 15l5-8', $x['bpm'] . ' BPM' ) : null,
+			$x['country'] ? array( 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z', $x['country'] ) : null,
+			$x['len'] ? array( 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2', ( $x['len'] >= 60 && 0 === $x['len'] % 30 ? rtrim( rtrim( number_format( $x['len'] / 60, 1 ), '0' ), '.' ) . ' h set' : $x['len'] . ' min set' ) ) : null,
+			$x['type'] ? array( 'M9 18V5l11-2v13M6.5 15.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z', $x['type'] ) : null,
+			$x['travel'] ? array( 'M2 16l20-8-6 12-3-5z', $x['travel'] ) : null,
+			$x['fee'] ? array( 'M4 12V4h8l8 8-8 8zM7.5 7.5h.01', 'Fee from €' . number_format_i18n( (int) $x['fee'] ) ) : null,
+		) );
+		$o .= '<article class="ca" id="a' . (int) $x['id'] . '" data-id="' . (int) $x['id'] . '" data-g="' . esc_attr( strtolower( $x['genre'] ) ) . '" data-bpm="' . (int) $x['bpm'] . '" data-r="' . esc_attr( $x['region'] ) . '" data-t="' . esc_attr( $x['type'] ) . '" data-len="' . (int) $x['len'] . '" data-new="' . ( $new ? 1 : 0 ) . '" data-ts="' . (int) $x['ts'] . '" data-reqs="' . (int) $x['reqs'] . '" data-q="' . esc_attr( mb_strtolower( $x['name'] . ' ' . $x['country'] ) ) . '"><div class="hd">'
 			. ( $x['img'] ? '<img class="ph" src="' . esc_url( $x['img'] ) . '" alt="" loading="lazy" decoding="async" width="64" height="64">' : '<span class="ph" aria-hidden="true">' . esc_html( mb_strtoupper( mb_substr( $x['name'], 0, 1 ) ) ) . '</span>' )
-			. '<div><p class="nm">' . esc_html( $x['name'] ) . '</p><div class="mt">' . esc_html( $meta ) . '</div></div></div>'
-			. ( $x['about'] ? '<p class="ab">' . esc_html( $x['about'] ) . '</p>' : '' )
+			. '<div class="nmw"><h3 class="nm">' . esc_html( $x['name'] ) . ( $new ? ' <span class="bn">New</span>' : '' ) . '</h3></div>'
+			. '<button type="button" class="lv" data-lv="' . (int) $x['id'] . '" aria-pressed="false" aria-label="Add ' . esc_attr( $x['name'] ) . ' to my list" title="Add to my list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg></button></div>';
+		if ( $facts ) { $o .= '<ul class="fx">'; foreach ( $facts as $fx ) $o .= '<li>' . $ic( $fx[0] ) . esc_html( $fx[1] ) . '</li>'; $o .= '</ul>'; }
+		$o .= ( $x['about'] ? '<p class="ab">' . esc_html( $x['about'] ) . '</p>' : '' )
 			. '<div class="pl">' . ( $emb ? '<button type="button" data-e="' . esc_attr( $emb ) . '"><i></i>Listen to the set</button>' : '<a href="' . esc_url( $x['link'] ) . '" target="_blank" rel="noopener nofollow"><i></i>Listen to the set ↗</a>' ) . '</div>'
 			. '<button type="button" class="rq" data-a="' . (int) $x['id'] . '" data-n="' . esc_attr( $x['name'] ) . '">Request this artist</button></article>';
 	}
-	$o .= '</div><div class="md" id="ssmg-md" hidden role="dialog" aria-modal="true" aria-labelledby="ssmg-t"><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">'
+	$o .= '</div><p class="no nf" hidden>No artists match these filters. <button type="button" class="rs">Clear filters</button></p>';
+	$o .= '<div class="sl" hidden><span class="sl-t">' . $ic( 'M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z' ) . '<span>My list (<b>0</b>)</span></span><button type="button" class="sl-show">Show</button><button type="button" class="rq sl-go">Request these artists</button><button type="button" class="sl-x" aria-label="Clear my list">×</button></div>';
+	$pre = ss_mgr_prefill();
+	$o .= '<div class="md" id="ssmg-md" hidden role="dialog" aria-modal="true" aria-labelledby="ssmg-t"><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">'
 		. '<button type="button" class="x" aria-label="Close">×</button><h2 id="ssmg-t">Request</h2>'
-		. '<input type="hidden" name="action" value="ss_mgr_req"><input type="hidden" name="aid" value=""><input type="hidden" name="el" value="0"><input type="hidden" name="m" value="' . esc_attr( $tag ) . '">'
+		. '<input type="hidden" name="action" value="ss_mgr_req"><input type="hidden" name="aids" value=""><input type="hidden" name="el" value="0"><input type="hidden" name="m" value="' . esc_attr( $tag ) . '">'
 		. '<div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>'
-		. '<input type="text" name="name" required maxlength="80" placeholder="Your name and venue / agency" autocomplete="name">'
-		. '<input type="text" name="contact" required maxlength="120" placeholder="E-mail, phone or Instagram">'
-		. '<textarea name="msg" rows="3" maxlength="1000" placeholder="Date, city, set length… (optional)"></textarea>'
+		. '<input type="text" name="name" required maxlength="80" placeholder="Your name and venue / agency" autocomplete="name" value="' . esc_attr( $pre[0] ) . '">'
+		. '<input type="text" name="contact" required maxlength="120" placeholder="E-mail, phone or Instagram" value="' . esc_attr( $pre[1] ) . '">'
+		. '<textarea name="msg" rows="3" maxlength="1000" placeholder="Date, city, set length, fee… (optional)"></textarea>'
 		. '<button type="submit" class="rq">Send request</button></form></div></div>';
-	$o .= '<script>(function(){var r=document.querySelector(".ssmg");if(!r)return;var md=document.getElementById("ssmg-md"),f=md&&md.querySelector("form"),t0=0;'
+	$o .= '<script>(function(){var r=document.querySelector(".ssmg");if(!r||!r.querySelector(".gr"))return;var md=document.getElementById("ssmg-md"),f=md.querySelector("form"),t0=0,K="ss_mgr_list",G="",S={},cards=[].slice.call(r.querySelectorAll(".ca")),grid=r.querySelector(".gr");'
+		. 'var L=[];try{L=JSON.parse(localStorage.getItem(K)||"[]")}catch(e){}L=L.filter(function(id){return r.querySelector("#a"+id)});'
+		. 'function inR(v,s){if(!s)return true;var p=s.split("-");return v>=+p[0]&&v<=+p[1]}'
+		. 'function apply(){var q=(S.q||"").toLowerCase(),n=0;cards.forEach(function(c){var d=c.dataset,ok=(!G||d.g===G)&&(!q||d.q.indexOf(q)>-1)&&(!S.bpm||(+d.bpm&&inR(+d.bpm,S.bpm)))&&(!S.r||d.r===S.r)&&(!S.t||d.t===S.t)&&(!S.len||(+d.len&&inR(+d.len,S.len)))&&(!S["new"]||d["new"]==="1");c.hidden=!ok;if(ok)n++});'
+		. 'var k=S.sort||"";cards.slice().sort(function(a,b){return k==="bpm"?(+a.dataset.bpm||999)-(+b.dataset.bpm||999):k==="reqs"?b.dataset.reqs-a.dataset.reqs:b.dataset.ts-a.dataset.ts}).forEach(function(c){grid.appendChild(c)});'
+		. 'r.querySelector(".cnt").textContent=n+(n===1?" artist":" artists");r.querySelector(".nf").hidden=n>0}'
+		. 'function paintL(){var b=r.querySelector(".sl");b.hidden=!L.length;b.querySelector("b").textContent=L.length;cards.forEach(function(c){var on=L.indexOf(c.dataset.id)>-1,h=c.querySelector(".lv");h.classList.toggle("on",on);h.setAttribute("aria-pressed",on)});try{localStorage.setItem(K,JSON.stringify(L))}catch(e){}}'
+		. 'function ask(ids,title){f.aids.value=ids.join(",");document.getElementById("ssmg-t").textContent=title;md.hidden=false;t0=Date.now();(f.elements["name"].value?f.msg:f.elements["name"]).focus()}'
+		. 'r.addEventListener("input",function(e){var x=e.target;if(x.dataset.f){S[x.dataset.f]=x.value;apply()}});r.addEventListener("change",function(e){var x=e.target;if(x.dataset.f){S[x.dataset.f]=x.value;x.closest(".fs")&&x.closest(".fs").classList.toggle("on",!!x.value);apply()}});'
 		. 'r.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;'
-		. 'if(b.dataset.e){var fr=document.createElement("iframe");fr.src=b.dataset.e;fr.allow="autoplay; encrypted-media";fr.title="Set";b.parentNode.replaceChild(fr,b);return}'
-		. 'if(b.dataset.g!==undefined&&b.parentNode.classList.contains("gf")){[].forEach.call(b.parentNode.children,function(x){x.classList.toggle("on",x===b)});[].forEach.call(r.querySelectorAll(".ca"),function(c){c.hidden=!!b.dataset.g&&c.dataset.g!==b.dataset.g});return}'
-		. 'if(b.dataset.a){f.aid.value=b.dataset.a;document.getElementById("ssmg-t").textContent="Request: "+b.dataset.n;md.hidden=false;t0=Date.now();f.elements["name"].focus();return}'
+		. 'if(b.dataset.e){[].forEach.call(r.querySelectorAll(".pl iframe"),function(fr){var bt=document.createElement("button");bt.type="button";bt.dataset.e=fr.dataset.e;bt.innerHTML="<i></i>Listen to the set";fr.parentNode.replaceChild(bt,fr)});document.dispatchEvent(new CustomEvent("ss:pause-audio"));var fr=document.createElement("iframe");fr.src=b.dataset.e;fr.dataset.e=b.dataset.e;fr.allow="autoplay; encrypted-media";fr.title="Set";b.parentNode.replaceChild(fr,b);return}'
+		. 'if(b.parentNode.classList.contains("gf")){[].forEach.call(b.parentNode.children,function(x){x.classList.toggle("on",x===b)});G=b.dataset.g;apply();return}'
+		. 'if(b.dataset.f==="new"){S["new"]=!S["new"];b.classList.toggle("on",S["new"]);b.setAttribute("aria-pressed",S["new"]);apply();return}'
+		. 'if(b.classList.contains("rs")){S={};G="";[].forEach.call(r.querySelectorAll("[data-f]"),function(x){if(x.tagName==="BUTTON")x.classList.remove("on");else x.value=""});[].forEach.call(r.querySelectorAll(".fs"),function(x){x.classList.remove("on")});[].forEach.call(r.querySelectorAll(".gf button"),function(x,i){x.classList.toggle("on",!i)});apply();return}'
+		. 'if(b.dataset.lv){var i=L.indexOf(b.dataset.lv);if(i>-1)L.splice(i,1);else L.push(b.dataset.lv);paintL();return}'
+		. 'if(b.classList.contains("sl-x")){L=[];paintL();return}'
+		. 'if(b.classList.contains("sl-show")){var on=b.classList.toggle("on");b.textContent=on?"Show all":"Show";cards.forEach(function(c){if(on)c.hidden=L.indexOf(c.dataset.id)<0});if(!on)apply();return}'
+		. 'if(b.classList.contains("sl-go")){ask(L,"Request: "+L.length+(L.length===1?" artist":" artists"));return}'
+		. 'if(b.dataset.a){ask([b.dataset.a],"Request: "+b.dataset.n);return}'
 		. 'if(b.classList.contains("x"))md.hidden=true});'
 		. 'md.addEventListener("click",function(e){if(e.target===md)md.hidden=true});document.addEventListener("keydown",function(e){if(e.key==="Escape")md.hidden=true});'
-		. 'f.addEventListener("submit",function(){f.el.value=Math.round((Date.now()-t0)/1000)})})();</script>';
+		. 'f.addEventListener("submit",function(){f.el.value=Math.round((Date.now()-t0)/1000);if(f.aids.value.indexOf(",")>-1||f.aids.value===L.join(",")){try{localStorage.removeItem(K)}catch(e){}}});apply();paintL()})();</script>';
 	return $o;
 }
+/* the manager who has access: CRM contact id + prefill for the request form */
+function ss_mgr_cid() { return function_exists( 'ss_mgr_acc_ok' ) ? ss_mgr_acc_ok( isset( $_COOKIE['ss_mgr_acc'] ) ? sanitize_text_field( wp_unslash( $_COOKIE['ss_mgr_acc'] ) ) : '' ) : 0; }
+function ss_mgr_prefill() { $c = ss_mgr_cid(); return $c ? array( get_the_title( $c ), function_exists( 'ss_crm_get' ) ? ss_crm_get( $c, 'email' ) : '' ) : array( '', '' ); }
 
 /* ---------- 29.12 owner: «делаем всё открыто, но страница закрытая — только через подписку» ----------
  * Access form for managers (free; no payment): name, company, e-mail, phone, socials, city/country, venues / festivals, role,

@@ -69,7 +69,11 @@ function ss_gh_submit() {
 	$id = wp_insert_post( array( 'post_type' => 'ss_set', 'post_status' => 'private', 'post_title' => $artist, 'post_content' => $note ) );
 	if ( is_wp_error( $id ) || ! $id ) $go( 'err', 'save' );
 	foreach ( $d as $k => $v ) update_post_meta( $id, '_' . $k, $v );
-	$txt = "New set for «Get heard»\n\nArtist: {$artist}\nSet: {$link}\nGenre: {$d['ss_genre']}\nCity: {$d['ss_city']}\nLooking for: {$d['ss_goals']}\nSocials: {$d['ss_social']}\nEmail: {$email}\nManagers page: " . ( $d['ss_mgr_ok'] ? 'agreed' : 'no' ) . "\n\n{$note}\n\nAll submissions: " . admin_url( 'edit.php?post_type=ss_set' );
+	/* 29.12: optional card facts for the managers page */
+	if ( function_exists( 'ss_mgr_save_extra' ) ) ss_mgr_save_extra( $id, array( 'type' => $_POST['type'] ?? '', 'len' => $_POST['len'] ?? '', 'travel' => $_POST['travel'] ?? '', 'fee' => $_POST['fee'] ?? '' ) );
+	$mv = function ( $k ) use ( $id ) { return (string) get_post_meta( $id, '_ss_' . $k, true ); };
+	$extra = implode( ' · ', array_filter( array( $mv( 'type' ), $mv( 'len' ) ? $mv( 'len' ) . ' min set' : '', $mv( 'travel' ), $mv( 'fee' ) ? 'fee from €' . $mv( 'fee' ) : '' ) ) );
+	$txt = "New set for «Get heard»\n\nArtist: {$artist}\nSet: {$link}\nGenre: {$d['ss_genre']}\nCity: {$d['ss_city']}\nLooking for: {$d['ss_goals']}\n" . ( $extra ? "Card: {$extra}\n" : '' ) . "Socials: {$d['ss_social']}\nEmail: {$email}\nManagers page: " . ( $d['ss_mgr_ok'] ? 'agreed' : 'no' ) . "\n\n{$note}\n\nAll submissions: " . admin_url( 'edit.php?post_type=ss_set' );
 	wp_mail( get_option( 'admin_email' ), 'New set: ' . $artist . ( $d['ss_genre'] ? ' (' . $d['ss_genre'] . ')' : '' ), $txt, array( 'Reply-To: ' . $email ) );
 	if ( function_exists( 'ss_tg_send' ) ) ss_tg_send( '🎧 ' . $txt );
 	/* 19.12 owner's text (docs/support/get-heard-replies.md §Г): two versions — the «show to managers» box ticked or not.
@@ -140,7 +144,7 @@ function ss_gh_css() {
 		. '.ssgh form h2{margin:0 0 4px;color:#fff;font-size:22px}.ssgh form p.s{margin:0 0 6px;color:var(--mu);font-size:14.5px}'
 		. '.ssgh label.l{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);margin:12px 0 6px;font-weight:700}'
 		. '.ssgh input[type=text],.ssgh input[type=email],.ssgh input[type=url],.ssgh textarea{width:100%;height:44px;border-radius:10px;border:1px solid var(--ln);background:var(--p2);color:#fff;font:inherit;font-size:15px;padding:0 12px;margin:0}'
-		. '.ssgh textarea{height:84px;padding:10px 12px;resize:vertical}.ssgh input:focus,.ssgh textarea:focus{outline:2px solid var(--or);outline-offset:1px}'
+		. '.ssgh select.sel,.ssgh input[type=number]{width:100%;height:44px;border-radius:10px;border:1px solid var(--ln);background:var(--p2);color:#fff;font:inherit;font-size:15px;padding:0 12px;box-sizing:border-box;margin:0}.ssgh select.sel option{background:#131B2E}.ssgh textarea{height:84px;padding:10px 12px;resize:vertical}.ssgh input:focus,.ssgh textarea:focus{outline:2px solid var(--or);outline-offset:1px}'
 		. '.ssgh .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}'
 		. '.ssgh .chips{display:flex;flex-wrap:wrap;gap:8px}.ssgh .chips label{position:relative;cursor:pointer}.ssgh .chips input{position:absolute;opacity:0;width:1px;height:1px}'
 		. '.ssgh .chips span{display:inline-flex;align-items:center;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--ln);background:var(--p2);color:#CBD5E1;font-weight:600;font-size:14px}'
@@ -188,6 +192,10 @@ function ss_gh_html() {
 		. '<div class="row"><div><label class="l" for="gh-g">Main genre</label><input id="gh-g" type="text" name="genre" list="gh-gl" maxlength="60" placeholder="Melodic techno"><datalist id="gh-gl">';
 	foreach ( $genres as $g ) $o .= '<option value="' . esc_attr( $g ) . '">';
 	$o .= '</datalist></div><div><label class="l" for="gh-c">City / country</label><input id="gh-c" type="text" name="city" maxlength="80" placeholder="Paris, France" autocomplete="address-level2"></div></div>'
+		. '<div class="row"><div><label class="l" for="gh-t">You are (optional)</label><select id="gh-t" name="type" class="sel"><option value="">—</option><option>DJ</option><option>DJ + producer</option><option>Live act</option></select></div>'
+		. '<div><label class="l" for="gh-len">Set length, min (optional)</label><input id="gh-len" type="number" name="len" min="10" max="600" placeholder="90" inputmode="numeric"></div></div>'
+		. '<div class="row"><div><label class="l" for="gh-tr">Gigs (optional)</label><select id="gh-tr" name="travel" class="sel"><option value="">—</option><option>Travels for gigs</option><option>Local only</option></select></div>'
+		. '<div><label class="l" for="gh-fee">Fee from, € (optional)</label><input id="gh-fee" type="number" name="fee" min="0" max="100000" placeholder="300" inputmode="numeric"></div></div>'
 		. '<span class="l" style="display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#94A3B8;margin:12px 0 6px;font-weight:700">What are you looking for?</span><div class="chips">';
 	foreach ( array( 'Club gigs', 'Festivals', 'Label release', 'Feedback first' ) as $i => $g ) $o .= '<label><input type="checkbox" name="goals[]" value="' . esc_attr( $g ) . '"' . ( 0 === $i ? ' checked' : '' ) . '><span>' . esc_html( $g ) . '</span></label>';
 	$o .= '</div><label class="l" for="gh-s">Instagram or other socials (optional)</label><input id="gh-s" type="text" name="social" maxlength="120" placeholder="@yourname">'

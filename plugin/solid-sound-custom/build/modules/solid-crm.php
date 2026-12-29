@@ -106,7 +106,7 @@ function ss_crm_from( $p ) {
 	}
 	if ( function_exists( 'ss_fg_junk' ) && 'ss_set' === $p->post_type && ss_fg_junk( $p->post_title ) ) return null;
 	if ( 'ss_set' === $p->post_type ) {
-		return array_merge( ss_crm_socials( $m( '_ss_social' ) ), array( 'type' => 'dj', 'name' => $p->post_title, 'genre' => $m( '_ss_genre' ), 'geo' => $m( '_ss_country' ) ?: $m( '_ss_city' ), 'link' => $m( '_ss_link' ), 'email' => $m( '_ss_email' ), 'looking' => $m( '_ss_goals' ), 'src' => '/get-heard/', 'date' => $p->post_date, 'hist' => trim( 'Get Heard: ' . $m( '_ss_link' ) . ( $m( '_ss_goals' ) ? ' · looking for: ' . $m( '_ss_goals' ) : '' ) . ( $p->post_content ? "\n" . $p->post_content : '' ) ) ) );
+		return array_merge( ss_crm_socials( $m( '_ss_social' ) ), array( 'type' => 'dj', 'name' => $p->post_title, 'genre' => $m( '_ss_genre' ), 'geo' => $m( '_ss_country' ) ?: $m( '_ss_city' ), 'link' => $m( '_ss_link' ), 'email' => $m( '_ss_email' ), 'looking' => $m( '_ss_goals' ), 'src' => '/get-heard/', 'date' => $p->post_date, 'hist' => trim( 'Get Heard: ' . $m( '_ss_link' ) . ( $m( '_ss_goals' ) ? ' · looking for: ' . $m( '_ss_goals' ) : '' ) . implode( '', array_map( function ( $k ) use ( $m ) { $v = $m( '_ss_' . $k ); return $v ? ' · ' . ( 'fee' === $k ? 'fee from €' : ( 'len' === $k ? 'set ' : '' ) ) . $v . ( 'len' === $k ? ' min' : '' ) : ''; }, array( 'type', 'len', 'travel', 'fee' ) ) ) . ( $p->post_content ? "\n" . $p->post_content : '' ) ) ) );
 	}
 	if ( 'ss_lead' === $p->post_type ) {
 		return array( 'type' => 'chat', 'name' => $m( 'ss_name' ) ?: $m( 'ss_email' ), 'email' => $m( 'ss_email' ), 'src' => (string) wp_parse_url( $m( 'ss_page' ), PHP_URL_PATH ), 'utm' => ss_crm_utm( $m( 'ss_page' ) ), 'date' => $p->post_date, 'hist' => 'Chat: ' . mb_substr( $p->post_content, 0, 1200 ) );
@@ -134,6 +134,12 @@ function ss_crm_mgr_req( $mid, $aid, $key, $val ) {
 	if ( '_ss_mgr_reqs' !== $key || get_option( 'ss_crm_off' ) || ! is_array( $val ) || ! $val ) return;
 	$r = end( $val ); if ( ! is_array( $r ) || empty( $r['name'] ) ) return;
 	$r['m'] = (string) ( $r['m'] ?? '' ); $artist = get_the_title( $aid ); $c = (string) ( $r['contact'] ?? '' ); $email = is_email( $c ) ? $c : '';
+	if ( ! empty( $GLOBALS['ss_mgr_cid'] ) && 'ss_contact' === get_post_type( (int) $GLOBALS['ss_mgr_cid'] ) ) { /* 29.12: a manager with access — one CRM card, not a new one per artist */
+		$cid = (int) $GLOBALS['ss_mgr_cid']; ss_crm_hist( $cid, 'Manager request', 'Asked for artist ' . $artist . ( ! empty( $r['msg'] ) ? ' — ' . $r['msg'] : '' ) ); ss_crm_set( $cid, 'status', 'new' );
+		$dj = get_posts( array( 'post_type' => 'ss_contact', 'post_status' => 'any', 'numberposts' => 1, 'fields' => 'ids', 'meta_key' => '_crm_set', 'meta_value' => (int) $aid, 'suppress_filters' => true ) );
+		if ( $dj ) ss_crm_hist( (int) $dj[0], 'Manager request', 'Requested by ' . get_the_title( $cid ) );
+		return;
+	}
 	$d = array( 'type' => 'venue', 'name' => $r['name'] . ( $r['m'] ? ' (' . $r['m'] . ')' : '' ), 'email' => $email, 'socials' => $email ? '' : $c, 'looking' => 'Artist: ' . $artist, 'src' => '/artists-for-managers/' . ( $r['m'] ? '?m=' . $r['m'] : '' ), 'date' => current_time( 'mysql' ), 'hist' => 'Asked for artist ' . $artist . ( ! empty( $r['msg'] ) ? ' — ' . $r['msg'] : '' ) );
 	ss_crm_merge( $d, 'mgr:' . $aid . ':' . md5( wp_json_encode( $r ) ), 'Manager request' );
 	$dj = get_posts( array( 'post_type' => 'ss_contact', 'post_status' => 'any', 'numberposts' => 1, 'fields' => 'ids', 'meta_key' => '_crm_set', 'meta_value' => (int) $aid, 'suppress_filters' => true ) );
