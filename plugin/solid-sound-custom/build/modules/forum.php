@@ -428,3 +428,31 @@ add_action( 'wp_loaded', function () {
 	foreach ( $rows as $r ) { $wpdb->update( $tt, array( 'status' => 1 ), array( 'topicid' => (int) $r['topicid'] ) ); $wpdb->update( $tp, array( 'status' => 1 ), array( 'topicid' => (int) $r['topicid'] ) ); }
 	if ( function_exists( 'wpforo_clean_cache' ) ) wpforo_clean_cache();
 } );
+/* 29.12 designer: forum icons (outline, 24-grid, stroke 1.8, orange) — CSS masks only, no markup, no requests. Off: option ss_icons_off. */
+add_action( 'wp_head', function () {
+	if ( ! ss_fr_ok() || ! ss_fr_is_page() ) return;
+	if ( function_exists( 'ss_ico_on' ) && ! ss_ico_on() ) return;
+	$p = array(
+		'chat'     => '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+		'list'     => '<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>',
+		'user'     => '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/>',
+		'help'     => '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17v.5"/>',
+		'mix'      => '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M2 14h4M10 8h4M18 16h4"/>',
+		'template' => '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18M7 12h5M7 16h9M15 12h2"/>',
+		'audio'    => '<path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2"/>',
+		'bulb'     => '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',
+	);
+	$u = function ( $n ) use ( $p ) {
+		return 'url("data:image/svg+xml,' . rawurlencode( '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' . $p[ $n ] . '</svg>' ) . '")';
+	};
+	$m = '#wpforo #wpforo-wrap #wpforo-menu .ss-fm';
+	$i = 'content:"";flex:0 0 auto;background:currentColor;-webkit-mask:var(--ssfi) center/contain no-repeat;mask:var(--ssfi) center/contain no-repeat';
+	$css = "{$m}::before{{$i};width:16px;height:16px;margin-right:7px;--ssfi:" . $u( 'chat' ) . '}'
+		. "{$m}[href*=\"/recent\"]::before{--ssfi:" . $u( 'list' ) . '}'
+		. "{$m}[href*=\"ss_tab\"]::before,{$m}[href*=\"my-account\"]::before{--ssfi:" . $u( 'user' ) . '}'
+		. '.ss-fh-h b{display:inline-flex;align-items:center;gap:8px}.ss-fh-h b::before{' . $i . ';width:20px;height:20px;color:#f59e0b;--ssfi:' . $u( 'help' ) . '}';
+	foreach ( array( 8 => 'mix', 5 => 'template', 4 => 'audio', 2 => 'bulb' ) as $id => $n ) {
+		$css .= "#wpforo #wpf-forum-$id h3.wpforo-forum-title{display:flex;align-items:center;gap:8px}#wpforo #wpf-forum-$id h3.wpforo-forum-title::before{{$i};width:20px;height:20px;color:#f59e0b;--ssfi:" . $u( $n ) . '}';
+	}
+	echo '<style id="ss-forum-ico">' . $css . '</style>';
+}, 40 );
