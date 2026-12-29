@@ -1,4 +1,4 @@
-# Непереведённые строки — 2026-12-28 23:36 UTC
+# Непереведённые строки — 2026-12-29 21:03 UTC
 
 Робот «Копирайтера» (только чтение): 3 яз. × 13 стр., 4 мин. Строка считается английской, если (1) в ней ≥ 3 слов и английские служебные слова (the, your, you, for…) явно перевешивают слова языка страницы, или (2) она слово в слово как на /en/ и в ней есть обычное слово со строчной буквы или номер раздела. Шум убирается через `reports/copy/memory.json` → `noise`.
 
@@ -15,7 +15,7 @@
 | de | /de/cart/ | 200 | — | 2 |
 | de | /de/my-account/ | 200 | — | 2 |
 | de | /de/terms/ | 200 | — | 2 |
-| de | /de/license/ | 200 | — | 2 |
+| de | /de/license/ | 200 | — | 23 |
 | de | /de/creator-terms/ | 200 | — | 2 |
 | fr | /fr/refund_returns/ | 200 | — | 3 |
 | fr | /fr/services-prices/ | 200 | — | 21 |
@@ -28,7 +28,7 @@
 | fr | /fr/cart/ | 200 | — | 2 |
 | fr | /fr/my-account/ | 200 | — | 2 |
 | fr | /fr/terms/ | 200 | — | 2 |
-| fr | /fr/license/ | 200 | — | 2 |
+| fr | /fr/license/ | 200 | — | 23 |
 | fr | /fr/creator-terms/ | 200 | — | 2 |
 | es | /es/refund_returns/ | 200 | — | 3 |
 | es | /es/services-prices/ | 200 | — | 21 |
@@ -41,10 +41,10 @@
 | es | /es/cart/ | 200 | — | 2 |
 | es | /es/my-account/ | 200 | — | 2 |
 | es | /es/terms/ | 200 | — | 2 |
-| es | /es/license/ | 200 | — | 2 |
+| es | /es/license/ | 200 | — | 22 |
 | es | /es/creator-terms/ | 200 | — | 2 |
 
-## DE — 29 уникальных строк
+## DE — 50 уникальных строк
 
 | Строка | Где | Страницы |
 |---|---|---|
@@ -77,8 +77,29 @@
 | €15 each | текст | /studio-calculator/?s=mixing |
 | Tidio Chat code | title | /studio-calculator/?s=mixing |
 | Instant prices for mixing, mastering (stereo, stem, album), remix, custom production and post production. Pay 50% to start, the rest on approval. | description | /studio-calculator/?s=mixing |
+| Royalty-free music license (finished tracks) | текст | /license/ |
+| This section is for finished music tracks sold on solid-sound.net as music for video, podcasts, games and other projects (for example „Time Goes Fast“ or „Techno Christmas Synthwave“). It does not change the template license above. | текст | /license/ |
+| Pay once, use the track in your projects forever. No royalties, no yearly fees, no credit required. | текст | /license/ |
+| What you can do | текст | /license/ |
+| Use the track as background or soundtrack music in your own projects: YouTube videos, Shorts, Reels, TikTok, Twitch streams, podcasts, films, trailers, presentations, apps and games | текст | /license/ |
+| Monetize those projects (YouTube Partner Program, ads, sponsorships, paid courses, sold games) | текст | /license/ |
+| Use it in ads for your own business or for a client’s project | текст | /license/ |
+| Edit it: cut, loop, change length, fade, mix with voice and sound effects | текст | /license/ |
+| Use it in an unlimited number of projects, worldwide, with no time limit | текст | /license/ |
+| Credit is welcome but not required. If you want to credit us: Music: „Track name“ by Solid Sound (solid-sound.net) | текст | /license/ |
+| What you cannot do | текст | /license/ |
+| Re-sell, share or give away the track itself, as is or edited, as a music file (including stock music sites, sample packs, music libraries and file-sharing) | текст | /license/ |
+| Release the track, or a remix of it, as your own song on Spotify, Apple Music, YouTube Music, Bandcamp or any other music platform | текст | /license/ |
+| Register the track, or any project where it is the main content, in Content ID or any other content fingerprinting system | текст | /license/ |
+| Claim that you wrote or own the track | текст | /license/ |
+| Use the track to train or improve AI models | текст | /license/ |
+| Use it in content that is illegal, hateful or defamatory | текст | /license/ |
+| Our tracks are made for use in videos. If you get a Content ID claim on a video that uses a track you bought from us, write to us with the video link and your order number. We’ll help you release the claim. Your license stays valid even if a claim appears. | текст | /license/ |
+| Who the license belongs to | текст | /license/ |
+| The license is for the person or company who bought the track. If you make a video for a client, you may deliver the finished video with the music to the client. The client may use and publish that video, but may not use the track separately. | текст | /license/ |
+| All other terms of this License Agreement (sections 1, 5–8 below) also apply to finished tracks. | текст | /license/ |
 
-## FR — 34 уникальных строк
+## FR — 55 уникальных строк
 
 | Строка | Где | Страницы |
 |---|---|---|
@@ -116,8 +137,29 @@
 | €15 each | текст | /studio-calculator/?s=mixing |
 | Tidio Chat code | title | /studio-calculator/?s=mixing |
 | Instant prices for mixing, mastering (stereo, stem, album), remix, custom production and post production. Pay 50% to start, the rest on approval. | description | /studio-calculator/?s=mixing |
+| Royalty-free music license (finished tracks) | текст | /license/ |
+| This section is for finished music tracks sold on solid-sound.net as music for video, podcasts, games and other projects (for example « Time Goes Fast » or « Techno Christmas Synthwave »). It does not change the template license above. | текст | /license/ |
+| Pay once, use the track in your projects forever. No royalties, no yearly fees, no credit required. | текст | /license/ |
+| What you can do | текст | /license/ |
+| Use the track as background or soundtrack music in your own projects: YouTube videos, Shorts, Reels, TikTok, Twitch streams, podcasts, films, trailers, presentations, apps and games | текст | /license/ |
+| Monetize those projects (YouTube Partner Program, ads, sponsorships, paid courses, sold games) | текст | /license/ |
+| Use it in ads for your own business or for a client’s project | текст | /license/ |
+| Edit it: cut, loop, change length, fade, mix with voice and sound effects | текст | /license/ |
+| Use it in an unlimited number of projects, worldwide, with no time limit | текст | /license/ |
+| Credit is welcome but not required. If you want to credit us: Music: « Track name » by Solid Sound (solid-sound.net) | текст | /license/ |
+| What you cannot do | текст | /license/ |
+| Re-sell, share or give away the track itself, as is or edited, as a music file (including stock music sites, sample packs, music libraries and file-sharing) | текст | /license/ |
+| Release the track, or a remix of it, as your own song on Spotify, Apple Music, YouTube Music, Bandcamp or any other music platform | текст | /license/ |
+| Register the track, or any project where it is the main content, in Content ID or any other content fingerprinting system | текст | /license/ |
+| Claim that you wrote or own the track | текст | /license/ |
+| Use the track to train or improve AI models | текст | /license/ |
+| Use it in content that is illegal, hateful or defamatory | текст | /license/ |
+| Our tracks are made for use in videos. If you get a Content ID claim on a video that uses a track you bought from us, write to us with the video link and your order number. We’ll help you release the claim. Your license stays valid even if a claim appears. | текст | /license/ |
+| Who the license belongs to | текст | /license/ |
+| The license is for the person or company who bought the track. If you make a video for a client, you may deliver the finished video with the music to the client. The client may use and publish that video, but may not use the track separately. | текст | /license/ |
+| All other terms of this License Agreement (sections 1, 5–8 below) also apply to finished tracks. | текст | /license/ |
 
-## ES — 34 уникальных строк
+## ES — 54 уникальных строк
 
 | Строка | Где | Страницы |
 |---|---|---|
@@ -155,3 +197,23 @@
 | €15 each | текст | /studio-calculator/?s=mixing |
 | Tidio Chat code | title | /studio-calculator/?s=mixing |
 | Instant prices for mixing, mastering (stereo, stem, album), remix, custom production and post production. Pay 50% to start, the rest on approval. | description | /studio-calculator/?s=mixing |
+| This section is for finished music tracks sold on solid-sound.net as music for video, podcasts, games and other projects (for example «Time Goes Fast» or «Techno Christmas Synthwave»). It does not change the template license above. | текст | /license/ |
+| Pay once, use the track in your projects forever. No royalties, no yearly fees, no credit required. | текст | /license/ |
+| What you can do | текст | /license/ |
+| Use the track as background or soundtrack music in your own projects: YouTube videos, Shorts, Reels, TikTok, Twitch streams, podcasts, films, trailers, presentations, apps and games | текст | /license/ |
+| Monetize those projects (YouTube Partner Program, ads, sponsorships, paid courses, sold games) | текст | /license/ |
+| Use it in ads for your own business or for a client’s project | текст | /license/ |
+| Edit it: cut, loop, change length, fade, mix with voice and sound effects | текст | /license/ |
+| Use it in an unlimited number of projects, worldwide, with no time limit | текст | /license/ |
+| Credit is welcome but not required. If you want to credit us: Music: «Track name» by Solid Sound (solid-sound.net) | текст | /license/ |
+| What you cannot do | текст | /license/ |
+| Re-sell, share or give away the track itself, as is or edited, as a music file (including stock music sites, sample packs, music libraries and file-sharing) | текст | /license/ |
+| Release the track, or a remix of it, as your own song on Spotify, Apple Music, YouTube Music, Bandcamp or any other music platform | текст | /license/ |
+| Register the track, or any project where it is the main content, in Content ID or any other content fingerprinting system | текст | /license/ |
+| Claim that you wrote or own the track | текст | /license/ |
+| Use the track to train or improve AI models | текст | /license/ |
+| Use it in content that is illegal, hateful or defamatory | текст | /license/ |
+| Our tracks are made for use in videos. If you get a Content ID claim on a video that uses a track you bought from us, write to us with the video link and your order number. We’ll help you release the claim. Your license stays valid even if a claim appears. | текст | /license/ |
+| Who the license belongs to | текст | /license/ |
+| The license is for the person or company who bought the track. If you make a video for a client, you may deliver the finished video with the music to the client. The client may use and publish that video, but may not use the track separately. | текст | /license/ |
+| All other terms of this License Agreement (sections 1, 5–8 below) also apply to finished tracks. | текст | /license/ |
