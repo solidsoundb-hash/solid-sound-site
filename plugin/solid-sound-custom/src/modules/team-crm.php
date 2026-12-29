@@ -122,6 +122,7 @@ h1{font:700 20px/1 Sora,sans-serif;margin:0;letter-spacing:-.3px}h1 b{color:var(
 @media(max-width:380px){.st button[data-s=na]{display:none}}
 .k:hover,.k.on{border-color:var(--acc)}.c.saved{box-shadow:0 0 0 2px var(--grn)}.sh{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--tx)}.sh input{accent-color:var(--acc);width:17px;height:17px}.mgr{color:#a78bfa}
 .grid>*{min-width:0}.c{min-width:0;overflow:hidden}.hd .tp{max-width:38%;overflow:hidden;text-overflow:ellipsis}.st button{min-width:0;overflow:hidden;text-overflow:ellipsis}.lf,.nx span{overflow-wrap:anywhere}
+.brv{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 12px}.brv-go{display:flex;gap:7px;align-items:center;font:600 13.5px Jura,sans-serif;border:1px solid #0b996e;background:#0b2a20;color:#a7f3d0;border-radius:10px;padding:8px 14px;cursor:pointer;min-height:38px}.brv-go[disabled]{opacity:.5;cursor:default}.brv-m{font-size:12.5px;color:var(--mut)}
 .empty{color:var(--mut);padding:40px 0;text-align:center;grid-column:1/-1}.more{display:flex;gap:8px;justify-content:center;margin-top:18px}.more a{border:1px solid #333;border-radius:8px;padding:8px 14px}
 </style></head><body>
 <header class="top"><div class="top-in"><h1>Solid <b>CRM</b></h1>
@@ -139,7 +140,7 @@ echo '<nav class="go">'; foreach ( $go as $x ) echo '<a href="' . esc_url( $x[1]
 <a class="k amb<?php echo ! empty( $g['open'] ) ? ' on' : ''; ?>" href="<?php echo $kl( array( 'open' => 1 ) ); ?>"><span class="ic"><?php echo ss_tcrm_ico( 'clock' ); ?></span><span><b><?php echo (int) $c['waiting']; ?></b><small>Ждут ответа</small></span></a>
 <a class="k<?php echo $c['overdue'] ? ' red' : ''; ?><?php echo ! empty( $g['late'] ) ? ' on' : ''; ?>" href="<?php echo $kl( array( 'late' => 1 ) ); ?>"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17h.01"/></svg></span><span><b><?php echo (int) $c['overdue']; ?></b><small>Просрочены</small></span></a>
 <a class="k grn<?php echo 'done' === ( $g['st'] ?? '' ) ? ' on' : ''; ?>" href="<?php echo $kl( array( 'st' => 'done' ) ); ?>"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><span><b><?php echo (int) $done; ?></b><small>Готово</small></span></a>
-</section><nav class="tabs">
+</section><?php if ( function_exists( 'ss_crmb_on' ) && ss_crmb_on() ) { $bn = count( ss_crmb_ids() ); echo '<div class="brv"><button type="button" class="brv-go"' . ( $bn ? '' : ' disabled' ) . '><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg>Отправить в Brevo</button><span class="brv-m">' . (int) $bn . ' с согласием на рассылку → списки Brevo «CRM · категория»' . ( get_option( 'ss_crmb_last' ) ? ' · последний раз: ' . esc_html( (string) get_option( 'ss_crmb_last' ) ) : '' ) . '</span></div>'; } ?><nav class="tabs">
 <a href="<?php echo esc_url( add_query_arg( array_diff_key( $keep, array( 'tab' => 1 ) ), $base ) ); ?>"<?php echo '' === $tab ? ' class="on"' : ''; ?>>Все<em><?php echo (int) $cnt['']; ?></em></a>
 <?php foreach ( $types as $k => $l ) { if ( ! $cnt[ $k ] && in_array( $k, array( 'chat', 'other' ), true ) ) continue; echo '<a href="' . esc_url( add_query_arg( array_merge( $keep, array( 'tab' => $k ) ), $base ) ) . '"' . ( $tab === $k ? ' class="on"' : '' ) . '>' . esc_html( $l ) . '<em' . ( isset( $hot[ $k ] ) && $tab !== $k ? ' class="hot"' : '' ) . '>' . (int) $cnt[ $k ] . '</em></a>'; } ?>
 </nav><div class="grid">
@@ -155,6 +156,7 @@ echo '<nav class="go">'; foreach ( $go as $x ) echo '<a href="' . esc_url( $x[1]
 		if ( preg_match( '#^https?://#i', $v( 'instagram' ) ) ) $lk[] = '<a href="' . esc_url( $v( 'instagram' ) ) . '" target="_blank" rel="noopener noreferrer" title="Instagram">' . ss_tcrm_ico( 'ig' ) . 'Instagram</a>';
 		if ( preg_match( '#^https?://#i', $v( 'telegram' ) ) ) $lk[] = '<a href="' . esc_url( $v( 'telegram' ) ) . '" target="_blank" rel="noopener noreferrer" title="Telegram">' . ss_tcrm_ico( 'tg' ) . 'Telegram</a>';
 		foreach ( array_slice( preg_split( '/\s+/', $v( 'socials' ) ), 0, 3 ) as $w ) if ( preg_match( '#^https?://#i', $w ) ) $lk[] = '<a href="' . esc_url( $w ) . '" target="_blank" rel="noopener noreferrer">' . ss_tcrm_ico( 'link' ) . esc_html( preg_replace( '#^https?://(www\.)?([^/]+).*#', '$2', $w ) ) . '</a>';
+		if ( function_exists( 'ss_crmb_open' ) && ( $bu = ss_crmb_open( $id ) ) ) $lk[] = '<a href="' . esc_url( $bu ) . '" target="_blank" rel="noopener" title="Открыть контакт в Brevo">' . ss_tcrm_ico( 'mail' ) . ( 'unsub' === get_post_meta( $id, '_crm_brevo', true ) ? 'Brevo · отписался' : 'Открыть в Brevo' ) . '</a>';
 		if ( is_email( $v( 'email' ) ) ) $lk[] = '<a href="mailto:' . esc_attr( $v( 'email' ) ) . '" title="' . esc_attr( $v( 'email' ) ) . '">' . ss_tcrm_ico( 'mail' ) . 'E-mail</a>';
 		$h = get_post_meta( $id, '_crm_hist', true ); $hn = is_array( $h ) ? count( $h ) : 0;
 		$set = (int) get_post_meta( $id, '_crm_set', true ); $show = '';
@@ -181,6 +183,8 @@ function flash(c){c.classList.add('saved');setTimeout(function(){c.classList.rem
 document.addEventListener('click',function(e){var b=e.target.closest('.st button');if(!b||b.classList.contains('on'))return;var c=b.closest('.c'),was=c.querySelector('.st .on');
  if(was)was.classList.remove('on');b.classList.add('on');
  post({action:'ss_crm_status',id:c.getAttribute('data-id'),status:b.getAttribute('data-s')},function(d){c.setAttribute('data-s',b.getAttribute('data-s'));var x=c.querySelector('.nx span');if(x)x.textContent=d.next_ru||d.next;flash(c)},function(){b.classList.remove('on');if(was)was.classList.add('on');alert('Не сохранилось, попробуй ещё раз')})});
+var bg=document.querySelector('.brv-go');if(bg)bg.addEventListener('click',function(){var m=document.querySelector('.brv-m'),t={in:0,unsub:0,err:0};bg.disabled=true;
+ (function step(off){post({action:'ss_crm_brevo',off:off},function(d){for(var k in t)t[k]+=d.n[k]||0;m.textContent='Brevo: '+d.next+' / '+d.total+' · в списках '+t.in+' · отписались '+t.unsub+(t.err?' · ошибок '+t.err:'');if(!d.done)step(d.next);else{m.textContent+=' · готово';bg.disabled=false}},function(){m.textContent='Brevo: не отправилось — попробуй ещё раз';bg.disabled=false})})(0)});
 document.addEventListener('change',function(e){var s=e.target;if(!s.matches('.sh input'))return;var c=s.closest('.c');
  post({action:'ss_crm_show',set:s.getAttribute('data-set'),on:s.checked?1:0},function(){flash(c)},function(){s.checked=!s.checked;alert('Не сохранилось, попробуй ещё раз')})});})();</script>
 </body></html>
