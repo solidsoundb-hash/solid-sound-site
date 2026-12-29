@@ -182,13 +182,14 @@ async function cart(b) {
   catch (e) { console.log(`⚠️ браузер ${ENG} не запустился: ${String(e.message).split('\n')[0]}`); fs.writeFileSync(OUT + '/night-bugs.json', '[]'); process.exit(4); }
   if (process.env.CART) await cart(b); else await guest(b);
   await b.close();
+  { const g = new Map(); for (const x of bugs) { const k = x.what.replace(/\d+([.,]\d+)?/g, 'N'); if (g.has(k)) { const y = g.get(k); if (!y.where.split(', ').includes(x.where)) y.where += ', ' + x.where; } else g.set(k, { ...x, key: (LABEL + '|' + k).slice(0, 160) }); } bugs.splice(0, bugs.length, ...g.values()); }   // the same bug on 3 pages = one card
   const md = [`# Устройства · ${LABEL} · ${new Date().toISOString().slice(0, 16)}Z`, '', `${process.env.CART ? 'Корзина (не платили)' : 'Гостевые страницы из кэша'}, ${Math.round((Date.now() - t0) / 1000)} с. Багов: ${bugs.length}.`, ''];
   bugs.forEach(x => md.push(`- ❌ **${x.where}** — ${x.what}. _Шаги:_ ${x.steps}`)); notes.forEach(x => md.push('- ⚠️ ' + x)); ok.forEach(x => md.push('- ✅ ' + x));
   fs.writeFileSync(OUT + '/devices.md', md.join('\n') + '\n');
   // OS matrix: reports/tester/os-matrix.json (kept in git, filled portion by portion) → reports/tester/os-matrix.md
   const MJ = 'reports/tester/os-matrix.json'; let M = {}; try { M = JSON.parse(fs.readFileSync(MJ, 'utf8')); } catch { }
   const d = new Date().toISOString().slice(5, 10).split('-').reverse().join('.'); M[id] = M[id] || {}; M[id].label = LABEL; M[id].os = !!X.os;
-  for (const [k, v] of Object.entries(MX)) M[id][k] = { ok: v, d, bug: v ? '' : (bugs.find(x => k === x.where || (k === 'cart' && /корзин|оформлен|checkout|cart/i.test(x.where)) || (k === 'play' && /звук|демо/.test(x.what)) || (k === 'look' && !/звук|демо/.test(x.what))) || {}).what || '' };
+  for (const [k, v] of Object.entries(MX)) M[id][k] = { ok: v, d, bug: v ? '' : (bugs.find(x => x.where.split(', ').includes(k) || (k === 'cart' && /корзин|оформлен|checkout|cart/i.test(x.where)) || (k === 'play' && /звук|демо/.test(x.what)) || (k === 'look' && !/звук|демо/.test(x.what))) || {}).what || '' };
   if (bugs.length || Object.keys(MX).length) { fs.writeFileSync(MJ, JSON.stringify(M, null, 1));
     const C = [['/en/', 'Главная'], ['/en/all-products/', 'Каталог'], ['/product/kratos/', 'Товар'], ['cart', 'Корзина-панель'], ['play', 'Плеер · один звук'], ['look', 'Шрифты · значки · вёрстка']];
     const cell = c => !c ? '—' : (c.ok ? '✅ ' : '❌ ') + c.d; const rows = Object.entries(M).sort((a, b) => (b[1].os - a[1].os) || a[1].label.localeCompare(b[1].label));
