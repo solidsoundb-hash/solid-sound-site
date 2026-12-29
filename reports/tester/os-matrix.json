@@ -1,0 +1,31 @@
+{
+ "linux-chrome": {
+  "label": "Ubuntu · Chrome",
+  "os": true,
+  "/en/": {
+   "ok": true,
+   "d": "29.12",
+   "bug": ""
+  },
+  "look": {
+   "ok": true,
+   "d": "29.12",
+   "bug": ""
+  },
+  "play": {
+   "ok": true,
+   "d": "29.12",
+   "bug": ""
+  },
+  "/en/all-products/": {
+   "ok": true,
+   "d": "29.12",
+   "bug": ""
+  },
+  "/product/kratos/": {
+   "ok": true,
+   "d": "29.12",
+   "bug": ""
+  }
+ }
+}
