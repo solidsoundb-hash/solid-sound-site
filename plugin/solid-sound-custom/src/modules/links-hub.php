@@ -27,6 +27,8 @@ function ss_links_render() {
 		if ( ! isset( $set['home'] ) ) $set['home'] = '<path d="M3 11l9-8 9 8M5 10v10h14V10"/>';
 		if ( ! isset( $set['license'] ) ) $set['license'] = '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>';
 		if ( ! isset( $set['refresh'] ) ) $set['refresh'] = '<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>';
+		if ( ! isset( $set['audio'] ) ) $set['audio'] = '<path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/>';
+		if ( ! isset( $set['heart'] ) ) $set['heart'] = '<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>';
 		if ( ! isset( $set['card'] ) ) $set['card'] = '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/>';
 		$set['calc'] = '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M16 11v4"/>';
 		$p = isset( $set[ $n ] ) ? $set[ $n ] : '<circle cx="12" cy="12" r="9"/>';
@@ -95,7 +97,7 @@ h2{margin:18px 2px 8px;font-size:11.5px;letter-spacing:1.2px;text-transform:uppe
 
 <?php /* 29.12 owner: big lead-magnet buttons right at the top, like «Free track feedback» */
 foreach ( array( $hot, array( 'master', 'Free mastering demo', 'Hear your track mastered before you pay', '/en/services-prices/', 'free-master' ), array( 'gift', 'Free Ableton projects & presets', 'Download free starter packs', '/en/free/', 'free-packs' ) ) as $hb ) echo '<a class="b hot" href="' . $u( $hb[3], $hb[4] ) . '"><span class="i">' . $ico( $hb[0] ) . '</span><span><b>' . esc_html( $hb[1] ) . '</b><small>' . esc_html( $hb[2] ) . '</small></span></a>'; ?>
-<ul class="pl"><?php foreach ( array( array( 'ear', 'Free track feedback' ), array( 'master', 'Free mastering demo' ), array( 'card', 'Pay 50 % to start' ), array( 'refresh', 'Revisions included' ), array( 'license', 'Full rights stay yours' ), array( 'template', 'Royalty-free templates' ) ) as $pl ) echo '<li>' . $ico( $pl[0] ) . esc_html( $pl[1] ) . '</li>'; ?></ul>
+<ul class="pl"><?php foreach ( array( array( 'audio', 'WAV 24-bit + MP3 320' ), array( 'heart', 'Loyal clients keep their prices' ), array( 'card', 'Pay 50 % to start' ), array( 'refresh', 'Revisions included' ), array( 'license', 'Full rights stay yours' ), array( 'template', 'Royalty-free templates' ) ) as $pl ) echo '<li>' . $ico( $pl[0] ) . esc_html( $pl[1] ) . '</li>'; ?></ul>
 <?php echo $rel;
 foreach ( $groups as $gt => $items ) { echo '<h2>' . esc_html( $gt ) . '</h2><div class="g">'; foreach ( $items as $b ) echo '<a class="t" href="' . $u( $b[3], $b[4] ) . '"><span class="i">' . $ico( $b[0] ) . '</span><b>' . esc_html( $b[1] ) . '</b><small>' . esc_html( $b[2] ) . '</small></a>'; echo '</div>'; } ?>
 <nav class="so" aria-label="Social"><?php foreach ( $soc as $n => $l ) echo '<a href="' . esc_url( $l ) . '" target="_blank" rel="noopener" aria-label="' . esc_attr( $n ) . '">' . esc_html( substr( $n, 0, 2 ) ) . '</a>'; ?></nav>
@@ -134,6 +136,6 @@ function ss_links_embed() {
 	$css = preg_match( '~<style>(.*?)</style>~s', $h, $m ) ? $m[1] : '';
 	$main = preg_match( '~<main class="w">(.*?)</main>~s', $h, $m ) ? $m[1] : '';
 	$main = preg_replace( '~<header class="tb">.*?</header>~s', '', $main ); /* the theme header has the logo and the menu */
-	return '<style>' . ss_links_scope( $css ) . '.ssl{min-height:0;display:block;border-radius:18px;padding:18px 14px 20px;margin:0 auto;max-width:480px}.ssl .w{margin:0 auto}'
+	return '<style>' . ss_links_scope( $css ) . '.ssl{min-height:0;display:block;border-radius:18px;padding:18px 14px 20px;margin:0 auto;max-width:480px}.ssl .w{margin:0 auto}.ssl h2{margin:18px 2px 8px!important;font-size:11.5px!important;letter-spacing:1.2px!important;text-transform:uppercase!important;color:#f5a400!important;font-weight:700!important;line-height:1.3!important}.ssl .rel b{color:#e8ecf4}'
 		. 'body.ss-links-page .l-titlebar,body.ss-links-page .page-title,body.ss-links-page h1.entry-title{display:none}</style><div class="ssl"><div class="w">' . $main . '</div></div>';
 }
