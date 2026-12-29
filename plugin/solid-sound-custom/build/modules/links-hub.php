@@ -147,7 +147,7 @@ function ss_links_embed() {
 	ob_start(); ss_links_render(); $h = ob_get_clean();
 	$css = preg_match( '~<style>(.*?)</style>~s', $h, $m ) ? $m[1] : '';
 	$main = preg_match( '~<main class="w">(.*?)</main>~s', $h, $m ) ? $m[1] : '';
-	$main = preg_replace( '~<header class="tb">.*?</header>~s', '', $main ); /* the theme header has the logo and the menu */
-	return '<style>' . ss_links_scope( $css ) . '.ssl{min-height:0;display:block;border-radius:18px;padding:18px 14px 20px;margin:0 auto;max-width:480px}.ssl .w{margin:0 auto}.ssl h2{margin:18px 2px 8px!important;font-size:11.5px!important;letter-spacing:1.2px!important;text-transform:uppercase!important;color:#f5a400!important;font-weight:700!important;line-height:1.3!important}.ssl .rel b{color:#e8ecf4}'
+	$main = preg_replace( '~<header class="tb">.*?</header>~s', '', $main ); $main = preg_replace( array( '~<nav class="so".*?</nav>~s', '~<p class="ft">.*?</p>~s' ), '', $main ); /* the site footer has the socials */ /* the theme header has the logo and the menu */
+	return '<style>' . ss_links_scope( $css ) . '.ssl{min-height:0;display:block;border-radius:18px;padding:18px 14px 20px;margin:0 auto;max-width:480px}.ssl .w{margin:0 auto}.ssl h2{margin:18px 2px 8px!important;font-size:11.5px!important;letter-spacing:1.2px!important;text-transform:uppercase!important;color:#f5a400!important;font-weight:700!important;line-height:1.3!important}.ssl .rel b,.ssl .t b,.ssl .b b{color:inherit!important}.ssl .t,.ssl .rel{color:#e8ecf4!important}.ssl .b.hot{color:#111!important}'
 		. 'body.ss-links-page .l-titlebar,body.ss-links-page .page-title,body.ss-links-page h1.entry-title{display:none}</style><div class="ssl"><div class="w">' . $main . '</div></div>';
 }
