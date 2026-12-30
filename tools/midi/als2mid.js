@@ -130,18 +130,19 @@ for (const it of CFG.items) {
     const als = sh('unzip', ['-p', zip, list[0]]);
     fs.unlinkSync(zip);
     const { tempo, tracks } = tracksOf(zlib.gunzipSync(als).toString('utf8'));
-    const bpm = it.bpm || Math.round(tempo) || 120, key = it.key || keyOf(tracks);
+    const bpm = it.bpm || Math.round(tempo) || 120, key = it.key || ''; /* no key on the product → none in the names (a guess could be wrong); keyOf() only logs it */
+    if (!it.key) console.log(`${it.name}: key not set on the product (notes suggest ${keyOf(tracks)}) — left out of the names`);
     const dir = path.join(OUT, safe(`${it.name} MIDI Pack (Solid Sound)`)); fs.mkdirSync(dir);
     const used = {}, parts = [];
     for (const tr of tracks) {
       const part = partOf(tr); used[part] = (used[part] || 0) + 1;
       const label = part + (used[part] > 1 ? ' ' + used[part] : '');
-      const file = safe(`${it.name} — ${label} — ${key} — ${bpm} BPM`) + '.mid';
+      const file = safe([it.name, label, key, bpm + ' BPM'].filter(Boolean).join(' — ')) + '.mid';
       fs.writeFileSync(path.join(dir, file), midi(tr.notes, bpm, `${it.name} ${label}`));
       parts.push({ file, part, notes: tr.notes.length });
     }
     if (!parts.length) { fs.rmSync(dir, { recursive: true }); console.log(`${it.name}: no melodic MIDI parts`); continue; }
-    fs.writeFileSync(path.join(dir, 'README.txt'), `${it.name} — MIDI Pack by Solid Sound\n\n${parts.length} MIDI parts from the ${it.name} Ableton template, ${bpm} BPM, ${key}.\nDrag a .mid file onto any instrument in your DAW.\n\nRoyalty-free in your own music under the Solid Sound license (solid-sound.net/en/license/).\nThe files themselves can't be resold or shared.\n`);
+    fs.writeFileSync(path.join(dir, 'README.txt'), `${it.name} — MIDI Pack by Solid Sound\n\n${parts.length} MIDI parts from the ${it.name} Ableton template, ${bpm} BPM${key ? ', ' + key : ''}.\nDrag a .mid file onto any instrument in your DAW.\n\nRoyalty-free in your own music under the Solid Sound license (solid-sound.net/en/license/).\nThe files themselves can't be resold or shared.\n`);
     const zipName = safe(`${it.name} MIDI Pack (Solid Sound)`) + '.zip';
     sh('zip', ['-q', '-r', '-X', path.join(OUT, zipName), path.basename(dir)], { cwd: OUT });
     packs.items[it.id] = { name: it.name, file: 'midi/' + zipName, bpm, key, parts: parts.map((p) => p.file.replace(/\.mid$/, '')) };
