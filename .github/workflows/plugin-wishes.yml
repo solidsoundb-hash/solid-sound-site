@@ -24,4 +24,5 @@ jobs:
         run: node tools/bots/plugin-wishes.js
       - name: Save
         if: always()
-        run: BOT_NAME=plugin-wishes bash .github/save.sh "plugin wishes: $(date -u +%F)" reports/clients/plugin-wishes-raw.md
+        run: |
+          BOT_NAME=plugin-wishes bash .github/save.sh "plugin wishes: $(date -u +%F)" reports/clients/plugin-wishes-raw.md
