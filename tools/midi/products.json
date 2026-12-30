@@ -1,0 +1,12 @@
+{
+  "_note": "Our own Ableton templates (producer Grenør / Solid Sound) — MIDI packs are made only from these. Files live outside the web root (ss-paid-files) and are never committed. Key '' = detect from the notes.",
+  "remote": "solid-sound.net/ss-paid-files",
+  "items": [
+    { "id": 752, "name": "Pitch", "bpm": 130, "key": "B minor", "zip": "Pitch_Ableton_Live_11.1_Template-fzrptj.zip" },
+    { "id": 341, "name": "Mutualism", "bpm": 128, "key": "G", "zip": "Mutualism_Ableton_Live_10_Template_Grenor.zip" },
+    { "id": 340, "name": "Intricate", "bpm": 130, "key": "G", "zip": "Intricate_Ableton_Live_11_Template.zip" },
+    { "id": 338, "name": "Infinity", "bpm": 130, "key": "A minor", "zip": "Infinity_Ableton-Live_11_Template_Grenor.zip" },
+    { "id": 61, "name": "Kratos", "bpm": 128, "key": "", "zip": "Kratos_Ableton_Live_10_Template_Grenor.zip" },
+    { "id": 60, "name": "Protos", "bpm": 128, "key": "B minor", "zip": "Protos_Ableton_Live_10_Template_Grenor.zip" }
+  ]
+}
