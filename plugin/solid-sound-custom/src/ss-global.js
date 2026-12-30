@@ -163,6 +163,8 @@ var css=[
 '#ssg-sheet a:hover{background:#1A2540}#ssg-sheet a svg{color:#F59E0B;flex:none}#ssg-sheet a>svg:first-child,#ssg-sheet summary>svg:first-child{width:20px!important;height:20px!important;stroke-width:1.8!important;flex:0 0 20px;align-self:center}#ssg-sheet a:has(>svg:first-child),#ssg-sheet summary:has(>svg:first-child){gap:12px!important;align-items:center!important}',
 '#ssg-sheet .s-x{width:40px;height:40px;border:0;border-radius:10px;background:#1A2540;color:#fff;display:flex;align-items:center;justify-content:center}',
 '@media (max-width:1180px){#ssg .g-nav .g-a{min-width:46px;padding:4px 3px}#ssg .g-in{padding:10px 14px}}',
+/* 30.12 (bug: iPad landscape 1024 — «Find» slid under the language button) mid widths: no «Find» button (Enter / Go on the keyboard searches), smaller icon buttons, so the search field fits */
+'@media (min-width:761px) and (max-width:1180px){#ssg .g-find{display:none}#ssg form .g-b{width:34px;height:34px}#ssg form{gap:4px;padding:0 4px 0 10px;margin:0 4px}}',
 '@media (max-width:1000px){#ssg .g-nav{display:none}#ssg .g-burger{display:flex}}',
 '@media (max-width:760px){',
 ' #ssg .g-in{min-height:60px;padding:8px 10px;gap:8px}',

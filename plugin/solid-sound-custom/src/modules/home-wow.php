@@ -357,6 +357,12 @@ body.ss-wow #ss-app .ssx .card .left:has(>.ssw-rel)>.f:has(>.chips:not(.one)){di
 body.ss-wow #ss-app .ssx .card .left:has(>.ssw-vd) .f .chips{flex-wrap:wrap!important;overflow:visible!important;white-space:normal!important}
 body.ss-wow #ss-app .ssx .ssw-rel .ri{max-width:100%;box-sizing:border-box}body.ss-wow #ss-app .ssx .ssw-rel .ri em{white-space:normal;min-width:0}
 }
+/* 30.12 (bug: iPad landscape 1024 — in «Writing a track» the genre buttons ran under the preview card) mid widths: the full-width
+   rows stay in the left column next to the match card, the chips wrap to a second line */
+@media(min-width:1001px) and (max-width:1279px){
+body.ss-wow #ss-app#ss-app .ssx .card .left:has(>.ssw-match)>.f:not(.row){grid-column:1!important;grid-template-columns:var(--lbl,150px) minmax(0,1fr)!important}
+body.ss-wow #ss-app#ss-app .ssx .card .left:has(>.ssw-match)>.f:not(.row) .chips{flex-wrap:wrap!important;overflow:visible!important;row-gap:8px!important}
+}
 /* Video: two example videos under "Your fix" */
 @media(min-width:1001px){ /* owner 19.11 «слайдер длинный стал»: Video was the tallest tab (689px) — compact fix list, wrap the pain chips */
 body.ss-wow #ss-app#ss-app .ssx .card .left:has(>.ssw-vd)>.f:not(.row){grid-column:1!important;grid-template-columns:var(--lbl,150px) minmax(0,1fr)!important}
