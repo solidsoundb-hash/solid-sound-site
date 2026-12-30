@@ -13,7 +13,7 @@ function ss_midi_dir() { return dirname( untrailingslashit( ABSPATH ) ) . '/ss-p
 add_action( 'init', function () {
 	if ( get_option( 'ss_midi_off' ) || ! function_exists( 'wc_get_product' ) ) return;
 	$f = ss_midi_dir() . '/packs.json'; if ( ! @is_readable( $f ) ) return;
-	$v = (string) @filemtime( $f ) . ':' . (string) @filesize( $f ) . ':v2'; if ( get_option( 'ss_midi_done' ) === $v ) return;
+	$v = (string) @filemtime( $f ) . ':' . (string) @filesize( $f ) . ':v3'; if ( get_option( 'ss_midi_done' ) === $v ) return;
 	if ( get_transient( 'ss_midi_lock' ) ) return; set_transient( 'ss_midi_lock', 1, 120 );
 	$d = json_decode( (string) file_get_contents( $f ), true ); if ( ! is_array( $d ) ) return;
 	$n = 0;
@@ -56,3 +56,39 @@ function ss_midi_product( $tid, $p, $free ) {
 	update_post_meta( $id, '_ss_midi_src', $src ); update_post_meta( $id, '_ss_midi_parts', count( $parts ) );
 	return $id;
 }
+
+/* ---------- 30.12 publish (owner → «Задачи»: «цены ты ставишь на основе анализа»; owner-preferences 30.12) ----------
+ * one pack €7 · bundle «All Solid Sound MIDI Packs» (all 6) €19, was €42 · sampler free for an e-mail with consent.
+ * Runs once per decision version; a product the owner later edits by hand is left alone (price / status changed → not reset). */
+function ss_midi_publish() {
+	$ver = 'p1'; if ( get_option( 'ss_midi_pub' ) === $ver || get_transient( 'ss_midi_lock' ) ) return;
+	$ids = get_posts( array( 'post_type' => 'product', 'post_status' => array( 'draft', 'publish' ), 'numberposts' => 20, 'fields' => 'ids', 'meta_key' => '_ss_midi_src', 'suppress_filters' => true ) );
+	$packs = array(); $sampler = 0;
+	foreach ( $ids as $id ) { $s = (string) get_post_meta( $id, '_ss_midi_src', true ); if ( 'sampler' === $s ) $sampler = $id; elseif ( ctype_digit( $s ) ) $packs[ (int) $s ] = $id; }
+	if ( count( $packs ) < 6 || ! $sampler ) return;
+	foreach ( $packs as $id ) { $p = wc_get_product( $id ); if ( ! $p || 'draft' !== $p->get_status() ) continue; $p->set_regular_price( '7' ); $p->set_sale_price( '' ); $p->set_status( 'publish' ); $p->save(); }
+	$s = wc_get_product( $sampler ); if ( $s && 'draft' === $s->get_status() ) { $s->set_regular_price( '0' ); $s->set_status( 'publish' ); $s->set_catalog_visibility( 'visible' ); $s->save(); }
+	/* the bundle: all six zips in one product */
+	$b = get_posts( array( 'post_type' => 'product', 'post_status' => 'any', 'numberposts' => 1, 'fields' => 'ids', 'meta_key' => '_ss_midi_src', 'meta_value' => 'bundle', 'suppress_filters' => true ) );
+	if ( ! $b ) {
+		$bp = new WC_Product_Simple(); $dls = array(); $names = array(); $img = 0; $cats = array();
+		foreach ( $packs as $tid => $id ) { $p = wc_get_product( $id ); if ( ! $p ) continue; foreach ( $p->get_downloads() as $d ) { $n = new WC_Product_Download(); $n->set_name( $d->get_name() ); $n->set_file( $d->get_file() ); $n->set_id( md5( $d->get_file() . 'b' ) ); $dls[ $n->get_id() ] = $n; } $names[] = '<li><a href="' . esc_url( get_permalink( $id ) ) . '">' . esc_html( $p->get_name() ) . '</a> — ' . (int) get_post_meta( $id, '_ss_midi_parts', true ) . ' parts</li>'; if ( ! $img ) $img = $p->get_image_id(); if ( ! $cats ) $cats = $p->get_category_ids(); }
+		$bp->set_name( 'All Solid Sound MIDI Packs' ); $bp->set_regular_price( '42' ); $bp->set_sale_price( '19' ); $bp->set_virtual( true ); $bp->set_downloadable( true ); $bp->set_downloads( $dls ); $bp->set_download_limit( -1 ); $bp->set_download_expiry( -1 ); $bp->set_sold_individually( true );
+		$bp->set_short_description( 'All six Solid Sound MIDI packs in one download — melodies, bass and chords from Infinity, Intricate, Kratos, Mutualism, Pitch and Protos as .mid files for any DAW. Royalty-free in your own music.' );
+		$bp->set_description( '<p>Every MIDI pack made from our Ableton templates, in one bundle:</p><ul>' . implode( '', $names ) . '</ul><p>Want the full tracks with sounds and arrangement? See the <a href="/en/all-products/">Ableton templates</a>.</p>' );
+		if ( $img ) $bp->set_image_id( $img ); if ( $cats ) $bp->set_category_ids( $cats ); $bp->set_status( 'publish' );
+		$bid = $bp->save(); if ( $bid ) update_post_meta( $bid, '_ss_midi_src', 'bundle' );
+	}
+	update_option( 'ss_midi_pub', $ver, false );
+}
+add_action( 'init', function () { if ( ! get_option( 'ss_midi_off' ) && function_exists( 'wc_get_product' ) && get_option( 'ss_midi_done' ) && false !== strpos( (string) get_option( 'ss_midi_done' ), ':v3' ) ) ss_midi_publish(); }, 60 );
+
+/* the free sampler: an e-mail form with consent (free-demo.php ss_fd_get sends the signed link) instead of «add to cart» */
+add_action( 'woocommerce_single_product_summary', function () {
+	$id = get_the_ID(); if ( 'sampler' !== get_post_meta( $id, '_ss_midi_src', true ) ) return;
+	echo '<style>.single-product form.cart{display:none!important}.ssmf{margin:14px 0;padding:16px;border:1px solid rgba(245,158,11,.4);border-radius:14px;background:#131B2E;display:flex;flex-direction:column;gap:10px;max-width:460px}.ssmf input[type=email]{height:46px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:#0B1220;color:#fff;padding:0 12px;font-size:16px}.ssmf label{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:#CBD5E1}.ssmf label input{width:18px;height:18px;margin-top:1px;accent-color:#F59E0B}.ssmf button{min-height:46px;border:0;border-radius:10px;background:#F59E0B;color:#111;font:800 15px Roboto,sans-serif;cursor:pointer}.ssmf .m{font-size:14px;color:#6EE7B7}.ssmf .m.er{color:#FCA5A5}.ssmf .hp{position:absolute;left:-9999px}</style>'
+		. '<form class="ssmf" id="ssmf"><b style="color:#fff;font-size:17px">Get the free MIDI sampler</b><input type="email" name="email" required placeholder="Your e-mail" autocomplete="email"><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">'
+		. '<label><input type="checkbox" name="consent" value="1" required><span>Send me free packs, new releases and offers (max 2 e-mails / month). Unsubscribe anytime. <a href="/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a></span></label><button type="submit">Send me the MIDI files →</button><div class="m" role="status"></div></form>'
+		. '<script>(function(){var f=document.getElementById("ssmf");if(!f)return;var t=Date.now();f.addEventListener("submit",function(e){e.preventDefault();var m=f.querySelector(".m"),b=f.querySelector("button"),d=new FormData();d.append("action","ss_fd_get");d.append("pid","' . (int) $id . '");d.append("email",f.email.value);d.append("consent",f.consent.checked?"1":"");d.append("website",f.website.value);d.append("el",String(Math.round((Date.now()-t)/1000)));if(window.ssLeadSrc){var ls=ssLeadSrc();d.append("ss_land",ls.l||"");d.append("ss_ref",ls.r||"")}b.disabled=true;'
+		. 'fetch(' . wp_json_encode( admin_url( 'admin-ajax.php' ) ) . ',{method:"POST",credentials:"same-origin",body:d}).then(function(r){return r.json()}).then(function(j){if(j&&j.success){m.className="m";m.textContent="Done! Check your inbox — the download link is on its way.";f.email.disabled=true}else{b.disabled=false;m.className="m er";m.textContent="Please enter a valid e-mail and try again."}}).catch(function(){b.disabled=false;m.className="m er";m.textContent="Something went wrong — please try again."})})})();</script>';
+}, 31 );

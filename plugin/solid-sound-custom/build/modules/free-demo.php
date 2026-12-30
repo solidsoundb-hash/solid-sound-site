@@ -22,6 +22,7 @@ function ss_fd_get() {
 	$consent = ! empty( $_POST['consent'] );
 	if ( ! is_email( $email ) ) wp_send_json_error( array( 'm' => 'invalid' ), 400 );
 	if ( ! $p || 'publish' !== get_post_status( $pid ) || ! $p->get_downloads() ) wp_send_json_error( array( 'm' => 'nofile' ), 404 );
+	if ( get_post_meta( $pid, '_ss_midi_src', true ) && (float) $p->get_price() > 0 ) wp_send_json_error( array( 'm' => 'nofile' ), 404 ); /* 30.12: paid MIDI packs are never sent for an e-mail (only the free sampler) */
 	set_transient( $rk, $n + 1, HOUR_IN_SECONDS );
 	/* the person becomes a customer + subscriber, like the Free page */
 	$uid = email_exists( $email );
