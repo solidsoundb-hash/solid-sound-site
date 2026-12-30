@@ -34,32 +34,36 @@ function ss_radar_group( $text, $cat = '' ) {
 	if ( $mix ) return 'mixing';
 	return $fb;
 }
-/* ready replies per group — DRAFTS until the Copywriter's docs/marketing/radar-replies.md (then copy those texts here).
-   {name} {genre} {link} are filled in; {link} carries utm_source=radar&utm_campaign=radar-<group>. */
+/* ready replies per group — the Copywriter's texts, checked against the site (docs/marketing/radar-replies.md, 30.12): variant A;
+   remake and feedback = variant B (A points to the free pack / needs a line about the track typed by hand). Templates and presets =
+   variant B without the free pack: /en/free/ has no files yet («first free drop is coming soon») — when the pack is live, switch to A
+   and the /en/free/ links. No reply for «other» (nothing checked to say). {name} {genre} {link} are filled in. */
 function ss_radar_replies() {
 	return array(
-		'mixing' => "Hi {name}! I'm a mixing engineer at Solid Sound — we mix {genre} tracks every week. Happy to do a free test on 30 seconds of your track so you can hear the difference before deciding: {link}",
-		'mastering' => "Hi {name}! We master {genre} at Solid Sound — loud, clean and club-ready. You can get a free mastering demo of your track first and only pay if you like it: {link}",
-		'mixmaster' => "Hi {name}! Mixing + mastering is exactly what we do at Solid Sound, with timed comments on every version. Start with a free demo of your track: {link}",
-		'remake' => "Hi {name}! We do remakes / sound-alike productions in Ableton and deliver the full project file, so you can learn from it and edit it. Details and prices: {link}",
-		'ghost' => "Hi {name}! We produce tracks to order (ghost production) — {genre} is our home turf, full rights stay with you and you get the Ableton project. Here's how it works: {link}",
-		'templates' => "Hi {name}! We make Ableton templates — full projects you can open, learn from and finish (stock devices only on many of them). Have a look: {link}",
-		'presets' => "Hi {name}! We have Serum presets made for {genre} — the same sounds we use in our own productions. You can find them here: {link}",
-		'music-video' => "Hi {name}! We have royalty-free tracks you can use in videos, ads and games — pay once, use forever. You can listen here: {link}",
-		'feedback' => "Hi {name}! Our engineer gives free, honest feedback on arrangement, mix and master — send us a link here: {link}",
-		'other' => "Hi {name}! We're Solid Sound — mixing, mastering and custom production for electronic music. If it helps, here's what we do: {link}",
+		'mixing' => 'Hey {name}, before paying anyone, check two things that fix most {genre} mixes: who owns the sub (kick or bass, not both) and whether the low end holds up in mono. If you\'d like a second pair of ears, we do a free first review with concrete notes on your mix (disclosure: it\'s our studio) → {link}',
+		'mastering' => 'Hey {name}, one thing to sort before mastering: leave about 4–6 dB of headroom and take the limiter off the master bus. That alone gets you a much better result from any engineer. We offer a free mastering demo so you can hear your track mastered before you decide (disclosure: our studio) → {link}',
+		'mixmaster' => 'Hey {name}, if you\'re getting both done, send the mix engineer stems with all effects printed and no processing on the master. It saves a round of revisions. We do mix + master from €99, and the first review of your track is free, so you\'ll know what needs work before spending anything (disclosure: it\'s us) → {link}',
+		'remake' => '{name}, quick note: a remake is great for covers, live shows and vocal recording. If you plan to release a cover, you\'ll need a license for the original composition. We can advise on that. We recreate instrumentals from €120 → {link}',
+		'ghost' => 'Hey {name}, whoever you work with, get two things in writing: full rights transferred to you, and no credit or mention on their side. Our custom production works exactly like that, 100% anonymous with full rights, from €350 (disclosure: our studio). Have a demo or reference? We\'ll give free notes on it first → {link}',
+		'music-video' => 'Hey {name}, whatever you use, check the license says what you can do: monetized YouTube, ads, client work. "Free" tracks often don\'t allow all three. We sell royalty-free tracks (from €15) with a clear license page, and you can preview every track before buying (disclosure: our catalog) → {link}',
+		'feedback' => '{name}, nice work getting it out there. A quick check you can do yourself: listen in mono and on phone speakers. If the bass disappears, it\'s too wide or too low. For detailed notes from an engineer, the first review is on us → {link}',
+		'templates' => '{name}, when you pick a template, check it uses stock devices or tells you exactly which plugins it needs. Otherwise half the tracks open silent. Our {genre} templates are €24, and each page says which plugins it needs (disclosure: our catalog) → {link}',
+		'presets' => '{name}, tip: build the drop around one strong preset and keep everything else simple. Too many "hero" sounds fight each other. We have a melodic techno Serum pack for €9 if it fits your sound (disclosure: our pack) → {link}',
 	);
 }
-function ss_radar_link( $g ) {
-	$to = array( 'mixing' => '/en/studio-calculator/?s=mixing', 'mastering' => '/en/studio-calculator/?s=mastering', 'mixmaster' => '/en/services-prices/', 'remake' => '/en/services-prices/', 'ghost' => '/en/services-prices/', 'templates' => '/en/all-products/', 'presets' => '/en/all-products/', 'music-video' => '/en/all-products/', 'feedback' => '/en/free-demo-feedback/', 'other' => '/en/' );
-	return add_query_arg( array( 'utm_source' => 'radar', 'utm_medium' => 'reply', 'utm_campaign' => 'radar-' . $g ), home_url( $to[ $g ] ?? '/en/' ) );
+function ss_radar_link( $g, $id = 0 ) {
+	$to = array( 'mixing' => '/en/free-demo-feedback/', 'mastering' => '/en/services-prices/', 'mixmaster' => '/en/free-demo-feedback/', 'remake' => '/en/services-prices/', 'ghost' => '/en/services-prices/', 'templates' => '/en/all-products/', 'presets' => '/product/melodic-techno-presets/', 'music-video' => '/en/all-products/', 'feedback' => '/en/free-demo-feedback/', 'other' => '/en/' );
+	/* utm-links.md: utm_source = the platform (reddit / forum / bluesky / mastodon / lemmy / stackexchange), the subreddit or forum → utm_content */
+	$pf = $id ? (string) get_post_meta( $id, '_crm_platform', true ) : ''; $wh = $id ? (string) get_post_meta( $id, '_crm_where', true ) : '';
+	$src = preg_match( '/^(reddit|bluesky|mastodon|lemmy|stackexchange)$/', $pf ) ? $pf : ( $pf ? 'forum' : 'radar' );
+	return add_query_arg( array_filter( array( 'utm_source' => $src, 'utm_medium' => 'reply', 'utm_campaign' => 'radar-' . $g, 'utm_content' => $wh ) ), home_url( $to[ $g ] ?? '/en/' ) );
 }
 function ss_radar_reply( $id ) {
 	$g = (string) get_post_meta( $id, '_crm_group', true ); if ( ! $g || ! get_post_meta( $id, '_crm_radar_uid', true ) ) return '';
-	$r = ss_radar_replies(); $t = $r[ $g ] ?? $r['other'];
+	$r = ss_radar_replies(); if ( empty( $r[ $g ] ) ) return ''; $t = $r[ $g ];
 	$name = preg_replace( '~^(u/|@)~', '', (string) get_the_title( $id ) ); $name = preg_replace( '~@.*$~', '', $name );
 	$genre = trim( (string) ss_crm_get( $id, 'genre' ) ) ?: 'electronic';
-	return strtr( $t, array( '{name}' => $name ?: 'there', '{genre}' => $genre, '{link}' => ss_radar_link( $g ) ) );
+	return strtr( $t, array( '{name}' => $name ?: 'there', '{genre}' => $genre, '{link}' => ss_radar_link( $g, $id ) ) );
 }
 
 /* the key: made once on the site, shown only to admins on /team/crm/ (copy it into GitHub Secrets → RADAR_TOKEN) */
@@ -102,6 +106,9 @@ function ss_radar_take( $req ) {
 		if ( ! $id ) { $bad++; continue; }
 		if ( get_post_meta( $id, '_crm_radar_uid', true ) ) { $dup++; continue; } /* the same link came under another uid */
 		update_post_meta( $id, '_crm_radar_uid', $uid ); update_post_meta( $id, '_crm_group', $grp ); update_post_meta( $id, '_crm_post', $link );
+		$pf = strtolower( preg_replace( '/[^a-z]/i', '', $c( 'platform', 30 ) ) ); if ( preg_match( '~(kvr|gearspace|forum|ableton)~', $pf . ' ' . strtolower( $src ) ) && ! preg_match( '/^(reddit|bluesky|mastodon|lemmy|stackexchange)$/', $pf ) ) $pf = 'forum';
+		$wh = preg_match( '~·\s*([^·]+)$~u', $src, $wm ) ? strtolower( preg_replace( '~[^a-z0-9_]+~i', '-', trim( preg_replace( '~^r/~', '', trim( $wm[1] ) ) ) ) ) : '';
+		update_post_meta( $id, '_crm_platform', $pf ); update_post_meta( $id, '_crm_where', trim( $wh, '-' ) );
 		ss_crm_set( $id, 'next', 'Ответить на пост вручную — готовый ответ в карточке' ); ss_crm_set( $id, 'reply_by', gmdate( 'Y-m-d', time() + DAY_IN_SECONDS ) );
 		$added++;
 	}
