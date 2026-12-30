@@ -10,7 +10,7 @@
 **Что реально есть на сайте (проверено 30.12.2026):**
 | Лид-магнит | Где | Что внутри |
 |---|---|---|
-| Бесплатный пак (Starter Pack) | /en/free/ | Полный техно-проект Ableton на стоковых устройствах, пресеты Serum и **купон на бесплатный аудит микса** («Free mix audit coupon — comes with the free pack»). Почта — с галочкой согласия. |
+| Бесплатная зона (паки) | /en/free/ | ⚠️ **30.12 файлов ещё нет**: «The first free drop is coming soon. Subscribe now and get it first» (проверил я и Разработчик). Честный магнит сейчас — «подпишись, первая раздача придёт тебе первому». Купон аудита микса выдаётся с паком, так что пока его тоже нет. Когда пак появится, вернуть варианты «с паком» (ниже помечены). |
 | Первый разбор трека бесплатно | /en/free-demo-feedback/ | Письменные заметки инженера по сведению и аранжировке. Дальше €29. |
 | Бесплатное демо мастеринга | /en/services-prices/ | Указано в преимуществах на странице цен. |
 | Альбом / EP от 5 треков | /en/services-prices/ | −20 % на каждый трек мастеринга. Это не скидка «для новичков», а условие со страницы. |
@@ -21,15 +21,15 @@
 **Группа → кто пишет пост (personas.md) → главный магнит → запасной:**
 | Группа (ключ CRM) | Роль | Главный магнит | Запасной |
 |---|---|---|---|
-| mixing | продюсер-новичок, диджей со своими треками | бесплатный разбор | купон аудита в паке |
+| mixing | продюсер-новичок, диджей со своими треками | бесплатный разбор | подписка на бесплатную зону |
 | mastering | диджей, опытный продюсер, лейбл | демо мастеринга | для EP/альбома — −20 % от 5 треков |
 | mixmaster | диджей, вокалист | бесплатный разбор | демо мастеринга |
-| remake | вокалист / артист без продакшна | бесплатный пак (видно, как собран трек) | — |
+| remake | вокалист / артист без продакшна | бесплатный подбор пакета по референсу (ответ на вопрос) | — |
 | ghost | диджей, вокалист | бесплатный разбор демо или идеи | — |
-| templates | новичок, опытный техно-продюсер | бесплатный пак (полный .als) | купон аудита в паке |
-| presets | новичок, опытный продюсер | бесплатный пак (пресеты Serum) | — |
+| templates | новичок, опытный техно-продюсер | подписка на первую бесплатную раздачу (/en/free/); когда пак выложат — сам пак | бесплатный разбор трека |
+| presets | новичок, опытный продюсер | подписка на первую бесплатную раздачу; когда пак выложат — пресеты из пака | бесплатный разбор трека |
 | music-video | видеоблогер / контентмейкер | бесплатное прослушивание + понятная лицензия | (бесплатного трека для авторов нет — идея передана Маркетологу) |
-| feedback | новичок, диджей | бесплатный разбор | купон аудита в паке |
+| feedback | новичок, диджей | бесплатный разбор | подписка на бесплатную зону |
 
 ## Правила (проверять перед каждым ответом)
 1. **Только вручную, только в ответ на свежий пост, где человек сам просит помощи.** Автоматом не отправляем, в личку первыми не пишем, письма людям из радара не шлём: согласия нет, почты тоже нет (GDPR, Brevo заблокирует).
@@ -44,7 +44,7 @@
 |---|---|---|
 | Разбор трека (Track Review) | €29, **первый бесплатно** | /en/free-demo-feedback/ |
 | Демо мастеринга | **бесплатно** (написано на странице цен) | /en/services-prices/ |
-| Starter Pack: шаблон Ableton + пресеты Serum | **бесплатно** | /en/free/ |
+| Бесплатная зона: паки шаблонов, пресетов, сэмплов | бесплатно за подписку, **первая раздача ещё не выложена (30.12)** | /en/free/ |
 | Mixing | от €69, стерео-мастеринг уже включён | /en/services-prices/ |
 | Mastering | от €35 за трек | /en/services-prices/ |
 | Mix + Master | от €99 | /en/services-prices/ |
@@ -65,8 +65,8 @@
 | Mix+Master | `https://solid-sound.net/en/free-demo-feedback/?utm_source=<площадка>&utm_medium=reply&utm_campaign=radar-mixmaster` |
 | Remake | `https://solid-sound.net/en/services-prices/?utm_source=<площадка>&utm_medium=reply&utm_campaign=radar-remake` |
 | Ghost production | `https://solid-sound.net/en/services-prices/?utm_source=<площадка>&utm_medium=reply&utm_campaign=radar-ghost` |
-| Ableton templates | `https://solid-sound.net/en/free/?utm_source=<площадка>&utm_medium=reply&utm_campaign=radar-templates` |
-| Presets | `https://solid-sound.net/en/free/?utm_source=<площадка>&utm_medium=reply&utm_campaign=radar-presets` |
+| Ableton templates (вариант A; для B — /en/all-products/) | `https://solid-sound.net/en/free/?utm_source=<площадка>&utm_medium=reply&utm_campaign=radar-templates` |
+| Presets | `https://solid-sound.net/product/melodic-techno-presets/?utm_source=<площадка>&utm_medium=reply&utm_campaign=radar-presets` (когда выложат пак — /en/free/) |
 | Music for video (music-video) | `https://solid-sound.net/en/all-products/?utm_source=<площадка>&utm_medium=reply&utm_campaign=radar-music-video` |
 | Feedback | `https://solid-sound.net/en/free-demo-feedback/?utm_source=<площадка>&utm_medium=reply&utm_campaign=radar-feedback` |
 
@@ -105,7 +105,7 @@ Hey {name}, if you're getting both done, send the mix engineer stems with all ef
 ## 4. Remake / recreation — «нужен ремейк / воссоздать трек»
 **A**
 ```
-Hey {name}, for a remake it helps to know the track length and roughly how many parts it has. That decides the price more than the genre does. We replay the parts from scratch and match the sounds; remakes start at €120. Send us the reference and we'll tell you which package fits (disclosure: our studio) → {link}. If you're recreating it to learn, our free Ableton project shows how a full track is built, part by part: solid-sound.net/en/free/
+Hey {name}, for a remake it helps to know the track length and roughly how many parts it has. That decides the price more than the genre does. We replay the parts from scratch and match the sounds; remakes start at €120. Send us the reference and we'll tell you which package fits (disclosure: our studio) → {link}
 ```
 **B**
 ```
@@ -125,21 +125,21 @@ Hey {name}, whoever you work with, get two things in writing: full rights transf
 ## 6. Ableton templates — «ищу шаблон Ableton»
 **A**
 ```
-Hey {name}, opening a finished project and soloing tracks one by one is the fastest way to learn arrangement. We have a free Ableton starter pack (a full techno project with stock devices plus Serum presets) you can pull apart (disclosure: it's ours) → {link}
+Hey {name}, opening a finished project and soloing tracks one by one is the fastest way to learn arrangement. We make full {genre} templates you can pull apart (disclosure: they're ours), and our free zone is about to get its first drop. Sign up there and you'll get it first → {link}
 ```
 **B**
 ```
-{name}, when you pick a template, check it uses stock devices or tells you exactly which plugins it needs. Otherwise half the tracks open silent. Our free starter pack runs on stock Ableton and comes with a free mix audit coupon; the full {genre} templates are €24 → {link}
+{name}, when you pick a template, check it uses stock devices or tells you exactly which plugins it needs. Otherwise half the tracks open silent. Ours list exactly what they need; the full {genre} templates are €24 → {link}
 ```
 
 ## 7. Presets — «ищу пресеты Serum»
 **A**
 ```
-Hey {name}, a preset gets you 80% there; the last 20% is the macros and the filter envelope. Tweak those to fit your track. Our free pack has Serum presets you can try right away (disclosure: our pack) → {link}
+Hey {name}, a preset gets you 80% there; the last 20% is the macros and the filter envelope. Tweak those to fit your track. We make Serum presets for {genre} (disclosure: they're ours); our melodic techno pack is €9 → {link}
 ```
 **B**
 ```
-{name}, tip: build the drop around one strong preset and keep everything else simple. Too many "hero" sounds fight each other. We have free Serum presets in our starter pack, and a melodic techno pack for €9 if you like them → {link}
+{name}, tip: build the drop around one strong preset and keep everything else simple. Too many "hero" sounds fight each other. Our melodic techno presets for Serum are €9, fully editable → {link}
 ```
 
 ## 8. Music for YouTube / podcasts / games (ключ CRM: music-video) — «нужна музыка без авторских проблем»

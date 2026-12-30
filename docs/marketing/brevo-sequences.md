@@ -2,7 +2,7 @@
 
 Задача «Задач» от 30.12, идея владельца № 55 в `docs/ideas.md`. Это второй слой после `radar-replies.md`.
 
-**Кому.** Только тем, кто **сам оставил почту с согласием**: бесплатный разбор (/en/free-demo-feedback/), Starter Pack (/en/free/), демо мастеринга, регистрация. Людей из радара без согласия в эти списки не добавляем (GDPR, бан Brevo).
+**Кому.** Только тем, кто **сам оставил почту с согласием**: бесплатный разбор (/en/free-demo-feedback/), подписка на бесплатную зону (/en/free/), демо мастеринга, регистрация. Людей из радара без согласия в эти списки не добавляем (GDPR, бан Brevo).
 
 **Для кого и зачем.** Человек пришёл за бесплатной вещью. Письма помогают ему получить результат, показывают пример нашей работы и потом мягко называют цену. Так он сам решает, нужна ли ему платная услуга.
 
@@ -14,7 +14,7 @@
 - **Включать цепочки — только после «ок» владельца** (CLAUDE.md: без «ок» ничего не публикуем). Перед включением — тестовое письмо себе.
 
 ## Лид-магниты и стратегии
-Те же, что в `radar-replies.md` (раздел «Наши лид-магниты и стратегии»): каждое письмо 1 даёт обещанную бесплатную вещь или ведёт к ней, письмо 2 — пример и польза, письмо 3 — цена «от …». Новогодний подарок упоминать только пока блок виден на /en/free/ (до 6.01). «Первого трека со скидкой» и «теста 30 секунд» на сайте нет.
+Те же, что в `radar-replies.md` (раздел «Наши лид-магниты и стратегии»): каждое письмо 1 даёт обещанную бесплатную вещь или ведёт к ней, письмо 2 — пример и польза, письмо 3 — цена «от …». Новогодний подарок упоминать только пока блок виден на /en/free/ (до 6.01). **На 30.12 файлов на /en/free/ нет («first free drop is coming soon»)** — письма 6.1 и 7.1 написаны как «ты в списке, первая раздача придёт тебе первому». Когда пак выложат — переписать их под пак. «Первого трека со скидкой» и «теста 30 секунд» на сайте нет.
 
 ## Правила текста
 - Цены — только «от …» с /en/services-prices/ и из каталога (сверено 30.12.2026, таблица в `radar-replies.md`). Скидок нет, сроков «только до пятницы» нет.
@@ -156,8 +156,6 @@ Thanks for your interest in a remake. Three things decide which package fits:
 3. What it's for: cover, live show, vocal recording or practice.
 
 Reply with a link to the original and these details, and we'll tell you which package fits.
-
-Want to see how a full track is built in the meantime? Our free Ableton project is here: https://solid-sound.net/en/free/
 ```
 
 **4.2 — +3 дня.** Subject: How a remake is made · Preheader: Replayed from scratch, sounds matched.
@@ -212,25 +210,25 @@ Custom production starts at €350 (Start), €650 (Pro) and €990 (Ultra). You
 
 ## 6. Ableton templates
 
-**6.1 — сразу.** Subject: Your free Ableton pack + how to use it · Preheader: Three things to try first.
+**6.1 — сразу.** Subject: You're on the list for our first free drop · Preheader: Plus three things to try with any template.
 ```
 Hi {{ contact.FIRSTNAME | default : "there" }},
 
-Your Starter Pack is here: https://solid-sound.net/en/free/
+Thanks for joining the Solid Sound free zone. Our first free drop is on its way, and you'll get it before anyone else.
 
-Three things to try first:
-1. Solo the kick and the rumble, and look at how the reverb is filtered and ducked.
+Three things to try with any template you open:
+1. Solo the kick and the bass. That's where most of the weight comes from.
 2. Mute everything except drums and bass. That's the backbone of the track.
 3. Swap one sound for your own and rebuild the drop around it.
 
-Your pack also comes with a free mix audit coupon. When your track is ready, send it here: https://solid-sound.net/en/free-demo-feedback/
+Working on a track right now? Your first review from our engineers is free: https://solid-sound.net/en/free-demo-feedback/
 ```
 
 **6.2 — +3 дня.** Subject: Learn arrangement by taking a track apart · Preheader: The fastest way to finish more tracks.
 ```
 Hi {{ contact.FIRSTNAME | default : "there" }},
 
-Most unfinished tracks are 8-bar loops. A full project shows you how a track moves from intro to break to drop. Open the arrangement view of the pack, look at where each element comes in and out, then copy that structure into your own loop.
+Most unfinished tracks are 8-bar loops. A full project shows you how a track moves from intro to break to drop. Open the arrangement view of a finished project, look at where each element comes in and out, then copy that structure into your own loop.
 
 {{REVIEW: "…" — client name}}
 ```
@@ -239,21 +237,21 @@ Most unfinished tracks are 8-bar loops. A full project shows you how a track mov
 ```
 Hi {{ contact.FIRSTNAME | default : "there" }},
 
-If the free pack helped, our full Ableton templates (like Pitch or Kratos) are €24 each, with a license to release what you make with them.
+If you want a full project to learn from, our Ableton templates (like Pitch or Kratos) are €24 each, with a license to release what you make with them.
 → Browse templates: https://solid-sound.net/en/all-products/
 ```
 
 ## 7. Presets
 
-**7.1 — сразу.** Subject: Your free Serum presets · Preheader: Tweak these two things first.
+**7.1 — сразу.** Subject: You're on the list for our first free drop · Preheader: And one tip for any preset.
 ```
 Hi {{ contact.FIRSTNAME | default : "there" }},
 
-Your presets are in the Starter Pack: https://solid-sound.net/en/free/
+Thanks for joining the Solid Sound free zone. Our first free drop is on its way, and you'll get it first.
 
-To make them fit your track, start with the macros and the filter envelope. Small changes there do more than swapping the whole preset.
+One tip for any preset: to make it fit your track, start with the macros and the filter envelope. Small changes there do more than swapping the whole preset.
 
-Made something with them? Your pack includes a free mix audit coupon: https://solid-sound.net/en/free-demo-feedback/
+Working on a track right now? Your first review from our engineers is free: https://solid-sound.net/en/free-demo-feedback/
 ```
 
 **7.2 — +3 дня.** Subject: One hero sound per drop · Preheader: Why fewer presets sound bigger.
@@ -269,10 +267,9 @@ A common trap: three "hero" presets in one drop, all fighting for the same space
 ```
 Hi {{ contact.FIRSTNAME | default : "there" }},
 
-If you liked the free presets, our Melodic Techno Presets for Serum are €9. They're fully editable and come with the same license as the free ones.
+Our Melodic Techno Presets for Serum are €9, fully editable.
 → https://solid-sound.net/product/melodic-techno-presets/
 ```
-_Перед включением сверить на странице товара, что лицензия пресетов действительно такая же. Если нет — убрать конец фразы после «editable»._
 
 ## 8. Music for YouTube / podcasts / games (music-video)
 
