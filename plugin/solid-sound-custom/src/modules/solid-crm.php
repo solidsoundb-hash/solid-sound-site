@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 
 function ss_crm_types() { return array( 'dj' => 'DJs (Get Heard)', 'feedback' => 'Track feedback', 'demo' => 'Demo review', 'custom' => 'Custom production', 'client' => 'Clients', 'potential' => 'Potential', 'label' => 'Labels', 'promo' => 'Promo agencies', 'venue' => 'Clubs / festivals', 'chat' => 'Chat', 'other' => 'Other' ); }
 function ss_crm_statuses() { return array( 'new' => 'New', 'replied' => 'Replied', 'work' => 'In work', 'done' => 'Done', 'na' => 'Not relevant' ); }
-function ss_crm_fields() { return array( 'type' => 'Category', 'status' => 'Status', 'genre' => 'Genre', 'geo' => 'City / country', 'link' => 'Set / track link', 'instagram' => 'Instagram', 'telegram' => 'Telegram', 'socials' => 'Other socials / site', 'email' => 'E-mail', 'looking' => 'Looking for', 'bought' => 'Bought / ordered', 'amount' => 'Amount', 'src' => 'From (page)', 'utm' => 'utm_source', 'consent' => 'May get newsletters', 'reply_by' => 'Reply by', 'next' => 'Next step (empty = suggested)', 'notes' => 'Notes' ); }
+function ss_crm_fields() { return array( 'type' => 'Category', 'status' => 'Status', 'genre' => 'Genre', 'geo' => 'City / country', 'link' => 'Set / track link', 'instagram' => 'Instagram', 'telegram' => 'Telegram', 'socials' => 'Other socials / site', 'email' => 'E-mail', 'looking' => 'Looking for', 'bought' => 'Bought / ordered', 'amount' => 'Amount', 'src' => 'From (page)', 'utm' => 'utm_source', 'consent' => 'May get newsletters', 'reply_by' => 'Reply by', 'next' => 'Next step (empty = suggested)', 'notes' => 'Notes', 'group' => 'Group (radar: mixing / mastering / mixmaster / remake / ghost / templates / presets / music-video / feedback / other)' ); }
 function ss_crm_private_fields() { return array( 'email', 'link', 'instagram', 'telegram', 'socials', 'notes', 'amount' ); } /* never written into the log values */
 function ss_crm_get( $id, $k ) { return (string) get_post_meta( $id, '_crm_' . $k, true ); }
 function ss_crm_admin() { return current_user_can( 'manage_options' ) || current_user_can( 'manage_woocommerce' ); } /* 30.12 owner: the whole team (admins + shop managers), never clients or creators */
@@ -80,6 +80,7 @@ function ss_crm_merge( $d, $src = '', $kind = '' ) {
 	if ( $src && 0 === strpos( $src, 'ss_set:' ) ) update_post_meta( $id, '_crm_set', (int) substr( $src, 7 ) );
 	ss_crm_log( $id, ( $new ? 'created' : 'new request' ) . ( $src ? ' (' . strtok( $src, ':' ) . ')' : '' ) );
 	ss_crm_index( $id );
+	do_action( 'ss_crm_merged', (int) $id, $d ); /* 30.12: crm-radar.php — a consented person to the Brevo list of their group */
 	return (int) $id;
 }
 function ss_crm_utm( $url ) { $q = (string) wp_parse_url( (string) $url, PHP_URL_QUERY ); if ( ! $q ) return ''; parse_str( $q, $a ); return isset( $a['utm_source'] ) ? sanitize_text_field( $a['utm_source'] ) : ''; }
@@ -102,20 +103,20 @@ function ss_crm_from( $p ) {
 	if ( 'ss_chat' === $p->post_type ) {
 		$ms = get_post_meta( $id, 'ss_msgs', true ); $first = ( is_array( $ms ) && $ms ) ? (string) ( $ms[0]['t'] ?? '' ) : '';
 		$g = preg_match( '~^Genre:\s*(.+)$~mi', $first, $gm ) ? trim( $gm[1] ) : '';
-		return array( 'type' => 'feedback', 'name' => $m( 'ss_name' ) ?: $m( 'ss_email' ), 'email' => $m( 'ss_email' ), 'genre' => $g, 'link' => $m( 'ss_link' ), 'looking' => 'Free track feedback', 'src' => (string) wp_parse_url( $m( 'ss_page' ), PHP_URL_PATH ), 'utm' => ss_crm_utm( $m( 'ss_page' ) ), 'date' => $p->post_date, 'hist' => 'Free feedback: ' . mb_substr( preg_replace( '~^🎧 FREE FEEDBACK REQUEST\n~u', '', $first ), 0, 1200 ) );
+		return array( 'type' => 'feedback', 'name' => $m( 'ss_name' ) ?: $m( 'ss_email' ), 'email' => $m( 'ss_email' ), 'genre' => $g, 'link' => $m( 'ss_link' ), 'looking' => 'Free track feedback', 'src' => (string) wp_parse_url( $m( 'ss_page' ), PHP_URL_PATH ), 'utm' => ss_crm_utm( $m( 'ss_page' ) ), 'page' => $m( 'ss_page' ), 'date' => $p->post_date, 'hist' => 'Free feedback: ' . mb_substr( preg_replace( '~^🎧 FREE FEEDBACK REQUEST\n~u', '', $first ), 0, 1200 ) );
 	}
 	if ( function_exists( 'ss_fg_junk' ) && 'ss_set' === $p->post_type && ss_fg_junk( $p->post_title ) ) return null;
 	if ( 'ss_set' === $p->post_type ) {
 		return array_merge( ss_crm_socials( $m( '_ss_social' ) ), array( 'type' => 'dj', 'name' => $p->post_title, 'genre' => $m( '_ss_genre' ), 'geo' => $m( '_ss_country' ) ?: $m( '_ss_city' ), 'link' => $m( '_ss_link' ), 'email' => $m( '_ss_email' ), 'looking' => $m( '_ss_goals' ), 'src' => '/get-heard/', 'date' => $p->post_date, 'hist' => trim( 'Get Heard: ' . $m( '_ss_link' ) . ( $m( '_ss_goals' ) ? ' · looking for: ' . $m( '_ss_goals' ) : '' ) . implode( '', array_map( function ( $k ) use ( $m ) { $v = $m( '_ss_' . $k ); return $v ? ' · ' . ( 'fee' === $k ? 'fee from €' : ( 'len' === $k ? 'set ' : '' ) ) . $v . ( 'len' === $k ? ' min' : '' ) : ''; }, array( 'type', 'len', 'travel', 'fee' ) ) ) . ( $p->post_content ? "\n" . $p->post_content : '' ) ) ) );
 	}
 	if ( 'ss_lead' === $p->post_type ) {
-		return array( 'type' => 'chat', 'name' => $m( 'ss_name' ) ?: $m( 'ss_email' ), 'email' => $m( 'ss_email' ), 'src' => (string) wp_parse_url( $m( 'ss_page' ), PHP_URL_PATH ), 'utm' => ss_crm_utm( $m( 'ss_page' ) ), 'date' => $p->post_date, 'hist' => 'Chat: ' . mb_substr( $p->post_content, 0, 1200 ) );
+		return array( 'type' => 'chat', 'name' => $m( 'ss_name' ) ?: $m( 'ss_email' ), 'email' => $m( 'ss_email' ), 'src' => (string) wp_parse_url( $m( 'ss_page' ), PHP_URL_PATH ), 'utm' => ss_crm_utm( $m( 'ss_page' ) ), 'page' => $m( 'ss_page' ), 'date' => $p->post_date, 'hist' => 'Chat: ' . mb_substr( $p->post_content, 0, 1200 ) );
 	}
 	if ( 'ss_req' === $p->post_type ) {
 		$f = $m( '_ss_form' ); if ( $m( '_ss_test' ) || preg_match( '~^\[TEST\]~', $p->post_title ) ) return null;
 		if ( 'Get your set heard' === $f || 'Chat' === $f || 'Free feedback' === $f ) return null; /* the same person comes from ss_set / ss_lead / ss_chat */
 		$type = preg_match( '~free feedback~i', $f ) ? 'feedback' : ( ( preg_match( '~demo~i', $f ) || ( preg_match( '~master~i', $f ) && preg_match( '~\b(free\s+)?(mastering\s+)?demo\b~i', $p->post_content ) ) ) ? 'demo' : ( preg_match( '~studio|mix|master|album|exclusive|licen|cancel~i', $f ) ? 'custom' : 'other' ) );
-		return array( 'type' => $type, 'name' => $m( '_ss_name' ) ?: $m( '_ss_email' ), 'email' => $m( '_ss_email' ), 'looking' => $f, 'src' => (string) wp_parse_url( $m( '_ss_page' ), PHP_URL_PATH ), 'utm' => ss_crm_utm( $m( '_ss_page' ) ), 'date' => $p->post_date, 'hist' => $f . ': ' . mb_substr( $p->post_content, 0, 1200 ) );
+		return array( 'type' => $type, 'name' => $m( '_ss_name' ) ?: $m( '_ss_email' ), 'email' => $m( '_ss_email' ), 'looking' => $f, 'src' => (string) wp_parse_url( $m( '_ss_page' ), PHP_URL_PATH ), 'utm' => ss_crm_utm( $m( '_ss_page' ) ), 'page' => $m( '_ss_page' ), 'date' => $p->post_date, 'hist' => $f . ': ' . mb_substr( $p->post_content, 0, 1200 ) );
 	}
 	return null;
 }
