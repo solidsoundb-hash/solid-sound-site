@@ -7053,6 +7053,7 @@ add_filter( 'woocommerce_registration_redirect', function ( $redirect ) { return
 require_once __DIR__ . '/modules/icons.php'; /* 24.12 owner: one icon system for the whole site (ss_ico) */
 require_once __DIR__ . '/modules/solid-crm.php'; /* 28.12 owner: protected contacts base (admins only) */
 require_once __DIR__ . '/modules/crm-seed.php'; /* 29.12 one-time: 12 labels + 6 promo services (public company data) */
+require_once __DIR__ . '/modules/crm-radar.php'; /* 30.12 owner: lead radar intake (Bearer key) + groups + ready replies; consented → Brevo group list */
 require_once __DIR__ . '/modules/crm-brevo.php'; /* 29.12 owner: CRM + Brevo (consented contacts only, on an admin's button) */
 require_once __DIR__ . '/modules/team-i18n.php'; /* 30.12 owner: team pages in RU / UA / FR / EN */
 require_once __DIR__ . '/modules/money-crm.php'; /* 29.12 «Задачи»: /team/money/ — finances like the owner's sheet (₴/$/€, NBU rate once a day; admins only) */
