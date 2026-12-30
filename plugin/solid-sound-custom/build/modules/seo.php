@@ -11,8 +11,9 @@ add_action( 'wp_head', function () {
 	$has = function_exists( 'ss_seo_current' ) ? ss_seo_current() : null;
 	if ( $has && ! empty( $has[1] ) ) return;
 	/* 16.12 SEO: the studio calculator (studio-calc.php) prints its own description — the brand default was a second one */
+	/* 30.12: /studio-tools/ (studio-tools.php) prints its own description per tool */
 	/* 23.12 SEO-сторож: /get-heard/ and /why-solid-sound/ (get-heard.php) print their own description too */
-	if ( preg_match( '#/(studio-calculator|get-heard|why-solid-sound)(/|$)#', (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? $_SERVER['REQUEST_URI'] : '', PHP_URL_PATH ) ) ) return;
+	if ( preg_match( '#/(studio-calculator|get-heard|why-solid-sound|studio-tools)(/|$)#', (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? $_SERVER['REQUEST_URI'] : '', PHP_URL_PATH ) ) ) return;
 
 	$d = '';
 	if ( function_exists( 'is_cart' ) && is_cart() ) {
