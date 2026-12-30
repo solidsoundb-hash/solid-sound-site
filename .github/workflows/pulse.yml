@@ -1,0 +1,32 @@
+# PULSE — «Пульс рынка» for the owner (30.12.2026): every morning ~07:20 Paris, Russian, short.
+# Reads public RSS in parallel + our robots' latest reports; never touches our server. Result: reports/pulse/YYYY-MM-DD.md.
+# Telegram copy only if secrets TG_BOT_TOKEN + TG_CHAT_ID exist. Manual run: a line in .github/pulse.txt.
+name: Market pulse
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "20 6 * * *"
+  push:
+    branches: [main]
+    paths: [".github/pulse.txt"]
+permissions:
+  contents: write
+concurrency: pulse
+jobs:
+  pulse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Build the pulse
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: |
+          node tools/bots/pulse.js
+      - name: Save
+        if: always()
+        run: |
+          BOT_NAME=pulse bash .github/save.sh "pulse: $(date -u +%F)" reports/pulse
