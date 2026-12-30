@@ -311,6 +311,7 @@ document.addEventListener('drop',function(e){var col=e.target.closest&&e.target.
 function sync(){var on=document.querySelector('.fvw button[data-w="board"].on');board(!!on);if(B)count()}
 document.getElementById('fb').addEventListener('click',function(){setTimeout(sync,0)});document.getElementById('fsort').addEventListener('change',function(){setTimeout(sync,0)});sync();
 })();</script>
+<?php echo function_exists( 'ss_team_i18n' ) ? ss_team_i18n() : ''; /* 30.12: RU / UA / FR / EN */ ?>
 </body></html>
 <?php
 }
@@ -425,7 +426,12 @@ add_action( 'init', function () {
 	$p = trim( (string) wp_parse_url( (string) ( $_SERVER['REQUEST_URI'] ?? '' ), PHP_URL_PATH ), '/' );
 	$to = array( 'crm' => '/team/crm/', 'dj-list' => '/en/artists-for-managers/', 'djlist' => '/en/artists-for-managers/', 'money' => '/team/money/' );
 	foreach ( $to as $k => $v ) $to[ 'en/' . $k ] = $v; /* owner: «/en/ как везде» — solid-sound.net/en/crm, /en/dj-list */
+	foreach ( array( 'fr', 'ua' ) as $lg ) { /* 30.12 owner: /fr/dj-list, /ua/dj-list → the showcase in that language; /fr/crm, /ua/crm → the CRM in that language */
+		$to[ $lg . '/dj-list' ] = $to[ $lg . '/djlist' ] = '/' . $lg . '/artists-for-managers/';
+		foreach ( array( 'crm', 'money' ) as $k ) $to[ $lg . '/' . $k ] = '/team/' . $k . '/';
+	}
 	if ( ! isset( $to[ $p ] ) ) return;
+	if ( preg_match( '#^(fr|ua)/(crm|money)$#', $p, $lm ) ) setcookie( 'ss_team_lang', $lm[1], array( 'expires' => time() + YEAR_IN_SECONDS, 'path' => '/', 'secure' => is_ssl(), 'samesite' => 'Lax' ) );
 	$q = (string) wp_parse_url( (string) ( $_SERVER['REQUEST_URI'] ?? '' ), PHP_URL_QUERY );
 	wp_safe_redirect( home_url( $to[ $p ] ) . ( $q ? '?' . $q : '' ), 302 ); exit;
 }, 1 );

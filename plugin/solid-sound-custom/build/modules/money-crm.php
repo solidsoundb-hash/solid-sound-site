@@ -147,6 +147,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-m]')
 document.getElementById('af').addEventListener('submit',function(e){e.preventDefault();var f=e.target,d={};[].forEach.call(f.elements,function(x){if(x.name)d[x.name]=x.value});var m=document.getElementById('am');m.textContent='Сохраняю…';
  post(d,function(row){ROWS.push(row);f.amt.value='';f.name.value='';f.note.value='';f.who_amt.value='';f.days.value='';m.textContent='Сохранено ✓';months();draw()}).catch(function(){m.textContent='Не сохранилось — проверь дату и сумму'})});
 months();draw()})();</script>
+<?php echo function_exists( 'ss_team_i18n' ) ? ss_team_i18n() : ''; /* 30.12: RU / UA / FR / EN */ ?>
 </body></html>
 <?php
 }
