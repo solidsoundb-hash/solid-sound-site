@@ -1,6 +1,6 @@
 # Статьи: метастатический рак толстой кишки
 
-Обновлено 2026-12-29. В базе 3982 статей с 2023 года, новых за 7 дней: 16, из них сильных: 3.
+Обновлено 2026-12-30. В базе 3984 статей с 2023 года, новых за 7 дней: 18, из них сильных: 3.
 
 Сортировка автоматическая, по типу публикации и цитатам. Это не медицинский совет: выводы проверяет врач.
 
@@ -8,7 +8,9 @@
 
 - **рекомендации** · 2026-12-04 · [Evolving Management of Early-Stage dMMR/MSI-H Colon Cancer: Canadian Consensus Recommendations.](https://europepmc.org/article/MED/43234729) — Clinical colorectal cancer, цитат: 0
 - **метаанализ** · 2026-12-16 · [Baseline neutrophil-to-lymphocyte ratio and chemotherapy-induced neutropenia as prognostic factors in trifluridine/tipiracil-treated metastatic colorectal cancer: a systematic review and meta-analysis.](https://europepmc.org/article/MED/43249146) — ESMO gastrointestinal oncology, цитат: 0
+  > Low baseline NLR is associated with improved OS during FTD/TPI monotherapy, supporting its prognostic value in this treatment setting. CIN may provide additional on-treatment prognostic information, but potential immortal time bias currently limits its clinical interpretation.
 - **метаанализ** · 2026-12-11 · [Efficacy and safety of acupuncture for the prevention and treatment of chemotherapy-induced peripheral neuropathy in colorectal cancer: a systematic review and meta-analysis.](https://europepmc.org/article/MED/43246748) — Frontiers in oncology, цитат: 0
+  > Acupuncture and acupuncture-based combination therapies may alleviate CIPN-related pain. Their effects on neurotoxicity symptoms, quality of life, objective neurological function, and adverse-event risk remain uncertain. Given the limited number of studies, clinical heterogeneity, and indirectness …
 
 ## Рекомендации — 89
 
@@ -73,7 +75,7 @@
 - **рандомизированное** · 2024-11-25 · [Modified FOLFOXIRI plus cetuximab versus bevacizumab in RAS wild-type metastatic colorectal cancer: a randomized phase II DEEPER trial.](https://europepmc.org/article/MED/39587053) — Nature communications, цитат: 20
 - **рандомизированное** · 2023-09-05 · [Maintenance Therapy With Cetuximab After FOLFIRI Plus Cetuximab for RAS Wild-Type Metastatic Colorectal Cancer: A Phase 2 Randomized Clinical Trial.](https://europepmc.org/article/MED/37721754) — JAMA network open, цитат: 20
   > The randomized clinical trial did not meet its primary end point but suggests clinically meaningful PFS and OS benefits associated with cetuximab maintenance therapy. However, maintenance cetuximab or treatment breaks after first-line combination FOLFIRI-cetuximab therapy seems inappropriate for pa…
-- **рандомизированное** · 2023-06-19 · [Optimal maintenance strategy following FOLFOX plus anti-EGFR induction therapy in patients with RAS wild type metastatic colorectal cancer: An individual patient data pooled analysis of randomised clinical trials.](https://europepmc.org/article/MED/37441940) — European journal of cancer (Oxford, England : 1990), цитат: 16
+- **рандомизированное** · 2023-06-19 · [Optimal maintenance strategy following FOLFOX plus anti-EGFR induction therapy in patients with RAS wild type metastatic colorectal cancer: An individual patient data pooled analysis of randomised clinical trials.](https://europepmc.org/article/MED/37441940) — European journal of cancer (Oxford, England : 1990), цитат: 18
   > This pooled analysis including four randomised phase II supports the use of 5-FU/LV plus anti-EGFR as the preferred maintenance regimen. Data provide rational for a more individualised maintenance treatment approach based on tumour and patients features.
 - **рандомизированное** · 2023-05-01 · [NPY Methylated ctDNA is a Promising Biomarker for Treatment Response Monitoring in Metastatic Colorectal Cancer.](https://europepmc.org/article/MED/36716292) — Clinical cancer research : an official journal of the American Association for Cancer Research, цитат: 14
   > The results of this study confirm that baseline methylated ctDNA is a prognostic marker and indicate that NPY methylation is a promising marker for response monitoring in patients with mCRC.
@@ -121,7 +123,7 @@
 - **фаза 3** · 2024-12-03 · [Exploring Early Kinetic Profiles of CEA, ctDNA and cfDNA in Patients With RAS-/BRAF-Mutated Metastatic Colorectal Cancer.](https://europepmc.org/article/MED/39743478) — Clinical colorectal cancer, цитат: 2
   > Early dynamics of ctDNA during first-line oxaliplatin-based chemotherapy hold prognostic value, supporting the idea of prospectively validating a ctDNA-RECIST framework in the early care pathway of mCRC patients. Trial registration ClinicalTrials.gov, NCT00145314.
 
-## MSI-H и иммунотерапия — 589
+## MSI-H и иммунотерапия — 590
 
 - **рекомендации** · 2024-06-24 · [SEOM-GEMCAD-TTD clinical guidelines for the adjuvant treatment of colon cancer (2023).](https://europepmc.org/article/MED/38914755) — Clinical & translational oncology : official publication of the Federation of Spanish Oncology Societies and of the National Cancer Institute of Mexico, цитат: 9
 - **рекомендации** · 2024-02-27 · [Delphi consensus for the third-line treatment of metastatic colorectal cancer.](https://europepmc.org/article/MED/38411748) — Clinical & translational oncology : official publication of the Federation of Spanish Oncology Societies and of the National Cancer Institute of Mexico, цитат: 2
@@ -166,7 +168,7 @@
 - **систематический обзор** · 2023-05-04 · [A systematic review of clinical trials of treatment regimens in HER2-amplified metastatic colorectal cancer.](https://europepmc.org/article/MED/37127555) — Expert review of anticancer therapy, цитат: 4
 - **ранняя фаза** · 2024-11-25 · [HER2-related biomarkers predict clinical outcomes with trastuzumab deruxtecan treatment in patients with HER2-expressing metastatic colorectal cancer: biomarker analyses of DESTINY-CRC01.](https://europepmc.org/article/MED/39587050) — Nature communications, цитат: 42
 
-## Метастазы в печени: операция, абляция, HAI, трансплантация — 665
+## Метастазы в печени: операция, абляция, HAI, трансплантация — 666
 
 - **рекомендации** · 2023-11-13 · [SAGES/AHPBA guidelines for the use of microwave and radiofrequency liver ablation for the surgical treatment of hepatocellular carcinoma or colorectal liver metastases less than 5 cm.](https://europepmc.org/article/MED/37957297) — Surgical endoscopy, цитат: 22
   > Given the weak evidence, these guidelines provide modest guidance regarding liver ablative therapies for HCC and CRLM. Liver ablation is just one component of a multimodal approach and its use is currently limited to a highly selected population. The quality of the existing data is very low and the…

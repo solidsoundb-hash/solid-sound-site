@@ -1,6 +1,6 @@
 # Ответы на вопросы по здоровью
 
-Проверено 2026-12-29. Вопросов: 17.
+Проверено 2026-12-30. Вопросов: 17.
 
 Сводку пишет ИИ по аннотациям статей. Вывод без источника или с числом, которого нет в источнике, отбрасывается. Ошибки в смысле всё равно возможны: важное сверять со статьёй и врачом.
 
@@ -77,7 +77,7 @@
 7. [Determination of Exploratory Metastasis Biomarkers in Cancer of Unknown Primary Using Metastatic Colon Cancer as a Model: RNA Sequencing Bioinformatics Analysis.](https://europepmc.org/article/MED/42939596) — наблюдательное или другое, 2026-10-14
 8. [The role of biomarkers in understanding and targeting adaptive resistance in metastatic colorectal cancer.](https://europepmc.org/article/MED/43032917) — обзор, 2026-11-14
 9. [Telmisartan Repurposing Targets Novel Biomarkers for Precision Colorectal Cancer Therapy.](https://europepmc.org/article/MED/42654148) — наблюдательное или другое, 2026-08-20
-10. [CLDN18.2 in colorectal mucinous adenocarcinoma: a lineage-associated biomarker and emerging translational target.](https://europepmc.org/article/MED/42991091) — обзор, 2026-10-22
+10. [MiR-31 as a predictive biomarker of cetuximab efficacy in metastatic colorectal cancer patients: systematic review.](https://europepmc.org/article/MED/42315817) — систематический обзор, 2026-06-18
 
 ## Опухоль сужает кишку: стент, стома или операция и как не пропустить непроходимость?
 
@@ -184,8 +184,8 @@
 6. [Mutational Signature-Based Biomarker for Phase II Trial of Olaparib Maintenance in Advanced High-Grade Ovarian Cancer.](https://europepmc.org/article/MED/42178168) — рандомизированное, 2026-05-24
 7. [Adverse event profile following maintenance olaparib in patients with BRCA-mutated platinum-sensitive relapsed serous ovarian cancer in the phase III SOLO2 trial.](https://europepmc.org/article/MED/41861615) — фаза 3, 2026-03-02
 8. [Olaparib maintenance versus placebo or standard of care in ovarian cancer: a biomarker-driven systematic review and meta-analysis of randomized trials.](https://europepmc.org/article/MED/42550402) — метаанализ, 2026-08-04
-9. [Updated patient-reported outcomes and the effect of disease progression on health-related quality of life in the PRIMA/ENGOT-OV26/GOG-3012 trial of niraparib first-line maintenance therapy in patients with newly diagnosed advanced ovarian cancer.](https://europepmc.org/article/MED/42385609) — фаза 3, 2026-07-01
-10. [Overall survival and long-term safety of olaparib maintenance in patients with platinum-sensitive relapsed ovarian cancer: final analyses of phase III L-MOCA trial.](https://europepmc.org/article/MED/42186031) — фаза 3, 2026-05-25
+9. [Overall survival and long-term safety of olaparib maintenance in patients with platinum-sensitive relapsed ovarian cancer: final analyses of phase III L-MOCA trial.](https://europepmc.org/article/MED/42186031) — фаза 3, 2026-05-25
+10. [Updated patient-reported outcomes and the effect of disease progression on health-related quality of life in the PRIMA/ENGOT-OV26/GOG-3012 trial of niraparib first-line maintenance therapy in patients with newly diagnosed advanced ovarian cancer.](https://europepmc.org/article/MED/42385609) — фаза 3, 2026-07-01
 
 ## Серозный рак брюшины и яичников, устойчивый к платине: новые варианты лечения
 

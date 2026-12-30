@@ -1,13 +1,13 @@
 # Клинические исследования с открытым набором: метастатический рак толстой кишки
 
-Обновлено 2026-12-29. Найдено 1522, из них с вмешательством: 1216. Новых за 7 дней: 7.
+Обновлено 2026-12-30. Найдено 1523, из них с вмешательством: 1216. Новых за 7 дней: 8.
 
 Упоминание маркера не значит, что он нужен для участия: он может быть и причиной отказа. Подходит ли человек, решает центр исследования.
 
 | Страна | Исследований |
 |---|---|
 | Украина | 1 |
-| Франция | 102 |
+| Франция | 103 |
 | Польша | 25 |
 | Германия | 55 |
 | Румыния | 4 |
@@ -25,16 +25,18 @@
 
 - **фаза 4** · [The Use of Patocizumab N01 in Combination With Neoadjuvant/Translational Therapy in RAS/BRAF-wild-type, pMMR/MSS Locally Advanced/Potentially Resectable Colorectal Cancer: A Single-arm, Prospective Study](https://clinicaltrials.gov/study/NCT08016489) (NCT08016489)
   ещё не начат набор; лечение: Patumumab N01 6 mg/kg, administered by intravenous infusion…; упоминаются: KRAS/RAS, BRAF, MSI/dMMR, печень
+- **фаза 2** · [A Phase II Study of ctDNA-Guided Irinotecan Dose Optimization in Patients With Metastatic Colorectal Cancer](https://clinicaltrials.gov/study/NCT08018387) (NCT08018387)
+  ещё не начат набор; лечение: lower-than-standard irinotecan dose; упоминаются: KRAS/RAS, BRAF, MSI/dMMR, печень
 - **фаза 2** · [Fruquintinib With or Without Iparomlimab and Tuvonralimab for Previously Treated Metastatic Colorectal Cancer Without Current Liver Metastases](https://clinicaltrials.gov/study/NCT08016294) (NCT08016294)
   ещё не начат набор; лечение: Fruquintinib, Iparomlimab and Tuvonralimab Injection; упоминаются: MSI/dMMR, PD-L1, печень
 - **фаза 2** · [Trastuzumab Rezetecan With or Without Adebrelimab as Second-Line Treatment for Advanced Colorectal Cancer](https://clinicaltrials.gov/study/NCT08009872) (NCT08009872)
   ещё не начат набор; лечение: trastuzumab rezetezcan, Adebrelimab, Bevacizumab, Fluorouracil (5-FU), Irinotecan; упоминаются: KRAS/RAS, BRAF, MSI/dMMR, HER2, печень
 - **фаза 2** · [A Research Study to Investigate the Effects of a Fecal Microbiome Product on Symptoms of Immune-Mediated Diarrhea and/or Bowel Inflammation in Adults With Cancer](https://clinicaltrials.gov/study/NCT08013642) (NCT08013642)
   ещё не начат набор; лечение: Fecal Microbiome Product; упоминаются: печень
-- **фаза 1** · [A Study of KT-300 in Adults With Advanced Solid Tumors That Have a RAS Mutation](https://clinicaltrials.gov/study/NCT08013499) (NCT08013499)
-  идёт набор; лечение: KT-300; упоминаются: KRAS/RAS
 - **фаза 1** · [TC-13-183 CAR-T Cell Therapy in Patients With CEA-Positive Colorectal Cancer and Peritoneal Metastases](https://clinicaltrials.gov/study/NCT08010054) (NCT08010054)
   ещё не начат набор; лечение: TC-13-183; упоминаются: PD-L1, печень, брюшина
+- **фаза 1** · [A Study of KT-300 in Adults With Advanced Solid Tumors That Have a RAS Mutation](https://clinicaltrials.gov/study/NCT08013499) (NCT08013499)
+  идёт набор; лечение: KT-300; упоминаются: KRAS/RAS
 - **фаза не указана** · [Impact of Indigo Carmine Pump Spraying on the Adenoma Detection Rate](https://clinicaltrials.gov/study/NCT08009482) (NCT08009482)
   ещё не начат набор; лечение: Chromoendoscopy (Indigo Carmine), Conventional colonoscopy; упоминаются: —
 
@@ -43,8 +45,10 @@
 - **фаза 3** · [A Clinical Study of Calderasib (MK-1084) With Targeted Therapy and Chemotherapy in People With Colorectal Cancer (MK-1084-012/KANDLELIT-012)](https://clinicaltrials.gov/study/NCT06997497) (NCT06997497)
   идёт набор; лечение: Calderasib, Oxaliplatin, Leucovorin/levofolinate calcium, 5-Fluorouracil, Cetuximab, Bevacizumab; упоминаются: KRAS/RAS
 
-## Франция — 102
+## Франция — 103
 
+- **фаза 3** · [Liver-directed Chemotherapy After Surgery of Liver Metastases of Colorectal Cancer in Patients With High Risk of Recurrence of Their Disease](https://clinicaltrials.gov/study/NCT07284394) (NCT07284394)
+  идёт набор; лечение: Arterial catheter infusion chemotherapy, IV Chemotherapy (Regimen 1); упоминаются: MSI/dMMR, печень
 - **фаза 3** · [A Study to Evaluate the Efficacy and Safety of Standard-of-Care Chemotherapy and Bevacizumab With or Without INCA33890 in the First-Line Treatment of Metastatic Microsatellite Stable Colorectal Cancer](https://clinicaltrials.gov/study/NCT07284849) (NCT07284849)
   идёт набор; лечение: INCA33890, Placebo, Bevacizumab, FOLFOX; упоминаются: BRAF, MSI/dMMR
 - **фаза 3** · [A Clinical Study of Calderasib (MK-1084) With Targeted Therapy and Chemotherapy in People With Colorectal Cancer (MK-1084-012/KANDLELIT-012)](https://clinicaltrials.gov/study/NCT06997497) (NCT06997497)
@@ -89,14 +93,14 @@
   идёт набор; лечение: Folfox, Surgery; упоминаются: MSI/dMMR, печень, брюшина
 - **фаза 2** · [A Study to Evaluate the Safety and Efficacy of Two Dose Levels of ONO-4578 With Opdivo®, in Combination With mFOLFOX6 and Bevacizumab Versus Standard of Care in Participants With Non-MSI-H/dMMR, PD-L1 Positive Advanced Colorectal Cancer](https://clinicaltrials.gov/study/NCT06948448) (NCT06948448)
   идёт набор; лечение: ONO-4578, Opdivo®, Oxaliplatin, 5-Fluorouracil, Bevacizumab, Leucovorin; упоминаются: BRAF, MSI/dMMR, PD-L1
-- **фаза 1/2** · [Study of RAS(ON) Inhibitors in Combination With Ivonescimab in Patients With Solid Tumors](https://clinicaltrials.gov/study/NCT07397338) (NCT07397338)
-  идёт набор; лечение: Daraxonrasib, Elironrasib, Zoldonrasib, Ivonescimab, Carboplatin/Cisplatin + Pemetrexed (Dose Expansion Only), cetuximab (Cohort C2 Only); упоминаются: KRAS/RAS, печень
 - **фаза 2** · [Dostarlimab for Locally Advanced or Metastatic Cancer (Non-colorectal/Non-endometrial) With Tumor dMMR/MSI](https://clinicaltrials.gov/study/NCT06333314) (NCT06333314)
   идёт набор; лечение: Dostarlimab, Chemotherapy; упоминаются: MSI/dMMR, HER2, PD-L1, печень
-- **фаза 2** · [A Study to Evaluate the Efficacy of VVD-133214 in Combination With Pembrolizumab Compared With Pembrolizumab Alone in Participants With Advanced Cancer of the Colon or Rectum](https://clinicaltrials.gov/study/NCT07811193) (NCT07811193)
-  идёт набор; лечение: VVD-133214, Pembrolizumab; упоминаются: MSI/dMMR, PD-L1
+- **фаза 1/2** · [Study of RAS(ON) Inhibitors in Combination With Ivonescimab in Patients With Solid Tumors](https://clinicaltrials.gov/study/NCT07397338) (NCT07397338)
+  идёт набор; лечение: Daraxonrasib, Elironrasib, Zoldonrasib, Ivonescimab, Carboplatin/Cisplatin + Pemetrexed (Dose Expansion Only), cetuximab (Cohort C2 Only); упоминаются: KRAS/RAS, печень
 - **фаза 1/2** · [Beamion BCGC-1: A Study to Find a Suitable Dose of Zongertinib Used Alone and in Combination With Other Treatments to Test Whether it Helps People With Different Types of HER2+ Cancer That Has Spread](https://clinicaltrials.gov/study/NCT06324357) (NCT06324357)
   идёт набор; лечение: Zongertinib, Trastuzumab deruxtecan, Trastuzumab emtansine, Trastuzumab, Capecitabine, mFOLFOX6; упоминаются: HER2
+- **фаза 2** · [A Study to Evaluate the Efficacy of VVD-133214 in Combination With Pembrolizumab Compared With Pembrolizumab Alone in Participants With Advanced Cancer of the Colon or Rectum](https://clinicaltrials.gov/study/NCT07811193) (NCT07811193)
+  идёт набор; лечение: VVD-133214, Pembrolizumab; упоминаются: MSI/dMMR, PD-L1
 - **фаза 2** · [Safety of Trifluridine/Tipiracil in Patients With Dihydropyrimidine Dehydrogenase Deficiency Diagnosed With Metastatic Colorectal or Gastroesophageal Cancer](https://clinicaltrials.gov/study/NCT06245356) (NCT06245356)
   идёт набор; лечение: Lonsurf, Oxaliplatin, Panitumumab, Bevacizumab, Trastuzumab, Nivolumab; упоминаются: печень
 - **фаза 1/2** · [Safety of HRX215 in Patients After Minor and Major Liver Resection](https://clinicaltrials.gov/study/NCT06638502) (NCT06638502)
@@ -105,12 +109,12 @@
   идёт набор; лечение: Risvutatug Rezetecan; упоминаются: —
 - **фаза 2** · [Study of Dato-DXd as Monotherapy and in Combination With Anti-cancer Agents in Patients With Advanced Solid Tumours (TROPION-PanTumor03)](https://clinicaltrials.gov/study/NCT05489211) (NCT05489211)
   идёт набор; лечение: Datopotamab deruxtecan (Dato-DXd), Capecitabine, 5-Fluorouracil, Volrustomig, Carboplatin, Bevacizumab; упоминаются: —
-- **фаза 1/2** · [A Study of Bispecific Antibody MCLA-158 in Patients With Advanced Solid Tumors](https://clinicaltrials.gov/study/NCT03526835) (NCT03526835)
-  идёт набор; лечение: MCLA-158, MCLA-158 + Pembrolizumab, MCLA-158 + FOLFIRI, MCLA-158 + FOLFOX; упоминаются: KRAS/RAS, BRAF, MSI/dMMR, PD-L1
-- **фаза 1/2** · [The Evaluation of PC14586 in Patients With Advanced Solid Tumors Harboring a TP53 Y220C Mutation (PYNNACLE)](https://clinicaltrials.gov/study/NCT04585750) (NCT04585750)
-  идёт набор; лечение: rezatapopt, pembrolizumab; упоминаются: KRAS/RAS, PD-L1
 - **фаза 1/2** · [A Study to Assess Safety and Efficacy of SOT109 in Patients With Advanced Unresectable or Metastatic Colorectal Cancer](https://clinicaltrials.gov/study/NCT07693751) (NCT07693751)
   идёт набор; лечение: SOT109; упоминаются: KRAS/RAS, BRAF, MSI/dMMR, HER2, печень
+- **фаза 1/2** · [The Evaluation of PC14586 in Patients With Advanced Solid Tumors Harboring a TP53 Y220C Mutation (PYNNACLE)](https://clinicaltrials.gov/study/NCT04585750) (NCT04585750)
+  идёт набор; лечение: rezatapopt, pembrolizumab; упоминаются: KRAS/RAS, PD-L1
+- **фаза 1/2** · [A Study of Bispecific Antibody MCLA-158 in Patients With Advanced Solid Tumors](https://clinicaltrials.gov/study/NCT03526835) (NCT03526835)
+  идёт набор; лечение: MCLA-158, MCLA-158 + Pembrolizumab, MCLA-158 + FOLFIRI, MCLA-158 + FOLFOX; упоминаются: KRAS/RAS, BRAF, MSI/dMMR, PD-L1
 - **фаза 2** · [A Study to Learn More About How Well Treatment With Sevabertinib (BAY 2927088) Tablets Works and How Safe it is in Participants Who Have a Solid Tumor With Mutations of the Human Epidermal Growth Factor Receptor 2 (HER2)](https://clinicaltrials.gov/study/NCT06760819) (NCT06760819)
   идёт набор; лечение: BAY2927088; упоминаются: HER2
 - **фаза 1/2** · [A Study to Evaluate the Efficacy and Safety of Ifinatamab Deruxtecan (I-DXd) in Subjects With Recurrent or Metastatic Solid Tumors (IDeate-PanTumor02)](https://clinicaltrials.gov/study/NCT06330064) (NCT06330064)
@@ -137,10 +141,10 @@
   идёт набор; лечение: STC-1010 + IS regimen + SOC therapy; упоминаются: KRAS/RAS, BRAF
 - **фаза 1/2** · [Study of Elironrasib and Daraxonrasib as Monotherapies and Combination Therapy in Participants With Advanced KRAS G12C Mutant Solid Tumors](https://clinicaltrials.gov/study/NCT06128551) (NCT06128551)
   идёт набор; лечение: Elironrasib, Daraxonrasib; упоминаются: KRAS/RAS
-- **фаза 1/2** · [A Study to Assess Safety, Tolerability and Imaging Characteristics of (68Ga)Ga-DPI-4452 and to Assess Safety, Tolerability, and Efficacy of (177Lu)Lu-DPI-4452 in Participants With Unresectable Locally Advanced or Metastatic Solid Tumors](https://clinicaltrials.gov/study/NCT05706129) (NCT05706129)
-  идёт набор; лечение: (68Ga)Ga-DPI-4452, (177Lu)Lu-DPI-4452; упоминаются: —
 - **фаза 1/2** · [A Study of a Selective T Cell Receptor (TCR) Targeting, Bifunctional Antibody-fusion Molecule STAR0602 in Participants With Advanced Solid Tumors](https://clinicaltrials.gov/study/NCT05592626) (NCT05592626)
   идёт набор; лечение: STAR0602, Irinotecan (Camptosar), Docetaxel (Taxotere); упоминаются: KRAS/RAS, MSI/dMMR, PD-L1, печень
+- **фаза 1/2** · [A Study to Assess Safety, Tolerability and Imaging Characteristics of (68Ga)Ga-DPI-4452 and to Assess Safety, Tolerability, and Efficacy of (177Lu)Lu-DPI-4452 in Participants With Unresectable Locally Advanced or Metastatic Solid Tumors](https://clinicaltrials.gov/study/NCT05706129) (NCT05706129)
+  идёт набор; лечение: (68Ga)Ga-DPI-4452, (177Lu)Lu-DPI-4452; упоминаются: —
 - **фаза 1/2** · [A Study to Investigate ALE.P03 as Monotherapy in Adult Patients With Selected Advanced or Metastatic CLDN1+ Solid Tumors](https://clinicaltrials.gov/study/NCT07169734) (NCT07169734)
   идёт набор; лечение: ALE.P03, ALE.P03, ALE.P03; упоминаются: —
 - **фаза 2** · [Dose Individualization of Chemotherapy in Patients With Gastrointestinal Cancers Lacking a Specific Liver Enzyme](https://clinicaltrials.gov/study/NCT06475352) (NCT06475352)
@@ -163,8 +167,6 @@
   идёт набор; лечение: APL-101 Oral Capsules; упоминаются: KRAS/RAS, BRAF, печень
 - **фаза 2** · [Neoadjuvant Pembrolizumab With a Watch-and-wait Strategy for dMMR/MSI-H Localized Colon Cancer: PREMICES Study.](https://clinicaltrials.gov/study/NCT06646445) (NCT06646445)
   ещё не начат набор; лечение: Pembrolizumab Injection (Keytruda), Watch-and-wait approach, Surgery, Adjuvant chemotherapy; упоминаются: MSI/dMMR, печень
-- **фаза 2** · [Evaluation of the Effect of Adapted Physical Activity on the Modification of Lipid Metabolism During Chemotherapy for Metastatic COLorectal Cancer](https://clinicaltrials.gov/study/NCT06944548) (NCT06944548)
-  ещё не начат набор; лечение: Lipidomic analyses, Adapted physical activity program; упоминаются: —
 
 ## Польша — 25
 
@@ -395,10 +397,10 @@
   идёт набор; лечение: Oxaliplatin intravenous, 5 FU bolus, Folinic acid, Oxaliplatin intra-arteriel, Panitumumab, Bevacizumab; упоминаются: KRAS/RAS, печень
 - **фаза 1/2** · [Study of RAS(ON) Inhibitors in Combination With Ivonescimab in Patients With Solid Tumors](https://clinicaltrials.gov/study/NCT07397338) (NCT07397338)
   идёт набор; лечение: Daraxonrasib, Elironrasib, Zoldonrasib, Ivonescimab, Carboplatin/Cisplatin + Pemetrexed (Dose Expansion Only), cetuximab (Cohort C2 Only); упоминаются: KRAS/RAS, печень
-- **фаза 2** · [A Study to Evaluate the Efficacy of VVD-133214 in Combination With Pembrolizumab Compared With Pembrolizumab Alone in Participants With Advanced Cancer of the Colon or Rectum](https://clinicaltrials.gov/study/NCT07811193) (NCT07811193)
-  идёт набор; лечение: VVD-133214, Pembrolizumab; упоминаются: MSI/dMMR, PD-L1
 - **фаза 1/2** · [Beamion BCGC-1: A Study to Find a Suitable Dose of Zongertinib Used Alone and in Combination With Other Treatments to Test Whether it Helps People With Different Types of HER2+ Cancer That Has Spread](https://clinicaltrials.gov/study/NCT06324357) (NCT06324357)
   идёт набор; лечение: Zongertinib, Trastuzumab deruxtecan, Trastuzumab emtansine, Trastuzumab, Capecitabine, mFOLFOX6; упоминаются: HER2
+- **фаза 2** · [A Study to Evaluate the Efficacy of VVD-133214 in Combination With Pembrolizumab Compared With Pembrolizumab Alone in Participants With Advanced Cancer of the Colon or Rectum](https://clinicaltrials.gov/study/NCT07811193) (NCT07811193)
+  идёт набор; лечение: VVD-133214, Pembrolizumab; упоминаются: MSI/dMMR, PD-L1
 
 ## Нидерланды — 43
 
@@ -456,4 +458,4 @@
 - **фаза не указана** · [Stereotactic Body Radiotherapy in Patients With Rare Oligometastatic Cancers (OligoRARE)](https://clinicaltrials.gov/study/NCT04498767) (NCT04498767)
   идёт набор; лечение: Stereotactic body radiotherapy, Palliative RT; упоминаются: печень, брюшина
 
-С прошлого запуска набор закрыт: NCT03093116, NCT05240950, NCT05985954
+С прошлого запуска набор закрыт: NCT05713903
