@@ -95,15 +95,14 @@ function atomEntries(xml, prefix) {
 
 const SOURCES = [
   // Reddit — official API (secret REDDIT_ID + REDDIT_SECRET); without it the public Atom feed is tried (often blocked for data centres)
-  ...REDDIT_SUBS.map((sub) => ({ id: 'reddit:' + sub, platform: 'reddit', fn: async () => {
-    if (process.env.REDDIT_ID) return redditMap(await getJson(`https://oauth.reddit.com/r/${sub}/new?limit=100`, { headers: { Authorization: 'Bearer ' + (await redditToken()) } }));
-    return atomEntries(await getText(`https://www.reddit.com/r/${sub}/new/.rss?limit=50`), 'rd-');
-  } })),
+  ...(process.env.REDDIT_ID
+    ? REDDIT_SUBS.map((sub) => ({ id: 'reddit:' + sub, platform: 'reddit', fn: async () => redditMap(await getJson(`https://oauth.reddit.com/r/${sub}/new?limit=100`, { headers: { Authorization: 'Bearer ' + (await redditToken()) } })) }))
+    : [{ id: 'reddit:rss (без ключа, одна лента на все разделы)', platform: 'reddit', fn: async () => atomEntries(await getText(`https://www.reddit.com/r/${REDDIT_SUBS.join('+')}/new/.rss?limit=100`), 'rd-') }]),
   ...REDDIT_Q.map((q) => ({ id: 'reddit-search:' + q, platform: 'reddit', needs: 'REDDIT_ID', fn: async () => redditMap(await getJson(`https://oauth.reddit.com/search?q=${encodeURIComponent(q)}&sort=new&t=week&limit=50`, { headers: { Authorization: 'Bearer ' + (await redditToken()) } })) })),
   // Stack Exchange — official API, no key needed (300 requests/day)
-  ...['sound', 'music', 'gamedev', 'video'].map((site) => ({ id: 'se:' + site, platform: 'stackexchange', fn: async () => {
-    const j = await getJson(`https://api.stackexchange.com/2.3/search/advanced?order=desc&sort=creation&site=${site}&q=${encodeURIComponent(site === 'gamedev' || site === 'video' ? 'music' : 'mastering OR mixing OR template OR preset')}&pagesize=50&filter=withbody`);
-    return (j.items || []).map((q) => ({ uid: 'se-' + site + '-' + q.question_id, name: strip((q.owner || {}).display_name || ''), link: q.link, text: strip(q.title) + '\n' + strip(q.body).slice(0, 1200), date: q.creation_date * 1000, tags: (q.tags || []).join(' ') }));
+  ...[['sound', 'mastering'], ['sound', 'mixing'], ['music', 'mastering'], ['music', 'mixing'], ['music', 'template'], ['music', 'preset'], ['gamedev', 'composer'], ['gamedev', 'music'], ['video', 'music']].map(([site, q]) => ({ id: 'se:' + site + ':' + q, platform: 'stackexchange', fn: async () => {
+    const j = await getJson(`https://api.stackexchange.com/2.3/search/advanced?order=desc&sort=creation&site=${site}&q=${q}&pagesize=50&filter=withbody`);
+    return (j.items || []).map((x) => ({ uid: 'se-' + site + '-' + x.question_id, name: strip((x.owner || {}).display_name || ''), link: x.link, text: strip(x.title) + '\n' + strip(x.body).slice(0, 1200), date: x.creation_date * 1000, tags: (x.tags || []).join(' ') }));
   } })),
   // Mastodon — public tag timelines (no login)
   ...['mixingengineer', 'mastering', 'mixing', 'musicproduction', 'ableton', 'gamedev', 'indiedev', 'podcasting', 'youtube', 'composer', 'synth', 'edm'].map((tag) => ({ id: 'mastodon:' + tag, platform: 'mastodon', fn: async () => {
