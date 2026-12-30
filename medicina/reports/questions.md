@@ -189,21 +189,21 @@
 
 ## Серозный рак брюшины и яичников, устойчивый к платине: новые варианты лечения
 
-Найдено работ: 83
+Найдено работ: 84
 
 
 Источники:
 
-1. [Overall survival with relacorilant and nab-paclitaxel in patients with platinum-resistant ovarian cancer (ROSELLA): a phase 3 randomised controlled trial.](https://europepmc.org/article/MED/41974149) — фаза 3, 2026-04-10
-2. [Relacorilant and nab-paclitaxel in patients with platinum-resistant ovarian cancer (ROSELLA): an open-label, randomised, controlled, phase 3 trial.](https://europepmc.org/article/MED/40473448) — фаза 3, 2025-06-02
-3. [Pembrolizumab plus weekly paclitaxel in platinum-resistant recurrent ovarian cancer (ENGOT-ov65/KEYNOTE-B96): a multicentre, randomised, double-blind, phase 3 study.](https://europepmc.org/article/MED/41974150) — фаза 3, 2026-04-10
-4. [Mirvetuximab Soravtansine in FRα-Positive, Platinum-Resistant Ovarian Cancer.](https://europepmc.org/article/MED/38055253) — фаза 3, 2023-12-01
-5. [Patient-reported outcomes from the MIRASOL trial evaluating mirvetuximab soravtansine versus chemotherapy in patients with folate receptor α-positive, platinum-resistant ovarian cancer: a randomised, open-label, phase 3 trial.](https://europepmc.org/article/MED/40179908) — фаза 3, 2025-04-01
-6. [Can we learn from failures? A systematic review of phase III trials in platinum-resistant ovarian cancer.](https://europepmc.org/article/MED/39878268) — фаза 3, 2024-12-17
+1. [Platinum-resistant recurrent ovarian cancer, current best practices and new targets: a systematic review of phase III trials.](https://europepmc.org/article/MED/43255475) — фаза 3, 2026-12-15
+2. [Overall survival with relacorilant and nab-paclitaxel in patients with platinum-resistant ovarian cancer (ROSELLA): a phase 3 randomised controlled trial.](https://europepmc.org/article/MED/41974149) — фаза 3, 2026-04-10
+3. [Relacorilant and nab-paclitaxel in patients with platinum-resistant ovarian cancer (ROSELLA): an open-label, randomised, controlled, phase 3 trial.](https://europepmc.org/article/MED/40473448) — фаза 3, 2025-06-02
+4. [Pembrolizumab plus weekly paclitaxel in platinum-resistant recurrent ovarian cancer (ENGOT-ov65/KEYNOTE-B96): a multicentre, randomised, double-blind, phase 3 study.](https://europepmc.org/article/MED/41974150) — фаза 3, 2026-04-10
+5. [Mirvetuximab Soravtansine in FRα-Positive, Platinum-Resistant Ovarian Cancer.](https://europepmc.org/article/MED/38055253) — фаза 3, 2023-12-01
+6. [Patient-reported outcomes from the MIRASOL trial evaluating mirvetuximab soravtansine versus chemotherapy in patients with folate receptor α-positive, platinum-resistant ovarian cancer: a randomised, open-label, phase 3 trial.](https://europepmc.org/article/MED/40179908) — фаза 3, 2025-04-01
 7. [Immune checkpoint inhibitor-based combination therapy for platinum-resistant or platinum-refractory recurrent ovarian cancer: a systematic review and meta-analysis of prospective trials.](https://europepmc.org/article/MED/42718730) — метаанализ, 2026-08-26
-8. [Pembrolizumab and epigenetic modification with azacitidine reshapes the tumor microenvironment of platinum-resistant epithelial ovarian cancer: a phase 2 non-randomized clinical trial.](https://europepmc.org/article/MED/41652014) — рандомизированное, 2026-02-06
-9. [Phase III, randomized trial of mirvetuximab soravtansine versus chemotherapy in patients with platinum-resistant ovarian cancer: primary analysis of FORWARD I.](https://europepmc.org/article/MED/33667670) — фаза 3, 2021-03-02
-10. [Comparison of target agent treatment strategies for platinum-resistant recurrent ovarian cancer: A Bayesian network meta-analysis.](https://europepmc.org/article/MED/38788019) — метаанализ, 2024-05-01
+8. [Can we learn from failures? A systematic review of phase III trials in platinum-resistant ovarian cancer.](https://europepmc.org/article/MED/39878268) — фаза 3, 2024-12-17
+9. [Pembrolizumab and epigenetic modification with azacitidine reshapes the tumor microenvironment of platinum-resistant epithelial ovarian cancer: a phase 2 non-randomized clinical trial.](https://europepmc.org/article/MED/41652014) — рандомизированное, 2026-02-06
+10. [Phase III, randomized trial of mirvetuximab soravtansine versus chemotherapy in patients with platinum-resistant ovarian cancer: primary analysis of FORWARD I.](https://europepmc.org/article/MED/33667670) — фаза 3, 2021-03-02
 
 ## Бевацизумаб: давление, белок в моче, тромбозы, прободение кишки. Что контролировать?
 
@@ -225,7 +225,7 @@
 
 ## Хеликобактер пилори: какая схема лечения лучше и сколько дней?
 
-Найдено работ: 1294
+Найдено работ: 1295
 
 
 Источники:
