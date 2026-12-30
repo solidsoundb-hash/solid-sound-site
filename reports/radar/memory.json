@@ -442,9 +442,12 @@
   "daee3a388a706c6b": 1798635578822,
   "414d18572cb08ce3": 1798635578822,
   "c028013e0bba7928": 1798635578822,
-  "690b03275ae2d068": 1798635578823
+  "690b03275ae2d068": 1798635578823,
+  "e3ef5352d8c004fb": 1798635708313,
+  "ff2402dfc8827873": 1798635708313,
+  "c87a9a1ccbedd9a1": 1798635716345
  },
- "runs": 1,
+ "runs": 2,
  "sources": {
   "reddit:mixingmastering": {
    "runs": 1,
@@ -580,195 +583,265 @@
    "failStreak": 0
   },
   "mastodon:mixingengineer": {
-   "runs": 1,
-   "ok": 1,
+   "runs": 2,
+   "ok": 2,
    "read": 0,
    "hits": 0,
    "failStreak": 0
   },
   "mastodon:mastering": {
-   "runs": 1,
-   "ok": 1,
+   "runs": 2,
+   "ok": 2,
    "read": 23,
    "hits": 0,
    "failStreak": 0
   },
   "mastodon:mixing": {
-   "runs": 1,
-   "ok": 1,
+   "runs": 2,
+   "ok": 2,
    "read": 28,
    "hits": 0,
    "failStreak": 0
   },
   "mastodon:musicproduction": {
-   "runs": 1,
-   "ok": 1,
+   "runs": 2,
+   "ok": 2,
    "read": 37,
    "hits": 0,
    "failStreak": 0
   },
   "mastodon:ableton": {
-   "runs": 1,
-   "ok": 1,
+   "runs": 2,
+   "ok": 2,
    "read": 31,
    "hits": 0,
    "failStreak": 0
   },
   "mastodon:gamedev": {
-   "runs": 1,
-   "ok": 1,
-   "read": 40,
+   "runs": 2,
+   "ok": 2,
+   "read": 42,
    "hits": 0,
    "failStreak": 0
   },
   "mastodon:indiedev": {
-   "runs": 1,
-   "ok": 1,
-   "read": 22,
+   "runs": 2,
+   "ok": 2,
+   "read": 23,
    "hits": 0,
    "failStreak": 0
   },
   "mastodon:podcasting": {
-   "runs": 1,
-   "ok": 1,
+   "runs": 2,
+   "ok": 2,
    "read": 40,
    "hits": 0,
    "failStreak": 0
   },
   "mastodon:youtube": {
-   "runs": 1,
-   "ok": 1,
+   "runs": 2,
+   "ok": 2,
    "read": 40,
    "hits": 0,
    "failStreak": 0
   },
   "mastodon:composer": {
-   "runs": 1,
-   "ok": 1,
+   "runs": 2,
+   "ok": 2,
    "read": 40,
    "hits": 0,
    "failStreak": 0
   },
   "mastodon:synth": {
-   "runs": 1,
-   "ok": 1,
+   "runs": 2,
+   "ok": 2,
    "read": 39,
    "hits": 0,
    "failStreak": 0
   },
   "mastodon:edm": {
-   "runs": 1,
-   "ok": 1,
+   "runs": 2,
+   "ok": 2,
    "read": 40,
    "hits": 0,
    "failStreak": 0
   },
   "lemmy:looking for mixing engineer": {
-   "runs": 1,
-   "ok": 1,
+   "runs": 2,
+   "ok": 2,
    "read": 0,
    "hits": 0,
    "failStreak": 0
   },
   "lemmy:need mastering": {
-   "runs": 1,
-   "ok": 1,
+   "runs": 2,
+   "ok": 2,
    "read": 2,
    "hits": 0,
    "failStreak": 0
   },
   "lemmy:mastering engineer": {
-   "runs": 1,
-   "ok": 1,
+   "runs": 2,
+   "ok": 2,
    "read": 1,
    "hits": 0,
    "failStreak": 0
   },
   "lemmy:music for my game": {
-   "runs": 1,
-   "ok": 1,
+   "runs": 2,
+   "ok": 2,
    "read": 30,
    "hits": 0,
    "failStreak": 0
   },
   "lemmy:composer for game": {
-   "runs": 1,
-   "ok": 1,
+   "runs": 2,
+   "ok": 2,
    "read": 0,
    "hits": 0,
    "failStreak": 0
   },
   "lemmy:music for youtube": {
-   "runs": 1,
-   "ok": 1,
+   "runs": 2,
+   "ok": 2,
    "read": 25,
    "hits": 0,
    "failStreak": 0
   },
   "lemmy:ableton template": {
-   "runs": 1,
-   "ok": 1,
+   "runs": 2,
+   "ok": 2,
    "read": 0,
    "hits": 0,
    "failStreak": 0
   },
   "lemmy:serum presets": {
-   "runs": 1,
-   "ok": 1,
+   "runs": 2,
+   "ok": 2,
    "read": 0,
    "hits": 0,
    "failStreak": 0
   },
   "lemmy:ghost producer": {
-   "runs": 1,
-   "ok": 1,
+   "runs": 2,
+   "ok": 2,
    "read": 5,
    "hits": 0,
    "failStreak": 0
   },
   "bluesky:\"looking for a mixing engineer\"": {
-   "runs": 1,
+   "runs": 2,
    "ok": 0,
    "read": 0,
    "hits": 0,
-   "failStreak": 1
+   "failStreak": 2
   },
   "bluesky:\"looking for a mastering engineer\"": {
-   "runs": 1,
+   "runs": 2,
    "ok": 0,
    "read": 0,
    "hits": 0,
-   "failStreak": 1
+   "failStreak": 2
   },
   "bluesky:\"need music for my\"": {
-   "runs": 1,
+   "runs": 2,
    "ok": 0,
    "read": 0,
    "hits": 0,
-   "failStreak": 1
+   "failStreak": 2
   },
   "bluesky:\"composer for my game\"": {
-   "runs": 1,
+   "runs": 2,
    "ok": 0,
    "read": 0,
    "hits": 0,
-   "failStreak": 1
+   "failStreak": 2
   },
   "bluesky:\"ableton template\"": {
+   "runs": 2,
+   "ok": 0,
+   "read": 0,
+   "hits": 0,
+   "failStreak": 2
+  },
+  "bluesky:\"ghost producer\"": {
+   "runs": 2,
+   "ok": 0,
+   "read": 0,
+   "hits": 0,
+   "failStreak": 2
+  },
+  "reddit:rss (без ключа, одна лента на все разделы)": {
    "runs": 1,
    "ok": 0,
    "read": 0,
    "hits": 0,
    "failStreak": 1
   },
-  "bluesky:\"ghost producer\"": {
+  "se:sound:mastering": {
    "runs": 1,
-   "ok": 0,
+   "ok": 1,
    "read": 0,
    "hits": 0,
-   "failStreak": 1
+   "failStreak": 0
+  },
+  "se:sound:mixing": {
+   "runs": 1,
+   "ok": 1,
+   "read": 0,
+   "hits": 0,
+   "failStreak": 0
+  },
+  "se:music:mastering": {
+   "runs": 1,
+   "ok": 1,
+   "read": 0,
+   "hits": 0,
+   "failStreak": 0
+  },
+  "se:music:mixing": {
+   "runs": 1,
+   "ok": 1,
+   "read": 0,
+   "hits": 0,
+   "failStreak": 0
+  },
+  "se:music:template": {
+   "runs": 1,
+   "ok": 1,
+   "read": 0,
+   "hits": 0,
+   "failStreak": 0
+  },
+  "se:music:preset": {
+   "runs": 1,
+   "ok": 1,
+   "read": 0,
+   "hits": 0,
+   "failStreak": 0
+  },
+  "se:gamedev:composer": {
+   "runs": 1,
+   "ok": 1,
+   "read": 0,
+   "hits": 0,
+   "failStreak": 0
+  },
+  "se:gamedev:music": {
+   "runs": 1,
+   "ok": 1,
+   "read": 0,
+   "hits": 0,
+   "failStreak": 0
+  },
+  "se:video:music": {
+   "runs": 1,
+   "ok": 1,
+   "read": 0,
+   "hits": 0,
+   "failStreak": 0
   }
  },
  "totals": {},
- "last": "2026-12-30T12:59"
+ "last": "2026-12-30T13:02"
 }
