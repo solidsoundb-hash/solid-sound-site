@@ -418,3 +418,14 @@ add_filter( 'woocommerce_account_menu_items', function ( $items ) {
 add_filter( 'woocommerce_get_endpoint_url', function ( $url, $endpoint ) {
 	return 'ss-crm' === $endpoint ? home_url( '/team/crm/' ) : $url;
 }, 10, 2 );
+
+/* 30.12 owner: simple links — solid-sound.net/crm → the CRM, solid-sound.net/dj-list → the managers showcase (keeps ?m=name) */
+add_action( 'init', function () {
+	if ( is_admin() || wp_doing_ajax() ) return;
+	$p = trim( (string) wp_parse_url( (string) ( $_SERVER['REQUEST_URI'] ?? '' ), PHP_URL_PATH ), '/' );
+	$to = array( 'crm' => '/team/crm/', 'dj-list' => '/en/artists-for-managers/', 'djlist' => '/en/artists-for-managers/', 'money' => '/team/money/' );
+	foreach ( $to as $k => $v ) $to[ 'en/' . $k ] = $v; /* owner: «/en/ как везде» — solid-sound.net/en/crm, /en/dj-list */
+	if ( ! isset( $to[ $p ] ) ) return;
+	$q = (string) wp_parse_url( (string) ( $_SERVER['REQUEST_URI'] ?? '' ), PHP_URL_QUERY );
+	wp_safe_redirect( home_url( $to[ $p ] ) . ( $q ? '?' . $q : '' ), 302 ); exit;
+}, 1 );
