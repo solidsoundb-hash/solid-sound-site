@@ -7,11 +7,14 @@
 **Для кого и зачем.** Человек пришёл за бесплатной вещью. Письма помогают ему получить результат, показывают пример нашей работы и потом мягко называют цену. Так он сам решает, нужна ли ему платная услуга.
 
 ## Механика (Разработчику / Маркетологу)
-- Группа берётся из метки `utm_campaign=radar-<группа>` при подписке, или из того, что человек заказал бесплатно. Сохраняется в атрибут контакта, например `RADAR_GROUP`: mixing, mastering, mixmaster, remake, ghost, templates, presets, music, feedback.
+- Группа берётся из метки `utm_campaign=radar-<группа>` при подписке, или из того, что человек заказал бесплатно. Сохраняется в атрибут контакта, например `RADAR_GROUP`: mixing, mastering, mixmaster, remake, ghost, templates, presets, music-video, feedback (как в `crm-radar.php`). Разработчик уже сделал: человек с согласием из визита `utm_campaign=radar-<группа>` попадает в список Brevo «CRM · <группа>» — цепочку вешать на этот список.
 - В Brevo → Automations одна цепочка на группу: письмо 1 сразу, письмо 2 через 3 дня, письмо 3 через 7 дней. Если человек уже купил или ответил — цепочку остановить.
 - Ссылки в письмах без ручных меток: их ставит brevo-utm (`utm-links.md`).
 - В каждом письме: обращение `{{ contact.FIRSTNAME | default : "there" }}`, подпись «The Solid Sound team», ссылка отписки `{{ unsubscribe }}`, строка «почему вы получили это письмо».
 - **Включать цепочки — только после «ок» владельца** (CLAUDE.md: без «ок» ничего не публикуем). Перед включением — тестовое письмо себе.
+
+## Лид-магниты и стратегии
+Те же, что в `radar-replies.md` (раздел «Наши лид-магниты и стратегии»): каждое письмо 1 даёт обещанную бесплатную вещь или ведёт к ней, письмо 2 — пример и польза, письмо 3 — цена «от …». Новогодний подарок упоминать только пока блок виден на /en/free/ (до 6.01). «Первого трека со скидкой» и «теста 30 секунд» на сайте нет.
 
 ## Правила текста
 - Цены — только «от …» с /en/services-prices/ и из каталога (сверено 30.12.2026, таблица в `radar-replies.md`). Скидок нет, сроков «только до пятницы» нет.
@@ -153,6 +156,8 @@ Thanks for your interest in a remake. Three things decide which package fits:
 3. What it's for: cover, live show, vocal recording or practice.
 
 Reply with a link to the original and these details, and we'll tell you which package fits.
+
+Want to see how a full track is built in the meantime? Our free Ableton project is here: https://solid-sound.net/en/free/
 ```
 
 **4.2 — +3 дня.** Subject: How a remake is made · Preheader: Replayed from scratch, sounds matched.
@@ -184,6 +189,8 @@ Thanks for reaching out. Here's how custom production works with us:
 - We make a track exclusively for you.
 - It's 100% anonymous, and full rights are included: you release it under your own name.
 - To start, send two or three reference tracks, the BPM and a few words about the vibe.
+
+Have a demo or a rough idea already? Your first review is free, so you'll get honest notes before anything else: https://solid-sound.net/en/free-demo-feedback/
 ```
 
 **5.2 — +3 дня.** Subject: References make the first draft land · Preheader: How to brief a producer.
@@ -215,6 +222,8 @@ Three things to try first:
 1. Solo the kick and the rumble, and look at how the reverb is filtered and ducked.
 2. Mute everything except drums and bass. That's the backbone of the track.
 3. Swap one sound for your own and rebuild the drop around it.
+
+Your pack also comes with a free mix audit coupon. When your track is ready, send it here: https://solid-sound.net/en/free-demo-feedback/
 ```
 
 **6.2 — +3 дня.** Subject: Learn arrangement by taking a track apart · Preheader: The fastest way to finish more tracks.
@@ -243,6 +252,8 @@ Hi {{ contact.FIRSTNAME | default : "there" }},
 Your presets are in the Starter Pack: https://solid-sound.net/en/free/
 
 To make them fit your track, start with the macros and the filter envelope. Small changes there do more than swapping the whole preset.
+
+Made something with them? Your pack includes a free mix audit coupon: https://solid-sound.net/en/free-demo-feedback/
 ```
 
 **7.2 — +3 дня.** Subject: One hero sound per drop · Preheader: Why fewer presets sound bigger.
@@ -263,7 +274,7 @@ If you liked the free presets, our Melodic Techno Presets for Serum are €9. Th
 ```
 _Перед включением сверить на странице товара, что лицензия пресетов действительно такая же. Если нет — убрать конец фразы после «editable»._
 
-## 8. Music for YouTube / podcasts / games
+## 8. Music for YouTube / podcasts / games (music-video)
 
 **8.1 — сразу.** Subject: Music for your videos, without copyright worries · Preheader: What the license lets you do.
 ```

@@ -17,6 +17,7 @@
 | Telegram — канал / чат | `https://solid-sound.net/en/?utm_source=telegram&utm_medium=post&utm_campaign=ТЕМА` |
 | Reddit — ответ / пост | `https://solid-sound.net/en/?utm_source=reddit&utm_medium=comment&utm_campaign=САБРЕДДИТ` |
 | Форумы (Gearspace, KVR и др.) | `https://solid-sound.net/en/?utm_source=forum&utm_medium=post&utm_campaign=НАЗВАНИЕ-ФОРУМА` |
+| Радар — личный ответ на пост (30.12) | `https://solid-sound.net/<страница группы>?utm_source=<reddit|forum|bluesky|mastodon|lemmy|stackexchange>&utm_medium=reply&utm_campaign=radar-<группа>&utm_content=<сабреддит-или-форум>` — группы и страницы в `radar-replies.md` |
 | Письма подписчикам | ставятся сами (mail-utm / brevo-utm) |
 | QR-код (флаеры, наклейки) | `https://solid-sound.net/en/?utm_source=qr&utm_medium=print&utm_campaign=ГДЕ` |
 
