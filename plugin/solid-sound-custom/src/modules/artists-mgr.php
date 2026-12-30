@@ -154,7 +154,11 @@ add_action( 'template_redirect', function () {
 	add_filter( 'pre_get_document_title', function () { return ss_mgr_t( 'Artists for managers & bookers | Solid Sound' ); } );
 	add_filter( 'wpseo_robots', function () { return 'noindex, nofollow'; } );
 	add_filter( 'wp_robots', function () { return array( 'noindex' => true, 'nofollow' => true, 'noarchive' => true ); }, 99 );
-	add_action( 'wp_head', function () { echo '<style>' . ss_mgr_css() . '</style>'; }, 1 );
+	add_action( 'wp_head', function () { echo '<style>' . ss_mgr_css() . '</style>';
+		/* 30.12: the site language button lists EN / FR / UA of this page (ss-global.js reads these alternates) */
+		$q = isset( $_GET['m'] ) ? array( 'm' => ss_mgr_tag() ) : array();
+		foreach ( array( 'en' => 'en', 'fr' => 'fr', 'ua' => 'uk' ) as $k => $h ) echo '<link rel="alternate" hreflang="' . $h . '" href="' . esc_url( add_query_arg( array_filter( $q ), home_url( '/' . $k . '/artists-for-managers/' ) ) ) . '">';
+	}, 1 );
 	get_header();
 	echo '<main id="page-content" class="l-main"><section class="l-section"><div class="l-section-h">' . ss_mgr_html() . '</div></section></main>';
 	get_footer();
