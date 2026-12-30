@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-29T12:49:31.196Z",
+ "updated": "2026-12-30T12:00:26.310Z",
  "hours": 24,
  "orders": [],
  "funnel": {
-  "day": "2026-12-29",
+  "day": "2026-12-30",
   "product": 0,
   "cart": 0,
   "checkout": 0,
@@ -24,33 +24,21 @@
  "errors": [],
  "getHeard": [
   {
-   "id": 2789,
-   "date": "2026-12-13",
-   "left": -2,
-   "warn": true
-  },
-  {
-   "id": 2787,
-   "date": "2026-12-13",
-   "left": -2,
-   "warn": true
-  },
-  {
    "id": 2802,
    "date": "2026-12-18",
-   "left": 3,
+   "left": 2,
    "warn": true
   },
   {
    "id": 2804,
    "date": "2026-12-22",
-   "left": 7,
+   "left": 6,
    "warn": false
   },
   {
    "id": 2854,
    "date": "2026-12-26",
-   "left": 11,
+   "left": 10,
    "warn": false
   }
  ]
