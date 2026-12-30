@@ -56,3 +56,20 @@ function ss_midi_product( $tid, $p, $free ) {
 	update_post_meta( $id, '_ss_midi_src', $src ); update_post_meta( $id, '_ss_midi_parts', count( $parts ) );
 	return $id;
 }
+
+/* ---------- 30.12 owner: «положи пробник, я проверю» — the free MIDI sampler is the first free file on /en/free/ ----------
+ * The Free zone (custom.php ss_free) lists published products in the «free» category and gives the file after the sign-up form
+ * (name, e-mail, consent) → CRM (crm-radar.php ss_crm_free_optin) + Brevo. Here only the sampler: category «free», price 0,
+ * a template cover, published. The paid packs stay drafts. */
+add_action( 'init', function () {
+	if ( get_option( 'ss_midi_off' ) || get_option( 'ss_midi_free' ) || ! function_exists( 'wc_get_product' ) ) return;
+	$s = get_posts( array( 'post_type' => 'product', 'post_status' => array( 'draft', 'publish' ), 'numberposts' => 1, 'fields' => 'ids', 'meta_key' => '_ss_midi_src', 'meta_value' => 'sampler', 'suppress_filters' => true ) );
+	if ( ! $s ) return; $p = wc_get_product( (int) $s[0] ); if ( ! $p || ! $p->get_downloads() ) return;
+	$t = term_exists( 'free', 'product_cat' ); if ( ! $t ) $t = wp_insert_term( 'Free', 'product_cat', array( 'slug' => 'free' ) );
+	$tid = is_array( $t ) ? (int) $t['term_id'] : (int) $t; if ( ! $tid ) return;
+	if ( ! $p->get_image_id() ) { $k = wc_get_product( 61 ); if ( $k && $k->get_image_id() ) $p->set_image_id( $k->get_image_id() ); }
+	$p->set_category_ids( array_unique( array_merge( $p->get_category_ids(), array( $tid ) ) ) );
+	$p->set_regular_price( '0' ); $p->set_status( 'publish' ); $p->set_catalog_visibility( 'visible' );
+	$p->set_short_description( 'Free MIDI parts from our Ableton templates Infinity, Intricate, Kratos, Mutualism, Pitch and Protos — melodies and bass as .mid files for any DAW. Royalty-free in your own music.' );
+	if ( $p->save() ) update_option( 'ss_midi_free', gmdate( 'Y-m-d H:i' ), false );
+}, 70 );
