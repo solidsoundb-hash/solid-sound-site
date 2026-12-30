@@ -21,7 +21,7 @@ function ss_crm_statuses() { return array( 'new' => 'New', 'replied' => 'Replied
 function ss_crm_fields() { return array( 'type' => 'Category', 'status' => 'Status', 'genre' => 'Genre', 'geo' => 'City / country', 'link' => 'Set / track link', 'instagram' => 'Instagram', 'telegram' => 'Telegram', 'socials' => 'Other socials / site', 'email' => 'E-mail', 'looking' => 'Looking for', 'bought' => 'Bought / ordered', 'amount' => 'Amount', 'src' => 'From (page)', 'utm' => 'utm_source', 'consent' => 'May get newsletters', 'reply_by' => 'Reply by', 'next' => 'Next step (empty = suggested)', 'notes' => 'Notes' ); }
 function ss_crm_private_fields() { return array( 'email', 'link', 'instagram', 'telegram', 'socials', 'notes', 'amount' ); } /* never written into the log values */
 function ss_crm_get( $id, $k ) { return (string) get_post_meta( $id, '_crm_' . $k, true ); }
-function ss_crm_admin() { return current_user_can( 'manage_options' ); }
+function ss_crm_admin() { return current_user_can( 'manage_options' ) || current_user_can( 'manage_woocommerce' ); } /* 30.12 owner: the whole team (admins + shop managers), never clients or creators */
 
 add_action( 'init', function () {
 	if ( get_option( 'ss_crm_off' ) ) return;

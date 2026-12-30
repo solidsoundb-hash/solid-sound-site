@@ -319,13 +319,13 @@ document.getElementById('fb').addEventListener('click',function(){setTimeout(syn
  * a clear line on top, and after signing in an admin goes straight to the CRM. Others sign in as usual. */
 function ss_tcrm_next() { return isset( $_GET['ss_next'] ) && 'crm' === $_GET['ss_next']; }
 add_filter( 'woocommerce_login_redirect', function ( $to, $user ) {
-	if ( ss_tcrm_next() && $user && user_can( $user, 'manage_options' ) ) return home_url( '/team/crm/' );
+	if ( ss_tcrm_next() && $user && ( user_can( $user, 'manage_options' ) || user_can( $user, 'manage_woocommerce' ) ) ) return home_url( '/team/crm/' );
 	return $to;
 }, 99, 2 );
 add_action( 'template_redirect', function () {
 	if ( ! ss_tcrm_next() || ! function_exists( 'is_account_page' ) || ! is_account_page() ) return;
 	if ( ! defined( 'DONOTCACHEPAGE' ) ) define( 'DONOTCACHEPAGE', true );
-	if ( is_user_logged_in() && current_user_can( 'manage_options' ) ) { wp_safe_redirect( home_url( '/team/crm/' ) ); exit; }
+	if ( is_user_logged_in() && ss_crm_admin() ) { wp_safe_redirect( home_url( '/team/crm/' ) ); exit; }
 } );
 add_action( 'woocommerce_before_customer_login_form', function () {
 	if ( ! ss_tcrm_next() ) return;
@@ -406,3 +406,15 @@ add_action( 'wp_ajax_ss_tcrm_save', function () {
 	$nx = ss_crm_next( $id );
 	wp_send_json_success( array( 'h' => $h, 'next' => '—' === $nx ? '' : ss_tcrm_ru( $nx ) ) );
 } );
+
+/* 30.12 owner: «CRM в кабинете, но кнопка видна только команде» — a «CRM» item in My account for admins and shop managers only */
+add_filter( 'woocommerce_account_menu_items', function ( $items ) {
+	if ( ! function_exists( 'ss_crm_admin' ) || ! ss_crm_admin() || get_option( 'ss_crm_off' ) ) return $items;
+	$out = array();
+	foreach ( $items as $k => $v ) { if ( 'customer-logout' === $k ) $out['ss-crm'] = 'CRM'; $out[ $k ] = $v; }
+	if ( ! isset( $out['ss-crm'] ) ) $out['ss-crm'] = 'CRM';
+	return $out;
+}, 99 );
+add_filter( 'woocommerce_get_endpoint_url', function ( $url, $endpoint ) {
+	return 'ss-crm' === $endpoint ? home_url( '/team/crm/' ) : $url;
+}, 10, 2 );
