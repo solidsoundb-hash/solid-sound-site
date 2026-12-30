@@ -155,7 +155,7 @@ function ss_crm_free_optin( $mid, $uid, $key, $val ) {
 	if ( 'ss_free_optin' !== $key || get_option( 'ss_crm_off' ) || ! function_exists( 'ss_crm_merge' ) ) return;
 	$u = get_userdata( $uid ); if ( ! $u || ! is_email( $u->user_email ) ) return;
 	$page = isset( $_POST['page'] ) ? esc_url_raw( wp_unslash( $_POST['page'] ) ) : '';
-	ss_crm_merge( array( 'type' => 'potential', 'name' => $u->display_name ?: $u->user_email, 'email' => $u->user_email, 'consent' => 'yes', 'looking' => 'Free zone: ' . (string) get_user_meta( $uid, 'ss_who', true ), 'src' => (string) wp_parse_url( $page, PHP_URL_PATH ) ?: '/free/', 'utm' => function_exists( 'ss_crm_utm' ) ? ss_crm_utm( $page ) : '', 'page' => $page, 'status' => 'new', 'date' => current_time( 'mysql' ), 'hist' => 'Free zone sign-up (newsletter consent)' ), 'free-optin:' . $uid . ':' . substr( (string) $val, 0, 10 ), 'Free zone' );
+	ss_crm_merge( array( 'type' => 'potential', 'name' => $u->display_name ?: $u->user_email, 'email' => $u->user_email, 'consent' => 'yes', 'looking' => 'Free zone (MIDI sampler from our templates): ' . (string) get_user_meta( $uid, 'ss_who', true ), /* «templates» → Brevo list «CRM · templates» (ss_radar_brevo_group) */ 'src' => (string) wp_parse_url( $page, PHP_URL_PATH ) ?: '/free/', 'utm' => function_exists( 'ss_crm_utm' ) ? ss_crm_utm( $page ) : '', 'page' => $page, 'status' => 'new', 'date' => current_time( 'mysql' ), 'hist' => 'Free zone sign-up (newsletter consent)' ), 'free-optin:' . $uid . ':' . substr( (string) $val, 0, 10 ), 'Free zone' );
 }
 /* 2) a free product sent by e-mail (free-demo.php, «get it free» on a product) */
 add_action( 'ss_fd_requested', function ( $uid, $pid, $email ) {
