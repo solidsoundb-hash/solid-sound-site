@@ -77,7 +77,8 @@
 - [ ] По желанию: проверить разметку в search.google.com/test/rich-results (/product/pitch/, /en/all-products/).
 
 ## 🔑 Доступы (бесплатные ключи — вводит владелец в GitHub Secrets, не в чат)
-- [ ] Reddit: REDDIT_ID, REDDIT_SECRET (reddit.com/prefs/apps → «script») — поиск клиентов.
+- [ ] Reddit: REDDIT_ID, REDDIT_SECRET (reddit.com/prefs/apps → «script») — поиск клиентов. **30.12: главный источник радара заявок** — без ключа Reddit почти пуст.
+- [ ] Bluesky (по желанию): BSKY_HANDLE + BSKY_APP_PW (Настройки → App passwords, бесплатно) — если Bluesky не пустит радар без входа.
 - [ ] Brave Search: BRAVE_KEY (2000 запросов/мес) — поиск клиентов и разведка.
 - [ ] YouTube Data API: YOUTUBE_KEY.
 - [ ] Brevo: повторный вход (письмо E1 подписчикам Free Pack).
