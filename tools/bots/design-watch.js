@@ -10,8 +10,8 @@
 'use strict';
 const fs = require('fs');
 
-const UA_PC = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36 SolidSoundQA/1.0';
-const UA_PH = 'Mozilla/5.0 (Linux; Android 12; SM-A315F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Mobile Safari/537.36 SolidSoundQA/1.0';
+const UA_PC = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+const UA_PH = 'Mozilla/5.0 (Linux; Android 13; SM-A315F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36';
 const DEVICES = [
   { id: 'pc', label: 'ПК 1366', o: { viewport: { width: 1366, height: 768 }, userAgent: UA_PC } },
   { id: 'phone', label: 'A31 412×780', o: { viewport: { width: 412, height: 780 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, userAgent: UA_PH } }

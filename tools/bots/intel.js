@@ -14,7 +14,7 @@ const path = require('path');
 const OUT = process.env.INTEL_OUT || 'reports/intel';
 const MODE = process.env.MODE || 'full';
 const CFG = JSON.parse(fs.readFileSync(path.join(__dirname, 'intel.json'), 'utf8'));
-const UA = 'Mozilla/5.0 (compatible; SolidSoundIntel/1.0; +https://solid-sound.net)';
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const BASE = 'https://solid-sound.net';
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 const today = new Date().toISOString().slice(0, 10);

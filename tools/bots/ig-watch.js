@@ -100,7 +100,7 @@ let calls = 0;
 async function graph(p, params) {
   calls++;
   const q = new URLSearchParams({ ...params, access_token: TOKEN });
-  const r = await fetch(`${API}/${p}?${q}`, { headers: { 'User-Agent': 'SolidSoundIG-Analyst/1.0 (+https://solid-sound.net; official Graph API)' } });
+  const r = await fetch(`${API}/${p}?${q}`, { headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36' } });
   const j = await r.json().catch(() => ({}));
   await sleep(1200);
   if (j.error) throw new Error(`${j.error.code || r.status}: ${String(j.error.message || '').slice(0, 120)}`);

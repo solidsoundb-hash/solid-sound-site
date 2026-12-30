@@ -36,7 +36,7 @@ const med = (a) => { const s = a.filter(x => x != null).sort((x, y) => x - y); r
 if (require.main !== module) { module.exports = { format, topics, measure }; return; }
 
 const MODE = process.env.MODE || 'run';
-const S = require('./lib/shop.js').make({ maxRequests: MODE === 'probe' ? 30 : 170, pauseMs: 2500, ua: 'SolidSoundQA-Analyst/1.0 (+https://solid-sound.net; read-only research bot)' });
+const S = require('./lib/shop.js').make({ maxRequests: MODE === 'probe' ? 30 : 170, pauseMs: 2500, ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36' });
 const PER = 8; // newest articles measured per blog
 const label = Object.fromEntries(PAINS.map(p => [p[0], p[1]]));
 const loc = (xml) => [...String(xml).matchAll(/<url>\s*<loc>([^<]+)<\/loc>(?:\s*<lastmod>([^<]+)<\/lastmod>)?/g)].map(m => ({ u: S.dec(m[1]), d: m[2] || '' }));

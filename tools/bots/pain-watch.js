@@ -44,7 +44,7 @@ const safeLink = (u) => u && !/@|\/u\/|\/user\/|\/users\/|\/profile/i.test(u) ? 
 if (require.main !== module) { module.exports = { classify, clean, safeLink, PAINS }; return; }
 
 const MODE = process.env.MODE || 'run';
-const S = require('./lib/shop.js').make({ maxRequests: 70, pauseMs: 2000, ua: 'SolidSoundQA-Analyst/1.0 (+https://solid-sound.net; read-only research bot)' });
+const S = require('./lib/shop.js').make({ maxRequests: 70, pauseMs: 2000, ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36' });
 const SE = [['sound', 'Sound Design (audio)', ['mixing', 'mastering', 'eq', 'compression', 'ableton-live', 'reverb', 'daw', 'music-production']],
   ['music', 'Music', ['production', 'mixing', 'electronic-music', 'ableton-live', 'synthesizer', 'daw']]];
 const getJ = async (u) => { const r = await S.get(u); if (r.error) return { error: r.error }; if (r.status !== 200) return { error: 'HTTP ' + r.status }; return S.json(r) || { error: 'не JSON' }; };

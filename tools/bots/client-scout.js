@@ -13,7 +13,7 @@ const path = require('path');
 const OUT = path.join(__dirname, '../../reports/clients');
 const MEM = path.join(OUT, 'memory.json');
 const STAGE = Number(process.env.STAGE || 1);
-const UA = 'SolidSoundClientScout/1.0 (+https://solid-sound.net; read-only research bot)';
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const NICHE = /\b(techno|house|tech.?house|afro.?house|trance|edm|club|dj|ableton|serum|drum and bass|dnb|minimal|electronic|producer|track|mixdown|mastering|mixing|daw|kick|bassline|synth)\b/i;

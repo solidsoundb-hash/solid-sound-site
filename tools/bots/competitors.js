@@ -8,7 +8,7 @@ const fs = require('fs');
 const path = require('path');
 const { get, esc, sleep, loadState, saveState } = require('./lib');
 
-const UA = 'SolidSoundCompetitorWatch/1.0 (+https://solid-sound.net; weekly, polite)';
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const PAUSE = 6000;
 const PROMO = /(black friday|cyber monday|christmas|xmas|holiday|new year|winter sale|summer sale|\bsale\b|\d{1,2}\s?% off|free (?:pack|download|template|samples)|bundle)/gi;
 const robotsCache = {};

@@ -6,7 +6,7 @@
 const fs = require('fs');
 const path = require('path');
 const OUT = path.join(__dirname, '../../reports/clients/plugin-wishes-raw.md');
-const UA = 'SolidSoundResearch/1.0 (+https://solid-sound.net; read-only, one-off)';
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const strip = (s) => String(s || '').replace(/<[^>]+>/g, ' ').replace(/&quot;/g, '"').replace(/&#0?39;|&apos;|&#x27;/g, "'").replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
 

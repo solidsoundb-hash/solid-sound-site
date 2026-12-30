@@ -12,7 +12,7 @@ const crypto = require('crypto');
 
 const OUT = path.join(__dirname, '../../reports/radar');
 const MEM = path.join(OUT, 'memory.json');
-const UA = 'SolidSoundLeadRadar/1.0 (+https://solid-sound.net; read-only research bot)';
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const RADAR_URL = process.env.RADAR_URL || 'https://solid-sound.net/wp-json/ss/v1/radar';
 const DRY = process.argv.includes('--dry');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
