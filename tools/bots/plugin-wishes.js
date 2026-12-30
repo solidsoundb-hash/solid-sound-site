@@ -40,7 +40,7 @@ async function get(url, json) {
 }
 
 const found = []; const health = [];
-const add = (src, title, text, link, date) => { const t = strip(title); const full = t + ' ' + strip(text || ''); if (WISH.test(full)) found.push({ src, title: t.slice(0, 160), link, cat: catOf(full), date: date || '' }); };
+const add = (src, title, text, link, date) => { const t = strip(title); const full = t + ' ' + strip(text || ''); if (date && date < '2021') return; if (/Feature Wishlist/.test(src) ? !/^(re:|announc|sticky)/i.test(t) : WISH.test(full)) found.push({ src, title: t.slice(0, 160), link, cat: catOf(full), date: date || '' }); };
 
 async function phpbbForums(name, base, wanted, pages) {
   // find forum ids by name on the index page, then read thread titles from the first N listing pages
@@ -49,7 +49,8 @@ async function phpbbForums(name, base, wanted, pages) {
   const uniq = [...new Map(forums.map((f) => [f.id, f])).values()].slice(0, 6);
   for (const f of uniq) {
     let n = 0;
-    for (let p = 0; p < pages; p++) {
+    const np = /Feature Wishlist|Max For Live/i.test(f.title) ? pages * 2 : pages;
+    for (let p = 0; p < np; p++) {
       try {
         const html = await get(`${base}/viewforum.php?f=${f.id}&start=${p * 30}`);
         for (const m of html.matchAll(/<a href="\.?\/?viewtopic\.php\?([^"]*t=\d+[^"]*)"[^>]*class="topictitle"[^>]*>([^<]+)</g)) { n++; add(name + ' · ' + f.title, m[2], '', base + '/viewtopic.php?' + m[1].replace(/&amp;/g, '&').replace(/&?sid=[0-9a-f]+/, '')); }
