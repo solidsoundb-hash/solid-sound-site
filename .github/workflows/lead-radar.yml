@@ -1,0 +1,39 @@
+# LEAD RADAR — Analyst (owner 30.12.2026): people who themselves ask for mixing, mastering, ghost production, remakes, templates,
+# presets, music for video/games → Solid CRM «Potential». Public official sources only, read-only, never posts or votes.
+# Once a night in GitHub Actions; our server gets one POST at the end (secret RADAR_TOKEN). Repo/logs: counts only, no names or links.
+# Manual run: add a line to .github/lead-radar.txt.
+name: Lead radar
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 1 * * *"   # 02:17 Paris (winter) — night, one robot
+  push:
+    branches: [main]
+    paths: [".github/lead-radar.txt"]
+permissions:
+  contents: write
+concurrency: lead-radar
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Exam, then radar
+        env:
+          REDDIT_ID: ${{ secrets.REDDIT_ID }}
+          REDDIT_SECRET: ${{ secrets.REDDIT_SECRET }}
+          BRAVE_KEY: ${{ secrets.BRAVE_KEY }}
+          BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
+          BSKY_APP_PW: ${{ secrets.BSKY_APP_PW }}
+          RADAR_TOKEN: ${{ secrets.RADAR_TOKEN }}
+          RADAR_URL: ${{ secrets.RADAR_URL }}
+        run: |
+          node tools/bots/lead-radar.js --exam
+          node tools/bots/lead-radar.js
+      - name: Save
+        if: always()
+        run: |
+          BOT_NAME=lead-radar bash .github/save.sh "lead radar: $(date -u +%F)" reports/radar
