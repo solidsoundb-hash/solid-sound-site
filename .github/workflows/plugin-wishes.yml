@@ -1,0 +1,27 @@
+# PLUGIN WISHES — Analyst, one-off (owner 30.12.2026): which plugins producers ask for on public forums.
+# Read-only, ~50 light requests to forums (not our site). Result: reports/clients/plugin-wishes-raw.md. Run: a line in .github/plugin-wishes.txt.
+name: Plugin wishes
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/plugin-wishes.txt"]
+permissions:
+  contents: write
+concurrency: plugin-wishes
+jobs:
+  wishes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Read forums
+        env:
+          REDDIT_ID: ${{ secrets.REDDIT_ID }}
+          REDDIT_SECRET: ${{ secrets.REDDIT_SECRET }}
+        run: node tools/bots/plugin-wishes.js
+      - name: Save
+        if: always()
+        run: BOT_NAME=plugin-wishes bash .github/save.sh "plugin wishes: $(date -u +%F)" reports/clients/plugin-wishes-raw.md
