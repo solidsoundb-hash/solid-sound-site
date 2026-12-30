@@ -13,7 +13,7 @@ function ss_midi_dir() { return dirname( untrailingslashit( ABSPATH ) ) . '/ss-p
 add_action( 'init', function () {
 	if ( get_option( 'ss_midi_off' ) || ! function_exists( 'wc_get_product' ) ) return;
 	$f = ss_midi_dir() . '/packs.json'; if ( ! @is_readable( $f ) ) return;
-	$v = (string) @filemtime( $f ) . ':' . (string) @filesize( $f ); if ( get_option( 'ss_midi_done' ) === $v ) return;
+	$v = (string) @filemtime( $f ) . ':' . (string) @filesize( $f ) . ':v2'; if ( get_option( 'ss_midi_done' ) === $v ) return;
 	if ( get_transient( 'ss_midi_lock' ) ) return; set_transient( 'ss_midi_lock', 1, 120 );
 	$d = json_decode( (string) file_get_contents( $f ), true ); if ( ! is_array( $d ) ) return;
 	$n = 0;
@@ -30,6 +30,9 @@ function ss_midi_product( $tid, $p, $free ) {
 	$tpl = $tid ? wc_get_product( $tid ) : null; if ( ! $free && ! $tpl ) return 0;
 	$name = $free ? 'Solid Sound MIDI Sampler (free)' : $tpl->get_name() . ' — MIDI Pack';
 	$parts = array_map( 'sanitize_text_field', (array) ( $p['parts'] ?? array() ) );
+	/* the real part types («Pitch — Bass 2 — …» → bass), so the text never promises chords that are not there */
+	$ty = array(); foreach ( $parts as $x ) if ( preg_match( '~—\s*(Melody|Bass|Chords|Arp|Stabs)~u', $x, $tm ) ) $ty[ strtolower( 'Melody' === $tm[1] ? 'melodies' : ( 'Bass' === $tm[1] ? 'bass' : ( 'Chords' === $tm[1] ? 'chords' : ( 'Arp' === $tm[1] ? 'arps' : 'stabs' ) ) ) ) ] = 1;
+	$ty = array_keys( $ty ); $tyt = $ty ? ( count( $ty ) > 1 ? implode( ', ', array_slice( $ty, 0, -1 ) ) . ' and ' . end( $ty ) : $ty[0] ) : 'melodic parts';
 	$list = '<ul>' . implode( '', array_map( function ( $x ) { return '<li>' . esc_html( $x ) . '</li>'; }, $parts ) ) . '</ul>';
 	if ( $free ) {
 		$short = 'Free MIDI parts from our Ableton templates — ' . count( $parts ) . ' .mid files to drag into any DAW. Royalty-free in your own music.';
@@ -37,13 +40,14 @@ function ss_midi_product( $tid, $p, $free ) {
 	} else {
 		$prev = '';
 		if ( preg_match( '~\[audio[^\]]*mp3="([^"]+)"~', (string) get_post_field( 'post_excerpt', $tid ) . (string) get_post_field( 'post_content', $tid ), $m ) ) $prev = '[audio mp3="' . esc_url_raw( $m[1] ) . '"][/audio]';
-		$short = $prev . ' ' . count( $parts ) . ' MIDI parts from the ' . $tpl->get_name() . ' Ableton template' . ( ! empty( $p['bpm'] ) ? ', ' . (int) $p['bpm'] . ' BPM' : '' ) . ( ! empty( $p['key'] ) ? ', ' . sanitize_text_field( $p['key'] ) : '' ) . ': melodies, bass, chords and more as .mid files for any DAW. Royalty-free in your own music.';
+		$short = $prev . ' ' . count( $parts ) . ' MIDI parts from the ' . $tpl->get_name() . ' Ableton template' . ( ! empty( $p['bpm'] ) ? ', ' . (int) $p['bpm'] . ' BPM' : '' ) . ( ! empty( $p['key'] ) ? ', ' . sanitize_text_field( $p['key'] ) : '' ) . ': ' . $tyt . ' as .mid files for any DAW. Royalty-free in your own music.';
 		$desc = '<p>The melodic parts of <a href="' . esc_url( get_permalink( $tid ) ) . '">' . esc_html( $tpl->get_name() ) . '</a> as standard MIDI files — no drums, no audio. Drag a file onto your own synth and build from there.</p>' . $list . '<p>Want the whole track with sounds, effects and arrangement? Get the full <a href="' . esc_url( get_permalink( $tid ) ) . '">Ableton template</a>.</p>';
 	}
 	$pr = $ex ? wc_get_product( (int) $ex[0] ) : new WC_Product_Simple();
 	if ( ! $pr ) return 0;
-	if ( ! $ex ) { $pr->set_name( $name ); $pr->set_status( 'draft' ); $pr->set_regular_price( $free ? '0' : '' ); $pr->set_short_description( trim( $short ) ); $pr->set_description( $desc ); $pr->set_sold_individually( true ); }
-	elseif ( 'draft' !== $pr->get_status() ) return 0; /* the owner already published it — don't touch a live product */
+	if ( $ex && 'draft' !== $pr->get_status() ) return 0; /* the owner already published it — don't touch a live product */
+	if ( ! $ex ) { $pr->set_name( $name ); $pr->set_status( 'draft' ); $pr->set_regular_price( $free ? '0' : '' ); $pr->set_sold_individually( true ); }
+	$pr->set_short_description( trim( $short ) ); $pr->set_description( $desc ); /* drafts follow the latest pack */
 	$pr->set_virtual( true ); $pr->set_downloadable( true );
 	$dl = new WC_Product_Download(); $dl->set_name( basename( $file, '.zip' ) ); $dl->set_file( $file ); $dl->set_id( md5( $file ) );
 	$pr->set_downloads( array( $dl ) ); $pr->set_download_limit( -1 ); $pr->set_download_expiry( -1 );
