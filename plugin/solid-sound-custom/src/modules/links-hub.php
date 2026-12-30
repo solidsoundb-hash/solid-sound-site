@@ -51,6 +51,7 @@ function ss_links_render() {
 			array( 'preset', 'Presets', 'Serum, Vital…', '/presets', 'presets' ),
 			array( 'music', 'Music', 'Tracks to license', '/music', 'music' ),
 			array( 'gift', 'Free packs', 'Download free', '/en/free/', 'free' ),
+			array( 'calc', 'Studio Tools', 'BPM, Camelot, LUFS — free', '/en/studio-tools/', 'studio-tools' ), /* 30.12 owner */
 		),
 		'Examples' => array(
 			array( 'ear', 'Before / after', 'Hear our mixes', '/en/#examples', 'examples' ),

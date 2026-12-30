@@ -7129,6 +7129,7 @@ require_once __DIR__ . '/modules/lang-scheme.php'; /* 23.12 owner «Схема �
 require_once __DIR__ . '/modules/user-audit.php'; /* 18.12 «Задачи»: read-only count of the 2 472 accounts, once → option ss_user_audit */
 require_once __DIR__ . '/modules/mail-utm.php'; /* 23.12 marketing plan p.1: UTM on site links in the site's e-mails to people (not admin, not key/one-time links) */
 require_once __DIR__ . '/modules/btn-analytics.php'; /* 16.12 owner: key button clicks → GA4 (with consent only) */
+require_once __DIR__ . '/modules/studio-tools.php'; /* 30.12 owner: free in-browser tools /en/studio-tools/ (BPM, Camelot, LUFS, EQ, file size) */
 require_once __DIR__ . '/modules/mgr-i18n.php'; /* 30.12 owner: managers showcase in FR / UA */
 require_once __DIR__ . '/modules/artists-mgr.php'; /* 16.12 owner: closed artists page for managers (Get heard + consent) */
 require_once __DIR__ . '/modules/currency.php'; /* 21.11 owner: store in EUR, each country its currency + switcher in the header */
