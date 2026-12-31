@@ -1,4 +1,4 @@
-# Радар заявок — 2026-12-30
+# Радар заявок — 2026-12-31
 
 _Робот Аналитика `tools/bots/lead-radar.js`: ищет людей, которые сами просят сведение, мастеринг, гост-продакшн, ремейк, шаблоны, пресеты, музыку для видео. Только читает публичное, никому не пишет. Ники и ссылки — только в Solid CRM → Potential (здесь их нет: репозиторий публичный)._
 
@@ -13,7 +13,7 @@ _Робот Аналитика `tools/bots/lead-radar.js`: ищет людей, 
 | bluesky | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | forum | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-Отсеяно: предложения/реклама 0 · без просьбы 2 · не наша тема 1 · «как сделать самому» 0 · просьба не о том 0.
+Отсеяно: предложения/реклама 6 · без просьбы 122 · не наша тема 59 · «как сделать самому» 0 · просьба не о том 0.
 
 ## Источники
 - reddit:rss (без ключа, одна лента на все разделы): ❌ HTTP 404
@@ -28,16 +28,16 @@ _Робот Аналитика `tools/bots/lead-radar.js`: ищет людей, 
 - se:video:music: ок, новых 0, заявок 0
 - mastodon:mixingengineer: ок, новых 0, заявок 0
 - mastodon:mastering: ок, новых 0, заявок 0
-- mastodon:mixing: ок, новых 0, заявок 0
-- mastodon:musicproduction: ок, новых 0, заявок 0
-- mastodon:ableton: ок, новых 0, заявок 0
-- mastodon:gamedev: ок, новых 2, заявок 0
-- mastodon:indiedev: ок, новых 1, заявок 0
-- mastodon:podcasting: ок, новых 0, заявок 0
-- mastodon:youtube: ок, новых 0, заявок 0
+- mastodon:mixing: ок, новых 1, заявок 0
+- mastodon:musicproduction: ок, новых 16, заявок 0
+- mastodon:ableton: ок, новых 1, заявок 0
+- mastodon:gamedev: ок, новых 40, заявок 0
+- mastodon:indiedev: ок, новых 32, заявок 0
+- mastodon:podcasting: ок, новых 4, заявок 0
+- mastodon:youtube: ок, новых 40, заявок 0
 - mastodon:composer: ок, новых 0, заявок 0
-- mastodon:synth: ок, новых 0, заявок 0
-- mastodon:edm: ок, новых 0, заявок 0
+- mastodon:synth: ок, новых 21, заявок 0
+- mastodon:edm: ок, новых 32, заявок 0
 - lemmy:looking for mixing engineer: ок, новых 0, заявок 0
 - lemmy:need mastering: ок, новых 0, заявок 0
 - lemmy:mastering engineer: ок, новых 0, заявок 0
@@ -56,4 +56,4 @@ _Робот Аналитика `tools/bots/lead-radar.js`: ищет людей, 
 
 - ⏸ ждут ключ: Reddit API (REDDIT_ID + REDDIT_SECRET, бесплатно) — поиск по всему Reddit; Brave Search (BRAVE_KEY, бесплатно) — форумы Gearspace/KVR
 
-_Всего отправлено в CRM за все ночи: 0; прогонов 2._
+_Всего отправлено в CRM за все ночи: 0; прогонов 3._
