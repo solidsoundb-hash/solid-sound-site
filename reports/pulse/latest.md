@@ -1,32 +1,32 @@
-# Пульс рынка — 2026-12-30
+# Пульс рынка — 2026-12-31
 
 _Каждое утро. Роботы Аналитика на GitHub (не наш сервер), только публичные источники. Заголовки новостей — на языке оригинала._
 
 ## 1. Новости за сутки
-_Всего свежих материалов: 40._
+_Всего свежих материалов: 50._
 
-**🎛 Ableton / Max for Live** (3)
-- [Data corrupts, collapses, and dances in free Max for Live creations, music](https://cdm.link/data-glitches-free-max-for-live-creations-music/) — CDM
+**🎛 Ableton / Max for Live** (2)
 - [Korg Electribe EMX-1 Workflow Comes To Ableton Live](https://www.synthtopia.com/content/2026/12/30/korg-electribe-emx-1-workflow-comes-to-ableton-live/) — Synthtopia
-- [DD3 Studio Releases Tangle, A Free Modular Synth For Ableton Live](https://www.synthtopia.com/content/2026/12/29/dd3-studio-releases-tangle-a-free-modular-synth-for-ableton-live/) — Synthtopia
+- [2027-01 Round-Up: Max for Live devices, drum machines, synths more](https://rekkerd.org/2027-01-round-up-max-for-live-devices-drum-machines-synths-more/) — Rekkerd
 
-**🏷 Распродажи и бесплатное** (8)
+**🏷 Распродажи и бесплатное** (12)
 - [Panel Designer Offers Free Browser-Based Tool For Custom Eurorack Panels](https://www.synthtopia.com/content/2026/12/30/panel-designer-offers-free-browser-based-tool-for-custom-eurorack-panels/) — Synthtopia
-- [The Usual Suspects Makes Three Classic Synth Emulators Free](https://www.synthtopia.com/content/2026/12/29/the-usual-suspects-makes-three-classic-synth-emulators-free/) — Synthtopia
-- [Evolve Dark Matter by Excite Audio on sale for $39 USD](https://rekkerd.org/excite-audio-evolve-dark-matter-virtual-instrument-on-sale/) — Rekkerd
-- [FREE: RhyGenerator One MK2 MIDI Rhythm Generator by HoRNet Plugins](https://rekkerd.org/free-rhygenerator-one-mk2-midi-rhythm-generator-by-hornet-plugins/) — Rekkerd
-- [Empirical Labs EL8 Distressor Compressor on sale for $29 USD](https://rekkerd.org/empirical-labs-el8-distressor-compressor-on-sale/) — Rekkerd
+- [Duovox synthesizer by Monosounds on sale for $39 USD](https://rekkerd.org/duovox-software-polivoks-synthesizer-by-monosounds/) — Rekkerd
+- [F.’em powerful FM synthesizer by Tracktion on sale for $39 USD](https://rekkerd.org/tracktion-f-em-powerful-11-operator-fm-synthesizer-plugin-sale/) — Rekkerd
+- [FREE: Fat Cat 2 distortion effect plugin by Voximus Audio](https://rekkerd.org/free-fat-cat-2-distortion-effect-plugin-by-voximus-audio/) — Rekkerd
+- [Dan Dean Essential Bass Collection by Tracktion on sale for $19 USD](https://rekkerd.org/dan-dean-essential-bass-collection-tracktion-sale/) — Rekkerd
 
-**🤖 ИИ в музыке** (2)
+**🤖 ИИ в музыке** (3)
+- [Chimera Adds Five Sound Engines And A Generative Sequencer To The PreenFM3](https://www.synthtopia.com/content/2026/12/31/chimera-adds-five-sound-engines-and-a-generative-sequencer-to-the-preenfm3/) — Synthtopia
+- [WeatherGen Turns Live Weather Into Generative Ambient Music](https://www.synthtopia.com/content/2026/12/30/weathergen-turns-live-weather-into-generative-ambient-music/) — Synthtopia
 - [New Software Synth, Natal, Turns Zodiac Signs Into Generative Music](https://www.synthtopia.com/content/2026/12/30/new-software-synth-natal-turns-zodiac-signs-into-generative-music/) — Synthtopia
-- [Agent Synth Is A New Open-Source Modular Music Environment With An AI Assistant](https://www.synthtopia.com/content/2026/12/29/agent-synth-is-a-new-open-source-modular-music-environment-with-an-ai-assistant/) — Synthtopia
 
-**🔌 Плагины и синты** (5)
-- [Thoughtgrain MAGPIE Update Adds More Synth Engines, Effects 728 Presets To Akai MPC Sample](https://www.synthtopia.com/content/2026/12/29/thoughtgrain-magpie-update-synth-engines-effects-presets-mpc-sample/) — Synthtopia
+**🔌 Плагины и синты** (7)
+- [The Usual Suspects Opens BlueGiant, Goldfinger Synth Emulators To Public Beta](https://www.synthtopia.com/content/2026/12/30/usual-suspects-bluegiant-goldfinger-synth-emulators-public-beta/) — Synthtopia
+- [Jago Audio releases Embolden mix enhancement plugin](https://rekkerd.org/jago-audio-releases-embolden-mix-enhancement-plugin/) — Rekkerd
+- [Dubspot releases SM-208 West Coast synth modeled on the Buchla Easel](https://rekkerd.org/dubspot-releases-sm-208-west-coast-synth-modeled-on-the-buchla-easel/) — Rekkerd
 - [Aly James Lab updates Elastic Bender effect plugin to v3.0](https://rekkerd.org/aly-james-lab-updates-elastic-bender-effect-plugin-to-v3-0/) — Rekkerd
 - [Gooey Audio releases creative delay effect plugin (VST3, AU AAX)](https://rekkerd.org/gooey-audio-releases-creative-delay-effect-plugin-vst3-au-aax/) — Rekkerd
-- [Rast Sound releases NewLimit limiter effect plugin for Windows and macOS](https://rekkerd.org/rast-sound-releases-newlimit-limiter-effect-plugin-for-windows-and-macos/) — Rekkerd
-- [Plugin Alliance’s five-minute survey gets you $25 off Battalion, Kirchhoff-EQ, and more](https://bedroomproducersblog.com/2026/12/30/plugin-alliance-five-minute-survey/) — Bedroom Producers Blog
 
 ## 2. Конкуренты
 _По последнему обходу робота Intel (2026-12-29); обход 2 раза в неделю._
@@ -50,12 +50,12 @@ _По последнему обходу робота Intel (2026-12-29); обх�
   - нет
 
 ## 5. Мы
-- 2026-12-29: людей 10 (среднее за неделю 5.9), в корзину 0 (среднее 1), оформление 0, заказов 0, оплачено 0.
-- Источники: (direct) 10; страны: France 9, Germany 1.
+- 2026-12-30: людей 4 (среднее за неделю 7), в корзину 0 (среднее 1), оформление 0, заказов 0, оплачено 0.
+- Источники: (direct) 3, chatgpt.com 1; страны: France 4.
 
 ## 6. Что сделать сегодня
-1. ИИ в новостях (2): идея для поста/статьи «что ИИ не сделает за продюсера — сведение под клуб».
+1. ИИ в новостях (3): идея для поста/статьи «что ИИ не сделает за продюсера — сведение под клуб».
 2. У конкурентов движение (новинки/скидки) — Маркетологу глянуть раздел 2 и решить, отвечаем ли.
 3. Опубликовать или запланировать 1 короткий ролик/пост из списка тем (Маркетолог).
 
-_Источники новостей: Bedroom Producers Blog 2 · Synthtopia 11 · Ableton 0 · KVR News ❌ · Rekkerd 11 · Mixmag 1 · Music Business Worldwide 0 · MusicRadar 5 · CDM 2 · Resident Advisor ❌ · Attack Magazine 1 · DJ Mag 2 · Gearnews 5._
+_Источники новостей: Rekkerd 25 · Synthtopia 10 · Bedroom Producers Blog 2 · Ableton 0 · KVR News ❌ · Music Business Worldwide 0 · Mixmag 1 · Attack Magazine 0 · MusicRadar 7 · Resident Advisor ❌ · DJ Mag 0 · CDM 1 · Gearnews 4._
