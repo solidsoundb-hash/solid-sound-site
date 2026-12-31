@@ -64,6 +64,14 @@
    "ok": 51,
    "minutes": 8.6,
    "changes": 14
+  },
+  {
+   "date": "2026-12-31 00:10 UTC",
+   "mode": "run",
+   "sites": 9,
+   "ok": 50,
+   "minutes": 8.1,
+   "changes": 7
   }
  ],
  "noise": [],
@@ -115,8 +123,8 @@
   "Solid Sound product/phone": {
    "buyColor": "#f59e0b",
    "buyText": "BUY · €24",
-   "buyH": 54,
-   "pricePx": 24,
+   "buyH": 44,
+   "pricePx": 22,
    "sliders": 0,
    "hdrH": 57,
    "popup": null,
@@ -205,10 +213,10 @@
    "badges": 0
   },
   "Cymatics home/pc": {
-   "sliders": 3,
-   "slides": 47,
+   "sliders": 4,
+   "slides": 3,
    "hdrH": 62,
-   "popup": true,
+   "popup": false,
    "oldPrice": false,
    "badges": 1
   },
@@ -227,8 +235,8 @@
    "badges": 0
   },
   "Cymatics home/phone": {
-   "sliders": 3,
-   "slides": 47,
+   "sliders": 4,
+   "slides": 3,
    "hdrH": 72,
    "popup": false,
    "oldPrice": false,
@@ -408,6 +416,7 @@
    "buyColor": "#007e8a",
    "buyText": "$35.99 ADD TO CART",
    "buyH": 58,
+   "pricePx": 16,
    "sliders": 0,
    "hdrH": 56,
    "popup": null,
@@ -484,19 +493,24 @@
    "badges": 0
   },
   "ADSR Sounds catalog/pc": {
-   "sliders": 0,
+   "sliders": 1,
+   "slides": 2,
    "hdrH": 76,
    "popup": null,
    "oldPrice": true,
    "badges": 0
   },
   "ADSR Sounds product/pc": {
-   "pricePx": 20,
-   "sliders": 0,
+   "buyColor": "#e0479e",
+   "buyText": "Buy now $39 $59",
+   "buyH": 54,
+   "pricePx": 16,
+   "sliders": 1,
+   "slides": 5,
    "hdrH": 76,
    "popup": null,
    "oldPrice": true,
-   "badges": 1
+   "badges": 0
   },
   "ADSR Sounds catalog/phone": {
    "sliders": 0,
@@ -506,35 +520,32 @@
    "badges": 0
   },
   "ADSR Sounds product/phone": {
-   "pricePx": 22,
-   "sliders": 0,
+   "buyColor": "#e0479e",
+   "buyText": "Buy now $39 $59",
+   "buyH": 54,
+   "pricePx": 16,
+   "sliders": 2,
+   "slides": 5,
    "hdrH": 76,
    "popup": null,
    "oldPrice": true,
-   "badges": 1
+   "badges": 0
   },
   "Black Octopus catalog/pc": {
    "sliders": 0,
    "hdrH": 125,
    "popup": null,
-   "oldPrice": false,
+   "oldPrice": true,
    "badges": 0
   }
  },
  "lastChanges": [
-  "Production Music Live Главная pc: slides 14 → 5",
-  "Production Music Live Главная phone: slides 14 → 5",
-  "Cymatics Главная pc: sliders 0 → 3",
-  "Cymatics Главная phone: sliders 0 → 3",
-  "Sample Tools by Cr2 Главная pc: badges 45 → 153",
-  "Sample Tools by Cr2 Каталог pc: badges 45 → 153",
-  "Sample Tools by Cr2 Товар pc: pricePx 14 → 24",
-  "Sample Tools by Cr2 Главная phone: hdrH 97 → 117",
-  "Sample Tools by Cr2 Главная phone: badges 45 → 153",
-  "Sample Tools by Cr2 Каталог phone: hdrH 97 → 117",
-  "Sample Tools by Cr2 Каталог phone: badges 45 → 153",
-  "Sample Tools by Cr2 Товар phone: pricePx 14 → 24",
-  "Sample Tools by Cr2 Товар phone: hdrH 97 → 117",
-  "ADSR Sounds Товар phone: oldPrice false → true"
+  "Solid Sound Товар phone: buyH 54 → 44",
+  "Cymatics Главная pc: slides 47 → 3",
+  "Cymatics Главная pc: popup true → false",
+  "Cymatics Главная phone: slides 47 → 3",
+  "Black Octopus Каталог pc: oldPrice false → true",
+  "ADSR Sounds Товар pc: pricePx 20 → 16",
+  "ADSR Sounds Товар phone: pricePx 22 → 16"
  ]
 }
