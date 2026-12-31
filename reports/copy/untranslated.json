@@ -1,6 +1,27 @@
 {
  "de": [
   {
+   "text": "Studio Tools: BPM, keys, LUFS",
+   "pages": [
+    "/refund_returns/",
+    "/services-prices/",
+    "/all-products/",
+    "/product/pitch/",
+    "/free/",
+    "/sell/",
+    "/faq/",
+    "/studio-calculator/?s=mixing",
+    "/cart/",
+    "/my-account/",
+    "/terms/",
+    "/license/",
+    "/creator-terms/"
+   ],
+   "where": [
+    "скрыт"
+   ]
+  },
+  {
    "text": "Product page",
    "pages": [
     "/refund_returns/",
@@ -411,6 +432,27 @@
   }
  ],
  "fr": [
+  {
+   "text": "Studio Tools: BPM, keys, LUFS",
+   "pages": [
+    "/refund_returns/",
+    "/services-prices/",
+    "/all-products/",
+    "/product/pitch/",
+    "/free/",
+    "/sell/",
+    "/faq/",
+    "/studio-calculator/?s=mixing",
+    "/cart/",
+    "/my-account/",
+    "/terms/",
+    "/license/",
+    "/creator-terms/"
+   ],
+   "where": [
+    "скрыт"
+   ]
+  },
   {
    "text": "Product page",
    "pages": [
@@ -867,6 +909,27 @@
   }
  ],
  "es": [
+  {
+   "text": "Studio Tools: BPM, keys, LUFS",
+   "pages": [
+    "/refund_returns/",
+    "/services-prices/",
+    "/all-products/",
+    "/product/pitch/",
+    "/free/",
+    "/sell/",
+    "/faq/",
+    "/studio-calculator/?s=mixing",
+    "/cart/",
+    "/my-account/",
+    "/terms/",
+    "/license/",
+    "/creator-terms/"
+   ],
+   "where": [
+    "скрыт"
+   ]
+  },
   {
    "text": "Product page",
    "pages": [

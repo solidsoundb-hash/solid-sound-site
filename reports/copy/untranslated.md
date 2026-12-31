@@ -1,53 +1,54 @@
-# Непереведённые строки — 2026-12-30 20:31 UTC
+# Непереведённые строки — 2026-12-31 20:46 UTC
 
 Робот «Копирайтера» (только чтение): 3 яз. × 13 стр., 4 мин. Строка считается английской, если (1) в ней ≥ 3 слов и английские служебные слова (the, your, you, for…) явно перевешивают слова языка страницы, или (2) она слово в слово как на /en/ и в ней есть обычное слово со строчной буквы или номер раздела. Шум убирается через `reports/copy/memory.json` → `noise`.
 
 | Язык | Страница | Код | Куда пришли | Англ. строк |
 |---|---|---|---|---|
-| de | /de/refund_returns/ | 200 | — | 3 |
-| de | /de/services-prices/ | 200 | — | 11 |
-| de | /de/all-products/ | 200 | — | 17 |
-| de | /de/product/pitch/ | 200 | — | 2 |
-| de | /de/free/ | 200 | — | 2 |
-| de | /de/sell/ | 200 | — | 4 |
-| de | /de/faq/ | 200 | — | 7 |
-| de | /de/studio-calculator/?s=mixing | 200 | — | 6 |
-| de | /de/cart/ | 200 | — | 2 |
-| de | /de/my-account/ | 200 | — | 2 |
-| de | /de/terms/ | 200 | — | 2 |
-| de | /de/license/ | 200 | — | 23 |
-| de | /de/creator-terms/ | 200 | — | 2 |
-| fr | /fr/refund_returns/ | 200 | — | 3 |
-| fr | /fr/services-prices/ | 200 | — | 21 |
-| fr | /fr/all-products/ | 200 | — | 18 |
-| fr | /fr/product/pitch/ | 200 | — | 2 |
-| fr | /fr/free/ | 200 | — | 2 |
-| fr | /fr/sell/ | 200 | — | 3 |
-| fr | /fr/faq/ | 200 | — | 7 |
-| fr | /fr/studio-calculator/?s=mixing | 200 | — | 6 |
-| fr | /fr/cart/ | 200 | — | 2 |
-| fr | /fr/my-account/ | 200 | — | 2 |
-| fr | /fr/terms/ | 200 | — | 2 |
-| fr | /fr/license/ | 200 | — | 23 |
-| fr | /fr/creator-terms/ | 200 | — | 2 |
-| es | /es/refund_returns/ | 200 | — | 3 |
-| es | /es/services-prices/ | 200 | — | 21 |
-| es | /es/all-products/ | 200 | — | 17 |
-| es | /es/product/pitch/ | 200 | — | 2 |
-| es | /es/free/ | 200 | — | 2 |
-| es | /es/sell/ | 200 | — | 3 |
-| es | /es/faq/ | 200 | — | 7 |
-| es | /es/studio-calculator/?s=mixing | 200 | — | 6 |
-| es | /es/cart/ | 200 | — | 2 |
-| es | /es/my-account/ | 200 | — | 2 |
-| es | /es/terms/ | 200 | — | 2 |
-| es | /es/license/ | 200 | — | 22 |
-| es | /es/creator-terms/ | 200 | — | 2 |
+| de | /de/refund_returns/ | 200 | — | 5 |
+| de | /de/services-prices/ | 200 | — | 13 |
+| de | /de/all-products/ | 200 | — | 19 |
+| de | /de/product/pitch/ | 200 | — | 4 |
+| de | /de/free/ | 200 | — | 4 |
+| de | /de/sell/ | 200 | — | 6 |
+| de | /de/faq/ | 200 | — | 9 |
+| de | /de/studio-calculator/?s=mixing | 200 | — | 8 |
+| de | /de/cart/ | 200 | — | 4 |
+| de | /de/my-account/ | 200 | — | 4 |
+| de | /de/terms/ | 200 | — | 4 |
+| de | /de/license/ | 200 | — | 25 |
+| de | /de/creator-terms/ | 200 | — | 4 |
+| fr | /fr/refund_returns/ | 200 | — | 5 |
+| fr | /fr/services-prices/ | 200 | — | 23 |
+| fr | /fr/all-products/ | 200 | — | 20 |
+| fr | /fr/product/pitch/ | 200 | — | 4 |
+| fr | /fr/free/ | 200 | — | 4 |
+| fr | /fr/sell/ | 200 | — | 5 |
+| fr | /fr/faq/ | 200 | — | 9 |
+| fr | /fr/studio-calculator/?s=mixing | 200 | — | 8 |
+| fr | /fr/cart/ | 200 | — | 4 |
+| fr | /fr/my-account/ | 200 | — | 4 |
+| fr | /fr/terms/ | 200 | — | 4 |
+| fr | /fr/license/ | 200 | — | 25 |
+| fr | /fr/creator-terms/ | 200 | — | 4 |
+| es | /es/refund_returns/ | 200 | — | 5 |
+| es | /es/services-prices/ | 200 | — | 23 |
+| es | /es/all-products/ | 200 | — | 19 |
+| es | /es/product/pitch/ | 200 | — | 4 |
+| es | /es/free/ | 200 | — | 4 |
+| es | /es/sell/ | 200 | — | 5 |
+| es | /es/faq/ | 200 | — | 9 |
+| es | /es/studio-calculator/?s=mixing | 200 | — | 8 |
+| es | /es/cart/ | 200 | — | 4 |
+| es | /es/my-account/ | 200 | — | 4 |
+| es | /es/terms/ | 200 | — | 4 |
+| es | /es/license/ | 200 | — | 24 |
+| es | /es/creator-terms/ | 200 | — | 4 |
 
-## DE — 50 уникальных строк
+## DE — 51 уникальных строк
 
 | Строка | Где | Страницы |
 |---|---|---|
+| Studio Tools: BPM, keys, LUFS | скрыт | /refund_returns/ /services-prices/ /all-products/ /product/pitch/ /free/ /sell/ /faq/ /studio-calculator/?s=mixing /cart/ /my-account/ /terms/ /license/ /creator-terms/ |
 | Product page | aria-label, title | /refund_returns/ /services-prices/ /all-products/ /product/pitch/ /free/ /sell/ /faq/ /studio-calculator/?s=mixing /cart/ /my-account/ /terms/ /license/ /creator-terms/ |
 | Refund rules for Solid Sound digital downloads: Ableton templates, Serum presets and royalty-free music. When and how you can request a refund. | description | /refund_returns/ |
 | Space Echo — client track | текст | /services-prices/ |
@@ -99,10 +100,11 @@
 | The license is for the person or company who bought the track. If you make a video for a client, you may deliver the finished video with the music to the client. The client may use and publish that video, but may not use the track separately. | текст | /license/ |
 | All other terms of this License Agreement (sections 1, 5–8 below) also apply to finished tracks. | текст | /license/ |
 
-## FR — 55 уникальных строк
+## FR — 56 уникальных строк
 
 | Строка | Где | Страницы |
 |---|---|---|
+| Studio Tools: BPM, keys, LUFS | скрыт | /refund_returns/ /services-prices/ /all-products/ /product/pitch/ /free/ /sell/ /faq/ /studio-calculator/?s=mixing /cart/ /my-account/ /terms/ /license/ /creator-terms/ |
 | Product page | aria-label, title | /refund_returns/ /services-prices/ /all-products/ /product/pitch/ /free/ /sell/ /faq/ /studio-calculator/?s=mixing /cart/ /my-account/ /terms/ /license/ /creator-terms/ |
 | Refund rules for Solid Sound digital downloads: Ableton templates, Serum presets and royalty-free music. When and how you can request a refund. | description | /refund_returns/ |
 | Space Echo — client track | текст | /services-prices/ |
@@ -159,10 +161,11 @@
 | The license is for the person or company who bought the track. If you make a video for a client, you may deliver the finished video with the music to the client. The client may use and publish that video, but may not use the track separately. | текст | /license/ |
 | All other terms of this License Agreement (sections 1, 5–8 below) also apply to finished tracks. | текст | /license/ |
 
-## ES — 54 уникальных строк
+## ES — 55 уникальных строк
 
 | Строка | Где | Страницы |
 |---|---|---|
+| Studio Tools: BPM, keys, LUFS | скрыт | /refund_returns/ /services-prices/ /all-products/ /product/pitch/ /free/ /sell/ /faq/ /studio-calculator/?s=mixing /cart/ /my-account/ /terms/ /license/ /creator-terms/ |
 | Product page | aria-label, title | /refund_returns/ /services-prices/ /all-products/ /product/pitch/ /free/ /sell/ /faq/ /studio-calculator/?s=mixing /cart/ /my-account/ /terms/ /license/ /creator-terms/ |
 | Refund rules for Solid Sound digital downloads: Plantillas Ableton, Serum presets and royalty-free music. When and how you can request a refund. | description | /refund_returns/ |
 | Space Echo — client track | текст | /services-prices/ |
