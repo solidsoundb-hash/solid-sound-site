@@ -1,12 +1,13 @@
 # Статьи: метастатический рак толстой кишки
 
-Обновлено 2026-12-31. В базе 3984 статей с 2023 года, новых за 7 дней: 18, из них сильных: 3.
+Обновлено 2026-12-31. В базе 3986 статей с 2023 года, новых за 7 дней: 20, из них сильных: 4.
 
 Сортировка автоматическая, по типу публикации и цитатам. Это не медицинский совет: выводы проверяет врач.
 
 ## Новое, сильные доказательства
 
 - **рекомендации** · 2026-12-04 · [Evolving Management of Early-Stage dMMR/MSI-H Colon Cancer: Canadian Consensus Recommendations.](https://europepmc.org/article/MED/43234729) — Clinical colorectal cancer, цитат: 0
+- **метаанализ** · 2026-12-28 · [Chemotherapy and antibody-based first-line regimens in older patients with metastatic colorectal cancer: a Bayesian network meta-analysis of randomised trials in older or unfit patients and age-defined subgroups.](https://europepmc.org/article/MED/43258298) — Surgical oncology, цитат: 0
 - **метаанализ** · 2026-12-16 · [Baseline neutrophil-to-lymphocyte ratio and chemotherapy-induced neutropenia as prognostic factors in trifluridine/tipiracil-treated metastatic colorectal cancer: a systematic review and meta-analysis.](https://europepmc.org/article/MED/43249146) — ESMO gastrointestinal oncology, цитат: 0
   > Low baseline NLR is associated with improved OS during FTD/TPI monotherapy, supporting its prognostic value in this treatment setting. CIN may provide additional on-treatment prognostic information, but potential immortal time bias currently limits its clinical interpretation.
 - **метаанализ** · 2026-12-11 · [Efficacy and safety of acupuncture for the prevention and treatment of chemotherapy-induced peripheral neuropathy in colorectal cancer: a systematic review and meta-analysis.](https://europepmc.org/article/MED/43246748) — Frontiers in oncology, цитат: 0
@@ -33,7 +34,7 @@
 - **рекомендации** · 2024-02-20 · [Non-metastatic colon cancer: French Intergroup Clinical Practice Guidelines for diagnosis, treatments, and follow-up (TNCD, SNFGE, FFCD, GERCOR, UNICANCER, SFCD, SFED, SFRO, ACHBT, SFP, AFEF, and SFR).](https://europepmc.org/article/MED/38383162) — Digestive and liver disease : official journal of the Italian Society of Gastroenterology and the Italian Association for the Study of the Liver, цитат: 17
   > French guidelines for non-metastatic CC management help to offer the best personalized therapeutic strategy in daily clinical practice. Each individual case must be discussed within a multidisciplinary tumor board and then the treatment option decided with the patient.
 
-## Первая линия и поддерживающая терапия — 544
+## Первая линия и поддерживающая терапия — 545
 
 - **рекомендации** · 2024-04-01 · [(Chinese expert consensus on maintenance treatment with anti-EGFR monoclonal antibody for RAS wild-type metastatic colorectal cancer (2024 edition)).](https://europepmc.org/article/MED/38644236) — Zhonghua wei chang wai ke za zhi = Chinese journal of gastrointestinal surgery, цитат: 1
 - **фаза 3** · 2023-04-01 · [Panitumumab vs Bevacizumab Added to Standard First-line Chemotherapy and Overall Survival Among Patients With RAS Wild-type, Left-Sided Metastatic Colorectal Cancer: A Randomized Clinical Trial.](https://europepmc.org/article/MED/37071094) — JAMA, цитат: 266
@@ -242,7 +243,7 @@
   > PTR plus chemotherapy may be associated with improved survival in asymptomatic CRC patients with unresectable metastases. However, PTR did not provide a significant survival benefit in the subgroup of RCTs. Additionally, PTR did not result in a significantly increased risk of chemotherapy-related t…
 - **метаанализ** · 2025-05-18 · [Impact of laparoscopic and open surgery on stoma formation and postoperative outcomes in elderly patients with obstructive colorectal cancer following self-expandable metallic stent placement: a systematic review and meta-analysis.](https://europepmc.org/article/MED/40383840) — Updates in surgery, цитат: 4
 
-## Вторая линия и дальше — 509
+## Вторая линия и дальше — 510
 
 - **рекомендации** · 2024-02-27 · [Delphi consensus for the third-line treatment of metastatic colorectal cancer.](https://europepmc.org/article/MED/38411748) — Clinical & translational oncology : official publication of the Federation of Spanish Oncology Societies and of the National Cancer Institute of Mexico, цитат: 2
   > The experts agreed with most of the proposed items on 3L treatment of mCRC, prioritizing therapeutic options that increase survival and preserve QoL, while facilitating the possibility that patients can continue to be treated later.
