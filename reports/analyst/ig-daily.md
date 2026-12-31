@@ -1,9 +1,12 @@
-# Instagram: сильные ролики блогеров и 3 темы для нас — 2026-12-30 (run)
+# Instagram: сильные ролики блогеров и 3 темы для нас — 2026-12-31 (run)
 
 Каждое утро. «Сила» = (лайки + 3 × комментарии) ролика, делённые на медиану последних 25 постов того же блогера; берём ролики за 3 дня с силой ≥ 2. Просмотры чужих роликов Instagram по API не отдаёт — только лайки и комментарии.
 
 ## 3 темы для нас (формат эталона «Why labels ignore your demo — 3 mistakes»)
 
+1. **Signed artists all did this before the label said yes — 3 habits** — Release on their own first · Send 1 track, not 10 · Follow up once, after 2 weeks. Конец: FOLLOW • LIKE • SAVE. _Почему:_ тема «Лейбл и демо» — 1 сигн. (вопросы артистов + подписи сильных роликов).
+2. **Why your release got 200 streams — 3 mistakes** — No pre-save, no plan · Released on a random Tuesday · Pitched to playlists after release day. Конец: FOLLOW • LIKE • SAVE. _Почему:_ запас по умолчанию.
+3. **Why your music reels get 300 views — 3 mistakes** — Logo or text intro, no sound in 1 s · Static cover, nothing moves · No reason to watch twice. Конец: FOLLOW • LIKE • SAVE. _Почему:_ запас по умолчанию.
 
 ## Сырые отчёты роликов
 
