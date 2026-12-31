@@ -1,28 +1,28 @@
 {
  "now": {
-  "at": "2026-12-24 01:51 UTC",
+  "at": "2026-12-31 01:56 UTC",
   "open": 45,
   "once": 26,
   "printKB": 0.6,
-  "unusedKB": 15808,
+  "unusedKB": 16004,
   "pages": 9,
-  "deadPhp": 3,
+  "deadPhp": 4,
   "deadJs": 0,
-  "css": 41,
-  "buildKB": 4814
+  "css": 42,
+  "buildKB": 5403
  },
  "top": [
   {
    "kind": "JS не используется",
-   "gain": "−834.8 КБ на страницу (1 стр., a31)",
-   "score": 1252.1999999999998,
+   "gain": "−840.8 КБ на страницу (1 стр., a31)",
+   "score": 1261.1999999999998,
    "where": "js.stripe.com/v3/",
    "todo": "грузить только на страницах, где нужен, или по действию (клик/прокрутка), остальное — defer"
   },
   {
    "kind": "JS не используется",
-   "gain": "−277.5 КБ на страницу (9 стр., a31)",
-   "score": 1248.75,
+   "gain": "−278 КБ на страницу (9 стр., a31)",
+   "score": 1251,
    "where": "www.googletagmanager.com/gtag/js",
    "todo": "грузить только на страницах, где нужен, или по действию (клик/прокрутка), остальное — defer"
   },
@@ -76,24 +76,17 @@
    "todo": "грузить только на страницах, где нужен, или по действию (клик/прокрутка), остальное — defer"
   },
   {
-   "kind": "JS не используется",
-   "gain": "−112.5 КБ на страницу (2 стр., a31)",
-   "score": 238.64853865045978,
-   "where": "/wp-includes/js/dist/vendor/react-dom.min.js",
-   "todo": "грузить только на страницах, где нужен, или по действию (клик/прокрутка), остальное — defer"
-  },
-  {
    "kind": "CSS не используется",
-   "gain": "−224.9 КБ на страницу (1 стр., a31)",
-   "score": 224.9,
-   "where": "/…/plugins/wpforo/themes/classic/A.style.css,qver=3.2.2.pagespeed.cf.00mfSSQSrk.css → плагин wpforo (чужой код — только отключать/откладывать)",
+   "gain": "−249.7 КБ на страницу (1 стр., a31)",
+   "score": 249.7,
+   "where": "/…/plugins/wpforo/themes/classic/style.css → плагин wpforo (чужой код — только отключать/откладывать)",
    "todo": "разделить: общий минимум + стили страницы; неиспользуемые правила убрать"
   },
   {
    "kind": "JS не используется",
-   "gain": "−65 КБ на страницу (3 стр., a31)",
-   "score": 168.87495373796554,
-   "where": "/…/plugins/wc-frontend-manager/assets/js/min/wcfm-script-core.js → плагин wc-frontend-manager (чужой код — только отключать/откладывать)",
+   "gain": "−112.5 КБ на страницу (2 стр., a31)",
+   "score": 238.64853865045978,
+   "where": "/wp-includes/js/dist/vendor/react-dom.min.js",
    "todo": "грузить только на страницах, где нужен, или по действию (клик/прокрутка), остальное — defer"
   },
   {
@@ -118,23 +111,30 @@
    "todo": "грузить только на страницах, где нужен, или по действию (клик/прокрутка), остальное — defer"
   },
   {
+   "kind": "CSS не используется",
+   "gain": "−39.6 КБ на страницу (6 стр., a31)",
+   "score": 96.99979381421385,
+   "where": "/…/plugins/solid-sound-custom/build/assets/theme-player-css.77b486c037.css.pagespeed.ce.ZPD1GxYE_y.css → plugin/solid-sound-custom/build/assets/theme-player-css.*.css (исходник: tools/build.mjs → 'theme-player-css')",
+   "todo": "разделить: общий минимум + стили страницы; неиспользуемые правила убрать"
+  },
+  {
    "kind": "Шрифты",
-   "gain": "742 КБ, 13 файлов",
-   "score": 74.2,
+   "gain": "772 КБ, 14 файлов",
+   "score": 77.2,
    "where": "/…/themes/Impreza/fonts/fa-regular-400.woff2, /…/themes/Impreza/fonts/fa-solid-900.woff2, /…/plugins/wpforo/assets/css/font-awesome/webfonts/fa-brands-400.woff2, /…/themes/Impreza/fonts/fa-brands-400.woff2",
    "todo": "оставить 2 начертания, woff2, font-display:swap, subset латиницы"
   },
   {
    "kind": "Тяжёлая картинка",
-   "gain": "405 КБ",
-   "score": 50.625,
-   "where": "/…/uploads/x64d92b5c939ce.png.pagespeed.ic.LNls-UyLeC.png (/product/techno-christmas-synthwave/, a31)",
+   "gain": "452 КБ",
+   "score": 56.5,
+   "where": "/…/uploads/64d92b5c939ce.png (/product/techno-christmas-synthwave/, a31)",
    "todo": "уменьшить до ~0px, WebP/AVIF"
   },
   {
    "kind": "Блокирует отрисовку",
-   "gain": "12 стр.",
-   "score": 27.712812921102035,
+   "gain": "11 стр.",
+   "score": 26.5329983228432,
    "where": "fonts.googleapis.com/css2",
    "todo": "критичное — в <head>, остальное — media=\"print\" onload / по требованию"
   },
@@ -146,11 +146,11 @@
    "todo": "критичное — в <head>, остальное — media=\"print\" onload / по требованию"
   },
   {
-   "kind": "Тяжёлая картинка",
-   "gain": "173 КБ, файл 108px при показе 108px",
-   "score": 21.625,
-   "where": "/…/uploads/x619e28af-c8e8-4029-a58d-54ac6f895007-600x600.png.pagespeed.ic.LMmsGBSIj3.png (/en/all-products/, a31)",
-   "todo": "WebP/AVIF"
+   "kind": "Мёртвые модули",
+   "gain": "6 файлов",
+   "score": 24,
+   "where": "см. раздел «Код» ниже",
+   "todo": "удалить из src и сборки"
   }
  ]
 }
