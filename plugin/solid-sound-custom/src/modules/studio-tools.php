@@ -163,20 +163,20 @@ function ss_tools_body( $k ) {
 	switch ( $k ) {
 		case 'bpm-delay-calculator':
 			return '<div class="row"><button type="button" class="btn tap" id="st-tap">Tap here to the beat</button><label class="f" style="flex:0 1 140px">BPM<input type="number" id="st-bpm" min="20" max="300" step="0.1" value="128" inputmode="decimal"></label><button type="button" class="btn gh" id="st-rst" style="flex:0 0 auto">Reset</button></div>'
-				. '<p class="hint" id="st-taps">Tap 4+ times, or type the tempo. Space bar works too.</p><div class="tw"><table><thead><tr><th>Note</th><th>Straight</th><th>Dotted</th><th>Triplet</th><th>Hz</th></tr></thead><tbody id="st-ms"></tbody></table></div>'
+				. '<p class="hint" id="st-taps">Tap 4+ times, or type the tempo. Space bar works too.</p><svg class="ch" id="st-grid" viewBox="0 0 640 232" role="img" aria-label="Note lengths across one bar"></svg><div class="tw"><table><thead><tr><th>Note</th><th>Straight</th><th>Dotted</th><th>Triplet</th><th>Hz</th></tr></thead><tbody id="st-ms"></tbody></table></div>'
 				. '<p class="hint">Reverb: pre-delay ≈ <b id="st-pre"></b> (1/64), decay to fit the groove ≈ <b id="st-dec"></b> (1/2 note). One bar ≈ <b id="st-bar"></b>.</p>';
 		case 'camelot-wheel':
 			return '<div class="wheel"><svg class="cw" id="st-cw" viewBox="0 0 320 320" role="img" aria-label="Camelot wheel"></svg><div><div class="row"><label class="f">Your key<select id="st-key"></select></label></div><div class="mt" id="st-mt"></div><p class="hint">Same number = same key or its relative (A = minor, B = major). ±1 on the wheel mixes smoothly; +2 (or +7 semitones on the inner ring) gives an energy lift — use it for a peak moment, not every mix.</p></div></div>';
 		case 'lufs-targets':
 			return '<div class="row"><label class="f" style="flex:0 1 220px">Your master, integrated LUFS<input type="number" id="st-lufs" step="0.1" value="-8" inputmode="decimal"></label><label class="f" style="flex:0 1 220px">True peak, dBTP<input type="number" id="st-tp" step="0.1" value="-0.3" inputmode="decimal"></label></div>'
-				. '<div class="tw"><table><thead><tr><th>Where</th><th>Plays at</th><th>Peak limit</th><th>Your track</th></tr></thead><tbody id="st-lt"></tbody></table></div><p class="hint">Reference values commonly used by platforms (normalisation on by default); they can change. Clubs and DJ stores do not normalise — loudness there is your choice, punch matters more than numbers.</p>';
+				. '<svg class="ch" id="st-lm" viewBox="0 0 640 150" role="img" aria-label="Loudness meter with platform targets"></svg><div class="tw"><table><thead><tr><th>Where</th><th>Plays at</th><th>Peak limit</th><th>Your track</th></tr></thead><tbody id="st-lt"></tbody></table></div><p class="hint">Reference values commonly used by platforms (normalisation on by default); they can change. Clubs and DJ stores do not normalise — loudness there is your choice, punch matters more than numbers.</p>';
 		case 'eq-frequency-chart':
 			return '<div class="chips" id="st-eqc"></div><div class="eqb" id="st-eqb"></div><ul class="tips" id="st-eqt"></ul>';
 		case 'audio-file-size-calculator':
 			return '<div class="row"><label class="f">Format<select id="st-fmt"><option value="pcm">WAV / AIFF</option><option value="mp3">MP3 / AAC</option></select></label><label class="f st-pcm">Bit depth<select id="st-bd"><option>16</option><option selected>24</option><option value="32">32 float</option></select></label>'
 				. '<label class="f st-pcm">Sample rate<select id="st-sr"><option value="44100">44.1 kHz</option><option value="48000" selected>48 kHz</option><option value="88200">88.2 kHz</option><option value="96000">96 kHz</option></select></label><label class="f st-mp3" hidden>Bitrate<select id="st-br"><option>128</option><option>192</option><option>256</option><option selected>320</option></select></label>'
 				. '<label class="f">Channels<select id="st-ch"><option value="2">Stereo</option><option value="1">Mono</option></select></label></div><div class="row"><label class="f">Minutes<input type="number" id="st-min" min="0" value="6" inputmode="numeric"></label><label class="f">Seconds<input type="number" id="st-sec" min="0" max="59" value="30" inputmode="numeric"></label><label class="f">Tracks / stems<input type="number" id="st-n" min="1" value="1" inputmode="numeric"></label></div>'
-				. '<div class="num" id="st-size">—</div><p class="hint" id="st-size2"></p>';
+				. '<div class="num" id="st-size">—</div><svg class="ch" id="st-fs" viewBox="0 0 640 214" role="img" aria-label="Size by format" style="margin-top:10px"></svg><p class="hint" id="st-size2"></p>';
 	}
 	$h = ss_tools_a_body( $k ); return '' !== $h ? $h : ss_tools_b_body( $k );
 }
@@ -186,7 +186,10 @@ function ss_tools_js() {
 		'bpm-delay-calculator' => <<<'JS'
 (function(){var b=$('st-bpm');if(!b)return;var T=[],N=[['1/1',4],['1/2',2],['1/4',1],['1/8',.5],['1/16',.25],['1/32',.125]];
 function ms(x){return x>=1000?(x/1000).toFixed(2)+' s':(Math.round(x*100)/100)+' ms'}
-function draw(){var v=parseFloat(b.value);if(!(v>0))return;var q=60000/v,h='';N.forEach(function(n){var t=q*n[1];h+='<tr><td><b>'+n[0]+'</b></td><td>'+ms(t)+'</td><td>'+ms(t*1.5)+'</td><td>'+ms(t*2/3)+'</td><td>'+(1000/t).toFixed(2)+'</td></tr>'});$('st-ms').innerHTML=h;$('st-pre').textContent=ms(q/16);$('st-dec').textContent=ms(q*2);$('st-bar').textContent=ms(q*4)}
+function draw(){var v=parseFloat(b.value);if(!(v>0))return;var q=60000/v,h='';N.forEach(function(n){var t=q*n[1];h+='<tr><td><b>'+n[0]+'</b></td><td>'+ms(t)+'</td><td>'+ms(t*1.5)+'</td><td>'+ms(t*2/3)+'</td><td>'+(1000/t).toFixed(2)+'</td></tr>'});$('st-ms').innerHTML=h;$('st-pre').textContent=ms(q/16);$('st-dec').textContent=ms(q*2);$('st-bar').textContent=ms(q*4);
+var R=[['1/4',1],['1/8',.5],['1/8.',.75],['1/8T',1/3],['1/16',.25]],X0=200,BW=430,h='';for(var i=0;i<=4;i++)h+='<line x1="'+(X0+i*BW/4)+'" x2="'+(X0+i*BW/4)+'" y1="4" y2="'+(12+R.length*36)+'" stroke="rgba(255,255,255,'+(i%4?'.14':'.35')+')"/>';
+R.forEach(function(r,j){var y=10+j*36,w=BW/4*r[1],k=0;for(var x=0;x+w<=BW+.5;x+=w,k++)h+='<rect x="'+(X0+x+1)+'" y="'+y+'" width="'+Math.max(w-2,1)+'" height="28" rx="4" fill="'+(k%2?'#FCD34D':'#F59E0B')+'"/>';h+='<text x="'+(X0-10)+'" y="'+(y+21)+'" text-anchor="end" class="tl" style="fill:#fff">'+r[0]+' '+Math.round(q*r[1])+' ms</text>'});
+$('st-grid').innerHTML=h+'<text x="'+X0+'" y="'+(36+R.length*36)+'" class="tl">one bar · . dotted · T triplet</text>'}
 function tap(){var n=performance.now();if(T.length&&n-T[T.length-1]>2500)T=[];T.push(n);if(T.length>12)T.shift();var t=$('st-tap');t.classList.add('hit');setTimeout(function(){t.classList.remove('hit')},90);
  if(T.length>1){var bpm=60000/((T[T.length-1]-T[0])/(T.length-1));b.value=bpm.toFixed(1);draw()}$('st-taps').textContent=T.length<4?'Keep tapping… ('+T.length+')':'Based on '+T.length+' taps'}
 $('st-tap').addEventListener('pointerdown',function(e){e.preventDefault();tap()});document.addEventListener('keydown',function(e){if(e.code==='Space'&&!/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName)){var r=$('bpm-delay-calculator').getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){e.preventDefault();tap()}}});
@@ -209,7 +212,12 @@ JS
 		'lufs-targets' => <<<'JS'
 (function(){var i=$('st-lufs');if(!i)return;var P=[['Spotify',-14,-1],['Apple Music',-16,-1],['YouTube',-14,-1],['Tidal',-14,-1],['Amazon Music',-14,-2],['Deezer',-15,-1],['SoundCloud',null,-1,'no normalisation'],['Beatport / DJ stores',null,-0.3,'no normalisation'],['Club system',null,-0.3,'−9 to −6 LUFS typical']];
 function draw(){var v=parseFloat(i.value),tp=parseFloat($('st-tp').value);$('st-lt').innerHTML=P.map(function(p){var c='';if(p[1]===null)c=p[3];else if(!isNaN(v)){var d=p[1]-v;c=Math.abs(d)<.3?'≈ as is':(d<0?'turned down '+(-d).toFixed(1)+' dB':'turned up '+d.toFixed(1)+' dB')}
- var pk=(!isNaN(tp)&&tp>p[2])?' <span style="color:#FCA5A5">peaks over</span>':'';return'<tr><td><b>'+p[0]+'</b></td><td>'+(p[1]===null?'—':p[1]+' LUFS')+'</td><td>'+p[2]+' dBTP</td><td>'+c+pk+'</td></tr>'}).join('')}
+ var pk=(!isNaN(tp)&&tp>p[2])?' <span style="color:#FCA5A5">peaks over</span>':'';return'<tr><td><b>'+p[0]+'</b></td><td>'+(p[1]===null?'—':p[1]+' LUFS')+'</td><td>'+p[2]+' dBTP</td><td>'+c+pk+'</td></tr>'}).join('');
+var lo=-24,hi=-4,X=function(x){return 30+(Math.min(hi,Math.max(lo,x))-lo)/(hi-lo)*580},h='<defs><linearGradient id="lmg"><stop offset="0" stop-color="#60A5FA"/><stop offset=".45" stop-color="#4ADE80"/><stop offset=".75" stop-color="#FCD34D"/><stop offset="1" stop-color="#F87171"/></linearGradient></defs><rect x="30" y="66" width="580" height="24" rx="12" fill="url(#lmg)" opacity=".85"/>';
+[-24,-20,-16,-12,-8,-4].forEach(function(t){h+='<text x="'+X(t)+'" y="114" text-anchor="middle" class="tl">'+t+'</text>'});
+[[-16,'Apple',50,'end'],[-15,'Deezer',26,'middle'],[-14,'Spotify/YT',50,'start']].forEach(function(m){h+='<line x1="'+X(m[0])+'" x2="'+X(m[0])+'" y1="'+(m[1]===-15?32:56)+'" y2="90" stroke="#fff" stroke-width="2"/><text x="'+(X(m[0])+(m[3]==='end'?-4:m[3]==='start'?4:0))+'" y="'+m[2]+'" text-anchor="'+m[3]+'" class="tl" style="fill:#fff">'+m[1]+'</text>'});
+h+='<rect x="'+X(-9)+'" y="62" width="'+(X(-6)-X(-9))+'" height="32" rx="6" fill="none" stroke="#fff" stroke-dasharray="4 3"/><text x="'+X(-7.5)+'" y="26" text-anchor="middle" class="tl" style="fill:#fff">clubs</text>';
+if(!isNaN(v)){var xv=X(v);h+='<line x1="'+xv+'" x2="'+xv+'" y1="58" y2="98" stroke="#0B1220" stroke-width="7"/><line x1="'+xv+'" x2="'+xv+'" y1="58" y2="98" stroke="#F59E0B" stroke-width="4"/><text x="'+Math.min(560,Math.max(70,xv))+'" y="142" text-anchor="middle" class="tl" style="fill:#F59E0B;font-weight:700">your master '+v+'</text>'}$('st-lm').innerHTML=h}
 i.addEventListener('input',draw);$('st-tp').addEventListener('input',draw);draw()})();
 JS
 		,
@@ -242,7 +250,9 @@ JS
 (function(){var f=$('st-fmt');if(!f)return;function draw(){var mp=f.value==='mp3';[].forEach.call(document.querySelectorAll('.st-pcm'),function(x){x.hidden=mp});[].forEach.call(document.querySelectorAll('.st-mp3'),function(x){x.hidden=!mp});
  var s=(+$('st-min').value||0)*60+(+$('st-sec').value||0),n=Math.max(1,+$('st-n').value||1),ch=+$('st-ch').value,bytes;
  if(mp)bytes=(+$('st-br').value)*1000/8*s;else bytes=(+$('st-sr').value)*(+$('st-bd').value/8)*ch*s;bytes*=n;
- var mb=bytes/1048576;$('st-size').textContent=mb>=1024?(mb/1024).toFixed(2)+' GB':mb.toFixed(1)+' MB';var pm=s?mb/n/(s/60):0;$('st-size2').textContent=s?'≈ '+pm.toFixed(1)+' MB per minute per track'+(n>1?' · '+n+' tracks':''):''}
+ var mb=bytes/1048576;$('st-size').textContent=mb>=1024?(mb/1024).toFixed(2)+' GB':mb.toFixed(1)+' MB';var pm=s?mb/n/(s/60):0;$('st-size2').textContent=s?'≈ '+pm.toFixed(1)+' MB per minute per track'+(n>1?' · '+n+' tracks':''):'';
+var F=[['WAV 16/44.1',44100*4],['WAV 24/48',48000*6],['WAV 24/96',96000*6],['WAV 32f/48',48000*8],['MP3 320',40000],['MP3 128',16000]],cb=mp?(+$('st-br').value)*125:(+$('st-sr').value)*(+$('st-bd').value/8)*2,mb=function(b){return b*s*n/1048576},mx=Math.max(mb(cb),mb(96000*6)),h='';
+F.forEach(function(x,i){var y=8+i*34,v=mb(x[1]),w=mx?v/mx*280:0,me=Math.abs(x[1]-cb)<1&&ch===2;h+='<text x="150" y="'+(y+21)+'" text-anchor="end" class="tl" style="fill:'+(me?'#F59E0B':'#CBD5E1')+'">'+x[0]+'</text><rect x="160" y="'+y+'" width="'+Math.max(w,2)+'" height="26" rx="5" fill="'+(me?'#F59E0B':'#334155')+'"/><text x="'+(168+w)+'" y="'+(y+21)+'" class="tl" style="fill:#fff">'+(v>=1024?(v/1024).toFixed(2)+' GB':v.toFixed(1)+' MB')+'</text>'});$('st-fs').innerHTML=s?h:''}
 ['st-fmt','st-bd','st-sr','st-br','st-ch','st-min','st-sec','st-n'].forEach(function(i){$(i).addEventListener('input',draw);$(i).addEventListener('change',draw)});draw()})();
 JS
 		,
