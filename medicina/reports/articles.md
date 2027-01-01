@@ -1,6 +1,6 @@
 # Статьи: метастатический рак толстой кишки
 
-Обновлено 2026-12-31. В базе 3986 статей с 2023 года, новых за 7 дней: 20, из них сильных: 4.
+Обновлено 2027-01-01. В базе 3992 статей с 2024 года, новых за 7 дней: 26, из них сильных: 4.
 
 Сортировка автоматическая, по типу публикации и цитатам. Это не медицинский совет: выводы проверяет врач.
 
@@ -8,6 +8,7 @@
 
 - **рекомендации** · 2026-12-04 · [Evolving Management of Early-Stage dMMR/MSI-H Colon Cancer: Canadian Consensus Recommendations.](https://europepmc.org/article/MED/43234729) — Clinical colorectal cancer, цитат: 0
 - **метаанализ** · 2026-12-28 · [Chemotherapy and antibody-based first-line regimens in older patients with metastatic colorectal cancer: a Bayesian network meta-analysis of randomised trials in older or unfit patients and age-defined subgroups.](https://europepmc.org/article/MED/43258298) — Surgical oncology, цитат: 0
+  > In older or unfit patients with mCRC, adding bevacizumab to a fluoropyrimidine was the only step associated with longer survival, an estimate that rests on three sources and loses precision in restricted analyses. No OS advantage of further intensification was demonstrated; the credible intervals a…
 - **метаанализ** · 2026-12-16 · [Baseline neutrophil-to-lymphocyte ratio and chemotherapy-induced neutropenia as prognostic factors in trifluridine/tipiracil-treated metastatic colorectal cancer: a systematic review and meta-analysis.](https://europepmc.org/article/MED/43249146) — ESMO gastrointestinal oncology, цитат: 0
   > Low baseline NLR is associated with improved OS during FTD/TPI monotherapy, supporting its prognostic value in this treatment setting. CIN may provide additional on-treatment prognostic information, but potential immortal time bias currently limits its clinical interpretation.
 - **метаанализ** · 2026-12-11 · [Efficacy and safety of acupuncture for the prevention and treatment of chemotherapy-induced peripheral neuropathy in colorectal cancer: a systematic review and meta-analysis.](https://europepmc.org/article/MED/43246748) — Frontiers in oncology, цитат: 0
@@ -169,7 +170,7 @@
 - **систематический обзор** · 2023-05-04 · [A systematic review of clinical trials of treatment regimens in HER2-amplified metastatic colorectal cancer.](https://europepmc.org/article/MED/37127555) — Expert review of anticancer therapy, цитат: 4
 - **ранняя фаза** · 2024-11-25 · [HER2-related biomarkers predict clinical outcomes with trastuzumab deruxtecan treatment in patients with HER2-expressing metastatic colorectal cancer: biomarker analyses of DESTINY-CRC01.](https://europepmc.org/article/MED/39587050) — Nature communications, цитат: 42
 
-## Метастазы в печени: операция, абляция, HAI, трансплантация — 666
+## Метастазы в печени: операция, абляция, HAI, трансплантация — 667
 
 - **рекомендации** · 2023-11-13 · [SAGES/AHPBA guidelines for the use of microwave and radiofrequency liver ablation for the surgical treatment of hepatocellular carcinoma or colorectal liver metastases less than 5 cm.](https://europepmc.org/article/MED/37957297) — Surgical endoscopy, цитат: 22
   > Given the weak evidence, these guidelines provide modest guidance regarding liver ablative therapies for HCC and CRLM. Liver ablation is just one component of a multimodal approach and its use is currently limited to a highly selected population. The quality of the existing data is very low and the…
@@ -218,7 +219,7 @@
 - **рекомендации** · 2023-01-10 · [Consensus statement and clinical pathway for the management of colon cancer with peritoneal metastases in the state of Delaware.](https://europepmc.org/article/MED/36682944) — Surgical oncology, цитат: 1
   > The current pathway represents a comprehensive, team effort that should improve the outcome of patients with Colon Cancer with peritoneal metastases in the state of Delaware by having multidisciplinary discussions at the time of diagnosis, selecting the best order of sequence of currently available…
 
-## Сужение кишки: стент, стома, операция — 260
+## Сужение кишки: стент, стома, операция — 261
 
 - **рекомендации** · 2024-11-19 · [Danish guidelines for treating acute colonic obstruction caused by colorectal cancer-a review.](https://europepmc.org/article/MED/39628919) — Frontiers in surgery, цитат: 6
 - **фаза 3** · 2025-09-01 · [Covered versus uncovered endoluminal stenting in the acute management of obstructing colorectal cancer in the palliative setting: randomized clinical trial (CReST2).](https://europepmc.org/article/MED/40966674) — The British journal of surgery, цитат: 2
@@ -243,7 +244,7 @@
   > PTR plus chemotherapy may be associated with improved survival in asymptomatic CRC patients with unresectable metastases. However, PTR did not provide a significant survival benefit in the subgroup of RCTs. Additionally, PTR did not result in a significantly increased risk of chemotherapy-related t…
 - **метаанализ** · 2025-05-18 · [Impact of laparoscopic and open surgery on stoma formation and postoperative outcomes in elderly patients with obstructive colorectal cancer following self-expandable metallic stent placement: a systematic review and meta-analysis.](https://europepmc.org/article/MED/40383840) — Updates in surgery, цитат: 4
 
-## Вторая линия и дальше — 510
+## Вторая линия и дальше — 514
 
 - **рекомендации** · 2024-02-27 · [Delphi consensus for the third-line treatment of metastatic colorectal cancer.](https://europepmc.org/article/MED/38411748) — Clinical & translational oncology : official publication of the Federation of Spanish Oncology Societies and of the National Cancer Institute of Mexico, цитат: 2
   > The experts agreed with most of the proposed items on 3L treatment of mCRC, prioritizing therapeutic options that increase survival and preserve QoL, while facilitating the possibility that patients can continue to be treated later.

@@ -1,6 +1,6 @@
 # Ответы на вопросы по здоровью
 
-Проверено 2026-12-31. Вопросов: 17.
+Проверено 2027-01-01. Вопросов: 17.
 
 Сводку пишет ИИ по аннотациям статей. Вывод без источника или с числом, которого нет в источнике, отбрасывается. Ошибки в смысле всё равно возможны: важное сверять со статьёй и врачом.
 
@@ -9,7 +9,7 @@
 
 ## Опухоль уменьшилась на первой линии химиотерапии при IV стадии: продолжать, перейти на поддерживающую терапию или сделать паузу?
 
-Найдено работ: 72
+Найдено работ: 64
 
 
 Источники:
@@ -27,25 +27,25 @@
 
 ## Метастазы и в печени, и на брюшине: кому помогает операция?
 
-Найдено работ: 20
+Найдено работ: 15
 
 
 Источники:
 
 1. [Primary Tumour Treatment in Stage 4 Colorectal Cancer with Unresectable Liver and Lung Metastases and No Peritoneal Carcinomatosis-Current Trends and Attitudes in the Absence of Clear Guidelines.](https://europepmc.org/article/MED/37240604) — рекомендации, 2023-05-16
 2. [Outcomes of Cytoreductive Surgery and Hyperthermic Intraperitoneal Chemotherapy (CRS/HIPEC) and Liver-Directed Therapy for Synchronous Peritoneal and Liver Metastatic Colorectal Cancer: A Systematic Review with Meta-analysis.](https://europepmc.org/article/MED/40372590) — метаанализ, 2025-05-15
-3. [Synchronous Liver Resection, Cytoreductive Surgery, and Hyperthermic Intraperitoneal Chemotherapy for Colorectal Liver and Peritoneal Metastases: A Systematic Review and Meta-analysis.](https://europepmc.org/article/MED/33742615) — метаанализ, 2021-06-01
-4. [Outcomes of Combined Peritoneal and Local Treatment for Patients with Peritoneal and Limited Liver Metastases of Colorectal Origin: A Systematic Review and Meta-Analysis.](https://europepmc.org/article/MED/34686925) — метаанализ, 2021-10-22
-5. [Operative Techniques, Current Controversies, and Future Directions in the Surgical Management of Liver, Lung, and Peritoneal Metastases in Colorectal Cancer.](https://europepmc.org/article/MED/41409903) — обзор, 2025-11-15
-6. [Correlations Between the Histologic Growth Patterns of Peritoneal and Liver Metastases From Colorectal Cancer.](https://europepmc.org/article/MED/42371324) — наблюдательное или другое, 2026-06-29
-7. [The Extent of Tumor in the Peritoneum and Liver Influences Outcomes After Surgery for Synchronous Liver and Peritoneal Colorectal Metastases: A Cohort Study.](https://europepmc.org/article/MED/39537942) — наблюдательное или другое, 2024-11-14
-8. [Cytoreductive Surgery With Hyperthermic Intraperitoneal Chemotherapy and Liver Resection is a Treatment Option for Patients With Peritoneal and Liver Metastases From Colorectal Cancer.](https://europepmc.org/article/MED/39185557) — наблюдательное или другое, 2024-08-26
-9. [Synchronous liver and peritoneal metastases from colorectal cancer: Is cytoreductive surgery and hyperthermic intraperitoneal chemotherapy combined with liver resection a feasible option?](https://europepmc.org/article/MED/36589624) — обзор, 2022-12-15
-10. [Simultaneous Surgical Approach with Hyperthermic Intraperitoneal Chemotherapy (HIPEC) in Patients with Concurrent Peritoneal and Liver Metastases of Colon Cancer Origin.](https://europepmc.org/article/MED/37298054) — наблюдательное или другое, 2023-06-05
+3. [Operative Techniques, Current Controversies, and Future Directions in the Surgical Management of Liver, Lung, and Peritoneal Metastases in Colorectal Cancer.](https://europepmc.org/article/MED/41409903) — обзор, 2025-11-15
+4. [Correlations Between the Histologic Growth Patterns of Peritoneal and Liver Metastases From Colorectal Cancer.](https://europepmc.org/article/MED/42371324) — наблюдательное или другое, 2026-06-29
+5. [The Extent of Tumor in the Peritoneum and Liver Influences Outcomes After Surgery for Synchronous Liver and Peritoneal Colorectal Metastases: A Cohort Study.](https://europepmc.org/article/MED/39537942) — наблюдательное или другое, 2024-11-14
+6. [Cytoreductive Surgery With Hyperthermic Intraperitoneal Chemotherapy and Liver Resection is a Treatment Option for Patients With Peritoneal and Liver Metastases From Colorectal Cancer.](https://europepmc.org/article/MED/39185557) — наблюдательное или другое, 2024-08-26
+7. [Synchronous liver and peritoneal metastases from colorectal cancer: Is cytoreductive surgery and hyperthermic intraperitoneal chemotherapy combined with liver resection a feasible option?](https://europepmc.org/article/MED/36589624) — обзор, 2022-12-15
+8. [Simultaneous Surgical Approach with Hyperthermic Intraperitoneal Chemotherapy (HIPEC) in Patients with Concurrent Peritoneal and Liver Metastases of Colon Cancer Origin.](https://europepmc.org/article/MED/37298054) — наблюдательное или другое, 2023-06-05
+9. [Outcomes after curatively intended treatment of limited peritoneal metastases and thermal ablation for liver metastases from colorectal cancer.](https://europepmc.org/article/MED/38144219) — наблюдательное или другое, 2023-07-24
+10. [Liver metastases and peritoneal metastases and response to checkpoint inhibitors in metastatic colorectal cancer with microsatellite instability.](https://europepmc.org/article/MED/39321179) — наблюдательное или другое, 2024-12-01
 
 ## Много метастазов в печени: когда химиотерапия делает операцию возможной?
 
-Найдено работ: 76
+Найдено работ: 67
 
 
 Источники:
@@ -63,7 +63,7 @@
 
 ## Какие молекулярные анализы нужны при метастатическом раке толстой кишки и как они меняют лечение?
 
-Найдено работ: 1035
+Найдено работ: 892
 
 
 Источники:
@@ -81,7 +81,7 @@
 
 ## Опухоль сужает кишку: стент, стома или операция и как не пропустить непроходимость?
 
-Найдено работ: 271
+Найдено работ: 236
 
 
 Источники:
@@ -99,25 +99,25 @@
 
 ## Питание, вес и физическая активность во время химиотерапии рака толстой кишки
 
-Найдено работ: 311
+Найдено работ: 286
 
 
 Источники:
 
 1. [Effects of a structured exercise program on motivational outcomes in patients with colon cancer.](https://europepmc.org/article/MED/41609410) — фаза 3, 2026-06-01
 2. [Structured Exercise Program After Adjuvant Chemotherapy for Colon Cancer: A Cost-Utility Analysis of the CHALLENGE Trial.](https://europepmc.org/article/MED/42218651) — фаза 3, 2026-05-31
-3. [Application of Intelligent Digital Monitoring for Colorectal Cancer Nutrition: Systematic Review and Meta-Analysis.](https://europepmc.org/article/MED/43108516) — метаанализ, 2026-11-26
-4. [Structured Exercise after Adjuvant Chemotherapy for Colon Cancer.](https://europepmc.org/article/MED/40450658) — фаза 3, 2025-06-01
-5. [Impact of oral nutritional supplements on chemotherapy tolerance and overall survival in postoperative colorectal cancer patients undergoing chemotherapy.](https://europepmc.org/article/MED/42521230) — рандомизированное, 2026-08-01
-6. [Optimal Exercise Dose for Improving Multidimensional Health Outcomes in Colorectal Cancer Patients: A Systematic Review, Meta-Analysis and Meta-Regression.](https://europepmc.org/article/MED/42969067) — метаанализ, 2026-11-01
-7. [The effect of exercise during adjuvant chemotherapy on outcomes in patients with colorectal cancer: A systematic review.](https://europepmc.org/article/MED/42976593) — систематический обзор, 2026-11-03
-8. [Effectiveness of exercise interventions in patients with colorectal cancer during adjuvant chemotherapy: a systematic review and meta-analysis.](https://europepmc.org/article/MED/41860634) — метаанализ, 2026-03-20
-9. [Examining the feasibility and preliminary effects of resistance exercise training and creatine supplementation in individuals treated for colorectal cancer.](https://europepmc.org/article/MED/42455839) — рандомизированное, 2026-07-15
-10. [Patient-Reported Quality of Life and Fatigue After a Theory-of-Planned-Behavior-Informed Multicomponent Exercise Intervention During Systemic Treatment for Colorectal Cancer: A Secondary Analysis of a Randomized Trial.](https://europepmc.org/article/MED/43028790) — рандомизированное, 2026-11-04
+3. [The Effects of Exercise on Glucose Homeostasis and Circulating Tumor DNA in Colorectal Cancer: A Randomized Trial.](https://europepmc.org/article/MED/43254979) — рандомизированное, 2027-01-01
+4. [Application of Intelligent Digital Monitoring for Colorectal Cancer Nutrition: Systematic Review and Meta-Analysis.](https://europepmc.org/article/MED/43108516) — метаанализ, 2026-11-26
+5. [Structured Exercise after Adjuvant Chemotherapy for Colon Cancer.](https://europepmc.org/article/MED/40450658) — фаза 3, 2025-06-01
+6. [Impact of oral nutritional supplements on chemotherapy tolerance and overall survival in postoperative colorectal cancer patients undergoing chemotherapy.](https://europepmc.org/article/MED/42521230) — рандомизированное, 2026-08-01
+7. [Optimal Exercise Dose for Improving Multidimensional Health Outcomes in Colorectal Cancer Patients: A Systematic Review, Meta-Analysis and Meta-Regression.](https://europepmc.org/article/MED/42969067) — метаанализ, 2026-11-01
+8. [The effect of exercise during adjuvant chemotherapy on outcomes in patients with colorectal cancer: A systematic review.](https://europepmc.org/article/MED/42976593) — систематический обзор, 2026-11-03
+9. [Effectiveness of exercise interventions in patients with colorectal cancer during adjuvant chemotherapy: a systematic review and meta-analysis.](https://europepmc.org/article/MED/41860634) — метаанализ, 2026-03-20
+10. [Examining the feasibility and preliminary effects of resistance exercise training and creatine supplementation in individuals treated for colorectal cancer.](https://europepmc.org/article/MED/42455839) — рандомизированное, 2026-07-15
 
 ## Снижение тромбоцитов на химиотерапии с оксалиплатином: причины и что с этим делают
 
-Найдено работ: 50
+Найдено работ: 45
 
 
 Источники:
@@ -135,7 +135,7 @@
 
 ## Как по РЭА (CEA) судить, действует ли лечение метастатического рака толстой кишки?
 
-Найдено работ: 25
+Найдено работ: 21
 
 
 Источники:
@@ -153,7 +153,7 @@
 
 ## Стома без непроходимости при IV стадии рака толстой кишки: когда она нужна?
 
-Найдено работ: 69
+Найдено работ: 58
 
 
 Источники:
@@ -164,14 +164,14 @@
 4. [Primary tumor resection for asymptomatic colorectal cancer patients with synchronous unresectable metastases: a meta-analysis of randomized controlled trials and case-matched studies.](https://europepmc.org/article/MED/39105876) — метаанализ, 2024-08-06
 5. [Incidence and outcomes of metachronous peritoneal metastasis in the setting of obstructing colon cancer: a systematic review.](https://europepmc.org/article/MED/42335798) — систематический обзор, 2026-06-16
 6. [The role of upfront primary tumor resection in asymptomatic patients with unresectable stage IV colorectal cancer: A systematic review and meta-analysis.](https://europepmc.org/article/MED/36684350) — метаанализ, 2023-01-06
-7. [Role of Up-Front Primary Tumor Resection and Tumor Sidedness in the Survival of Synchronous Metastatic Colon Cancer Patients.](https://europepmc.org/article/MED/34320508) — фаза 3, 2021-07-28
-8. [Primary Tumor Resection Plus Chemotherapy Versus Chemotherapy Alone for Colorectal Cancer Patients With Asymptomatic, Synchronous Unresectable Metastases (JCOG1007; iPACS): A Randomized Clinical Trial.](https://europepmc.org/article/MED/33560877) — фаза 3, 2021-02-09
-9. [Upfront primary tumor resection versus upfront systemic therapy for metastatic colorectal cancer: a systematic review and meta-analysis.](https://europepmc.org/article/MED/37405554) — метаанализ, 2023-07-05
-10. [Sixty-Day Mortality of Patients With Metastatic Colorectal Cancer Randomized to Systemic Treatment vs Primary Tumor Resection Followed by Systemic Treatment: The CAIRO4 Phase 3 Randomized Clinical Trial.](https://europepmc.org/article/MED/34613339) — фаза 3, 2021-12-01
+7. [Upfront primary tumor resection versus upfront systemic therapy for metastatic colorectal cancer: a systematic review and meta-analysis.](https://europepmc.org/article/MED/37405554) — метаанализ, 2023-07-05
+8. [Effect of primary tumor resection on survival in patients with asymptomatic unresectable metastatic colorectal cancer: a systematic review and meta-analysis.](https://europepmc.org/article/MED/36397266) — метаанализ, 2022-11-25
+9. [Effect of primary tumour resection without curative intent in patients with metastatic neuroendocrine tumours of the small intestine and right colon: meta-analysis.](https://europepmc.org/article/MED/34941998) — метаанализ, 2022-02-01
+10. [Asymptomatic Primary Tumor Resection in Metastatic Colorectal Cancer: A Systematic Review and Meta-Analysis.](https://europepmc.org/article/MED/35425714) — метаанализ, 2022-03-29
 
 ## Серозный рак брюшины: поддерживающее лечение бевацизумабом и ингибиторами PARP, роль BRCA и HRD
 
-Найдено работ: 236
+Найдено работ: 199
 
 
 Источники:
@@ -184,12 +184,12 @@
 6. [Mutational Signature-Based Biomarker for Phase II Trial of Olaparib Maintenance in Advanced High-Grade Ovarian Cancer.](https://europepmc.org/article/MED/42178168) — рандомизированное, 2026-05-24
 7. [Adverse event profile following maintenance olaparib in patients with BRCA-mutated platinum-sensitive relapsed serous ovarian cancer in the phase III SOLO2 trial.](https://europepmc.org/article/MED/41861615) — фаза 3, 2026-03-02
 8. [Olaparib maintenance versus placebo or standard of care in ovarian cancer: a biomarker-driven systematic review and meta-analysis of randomized trials.](https://europepmc.org/article/MED/42550402) — метаанализ, 2026-08-04
-9. [Overall survival and long-term safety of olaparib maintenance in patients with platinum-sensitive relapsed ovarian cancer: final analyses of phase III L-MOCA trial.](https://europepmc.org/article/MED/42186031) — фаза 3, 2026-05-25
-10. [Updated patient-reported outcomes and the effect of disease progression on health-related quality of life in the PRIMA/ENGOT-OV26/GOG-3012 trial of niraparib first-line maintenance therapy in patients with newly diagnosed advanced ovarian cancer.](https://europepmc.org/article/MED/42385609) — фаза 3, 2026-07-01
+9. [Updated patient-reported outcomes and the effect of disease progression on health-related quality of life in the PRIMA/ENGOT-OV26/GOG-3012 trial of niraparib first-line maintenance therapy in patients with newly diagnosed advanced ovarian cancer.](https://europepmc.org/article/MED/42385609) — фаза 3, 2026-07-01
+10. [Overall survival and long-term safety of olaparib maintenance in patients with platinum-sensitive relapsed ovarian cancer: final analyses of phase III L-MOCA trial.](https://europepmc.org/article/MED/42186031) — фаза 3, 2026-05-25
 
 ## Серозный рак брюшины и яичников, устойчивый к платине: новые варианты лечения
 
-Найдено работ: 84
+Найдено работ: 77
 
 
 Источники:
@@ -203,11 +203,11 @@
 7. [Can we learn from failures? A systematic review of phase III trials in platinum-resistant ovarian cancer.](https://europepmc.org/article/MED/39878268) — фаза 3, 2024-12-17
 8. [Immune checkpoint inhibitor-based combination therapy for platinum-resistant or platinum-refractory recurrent ovarian cancer: a systematic review and meta-analysis of prospective trials.](https://europepmc.org/article/MED/42718730) — метаанализ, 2026-08-26
 9. [Pembrolizumab and epigenetic modification with azacitidine reshapes the tumor microenvironment of platinum-resistant epithelial ovarian cancer: a phase 2 non-randomized clinical trial.](https://europepmc.org/article/MED/41652014) — рандомизированное, 2026-02-06
-10. [Phase III, randomized trial of mirvetuximab soravtansine versus chemotherapy in patients with platinum-resistant ovarian cancer: primary analysis of FORWARD I.](https://europepmc.org/article/MED/33667670) — фаза 3, 2021-03-02
+10. [Comparison of target agent treatment strategies for platinum-resistant recurrent ovarian cancer: A Bayesian network meta-analysis.](https://europepmc.org/article/MED/38788019) — метаанализ, 2024-05-01
 
 ## Бевацизумаб: давление, белок в моче, тромбозы, прободение кишки. Что контролировать?
 
-Найдено работ: 139
+Найдено работ: 122
 
 
 Источники:
@@ -219,13 +219,13 @@
 5. [Association between increased proteinuria induced by Bevacizumab, Ramucirumab, and Aflibercept and the risk of renal impairment and failure: a systematic review and meta-analysis.](https://europepmc.org/article/MED/40616772) — метаанализ, 2025-07-05
 6. [Risks of hypertension and thromboembolism in patients receiving bevacizumab with chemotherapy for colorectal cancer: A systematic review and meta-analysis.](https://europepmc.org/article/MED/38069531) — метаанализ, 2023-12-08
 7. [Drug-induced hypertension is associated with improved survival in glioblastoma patients treated with bevacizumab: evidence from a time-to-event meta-analysis and meta-regression.](https://europepmc.org/article/MED/41622339) — метаанализ, 2026-02-02
-8. [Bevacizumab-induced hypertension and proteinuria: a genome-wide study of more than 1000 patients.](https://europepmc.org/article/MED/34616010) — фаза 3, 2021-10-06
+8. [Impact of Bevacizumab Being Skipped due to Adverse Events of Special Interest for Bevacizumab in Patients with Unresectable Hepatocellular Carcinoma Treated with Atezolizumab plus Bevacizumab: An Exploratory Analysis of the Phase III IMbrave150 Study.](https://europepmc.org/article/MED/39114762) — фаза 3, 2023-11-28
 9. [The effect of Bevacizumab treatment on the incidence of hypertension in patients with ovarian cancer: a systematic review and meta-analysis.](https://europepmc.org/article/MED/39930904) — метаанализ, 2025-02-11
-10. [Impact of Bevacizumab Being Skipped due to Adverse Events of Special Interest for Bevacizumab in Patients with Unresectable Hepatocellular Carcinoma Treated with Atezolizumab plus Bevacizumab: An Exploratory Analysis of the Phase III IMbrave150 Study.](https://europepmc.org/article/MED/39114762) — фаза 3, 2023-11-28
+10. [Contribution of plasma levels of VEGF-A and angiopoietin-2 in addition to a genetic variant in KCNAB1 to predict the risk of bevacizumab-induced hypertension.](https://europepmc.org/article/MED/38992025) — фаза 3, 2024-07-12
 
 ## Хеликобактер пилори: какая схема лечения лучше и сколько дней?
 
-Найдено работ: 1295
+Найдено работ: 1114
 
 
 Источники:
@@ -243,7 +243,7 @@
 
 ## Хеликобактер пилори: снижает ли лечение риск рака желудка и кому нужна гастроскопия?
 
-Найдено работ: 148
+Найдено работ: 121
 
 
 Источники:
@@ -261,7 +261,7 @@
 
 ## Эндометриоидная киста яичника: наблюдать, лечить гормонами или оперировать?
 
-Найдено работ: 151
+Найдено работ: 129
 
 
 Источники:
@@ -279,7 +279,7 @@
 
 ## Эндометриоидная киста: запас яичников (АМГ), беременность и ЭКО
 
-Найдено работ: 193
+Найдено работ: 173
 
 
 Источники:
@@ -297,7 +297,7 @@
 
 ## Эндометриоидная киста: риск озлокачествления и тревожные признаки на УЗИ
 
-Найдено работ: 174
+Найдено работ: 147
 
 
 Источники:
