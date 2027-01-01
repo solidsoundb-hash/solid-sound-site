@@ -593,5 +593,34 @@
    "d": "29.12",
    "bug": "в шапке элементы наезжают друг на друга: «Find» и «Language» (34×40 px)"
   }
+ },
+ "tg-ios": {
+  "label": "Telegram (iPhone, встроенный браузер)",
+  "os": false,
+  "/en/": {
+   "ok": true,
+   "d": "01.01",
+   "bug": ""
+  },
+  "look": {
+   "ok": true,
+   "d": "01.01",
+   "bug": ""
+  },
+  "play": {
+   "ok": true,
+   "d": "01.01",
+   "bug": ""
+  },
+  "/en/all-products/": {
+   "ok": true,
+   "d": "01.01",
+   "bug": ""
+  },
+  "/product/kratos/": {
+   "ok": true,
+   "d": "01.01",
+   "bug": ""
+  }
  }
 }
