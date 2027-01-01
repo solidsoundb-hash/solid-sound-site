@@ -67,7 +67,7 @@ add_action( 'wp_footer', function () {
 	if ( ! ss_footer_enabled() ) return;
 	$S = 'https://solid-sound.net';
 	/* 24.12 icons: title icon + one icon per link (same meaning = same icon as on the rest of the site) */
-	$ico = array( 'Products' => 'cart', 'Services' => 'mix', 'Community' => 'chat', 'Templates' => 'template', 'Presets' => 'preset', 'Music' => 'music', 'Free' => 'gift',
+	$ico = array( 'Products' => 'cart', 'Services' => 'mix', 'Community' => 'chat', 'Templates' => 'template', 'Presets' => 'preset', 'Music' => 'music', 'Free' => 'gift', 'Studio Tools' => 'calc',
 		'Services & Prices' => 'tag', 'Mixing & Mastering Calculator' => 'calc', 'Mastering Album Calculator' => 'master', 'Become a vendor' => 'store',
 		'About us' => 'info', 'Why Solid Sound' => 'star', 'Get your set heard' => 'mic', 'Forum' => 'chat', 'Wiki' => 'book', 'FAQ' => 'help', 'Contact us' => 'mail' );
 	$col = function ( $title, $links ) use ( $ico ) {
@@ -82,7 +82,7 @@ add_action( 'wp_footer', function () {
 		array( 'Facebook', '#3b82f6', 'https://www.facebook.com/SolidSoundStudio1', 'M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z' ),
 	);
 	$h  = '<footer class="ssf"><div class="w"><div class="cols">';
-	$h .= $col( 'Products', array( array( 'Templates', $S . '/templates' ), array( 'Presets', $S . '/presets' ), array( 'Music', $S . '/music' ), array( 'Free', $S . '/en/free/' ) ) );
+	$h .= $col( 'Products', array( array( 'Templates', $S . '/templates' ), array( 'Presets', $S . '/presets' ), array( 'Music', $S . '/music' ), array( 'Free', $S . '/en/free/' ), array( 'Studio Tools', $S . '/en/studio-tools/' ) ) );
 	$h .= $col( 'Services', array( array( 'Services & Prices', $S . '/en/services-prices/' ), array( 'Mixing & Mastering Calculator', $S . '/studio-calculator/?s=mixing' ), array( 'Mastering Album Calculator', $S . '/studio-calculator/?s=mastering' ), array( 'Become a vendor', $S . '/en/sell/' ) ) );
 	$h .= $col( 'Community', array( array( 'About us', $S . '/en/about/' ), array( 'Why Solid Sound', $S . '/en/why-solid-sound/' ), array( 'Get your set heard', $S . '/en/get-heard/' ), array( 'Forum', $S . '/en/forum/' ), array( 'Wiki', $S . '/en/wiki/' ), array( 'FAQ', $S . '/en/faq/' ), array( 'Contact us', $S . '/contacts' ) ) );
 	$h .= '<div><b>' . ss_icd( 'lock' ) . 'Secure checkout</b><span class="note">Faulty file? Fix, replacement or refund within 30 days. Services: cancel within 14 days.</span><div class="pay">';
