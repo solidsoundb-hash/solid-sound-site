@@ -1,6 +1,6 @@
-# Непереведённые строки — 2026-12-31 20:46 UTC
+# Непереведённые строки — 2027-01-01 21:07 UTC
 
-Робот «Копирайтера» (только чтение): 3 яз. × 13 стр., 4 мин. Строка считается английской, если (1) в ней ≥ 3 слов и английские служебные слова (the, your, you, for…) явно перевешивают слова языка страницы, или (2) она слово в слово как на /en/ и в ней есть обычное слово со строчной буквы или номер раздела. Шум убирается через `reports/copy/memory.json` → `noise`.
+Робот «Копирайтера» (только чтение): 3 яз. × 13 стр., 6 мин. Строка считается английской, если (1) в ней ≥ 3 слов и английские служебные слова (the, your, you, for…) явно перевешивают слова языка страницы, или (2) она слово в слово как на /en/ и в ней есть обычное слово со строчной буквы или номер раздела. Шум убирается через `reports/copy/memory.json` → `noise`.
 
 | Язык | Страница | Код | Куда пришли | Англ. строк |
 |---|---|---|---|---|
@@ -8,7 +8,7 @@
 | de | /de/services-prices/ | 200 | — | 13 |
 | de | /de/all-products/ | 200 | — | 19 |
 | de | /de/product/pitch/ | 200 | — | 4 |
-| de | /de/free/ | 200 | — | 4 |
+| de | /de/free/ | 200 | — | 7 |
 | de | /de/sell/ | 200 | — | 6 |
 | de | /de/faq/ | 200 | — | 9 |
 | de | /de/studio-calculator/?s=mixing | 200 | — | 8 |
@@ -21,7 +21,7 @@
 | fr | /fr/services-prices/ | 200 | — | 23 |
 | fr | /fr/all-products/ | 200 | — | 20 |
 | fr | /fr/product/pitch/ | 200 | — | 4 |
-| fr | /fr/free/ | 200 | — | 4 |
+| fr | /fr/free/ | 200 | — | 7 |
 | fr | /fr/sell/ | 200 | — | 5 |
 | fr | /fr/faq/ | 200 | — | 9 |
 | fr | /fr/studio-calculator/?s=mixing | 200 | — | 8 |
@@ -34,7 +34,7 @@
 | es | /es/services-prices/ | 200 | — | 23 |
 | es | /es/all-products/ | 200 | — | 19 |
 | es | /es/product/pitch/ | 200 | — | 4 |
-| es | /es/free/ | 200 | — | 4 |
+| es | /es/free/ | 200 | — | 7 |
 | es | /es/sell/ | 200 | — | 5 |
 | es | /es/faq/ | 200 | — | 9 |
 | es | /es/studio-calculator/?s=mixing | 200 | — | 8 |
@@ -44,11 +44,11 @@
 | es | /es/license/ | 200 | — | 24 |
 | es | /es/creator-terms/ | 200 | — | 4 |
 
-## DE — 51 уникальных строк
+## DE — 53 уникальных строк
 
 | Строка | Где | Страницы |
 |---|---|---|
-| Studio Tools: BPM, keys, LUFS | скрыт | /refund_returns/ /services-prices/ /all-products/ /product/pitch/ /free/ /sell/ /faq/ /studio-calculator/?s=mixing /cart/ /my-account/ /terms/ /license/ /creator-terms/ |
+| Studio Tools: 24 free calculators | скрыт | /refund_returns/ /services-prices/ /all-products/ /product/pitch/ /free/ /sell/ /faq/ /studio-calculator/?s=mixing /cart/ /my-account/ /terms/ /license/ /creator-terms/ |
 | Product page | aria-label, title | /refund_returns/ /services-prices/ /all-products/ /product/pitch/ /free/ /sell/ /faq/ /studio-calculator/?s=mixing /cart/ /my-account/ /terms/ /license/ /creator-terms/ |
 | Refund rules for Solid Sound digital downloads: Ableton templates, Serum presets and royalty-free music. When and how you can request a refund. | description | /refund_returns/ |
 | Space Echo — client track | текст | /services-prices/ |
@@ -67,6 +67,8 @@
 | Play all tracks | aria-label | /all-products/ |
 | Sort products | aria-label | /all-products/ |
 | Add to cart | title | /all-products/ |
+| Solid Sound MIDI Sampler (free) | alt | /free/ |
+| Free MIDI parts from our Ableton templates Infinity, Intricate, Kratos, Mutualism, Pitch and Protos — melodies and bass… | текст | /free/ |
 | optional | скрыт | /sell/ |
 | Sell your Ableton templates, presets and sample packs on Solid Sound. Keep 75% of each sale for your first 12 months, then 50%. No fees, non-exclusive, your … | description | /sell/ |
 | No. All Solid Sound templates in the store are built with Ableton’s built-in devices only, marked „No external plugins“, so they open on PC and Mac without extra synths. Products from other creators list the plugins they use in Tech specs, so you know before you buy. | скрыт | /faq/ |
@@ -100,11 +102,11 @@
 | The license is for the person or company who bought the track. If you make a video for a client, you may deliver the finished video with the music to the client. The client may use and publish that video, but may not use the track separately. | текст | /license/ |
 | All other terms of this License Agreement (sections 1, 5–8 below) also apply to finished tracks. | текст | /license/ |
 
-## FR — 56 уникальных строк
+## FR — 58 уникальных строк
 
 | Строка | Где | Страницы |
 |---|---|---|
-| Studio Tools: BPM, keys, LUFS | скрыт | /refund_returns/ /services-prices/ /all-products/ /product/pitch/ /free/ /sell/ /faq/ /studio-calculator/?s=mixing /cart/ /my-account/ /terms/ /license/ /creator-terms/ |
+| Studio Tools: 24 free calculators | скрыт | /refund_returns/ /services-prices/ /all-products/ /product/pitch/ /free/ /sell/ /faq/ /studio-calculator/?s=mixing /cart/ /my-account/ /terms/ /license/ /creator-terms/ |
 | Product page | aria-label, title | /refund_returns/ /services-prices/ /all-products/ /product/pitch/ /free/ /sell/ /faq/ /studio-calculator/?s=mixing /cart/ /my-account/ /terms/ /license/ /creator-terms/ |
 | Refund rules for Solid Sound digital downloads: Ableton templates, Serum presets and royalty-free music. When and how you can request a refund. | description | /refund_returns/ |
 | Space Echo — client track | текст | /services-prices/ |
@@ -129,6 +131,8 @@
 | Play all tracks | aria-label | /all-products/ |
 | Sort products | aria-label | /all-products/ |
 | Add to cart | title | /all-products/ |
+| Solid Sound MIDI Sampler (free) | alt | /free/ |
+| Free MIDI parts from our Ableton templates Infinity, Intricate, Kratos, Mutualism, Pitch and Protos — melodies and bass… | текст | /free/ |
 | Sell your Ableton templates, presets and sample packs on Solid Sound. Keep 75% of each sale for your first 12 months, then 50%. No fees, non-exclusive, your … | description | /sell/ |
 | No. All Solid Sound templates in the store are built with Ableton’s built-in devices only, marked « No external plugins », so they open on PC and Mac without extra synths. Products from other creators list the plugins they use in Tech specs, so you know before you buy. | скрыт | /faq/ |
 | Yes, once you have changed all the main melodies. That’s the minimum our license asks; you can keep the drum samples, patterns, structure, effects and processing. Releasing a template rendered as is isn’t allowed, and you can’t resell or share the project, its samples or presets. Details are in the | скрыт | /faq/ |
@@ -161,11 +165,11 @@
 | The license is for the person or company who bought the track. If you make a video for a client, you may deliver the finished video with the music to the client. The client may use and publish that video, but may not use the track separately. | текст | /license/ |
 | All other terms of this License Agreement (sections 1, 5–8 below) also apply to finished tracks. | текст | /license/ |
 
-## ES — 55 уникальных строк
+## ES — 57 уникальных строк
 
 | Строка | Где | Страницы |
 |---|---|---|
-| Studio Tools: BPM, keys, LUFS | скрыт | /refund_returns/ /services-prices/ /all-products/ /product/pitch/ /free/ /sell/ /faq/ /studio-calculator/?s=mixing /cart/ /my-account/ /terms/ /license/ /creator-terms/ |
+| Studio Tools: 24 free calculators | скрыт | /refund_returns/ /services-prices/ /all-products/ /product/pitch/ /free/ /sell/ /faq/ /studio-calculator/?s=mixing /cart/ /my-account/ /terms/ /license/ /creator-terms/ |
 | Product page | aria-label, title | /refund_returns/ /services-prices/ /all-products/ /product/pitch/ /free/ /sell/ /faq/ /studio-calculator/?s=mixing /cart/ /my-account/ /terms/ /license/ /creator-terms/ |
 | Refund rules for Solid Sound digital downloads: Plantillas Ableton, Serum presets and royalty-free music. When and how you can request a refund. | description | /refund_returns/ |
 | Space Echo — client track | текст | /services-prices/ |
@@ -190,6 +194,8 @@
 | Play all tracks | aria-label | /all-products/ |
 | Sort products | aria-label | /all-products/ |
 | Add to cart | title | /all-products/ |
+| Solid Sound MIDI Sampler (free) | alt | /free/ |
+| Free MIDI parts from our Plantillas Ableton Infinity, Intricate, Kratos, Mutualism, Pitch and Protos — melodies and bass… | текст | /free/ |
 | Sell your Plantillas Ableton, presets and sample packs on Solid Sound. Keep 75% of each sale for your first 12 months, then 50%. No fees, non-exclusive, your … | description | /sell/ |
 | No. All Solid Sound templates in the store are built with Ableton’s built-in devices only, marked «Sin plugins externos», so they open on PC and Mac without extra synths. Products from other creators list the plugins they use in Tech specs, so you know before you buy. | скрыт | /faq/ |
 | Yes, once you have changed all the main melodies. That’s the minimum our license asks; you can keep the drum samples, patterns, structure, effects and processing. Releasing a template rendered as is isn’t allowed, and you can’t resell or share the project, its samples or presets. Details are in the | скрыт | /faq/ |
