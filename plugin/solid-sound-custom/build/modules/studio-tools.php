@@ -7,16 +7,28 @@
  * Everything runs in the browser: plain JS printed only on these pages, no server requests, nothing per visitor beyond the page.
  * The page is cacheable (no personal data). Next to each tool — our lead magnet (free review / mastering demo / templates).
  * html.ss-lite: no animations / shadows. Off: option ss_tools_off = 1 (normal 404).
+ * 01.01.2027 (owner via «Задачи»: more calculators, sorted by who uses them): the hub is a directory of sections with «for whom»
+ * (acoustics · mixing & mastering · DJ · producers & arrangers); each tool page renders only its tool and prints only its own JS.
+ * Section tools live in studio-tools-<section>.php (our own formulas from open physics / EBU Tech 3276 / ITU-R BS.1116; own texts).
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
+require_once __DIR__ . '/studio-tools-acoustics.php';
 
 function ss_tools_list() {
 	return array(
-		'bpm-delay-calculator' => array( 'BPM & delay calculator', 'Tap tempo, then get delay and reverb times in ms for every note value — straight, dotted and triplet.', 'BPM to ms Delay & Reverb Calculator + Tap Tempo | Solid Studio Tools', 'Free tap tempo and BPM to milliseconds calculator: delay and reverb times for 1/4, 1/8, 1/16, dotted and triplet notes. Works in your browser.' ),
-		'camelot-wheel' => array( 'Camelot wheel for DJs', 'Pick a key and see which keys mix in harmonically — next door, relative, and the energy boost.', 'Camelot Wheel — Harmonic Mixing Key Chart for DJs | Solid Studio Tools', 'Interactive Camelot wheel: choose a key and see every compatible key for harmonic mixing (+1, −1, relative, energy boost). Free, in your browser.' ),
-		'lufs-targets' => array( 'LUFS targets by platform', 'How loud Spotify, Apple Music, YouTube, SoundCloud and clubs play your master — and how much they turn it down.', 'LUFS Targets for Spotify, Apple Music, YouTube & Clubs (2026) | Solid Studio Tools', 'Loudness targets and true-peak limits for Spotify, Apple Music, YouTube, Tidal, SoundCloud, Beatport and club play. Enter your LUFS to see the gain change.' ),
-		'eq-frequency-chart' => array( 'EQ frequency chart', 'Where kick, bass, vocals, hats and synths live — and where to cut mud or add air.', 'EQ Frequency Chart — Where to Cut & Boost Kick, Bass, Vocals | Solid Studio Tools', 'Interactive EQ cheat sheet for mixing: frequency ranges of kick, bass, snare, hi-hats, vocals, synths and pads, with where to cut and boost.' ),
-		'audio-file-size-calculator' => array( 'Audio file size calculator', 'How big a WAV, AIFF or MP3 will be — by bit depth, sample rate, channels and length.', 'Audio File Size Calculator — WAV, AIFF & MP3 | Solid Studio Tools', 'Calculate the size of WAV, AIFF and MP3 files from bit depth, sample rate, channels, bitrate and length. Free and instant, in your browser.' ),
+		'bpm-delay-calculator' => array( 'BPM & delay calculator', 'Tap tempo, then get delay and reverb times in ms for every note value — straight, dotted and triplet.', 'BPM to ms Delay & Reverb Calculator + Tap Tempo | Solid Studio Tools', 'Free tap tempo and BPM to milliseconds calculator: delay and reverb times for 1/4, 1/8, 1/16, dotted and triplet notes. Works in your browser.', 'mixing' ),
+		'camelot-wheel' => array( 'Camelot wheel for DJs', 'Pick a key and see which keys mix in harmonically — next door, relative, and the energy boost.', 'Camelot Wheel — Harmonic Mixing Key Chart for DJs | Solid Studio Tools', 'Interactive Camelot wheel: choose a key and see every compatible key for harmonic mixing (+1, −1, relative, energy boost). Free, in your browser.', 'dj' ),
+		'lufs-targets' => array( 'LUFS targets by platform', 'How loud Spotify, Apple Music, YouTube, SoundCloud and clubs play your master — and how much they turn it down.', 'LUFS Targets for Spotify, Apple Music, YouTube & Clubs (2026) | Solid Studio Tools', 'Loudness targets and true-peak limits for Spotify, Apple Music, YouTube, Tidal, SoundCloud, Beatport and club play. Enter your LUFS to see the gain change.', 'mixing' ),
+		'eq-frequency-chart' => array( 'EQ frequency chart', 'Where kick, bass, vocals, hats and synths live — and where to cut mud or add air.', 'EQ Frequency Chart — Where to Cut & Boost Kick, Bass, Vocals | Solid Studio Tools', 'Interactive EQ cheat sheet for mixing: frequency ranges of kick, bass, snare, hi-hats, vocals, synths and pads, with where to cut and boost.', 'mixing' ),
+		'audio-file-size-calculator' => array( 'Audio file size calculator', 'How big a WAV, AIFF or MP3 will be — by bit depth, sample rate, channels and length.', 'Audio File Size Calculator — WAV, AIFF & MP3 | Solid Studio Tools', 'Calculate the size of WAV, AIFF and MP3 files from bit depth, sample rate, channels, bitrate and length. Free and instant, in your browser.', 'producers' ),
+	) + ss_tools_a_list();
+}
+function ss_tools_groups() {
+	return array(
+		'acoustics' => array( 'Studio acoustics', 'For home studios and sound engineers — room shape, bass modes, reverb time and DIY treatment you can build.' ),
+		'mixing' => array( 'Mixing & mastering', 'For mix and mastering engineers — delay times, loudness targets and where every instrument sits in the spectrum.' ),
+		'dj' => array( 'DJ tools', 'For DJs — keys that mix together.' ),
+		'producers' => array( 'Producers & arrangers', 'For producers and arrangers — file sizes and track planning.' ),
 	);
 }
 function ss_tools_route() {
@@ -33,7 +45,7 @@ function ss_tools_faq( $t ) {
 		'lufs-targets' => array( array( 'What LUFS should I master to for Spotify?', 'Spotify normalises to about −14 LUFS integrated, so a louder master is turned down. Keep true peaks around −1 dBTP to avoid distortion after encoding.' ), array( 'How loud should a club master be?', 'Clubs and DJ platforms like Beatport do not normalise, so dance music is often mastered around −9 to −6 LUFS — as long as the kick and bass still punch.' ) ),
 		'eq-frequency-chart' => array( array( 'Where is the mud in a mix?', 'Usually between 200 and 500 Hz, where kick, bass, pads and vocals all overlap. A gentle cut there on the parts that do not need body often clears the mix.' ), array( 'Where do I boost for vocal clarity?', 'Presence lives around 2–5 kHz and air above 10 kHz. Small boosts there, or cutting the same range in competing instruments, bring a vocal forward.' ) ),
 		'audio-file-size-calculator' => array( array( 'How big is a 3-minute WAV file?', 'A stereo 16-bit 44.1 kHz WAV is about 10 MB per minute, so 3 minutes is roughly 30 MB. At 24-bit 48 kHz it is about 16.5 MB per minute.' ), array( 'How big is a 320 kbps MP3?', 'About 2.4 MB per minute, so a 6-minute track is around 14 MB.' ) ),
-	);
+	) + ss_tools_a_faq();
 	return $F[ $t ] ?? $F[''];
 }
 add_action( 'template_redirect', function () {
@@ -42,8 +54,8 @@ add_action( 'template_redirect', function () {
 	$L = ss_tools_list(); $t = $r['tool'];
 	if ( ! $r['en'] ) { wp_safe_redirect( home_url( '/en/studio-tools/' . ( $t ? $t . '/' : '' ) ), 301 ); exit; }
 	global $wp_query; $wp_query->is_404 = false; status_header( 200 );
-	$title = $t ? $L[ $t ][2] : 'Solid Studio Tools — free BPM, Camelot, LUFS & EQ tools for producers and DJs';
-	$desc  = $t ? $L[ $t ][3] : 'Free in-browser tools for DJs and producers: tap tempo and delay times, Camelot wheel, LUFS targets by platform, EQ frequency chart and audio file size calculator.';
+	$title = $t ? $L[ $t ][2] : 'Solid Studio Tools — free acoustics, mixing, DJ & production calculators';
+	$desc  = $t ? $L[ $t ][3] : 'Free in-browser calculators for home studios, engineers, DJs and producers: room modes, RT60, bass traps, diffusers, speaker placement, delay times, LUFS targets, Camelot wheel and more.';
 	$url = home_url( '/en/studio-tools/' . ( $t ? $t . '/' : '' ) );
 	add_filter( 'pre_get_document_title', function () use ( $title ) { return $title; }, 99 );
 	add_filter( 'wpseo_title', function () use ( $title ) { return $title; }, 99 );
@@ -77,7 +89,7 @@ function ss_tools_css() {
 		. '.sst input:focus,.sst select:focus{outline:2px solid #F59E0B;outline-offset:1px}.sst .row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:0 0 14px}.sst .row>*{flex:1 1 120px}'
 		. '.sst .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;border:0;background:#F59E0B;color:#111;font:800 15px Roboto,sans-serif;cursor:pointer;text-decoration:none!important}.sst .btn.gh{background:none;border:1px solid rgba(255,255,255,.18);color:#E2E8F0}'
 		. '.sst .tap{min-height:64px;font-size:18px;flex:1 1 200px;touch-action:manipulation;user-select:none;-webkit-user-select:none}.sst .tap.hit{background:#fbbf24}'
-		. '.sst table{width:100%;border-collapse:collapse;font-size:14px}.sst th,.sst td{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.07);text-align:left;white-space:nowrap}.sst th{color:#94A3B8;font-weight:600;font-size:12.5px}.sst td b{color:#fff}.sst .tw{overflow-x:auto}'
+		. '.sst table{width:100%;border-collapse:collapse;font-size:14px}.sst th,.sst td{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.07);text-align:left;white-space:nowrap}.sst th{color:#94A3B8;font-weight:600;font-size:12.5px}.sst td b{color:#fff}.sst .tw{overflow-x:auto}.sst table.wr td{white-space:normal}'
 		. '.sst .num{font:800 40px/1 "Exo 2",sans-serif;color:#F59E0B}.sst .hint{font-size:13px;color:#94A3B8;margin:10px 0 0}.sst .cta{background:linear-gradient(160deg,#1d1606,#131B2E 60%);border:1px solid rgba(245,158,11,.35);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;align-self:start;position:sticky;top:140px}'
 		. '.sst .cta b{font:700 17px "Exo 2",sans-serif;color:#fff}.sst .cta p{margin:0;color:#CBD5E1;font-size:14px;line-height:1.5}.sst .cta .t{font:700 11px Roboto,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#F59E0B}'
 		. '.sst .wheel{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:18px;align-items:center}.sst svg.cw{width:100%;height:auto;display:block}.sst svg.cw path{cursor:pointer;stroke:#0B1220;stroke-width:2}.sst svg.cw text{pointer-events:none;font:700 12px Roboto,sans-serif;fill:#0B1220}'
@@ -89,10 +101,22 @@ function ss_tools_css() {
 		. '.sst .faq{margin:26px 0 0}.sst .faq h2{margin-bottom:10px}.sst details{background:#131B2E;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:12px 16px;margin:0 0 8px}.sst summary{cursor:pointer;font-weight:700;color:#fff}.sst details p{margin:8px 0 0;color:#CBD5E1}'
 		. '@media(max-width:900px){.sst .tool{grid-template-columns:1fr}.sst .cta{position:static}.sst .wheel{grid-template-columns:1fr}.sst svg.cw{max-width:320px;margin:0 auto}}'
 		. '@media(max-width:600px){.sst h1{font-size:26px}.sst .box{padding:14px}.sst h2{font-size:19px}.sst .num{font-size:32px}.sst .nav{top:var(--sst-top,60px)}.sst th,.sst td{padding:7px 6px;font-size:13px}}'
+		. '.sst .bc{font-size:13px;color:#64748B;margin:0 0 4px}.sst .bc a{color:#94A3B8;text-decoration:none}.sst .bc a:hover{color:#F59E0B}'
+		. '.sst .grp{margin:8px 0 26px;scroll-margin-top:130px}.sst .grp h2{margin-bottom:2px}.sst .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}'
+		. '.sst .card{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start;align-content:start;background:#131B2E;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px 16px;text-decoration:none!important;color:#E2E8F0}'
+		. '.sst .card:hover{border-color:rgba(245,158,11,.55)}.sst .card .i{width:24px;height:24px;color:#F59E0B;grid-row:span 2;margin-top:2px}.sst .card b{font:700 16px "Exo 2",sans-serif;color:#fff}.sst .card small{font-size:13px;line-height:1.45;color:#94A3B8}'
+		. '.sst .more{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:#94A3B8;margin:0 0 6px}.sst .more a{color:#F59E0B;text-decoration:none}'
+		. '.sst .verd{border-radius:12px;padding:12px 14px;margin:0 0 12px;background:#0B1220;border:1px solid rgba(255,255,255,.1)}.sst .verd b{font:800 20px "Exo 2",sans-serif}.sst .verd.g b{color:#4ADE80}.sst .verd.m b{color:#FCD34D}.sst .verd.b b{color:#F87171}'
+		. '.sst .ck{margin:0 0 12px;padding:0;list-style:none;display:grid;gap:6px}.sst .ck li{font-size:14px;color:#CBD5E1;padding-left:22px;position:relative}.sst .ck li:before{position:absolute;left:0;top:0;font-weight:800}.sst .ck .y:before{content:"✓";color:#4ADE80}.sst .ck .n:before{content:"✗";color:#F87171}.sst .ck .o:before{content:"•";color:#F59E0B}'
+		. '.sst svg.ch{width:100%;height:auto;display:block;background:#0B1220;border:1px solid rgba(255,255,255,.08);border-radius:12px;margin:0 0 10px}.sst svg.ch text{font:11px Roboto,sans-serif;fill:#64748B}'
+		. '.sst .lg{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:#94A3B8;margin:0 0 10px}.sst .lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}'
+		. '.sst h3{font:700 16px "Exo 2",sans-serif;color:#fff;margin:16px 0 8px}.sst label.cb{display:flex;align-items:center;gap:8px;font-size:14px;color:#CBD5E1;min-height:44px}.sst label.cb input{width:20px;height:20px!important;padding:0!important;flex:none;accent-color:#F59E0B}'
+		. '@media(max-width:600px){.sst .cards{grid-template-columns:1fr}.sst .card{padding:12px 14px}}'
 		. 'html.ss-lite .sst *{transition:none!important;animation:none!important;box-shadow:none!important}';
 }
 function ss_tools_ico( $k ) {
 	$I = array( 'bpm-delay-calculator' => 'M8.5 21h7L13 4h-2zM12 15l5-8M9.6 17.5h4.8', 'camelot-wheel' => 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4', 'lufs-targets' => 'M4 20V10M9 20V4M14 20v-8M19 20V7', 'eq-frequency-chart' => 'M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M2 14h4M10 8h4M18 16h4', 'audio-file-size-calculator' => 'M6 3h8l4 4v14H6zM14 3v4h4M9 13v4M12 11v6M15 14v3' );
+	$I += ss_tools_a_ico();
 	return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="' . ( $I[ $k ] ?? '' ) . '"/></svg>';
 }
 function ss_tools_cta( $k ) {
@@ -103,19 +127,32 @@ function ss_tools_cta( $k ) {
 		'eq-frequency-chart' => array( 'Free for producers', 'Mix sounds muddy?', 'An engineer listens to your track and points out exactly which frequencies clash. The first review is free.', 'Get free feedback', '/en/free-demo-feedback/' ),
 		'audio-file-size-calculator' => array( 'Ableton templates', 'Learn from full projects', 'Open a finished track in Ableton, solo every part and see how it is built — royalty-free templates by working producers.', 'Browse templates', '/en/all-products/' ),
 	);
-	$c = $C[ $k ]; $u = add_query_arg( array( 'utm_source' => 'studio-tools', 'utm_medium' => 'tool', 'utm_campaign' => $k ), home_url( $c[4] ) );
+	$G = array(
+		'acoustics' => array( 'Free for producers', 'Is your room lying to you?', 'Send a track you mixed in this room — an engineer tells you what the room hides: boomy bass, dull highs, a weak centre. The first review is free.', 'Get free feedback', '/en/free-demo-feedback/' ),
+		'mixing' => $C['lufs-targets'], 'dj' => $C['camelot-wheel'],
+		'producers' => array( 'Ableton templates & MIDI', 'Start from a finished track', 'Royalty-free Ableton templates and MIDI packs from our releases — open them, solo every part, make them yours.', 'Browse templates', '/en/all-products/' ),
+	);
+	$c = $C[ $k ] ?? $G[ ss_tools_list()[ $k ][4] ?? 'mixing' ]; $u = add_query_arg( array( 'utm_source' => 'studio-tools', 'utm_medium' => 'tool', 'utm_campaign' => $k ), home_url( $c[4] ) );
 	return '<aside class="cta"><span class="t">' . esc_html( $c[0] ) . '</span><b>' . esc_html( $c[1] ) . '</b><p>' . esc_html( $c[2] ) . '</p><a class="btn" href="' . esc_url( $u ) . '">' . esc_html( $c[3] ) . ' →</a></aside>';
 }
 function ss_tools_html( $cur ) {
-	$L = ss_tools_list();
-	$o = '<div class="sst"><span class="kk">Free · no sign-up · works offline once loaded</span>'
-		. '<h1>' . ( $cur ? esc_html( $L[ $cur ][0] ) : 'Solid Studio Tools' ) . '</h1><p class="lead">' . ( $cur ? esc_html( $L[ $cur ][1] ) : 'Quick tools for DJs and producers: tempo and delay times, harmonic mixing keys, loudness targets, an EQ map and file sizes. Everything runs in your browser — nothing is uploaded.' ) . '</p><nav class="nav" aria-label="Tools">';
-	foreach ( $L as $k => $x ) $o .= '<a href="' . esc_url( home_url( '/en/studio-tools/' . $k . '/' ) ) . '"' . ( $cur === $k ? ' class="on" aria-current="page"' : '' ) . ' data-go="' . esc_attr( $k ) . '">' . ss_tools_ico( $k ) . esc_html( $x[0] ) . '</a>';
-	$o .= '</nav>';
-	$order = array_keys( $L ); if ( $cur ) { $order = array_merge( array( $cur ), array_diff( $order, array( $cur ) ) ); }
-	foreach ( $order as $k ) {
-		$h = $cur === $k ? 'h2' : 'h2';
-		$o .= '<section class="tool" id="' . esc_attr( $k ) . '"><div class="box"><' . $h . '>' . ss_tools_ico( $k ) . '<a href="' . esc_url( home_url( '/en/studio-tools/' . $k . '/' ) ) . '">' . esc_html( $L[ $k ][0] ) . '</a></' . $h . '><p class="sub">' . esc_html( $L[ $k ][1] ) . '</p>' . ss_tools_body( $k ) . '</div>' . ss_tools_cta( $k ) . '</section>';
+	$L = ss_tools_list(); $G = ss_tools_groups(); $u = function ( $k ) { return esc_url( home_url( '/en/studio-tools/' . $k . ( $k ? '/' : '' ) ) ); };
+	$card = function ( $k ) use ( $L, $u ) { return '<a class="card" href="' . $u( $k ) . '">' . ss_tools_ico( $k ) . '<b>' . esc_html( $L[ $k ][0] ) . '</b><small>' . esc_html( $L[ $k ][1] ) . '</small></a>'; };
+	if ( ! $cur ) { /* hub: directory of sections */
+		$o = '<div class="sst"><span class="kk">Free · no sign-up · nothing uploaded</span><h1>Solid Studio Tools</h1><p class="lead">Calculators for home studios, sound engineers, DJs and producers — room acoustics, mixing, harmonic mixing and track planning. Everything runs in your browser.</p><nav class="nav" aria-label="Sections">';
+		foreach ( $G as $g => $x ) $o .= '<a href="#g-' . $g . '">' . esc_html( $x[0] ) . '</a>';
+		$o .= '</nav>';
+		foreach ( $G as $g => $x ) {
+			$ks = array_keys( array_filter( $L, function ( $t ) use ( $g ) { return ( $t[4] ?? '' ) === $g; } ) ); if ( ! $ks ) continue;
+			$o .= '<section class="grp" id="g-' . $g . '"><h2>' . esc_html( $x[0] ) . '</h2><p class="sub">' . esc_html( $x[1] ) . '</p><div class="cards">' . implode( '', array_map( $card, $ks ) ) . '</div></section>';
+		}
+	} else { /* one tool + the other tools of its section */
+		$g = $L[ $cur ][4] ?? 'mixing';
+		$o = '<div class="sst"><nav class="bc" aria-label="Breadcrumb"><a href="' . $u( '' ) . '">Studio Tools</a> › <a href="' . $u( '' ) . '#g-' . $g . '">' . esc_html( $G[ $g ][0] ) . '</a></nav><h1>' . esc_html( $L[ $cur ][0] ) . '</h1><p class="lead">' . esc_html( $L[ $cur ][1] ) . '</p>';
+		$sib = array_keys( array_filter( $L, function ( $t ) use ( $g ) { return ( $t[4] ?? '' ) === $g; } ) );
+		if ( count( $sib ) > 1 ) { $o .= '<nav class="nav" aria-label="' . esc_attr( $G[ $g ][0] ) . '">'; foreach ( $sib as $k ) $o .= '<a href="' . $u( $k ) . '"' . ( $cur === $k ? ' class="on" aria-current="page"' : '' ) . '>' . ss_tools_ico( $k ) . esc_html( $L[ $k ][0] ) . '</a>'; $o .= '</nav>'; }
+		$o .= '<section class="tool" id="' . esc_attr( $cur ) . '"><div class="box">' . ss_tools_body( $cur ) . '</div>' . ss_tools_cta( $cur ) . '</section>';
+		$o .= '<p class="more">More free tools: '; foreach ( $G as $k => $x ) $o .= '<a href="' . $u( '' ) . '#g-' . $k . '">' . esc_html( $x[0] ) . '</a>'; $o .= '</p>';
 	}
 	$o .= '<section class="faq"><h2>Questions</h2>';
 	foreach ( ss_tools_faq( $cur ) as $q ) $o .= '<details><summary>' . esc_html( $q[0] ) . '</summary><p>' . esc_html( $q[1] ) . '</p></details>';
@@ -140,13 +177,12 @@ function ss_tools_body( $k ) {
 				. '<label class="f">Channels<select id="st-ch"><option value="2">Stereo</option><option value="1">Mono</option></select></label></div><div class="row"><label class="f">Minutes<input type="number" id="st-min" min="0" value="6" inputmode="numeric"></label><label class="f">Seconds<input type="number" id="st-sec" min="0" max="59" value="30" inputmode="numeric"></label><label class="f">Tracks / stems<input type="number" id="st-n" min="1" value="1" inputmode="numeric"></label></div>'
 				. '<div class="num" id="st-size">—</div><p class="hint" id="st-size2"></p>';
 	}
-	return '';
+	return ss_tools_a_body( $k );
 }
 function ss_tools_js() {
-	?><script>(function(){var $=function(i){return document.getElementById(i)};if(!$('st-ms')&&!$('st-cw'))return;
-/* sticky nav under the site header */
-var hd=document.getElementById('ssg');if(hd)document.documentElement.style.setProperty('--sst-top',hd.offsetHeight+'px');
-/* 1. tap tempo + delay */
+	$r = ss_tools_route(); $t = $r ? $r['tool'] : '';
+	$J = array(
+		'bpm-delay-calculator' => <<<'JS'
 (function(){var b=$('st-bpm');if(!b)return;var T=[],N=[['1/1',4],['1/2',2],['1/4',1],['1/8',.5],['1/16',.25],['1/32',.125]];
 function ms(x){return x>=1000?(x/1000).toFixed(2)+' s':(Math.round(x*100)/100)+' ms'}
 function draw(){var v=parseFloat(b.value);if(!(v>0))return;var q=60000/v,h='';N.forEach(function(n){var t=q*n[1];h+='<tr><td><b>'+n[0]+'</b></td><td>'+ms(t)+'</td><td>'+ms(t*1.5)+'</td><td>'+ms(t*2/3)+'</td><td>'+(1000/t).toFixed(2)+'</td></tr>'});$('st-ms').innerHTML=h;$('st-pre').textContent=ms(q/16);$('st-dec').textContent=ms(q*2);$('st-bar').textContent=ms(q*4)}
@@ -154,7 +190,9 @@ function tap(){var n=performance.now();if(T.length&&n-T[T.length-1]>2500)T=[];T.
  if(T.length>1){var bpm=60000/((T[T.length-1]-T[0])/(T.length-1));b.value=bpm.toFixed(1);draw()}$('st-taps').textContent=T.length<4?'Keep tapping… ('+T.length+')':'Based on '+T.length+' taps'}
 $('st-tap').addEventListener('pointerdown',function(e){e.preventDefault();tap()});document.addEventListener('keydown',function(e){if(e.code==='Space'&&!/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName)){var r=$('bpm-delay-calculator').getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){e.preventDefault();tap()}}});
 $('st-rst').onclick=function(){T=[];$('st-taps').textContent='Tap 4+ times, or type the tempo. Space bar works too.'};b.addEventListener('input',draw);draw()})();
-/* 2. Camelot wheel */
+JS
+		,
+		'camelot-wheel' => <<<'JS'
 (function(){var s=$('st-cw');if(!s)return;var MIN=['A♭m','E♭m','B♭m','Fm','Cm','Gm','Dm','Am','Em','Bm','F♯m','D♭m'],MAJ=['B','F♯','D♭','A♭','E♭','B♭','F','C','G','D','A','E'];
 function nm(c){var n=+c.slice(0,-1),l=c.slice(-1);return(l==='A'?MIN:MAJ)[n-1]}function wrap(n){return((n-1+12)%12)+1}
 var cur='8A',ns='http://www.w3.org/2000/svg',cx=160,cy=160;function arc(r0,r1,a0,a1){var p=function(r,a){return[cx+r*Math.sin(a),cy-r*Math.cos(a)]},A=p(r1,a0),B=p(r1,a1),C=p(r0,a1),D=p(r0,a0);return'M'+A+' A'+r1+' '+r1+' 0 0 1 '+B+' L'+C+' A'+r0+' '+r0+' 0 0 0 '+D+'Z'}
@@ -165,12 +203,16 @@ function draw(){var n=+cur.slice(0,-1),l=cur.slice(-1),o2=l==='A'?'B':'A',M=[['S
  var good={};M.forEach(function(m,i){good[m[1]]=i<4?2:1});for(var k in segs){var g=good[k];segs[k].setAttribute('fill',k===cur?'#F59E0B':g===2?'#FCD34D':g===1?'#64748B':'#1E293B');tx[k].style.fill=(k===cur||g===2)?'#0B1220':'#CBD5E1'}
  $('st-mt').innerHTML=M.map(function(m){return'<div><small>'+m[0]+'</small><b>'+m[1]+'</b> '+nm(m[1])+'</div>'}).join('');sel.value=cur}
 s.addEventListener('click',function(e){var k=e.target.dataset&&e.target.dataset.k;if(k){cur=k;draw()}});sel.onchange=function(){cur=sel.value;draw()};draw()})();
-/* 3. LUFS targets */
+JS
+		,
+		'lufs-targets' => <<<'JS'
 (function(){var i=$('st-lufs');if(!i)return;var P=[['Spotify',-14,-1],['Apple Music',-16,-1],['YouTube',-14,-1],['Tidal',-14,-1],['Amazon Music',-14,-2],['Deezer',-15,-1],['SoundCloud',null,-1,'no normalisation'],['Beatport / DJ stores',null,-0.3,'no normalisation'],['Club system',null,-0.3,'−9 to −6 LUFS typical']];
 function draw(){var v=parseFloat(i.value),tp=parseFloat($('st-tp').value);$('st-lt').innerHTML=P.map(function(p){var c='';if(p[1]===null)c=p[3];else if(!isNaN(v)){var d=p[1]-v;c=Math.abs(d)<.3?'≈ as is':(d<0?'turned down '+(-d).toFixed(1)+' dB':'turned up '+d.toFixed(1)+' dB')}
  var pk=(!isNaN(tp)&&tp>p[2])?' <span style="color:#FCA5A5">peaks over</span>':'';return'<tr><td><b>'+p[0]+'</b></td><td>'+(p[1]===null?'—':p[1]+' LUFS')+'</td><td>'+p[2]+' dBTP</td><td>'+c+pk+'</td></tr>'}).join('')}
 i.addEventListener('input',draw);$('st-tp').addEventListener('input',draw);draw()})();
-/* 4. EQ map */
+JS
+		,
+		'eq-frequency-chart' => <<<'JS'
 (function(){var b=$('st-eqb');if(!b)return;var lg=function(f){return(Math.log10(f)-Math.log10(20))/(Math.log10(20000)-Math.log10(20))*100};
 [50,100,200,500,1000,2000,5000,10000].forEach(function(f){b.insertAdjacentHTML('beforeend','<span class="gl" style="left:'+lg(f)+'%"></span><span class="ax" style="left:'+lg(f)+'%">'+(f>=1000?f/1000+'k':f)+'</span>')});
 var D={'Kick':[['Sub weight',40,70,'#F59E0B'],['Body / boom',80,120,'#FBBF24'],['Box / mud — cut',200,400,'#F87171'],['Click / beater',2000,5000,'#60A5FA']],
@@ -193,13 +235,23 @@ function draw(){[].forEach.call(b.querySelectorAll('.bd'),function(x){x.remove()
  $('st-eqt').innerHTML=rows.map(function(r){return'<li style="--c:'+r[3]+'"><b>'+r[0]+'</b>: '+(r[1]>=1000?r[1]/1000+'k':r[1])+'–'+(r[2]>=1000?r[2]/1000+'k':r[2])+' Hz</li>'}).join('')+T[cur].map(function(t){return'<li>'+t+'</li>'}).join('');
  [].forEach.call($('st-eqc').children,function(x){x.classList.toggle('on',x.dataset.k===cur)})}
 $('st-eqc').addEventListener('click',function(e){var k=e.target.dataset&&e.target.dataset.k;if(k){cur=k;draw()}});draw()})();
-/* 5. file size */
+JS
+		,
+		'audio-file-size-calculator' => <<<'JS'
 (function(){var f=$('st-fmt');if(!f)return;function draw(){var mp=f.value==='mp3';[].forEach.call(document.querySelectorAll('.st-pcm'),function(x){x.hidden=mp});[].forEach.call(document.querySelectorAll('.st-mp3'),function(x){x.hidden=!mp});
  var s=(+$('st-min').value||0)*60+(+$('st-sec').value||0),n=Math.max(1,+$('st-n').value||1),ch=+$('st-ch').value,bytes;
  if(mp)bytes=(+$('st-br').value)*1000/8*s;else bytes=(+$('st-sr').value)*(+$('st-bd').value/8)*ch*s;bytes*=n;
  var mb=bytes/1048576;$('st-size').textContent=mb>=1024?(mb/1024).toFixed(2)+' GB':mb.toFixed(1)+' MB';var pm=s?mb/n/(s/60):0;$('st-size2').textContent=s?'≈ '+pm.toFixed(1)+' MB per minute per track'+(n>1?' · '+n+' tracks':''):''}
 ['st-fmt','st-bd','st-sr','st-br','st-ch','st-min','st-sec','st-n'].forEach(function(i){$(i).addEventListener('input',draw);$(i).addEventListener('change',draw)});draw()})();
-/* the tool chips scroll to the tool on the same page (the address changes for sharing) */
-document.querySelector('.sst .nav').addEventListener('click',function(e){var a=e.target.closest('a[data-go]');if(!a)return;var t=$(a.dataset.go);if(!t)return;e.preventDefault();t.scrollIntoView({behavior:document.documentElement.classList.contains('ss-lite')?'auto':'smooth'});try{history.replaceState(null,'',a.href)}catch(x){}[].forEach.call(this.children,function(x){x.classList.toggle('on',x===a)})});
-})();</script><?php
+JS
+		,
+	) + ss_tools_a_js();
+	/* shared helpers: $ · C = speed of sound · nn = note name · num = number from a field · uk = m/ft factor · on = redraw on input · pre = prefill from ?l=&w=&h= */
+	echo '<script>(function(){var $=function(i){return document.getElementById(i)},C=343,NN=["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"];'
+		. 'function nn(f){var m=Math.round(12*Math.log2(f/440)+69);return NN[(m%12+12)%12]+(Math.floor(m/12)-1)}function num(i){var e=$(i);if(!e)return NaN;var v=parseFloat(String(e.value).replace(",","."));return isNaN(v)?NaN:v}'
+		. 'function uk(i){return $(i)&&$(i).value==="ft"?.3048:1}function on(a,f){a.forEach(function(i){var e=$(i);if(e){e.addEventListener("input",f);e.addEventListener("change",f)}});f()}'
+		. 'function pre(m){try{var q=new URLSearchParams(location.search);for(var k in m)if(q.get(k)&&$(m[k]))$(m[k]).value=q.get(k)}catch(x){}}'
+		. 'document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-dims]"),p=document.querySelector(".sst .box [id$=\'-l\']");if(!a||!p)return;var b=p.id.slice(0,-2),q=[];["l","w","h","u"].forEach(function(x){var el=$(b+"-"+x);if(el)q.push(x+"="+encodeURIComponent(el.value))});a.href=a.href.split("?")[0]+"?"+q.join("&")});'
+		. 'var hd=document.getElementById("ssg");if(hd)document.documentElement.style.setProperty("--sst-top",hd.offsetHeight+"px");'
+		. ( isset( $J[ $t ] ) ? $J[ $t ] : '' ) . '})();</script>';
 }
