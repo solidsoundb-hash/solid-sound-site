@@ -1,5 +1,5 @@
 {
- "date": "2026-12-25",
+ "date": "2027-01-01",
  "shops": [
   {
    "name": "Scraps Audio",
@@ -2163,247 +2163,6 @@
      "offWas": 76,
      "genres": [],
      "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Cymatics",
-     "title": "ULTRAVIOLET - Trap Collection",
-     "url": "https://cymatics.fm/products/ultraviolet-trap-collection",
-     "price": 97,
-     "was": 582,
-     "created": "2025-06-12",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 83,
-     "genres": [
-      "trap"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Cymatics",
-     "title": "DOPE + WICKED Collection",
-     "url": "https://cymatics.fm/products/dope-wicked-collection",
-     "price": 20,
-     "was": 235,
-     "created": "2025-05-20",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 91,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Cymatics",
-     "title": "808 Day Collection - 2025 Edition",
-     "url": "https://cymatics.fm/products/808-day-collection-2025-edition",
-     "price": 5,
-     "was": 270,
-     "created": "2025-05-13",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": 98,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Cymatics",
-     "title": "VAULT: JOURNEYS: South America Melody Collection",
-     "url": "https://cymatics.fm/products/vault-journeys-south-america-melody-collection",
-     "price": 20,
-     "was": null,
-     "created": "2025-05-03",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Cymatics",
-     "title": "VAULT: JOURNEYS: Africa Melody Collection",
-     "url": "https://cymatics.fm/products/vault-journeys-africa-melody-collection",
-     "price": 20,
-     "was": null,
-     "created": "2025-05-03",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Cymatics",
-     "title": "VAULT: JOURNEYS: Europe Melody Collection",
-     "url": "https://cymatics.fm/products/vault-journeys-europe-melody-collection",
-     "price": 20,
-     "was": null,
-     "created": "2025-05-03",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Cymatics",
-     "title": "VAULT: JOURNEYS: Asia Melody Collection",
-     "url": "https://cymatics.fm/products/vault-journeys-asia-melody-collection",
-     "price": 20,
-     "was": null,
-     "created": "2025-05-03",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Cymatics",
-     "title": "VAULT: JOURNEYS: North America Melody Collection",
-     "url": "https://cymatics.fm/products/vault-journeys-north-america-melody-collection",
-     "price": 20,
-     "was": null,
-     "created": "2025-05-03",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Cymatics",
-     "title": "VAULT: TRAP GENESIS: Guitar Collection",
-     "url": "https://cymatics.fm/products/vault-trap-genesis-guitar-collection",
-     "price": 20,
-     "was": null,
-     "created": "2025-05-03",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "trap"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Cymatics",
-     "title": "VAULT: TRAP GENESIS: Emotions Collection",
-     "url": "https://cymatics.fm/products/vault-trap-genesis-emotions-collection",
-     "price": 20,
-     "was": null,
-     "created": "2025-05-03",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "trap"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Cymatics",
-     "title": "VAULT: TRAP GENESIS: Cyber Collection",
-     "url": "https://cymatics.fm/products/vault-trap-genesis-cyber-collection",
-     "price": 20,
-     "was": null,
-     "created": "2025-05-03",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "trap"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Cymatics",
-     "title": "VAULT: TRAP GENESIS: RnB Melody Collection",
-     "url": "https://cymatics.fm/products/vault-trap-genesis-rnb-melody-collection",
-     "price": 20,
-     "was": null,
-     "created": "2025-05-03",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "trap"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Cymatics",
-     "title": "VAULT: TRAP GENESIS: Vintage Melody Collection",
-     "url": "https://cymatics.fm/products/vault-trap-genesis-vintage-melody-collection",
-     "price": 20,
-     "was": null,
-     "created": "2025-05-03",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "trap"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Cymatics",
-     "title": "VAULT: TRAP GENESIS: Modern Trap Melody Collection",
-     "url": "https://cymatics.fm/products/vault-trap-genesis-modern-trap-melody-collection",
-     "price": 20,
-     "was": null,
-     "created": "2025-05-03",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "trap"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Cymatics",
-     "title": "VAULT: TRAP GENESIS: Dark Trap Melody Collection",
-     "url": "https://cymatics.fm/products/vault-trap-genesis-dark-trap-melody-collection",
-     "price": 20,
-     "was": null,
-     "created": "2025-05-03",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "trap"
-     ],
-     "kind": "сэмплы/паки"
     }
    ]
   },
@@ -2548,23 +2307,6 @@
      "offWas": 50,
      "genres": [
       "techno"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Mega Ambient Bundle",
-     "url": "https://blackoctopus-sound.com/product/mega-ambient-bundle/",
-     "price": 568,
-     "was": null,
-     "created": "",
-     "items": 20,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "ambient"
      ],
      "kind": "сэмплы/паки"
     },
@@ -2769,28 +2511,6 @@
     },
     {
      "shop": "Black Octopus",
-     "title": "Leviathan Anthology Bundle (I-IV)",
-     "url": "https://blackoctopus-sound.com/product/leviathan-anthology-bundle-i-iv/",
-     "price": 299,
-     "was": null,
-     "created": "",
-     "items": 3,
-     "parts": [
-      "FL Studio $99",
-      "Leviathan 4 $99",
-      "Leviathan 3 $99"
-     ],
-     "sumParts": 297,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "dubstep",
-      "edm"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "Black Octopus",
      "title": "Eventide Ultra Essentials Bundle",
      "url": "https://blackoctopus-sound.com/product/eventide-ultra-essentials-bundle/",
      "price": 299,
@@ -2813,13 +2533,14 @@
      "price": 299,
      "was": null,
      "created": "",
-     "items": 3,
+     "items": 4,
      "parts": [
-      "FL Studio $99",
-      "Leviathan 4 $99",
-      "Leviathan 3 $99"
+      "Leviathan 2 $25",
+      "Leviathan 3 $25",
+      "Leviathan 4 $25",
+      "FL Studio $99"
      ],
-     "sumParts": 297,
+     "sumParts": 174,
      "offParts": null,
      "offWas": null,
      "genres": [
@@ -2944,19 +2665,24 @@
     },
     {
      "shop": "Black Octopus",
-     "title": "Mega Guitar Bundle",
-     "url": "https://blackoctopus-sound.com/product/mega-guitar-bundle/",
-     "price": 220.6,
+     "title": "Bleass Vocal Bundle",
+     "url": "https://blackoctopus-sound.com/product/bleass-vocal-bundle/",
+     "price": 206,
      "was": null,
      "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "ambient"
+     "items": 6,
+     "parts": [
+      "Bleass Filter $19.99",
+      "Bleass Compressor $19.99",
+      "Bleass Voices $69",
+      "Bleass Vox $39",
+      "Bleass Dragonfly $29",
+      "Bleass Phase Mutant $39"
      ],
+     "sumParts": 215.98,
+     "offParts": 5,
+     "offWas": null,
+     "genres": [],
      "kind": "сэмплы/паки"
     },
     {
@@ -2966,12 +2692,13 @@
      "price": 201.96,
      "was": null,
      "created": "",
-     "items": 2,
+     "items": 3,
      "parts": [
-      "Leviathan 4 $99",
-      "Leviathan 3 $99"
+      "Leviathan 2 $25",
+      "Leviathan 3 $25",
+      "Leviathan 4 $25"
      ],
-     "sumParts": 198,
+     "sumParts": 75,
      "offParts": null,
      "offWas": null,
      "genres": [
@@ -3047,23 +2774,6 @@
     },
     {
      "shop": "Black Octopus",
-     "title": "Techno and Tech Bundle",
-     "url": "https://blackoctopus-sound.com/product/techno-and-tech-bundle-apd/",
-     "price": 199,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "techno"
-     ],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
      "title": "Sonuscore World Music Bundle",
      "url": "https://blackoctopus-sound.com/product/sonuscore-world-music-bundle/",
      "price": 199,
@@ -3094,17 +2804,31 @@
     },
     {
      "shop": "Black Octopus",
-     "title": "Vintage & Synthwave Bundle",
-     "url": "https://blackoctopus-sound.com/product/vintage-synthwave-bundle/",
-     "price": 199,
+     "title": "Bleass Essential FX Bundle",
+     "url": "https://blackoctopus-sound.com/product/bleass-essential-fx-bundle/",
+     "price": 179,
      "was": null,
      "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
+     "items": 9,
+     "parts": [
+      "Bleass Delay $19.99",
+      "Bleass Shimmer $19.99",
+      "Bleass Chorus $19.99",
+      "Bleass Saturator $19.99",
+      "Bleass Flanger $19.99",
+      "Bleass Phaser $19.99",
+      "Bleass Reverb $19.99",
+      "Bleass Filter $19.99",
+      "Bleass Compressor $19.99"
+     ],
+     "sumParts": 179.91,
+     "offParts": 1,
      "offWas": null,
-     "genres": [],
+     "genres": [
+      "techno",
+      "edm",
+      "cinematic"
+     ],
      "kind": "сэмплы/паки"
     },
     {
@@ -3171,28 +2895,6 @@
     },
     {
      "shop": "Black Octopus",
-     "title": "Bleass Vocal Bundle",
-     "url": "https://blackoctopus-sound.com/product/bleass-vocal-bundle/",
-     "price": 111,
-     "was": 206,
-     "created": "",
-     "items": 6,
-     "parts": [
-      "Bleass Filter $19.99",
-      "Bleass Compressor $19.99",
-      "Bleass Voices $44",
-      "Bleass Vox $39",
-      "Bleass Dragonfly $29",
-      "Bleass Phase Mutant $39"
-     ],
-     "sumParts": 190.98,
-     "offParts": 42,
-     "offWas": 46,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
      "title": "Total Studio 5 MAX",
      "url": "https://blackoctopus-sound.com/product/total-studio-5-max/",
      "price": 99.99,
@@ -3235,106 +2937,6 @@
      "sumParts": null,
      "offParts": null,
      "offWas": 50,
-     "genres": [],
-     "kind": "сэмплы/паки"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Ambient & Chill Starter Deck",
-     "url": "https://blackoctopus-sound.com/product/chillout-starter-deck/",
-     "price": 99,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "ambient"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Deep House Starter Deck",
-     "url": "https://blackoctopus-sound.com/product/deep-house-starter-deck/",
-     "price": 99,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "deep house"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Dubstep Starter Deck",
-     "url": "https://blackoctopus-sound.com/product/dubstep-starter-deck/",
-     "price": 99,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "dubstep"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Lo-Fi Starter Deck",
-     "url": "https://blackoctopus-sound.com/product/lo-fi-starter-deck/",
-     "price": 99,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "lo-fi"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Psytrance Starter Deck",
-     "url": "https://blackoctopus-sound.com/product/psytrance-starter-deck/",
-     "price": 99,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
-     "genres": [
-      "trance"
-     ],
-     "kind": "пресеты"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Funk and Soul Starter Deck",
-     "url": "https://blackoctopus-sound.com/product/funk-soul-starter-deck/",
-     "price": 99,
-     "was": null,
-     "created": "",
-     "items": null,
-     "parts": [],
-     "sumParts": null,
-     "offParts": null,
-     "offWas": null,
      "genres": [],
      "kind": "сэмплы/паки"
     },
@@ -3386,35 +2988,6 @@
      "offWas": 55,
      "genres": [],
      "kind": "шаблоны/проекты"
-    },
-    {
-     "shop": "Black Octopus",
-     "title": "Bleass Essential FX Bundle",
-     "url": "https://blackoctopus-sound.com/product/bleass-essential-fx-bundle/",
-     "price": 89,
-     "was": 179,
-     "created": "",
-     "items": 9,
-     "parts": [
-      "Bleass Delay $19.99",
-      "Bleass Shimmer $19.99",
-      "Bleass Chorus $19.99",
-      "Bleass Saturator $19.99",
-      "Bleass Flanger $19.99",
-      "Bleass Phaser $19.99",
-      "Bleass Reverb $19.99",
-      "Bleass Filter $19.99",
-      "Bleass Compressor $19.99"
-     ],
-     "sumParts": 179.91,
-     "offParts": 51,
-     "offWas": 50,
-     "genres": [
-      "techno",
-      "edm",
-      "cinematic"
-     ],
-     "kind": "сэмплы/паки"
     },
     {
      "shop": "Black Octopus",
@@ -3480,6 +3053,29 @@
      "offWas": null,
      "genres": [
       "dubstep"
+     ],
+     "kind": "пресеты"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Leviathan Anthology Bundle (I-IV)",
+     "url": "https://blackoctopus-sound.com/product/leviathan-anthology-bundle-i-iv/",
+     "price": 67,
+     "was": 299,
+     "created": "",
+     "items": 4,
+     "parts": [
+      "Leviathan 2 $25",
+      "Leviathan 3 $25",
+      "Leviathan 4 $25",
+      "FL Studio $99"
+     ],
+     "sumParts": 174,
+     "offParts": 61,
+     "offWas": 78,
+     "genres": [
+      "dubstep",
+      "edm"
      ],
      "kind": "пресеты"
     },
@@ -3837,6 +3433,172 @@
      "genres": [
       "tech house"
      ],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Ambient & Chill Starter Deck",
+     "url": "https://blackoctopus-sound.com/product/chillout-starter-deck/",
+     "price": 25,
+     "was": 99,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": 75,
+     "genres": [
+      "ambient"
+     ],
+     "kind": "пресеты"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Deep House Starter Deck",
+     "url": "https://blackoctopus-sound.com/product/deep-house-starter-deck/",
+     "price": 25,
+     "was": 99,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": 75,
+     "genres": [
+      "deep house"
+     ],
+     "kind": "пресеты"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Dubstep Starter Deck",
+     "url": "https://blackoctopus-sound.com/product/dubstep-starter-deck/",
+     "price": 25,
+     "was": 99,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": 75,
+     "genres": [
+      "dubstep"
+     ],
+     "kind": "пресеты"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Lo-Fi Starter Deck",
+     "url": "https://blackoctopus-sound.com/product/lo-fi-starter-deck/",
+     "price": 25,
+     "was": 99,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": 75,
+     "genres": [
+      "lo-fi"
+     ],
+     "kind": "пресеты"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Psytrance Starter Deck",
+     "url": "https://blackoctopus-sound.com/product/psytrance-starter-deck/",
+     "price": 25,
+     "was": 99,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": 75,
+     "genres": [
+      "trance"
+     ],
+     "kind": "пресеты"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Funk and Soul Starter Deck",
+     "url": "https://blackoctopus-sound.com/product/funk-soul-starter-deck/",
+     "price": 25,
+     "was": 99,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": 75,
+     "genres": [],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Mega Ambient Bundle",
+     "url": "https://blackoctopus-sound.com/product/mega-ambient-bundle/",
+     "price": 25,
+     "was": 568,
+     "created": "",
+     "items": 20,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": 96,
+     "genres": [
+      "ambient"
+     ],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Mega Guitar Bundle",
+     "url": "https://blackoctopus-sound.com/product/mega-guitar-bundle/",
+     "price": 25,
+     "was": 220.6,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": 89,
+     "genres": [
+      "ambient"
+     ],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Techno and Tech Bundle",
+     "url": "https://blackoctopus-sound.com/product/techno-and-tech-bundle-apd/",
+     "price": 25,
+     "was": 199,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": 87,
+     "genres": [
+      "techno"
+     ],
+     "kind": "сэмплы/паки"
+    },
+    {
+     "shop": "Black Octopus",
+     "title": "Vintage & Synthwave Bundle",
+     "url": "https://blackoctopus-sound.com/product/vintage-synthwave-bundle/",
+     "price": 25,
+     "was": 199,
+     "created": "",
+     "items": null,
+     "parts": [],
+     "sumParts": null,
+     "offParts": null,
+     "offWas": 87,
+     "genres": [],
      "kind": "сэмплы/паки"
     },
     {
@@ -4232,11 +3994,11 @@
   }
  ],
  "summary": {
-  "bundles": 250,
+  "bundles": 235,
   "templateBundles": 49,
   "medPrice": 194,
   "medItems": 2,
   "medPerItem": 65.67,
-  "medOffParts": 44
+  "medOffParts": 40
  }
 }
