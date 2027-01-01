@@ -253,6 +253,7 @@ JS
 		. 'function uk(i){return $(i)&&$(i).value==="ft"?.3048:1}function on(a,f){a.forEach(function(i){var e=$(i);if(e){e.addEventListener("input",f);e.addEventListener("change",f)}});f()}'
 		. 'function pre(m){try{var q=new URLSearchParams(location.search);for(var k in m)if(q.get(k)&&$(m[k]))$(m[k]).value=q.get(k)}catch(x){}}'
 		. 'document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-dims]"),p=document.querySelector(".sst .box [id$=\'-l\']");if(!a||!p)return;var b=p.id.slice(0,-2),q=[];["l","w","h","u"].forEach(function(x){var el=$(b+"-"+x);if(el)q.push(x+"="+encodeURIComponent(el.value))});a.href=a.href.split("?")[0]+"?"+q.join("&")});'
+		. 'var cn=document.querySelector(".sst .nav a.on");if(cn)cn.parentNode.scrollLeft=cn.offsetLeft-cn.parentNode.offsetLeft-16;'
 		. 'var hd=document.getElementById("ssg");if(hd)document.documentElement.style.setProperty("--sst-top",hd.offsetHeight+"px");'
 		. ( isset( $J[ $t ] ) ? $J[ $t ] : '' ) . '})();</script>';
 }
