@@ -71,7 +71,7 @@ var NAV=[
   {t:'Wiki',i:'wiki',h:L+'/wiki/',sub:[['All guides','wiki',L+'/wiki/'],['Recording','mic',L+'/wiki/#recording'],['Studio Gear & Connections','knob',L+'/wiki/#gear'],['Mixing & Mastering','disc',L+'/wiki/#mixing'],['Ableton Live','layers',L+'/wiki/#producers'],['Promotion & DJ Gigs','wave',L+'/wiki/#promotion']]},  /* owner 02.12: wiki sections in the menu */
   {t:'Forum',i:'forum',h:L+'/forum/'},  /* owner 17.11: «Форум выведи в меню» */
   {t:'FAQ',i:'faq',sub:[['Why Solid Sound','shield',L+'/why-solid-sound/'],['Common Questions','faq',L+'/faq/'],['Contact Us','mail',S+'/contacts'],['Terms of Sale','doc',L+'/terms/'],['Refund Policy','refund',L+'/refund_returns/'],['License Agreement','shield',S+'/license/'],['Privacy Policy','lock',S+'/privacy-policy/'],['Legal Notice','scale',L+'/legal-notice/']]},
-  {t:'Free',i:'free',h:L+'/free/',sub:[['Free zone','free',L+'/free/'],['Free track feedback','chat',L+'/free-demo-feedback/'],['Studio Tools: BPM, keys, LUFS','calc',S+'/en/studio-tools/']]},  /* 30.12 owner: free in-browser tools */
+  {t:'Free',i:'free',h:L+'/free/',sub:[['Free zone','free',L+'/free/'],['Free track feedback','chat',L+'/free-demo-feedback/'],['Studio Tools: 22 free calculators','calc',S+'/en/studio-tools/']]},  /* 30.12 owner: free in-browser tools */
   {t:'Sell',i:'sell',h:L+'/sell/'}
 ];
 if(LG) NAV.forEach(function(n){ if(n.h) n.h=tr(n.h); if(n.sub) n.sub.forEach(function(x){ x[2]=tr(x[2]); }); });

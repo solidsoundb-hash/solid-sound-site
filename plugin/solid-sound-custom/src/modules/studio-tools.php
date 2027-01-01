@@ -13,6 +13,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 require_once __DIR__ . '/studio-tools-acoustics.php';
+require_once __DIR__ . '/studio-tools-more.php';
 
 function ss_tools_list() {
 	return array(
@@ -21,14 +22,14 @@ function ss_tools_list() {
 		'lufs-targets' => array( 'LUFS targets by platform', 'How loud Spotify, Apple Music, YouTube, SoundCloud and clubs play your master — and how much they turn it down.', 'LUFS Targets for Spotify, Apple Music, YouTube & Clubs (2026) | Solid Studio Tools', 'Loudness targets and true-peak limits for Spotify, Apple Music, YouTube, Tidal, SoundCloud, Beatport and club play. Enter your LUFS to see the gain change.', 'mixing' ),
 		'eq-frequency-chart' => array( 'EQ frequency chart', 'Where kick, bass, vocals, hats and synths live — and where to cut mud or add air.', 'EQ Frequency Chart — Where to Cut & Boost Kick, Bass, Vocals | Solid Studio Tools', 'Interactive EQ cheat sheet for mixing: frequency ranges of kick, bass, snare, hi-hats, vocals, synths and pads, with where to cut and boost.', 'mixing' ),
 		'audio-file-size-calculator' => array( 'Audio file size calculator', 'How big a WAV, AIFF or MP3 will be — by bit depth, sample rate, channels and length.', 'Audio File Size Calculator — WAV, AIFF & MP3 | Solid Studio Tools', 'Calculate the size of WAV, AIFF and MP3 files from bit depth, sample rate, channels, bitrate and length. Free and instant, in your browser.', 'producers' ),
-	) + ss_tools_a_list();
+	) + ss_tools_a_list() + ss_tools_b_list();
 }
 function ss_tools_groups() {
 	return array(
 		'acoustics' => array( 'Studio acoustics', 'For home studios and sound engineers — room shape, bass modes, reverb time and DIY treatment you can build.' ),
-		'mixing' => array( 'Mixing & mastering', 'For mix and mastering engineers — delay times, loudness targets and where every instrument sits in the spectrum.' ),
-		'dj' => array( 'DJ tools', 'For DJs — keys that mix together.' ),
-		'producers' => array( 'Producers & arrangers', 'For producers and arrangers — file sizes and track planning.' ),
+		'mixing' => array( 'Mixing & mastering', 'For mix and mastering engineers — delay, reverb and compressor times, levels, phase alignment, tuning and loudness targets.' ),
+		'dj' => array( 'DJ tools', 'For DJs — keys that mix, pitch and tempo changes, and a plan for your set.' ),
+		'producers' => array( 'Producers & arrangers', 'For producers and arrangers — track structure, tempo changes, scales and chords, file sizes.' ),
 	);
 }
 function ss_tools_route() {
@@ -45,7 +46,7 @@ function ss_tools_faq( $t ) {
 		'lufs-targets' => array( array( 'What LUFS should I master to for Spotify?', 'Spotify normalises to about −14 LUFS integrated, so a louder master is turned down. Keep true peaks around −1 dBTP to avoid distortion after encoding.' ), array( 'How loud should a club master be?', 'Clubs and DJ platforms like Beatport do not normalise, so dance music is often mastered around −9 to −6 LUFS — as long as the kick and bass still punch.' ) ),
 		'eq-frequency-chart' => array( array( 'Where is the mud in a mix?', 'Usually between 200 and 500 Hz, where kick, bass, pads and vocals all overlap. A gentle cut there on the parts that do not need body often clears the mix.' ), array( 'Where do I boost for vocal clarity?', 'Presence lives around 2–5 kHz and air above 10 kHz. Small boosts there, or cutting the same range in competing instruments, bring a vocal forward.' ) ),
 		'audio-file-size-calculator' => array( array( 'How big is a 3-minute WAV file?', 'A stereo 16-bit 44.1 kHz WAV is about 10 MB per minute, so 3 minutes is roughly 30 MB. At 24-bit 48 kHz it is about 16.5 MB per minute.' ), array( 'How big is a 320 kbps MP3?', 'About 2.4 MB per minute, so a 6-minute track is around 14 MB.' ) ),
-	) + ss_tools_a_faq();
+	) + ss_tools_a_faq() + ss_tools_b_faq();
 	return $F[ $t ] ?? $F[''];
 }
 add_action( 'template_redirect', function () {
@@ -111,12 +112,12 @@ function ss_tools_css() {
 		. '.sst svg.ch{width:100%;height:auto;display:block;background:#0B1220;border:1px solid rgba(255,255,255,.08);border-radius:12px;margin:0 0 10px}.sst svg.ch text{font:11px Roboto,sans-serif;fill:#64748B}'
 		. '.sst .lg{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:#94A3B8;margin:0 0 10px}.sst .lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}'
 		. '.sst h3{font:700 16px "Exo 2",sans-serif;color:#fff;margin:16px 0 8px}.sst label.cb{display:flex;align-items:center;gap:8px;font-size:14px;color:#CBD5E1;min-height:44px}.sst label.cb input{width:20px;height:20px!important;padding:0!important;flex:none;accent-color:#F59E0B}'
-		. '@media(max-width:600px){.sst .cards{grid-template-columns:1fr}.sst .card{padding:12px 14px}}'
+		. '@media(max-width:600px){.sst svg.ch text{font-size:19px}.sst .cards{grid-template-columns:1fr}.sst .card{padding:12px 14px}}'
 		. 'html.ss-lite .sst *{transition:none!important;animation:none!important;box-shadow:none!important}';
 }
 function ss_tools_ico( $k ) {
 	$I = array( 'bpm-delay-calculator' => 'M8.5 21h7L13 4h-2zM12 15l5-8M9.6 17.5h4.8', 'camelot-wheel' => 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4', 'lufs-targets' => 'M4 20V10M9 20V4M14 20v-8M19 20V7', 'eq-frequency-chart' => 'M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M2 14h4M10 8h4M18 16h4', 'audio-file-size-calculator' => 'M6 3h8l4 4v14H6zM14 3v4h4M9 13v4M12 11v6M15 14v3' );
-	$I += ss_tools_a_ico();
+	$I += ss_tools_a_ico() + ss_tools_b_ico();
 	return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="' . ( $I[ $k ] ?? '' ) . '"/></svg>';
 }
 function ss_tools_cta( $k ) {
@@ -177,7 +178,7 @@ function ss_tools_body( $k ) {
 				. '<label class="f">Channels<select id="st-ch"><option value="2">Stereo</option><option value="1">Mono</option></select></label></div><div class="row"><label class="f">Minutes<input type="number" id="st-min" min="0" value="6" inputmode="numeric"></label><label class="f">Seconds<input type="number" id="st-sec" min="0" max="59" value="30" inputmode="numeric"></label><label class="f">Tracks / stems<input type="number" id="st-n" min="1" value="1" inputmode="numeric"></label></div>'
 				. '<div class="num" id="st-size">—</div><p class="hint" id="st-size2"></p>';
 	}
-	return ss_tools_a_body( $k );
+	$h = ss_tools_a_body( $k ); return '' !== $h ? $h : ss_tools_b_body( $k );
 }
 function ss_tools_js() {
 	$r = ss_tools_route(); $t = $r ? $r['tool'] : '';
@@ -245,7 +246,7 @@ JS
 ['st-fmt','st-bd','st-sr','st-br','st-ch','st-min','st-sec','st-n'].forEach(function(i){$(i).addEventListener('input',draw);$(i).addEventListener('change',draw)});draw()})();
 JS
 		,
-	) + ss_tools_a_js();
+	) + ss_tools_a_js() + ss_tools_b_js();
 	/* shared helpers: $ · C = speed of sound · nn = note name · num = number from a field · uk = m/ft factor · on = redraw on input · pre = prefill from ?l=&w=&h= */
 	echo '<script>(function(){var $=function(i){return document.getElementById(i)},C=343,NN=["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"];'
 		. 'function nn(f){var m=Math.round(12*Math.log2(f/440)+69);return NN[(m%12+12)%12]+(Math.floor(m/12)-1)}function num(i){var e=$(i);if(!e)return NaN;var v=parseFloat(String(e.value).replace(",","."));return isNaN(v)?NaN:v}'
