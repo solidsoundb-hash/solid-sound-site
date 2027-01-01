@@ -1,16 +1,36 @@
 {
- "updated": "2026-12-31T12:30:36.592Z",
+ "updated": "2027-01-01T12:58:08.717Z",
  "hours": 24,
- "orders": [],
+ "orders": [
+  {
+   "id": 2899,
+   "status": "failed",
+   "total": "24.00",
+   "currency": "EUR",
+   "country": "US",
+   "items": "Techno Christmas Synthwave",
+   "method": "Card",
+   "date": "2027-01-01T08:19:46"
+  }
+ ],
  "funnel": {
-  "day": "2026-12-31",
-  "product": 0,
+  "day": "2027-01-01",
+  "product": 1,
   "cart": 0,
   "checkout": 0,
   "thanks": 0,
-  "orders": 0
+  "orders": 1
  },
- "leads": [],
+ "leads": [
+  {
+   "id": 2900,
+   "date": "2027-01-01T05:19:48+00:00",
+   "form": "Form",
+   "test": false,
+   "spam": false,
+   "reply": true
+  }
+ ],
  "forum": [
   {
    "title": "Ideas & Suggestions",
@@ -26,19 +46,19 @@
   {
    "id": 2802,
    "date": "2026-12-18",
-   "left": 1,
+   "left": 0,
    "warn": true
   },
   {
    "id": 2804,
    "date": "2026-12-22",
-   "left": 5,
+   "left": 4,
    "warn": false
   },
   {
    "id": 2854,
    "date": "2026-12-26",
-   "left": 9,
+   "left": 8,
    "warn": false
   }
  ]
