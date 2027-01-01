@@ -1,6 +1,6 @@
 # Статьи: метастатический рак толстой кишки
 
-Обновлено 2027-01-01. В базе 3992 статей с 2024 года, новых за 7 дней: 26, из них сильных: 4.
+Обновлено 2027-01-01. В базе 3993 статей с 2024 года, новых за 7 дней: 27, из них сильных: 4.
 
 Сортировка автоматическая, по типу публикации и цитатам. Это не медицинский совет: выводы проверяет врач.
 
@@ -105,7 +105,7 @@
 - **рандомизированное** · 2026-09-01 · [Ifebemtinib plus garsorasib in previously treated metastatic colorectal cancer with KRAS G12C mutation: a multicentre, randomised, phase 1b/2 trial.](https://europepmc.org/article/MED/42636835) — The Lancet. Oncology, цитат: 0
   > The combination of ifebemtinib and garsorasib showed promising anticancer activity and manageable safety profile in previously treated patients with KRAS G12C -mutated metastatic colorectal cancer. Although the improvement in response rate did not reach statistical significance in the randomised st…
 
-## BRAF V600E — 478
+## BRAF V600E — 479
 
 - **рекомендации** · 2023-03-11 · [European expert panel consensus on the clinical management of BRAF V600E -mutant metastatic colorectal cancer.](https://europepmc.org/article/MED/36931147) — Cancer treatment reviews, цитат: 22
 - **рекомендации** · 2024-10-25 · [Expert consensus on the optimal management of BRAF V600E -mutant metastatic colorectal cancer in the Asia-Pacific region.](https://europepmc.org/article/MED/39456063) — Asia-Pacific journal of clinical oncology, цитат: 4

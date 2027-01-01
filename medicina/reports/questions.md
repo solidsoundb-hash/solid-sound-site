@@ -63,7 +63,7 @@
 
 ## Какие молекулярные анализы нужны при метастатическом раке толстой кишки и как они меняют лечение?
 
-Найдено работ: 892
+Найдено работ: 893
 
 
 Источники:
@@ -77,7 +77,7 @@
 7. [Determination of Exploratory Metastasis Biomarkers in Cancer of Unknown Primary Using Metastatic Colon Cancer as a Model: RNA Sequencing Bioinformatics Analysis.](https://europepmc.org/article/MED/42939596) — наблюдательное или другое, 2026-10-14
 8. [The role of biomarkers in understanding and targeting adaptive resistance in metastatic colorectal cancer.](https://europepmc.org/article/MED/43032917) — обзор, 2026-11-14
 9. [Telmisartan Repurposing Targets Novel Biomarkers for Precision Colorectal Cancer Therapy.](https://europepmc.org/article/MED/42654148) — наблюдательное или другое, 2026-08-20
-10. [MiR-31 as a predictive biomarker of cetuximab efficacy in metastatic colorectal cancer patients: systematic review.](https://europepmc.org/article/MED/42315817) — систематический обзор, 2026-06-18
+10. [Extracellular Vesicle Heterogeneity in Colorectal Cancer: From Biological Diversity to Therapeutic Translation and Precision Intervention.](https://europepmc.org/article/MED/43122249) — обзор, 2027-01-01
 
 ## Опухоль сужает кишку: стент, стома или операция и как не пропустить непроходимость?
 
