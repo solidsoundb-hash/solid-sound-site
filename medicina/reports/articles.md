@@ -1,6 +1,6 @@
 # Статьи: метастатический рак толстой кишки
 
-Обновлено 2027-01-01. В базе 3993 статей с 2024 года, новых за 7 дней: 27, из них сильных: 4.
+Обновлено 2027-01-02. В базе 3995 статей с 2024 года, новых за 7 дней: 29, из них сильных: 4.
 
 Сортировка автоматическая, по типу публикации и цитатам. Это не медицинский совет: выводы проверяет врач.
 
@@ -79,8 +79,8 @@
   > The randomized clinical trial did not meet its primary end point but suggests clinically meaningful PFS and OS benefits associated with cetuximab maintenance therapy. However, maintenance cetuximab or treatment breaks after first-line combination FOLFIRI-cetuximab therapy seems inappropriate for pa…
 - **рандомизированное** · 2023-06-19 · [Optimal maintenance strategy following FOLFOX plus anti-EGFR induction therapy in patients with RAS wild type metastatic colorectal cancer: An individual patient data pooled analysis of randomised clinical trials.](https://europepmc.org/article/MED/37441940) — European journal of cancer (Oxford, England : 1990), цитат: 18
   > This pooled analysis including four randomised phase II supports the use of 5-FU/LV plus anti-EGFR as the preferred maintenance regimen. Data provide rational for a more individualised maintenance treatment approach based on tumour and patients features.
-- **рандомизированное** · 2023-05-01 · [NPY Methylated ctDNA is a Promising Biomarker for Treatment Response Monitoring in Metastatic Colorectal Cancer.](https://europepmc.org/article/MED/36716292) — Clinical cancer research : an official journal of the American Association for Cancer Research, цитат: 14
-  > The results of this study confirm that baseline methylated ctDNA is a prognostic marker and indicate that NPY methylation is a promising marker for response monitoring in patients with mCRC.
+- **рандомизированное** · 2025-12-22 · [Cetuximab rechallenge in molecularly selected metastatic colorectal cancer: the randomized CAVE-2 GOIM trial.](https://europepmc.org/article/MED/41443411) — Annals of oncology : official journal of the European Society for Medical Oncology, цитат: 14
+  > Addition of avelumab does not increase efficacy of cetuximab rechallenge. Liquid biopsy CGP identifies patients who benefit from anti-EGFR rechallenge supporting its implementation in the continuum of care of mCRC.
 
 ## Мутации KRAS — 190
 
@@ -105,11 +105,11 @@
 - **рандомизированное** · 2026-09-01 · [Ifebemtinib plus garsorasib in previously treated metastatic colorectal cancer with KRAS G12C mutation: a multicentre, randomised, phase 1b/2 trial.](https://europepmc.org/article/MED/42636835) — The Lancet. Oncology, цитат: 0
   > The combination of ifebemtinib and garsorasib showed promising anticancer activity and manageable safety profile in previously treated patients with KRAS G12C -mutated metastatic colorectal cancer. Although the improvement in response rate did not reach statistical significance in the randomised st…
 
-## BRAF V600E — 479
+## BRAF V600E — 480
 
 - **рекомендации** · 2023-03-11 · [European expert panel consensus on the clinical management of BRAF V600E -mutant metastatic colorectal cancer.](https://europepmc.org/article/MED/36931147) — Cancer treatment reviews, цитат: 22
 - **рекомендации** · 2024-10-25 · [Expert consensus on the optimal management of BRAF V600E -mutant metastatic colorectal cancer in the Asia-Pacific region.](https://europepmc.org/article/MED/39456063) — Asia-Pacific journal of clinical oncology, цитат: 4
-- **фаза 3** · 2025-01-25 · [Encorafenib, cetuximab and chemotherapy in BRAF-mutant colorectal cancer: a randomized phase 3 trial.](https://europepmc.org/article/MED/39863775) — Nature medicine, цитат: 99
+- **фаза 3** · 2025-01-25 · [Encorafenib, cetuximab and chemotherapy in BRAF-mutant colorectal cancer: a randomized phase 3 trial.](https://europepmc.org/article/MED/39863775) — Nature medicine, цитат: 113
 - **фаза 3** · 2024-09-23 · [Molecular profiling of BRAF-V600E-mutant metastatic colorectal cancer in the phase 3 BEACON CRC trial.](https://europepmc.org/article/MED/39313594) — Nature medicine, цитат: 89
 - **фаза 3** · 2025-05-30 · [Encorafenib, Cetuximab, and mFOLFOX6 in BRAF -Mutated Colorectal Cancer.](https://europepmc.org/article/MED/40444708) — The New England journal of medicine, цитат: 68
   > This trial showed significantly longer progression-free survival and overall survival with first-line treatment with EC+mFOLFOX6 than with standard care among patients with BRAF V600E-mutated metastatic colorectal cancer. (Funded by Pfizer and others; BREAKWATER ClinicalTrials.gov number, NCT046074…
@@ -195,7 +195,7 @@
 - **метаанализ** · 2023-08-08 · [Clinical outcomes of parenchymal-sparing versus anatomic resection for colorectal liver metastases: a systematic review and meta-analysis.](https://europepmc.org/article/MED/37553574) — World journal of surgical oncology, цитат: 15
   > Considering relatively acceptable heterogeneity, PSR had better perioperative outcomes without compromising oncological long-term outcomes. However, these findings must be carefully interpreted, requiring more supporting evidence. Trial registration PROSPERO registration number: CRD42023445332.
 
-## Метастазы на брюшине: CRS, HIPEC, PIPAC — 575
+## Метастазы на брюшине: CRS, HIPEC, PIPAC — 576
 
 - **рекомендации** · 2023-11-08 · [2022 Peritoneal Surface Oncology Group International Consensus on HIPEC Regimens for Peritoneal Malignancies: Colorectal Cancer.](https://europepmc.org/article/MED/37940803) — Annals of surgical oncology, цитат: 42
   > Based on the available evidence, despite the negative results of PRODIGE 7, HIPEC could be conditionally recommended to patients with PM-CRC after CRS. While more preclinical and clinical data are eagerly awaited to harmonize the procedure further, the MMC-based Dutch protocol remains the preferred…
